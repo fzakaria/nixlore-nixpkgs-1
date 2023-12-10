@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openshift: 4.13.0 -> 4.14.0
-Date: Sat, 09 Dec 2023 21:26:05 +0000
-Message-ID: <264693.merged.1702157165@nixpkgs.nixlore.dev>
-In-Reply-To: <264693@nixpkgs.nixlore.dev>
-References: <264693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: delete opentracing
+Date: Sun, 10 Dec 2023 01:27:49 +0000
+Message-ID: <265032.closed.1702171669@nixpkgs.nixlore.dev>
+In-Reply-To: <265032@nixpkgs.nixlore.dev>
+References: <265032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264693
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265032
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82cdeab2aa574c255c8d8c96d796453e02c8af60.
+Closed without merging.

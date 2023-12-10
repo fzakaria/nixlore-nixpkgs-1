@@ -1,27 +1,15 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "imadnyc" <imadnyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tftui: init at v0.9
-Date: Sun, 10 Dec 2023 20:07:40 +0000
-Message-ID: <272013.rc1421808800@nixpkgs.nixlore.dev>
-In-Reply-To: <272013.rc1414486016@nixpkgs.nixlore.dev>
-References: <272013@nixpkgs.nixlore.dev> <272013.rc1414486016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: autoupdate
+Date: Sun, 10 Dec 2023 20:42:59 +0000
+Message-ID: <271849.c1849078914@nixpkgs.nixlore.dev>
+In-Reply-To: <271849@nixpkgs.nixlore.dev>
+References: <271849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272013#discussion_r1421808800
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271849#issuecomment-1849078914
+X-GitHub-Login: imadnyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tf/tftui/package.nix b/pkgs/by-name/tf/tftui/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    changelog = "https://github.com/idoavrah/terraform-tui/releases/tag/${tag}";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ srounce ];
-> +    mainProgram = "tftui";
-> +  };
-> +}
-> +
-> +
-
-Fixed, thx
+Gtile and a few other extensions just released new version for 45. Do I setup another PR for those or is there something else that should be done? Updating and running the tests passes for me.

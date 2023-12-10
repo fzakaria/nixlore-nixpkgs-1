@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] sauce-connect: 4.5.4 -> 4.9.1
-Date: Sun, 10 Dec 2023 21:16:56 +0000
-Message-ID: <273338.merged.1702243016@nixpkgs.nixlore.dev>
-In-Reply-To: <273338@nixpkgs.nixlore.dev>
-References: <273338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] dnf5: 5.1.8 -> 5.1.9
+Date: Sun, 10 Dec 2023 21:17:07 +0000
+Message-ID: <273415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273338
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273415
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 1b81e3f1a9e6fcaefa053696a1eb9b18edf6fce8.
+Bot-based backport to `release-23.11`, triggered by a label in #272926.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273415
+base-commit: 1b81e3f1a9e6fcaefa053696a1eb9b18edf6fce8

@@ -1,18 +1,18 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "maintainer-list: fix gm6k/zeuner data"
-Date: Sun, 10 Dec 2023 12:03:55 +0000
-Message-ID: <273332.patch.66957f4e0752@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "maintainer-list: fix tomkoid data"
+Date: Sun, 10 Dec 2023 12:03:56 +0000
+Message-ID: <273332.patch.25fd8d0f8191@nixpkgs.nixlore.dev>
 In-Reply-To: <273332@nixpkgs.nixlore.dev>
 References: <273332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273332/commits/66957f4e0752f91b3bdee153b1e39ed7e6b3af89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273332/commits/25fd8d0f8191828f74e8465e5399dc84ebaafdb0
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 3429e794dad2af887b3905b19c89f854fdad8053.
+This reverts commit bc0adb23897c2d9a3016d221259ef25f2a140ab1.
 
 GitHub names/ids are not mandatory for now. See
 https://github.com/NixOS/nixpkgs/pull/273220,
@@ -27,15 +27,15 @@ revert the change so it won't be included in future revisions.
  1 file changed, 2 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 520c1daca56f..5ed5b7ef4e8a 100644
+index 5ed5b7ef4e8a..c078ef348aca 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -6744,8 +6744,6 @@
+@@ -18552,8 +18552,6 @@
    };
-   gm6k = {
-     email = "nix@quidecco.pl";
--    github = "zeuner";
--    githubId = 2545850;
-     name = "Isidor Zeuner";
+   tomkoid = {
+     email = "tomaszierl@outlook.com";
+-    github = "Tomkoid";
+-    githubId = 67477750;
+     name = "Tomkoid";
    };
-   gmemstr = {
+   tomodachi94 = {

@@ -1,20 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toil: 5.7.1 -> 5.12.0
-Date: Sun, 10 Dec 2023 04:51:56 +0000
-Message-ID: <273274.c1848858231@nixpkgs.nixlore.dev>
-In-Reply-To: <273274@nixpkgs.nixlore.dev>
-References: <273274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] lib.types.anyBool: init
+Date: Sun, 10 Dec 2023 05:04:57 +0000
+Message-ID: <273277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273274#issuecomment-1848858231
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273277
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273274` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #272764.
 
-  2 packages built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- toil
-- toil.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273277
+base-commit: 67330b057d4dcfbf8dbe7c5c91f22d16450f02a8

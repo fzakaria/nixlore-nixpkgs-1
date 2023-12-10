@@ -1,20 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] root: 6.28.08 -> 6.28.10
-Date: Sun, 10 Dec 2023 02:39:42 +0000
-Message-ID: <273253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainer-list: make `github`, `githubId` mandatory fields
+Date: Sun, 10 Dec 2023 02:39:43 +0000
+Message-ID: <273220.c1848839121@nixpkgs.nixlore.dev>
+In-Reply-To: <273220@nixpkgs.nixlore.dev>
+References: <273220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273253
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#issuecomment-1848839121
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #272727.
+> Also we might add a comment stating something in the direction of that if no sufficient ways of contact are added, then maintainer are invalid for certain things like security management.
+> 
+> Edit: or we take it from a different direction: without a githubID you're entry is possible to name change squatting which is not acceptable for nixpkgs.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273253
-base-commit: 3ae76fb05abed9b57a7d4174bbc2dbba058b64f3
+Couldn't these concerns be coped with by providing a `keys` entry?

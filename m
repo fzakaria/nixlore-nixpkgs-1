@@ -1,79 +1,49 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "eyeinsky" <eyeinsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bonnie: refactor
-Date: Sun, 10 Dec 2023 00:53:04 +0000
-Message-ID: <273237.patch.89f7847889a9@nixpkgs.nixlore.dev>
-In-Reply-To: <273237@nixpkgs.nixlore.dev>
-References: <273237@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] Add package simplex-chat
+Date: Sun, 10 Dec 2023 01:04:45 +0000
+Message-ID: <273238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273237/commits/89f7847889a94ce1cdc91c513b1032097d05ff4e
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273238
+X-GitHub-Login: eyeinsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/bonnie/default.nix | 24 +++++++++++++++++------
- pkgs/top-level/all-packages.nix           |  4 +---
- 2 files changed, 19 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/filesystems/bonnie/default.nix b/pkgs/tools/filesystems/bonnie/default.nix
-index 429617e5eae2..a2f1c51e7e12 100644
---- a/pkgs/tools/filesystems/bonnie/default.nix
-+++ b/pkgs/tools/filesystems/bonnie/default.nix
-@@ -1,4 +1,8 @@
--{ lib, stdenv, fetchurl, perl }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "bonnie++";
-@@ -6,17 +10,25 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://www.coker.com.au/bonnie++/bonnie++-${version}.tgz";
--    sha256 = "sha256-qNM7vYG8frVZzlv25YS5tT+uo5zPtK6S5Y8nJX5Gjw4=";
-+    hash = "sha256-qNM7vYG8frVZzlv25YS5tT+uo5zPtK6S5Y8nJX5Gjw4=";
-   };
- 
--  enableParallelBuilding = true;
-+  patches = [
-+    (fetchpatch {
-+      name = "bonnie++-2.00a-gcc11.patch";
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-benchmarks/bonnie++/files/bonnie++-2.00a-gcc11.patch?id=d0f29755e969c805fbd6240905e3925671340666";
-+      hash = "sha256-/cIC4HYQco5Nv1UoTELl2OGD5hdWhbz3L0+GjN/vcdE=";
-+    })
-+  ];
- 
--  buildInputs = [ perl ];
-+  enableParallelBuilding = true;
- 
-   meta = {
--    homepage = "http://www.coker.com.au/bonnie++/";
-     description = "Hard drive and file system benchmark suite";
--    license = lib.licenses.gpl2;
-+    homepage = "http://www.coker.com.au/bonnie++/";
-+    license = lib.licenses.gpl2Only;
-+    mainProgram = "bonnie++";
-+    maintainers = with lib.maintainers; [ wegank ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 47e6879dd8aa..4456fb1a92bc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3597,9 +3597,7 @@ with pkgs;
- 
-   bonnmotion = callPackage ../development/tools/misc/bonnmotion { };
- 
--  bonnie = callPackage ../tools/filesystems/bonnie {
--    stdenv = gcc10StdenvCompat;
--  };
-+  bonnie = callPackage ../tools/filesystems/bonnie { };
- 
-   boron = callPackage ../development/interpreters/boron { };
- 
+Adds simplex-chat, the private chat application without user IDs, to nixpkgs. Homepage: https://simplex.chat.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273238
+base-commit: 8556109c1f04574ad59dcb0c4882f44eb27ea581

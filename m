@@ -1,48 +1,15 @@
-From: "Morgan Jones" <me@numin.it>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nebula: fix possibly flaky tests
-Date: Sun, 10 Dec 2023 04:35:39 +0000
-Message-ID: <273273.patch.ce5124df923d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nebula: fix possibly flaky tests
+Date: Sun, 10 Dec 2023 04:36:40 +0000
+Message-ID: <273273.c1848856269@nixpkgs.nixlore.dev>
 In-Reply-To: <273273@nixpkgs.nixlore.dev>
 References: <273273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273273/commits/ce5124df923d09ca9db71768b831f17cf065b1a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273273#issuecomment-1848856269
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/nebula.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/nixos/tests/nebula.nix b/nixos/tests/nebula.nix
-index 89b91d89fcb3..1bece2200f23 100644
---- a/nixos/tests/nebula.nix
-+++ b/nixos/tests/nebula.nix
-@@ -144,6 +144,7 @@ in
- 
-     restartAndCheckNebula = name: ip: ''
-       ${name}.systemctl("restart nebula@smoke.service")
-+      ${name}.wait_for_unit("nebula@smoke.service")
-       ${name}.succeed("ping -c5 ${ip}")
-     '';
- 
-@@ -179,6 +180,8 @@ in
-       ${nodeB}.succeed("iptables -I INPUT -s " + node_a + " -j DROP")
-       ${nodeA}.systemctl("restart nebula@smoke.service")
-       ${nodeB}.systemctl("restart nebula@smoke.service")
-+      ${nodeA}.wait_for_unit("nebula@smoke.service")
-+      ${nodeB}.wait_for_unit("nebula@smoke.service")
-     '';
-     allowTrafficBetween = nodeA: nodeB: ''
-       node_a = ${getPublicIp nodeA}
-@@ -187,6 +190,8 @@ in
-       ${nodeB}.succeed("iptables -D INPUT -s " + node_a + " -j DROP")
-       ${nodeA}.systemctl("restart nebula@smoke.service")
-       ${nodeB}.systemctl("restart nebula@smoke.service")
-+      ${nodeA}.wait_for_unit("nebula@smoke.service")
-+      ${nodeB}.wait_for_unit("nebula@smoke.service")
-     '';
-   in ''
-     # Create the certificate and sign the lighthouse's keys.
+cc @jaculabilis

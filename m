@@ -1,22 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: add syntax highlighting to code blocks
-Date: Sun, 10 Dec 2023 18:59:30 +0000
-Message-ID: <270224.rc1421800155@nixpkgs.nixlore.dev>
-In-Reply-To: <270224.rc1405464370@nixpkgs.nixlore.dev>
-References: <270224@nixpkgs.nixlore.dev> <270224.rc1405464370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: filter more options when listening has quic
+Date: Sun, 10 Dec 2023 19:37:54 +0000
+Message-ID: <270270.c1849061175@nixpkgs.nixlore.dev>
+In-Reply-To: <270270@nixpkgs.nixlore.dev>
+References: <270270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270224#discussion_r1421800155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270270#issuecomment-1849061175
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme/default.md b/nixos/modules/security/acme/default.md
-> @@ -340,7 +340,7 @@ to be regenerated. In this scenario lego will produce the error `JWS verificatio
->  The solution is to simply delete the associated accounts file and
->  re-run the affected service(s).
->  
-> -```
+> Can you give a minimal test example to check?
 
-upsi, fixed
+Basically my server blocks start like this:
+
+```
+        server {
+                listen 0.0.0.0:443 quic default_server reuseport ;
+                listen 0.0.0.0:443 ssl default_server reuseport backlog=1024 deferred fastopen=256;
+                listen [::]:443 quic default_server reuseport ;
+                listen [::]:443 ssl default_server reuseport backlog=1024 deferred fastopen=256;
+```
+
+Without this patch the quic line would also have backlog and deferred which doesn't work and breaks nginx from properly working.
+
+I have those options because of https://github.com/SuperSandro2000/nixos-modules/blob/master/modules/nginx.nix#L130-L156
+
+I don't plan to contact upstream about this since this is a problem in our templating.

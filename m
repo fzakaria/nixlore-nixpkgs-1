@@ -1,69 +1,56 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: drop XEN on 32-bit
-Date: Sun, 10 Dec 2023 15:10:42 +0000
-Message-ID: <273367.patch.9a0a31a3fe23@nixpkgs.nixlore.dev>
-In-Reply-To: <273367@nixpkgs.nixlore.dev>
-References: <273367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quickjs: 2021-03-27 -> 2023-12-09
+Date: Sun, 10 Dec 2023 15:12:01 +0000
+Message-ID: <273368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273367/commits/9a0a31a3fe232f52150e8e38f1f542a48060e0dc
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273368
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't build anymore and I doubt anyone wants to maintain it:
-https://hydra.nixos.org/build/243596962/nixlog/1
+## Description of changes
 
-(cherry picked from commit 096639c548e2b0256309c92c53542e052eaa3761)
+https://github.com/bellard/quickjs/blob/daa35bc1e5d43192098af9b51caeb4f18f73f9f9/Changelog
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- edbrowse
+- quickjs
+
 ---
- .../linux/kernel/common-config.nix            | 36 +++++++++----------
- 1 file changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index e2390141800a..8c1305a9cf55 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -648,24 +648,24 @@ let
-       VBOXGUEST = option no;
-       DRM_VBOXVIDEO = option no;
- 
--      XEN                         = option yes;
--      XEN_DOM0                    = option yes;
--      PCI_XEN                     = option yes;
--      HVC_XEN                     = option yes;
--      HVC_XEN_FRONTEND            = option yes;
--      XEN_SYS_HYPERVISOR          = option yes;
--      SWIOTLB_XEN                 = option yes;
--      XEN_BACKEND                 = option yes;
--      XEN_BALLOON                 = option yes;
--      XEN_BALLOON_MEMORY_HOTPLUG  = option yes;
--      XEN_EFI                     = option yes;
--      XEN_HAVE_PVMMU              = option yes;
--      XEN_MCE_LOG                 = option yes;
--      XEN_PVH                     = option yes;
--      XEN_PVHVM                   = option yes;
--      XEN_SAVE_RESTORE            = option yes;
--      XEN_SCRUB_PAGES             = whenOlder "4.19" yes;
--      XEN_SELFBALLOONING          = whenOlder "5.3" yes;
-+      XEN                         = mkIf stdenv.is64bit (option yes);
-+      XEN_DOM0                    = mkIf stdenv.is64bit (option yes);
-+      PCI_XEN                     = mkIf stdenv.is64bit (option yes);
-+      HVC_XEN                     = mkIf stdenv.is64bit (option yes);
-+      HVC_XEN_FRONTEND            = mkIf stdenv.is64bit (option yes);
-+      XEN_SYS_HYPERVISOR          = mkIf stdenv.is64bit (option yes);
-+      SWIOTLB_XEN                 = mkIf stdenv.is64bit (option yes);
-+      XEN_BACKEND                 = mkIf stdenv.is64bit (option yes);
-+      XEN_BALLOON                 = mkIf stdenv.is64bit (option yes);
-+      XEN_BALLOON_MEMORY_HOTPLUG  = mkIf stdenv.is64bit (option yes);
-+      XEN_EFI                     = mkIf stdenv.is64bit (option yes);
-+      XEN_HAVE_PVMMU              = mkIf stdenv.is64bit (option yes);
-+      XEN_MCE_LOG                 = mkIf stdenv.is64bit (option yes);
-+      XEN_PVH                     = mkIf stdenv.is64bit (option yes);
-+      XEN_PVHVM                   = mkIf stdenv.is64bit (option yes);
-+      XEN_SAVE_RESTORE            = mkIf stdenv.is64bit (option yes);
-+      XEN_SCRUB_PAGES             = mkIf stdenv.is64bit (whenOlder "4.19" yes);
-+      XEN_SELFBALLOONING          = mkIf stdenv.is64bit (whenOlder "5.3" yes);
- 
-       # Enable device detection on virtio-mmio hypervisors
-       VIRTIO_MMIO_CMDLINE_DEVICES = yes;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273368
+base-commit: 9a8c7261525fce16e990736b9a514d2aeb4ee95e

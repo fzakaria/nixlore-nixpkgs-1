@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gwyddion: mark as broken
-Date: Sun, 10 Dec 2023 12:20:33 +0000
-Message-ID: <273265.merged.1702210833@nixpkgs.nixlore.dev>
-In-Reply-To: <273265@nixpkgs.nixlore.dev>
-References: <273265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: 2.78.1 -> 2.78.3
+Date: Sun, 10 Dec 2023 12:22:04 +0000
+Message-ID: <273187.c1848949747@nixpkgs.nixlore.dev>
+In-Reply-To: <273187@nixpkgs.nixlore.dev>
+References: <273187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273265
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273187#issuecomment-1848949747
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e87c4b32ee63970f25dd196f9c35e49d3c8533b5.
+Fixed in #273161

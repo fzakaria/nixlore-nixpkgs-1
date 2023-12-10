@@ -1,42 +1,33 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cxxtools: hardcode TZDIR
-Date: Sun, 10 Dec 2023 23:42:50 +0000
-Message-ID: <273440.patch.a83d30ff4db6@nixpkgs.nixlore.dev>
-In-Reply-To: <273440@nixpkgs.nixlore.dev>
-References: <273440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-gammarelay-rs: init at 0.3.2
+Date: Sun, 10 Dec 2023 23:44:47 +0000
+Message-ID: <273383.rc1421841623@nixpkgs.nixlore.dev>
+In-Reply-To: <273383.rc1421816514@nixpkgs.nixlore.dev>
+References: <273383@nixpkgs.nixlore.dev> <273383.rc1421816514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273440/commits/a83d30ff4db69823f86a23cf8afa6f5852079f43
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273383#discussion_r1421841623
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cxxtools/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/by-name/wl/wl-gammarelay-rs/package.nix b/pkgs/by-name/wl/wl-gammarelay-rs/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  nativeBuildInput = [stdenv.cc];
+> +
+> +  meta = {
+> +    description = "A simple program that provides DBus interface to control display temperature and brightness under wayland without flickering.";
+> +    homepage = "https://github.com/MaxVerevkin/wl-gammarelay-rs";
+> +    license = lib.licenses.gpl3Plus;
+> +    mainProgram = "wl-gammarelay-rs";
+> +    maintainers = with lib.maintainers; [quantenzitrone];
 
-diff --git a/pkgs/development/libraries/cxxtools/default.nix b/pkgs/development/libraries/cxxtools/default.nix
-index 624594e588bb..8682c8ba8196 100644
---- a/pkgs/development/libraries/cxxtools/default.nix
-+++ b/pkgs/development/libraries/cxxtools/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchFromGitHub
- , fetchpatch
-+, tzdata
- , autoreconfHook
- , openssl
- }:
-@@ -28,6 +29,11 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace src/tz.cpp \
-+      --replace '::getenv("TZDIR")' '"${tzdata}/share/zoneinfo"'
-+  '';
-+
-   nativeBuildInputs = [
-     autoreconfHook
-   ];
+The RFC you linked above (currently) says:
+
+> - Brackets and braces are generally written with a space on the inside, like `[ `, ` ]`, `{ ` and ` }`.
+
+So applying this suggestion would be consistent with applying the RFC's suggested formatting earlier.
+
+But from personal experience, being overly pedantic about this not-yet-standardised formatting stuff is incredibly frustrating to deal with, so this isn't a blocking issue for me.

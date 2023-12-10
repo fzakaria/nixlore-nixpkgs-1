@@ -1,51 +1,90 @@
-From: "juliosueiras" <juliosueiras@users.noreply.github.com>
+From: "Julio Tain Sueiras" <juliosueiras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] sysbox: init at 0.6.2
-Date: Sun, 10 Dec 2023 01:07:31 +0000
-Message-ID: <273241@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] Add sysbox 0.6.2 package
+Date: Sun, 10 Dec 2023 01:07:32 +0000
+Message-ID: <273241.patch.633a0e50ba36@nixpkgs.nixlore.dev>
+In-Reply-To: <273241@nixpkgs.nixlore.dev>
+References: <273241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273241/commits/633a0e50ba3658fd79eb1989a0f9b4921d2401b6
 X-GitHub-Login: juliosueiras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add [sysbox](https://github.com/nestybox/sysbox) package and module
-
-Fixes #271901
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix               |  6 ++++
+ .../virtualization/sysbox/default.nix         | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/virtualization/sysbox/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273241
-base-commit: 5d79d9dc6f7e4ea81ded05c509e360e2d649397a
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b22356e713c7..5c65f1a1c720 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8962,6 +8962,12 @@
+     githubId = 15893072;
+     name = "Josh van Leeuwen";
+   };
++  juliosueiras = {
++    email = "juliosueiras@gmail.com";
++    github = "juliosueiras";
++    githubId = 3680302;
++    name = "Julio Tain Sueiras";
++  };
+   jpagex = {
+     name = "Jérémy Pagé";
+     email = "contact@jeremypage.me";
+diff --git a/pkgs/applications/virtualization/sysbox/default.nix b/pkgs/applications/virtualization/sysbox/default.nix
+new file mode 100644
+index 000000000000..c475aa31832f
+--- /dev/null
++++ b/pkgs/applications/virtualization/sysbox/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv
++, lib
++, fetchurl
++, dpkg
++}:
++
++stdenv.mkDerivation rec {
++  pname = "sysbox";
++  version = "0.6.2";
++
++  src = fetchurl {
++    url = "https://downloads.nestybox.com/sysbox/releases/v0.6.2/sysbox-ce_${version}-0.linux_amd64.deb";
++    sha256 = "/Sh/LztaBytiw3j54e7uqizK0iu0jLOB0w2MhVxRtAE=";
++  };
++
++  nativeBuildInputs = [ dpkg ];
++
++  unpackPhase = ''
++    dpkg-deb -R $src .
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp -rf usr/bin/* $out/bin/
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/nestybox/sysbox";
++    description = "An open-source, next-generation 'runc' that empowers rootless containers to run workloads such as Systemd, Docker, Kubernetes, just like VMs.";
++    license = licenses.apache;
++    maintainers = with maintainers; [ juliosueiras ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bce80d5ea35b..f5420b34c46a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -908,6 +908,8 @@ with pkgs;
+ 
+   docker-slim = callPackage ../applications/virtualization/docker-slim { };
+ 
++  sysbox = callPackage ../applications/virtualization/sysbox { };
++
+   doc2go = callPackage ../development/tools/doc2go { };
+ 
+   docker-sync = callPackage ../tools/misc/docker-sync { };

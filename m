@@ -1,97 +1,47 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pam_usb: change src
-Date: Sun, 10 Dec 2023 03:41:05 +0000
-Message-ID: <273266.patch.01b5f75fa640@nixpkgs.nixlore.dev>
-In-Reply-To: <273266@nixpkgs.nixlore.dev>
-References: <273266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podman-tui: 0.13.0 -> 0.14.0
+Date: Sun, 10 Dec 2023 03:45:22 +0000
+Message-ID: <273267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273266/commits/01b5f75fa6402877271409edd7319bb72b09a003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273267
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/pam_usb/default.nix | 50 ++++++++++++----------
- 1 file changed, 28 insertions(+), 22 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/pam_usb/default.nix b/pkgs/os-specific/linux/pam_usb/default.nix
-index 1264894ad0c9..0f3a8186154b 100644
---- a/pkgs/os-specific/linux/pam_usb/default.nix
-+++ b/pkgs/os-specific/linux/pam_usb/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, makeWrapper, dbus, libxml2, pam, pkg-config, pmount, python2Packages, writeScript, runtimeShell }:
-+{ lib, stdenv, fetchFromGitHub, makeWrapper, dbus, libxml2, pam, pkg-config, pmount, python2Packages, writeScript, runtimeShell }:
- 
- let
- 
-@@ -9,23 +9,24 @@ let
-     let
-       name = baseNameOf path;
-       bin = "${drv}${path}";
--    in assert name != "";
--      writeScript "setUID-${name}" ''
--        #!${runtimeShell}
--        inode=$(stat -Lc %i ${bin})
--        for file in $(type -ap ${name}); do
--          case $(stat -Lc %a $file) in
--            ([2-7][0-7][0-7][0-7])
--              if test -r "$file".real; then
--                orig=$(cat "$file".real)
--                if test $inode = $(stat -Lc %i "$orig"); then
--                  exec "$file" "$@"
--                fi
--              fi;;
--          esac
--        done
--        exec ${bin} "$@"
--      '';
-+    in
-+    assert name != "";
-+    writeScript "setUID-${name}" ''
-+      #!${runtimeShell}
-+      inode=$(stat -Lc %i ${bin})
-+      for file in $(type -ap ${name}); do
-+        case $(stat -Lc %a $file) in
-+          ([2-7][0-7][0-7][0-7])
-+            if test -r "$file".real; then
-+              orig=$(cat "$file".real)
-+              if test $inode = $(stat -Lc %i "$orig"); then
-+                exec "$file" "$@"
-+              fi
-+            fi;;
-+        esac
-+      done
-+      exec ${bin} "$@"
-+    '';
- 
-   pmountBin = useSetUID pmount "/bin/pmount";
-   pumountBin = useSetUID pmount "/bin/pumount";
-@@ -36,9 +37,11 @@ stdenv.mkDerivation rec {
-   pname = "pam_usb";
-   version = "0.5.0";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/pamusb/pam_usb-${version}.tar.gz";
--    sha256 = "1g1w0s9d8mfld8abrn405ll5grv3xgs0b0hsganrz6qafdq9j7q1";
-+  src = fetchFromGitHub {
-+    owner = "aluzzardi";
-+    repo = "pam_usb";
-+    rev = version;
-+    hash = "sha256-f8uExxXJixvczLXlWpn0XuE4Bx1uh8oL04dkomNC5Gc=";
-   };
- 
-   nativeBuildInputs = [
-@@ -48,7 +51,10 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     # pam_usb dependencies
--    dbus libxml2 pam pmount
-+    dbus
-+    libxml2
-+    pam
-+    pmount
-     # pam_usb's tools dependencies
-     python
-     # cElementTree is included with python 2.5 and later.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273267
+base-commit: b9cb1d8d5f87cbd4c9316ca5a513d107fb6ea593

@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainer-list: fix data published without consent
+Subject: Re: [PATCH 0/1] maintainer-list: make `github`, `githubId` mandatory fields
 Date: Sun, 10 Dec 2023 12:08:18 +0000
-Message-ID: <273146.c1848946561@nixpkgs.nixlore.dev>
-In-Reply-To: <273146@nixpkgs.nixlore.dev>
-References: <273146@nixpkgs.nixlore.dev>
+Message-ID: <273220.c1848946559@nixpkgs.nixlore.dev>
+In-Reply-To: <273220@nixpkgs.nixlore.dev>
+References: <273220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273146#issuecomment-1848946561
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#issuecomment-1848946559
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zeuner I opened https://github.com/NixOS/nixpkgs/pull/273332 to revert both GitHub account additions (I don't think we need to include anything extra like you did in this PR though). While we can't squash the history, a revert is better than nothing. Fully agreed that the original PR shouldn't have been merged without your consent. I'll merge the linked PR in a bit.
+> From a policy standpoint, I think this is a significant change
+
+To be honest, I don't really understand why this is a significant change when it affects exactly 2 of all the nixpkgs maintainers (as of https://github.com/NixOS/nixpkgs/pull/272199, https://github.com/NixOS/nixpkgs/pull/273332; and don't get me wrong, I don't want to say their contribution isn't valuable). @infinisil could you elaborate a bit on why you think this is significant?

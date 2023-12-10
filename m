@@ -1,49 +1,118 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Joshua Fern" <joshuafern@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mugshot: init at 0.4.3
-Date: Sun, 10 Dec 2023 15:22:35 +0000
-Message-ID: <273370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mugshot: init at 0.4.3
+Date: Sun, 10 Dec 2023 15:22:36 +0000
+Message-ID: <273370.patch.a4037e703f42@nixpkgs.nixlore.dev>
+In-Reply-To: <273370@nixpkgs.nixlore.dev>
+References: <273370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273370/commits/a4037e703f420ece71148561b8a7364e7f76e4d8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds mugshot, a lightweight user configuration utility for Linux. Resolves #238534
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/mugshot/default.nix | 79 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 81 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/mugshot/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273370
-base-commit: 71bb23bd6d9fc44b8c7fd04ed198c996b4746037
+diff --git a/pkgs/os-specific/linux/mugshot/default.nix b/pkgs/os-specific/linux/mugshot/default.nix
+new file mode 100644
+index 000000000000..9c4b3c5275e1
+--- /dev/null
++++ b/pkgs/os-specific/linux/mugshot/default.nix
+@@ -0,0 +1,79 @@
++{ lib
++, fetchFromGitHub
++, runtimeShell
++
++, gobject-introspection
++, intltool
++, wrapGAppsHook
++
++, gtk3
++, python3
++, python3Packages
++
++, cameraSupport ? true
++, gnome
++, clutter-gtk
++, gst_all_1
++}:
++let
++  pluginPath = lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" [ gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad ];
++in
++python3Packages.buildPythonApplication rec {
++  pname = "mugshot";
++  version = "0.4.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "bluesabre";
++    repo = "mugshot";
++    rev = "mugshot-${version}";
++    sha256 = "sha256-RjD7IUBHqmB4DJ1abATYDPZLIHVwiXblWvWcq6xjhQk=";
++  };
++
++  nativeBuildInputs = [
++    gobject-introspection
++    intltool
++    python3Packages.distutils-extra
++    python3Packages.setuptools
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    gtk3
++    python3
++    python3Packages.pexpect
++    python3Packages.pycairo
++    python3Packages.pygobject3
++  ];
++
++  propagatedBuildInputs = lib.optional cameraSupport [
++    clutter-gtk
++    gnome.cheese
++    gst_all_1.gstreamer
++  ];
++
++  postPatch = ''
++    sed -i "/^        if self.root/i\\        self.prefix = \"$out\"" setup.py
++  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++    --prefix PYTHONPATH : "$PYTHONPATH:$out/${python3.sitePackages}"
++    --prefix GST_PRESET_PATH : "${gst_all_1.gst-plugins-good}/share/gstreamer-1.0/presets"
++    --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "${pluginPath}"
++    )
++  '';
++
++  postInstall = ''
++    glib-compile-schemas "$out"/share/glib-2.0/schemas
++  '';
++
++  meta = with lib; {
++    description = "A lightweight user configuration utility for Linux";
++    homepage = "https://github.com/bluesabre/mugshot";
++    maintainers = with maintainers; [ joshuafern ];
++    license = licenses.gpl3Plus;
++    mainProgram = "mugshot";
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 58074ad35a5e..44241cc89d3b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24094,6 +24094,8 @@ with pkgs;
+ 
+   mueval = callPackage ../development/tools/haskell/mueval { };
+ 
++  mugshot = callPackage ../os-specific/linux/mugshot { };
++
+   mujoco = callPackage ../applications/science/robotics/mujoco { };
+ 
+   muparser = callPackage ../development/libraries/muparser {

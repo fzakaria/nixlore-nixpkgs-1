@@ -1,31 +1,26 @@
-From: "linsui" <linsui555@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree: update homepage
-Date: Sun, 10 Dec 2023 09:09:58 +0000
-Message-ID: <273303.patch.77581a88fefc@nixpkgs.nixlore.dev>
-In-Reply-To: <273303@nixpkgs.nixlore.dev>
-References: <273303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.nvdlib: init at 0.7.6, python311Packages.avidtools: init 0.1.1.2
+Date: Sun, 10 Dec 2023 09:12:34 +0000
+Message-ID: <273300.c1848903933@nixpkgs.nixlore.dev>
+In-Reply-To: <273300@nixpkgs.nixlore.dev>
+References: <273300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273303/commits/77581a88fefc5f678dee3321c7d3217a8623b40b
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273300#issuecomment-1848903933
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/tree/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 273300` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/system/tree/default.nix b/pkgs/tools/system/tree/default.nix
-index cb52cbdccb38..191f9466f339 100644
---- a/pkgs/tools/system/tree/default.nix
-+++ b/pkgs/tools/system/tree/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = with lib; {
--    homepage = "http://mama.indstate.edu/users/ice/tree/";
-+    homepage = "https://oldmanprogrammer.net/source.php?dir=projects/tree";
-     description = "Command to produce a depth indented directory listing";
-     license = licenses.gpl2;
-     longDescription = ''
+  8 packages built:
+
+- python310Packages.avidtools
+- python310Packages.avidtools.dist
+- python310Packages.nvdlib
+- python310Packages.nvdlib.dist
+- python311Packages.avidtools
+- python311Packages.avidtools.dist
+- python311Packages.nvdlib
+- python311Packages.nvdlib.dist

@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mobilizon: 3.2.0 -> 4.0.0
-Date: Sun, 10 Dec 2023 07:23:16 +0000
-Message-ID: <272315.merged.1702192996@nixpkgs.nixlore.dev>
-In-Reply-To: <272315@nixpkgs.nixlore.dev>
-References: <272315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNimPackage: allow overriding nim package args
+Date: Sun, 10 Dec 2023 09:09:52 +0000
+Message-ID: <272439.r1773995082@nixpkgs.nixlore.dev>
+In-Reply-To: <272439@nixpkgs.nixlore.dev>
+References: <272439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272315
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272439#pullrequestreview-1773995082
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db3bd72ed27a5b2b96c3e6cca463117d27bb052b.
+Approved.
+
+It would be nice to override the lock file normally but lockfile implicates changes to the `attrNames` of the final arguments to `mkDerivation`. If we could find a way to make it work that would be great, but until then we need `overrideNimAttrs`.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

@@ -1,27 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signalhound-spike: init at 3.9.0
+Subject: Re: [PATCH 0/1] maintainers: add matrix account of katexochen
 Date: Sun, 10 Dec 2023 15:18:05 +0000
-Message-ID: <273240.rc1421768977@nixpkgs.nixlore.dev>
-In-Reply-To: <273240.patch.360544f587c7@nixpkgs.nixlore.dev>
-References: <273240@nixpkgs.nixlore.dev> <273240.patch.360544f587c7@nixpkgs.nixlore.dev>
+Message-ID: <273366.r1774052213@nixpkgs.nixlore.dev>
+In-Reply-To: <273366@nixpkgs.nixlore.dev>
+References: <273366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273240#discussion_r1421768977
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273366#pullrequestreview-1774052213
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/signalhound-spike/default.nix b/pkgs/applications/science/electronics/signalhound-spike/default.nix
-> @@ -0,0 +1,149 @@
-> [...]
-> +    zlib
-> +    icu60
-> +    double-conversion1
-> +    glib
-> +  ]
-> +  + ":${stdenv.cc.cc.lib}/lib64";
-> +
-> +  installPhase = ''
+Approved.
 
-Make sure to run the preInstall and postInstall hooks with `runHook preInstall` and same for the post install
+LGTM
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

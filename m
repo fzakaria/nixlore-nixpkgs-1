@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] haskellPackages.scat: unbreak
-Date: Sun, 10 Dec 2023 01:11:51 +0000
-Message-ID: <273230.merged.1702170711@nixpkgs.nixlore.dev>
-In-Reply-To: <273230@nixpkgs.nixlore.dev>
-References: <273230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainer-list: make `github`, `githubId` mandatory fields
+Date: Sun, 10 Dec 2023 01:12:18 +0000
+Message-ID: <273220.r1773909798@nixpkgs.nixlore.dev>
+In-Reply-To: <273220@nixpkgs.nixlore.dev>
+References: <273220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273230
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#pullrequestreview-1773909798
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 3ae76fb05abed9b57a7d4174bbc2dbba058b64f3.
+Approved.
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

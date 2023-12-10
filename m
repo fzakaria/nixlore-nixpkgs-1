@@ -1,31 +1,35 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flwrap: remove stdenv override
-Date: Sun, 10 Dec 2023 22:13:31 +0000
-Message-ID: <273424.patch.07f5f75da675@nixpkgs.nixlore.dev>
-In-Reply-To: <273424@nixpkgs.nixlore.dev>
-References: <273424@nixpkgs.nixlore.dev>
+Subject: Overview of the Apple source releases bump
+Date: Sun, 10 Dec 2023 22:13:59 +0000
+Message-ID: <273425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273424/commits/07f5f75da675408023db689d5a39fe4a578c79e8
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273425
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Apple's source releases are only guaranteed to be compatible when they are part of a system release. Bumping all the packages together makes for a big diff that's hard to review.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e59de08224d3..42192f99df48 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31602,7 +31602,7 @@ with pkgs;
- 
-   fluxus = callPackage ../applications/graphics/fluxus { stdenv = gcc10StdenvCompat; };
- 
--  flwrap = callPackage ../applications/radio/flwrap { stdenv = gcc10StdenvCompat; };
-+  flwrap = callPackage ../applications/radio/flwrap { };
- 
-   fluidsynth = callPackage ../applications/audio/fluidsynth {
-     inherit (darwin.apple_sdk.frameworks) AppKit AudioUnit CoreAudio CoreMIDI CoreServices;
+To deal with this I'm bumping all the packages in a topological order. Since updating packages one by one isn't really an option I'm adding them in a separate attribute set. Once everything's merged we can switch over, hopefully requiring little more review effort.
+
+I'll be opening PRs gradually and adding them to this list to preserve some overview.
+
+
+- [ ] #272998
+- [ ] #272999
+- [ ] #273003
+- [ ] #273006
+- [ ] #273009
+- [x] #273010 
+- [ ] #273011 
+- [ ] #273012 
+- [ ] #273013 
+- [ ] #273014 
+- [ ] #273015
+- [ ] #273016 
+  - [ ] #273017
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/273425

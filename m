@@ -1,50 +1,59 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_03/10]_gnome.gnome-shell:_45.1_=E2=86=92_45.2?=
-Date: Sun, 10 Dec 2023 10:56:07 +0000
-Message-ID: <273317.patch.cbcf4acfca51@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_04/10]_gnome.gnome-shell-extensions:_45.1_=E2=86=92_45.2?=
+Date: Sun, 10 Dec 2023 10:56:08 +0000
+Message-ID: <273317.patch.f208aff1b140@nixpkgs.nixlore.dev>
 In-Reply-To: <273317@nixpkgs.nixlore.dev>
 References: <273317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273317/commits/cbcf4acfca51eff031db1416183b44cb357256dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273317/commits/f208aff1b1408b46361565a1a01e3ad571bd1694
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-shell/-/compare/45.1...45.2
-(cherry picked from commit d18b7d65682d486ba05284b8dff1fed5a8f4a5b5)
+https://gitlab.gnome.org/GNOME/gnome-shell-extensions/-/compare/45.1...45.2
+(cherry picked from commit a072ff94f518632c5b1fa2f048d748123f57d0b0)
 ---
- pkgs/desktops/gnome/core/gnome-shell/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../gnome/core/gnome-shell-extensions/default.nix  | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
-index 2471061ae4f0..85f5b5d42cb0 100644
---- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
-@@ -65,15 +65,15 @@
- let
-   pythonEnv = python3.withPackages (ps: with ps; [ pygobject3 ]);
- in
+diff --git a/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
+index 493e0342333f..5c17a3eb5906 100644
+--- a/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
+@@ -11,13 +11,13 @@
+ , substituteAll
+ }:
+ 
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-shell";
+   pname = "gnome-shell-extensions";
 -  version = "45.1";
 +  version = "45.2";
  
-   outputs = [ "out" "devdoc" ];
- 
    src = fetchurl {
--    url = "mirror://gnome/sources/gnome-shell/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "FfykvWEpqLP5kBl/vR7ljXS2QVEK+q8Igqf6NmNPxfI=";
-+    url = "mirror://gnome/sources/gnome-shell/${lib.versions.major finalAttrs.version}/gnome-shell-${finalAttrs.version}.tar.xz";
-+    sha256 = "igz7+HKxp2JpbIbhPe/p82dekteVFOup0AC1thHCaiM=";
+-    url = "mirror://gnome/sources/gnome-shell-extensions/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "JC4VoMBuggw/2N1q6sGo74Zc5YiC5Zda8dZZNLtNQmE=";
++    url = "mirror://gnome/sources/gnome-shell-extensions/${lib.versions.major finalAttrs.version}/gnome-shell-extensions-${finalAttrs.version}.tar.xz";
++    sha256 = "7jL2OHotGK2/96lWaJvHR4ZrSocS1zeQwAKr6uTMqq8=";
    };
  
    patches = [
-@@ -231,4 +231,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
+@@ -63,8 +63,8 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
+-      attrPath = "gnome.${pname}";
++      packageName = "gnome-shell-extensions";
++      attrPath = "gnome.gnome-shell-extensions";
+     };
    };
  
+@@ -75,4 +75,4 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+   };
 -}
 +})

@@ -1,49 +1,78 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bppsuite: remove stdenv overrides
-Date: Sun, 10 Dec 2023 01:24:35 +0000
-Message-ID: <273243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bppsuite: remove stdenv overrides
+Date: Sun, 10 Dec 2023 01:24:36 +0000
+Message-ID: <273243.patch.dd6728ca40bf@nixpkgs.nixlore.dev>
+In-Reply-To: <273243@nixpkgs.nixlore.dev>
+References: <273243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273243/commits/dd6728ca40bfa6de9dafde35341dfb85eb5916b7
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/BioPP/bpp-core/commit/d450e8033b06e80dff9c2236fb7ce1f3ced5dcbb adds missing includes under GCC 11, so just include that patch.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/biology/bpp-core/default.nix      |  9 ++++++++-
+ pkgs/top-level/all-packages.nix               | 20 +++++--------------
+ 2 files changed, 13 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273243
-base-commit: bb2a9ce1c7c72ff1d74a66426903feb411080fa7
+diff --git a/pkgs/development/libraries/science/biology/bpp-core/default.nix b/pkgs/development/libraries/science/biology/bpp-core/default.nix
+index 953fe50a4b03..0d0e3c114920 100644
+--- a/pkgs/development/libraries/science/biology/bpp-core/default.nix
++++ b/pkgs/development/libraries/science/biology/bpp-core/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "bpp-core";
+@@ -10,6 +10,13 @@ stdenv.mkDerivation rec {
+     sha256 = "0ma2cl677l7s0n5sffh66cy9lxp5wycm50f121g8rx85p95vkgwv";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/BioPP/bpp-core/commit/d450e8033b06e80dff9c2236fb7ce1f3ced5dcbb.patch";
++      hash = "sha256-9t68mrK7KNs5BxljKMaA+XskCcKDNv8DNCVUYunoNdw=";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ];
+ 
+   postFixup = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 47e6879dd8aa..6760b0e1e0e4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38935,25 +38935,15 @@ with pkgs;
+ 
+   blast-bin = callPackage ../applications/science/biology/blast/bin.nix { };
+ 
+-  bpp-core = callPackage ../development/libraries/science/biology/bpp-core {
+-    stdenv = gcc10StdenvCompat;
+-  };
++  bpp-core = callPackage ../development/libraries/science/biology/bpp-core { };
+ 
+-  bpp-phyl = callPackage ../development/libraries/science/biology/bpp-phyl {
+-    stdenv = gcc10StdenvCompat;
+-  };
++  bpp-phyl = callPackage ../development/libraries/science/biology/bpp-phyl { };
+ 
+-  bpp-popgen = callPackage ../development/libraries/science/biology/bpp-popgen {
+-    stdenv = gcc10StdenvCompat;
+-  };
++  bpp-popgen = callPackage ../development/libraries/science/biology/bpp-popgen { };
+ 
+-  bpp-seq = callPackage ../development/libraries/science/biology/bpp-seq {
+-    stdenv = gcc10StdenvCompat;
+-  };
++  bpp-seq = callPackage ../development/libraries/science/biology/bpp-seq { };
+ 
+-  bppsuite = callPackage ../applications/science/biology/bppsuite {
+-    stdenv = gcc10StdenvCompat;
+-  };
++  bppsuite = callPackage ../applications/science/biology/bppsuite { };
+ 
+   cd-hit = callPackage ../applications/science/biology/cd-hit {
+     inherit (llvmPackages) openmp;

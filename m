@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sauce-connect: 4.5.4 -> 4.9.1
-Date: Sun, 10 Dec 2023 12:57:18 +0000
-Message-ID: <272774.c1848958260@nixpkgs.nixlore.dev>
-In-Reply-To: <272774@nixpkgs.nixlore.dev>
-References: <272774@nixpkgs.nixlore.dev>
+Subject: Re: gerbil 0.18 cannot produce working executables on macOS
+Date: Sun, 10 Dec 2023 13:00:06 +0000
+Message-ID: <272967.c1848958981@nixpkgs.nixlore.dev>
+In-Reply-To: <272967@nixpkgs.nixlore.dev>
+References: <272967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272774#issuecomment-1848958260
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272967#issuecomment-1848958981
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #273338
+Wait, are you using `nix-shell gerbil` or `nix-shell myproject` that depends on gerbil? The former would use its build location as the directory, but the latter should do the right thing.

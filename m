@@ -1,24 +1,27 @@
-From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schildichat-{web,desktop}: remove due to lack of maintenance
-Date: Sun, 10 Dec 2023 18:43:58 +0000
-Message-ID: <272270.c1849047091@nixpkgs.nixlore.dev>
-In-Reply-To: <272270@nixpkgs.nixlore.dev>
-References: <272270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libproxy: 0.4.18 -> 0.5.3
+Date: Sun, 10 Dec 2023 18:48:06 +0000
+Message-ID: <272353.rc1421798719@nixpkgs.nixlore.dev>
+In-Reply-To: <272353.rc1416960384@nixpkgs.nixlore.dev>
+References: <272353@nixpkgs.nixlore.dev> <272353.rc1416960384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272270#issuecomment-1849047091
-X-GitHub-Login: TheArcaneBrony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272353#discussion_r1421798719
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I just wanted to drop in that SchildiChat works fine if you override the package like this:
-```
-(
-  schildichat-desktop.override {
-    electron = pkgs.electron;
-  }
-)
-```
+> diff --git a/pkgs/development/libraries/libproxy/default.nix b/pkgs/development/libraries/libproxy/default.nix
+> @@ -1,82 +1,77 @@
+> [...]
+> -  cmakeFlags = [
+> -    "-DWITH_PYTHON2=OFF"
+> -    "-DPYTHON3_SITEPKG_DIR=${placeholder "py3"}/${python3.sitePackages}"
+> -  ] ++ lib.optional (enableJavaScript && !stdenv.hostPlatform.isDarwin) "-DWITH_MOZJS=ON";
+> -
+> -  postFixup = lib.optionalString stdenv.isLinux ''
+> -    # config_gnome3 uses the helper to find GNOME proxy settings
+> -    wrapProgram $out/libexec/pxgsettings --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
 
-Could this be seen as an alternative solution?
+That PR only affects GTK. I meant is as an example what would have to be done here if we do not want even more wrappers everywhere.

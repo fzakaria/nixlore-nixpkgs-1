@@ -1,42 +1,77 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.selda: unbreak
-Date: Sun, 10 Dec 2023 02:01:11 +0000
-Message-ID: <273249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.selda: unbreak
+Date: Sun, 10 Dec 2023 02:01:12 +0000
+Message-ID: <273249.patch.67bb428465ce@nixpkgs.nixlore.dev>
+In-Reply-To: <273249@nixpkgs.nixlore.dev>
+References: <273249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273249/commits/67bb428465ceb3b32f33363bbfda66effb381cae
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Support for GHC 9.4 and text ≥ 2 has been implemented but still unreleased on Hackage.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Support for GHC 9.4 and text ≥ 2 has been implemented but still
+unreleased on Hackage.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/273249
-base-commit: 35e9f7d4e656c11cda8a52c4fed672a86e44d25d
+ .../haskell-modules/configuration-common.nix  | 20 +++++++++++++++++++
+ .../configuration-hackage2nix/broken.yaml     |  1 -
+ .../haskell-modules/hackage-packages.nix      |  1 -
+ 3 files changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 795677ec2d67..198e4b209ff1 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -879,6 +879,26 @@ self: super: {
+   # 2022-03-19: Testsuite is failing: https://github.com/puffnfresh/haskell-jwt/issues/2
+   jwt = dontCheck super.jwt;
+ 
++  # Build Selda with the latest git version.
++  # See https://github.com/valderman/selda/issues/187
++  inherit (let
++    mkSeldaPackage = name: overrideCabal (drv: {
++      version = "2023-02-05-unstable";
++      src = pkgs.fetchFromGitHub {
++        owner = "valderman";
++        repo = "selda";
++        rev = "ab9619db13b93867d1a244441bb4de03d3e1dadb";
++        hash = "sha256-P0nqAYzbeTyEEgzMij/3mKcs++/p/Wgc7Y6bDudXt2U=";
++      } + "/${name}";
++    }) super.${name};
++  in
++    lib.genAttrs [ "selda" "selda-sqlite" "selda-json" ] mkSeldaPackage
++  )
++  selda
++  selda-sqlite
++  selda-json
++  ;
++
+   # Build the latest git version instead of the official release. This isn't
+   # ideal, but Chris doesn't seem to make official releases any more.
+   structured-haskell-mode = overrideCabal (drv: {
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 17a1b3c3ee6f..593a0409b995 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4842,7 +4842,6 @@ broken-packages:
+   - secure-sockets # failure in job https://hydra.nixos.org/build/233254170 at 2023-09-02
+   - secureUDP # failure in job https://hydra.nixos.org/build/233215410 at 2023-09-02
+   - SegmentTree # failure in job https://hydra.nixos.org/build/233216161 at 2023-09-02
+-  - selda # failure in job https://hydra.nixos.org/build/233234757 at 2023-09-02
+   - selectors # failure in job https://hydra.nixos.org/build/233227433 at 2023-09-02
+   - selenium # failure in job https://hydra.nixos.org/build/233214276 at 2023-09-02
+   - selinux # failure in job https://hydra.nixos.org/build/233192853 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 1d5e1858e67d..a92ecbbc74fd 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -265266,7 +265266,6 @@ self: {
+        description = "Multi-backend, high-level EDSL for interacting with SQL databases";
+        license = lib.licenses.mit;
+        hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "selda-json" = callPackage

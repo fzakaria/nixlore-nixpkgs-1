@@ -1,48 +1,139 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "Gerg-L" <GregLeyda@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spicetify-cli: 2.27.2 -> 2.28.1
-Date: Sun, 10 Dec 2023 22:02:51 +0000
-Message-ID: <273422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spicetify-cli: migrate to by-name
+Date: Sun, 10 Dec 2023 22:02:52 +0000
+Message-ID: <273422.patch.f2e3aba1e477@nixpkgs.nixlore.dev>
+In-Reply-To: <273422@nixpkgs.nixlore.dev>
+References: <273422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273422/commits/f2e3aba1e477517c4d3b87f98baae51c06cf3c61
 X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Migrated to by-name and bumped version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/spicetify-cli/default.nix            | 46 -------------------
+ pkgs/by-name/sp/spicetify-cli/package.nix     | 46 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 46 insertions(+), 48 deletions(-)
+ delete mode 100644 pkgs/applications/misc/spicetify-cli/default.nix
+ create mode 100644 pkgs/by-name/sp/spicetify-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273422
-base-commit: 88dc6b0b820f444555dd27991217d420ca17397e
+diff --git a/pkgs/applications/misc/spicetify-cli/default.nix b/pkgs/applications/misc/spicetify-cli/default.nix
+deleted file mode 100644
+index 7447f934c82e..000000000000
+--- a/pkgs/applications/misc/spicetify-cli/default.nix
++++ /dev/null
+@@ -1,46 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub, testers, spicetify-cli }:
+-
+-buildGoModule rec {
+-  pname = "spicetify-cli";
+-  version = "2.27.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "spicetify";
+-    repo = "spicetify-cli";
+-    rev = "v${version}";
+-    hash = "sha256-TT7ZPvpiiDAvvN2ec/qN4i/6XCxfeBTPLD3dCxVTKBY=";
+-  };
+-
+-  vendorHash = "sha256-H2kSTsYiD9HResHes+7YxUyNcjtM0SLpDPUC0Y518VM=";
+-
+-  ldflags = [
+-    "-s -w"
+-    "-X 'main.version=${version}'"
+-  ];
+-
+-  # used at runtime, but not installed by default
+-  postInstall = ''
+-    cp -r ${src}/jsHelper $out/bin/jsHelper
+-    cp -r ${src}/CustomApps $out/bin/CustomApps
+-    cp -r ${src}/Extensions $out/bin/Extensions
+-    cp -r ${src}/Themes $out/bin/Themes
+-  '';
+-
+-  doInstallCheck = true;
+-  installCheckPhase = ''
+-    $out/bin/spicetify-cli --help > /dev/null
+-  '';
+-
+-  passthru.tests.version = testers.testVersion {
+-    package = spicetify-cli;
+-    command = "spicetify-cli -v";
+-  };
+-
+-  meta = with lib; {
+-    description = "Command-line tool to customize Spotify client";
+-    homepage = "https://github.com/spicetify/spicetify-cli/";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ jonringer mdarocha ];
+-    mainProgram = "spicetify-cli";
+-  };
+-}
+diff --git a/pkgs/by-name/sp/spicetify-cli/package.nix b/pkgs/by-name/sp/spicetify-cli/package.nix
+new file mode 100644
+index 000000000000..7447f934c82e
+--- /dev/null
++++ b/pkgs/by-name/sp/spicetify-cli/package.nix
+@@ -0,0 +1,46 @@
++{ lib, buildGoModule, fetchFromGitHub, testers, spicetify-cli }:
++
++buildGoModule rec {
++  pname = "spicetify-cli";
++  version = "2.27.2";
++
++  src = fetchFromGitHub {
++    owner = "spicetify";
++    repo = "spicetify-cli";
++    rev = "v${version}";
++    hash = "sha256-TT7ZPvpiiDAvvN2ec/qN4i/6XCxfeBTPLD3dCxVTKBY=";
++  };
++
++  vendorHash = "sha256-H2kSTsYiD9HResHes+7YxUyNcjtM0SLpDPUC0Y518VM=";
++
++  ldflags = [
++    "-s -w"
++    "-X 'main.version=${version}'"
++  ];
++
++  # used at runtime, but not installed by default
++  postInstall = ''
++    cp -r ${src}/jsHelper $out/bin/jsHelper
++    cp -r ${src}/CustomApps $out/bin/CustomApps
++    cp -r ${src}/Extensions $out/bin/Extensions
++    cp -r ${src}/Themes $out/bin/Themes
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    $out/bin/spicetify-cli --help > /dev/null
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = spicetify-cli;
++    command = "spicetify-cli -v";
++  };
++
++  meta = with lib; {
++    description = "Command-line tool to customize Spotify client";
++    homepage = "https://github.com/spicetify/spicetify-cli/";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ jonringer mdarocha ];
++    mainProgram = "spicetify-cli";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 56dda5d65909..3bb819f78b0e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25186,8 +25186,6 @@ with pkgs;
+ 
+   spice-up = callPackage ../applications/office/spice-up { };
+ 
+-  spicetify-cli = callPackage ../applications/misc/spicetify-cli { };
+-
+   spirv-cross = callPackage ../tools/graphics/spirv-cross { };
+ 
+   splat = callPackage ../applications/radio/splat { };

@@ -1,64 +1,57 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] strelka: fix build on gcc-12
-Date: Sun, 10 Dec 2023 16:41:22 +0000
-Message-ID: <273382.patch.a92211886b19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] strelka: add aarch64-linux support
+Date: Sun, 10 Dec 2023 16:41:23 +0000
+Message-ID: <273382.patch.3ce2a25e504a@nixpkgs.nixlore.dev>
 In-Reply-To: <273382@nixpkgs.nixlore.dev>
 References: <273382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273382/commits/a92211886b1987a8a70791f3f6f37e56857b104c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273382/commits/3ce2a25e504a72e727e6bdf845655344e55ee4a6
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails as:
-
-    src/c++/lib/calibration/IndelErrorModel.hh:100:33: error: 'numeric_limits' is not a member of 'std'
-      100 |     double logErrorRate = -std::numeric_limits<double>::infinity();
-          |                                 ^~~~~~~~~~~~~~
 ---
- .../applications/science/biology/strelka/default.nix | 12 +++++++++++-
- pkgs/top-level/all-packages.nix                      |  2 +-
- 2 files changed, 12 insertions(+), 2 deletions(-)
+ .../science/biology/strelka/default.nix          | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/science/biology/strelka/default.nix b/pkgs/applications/science/biology/strelka/default.nix
-index 9730601e4e7d..c66afa150c86 100644
+index c66afa150c86..ad6c0d9e5a4c 100644
 --- a/pkgs/applications/science/biology/strelka/default.nix
 +++ b/pkgs/applications/science/biology/strelka/default.nix
 @@ -1,4 +1,4 @@
--{lib, stdenv, fetchFromGitHub, cmake, zlib, python2}:
-+{lib, stdenv, fetchFromGitHub, fetchpatch, cmake, zlib, python2}:
+-{lib, stdenv, fetchFromGitHub, fetchpatch, cmake, zlib, python2}:
++{lib, stdenv, fetchFromGitHub, fetchpatch, cmake, boost, zlib, python2}:
  
  stdenv.mkDerivation rec {
    pname = "strelka";
-@@ -11,6 +11,16 @@ stdenv.mkDerivation rec {
-     sha256 = "1nykbmim1124xh22nrhrsn8xgjb3s2y7akrdapn9sl1gdych4ppf";
-   };
+@@ -21,8 +21,18 @@ stdenv.mkDerivation rec {
+     })
+   ];
  
-+  patches = [
-+    # Pull pending fix for gcc-12:
-+    #   https://github.com/Illumina/strelka/pull/204
-+    (fetchpatch {
-+      name = "limits.patch";
-+      url = "https://github.com/Illumina/strelka/commit/98272cd345c6e4c672e6a5b7721204fcac0502d6.patch";
-+      hash = "sha256-psBiuN32nvwZ+QX51JQjIdRhEE3k7PfwbkD10ckqvZk=";
-+    })
-+  ];
++  postPatch = ''
++    substituteInPlace src/cmake/boost.cmake \
++      --replace "1.58.0" "${boost.version}" \
++      --replace "Boost_USE_STATIC_LIBS ON" "Boost_USE_STATIC_LIBS OFF"
++  '';
 +
    nativeBuildInputs = [ cmake ];
-   buildInputs = [ zlib python2 ];
+-  buildInputs = [ zlib python2 ];
++  buildInputs = [ boost zlib python2 ];
++
++  cmakeFlags = [
++    "-DCMAKE_CXX_STANDARD=14"
++  ];
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e59de08224d3..46a5f0339005 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39131,7 +39131,7 @@ with pkgs;
+   env.NIX_CFLAGS_COMPILE = toString [
+     "-Wno-error=maybe-uninitialized"
+@@ -47,7 +57,7 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3;
+     homepage = "https://github.com/Illumina/strelka";
+     maintainers = with maintainers; [ jbedo ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = platforms.linux;
+   };
  
-   star = callPackage ../applications/science/biology/star { };
- 
--  strelka = callPackage ../applications/science/biology/strelka { stdenv = gcc10StdenvCompat; };
-+  strelka = callPackage ../applications/science/biology/strelka { };
- 
-   inherit (callPackages ../applications/science/biology/sumatools {})
-       sumalibs
+ }

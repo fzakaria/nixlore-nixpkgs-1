@@ -1,190 +1,51 @@
-From: "Tom Burdick" <thomas.burdick@intel.com>
+From: "juliosueiras" <juliosueiras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] signalhound-spike: init at version 3.9.0
-Date: Sun, 10 Dec 2023 01:06:58 +0000
-Message-ID: <273240.patch.360544f587c7@nixpkgs.nixlore.dev>
-In-Reply-To: <273240@nixpkgs.nixlore.dev>
-References: <273240@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] sysbox: init at 0.6.2
+Date: Sun, 10 Dec 2023 01:07:31 +0000
+Message-ID: <273241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273240/commits/360544f587c74385c88e784465d98cd920f15139
-X-GitHub-Login: teburd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273241
+X-GitHub-Login: juliosueiras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds signalhound spike, a usb and software based spectrum analysis
-suite.
----
- .../electronics/signalhound-spike/default.nix | 149 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 2 files changed, 151 insertions(+)
- create mode 100644 pkgs/applications/science/electronics/signalhound-spike/default.nix
+## Description of changes
 
-diff --git a/pkgs/applications/science/electronics/signalhound-spike/default.nix b/pkgs/applications/science/electronics/signalhound-spike/default.nix
-new file mode 100644
-index 000000000000..5cb39e46dde9
---- /dev/null
-+++ b/pkgs/applications/science/electronics/signalhound-spike/default.nix
-@@ -0,0 +1,149 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchFromGitHub
-+, unzip
-+, autoPatchelfHook
-+, fontconfig
-+, freetype
-+, udev
-+, libICE
-+, libSM
-+, libX11
-+, libXcursor
-+, libXext
-+, libXi
-+, libXfixes
-+, libXrandr
-+, libXrender
-+, libxcb
-+, xcbutilrenderutil
-+, xcbutilimage
-+, xcbutilkeysyms
-+, xcbutilwm
-+, libxkbcommon
-+, libGL
-+, libusb
-+, libpulseaudio
-+, libpng
-+, harfbuzz
-+, zlib
-+, icu60
-+, double-conversion
-+, glib
-+, makeWrapper
-+}:
-+
-+let
-+double-conversion1 = double-conversion.overrideAttrs (old: rec {
-+  version = "2.0.4";
-+  src = fetchFromGitHub {
-+    owner = "google";
-+    repo = "double-conversion";
-+    rev = "${version}";
-+    hash = "sha256-EHgFvHNF16GphJO1tWLir26cLe1srSo4vZULd1oHX/I=";
-+  };
-+});
-+in stdenv.mkDerivation rec {
-+  pname = "signalhound-spike";
-+  version = "3.9.0";
-+
-+  src = fetchurl {
-+    url = "https://signalhound.com/sigdownloads/Spike/Spike(Ubuntu22.04x64)_${(lib.replaceStrings ["."] ["_"] version)}.zip";
-+    hash = "sha256-mEZbRU+81odHJ4X1a1t7LRSWcpfkPGCCBqiVI4ZtEXM=";
-+  };
-+
-+  nativeBuildInputs = [ unzip makeWrapper ];
-+  buildInputs = [ double-conversion1 ];
-+
-+  rpath = lib.makeLibraryPath [
-+    fontconfig
-+    freetype
-+    libICE
-+    libSM
-+    udev
-+    libX11
-+    libXcursor
-+    libXext
-+    libXfixes
-+    libXrandr
-+    libXrender
-+    libXi
-+    libxcb
-+    xcbutilrenderutil
-+    xcbutilimage
-+    xcbutilkeysyms
-+    xcbutilwm
-+    libxkbcommon
-+    libGL
-+    libusb
-+    libpulseaudio
-+    libpng
-+    harfbuzz
-+    zlib
-+    icu60
-+    double-conversion1
-+    glib
-+  ]
-+  + ":${stdenv.cc.cc.lib}/lib64";
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    mkdir -p $out/lib
-+    mkdir -p $out/plugins
-+    mkdir -p $out/share/applications
-+    mkdir -p $out/share/icons
-+    mkdir -p $out/lib/udev/rules.d
-+    mv bin/* $out/bin/.
-+    mv lib/* $out/lib/.
-+    ln -s $out/lib/libbb_api.so.5.0.6 $out/lib/libbb_api.so.5
-+    ln -s $out/lib/libsm_api.so.2.3.3 $out/lib/libsm_api.so.2
-+    ln -s $out/lib/libsp_api.so.1.0.0 $out/lib/libsp_api.so.1
-+    ln -s $out/lib/libQt5PrintSupport.so.5.9.5 $out/lib/libQt5PrintSupport.so.5
-+    ln -s $out/lib/libQt5Core.so.5.9.5 $out/lib/libQt5Core.so.5
-+    ln -s $out/lib/libQt5DBus.so.5.9.5 $out/lib/libQt5DBus.so.5
-+    ln -s $out/lib/libQt5Gui.so.5.9.5 $out/lib/libQt5Gui.so.5
-+    ln -s $out/lib/libQt5Widgets.so.5.9.5 $out/lib/libQt5Widgets.so.5
-+    ln -s $out/lib/libQt5OpenGL.so.5.9.5 $out/lib/libQt5OpenGL.so.5
-+    ln -s $out/lib/libQt5Multimedia.so.5.9.5 $out/lib/libQt5Multimedia.so.5
-+    ln -s $out/lib/libQt5Network.so.5.9.5 $out/lib/libQt5Network.so.5
-+    ln -s $out/lib/libQt5XcbQpa.so.5.9.5 $out/lib/libQt5XcbQpa.so.5
-+    mv plugins/* $out/plugins/.
-+    mv manuals $out/.
-+    mv com.signalhound.spike.desktop $out/share/applications/.
-+    mv assets/com.signalhound.spike.png $out/share/icons/.
-+    mv sh.rules $out/lib/udev/rules.d/99-signalhound.rules
-+    chmod 755 $out/bin/Spike
-+    mv $out/bin/Spike $out/bin/Spike.bin
-+    makeWrapper $out/bin/Spike.bin $out/bin/Spike \
-+      --set QT_DEBUG_PLUGINS 1 \
-+      --set QT_PLUGIN_PATH $out/plugins
-+  '';
-+
-+  postFixup = ''
-+    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$out/bin/Spike.bin" \
-+      --set-rpath ${rpath}:$out/lib "$out/bin/Spike.bin"
-+
-+    for file in $(find $out/lib -maxdepth 1 -type f -and -name \*.so\*); do
-+      patchelf --set-rpath ${rpath}:$out/lib $file
-+    done
-+
-+    for file in $(find $out/plugins -maxdepth 2 -type f -and -name \*.so\*); do
-+      patchelf --set-rpath ${rpath}:$out/lib $file
-+    done
-+  '';
-+
-+  meta = with lib; {
-+    description = "SignalHounds Real-time Spectrum Analyzer and Visualization Tool";
-+    longDescription = ''
-+      Spike is a real-time spectrum analyzer and visualization tool for SignalHound USB Analyzers
-+      and signal generators.
-+    '';
-+    homepage = "https://signalhound.com/spike/";
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    license = licenses.unfree;
-+    maintainers = [ maintainers.teburd ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bce80d5ea35b..375a43c33bc8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35285,6 +35285,8 @@ with pkgs;
- 
-   sic-image-cli = callPackage ../tools/graphics/sic-image-cli { };
- 
-+  signalhound-spike = callPackage ../applications/science/electronics/signalhound-spike { };
-+
-   simple-scan = gnome.simple-scan;
- 
-   sioyek = libsForQt5.callPackage ../applications/misc/sioyek { };
+Add [sysbox](https://github.com/nestybox/sysbox) package and module
+
+Fixes #271901
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273241
+base-commit: 5d79d9dc6f7e4ea81ded05c509e360e2d649397a

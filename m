@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa drivers problem and GLIBC version not found (wrong version)
-Date: Fri, 08 Dec 2023 17:17:19 +0000
-Message-ID: <263940.c1847550569@nixpkgs.nixlore.dev>
-In-Reply-To: <263940@nixpkgs.nixlore.dev>
-References: <263940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Disable global cache for emscripten
+Date: Sun, 10 Dec 2023 18:53:20 +0000
+Message-ID: <263625.r1774079966@nixpkgs.nixlore.dev>
+In-Reply-To: <263625@nixpkgs.nixlore.dev>
+References: <263625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263940#issuecomment-1847550569
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263625#pullrequestreview-1774079966
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, a single nixpkgs commit only has a single glibc (version).  And stable releases never do major glibc upgrades (like `GLIBC_2.38` to something else).
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

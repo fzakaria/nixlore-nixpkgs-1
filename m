@@ -1,21 +1,39 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thanos query.replica-label should be type string
-Date: Sun, 10 Dec 2023 23:56:07 +0000
-Message-ID: <273432.c1849132827@nixpkgs.nixlore.dev>
-In-Reply-To: <273432@nixpkgs.nixlore.dev>
-References: <273432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-terminal-exec: init at unstable-2023-12-08
+Date: Sun, 10 Dec 2023 23:57:22 +0000
+Message-ID: <273386.rc1421843777@nixpkgs.nixlore.dev>
+In-Reply-To: <273386.patch.6ff039d24c4c@nixpkgs.nixlore.dev>
+References: <273386@nixpkgs.nixlore.dev> <273386.patch.6ff039d24c4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273432#issuecomment-1849132827
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273386#discussion_r1421843777
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jpds Hello, thanks for reporting this issue!
+> diff --git a/pkgs/by-name/xd/xdg-terminal-exec/package.nix b/pkgs/by-name/xd/xdg-terminal-exec/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    hash = "sha256-QIPdF+/dMUEVcz5j9o+wQ4dnw2yWwz7slnLdMNETkGs=";
+> +  };
+> +
+> +  dontBuild = true;
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp xdg-terminal-exec $out/bin
+> +  '';
 
-Indeed, it looks like I made a mistake when I updated the Thanos nixos module last time: https://github.com/NixOS/nixpkgs/pull/260089 (commit https://github.com/NixOS/nixpkgs/commit/9abb2a211672132f9f8f591f9f44cab81998a88c)
+https://nixos.org/manual/nixpkgs/unstable/#sec-stdenv-phases
+> When overriding a phase, for example `installPhase`, it is important to start with `runHook preInstall` and end it with `runHook postInstall`, otherwise `preInstall` and `postInstall` will not be run. Even if you don’t use them directly, it is good practice to do so anyways for downstream users who would want to add a `postInstall` by overriding your derivation.
 
-There have been a lot of deprecations in the Thanos cli since the last module update, and I was wrong about the `query.replica-label` argument. It shouldn't have been changed.
+```suggestion
+  installPhase = ''
+    runHook preInstall
 
-Sorry about that, I'll fix it as soon as I can!
+    mkdir -p $out/bin
+    cp xdg-terminal-exec $out/bin
+
+    runHook postInstall
+  '';
+```

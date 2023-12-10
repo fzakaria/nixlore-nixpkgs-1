@@ -1,19 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: Added update script
-Date: Sun, 10 Dec 2023 10:28:11 +0000
-Message-ID: <272645.r1774007189@nixpkgs.nixlore.dev>
-In-Reply-To: <272645@nixpkgs.nixlore.dev>
-References: <272645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add niceness options to restic
+Date: Sun, 10 Dec 2023 10:42:18 +0000
+Message-ID: <272610.c1848925881@nixpkgs.nixlore.dev>
+In-Reply-To: <272610@nixpkgs.nixlore.dev>
+References: <272610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272645#pullrequestreview-1774007189
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272610#issuecomment-1848925881
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Maybe it's just easiest to replicate what the nix-daemon service does, see here:
 
-Good to be merged when ofborg evaluation is finished.
+https://github.com/NixOS/nixpkgs/blob/nixos-23.11/nixos/modules/services/system/nix-daemon.nix#L72-L136
+and
+https://github.com/NixOS/nixpkgs/blob/nixos-23.11/nixos/modules/services/system/nix-daemon.nix#L197-L199
 
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+Also be aware, that they dropped the Nice option over there for some reason. 
+https://github.com/NixOS/nixpkgs/blob/nixos-23.11/nixos/doc/manual/release-notes/rl-2111.section.md?plain=1#L416

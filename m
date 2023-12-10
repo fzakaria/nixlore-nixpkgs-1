@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sylvain Fankhauser" <sephi@fhtagn.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.wagtail: 5.1.3 -> 5.2.2
-Date: Sun, 10 Dec 2023 14:29:58 +0000
-Message-ID: <273359.patch.5b434a46c30b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.django-modelcluster: 6.0 -> 6.1
+Date: Sun, 10 Dec 2023 14:29:59 +0000
+Message-ID: <273359.patch.17eed1482803@nixpkgs.nixlore.dev>
 In-Reply-To: <273359@nixpkgs.nixlore.dev>
 References: <273359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273359/commits/5b434a46c30b27e3856043ee0d025ea7627f5686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273359/commits/17eed148280397aee0bec181bf14220fc39fb8f3
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wagtail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/django-modelcluster/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
-index 8fe5ba39ed51..f2f924b5c124 100644
---- a/pkgs/development/python-modules/wagtail/default.nix
-+++ b/pkgs/development/python-modules/wagtail/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/django-modelcluster/default.nix b/pkgs/development/python-modules/django-modelcluster/default.nix
+index 5ad43dfc9b1f..7c3e77b32460 100644
+--- a/pkgs/development/python-modules/django-modelcluster/default.nix
++++ b/pkgs/development/python-modules/django-modelcluster/default.nix
+@@ -17,16 +17,16 @@
  
  buildPythonPackage rec {
-   pname = "wagtail";
--  version = "5.1.3";
-+  version = "5.2.2";
+   pname = "django-modelcluster";
+-  version = "6.0";
++  version = "6.1";
    format = "setuptools";
  
-   disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.5";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-RfrHlOTCDH51sBgGnX+XYfJfqjYZ7zDfJAE8okq/mnQ=";
-+    hash = "sha256-SOTCm3Kw5T60ejF41rDyxpmqKE0/Oiq/0vBPV49EtVo=";
+   src = fetchFromGitHub {
+     owner = "wagtail";
+-    repo = "modelcluster";
++    repo = "django-modelcluster";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-p6hvOkPWRVJYLHvwyn9nS05wblikRFmlSYZuLiCcuqc=";
++    hash = "sha256-fNGD2aU668VQ8YHcaFjtjiW/gYJgSx7arDAyUKpFYRE=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [

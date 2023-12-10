@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix imports check
-Date: Sun, 10 Dec 2023 18:13:09 +0000
-Message-ID: <273345.merged.1702231989@nixpkgs.nixlore.dev>
-In-Reply-To: <273345@nixpkgs.nixlore.dev>
-References: <273345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainer-list: make `github`, `githubId` mandatory fields
+Date: Sun, 10 Dec 2023 18:16:14 +0000
+Message-ID: <273220.c1849039957@nixpkgs.nixlore.dev>
+In-Reply-To: <273220@nixpkgs.nixlore.dev>
+References: <273220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273345
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#issuecomment-1849039957
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aeb42e23832e6aa72be7222625968762253d8cf5.
+> nothing out there has the scale for nixpkgs
+
+(including GitHub)

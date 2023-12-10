@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.39.2 -> 2.40.0
-Date: Sun, 10 Dec 2023 21:30:31 +0000
-Message-ID: <272713.c1849090971@nixpkgs.nixlore.dev>
-In-Reply-To: <272713@nixpkgs.nixlore.dev>
-References: <272713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensubdiv: use cuda_nvcc only if cudaSupport
+Date: Sun, 10 Dec 2023 21:48:52 +0000
+Message-ID: <272964.r1774103104@nixpkgs.nixlore.dev>
+In-Reply-To: <272964@nixpkgs.nixlore.dev>
+References: <272964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272713#issuecomment-1849090971
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272964#pullrequestreview-1774103104
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we might want to revert this depending on how long it takes to write a home-manager fix.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

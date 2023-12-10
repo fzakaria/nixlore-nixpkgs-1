@@ -1,27 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "olegrok" <olegrok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mpvScripts.buildLua: Strip `mpv-` from `pname` when inferring `scriptName`
-Date: Sun, 10 Dec 2023 02:12:26 +0000
-Message-ID: <270916.rc1421671884@nixpkgs.nixlore.dev>
-In-Reply-To: <270916.rc1421671782@nixpkgs.nixlore.dev>
-References: <270916@nixpkgs.nixlore.dev> <270916.rc1421671782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbacktrace: disable tests on musl
+Date: Sun, 10 Dec 2023 09:14:56 +0000
+Message-ID: <270774.c1848904580@nixpkgs.nixlore.dev>
+In-Reply-To: <270774@nixpkgs.nixlore.dev>
+References: <270774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270916#discussion_r1421671884
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270774#issuecomment-1848904580
+X-GitHub-Login: olegrok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/scripts/buildLua.nix b/pkgs/applications/video/mpv/scripts/buildLua.nix
-> @@ -21,11 +21,17 @@ lib.makeOverridable (
-> [...]
->    , ... }@args:
->    let
-> +    strippedName = with builtins;
-> +      let groups = match "mpv[-_](.*)" pname; in
-> +      if groups != null
-> +      then head groups
-> +      else pname
-> +    ;
+@emilytrau
 
-https://noogle.dev/ is great
+I checked. Seems your patch fixes my build

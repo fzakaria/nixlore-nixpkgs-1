@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libproxy: 0.4.18 -> 0.5.3
-Date: Sun, 10 Dec 2023 19:52:16 +0000
-Message-ID: <272353.rc1421806658@nixpkgs.nixlore.dev>
-In-Reply-To: <272353.rc1416960384@nixpkgs.nixlore.dev>
-References: <272353@nixpkgs.nixlore.dev> <272353.rc1416960384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-23.11] Electron updates
+Date: Sun, 10 Dec 2023 21:49:57 +0000
+Message-ID: <272543.merged.1702244997@nixpkgs.nixlore.dev>
+In-Reply-To: <272543@nixpkgs.nixlore.dev>
+References: <272543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272353#discussion_r1421806658
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272543
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libproxy/default.nix b/pkgs/development/libraries/libproxy/default.nix
-> @@ -1,82 +1,77 @@
-> [...]
-> -  cmakeFlags = [
-> -    "-DWITH_PYTHON2=OFF"
-> -    "-DPYTHON3_SITEPKG_DIR=${placeholder "py3"}/${python3.sitePackages}"
-> -  ] ++ lib.optional (enableJavaScript && !stdenv.hostPlatform.isDarwin) "-DWITH_MOZJS=ON";
-> -
-> -  postFixup = lib.optionalString stdenv.isLinux ''
-> -    # config_gnome3 uses the helper to find GNOME proxy settings
-> -    wrapProgram $out/libexec/pxgsettings --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
-
-I have no experience with C/C++, so that would need to be done by someone else.
+Merged into release-23.11 as e0e48f7601dccfe17e75528004b303bc1218411d.

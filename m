@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "accelbread" <accelbread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311.pkgs.python-matter-server: 4.0.1 -> 4.0.2
-Date: Sun, 10 Dec 2023 17:50:19 +0000
-Message-ID: <266143.closed.1702230619@nixpkgs.nixlore.dev>
-In-Reply-To: <266143@nixpkgs.nixlore.dev>
-References: <266143@nixpkgs.nixlore.dev>
+Subject: Re: File set library tracking issue and feature requests
+Date: Sun, 10 Dec 2023 21:31:57 +0000
+Message-ID: <266356.c1849091386@nixpkgs.nixlore.dev>
+In-Reply-To: <266356@nixpkgs.nixlore.dev>
+References: <266356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266143
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266356#issuecomment-1849091386
+X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Perhaps it would make sense to not fall back to `builtins.readDir`, since all supported Nix verisons have `builtins.readFileType`? If the error was something like "builtins does not have attribute readFileType", it would be easy to tell that one is using an old Nix.

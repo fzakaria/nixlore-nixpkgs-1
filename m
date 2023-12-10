@@ -1,143 +1,48 @@
-From: "K900" <me@0upti.me>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_appstream:_0.15.5_=E2=86=92_1.0.1?=
-Date: Sun, 10 Dec 2023 08:24:22 +0000
-Message-ID: <273297.patch.0426692aa280@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnome.gnome-software: Backport AppStream 1.0 build fix
+Date: Sun, 10 Dec 2023 08:24:23 +0000
+Message-ID: <273297.patch.fbdd55d995bd@nixpkgs.nixlore.dev>
 In-Reply-To: <273297@nixpkgs.nixlore.dev>
 References: <273297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273297/commits/0426692aa2803d3bf865144cf71fc4fa65a48229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273297/commits/fbdd55d995bd578895839048752e01252718f095
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ximion/appstream/compare/v0.15.5...v1.0.1
-
-Co-authored-by: Bobby Rong <rjl931189261@126.com>
 ---
- .../libraries/appstream/default.nix           | 10 ++++++--
- .../libraries/appstream/fix-paths.patch       | 25 ++++---------------
- pkgs/development/libraries/appstream/qt.nix   | 13 +++++++---
- 3 files changed, 22 insertions(+), 26 deletions(-)
+ pkgs/desktops/gnome/core/gnome-software/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/development/libraries/appstream/default.nix b/pkgs/development/libraries/appstream/default.nix
-index 78ca9cfddbad..c5fb2036d324 100644
---- a/pkgs/development/libraries/appstream/default.nix
-+++ b/pkgs/development/libraries/appstream/default.nix
-@@ -23,12 +23,14 @@
- , gperf
- , vala
- , curl
-+, systemd
- , nixosTests
-+, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "appstream";
--  version = "0.15.5";
-+  version = "1.0.1";
- 
-   outputs = [ "out" "dev" "installedTests" ];
- 
-@@ -36,7 +38,7 @@ stdenv.mkDerivation rec {
-     owner = "ximion";
-     repo = "appstream";
-     rev = "v${version}";
--    sha256 = "sha256-KVZCtu1w5FMgXZMiSW55rbrI6W/A9zWWKKvACtk/jjk=";
-+    sha256 = "sha256-ULqRHepWVuAluXsXJUoqxqJfrN168MGlwdVkoLLwSN0=";
-   };
- 
-   patches = [
-@@ -82,6 +84,8 @@ stdenv.mkDerivation rec {
-     libxmlb
-     libyaml
-     curl
-+  ] ++ lib.optionals withSystemd [
-+    systemd
-   ];
- 
-   mesonFlags = [
-@@ -89,6 +93,8 @@ stdenv.mkDerivation rec {
-     "-Ddocs=false"
-     "-Dvapi=true"
-     "-Dinstalled_test_prefix=${placeholder "installedTests"}"
-+  ] ++ lib.optionals (!withSystemd) [
-+    "-Dsystemd=false"
-   ];
- 
-   passthru = {
-diff --git a/pkgs/development/libraries/appstream/fix-paths.patch b/pkgs/development/libraries/appstream/fix-paths.patch
-index 2f1249daef41..8ad11abecada 100644
---- a/pkgs/development/libraries/appstream/fix-paths.patch
-+++ b/pkgs/development/libraries/appstream/fix-paths.patch
-@@ -1,28 +1,13 @@
--diff --git a/data/meson.build b/data/meson.build
--index 53f31cb4..90f40e77 100644
----- a/data/meson.build
--+++ b/data/meson.build
--@@ -68,7 +68,7 @@ test('as-validate_metainfo.cli',
-- )
-- 
-- install_data('appstream.conf',
---             install_dir: get_option('sysconfdir'))
--+             install_dir: get_option('prefix') / 'etc')
-- 
-- if get_option('compose')
--     ascompose_metainfo = 'org.freedesktop.appstream.compose.metainfo.xml'
- diff --git a/meson.build b/meson.build
--index 2efe86b7..9dc79e28 100644
-+index 5e7f57d5..3fe89e8c 100644
- --- a/meson.build
- +++ b/meson.build
--@@ -107,12 +107,12 @@ if get_option ('gir')
--     dependency('gobject-introspection-1.0', version: '>=1.56')
-- endif
-- 
---stemmer_inc_dirs = include_directories(['/usr/include'])
--+stemmer_inc_dirs = include_directories(['@libstemmer_includedir@'])
-+@@ -171,10 +171,10 @@ endif
-+ stemmer_inc_dirs = include_directories()
-  if get_option('stemming')
-      stemmer_lib = cc.find_library('stemmer', required: true)
-+-    stemmer_inc_dirs = include_directories(['/usr/include'])
-++    stemmer_inc_dirs = include_directories(['@libstemmer_includedir@'])
-      if not cc.has_header('libstemmer.h')
-          if cc.has_header('libstemmer/libstemmer.h')
- -            stemmer_inc_dirs = include_directories('/usr/include/libstemmer')
-diff --git a/pkgs/development/libraries/appstream/qt.nix b/pkgs/development/libraries/appstream/qt.nix
-index bcc24376ff3e..492037d721ed 100644
---- a/pkgs/development/libraries/appstream/qt.nix
-+++ b/pkgs/development/libraries/appstream/qt.nix
-@@ -1,8 +1,11 @@
--{ mkDerivation, appstream, qtbase, qttools, nixosTests }:
-+{ lib, stdenv, appstream, qtbase, qttools, nixosTests }:
- 
- # TODO: look into using the libraries from the regular appstream derivation as we keep duplicates here
- 
--mkDerivation {
-+let
-+  qtSuffix = lib.optionalString (lib.versions.major qtbase.version == "5") "5";
-+in
-+stdenv.mkDerivation {
-   pname = "appstream-qt";
-   inherit (appstream) version src;
- 
-@@ -12,12 +15,14 @@ mkDerivation {
- 
-   nativeBuildInputs = appstream.nativeBuildInputs ++ [ qttools ];
- 
--  mesonFlags = appstream.mesonFlags ++ [ "-Dqt=true" ];
-+  mesonFlags = appstream.mesonFlags ++ [ "-Dqt${qtSuffix}=true" ];
- 
-   patches = appstream.patches;
- 
-+  dontWrapQtApps = true;
+diff --git a/pkgs/desktops/gnome/core/gnome-software/default.nix b/pkgs/desktops/gnome/core/gnome-software/default.nix
+index ac3e7c498137..f9994a0a7dbf 100644
+--- a/pkgs/desktops/gnome/core/gnome-software/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-software/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch
+ , substituteAll
+ , pkg-config
+ , meson
+@@ -57,6 +58,17 @@ stdenv.mkDerivation rec {
+       src = ./fix-paths.patch;
+       inherit isocodes;
+     })
 +
-   postFixup = ''
--    sed -i "$dev/lib/cmake/AppStreamQt/AppStreamQtConfig.cmake" \
-+    sed -i "$dev/lib/cmake/AppStreamQt${qtSuffix}/AppStreamQt${qtSuffix}Config.cmake" \
-       -e "/INTERFACE_INCLUDE_DIRECTORIES/ s@\''${PACKAGE_PREFIX_DIR}@$dev@"
-   '';
++    # Add support for AppStream 1.0.
++    # https://gitlab.gnome.org/GNOME/gnome-software/-/issues/2393
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gnome-software/-/commit/0655f358ed0e8455e12d9634f60bc4dbaee434e3.patch";
++      hash = "sha256-8IXXUfNeha5yRlRLuxQV8whwQmyNw7Aoi/r5NNFS/zA=";
++    })
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gnome-software/-/commit/e431ab003f3fabf616b6eb7dc93f8967bc9473e5.patch";
++      hash = "sha256-Y5GcC1XMbb9Bl2/VKFnrV1B/ipLKxY4guse25LhxhKM=";
++    })
+   ];
  
+   nativeBuildInputs = [

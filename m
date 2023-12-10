@@ -2,11 +2,11 @@ From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainer-list: make `github`, `githubId` mandatory fields
 Date: Sun, 10 Dec 2023 12:51:06 +0000
-Message-ID: <273220.c1848956730@nixpkgs.nixlore.dev>
+Message-ID: <273220.c1848956731@nixpkgs.nixlore.dev>
 In-Reply-To: <273220@nixpkgs.nixlore.dev>
 References: <273220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#issuecomment-1848956730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#issuecomment-1848956731
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,30 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambu-studio: 01.08.00.62 -> 01.08.01.57
-Date: Sun, 10 Dec 2023 13:44:27 +0000
-Message-ID: <273350.c1848969734@nixpkgs.nixlore.dev>
-In-Reply-To: <273350@nixpkgs.nixlore.dev>
-References: <273350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pymc: 5.10.0 -> 5.10.1, python311Packages.pytensor: 2.18.1 -> 2.18.2
+Date: Sun, 10 Dec 2023 13:44:38 +0000
+Message-ID: <273331.c1848969784@nixpkgs.nixlore.dev>
+In-Reply-To: <273331@nixpkgs.nixlore.dev>
+References: <273331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273350#issuecomment-1848969734
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273331#issuecomment-1848969784
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filament edit crash is gone and it does build.
+Result of `nixpkgs-review pr 273331` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- python310Packages.bambi
+- python310Packages.bambi.dist
+- python310Packages.pymc
+- python310Packages.pymc.dist
+- python310Packages.pytensor
+- python310Packages.pytensor.dist
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist

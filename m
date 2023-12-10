@@ -1,28 +1,23 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: devendor bundled git
-Date: Sun, 10 Dec 2023 21:08:45 +0000
-Message-ID: <273098.rc1421816771@nixpkgs.nixlore.dev>
-In-Reply-To: <273098.rc1421597992@nixpkgs.nixlore.dev>
-References: <273098@nixpkgs.nixlore.dev> <273098.rc1421597992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-gammarelay-rs: init at 0.3.2
+Date: Sun, 10 Dec 2023 21:09:16 +0000
+Message-ID: <273383.r1774095899@nixpkgs.nixlore.dev>
+In-Reply-To: <273383@nixpkgs.nixlore.dev>
+References: <273383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273098#discussion_r1421816771
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273383#pullrequestreview-1774095899
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
-> @@ -103,9 +106,11 @@ let
->        comment = "Graphical Git client from Axosoft";
->      }) ];
->  
-> -    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook ];
-> +    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook cacert ];
->      buildInputs = [ gtk3 gnome.adwaita-icon-theme ];
->  
-> +    env.GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+Changes requested.
 
-I thought It could be reproduced with public repository, either way. Cloning via gitkraken worked for me, without the need to set ssl CA cert.
+(Hardware not strong enough to run `nixpkgs-review`)
 
-So, unless we can reproduce the issue, there is no need to do anything
+Builds on aarch64-linux, `--help` output works. My Wayland compositor of choice doesn't implement the interface this needs though,  so I can't test functionality. :slightly_frowning_face:
+```
+↪ /nix/store/r0082i0c85p965f4mxl7gb2iw2pqnbsw-wl-gammarelay-rs-0.3.2/bin/wl-gammarelay-rs
+Error: global with interface "zwlr_gamma_control_manager_v1" not found
+```

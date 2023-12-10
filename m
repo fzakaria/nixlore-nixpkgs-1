@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utf8cpp: 3.2.5 -> 4.0.3
-Date: Sun, 10 Dec 2023 16:37:50 +0000
-Message-ID: <272856.r1774063484@nixpkgs.nixlore.dev>
-In-Reply-To: <272856@nixpkgs.nixlore.dev>
-References: <272856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/btrbk: Add required stream_compress packages
+Date: Sun, 10 Dec 2023 16:38:34 +0000
+Message-ID: <272646.rc1421780774@nixpkgs.nixlore.dev>
+In-Reply-To: <272646.rc1420437488@nixpkgs.nixlore.dev>
+References: <272646@nixpkgs.nixlore.dev> <272646.rc1420437488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272856#pullrequestreview-1774063484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272646#discussion_r1421780774
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/backup/btrbk.nix b/nixos/modules/services/backup/btrbk.nix
+> @@ -84,6 +87,18 @@ let
+> [...]
+> +    bzip2 = pkgs.bzip2;
+> +    pbzip2 = pkgs.pbzip2;
+> +    bzip3 = pkgs.bzip3;
+> +    xz = pkgs.xz;
+> +    lzo = pkgs.lzo;
+> +    lz4 = pkgs.lz4;
+> +    zstd = pkgs.zstd;
+> +  };
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Nice, then we can ignore my comment.

@@ -1,19 +1,15 @@
-From: "permahorse" <permahorse@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] houdini: 19.5.569 -> 20.0.506
-Date: Sun, 10 Dec 2023 01:27:47 +0000
-Message-ID: <273242.c1848816997@nixpkgs.nixlore.dev>
-In-Reply-To: <273242@nixpkgs.nixlore.dev>
-References: <273242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snowflake: 2.7.0 -> 2.8.0
+Date: Sun, 10 Dec 2023 01:32:15 +0000
+Message-ID: <273056.merged.1702171935@nixpkgs.nixlore.dev>
+In-Reply-To: <273056@nixpkgs.nixlore.dev>
+References: <273056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273242#issuecomment-1848816997
-X-GitHub-Login: permahorse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273056
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273242` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- houdini
+Merged into master as b4b49b84c9814873459e99eb76a821018188153e.

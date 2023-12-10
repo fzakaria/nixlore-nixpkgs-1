@@ -1,23 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainer-list: make `github`, `githubId` mandatory fields
-Date: Sun, 10 Dec 2023 18:20:26 +0000
-Message-ID: <273220.c1849041078@nixpkgs.nixlore.dev>
+Date: Sun, 10 Dec 2023 18:27:37 +0000
+Message-ID: <273220.c1849043119@nixpkgs.nixlore.dev>
 In-Reply-To: <273220@nixpkgs.nixlore.dev>
 References: <273220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#issuecomment-1849041078
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#issuecomment-1849043119
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I contributed to different projects on Github, but none of them required to link the account in the way that this PR would require.
+> In the meanwhile, nothing stops you from creating a totally pseudonymous github account, add this account to `maintainer-list.nix` and be done with it. The goal here is not to exclude anybody but to create tools and automations to keep the high expectancy of what the maintainer role should be. In my honest opinion, and given what I just said about the possibility you have to contribute under a pseudonyme (you would not be the first un the community to have a throwable github account for your nixpkgs contributions), it is clearly more valuable for the community to have automations around security and packages update work than allowing people to leave the `github` field empty on the `maintainer-list.nix` file when all that information is already findable on the git repository.
 
-Contribution is not maintaining though, which is an important distinction. Many projects do not also have the scale and scope of nixpkgs, so while we can learn from them they likely don't match the policies we must implement.
+Regarding "already findable": I wanted to avoid having to lecture about this again, but if Europeans should be able to participate, we should honour the GDPR, which enforces a concept called "purpose limitation". Just because you found a way to obtain some piece of information on a person does not mean it may be used for arbitrary purposes.
 
-One project that is coming to mind here is the Linux kernel. As spelled out in their maintainer documentation, a maintainer must subscribe to the appropriate mailing lists, must use an email that is for an individual, and must be active. https://docs.kernel.org/maintainer/feature-and-driver-maintainers.html An equivalent here would be if you wanted to be a kernel maintainer, but insisted on only providing a mailing address. Likely they would not allow you to maintain part of the kernel.
-
-I'd argue this PR codifies what is already expected in practice, not fundamentally changes the expectations. If we must have an RFC to do this, the I would argue it should provide a much higher level of responsibility similar to what the kernel document linked above has. This should require *maintainers* to provide a minimum amount of information and registration with the platform where nixpkgs is hosted.
-
-GitHub's reliability issues and practices are unfortunately beside the point here. I will decry centralization and proprietary platforms every day, but the fact is this is a project that by its nature is centralized. Git itself is decentralized, but for this project the changes must all flow through a single platform. Until someone actually puts in the effort to support a second or alternative platform, we are stuck with GitHub.
+But if I understand you correctly, you would be fine with throwaway Github accounts being used in the maintainer record. If we can all agree on this, a workable solution might be to have a `/dev/null` Github maintainer entry instead, which tells Ofborg not to ping. This reduces the strain on Github which would not have to process all the pings no one reads anyway, and everyone is happy. I actually suggested something like this earlier this day: https://github.com/NixOS/nixpkgs/pull/273146#issuecomment-1848955509. If we do so, I think it's important to clearly document this feature so no one would accidently think it's mandatory to add a real Github account.

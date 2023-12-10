@@ -1,52 +1,63 @@
-From: "ipetkov" <ipetkov@users.noreply.github.com>
+From: "Ivan Petkov" <ivanppetkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/ups: fix shutting down the UPS from primary monitors
-Date: Sun, 10 Dec 2023 19:36:53 +0000
-Message-ID: <273397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nut: patch nutshutdown to set a default for NUT_CONFPATH
+Date: Sun, 10 Dec 2023 19:36:54 +0000
+Message-ID: <273397.patch.4a219c8aebf8@nixpkgs.nixlore.dev>
+In-Reply-To: <273397@nixpkgs.nixlore.dev>
+References: <273397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273397/commits/4a219c8aebf8275118981db856355f88aaa84bca
 X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The way we build the package results in the binaries being hardcoded to
+look for $out/etc/ups.conf instead of /etc/nut/ups.conf (where the
+module places the file). This results in `upsdrvctl` failing to dispatch
+shutdown commands (since it cannot find the configuration) and prevents
+a primary monitor from cutting power to the appropriate UPS.
 
-During my testing I noticed that NUT was not able to successfully issue a shutdown command to my UPS due to several issues:
-
-1. Due to the way the package is built, it results in all the binaries trying to use `$out/etc/ups.conf` as their configuration file, and not `/etc/nut/ups.conf` as the module defines. I patched the `nutshutdown` script to set a default value for `NUT_CONFPATH` to `/etc/nut` to work around this
-2. I also updated the NixOS module to install NUT's udev rules. This further allows the usbhid driver to successfully issue the shutdown command
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Note that we cannot use `--sysconfdir=/etc/nut` as a configure flag
+since that results in the install phase trying to install directly into
+/etc/nut which predictably fails in the sandbox.
 ---
+ pkgs/applications/misc/nut/default.nix                 |  7 +++++++
+ .../misc/nut/nutshutdown-conf-default.patch            | 10 ++++++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/applications/misc/nut/nutshutdown-conf-default.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273397
-base-commit: cfb8505a8fefe7a57f392f85ce9d9dbe9066a6ef
+diff --git a/pkgs/applications/misc/nut/default.nix b/pkgs/applications/misc/nut/default.nix
+index 5596fc6010ec..9436b14e5138 100644
+--- a/pkgs/applications/misc/nut/default.nix
++++ b/pkgs/applications/misc/nut/default.nix
+@@ -30,6 +30,13 @@ stdenv.mkDerivation rec {
+   };
+ 
+   patches = [
++    # This patch injects a default value for NUT_CONFPATH into the nutshutdown script
++    # since the way we build the package results in the binaries being hardcoded to check
++    # $out/etc/ups.conf instead of /etc/nut/ups.conf (where the module places the file).
++    # We also cannot use `--sysconfdir=/etc/nut` since that results in the install phase
++    # trying to install directly into /etc/nut which predictably fails
++    ./nutshutdown-conf-default.patch
++
+     (substituteAll {
+       src = ./hardcode-paths.patch;
+       avahi = "${avahi}/lib";
+diff --git a/pkgs/applications/misc/nut/nutshutdown-conf-default.patch b/pkgs/applications/misc/nut/nutshutdown-conf-default.patch
+new file mode 100644
+index 000000000000..28e5a286126d
+--- /dev/null
++++ b/pkgs/applications/misc/nut/nutshutdown-conf-default.patch
+@@ -0,0 +1,10 @@
++diff --git a/scripts/systemd/nutshutdown.in b/scripts/systemd/nutshutdown.in
++index ace2485b3..9dee869bb 100755
++--- a/scripts/systemd/nutshutdown.in
+++++ b/scripts/systemd/nutshutdown.in
++@@ -1,4 +1,5 @@
++ #!/bin/sh
+++export NUT_CONFPATH="${NUT_CONFPATH-/etc/nut}"
++ 
++ # This script requires both nut-server (drivers)
++ # and nut-client (upsmon) to be present locally

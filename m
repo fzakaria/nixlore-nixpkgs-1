@@ -1,47 +1,65 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] toil: 5.7.1 -> 5.12.0
-Date: Sun, 10 Dec 2023 04:40:48 +0000
-Message-ID: <273274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] toil: 5.7.1 -> 5.12.0
+Date: Sun, 10 Dec 2023 04:40:49 +0000
+Message-ID: <273274.patch.3921ca38bc56@nixpkgs.nixlore.dev>
+In-Reply-To: <273274@nixpkgs.nixlore.dev>
+References: <273274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273274/commits/3921ca38bc56b051a6b9295fb537961330abe24f
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/misc/toil/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273274
-base-commit: b9cb1d8d5f87cbd4c9316ca5a513d107fb6ea593
+diff --git a/pkgs/applications/science/misc/toil/default.nix b/pkgs/applications/science/misc/toil/default.nix
+index 7fc070f4f9f7..9142676fff48 100644
+--- a/pkgs/applications/science/misc/toil/default.nix
++++ b/pkgs/applications/science/misc/toil/default.nix
+@@ -6,21 +6,16 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "toil";
+-  version = "5.7.1";
++  version = "5.12.0";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "DataBiosphere";
+     repo = pname;
+     rev = "refs/tags/releases/${version}";
+-    hash = "sha256-m+XvNyzd0ly2YqKhgxezgGaCXLs3CmupJMnp5RIZqNI=";
++    hash = "sha256-cTpbQo9tPZifUO59vbnIa3XUinFJ2/5Slfe4yszglFM=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace requirements.txt \
+-      --replace "docker>=3.7.2, <6" "docker"
+-  '';
+-
+   propagatedBuildInputs = with python3.pkgs; [
+     addict
+     dill
+@@ -42,7 +37,6 @@ python3.pkgs.buildPythonApplication rec {
+     boto
+     botocore
+     flask
+-    mypy-boto3-s3
+     pytestCheckHook
+     stubserver
+   ]);
+@@ -63,6 +57,10 @@ python3.pkgs.buildPythonApplication rec {
+     "src/toil/test/src"
+     "src/toil/test/wdl"
+     "src/toil/test/utils/utilsTest.py"
++    "src/toil/test/cwl/cwlTest.py"
++    "src/toil/test/lib/test_ec2.py"
++    "src/toil/test/lib/aws/test_iam.py"
++    "src/toil/test/lib/aws/test_s3.py"
+   ];
+ 
+   disabledTests = [

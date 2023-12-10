@@ -1,83 +1,47 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zrok: use `finalAttrs` pattern
-Date: Sun, 10 Dec 2023 13:42:41 +0000
-Message-ID: <273349.patch.edfbace3a5d6@nixpkgs.nixlore.dev>
-In-Reply-To: <273349@nixpkgs.nixlore.dev>
-References: <273349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bambu-studio: 01.08.00.62 -> 01.08.01.57
+Date: Sun, 10 Dec 2023 13:43:08 +0000
+Message-ID: <273350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273349/commits/edfbace3a5d6b774268b985703bf9f6ec762e4b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273350
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/zrok/default.nix | 23 +++++++++++++++--------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/networking/zrok/default.nix b/pkgs/tools/networking/zrok/default.nix
-index b6df1036122d..74fb313d9fc7 100644
---- a/pkgs/tools/networking/zrok/default.nix
-+++ b/pkgs/tools/networking/zrok/default.nix
-@@ -1,4 +1,7 @@
--{ lib, stdenv, fetchzip }:
-+{ lib
-+, stdenv
-+, fetchzip
-+}:
- 
- let
-   inherit (stdenv.hostPlatform) system;
-@@ -10,20 +13,20 @@ let
-     armv7l-linux = "linux_armv7";
-   }.${system} or throwSystem;
- 
--  sha256 = {
-+  hash = {
-     x86_64-linux = "sha256-vAX7vx13eHyPuDe4q5b8dQD90l5bbnncMGlXnegumxM=";
-     aarch64-linux = "sha256-6x/E0uAPFOsuoJ/ePLV483M07Rqj5pkcpETOVq9RXKU=";
-     armv7l-linux = "sha256-UlpqoKfjyGLNKvSrXqqsiiq/wTlfmBmPfynDoFT/nuQ=";
-   }.${system} or throwSystem;
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "zrok";
-   version = "0.4.18";
- 
-   src = fetchzip {
--    url = "https://github.com/openziti/zrok/releases/download/v${version}/zrok_${version}_${plat}.tar.gz";
-+    url = "https://github.com/openziti/zrok/releases/download/v${finalAttrs.version}/zrok_${finalAttrs.version}_${plat}.tar.gz";
-     stripRoot = false;
--    inherit sha256;
-+    inherit hash;
-   };
- 
-   updateScript = ./update.sh;
-@@ -31,19 +34,23 @@ stdenv.mkDerivation rec {
-   installPhase = let
-     interpreter = "$(< \"$NIX_CC/nix-support/dynamic-linker\")";
-   in ''
-+    runHook preInstall
-+
-     mkdir -p $out/bin
-     cp zrok $out/bin/
-     chmod +x $out/bin/zrok
-     patchelf --set-interpreter "${interpreter}" "$out/bin/zrok"
-+
-+    runHook postInstall
-   '';
- 
-   meta = {
-     description = "Geo-scale, next-generation sharing platform built on top of OpenZiti";
-     homepage = "https://zrok.io";
-+    license = lib.licenses.asl20;
-+    mainProgram = "zrok";
-     maintainers = [ lib.maintainers.bandresen ];
-     platforms = [ "x86_64-linux" "aarch64-linux" "armv7l-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    license = lib.licenses.asl20;
-   };
--
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273350
+base-commit: b81737e304a07008f911dd9e2f65da351b921a55

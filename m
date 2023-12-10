@@ -1,29 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frankenphp: fix php extensions loading
-Date: Sun, 10 Dec 2023 18:32:04 +0000
-Message-ID: <273378.rc1421796492@nixpkgs.nixlore.dev>
-In-Reply-To: <273378.patch.6cf771c18174@nixpkgs.nixlore.dev>
-References: <273378@nixpkgs.nixlore.dev> <273378.patch.6cf771c18174@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_nixos/doc:_Add_chapter_=E2=80=9Cnecessary_syste?= =?utf-8?q?m_state=E2=80=9D?=
+Date: Sun, 10 Dec 2023 18:32:36 +0000
+Message-ID: <273384.c1849044397@nixpkgs.nixlore.dev>
+In-Reply-To: <273384@nixpkgs.nixlore.dev>
+References: <273384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273378#discussion_r1421796492
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273384#issuecomment-1849044397
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/frankenphp/package.nix b/pkgs/by-name/fr/frankenphp/package.nix
-> @@ -63,10 +64,13 @@ in buildGoModule rec {
-> [...]
-> +  '';
->  
-> -    # remove when https://github.com/dunglas/frankenphp/pull/331 is merged and released
-> -    substituteInPlace ../frankenphp.go \
-> -      --replace "darwin pkg-config: libxml-2.0 sqlite3" "darwin pkg-config: libxml-2.0"
-> +  preFixup = ''
-> +    mkdir -p $out/lib
-> +    ln -s ${phpEmbedWithZts.extraInit} $out/lib/php.ini
-
-```suggestion
-    ln -s "${phpEmbedWithZts}/lib/php.ini" "$out/lib/php.ini"
-```
+cc @lilyinstarlight as I know you have a fairly comprehensive impermanence setup (feel free to nerdsnipe someone else!)

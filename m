@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vikunja-frontend: 0.20.5 -> 0.21.0
-Date: Sun, 10 Dec 2023 17:43:18 +0000
-Message-ID: <273391.closed.1702230198@nixpkgs.nixlore.dev>
-In-Reply-To: <273391@nixpkgs.nixlore.dev>
-References: <273391@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_nixos/doc:_Add_chapter_=E2=80=9Cnecessary_syste?= =?utf-8?q?m_state=E2=80=9D?=
+Date: Sun, 10 Dec 2023 17:44:30 +0000
+Message-ID: <273384.c1849031661@nixpkgs.nixlore.dev>
+In-Reply-To: <273384@nixpkgs.nixlore.dev>
+References: <273384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273391
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273384#issuecomment-1849031661
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+And I believe `/var/lib/nixos` should also be persistent, to ensure a stable uid/gid for users/groups across reboots.

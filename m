@@ -1,41 +1,53 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.78.1 -> 2.78.3
-Date: Sun, 10 Dec 2023 10:59:42 +0000
-Message-ID: <273187.c1848930247@nixpkgs.nixlore.dev>
-In-Reply-To: <273187@nixpkgs.nixlore.dev>
-References: <273187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-docklike-plugin: init at 0.4.1
+Date: Sun, 10 Dec 2023 11:03:39 +0000
+Message-ID: <273319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273187#issuecomment-1848930247
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273319
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests fail locally for me (and also ofborg)
-```
-115/341 glib:glib+core+no-valgrind+pkg-config / glib-2.0-pkg-config                     FAIL             0.10s   exit status 1
->>> MALLOC_CHECK_=2 G_ENABLE_DIAGNOSTIC=1 G_DEBUG=gc-friendly PKG_CONFIG_PATH=/build/glib-2.78.3/build/meson-private MALLOC_PERTURB_=29 /nix/store/q1c2flcykgr4wwg5a6h450hxbk4ch589-bash-5.2-p15/bin/bash -xe -c 'pkg-config --validate glib-2.0
-test "$(pkg-config --modversion glib-2.0)" = "2.78.3"
-test "$(pkg-config --variable=prefix glib-2.0)" = "/nix/store/kc7kcg1kflyj5pb3mvmhwh4jklp6ri9b-glib-2.78.3"
-test "$(pkg-config --variable=datadir glib-2.0)" = "/nix/store/kc7kcg1kflyj5pb3mvmhwh4jklp6ri9b-glib-2.78.3/share"
-test "$(pkg-config --variable=gobject_query glib-2.0)" = "/nix/store/sbi7w21zdzsmb0hsd09fdl2lfimv1y8v-glib-2.78.3-bin/bin/gobject-query"
-test "$(pkg-config --variable=glib_mkenums glib-2.0)" = "/nix/store/sbi7w21zdzsmb0hsd09fdl2lfimv1y8v-glib-2.78.3-bin/bin/glib-mkenums"
-test "$(pkg-config --variable=glib_valgrind_suppressions glib-2.0)" = "/nix/store/kc7kcg1kflyj5pb3mvmhwh4jklp6ri9b-glib-2.78.3/share/glib-2.0/valgrind/glib.supp"'
+## Description of changes
+Adds xfce4-docklike-plugin, a modern, minimalist taskbar for Xfce. Resolves #268605
 
-285/341 glib:gio+no-valgrind+pkg-config / gio-2.0-pkg-config                            FAIL             0.10s   exit status 1
->>> MALLOC_CHECK_=2 MALLOC_PERTURB_=91 G_ENABLE_DIAGNOSTIC=1 G_DEBUG=gc-friendly PKG_CONFIG_PATH=/build/glib-2.78.3/build/meson-private /nix/store/q1c2flcykgr4wwg5a6h450hxbk4ch589-bash-5.2-p15/bin/bash -xe -c 'pkg-config --validate gio-2.0
-test "$(pkg-config --modversion gio-2.0)" = "2.78.3"
-test "$(pkg-config --variable=prefix gio-2.0)" = "/nix/store/kc7kcg1kflyj5pb3mvmhwh4jklp6ri9b-glib-2.78.3"
-test "$(pkg-config --variable=datadir gio-2.0)" = "/nix/store/kc7kcg1kflyj5pb3mvmhwh4jklp6ri9b-glib-2.78.3/share"
-test "$(pkg-config --variable=schemasdir gio-2.0)" = "/nix/store/kc7kcg1kflyj5pb3mvmhwh4jklp6ri9b-glib-2.78.3/share/glib-2.0/schemas"
-test "$(pkg-config --variable=giomoduledir gio-2.0)" = "/nix/store/kc7kcg1kflyj5pb3mvmhwh4jklp6ri9b-glib-2.78.3/lib/gio/modules"
-test "$(pkg-config --variable=gio gio-2.0)" = "/nix/store/sbi7w21zdzsmb0hsd09fdl2lfimv1y8v-glib-2.78.3-bin/bin/gio"
-test "$(pkg-config --variable=glib_compile_resources gio-2.0)" = "/nix/store/sbi7w21zdzsmb0hsd09fdl2lfimv1y8v-glib-2.78.3-bin/bin/glib-compile-resources"
-test "$(pkg-config --variable=gdbus gio-2.0)" = "/nix/store/sbi7w21zdzsmb0hsd09fdl2lfimv1y8v-glib-2.78.3-bin/bin/gdbus"
-test "$(pkg-config --variable=gdbus_codegen gio-2.0)" = "/nix/store/sbi7w21zdzsmb0hsd09fdl2lfimv1y8v-glib-2.78.3-bin/bin/gdbus-codegen"
-test "$(pkg-config --variable=gresource gio-2.0)" = "/nix/store/sbi7w21zdzsmb0hsd09fdl2lfimv1y8v-glib-2.78.3-bin/bin/gresource"
-test "$(pkg-config --variable=gsettings gio-2.0)" = "/nix/store/sbi7w21zdzsmb0hsd09fdl2lfimv1y8v-glib-2.78.3-bin/bin/gsettings"
-test "$(pkg-config --variable=gio_querymodules gio-2.0)" = "/nix/store/sbi7w21zdzsmb0hsd09fdl2lfimv1y8v-glib-2.78.3-bin/bin/gio-querymodules"
-test "$(pkg-config --variable=glib_compile_schemas gio-2.0)" = "/nix/store/sbi7w21zdzsmb0hsd09fdl2lfimv1y8v-glib-2.78.3-bin/bin/glib-compile-schemas"'
-```
+`NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";` is required as a workaround to compile.
+
+## Things done
+
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+@NixOS/xfce
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273319
+base-commit: 1c05d72a2181297de3891766b6b72dee38a01759

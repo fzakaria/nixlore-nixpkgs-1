@@ -1,54 +1,82 @@
-From: "rrrnld" <rrrnld@users.noreply.github.com>
+From: "arne" <noreply@null.arnes.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Allow relative lua modules at runtime
-Date: Sun, 10 Dec 2023 13:30:28 +0000
-Message-ID: <273342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Allow relative lua modules at runtime
+Date: Sun, 10 Dec 2023 13:30:29 +0000
+Message-ID: <273342.patch.1ede414a4d08@nixpkgs.nixlore.dev>
+In-Reply-To: <273342@nixpkgs.nixlore.dev>
+References: <273342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273342/commits/1ede414a4d08d2ec0e2fd3fb2d0a4fc2c1f888a3
 X-GitHub-Login: rrrnld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I have made some changes to allow for relative lua package imports. This addresses the following two issues:
-
-- https://github.com/NixOS/nixpkgs/issues/113110
-- https://github.com/NixOS/nixpkgs/issues/189689
-
-I decided to set these directly on the definitions of the lua / luajit derivations, so it's still possible to build versions of these packages that follow the previous, stricter path logic. I still think it makes sense to set these by default so that lua scripts are more easily portable (which in my mind is a nod to the fact that it's quite common to see lua scripts distributed without any package manager, but just as a tarball of a bunch of files).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../interpreters/lua-5/hooks/setup-hook.sh         | 14 ++++++++++++--
+ .../development/interpreters/lua-5/interpreter.nix |  4 ++--
+ pkgs/development/interpreters/luajit/default.nix   |  6 +++---
+ 3 files changed, 17 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273342
-base-commit: 2339744b73a527f04f2d2f27a8f768c14c3f38b1
+diff --git a/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh b/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
+index 1c445b82afde..fb9285676090 100644
+--- a/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
++++ b/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
+@@ -34,12 +34,22 @@ addToLuaPath() {
+   fi
+   cd "$dir"
+   for pattern in @luapathsearchpaths@; do
+-    addToLuaSearchPathWithCustomDelimiter LUA_PATH "$PWD/$pattern"
++    # handle relative paths at runtime
++    if [[ "$pattern" =~ ^\./ ]]; then
++        addToLuaSearchPathWithCustomDelimiter LUA_PATH "$pattern"
++    else
++        addToLuaSearchPathWithCustomDelimiter LUA_PATH "$PWD/$pattern"
++    fi
+   done
+ 
+   # LUA_CPATH
+   for pattern in @luacpathsearchpaths@; do
+-    addToLuaSearchPathWithCustomDelimiter LUA_CPATH "$PWD/$pattern"
++    # handle relative paths at runtime
++    if [[ "$pattern" =~ ^\./ ]]; then
++        addToLuaSearchPathWithCustomDelimiter LUA_CPATH "$pattern"
++    else
++        addToLuaSearchPathWithCustomDelimiter LUA_CPATH "$PWD/$pattern"
++    fi
+   done
+   cd - >/dev/null
+ }
+diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
+index c26275299142..c8dbf90d7ff7 100644
+--- a/pkgs/development/interpreters/lua-5/interpreter.nix
++++ b/pkgs/development/interpreters/lua-5/interpreter.nix
+@@ -48,8 +48,8 @@ stdenv.mkDerivation (finalAttrs:
+     sha256 = hash;
+   };
+ 
+-  LuaPathSearchPaths  = luaPackages.luaLib.luaPathList;
+-  LuaCPathSearchPaths = luaPackages.luaLib.luaCPathList;
++  LuaPathSearchPaths  = [ "./?.lua" "./?/init.lua" ] ++ luaPackages.luaLib.luaPathList;
++  LuaCPathSearchPaths = [ "./?.so" ] ++ luaPackages.luaLib.luaCPathList;
+   setupHook = luaPackages.lua-setup-hook
+     finalAttrs.LuaPathSearchPaths
+     finalAttrs.LuaCPathSearchPaths;
+diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
+index 211fa56e9119..bb682fd00bf9 100644
+--- a/pkgs/development/interpreters/luajit/default.nix
++++ b/pkgs/development/interpreters/luajit/default.nix
+@@ -111,10 +111,10 @@ stdenv.mkDerivation rec {
+     fi
+   '';
+ 
+-  LuaPathSearchPaths    = luaPackages.luaLib.luaPathList;
+-  LuaCPathSearchPaths   = luaPackages.luaLib.luaCPathList;
++  LuaPathSearchPaths    = [ "./?.lua" "./?/init.lua" ] ++ luaPackages.luaLib.luaPathList;
++  LuaCPathSearchPaths   = [ "./?.so" ] ++ luaPackages.luaLib.luaCPathList;
+ 
+-  setupHook = luaPackages.lua-setup-hook luaPackages.luaLib.luaPathList luaPackages.luaLib.luaCPathList;
++  setupHook = luaPackages.lua-setup-hook LuaPathSearchPaths LuaCPathSearchPaths;
+ 
+   # copied from python
+   passthru = let

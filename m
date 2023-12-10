@@ -1,183 +1,31 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] appimageTools.wrapAppImage: remove version from `pname`
-Date: Sun, 10 Dec 2023 12:50:04 +0000
-Message-ID: <271071.c1848956500@nixpkgs.nixlore.dev>
-In-Reply-To: <271071@nixpkgs.nixlore.dev>
-References: <271071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: add shared libs and split llvm
+Date: Sun, 10 Dec 2023 16:09:38 +0000
+Message-ID: <271379.rc1421776743@nixpkgs.nixlore.dev>
+In-Reply-To: <271379.patch.fcab3fbd7127@nixpkgs.nixlore.dev>
+References: <271379@nixpkgs.nixlore.dev> <271379.patch.fcab3fbd7127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271071#issuecomment-1848956500
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271379#discussion_r1421776743
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271071` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/circt/circt-llvm.nix b/pkgs/development/compilers/circt/circt-llvm.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +, ninja
+> +, circt
+> +, llvm
+> +, python3
+> +}: stdenv.mkDerivation {
+> +  pname = circt.pname + "-llvm";
+> +  version = circt.version;
+> +  src = circt.src + /llvm;
 
-  1 package blacklisted:
+```suggestion
+  inherit (circt) version src;
+```
 
-- appimage-run-tests
-
-  4 packages failed to build:
-
-- ciscoPacketTracer7
-- flexoptix-app
-- houdini
-- pureref
-
-  154 packages built:
-
-- Sylk
-- altair
-- android-studio
-- androidStudioPackages.beta
-- androidStudioPackages.canary
-- androidStudioPackages.dev
-- anytype
-- appimage-run
-- arduino
-- arduino-ci
-- arduino-cli
-- arduino-core
-- bazecor
-- beekeeper-studio
-- beeper
-- betterdiscord-installer
-- beyond-identity
-- bitscope.chart
-- bitscope.console
-- bitscope.display
-- bitscope.dso
-- bitscope.logic
-- bitscope.meter
-- bitscope.proto
-- bitscope.server
-- bloomrpc
-- bootstrap-studio
-- bottles
-- buttercup-desktop
-- caprine-bin
-- chrysalis
-- cider
-- codux
-- conda
-- cozy-drive
-- crypto-org-wallet
-- davinci-resolve
-- devdocs-desktop
-- dropbox
-- dropbox-cli
-- dropbox-cli.nautilusExtension
-- electron-mail
-- electronplayer
-- esphome
-- esphome.dist
-- expressvpn
-- firefly-desktop
-- fluent-reader
-- framesh
-- fspy
-- game-rs
-- hamsket
-- heroic
-- hifile
-- hover
-- immersed-vr
-- insync
-- irccloud
-- itch
-- jbrowse
-- jetbrains-toolbox
-- joplin-desktop
-- keet
-- kingstvis
-- kodiPackages.steam-launcher
-- lbry
-- ldtk
-- ledger-live-desktop
-- left4gore-bin
-- lens
-- lightworks
-- losslesscut-bin
-- lunar-client
-- lunatask
-- lutris
-- lutris-free
-- marktext
-- mate.caja-dropbox
-- mathpix-snipping-tool
-- mendeley
-- minigalaxy
-- minigalaxy.dist
-- mobilecoin-wallet
-- mockoon
-- molotov
-- motrix
-- museeks
-- mycrypto
-- neo4j-desktop
-- nextflow
-- notable
-- notesnook
-- notion-app-enhanced
-- nuclear
-- onlyoffice-bin_7_5
-- openlens
-- osu-lazer-bin
-- p3x-onenote
-- pdfstudio2021
-- pdfstudio2022
-- pdfstudio2023
-- pdfstudioviewer
-- platformio
-- playonlinux
-- plex
-- plexamp
-- polypane
-- protontricks
-- protontricks.dist
-- protonup-qt
-- quartus-prime-lite
-- radicle-upstream
-- rambox
-- raven-reader
-- remnote
-- requestly
-- saleae-logic-2
-- session-desktop
-- shticker-book-unwritten
-- sidequest
-- simplex-chat-desktop
-- sonixd
-- space-station-14-launcher
-- sparrow
-- ssb-patchwork
-- station
-- steam
-- steam-rom-manager
-- steam-run
-- steam-small
-- steam-tui
-- steamPackages.steam-fhsenv-without-steam
-- steamPackages.steamcmd
-- teensyduino
-- timeular
-- todoist-electron
-- trezor-suite
-- tusk
-- typora
-- unityhub
-- unvanquished
-- upscayl
-- via
-- vial
-- vmware-workstation
-- vscode-fhs
-- vscodium-fhs
-- wootility
-- xivlauncher
-- xlights
-- ytmdesktop
-- zecwallet-lite
-- zettlr
-- zulip
+since `src = circt.src + /llvm;` unnecessarily copies the source.

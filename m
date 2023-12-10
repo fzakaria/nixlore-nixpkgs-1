@@ -1,27 +1,44 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "JRR3" <JRR3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frankenphp: fix php extensions loading
-Date: Sun, 10 Dec 2023 23:08:44 +0000
-Message-ID: <273378.rc1421834804@nixpkgs.nixlore.dev>
-In-Reply-To: <273378.rc1421796492@nixpkgs.nixlore.dev>
-References: <273378@nixpkgs.nixlore.dev> <273378.rc1421796492@nixpkgs.nixlore.dev>
+Subject: Package request: scvelo
+Date: Sun, 10 Dec 2023 23:10:00 +0000
+Message-ID: <273434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273378#discussion_r1421834804
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273434
+X-GitHub-Login: JRR3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/frankenphp/package.nix b/pkgs/by-name/fr/frankenphp/package.nix
-> @@ -63,10 +64,13 @@ in buildGoModule rec {
-> [...]
-> +  '';
->  
-> -    # remove when https://github.com/dunglas/frankenphp/pull/331 is merged and released
-> -    substituteInPlace ../frankenphp.go \
-> -      --replace "darwin pkg-config: libxml-2.0 sqlite3" "darwin pkg-config: libxml-2.0"
-> +  preFixup = ''
-> +    mkdir -p $out/lib
-> +    ln -s ${phpEmbedWithZts.extraInit} $out/lib/php.ini
+**Project description**
+Good evening, Nix community:
 
-that's too simple. reverted my hack :)
+I hope you can help me or point me in the right direction regarding the following problem.
+
+I am trying to build scvelo for python
+
+https://pypi.org/project/scvelo/0.3.1/
+
+I am using:
+pkgsLink = builtins.fetchTarball {
+url = "https://github.com/NixOS/nixpkgs/archive/refs/tags/23.05.tar.gz";
+       };
+
+I tried to build it on my own using pypi, but I get the following error:
+
+> Requirement already satisfied: typing-extensions>=4.1.1 in /nix/store/yd2chfzz0bcw0xb7da0g1iy6izfbks0r-python3.10-typing-extensions-4.5.0/lib/python3.10/site-packages (from flax==0.6.5) (4.5.0)
+
+ERROR: Could not find a version that satisfies the requirement orbax (from flax) (from versions: none)
+       > ERROR: No matching distribution found for orbax
+       >
+       For full logs, run 'nix log /nix/store/qsxg6fsrzici8vrik6znn3fppwaphxxb-python3.10-flax-0.6.5.drv'.
+
+-------------------------------------------------------------
+It seems that flax is the problem. If you need further information, please let me know.
+
+Thanks,
+
+Javier
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/273434

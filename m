@@ -1,32 +1,21 @@
-From: "Julien Malka" <julien@malka.sh>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/systemd-boot: change garbage-collect-entry test name
-Date: Sun, 10 Dec 2023 23:53:48 +0000
-Message-ID: <273441.patch.a989353ef236@nixpkgs.nixlore.dev>
-In-Reply-To: <273441@nixpkgs.nixlore.dev>
-References: <273441@nixpkgs.nixlore.dev>
+Subject: Re: Thanos query.replica-label should be type string
+Date: Sun, 10 Dec 2023 23:56:07 +0000
+Message-ID: <273432.c1849132827@nixpkgs.nixlore.dev>
+In-Reply-To: <273432@nixpkgs.nixlore.dev>
+References: <273432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273441/commits/a989353ef236a9b16f4aa27653d3c89a53168726
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273432#issuecomment-1849132827
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test was improperly named in e63f3c012b20d4bad4c456ff950f31aa4fbf0740
----
- nixos/tests/systemd-boot.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@jpds Hello, thanks for reporting this issue!
 
-diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
-index 256a18532b0a..c0b37a230df0 100644
---- a/nixos/tests/systemd-boot.nix
-+++ b/nixos/tests/systemd-boot.nix
-@@ -253,7 +253,7 @@ in
-   };
- 
-   garbage-collect-entry = makeTest {
--    name = "systemd-boot-switch-test";
-+    name = "systemd-boot-garbage-collect-entry";
-     meta.maintainers = with pkgs.lib.maintainers; [ julienmalka ];
- 
-     nodes = {
+Indeed, it looks like I made a mistake when I updated the Thanos nixos module last time: https://github.com/NixOS/nixpkgs/pull/260089 (commit https://github.com/NixOS/nixpkgs/commit/9abb2a211672132f9f8f591f9f44cab81998a88c)
+
+There have been a lot of deprecations in the Thanos cli since the last module update, and I was wrong about the `query.replica-label` argument. It shouldn't have been changed.
+
+Sorry about that, I'll fix it as soon as I can!

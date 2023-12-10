@@ -1,17 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installation-device: remove warning about mdadm
-Date: Sun, 10 Dec 2023 12:08:29 +0000
-Message-ID: <273308.c1848946609@nixpkgs.nixlore.dev>
-In-Reply-To: <273308@nixpkgs.nixlore.dev>
-References: <273308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hobbes: drop unused override
+Date: Sun, 10 Dec 2023 12:09:28 +0000
+Message-ID: <273236.merged.1702210168@nixpkgs.nixlore.dev>
+In-Reply-To: <273236@nixpkgs.nixlore.dev>
+References: <273236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273308#issuecomment-1848946609
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273236
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ctheune I adjusted the config as you showed.
-
-I did not test this.
+Merged into master as 775b6540e78713d8f27e8fbeef75f39bd436f3c2.

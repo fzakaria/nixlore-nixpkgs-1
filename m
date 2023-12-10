@@ -1,41 +1,51 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "maintainer-list: fix tomkoid data"
-Date: Sun, 10 Dec 2023 12:03:56 +0000
-Message-ID: <273332.patch.25fd8d0f8191@nixpkgs.nixlore.dev>
-In-Reply-To: <273332@nixpkgs.nixlore.dev>
-References: <273332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.warc3-wet: init at 0.2.3
+Date: Sun, 10 Dec 2023 12:05:42 +0000
+Message-ID: <273333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273332/commits/25fd8d0f8191828f74e8465e5399dc84ebaafdb0
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273333
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit bc0adb23897c2d9a3016d221259ef25f2a140ab1.
+## Description of changes
 
-GitHub names/ids are not mandatory for now. See
-https://github.com/NixOS/nixpkgs/pull/273220,
-https://github.com/NixOS/nixpkgs/pull/272199 and
-https://github.com/NixOS/nixpkgs/pull/273146.
+See https://github.com/Willian-Zhang/warc3
 
-Furthermore this user has not consented to their account information being added
-to the listing. While we can't reasonably change the git history, we can
-revert the change so it won't be included in future revisions.
+
+## Things done
+
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- maintainers/maintainer-list.nix | 2 --
- 1 file changed, 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5ed5b7ef4e8a..c078ef348aca 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18552,8 +18552,6 @@
-   };
-   tomkoid = {
-     email = "tomaszierl@outlook.com";
--    github = "Tomkoid";
--    githubId = 67477750;
-     name = "Tomkoid";
-   };
-   tomodachi94 = {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273333
+base-commit: b2f4b4b97cc79dea83c9f6772ab1eff4470b9e4d

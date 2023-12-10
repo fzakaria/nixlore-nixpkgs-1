@@ -1,52 +1,49 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swfmill: add darwin support
-Date: Sun, 10 Dec 2023 15:00:09 +0000
-Message-ID: <273364.patch.16a11b6be33f@nixpkgs.nixlore.dev>
-In-Reply-To: <273364@nixpkgs.nixlore.dev>
-References: <273364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] getdp: remove stdenv override
+Date: Sun, 10 Dec 2023 15:07:40 +0000
+Message-ID: <273365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273364/commits/16a11b6be33fbd4dd474c00ec5790b03ea9efc9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273365
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/video/swfmill/default.nix | 5 ++++-
- pkgs/top-level/all-packages.nix      | 2 +-
- 2 files changed, 5 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/video/swfmill/default.nix b/pkgs/tools/video/swfmill/default.nix
-index c93534bf1a20..8e6d0baf7e72 100644
---- a/pkgs/tools/video/swfmill/default.nix
-+++ b/pkgs/tools/video/swfmill/default.nix
-@@ -14,11 +14,14 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ libxslt freetype libpng libxml2 ];
- 
-+  # fatal error: 'libxml/xpath.h' file not found
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-I${libxml2.dev}/include/libxml2";
-+
-   meta = {
-     description = "An xml2swf and swf2xml processor with import functionalities";
-     homepage = "http://swfmill.org";
-     license = lib.licenses.gpl2;
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.unix;
-     mainProgram = "swfmill";
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e59de08224d3..e7b3786a4e48 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20202,7 +20202,7 @@ with pkgs;
- 
-   c3c = callPackage ../development/compilers/c3c { };
- 
--  swfmill = callPackage ../tools/video/swfmill { stdenv = gcc10StdenvCompat; };
-+  swfmill = callPackage ../tools/video/swfmill { };
- 
-   swftools = callPackage ../tools/video/swftools {
-     stdenv = gccStdenv;
+Builds well with GCC 12/13.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273365
+base-commit: 1a6f704d3a05efba4f1f55f69f4bab5c188f8cc4

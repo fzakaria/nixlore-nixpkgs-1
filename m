@@ -1,47 +1,57 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Quantenzitrone" <quantenzitrone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdg-terminal-exec: init at unstable-2023-12-08
-Date: Sun, 10 Dec 2023 17:07:19 +0000
-Message-ID: <273386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdg-terminal-exec: init at unstable-2023-12-08
+Date: Sun, 10 Dec 2023 17:07:20 +0000
+Message-ID: <273386.patch.6ff039d24c4c@nixpkgs.nixlore.dev>
+In-Reply-To: <273386@nixpkgs.nixlore.dev>
+References: <273386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273386/commits/6ff039d24c4c33a0cacba4b5bd2396d87ed7c3d5
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xd/xdg-terminal-exec/package.nix | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/xd/xdg-terminal-exec/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273386
-base-commit: 306b3a15bcab67a598ff4a97c319bdc736930310
+diff --git a/pkgs/by-name/xd/xdg-terminal-exec/package.nix b/pkgs/by-name/xd/xdg-terminal-exec/package.nix
+new file mode 100644
+index 000000000000..1dd07bd22396
+--- /dev/null
++++ b/pkgs/by-name/xd/xdg-terminal-exec/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++}:
++stdenvNoCC.mkDerivation {
++  pname = "xdg-terminal-exec";
++  version = "unstable-2023-12-08";
++
++  src = fetchFromGitHub {
++    owner = "Vladimir-csp";
++    repo = "xdg-terminal-exec";
++    rev = "04f37d4337b6ce157d4a7338dd600a32deb43a28";
++    hash = "sha256-QIPdF+/dMUEVcz5j9o+wQ4dnw2yWwz7slnLdMNETkGs=";
++  };
++
++  dontBuild = true;
++  installPhase = ''
++    runHook preInstall
++    install -Dm555 xdg-terminal-exec -t $out/bin
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Proposal for XDG terminal execution utility";
++    homepage = "https://github.com/Vladimir-csp/xdg-terminal-exec";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "xdg-terminal-exec";
++    maintainers = with lib.maintainers; [quantenzitrone];
++    platforms = lib.platforms.unix;
++  };
++}

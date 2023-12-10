@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jami: 20230619.1 -> 20231201.0
-Date: Sun, 10 Dec 2023 12:14:27 +0000
-Message-ID: <272231.c1848947918@nixpkgs.nixlore.dev>
-In-Reply-To: <272231@nixpkgs.nixlore.dev>
-References: <272231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNimPackage: allow overriding nim package args
+Date: Sun, 10 Dec 2023 12:24:24 +0000
+Message-ID: <272439.c1848950294@nixpkgs.nixlore.dev>
+In-Reply-To: <272439@nixpkgs.nixlore.dev>
+References: <272439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272231#issuecomment-1848947918
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272439#issuecomment-1848950294
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3067
+Lockfiles actually are a pretty great change I think and I found a way to make overriding work too, so all good :)

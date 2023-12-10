@@ -1,40 +1,54 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] planify: 4.1.4 -> 4.2.1
-Date: Sun, 10 Dec 2023 15:12:02 +0000
-Message-ID: <273369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] planify: 4.1.4 -> 4.2.1
+Date: Sun, 10 Dec 2023 15:12:03 +0000
+Message-ID: <273369.patch.dfb574cdd42b@nixpkgs.nixlore.dev>
+In-Reply-To: <273369@nixpkgs.nixlore.dev>
+References: <273369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273369/commits/dfb574cdd42b9f408430b9d24ba04236abb0564e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/alainm23/planify/compare/73fd6cb7acfc60937d1403238c255736b97aa94b...4.2.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/273369
-base-commit: c23bbf726ca9e2cf32a38b56556636a179aa2b51
+ pkgs/applications/office/planify/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/office/planify/default.nix b/pkgs/applications/office/planify/default.nix
+index 94845ba5da0c..0f54e8436e80 100644
+--- a/pkgs/applications/office/planify/default.nix
++++ b/pkgs/applications/office/planify/default.nix
+@@ -23,16 +23,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "planify";
+-  version = "4.1.4";
++  version = "4.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "alainm23";
+     repo = "planify";
+-    # The commit is named as "Release 4.1.4", published to Flathub, but not tags
+-    # https://github.com/flathub/io.github.alainm23.planify/commit/f345f81b55e4638bc6605e0bf9d15a057b846252
+-    # https://github.com/alainm23/planify/issues/1002
+-    rev = "73fd6cb7acfc60937d1403238c255736b97aa94b";
+-    hash = "sha256-K3QFFpq2MJxK34Uh0qFyaSGeTPTZbwIVYkosFUrhflQ=";
++    rev = version;
++    hash = "sha256-tcQNnfM690Je8sF19OSZ4GnXkhsSSrNHZ5EDXmMOW9Q=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -59,6 +56,10 @@ stdenv.mkDerivation rec {
+     webkitgtk_6_0
+   ];
+ 
++  mesonFlags = [
++    "-Dprofile=default"
++  ];
++
+   meta = with lib; {
+     description = "Task manager with Todoist support designed for GNU/Linux";
+     homepage = "https://github.com/alainm23/planify";

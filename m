@@ -1,38 +1,52 @@
-From: "Zhong Jianxin" <azuwis@gmail.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-fzf-tab: fix build with clang 16
-Date: Sun, 10 Dec 2023 19:29:28 +0000
-Message-ID: <273396.patch.eab8e2065558@nixpkgs.nixlore.dev>
-In-Reply-To: <273396@nixpkgs.nixlore.dev>
-References: <273396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/ups: fix shutting down the UPS from primary monitors
+Date: Sun, 10 Dec 2023 19:36:53 +0000
+Message-ID: <273397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273396/commits/eab8e2065558365c685018e8be39f17f3a91360c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273397
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fe3d7f9ed76e5dce4baee87f047d6307af610ee5)
----
- pkgs/shells/zsh/zsh-fzf-tab/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/shells/zsh/zsh-fzf-tab/default.nix b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-index d84dc2233562..ac611c4a6b06 100644
---- a/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-+++ b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-@@ -16,6 +16,14 @@ in stdenv.mkDerivation rec {
-   strictDeps = true;
-   buildInputs = [ ncurses ];
- 
-+  # https://github.com/Aloxaf/fzf-tab/issues/337
-+  env = lib.optionalAttrs stdenv.cc.isClang {
-+    NIX_CFLAGS_COMPILE = toString [
-+      "-Wno-error=implicit-function-declaration"
-+      "-Wno-error=implicit-int"
-+    ];
-+  };
-+
-   postConfigure = ''
-     pushd modules
-     ./configure --disable-gdbm --without-tcsetpgrp
+During my testing I noticed that NUT was not able to successfully issue a shutdown command to my UPS due to several issues:
+
+1. Due to the way the package is built, it results in all the binaries trying to use `$out/etc/ups.conf` as their configuration file, and not `/etc/nut/ups.conf` as the module defines. I patched the `nutshutdown` script to set a default value for `NUT_CONFPATH` to `/etc/nut` to work around this
+2. I also updated the NixOS module to install NUT's udev rules. This further allows the usbhid driver to successfully issue the shutdown command
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273397
+base-commit: cfb8505a8fefe7a57f392f85ce9d9dbe9066a6ef

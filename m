@@ -1,54 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.nvdlib: init at 0.7.6
-Date: Sun, 10 Dec 2023 08:59:06 +0000
-Message-ID: <273300.patch.d6255094450d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.avidtools: init 0.1.1.2
+Date: Sun, 10 Dec 2023 08:59:07 +0000
+Message-ID: <273300.patch.1ee8c8c46133@nixpkgs.nixlore.dev>
 In-Reply-To: <273300@nixpkgs.nixlore.dev>
 References: <273300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273300/commits/d6255094450deac00b023c089728400f3bff764c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273300/commits/1ee8c8c4613321f9ea0dd09fbafabe83134dbf4d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to interact with the National Vulnerability CVE/CPE API
+Developer tools for AVID
 
-ttps://github.com/Vehemont/nvdlib
+https://github.com/avidml/avidtools
 ---
- .../python-modules/nvdlib/default.nix         | 49 +++++++++++++++++++
+ .../python-modules/avidtools/default.nix      | 50 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/nvdlib/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/avidtools/default.nix
 
-diff --git a/pkgs/development/python-modules/nvdlib/default.nix b/pkgs/development/python-modules/nvdlib/default.nix
+diff --git a/pkgs/development/python-modules/avidtools/default.nix b/pkgs/development/python-modules/avidtools/default.nix
 new file mode 100644
-index 000000000000..e79b8c0513cd
+index 000000000000..acb2ea9c9998
 --- /dev/null
-+++ b/pkgs/development/python-modules/nvdlib/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/avidtools/default.nix
+@@ -0,0 +1,50 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
++, datetime
++, fetchPypi
++, nvdlib
++, pydantic
 +, pythonOlder
-+, requests
-+, responses
 +, setuptools
++, typing
++, typing-extensions
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "nvdlib";
-+  version = "0.7.6";
++  pname = "avidtools";
++  version = "0.1.1.2";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
 +
-+  src = fetchFromGitHub {
-+    owner = "Vehemont";
-+    repo = "nvdlib";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-p2xx+QC0P30FR+nMiFW/PoINbcTM49ufADW9B9u2WxI=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-t+ohPjOBwY8i+g7VC30ehEu6SFIsn1SwGR/ICkV9blg=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -56,36 +56,37 @@ index 000000000000..e79b8c0513cd
 +  ];
 +
 +  propagatedBuildInputs = [
-+    requests
++    datetime
++    nvdlib
++    pydantic
++    typing
++    typing-extensions
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    responses
-+  ];
++  # Module has no tests
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "nvdlib"
++    "avidtools"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Module to interact with the National Vulnerability CVE/CPE API";
-+    homepage = "https://github.com/Vehemont/nvdlib/";
-+    changelog = "https://github.com/vehemont/nvdlib/releases/tag/v${version}";
-+    license = licenses.mit;
++    description = "Developer tools for AVID";
++    homepage = "https://github.com/avidml/avidtools";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9ace4959843c..1588f7a6e0d7 100644
+index 1588f7a6e0d7..b7b1b6b10efe 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8406,6 +8406,8 @@ self: super: with self; {
+@@ -953,6 +953,8 @@ self: super: with self; {
  
-   nvchecker = callPackage ../development/python-modules/nvchecker { };
+   avea = callPackage ../development/python-modules/avea { };
  
-+  nvdlib = callPackage ../development/python-modules/nvdlib { };
++ avidtools = callPackage ../development/python-modules/avidtools { };
 +
-   nvidia-ml-py = callPackage ../development/python-modules/nvidia-ml-py { };
+   avion = callPackage ../development/python-modules/avion { };
  
-   nsz = callPackage ../development/python-modules/nsz { };
+   avro3k = callPackage ../development/python-modules/avro3k { };

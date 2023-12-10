@@ -1,17 +1,15 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gerbil 0.18 cannot produce working executables on macOS
-Date: Sun, 10 Dec 2023 22:22:36 +0000
-Message-ID: <272967.c1849105695@nixpkgs.nixlore.dev>
-In-Reply-To: <272967@nixpkgs.nixlore.dev>
-References: <272967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stress-ng: 0.17.01 -> 0.17.02
+Date: Sun, 10 Dec 2023 22:48:43 +0000
+Message-ID: <272940.merged.1702248523@nixpkgs.nixlore.dev>
+In-Reply-To: <272940@nixpkgs.nixlore.dev>
+References: <272940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272967#issuecomment-1849105695
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272940
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gerbil build` works great for me, and no `tmp/nix-build` anywhere in sight.
-
-Can you try v0.18.1, and if the problem persists, can you give instructions sufficient to reproduce from a clean environment?
+Merged into master as d744420b5ff00033889a559ada185e192b95f3b6.

@@ -1,17 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: bump default version to 28.x
-Date: Sun, 10 Dec 2023 07:24:50 +0000
-Message-ID: <272759.r1773979783@nixpkgs.nixlore.dev>
-In-Reply-To: <272759@nixpkgs.nixlore.dev>
-References: <272759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qmk: fixup avr CFLAGS for darwin, add smoke test
+Date: Sun, 10 Dec 2023 08:07:39 +0000
+Message-ID: <273047.c1848889518@nixpkgs.nixlore.dev>
+In-Reply-To: <273047@nixpkgs.nixlore.dev>
+References: <273047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272759#pullrequestreview-1773979783
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273047#issuecomment-1848889518
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+darwin shouldn't time out now that avr-gcc8 has made it into unstable
 
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+@ofborg build qmk

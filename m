@@ -1,17 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "vyzo" <vyzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qmk: fixup avr CFLAGS for darwin, add smoke test
-Date: Sun, 10 Dec 2023 08:07:39 +0000
-Message-ID: <273047.c1848889518@nixpkgs.nixlore.dev>
-In-Reply-To: <273047@nixpkgs.nixlore.dev>
-References: <273047@nixpkgs.nixlore.dev>
+Subject: Re: gerbil 0.18 cannot produce working executables on macOS
+Date: Sun, 10 Dec 2023 08:48:46 +0000
+Message-ID: <272967.c1848898291@nixpkgs.nixlore.dev>
+In-Reply-To: <272967@nixpkgs.nixlore.dev>
+References: <272967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273047#issuecomment-1848889518
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272967#issuecomment-1848898291
+X-GitHub-Login: vyzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin shouldn't time out now that avr-gcc8 has made it into unstable
-
-@ofborg build qmk
+It ahould be doing that already.

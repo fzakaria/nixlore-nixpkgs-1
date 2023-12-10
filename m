@@ -1,19 +1,28 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-gammarelay-rs: init at 0.3.2
-Date: Sun, 10 Dec 2023 23:34:41 +0000
-Message-ID: <273383.c1849125934@nixpkgs.nixlore.dev>
-In-Reply-To: <273383@nixpkgs.nixlore.dev>
-References: <273383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: devendor bundled git
+Date: Sun, 10 Dec 2023 23:35:42 +0000
+Message-ID: <273098.rc1421839184@nixpkgs.nixlore.dev>
+In-Reply-To: <273098.rc1421597992@nixpkgs.nixlore.dev>
+References: <273098@nixpkgs.nixlore.dev> <273098.rc1421597992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273383#issuecomment-1849125934
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273098#discussion_r1421839184
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273383` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
+> @@ -103,9 +106,11 @@ let
+>        comment = "Graphical Git client from Axosoft";
+>      }) ];
+>  
+> -    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook ];
+> +    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook cacert ];
+>      buildInputs = [ gtk3 gnome.adwaita-icon-theme ];
+>  
+> +    env.GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
 
-  1 package built:
+no need to add `cacert` into `buildInputs` as its referenced explicitly.
 
-- wl-gammarelay-rs
+othewise, let me know if there are any other questions/issues

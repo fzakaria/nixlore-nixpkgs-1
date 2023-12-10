@@ -1,23 +1,17 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandoor: Add missing debug package
-Date: Sun, 10 Dec 2023 12:30:27 +0000
-Message-ID: <271862.c1848951679@nixpkgs.nixlore.dev>
-In-Reply-To: <271862@nixpkgs.nixlore.dev>
-References: <271862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] router: add CVE-2023-45812 to knownVulnerabilities
+Date: Sun, 10 Dec 2023 13:30:31 +0000
+Message-ID: <271941.r1774034692@nixpkgs.nixlore.dev>
+In-Reply-To: <271941@nixpkgs.nixlore.dev>
+References: <271941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271862#issuecomment-1848951679
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271941#pullrequestreview-1774034692
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the people that find this PR in the future, to add the package you can do this:
-```nix
-services.tandoor-recipes = {
-  enable = true;
-  package = pkgs.tandoor-recipes.overrideAttrs (prev: {
-    propagatedBuildInputs = prev.propagatedBuildInputs ++ [prev.passthru.python.pkgs.django-debug-toolbar];
-  });
-};
-```
+Approved.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

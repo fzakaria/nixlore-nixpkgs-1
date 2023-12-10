@@ -1,19 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nebula: 1.7.2 -> 1.8.0
-Date: Sun, 10 Dec 2023 04:44:05 +0000
-Message-ID: <272581.c1848857201@nixpkgs.nixlore.dev>
-In-Reply-To: <272581@nixpkgs.nixlore.dev>
-References: <272581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.boolByOr: init
+Date: Sun, 10 Dec 2023 05:03:50 +0000
+Message-ID: <272764.merged.1702184630@nixpkgs.nixlore.dev>
+In-Reply-To: <272764@nixpkgs.nixlore.dev>
+References: <272764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272581#issuecomment-1848857201
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272764
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we support this too (in another PR)?
-
-https://github.com/slackhq/nebula/pull/929
-
-Bet this would have fixed the test flakiness too.
+Merged into master as 584463c7449a116f095eb456116f728c2b31497b.

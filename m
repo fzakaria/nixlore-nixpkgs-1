@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bitwarden: 2023.10.1 -> 2023.12.0
-Date: Sun, 10 Dec 2023 19:43:08 +0000
-Message-ID: <272541.c1849062510@nixpkgs.nixlore.dev>
-In-Reply-To: <272541@nixpkgs.nixlore.dev>
-References: <272541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libproxy: 0.4.18 -> 0.5.3
+Date: Sun, 10 Dec 2023 19:52:16 +0000
+Message-ID: <272353.rc1421806658@nixpkgs.nixlore.dev>
+In-Reply-To: <272353.rc1416960384@nixpkgs.nixlore.dev>
+References: <272353@nixpkgs.nixlore.dev> <272353.rc1416960384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272541#issuecomment-1849062510
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272353#discussion_r1421806658
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #273398
+> diff --git a/pkgs/development/libraries/libproxy/default.nix b/pkgs/development/libraries/libproxy/default.nix
+> @@ -1,82 +1,77 @@
+> [...]
+> -  cmakeFlags = [
+> -    "-DWITH_PYTHON2=OFF"
+> -    "-DPYTHON3_SITEPKG_DIR=${placeholder "py3"}/${python3.sitePackages}"
+> -  ] ++ lib.optional (enableJavaScript && !stdenv.hostPlatform.isDarwin) "-DWITH_MOZJS=ON";
+> -
+> -  postFixup = lib.optionalString stdenv.isLinux ''
+> -    # config_gnome3 uses the helper to find GNOME proxy settings
+> -    wrapProgram $out/libexec/pxgsettings --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
+
+I have no experience with C/C++, so that would need to be done by someone else.

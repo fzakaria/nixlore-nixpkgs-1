@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] bitwarden: 2023.10.1 -> 2023.12.0
-Date: Sun, 10 Dec 2023 21:50:11 +0000
-Message-ID: <273398.merged.1702245011@nixpkgs.nixlore.dev>
-In-Reply-To: <273398@nixpkgs.nixlore.dev>
-References: <273398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] dnf5: 5.1.8 -> 5.1.9
+Date: Sun, 10 Dec 2023 21:52:10 +0000
+Message-ID: <273415.r1774103505@nixpkgs.nixlore.dev>
+In-Reply-To: <273415@nixpkgs.nixlore.dev>
+References: <273415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273398
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273415#pullrequestreview-1774103505
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 7a23329b0efb8ee3085c56dd3e3df9c5ca0a52c1.
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

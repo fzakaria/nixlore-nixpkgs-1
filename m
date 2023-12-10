@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Lenchog" <Lenchog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bandit: 1.7.5 -> 1.7.6
-Date: Sun, 10 Dec 2023 06:12:15 +0000
-Message-ID: <273208.c1848870367@nixpkgs.nixlore.dev>
-In-Reply-To: <273208@nixpkgs.nixlore.dev>
-References: <273208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update librm to 2.4.118
+Date: Sun, 10 Dec 2023 06:22:03 +0000
+Message-ID: <273282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273208#issuecomment-1848870367
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273282
+X-GitHub-Login: Lenchog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.bandit
+Hyprland is needs 2.4.118 to work. I have changed nothing else
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273282
+base-commit: 2c7f3c0fb7c08a0814627611d9d7d45ab6d75335

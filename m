@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-fzf-tab: fix build with clang 16
-Date: Sun, 10 Dec 2023 19:29:28 +0000
-Message-ID: <271088.c1849059046@nixpkgs.nixlore.dev>
-In-Reply-To: <271088@nixpkgs.nixlore.dev>
-References: <271088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dash: 2.14.1 -> 2.14.2
+Date: Sun, 10 Dec 2023 21:19:21 +0000
+Message-ID: <271227.merged.1702243161@nixpkgs.nixlore.dev>
+In-Reply-To: <271227@nixpkgs.nixlore.dev>
+References: <271227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271088#issuecomment-1849059046
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271227
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #273396
+Merged into master as 12f77d8f1bb74a5d16159477976fc23b50527aa0.

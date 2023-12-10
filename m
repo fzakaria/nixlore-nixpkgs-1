@@ -1,17 +1,20 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainer-list: fix data published without consent
-Date: Sun, 10 Dec 2023 15:44:38 +0000
-Message-ID: <273146.c1849000179@nixpkgs.nixlore.dev>
-In-Reply-To: <273146@nixpkgs.nixlore.dev>
-References: <273146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] gtkcord4: 0.0.12 -> 0.0.16-1
+Date: Sun, 10 Dec 2023 15:47:30 +0000
+Message-ID: <273373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273146#issuecomment-1849000179
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273373
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think that's a good idea if we end up with GitHub accounts really not being mandatory! Let's see what comes out of the discussion in #273220 first though
+Bot-based backport to `release-23.11`, triggered by a label in #259394.
 
-I'm surprised that it's still open. This is a decision that impacts the whole Nix* community and not only Github users, so it should be discussed in a way that includes the whole community. However, the author explicitly stated he doesn't want to create an RFC. In my opinion, this should be closed and possibly reopened if some day someone finds it important enough to discuss this in a proper way.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273373
+base-commit: e4e2a842524fae32efac9649aeb1edfed7e7ae72

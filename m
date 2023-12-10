@@ -1,29 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mpvScripts: Add generic tests to all drvs
-Date: Sun, 10 Dec 2023 02:06:32 +0000
-Message-ID: <272088.rc1421671415@nixpkgs.nixlore.dev>
-In-Reply-To: <272088.patch.764f54631c8f@nixpkgs.nixlore.dev>
-References: <272088@nixpkgs.nixlore.dev> <272088.patch.764f54631c8f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libproxy: 0.4.18 -> 0.5.3
+Date: Sun, 10 Dec 2023 02:16:21 +0000
+Message-ID: <272353.rc1421672145@nixpkgs.nixlore.dev>
+In-Reply-To: <272353.rc1416960384@nixpkgs.nixlore.dev>
+References: <272353@nixpkgs.nixlore.dev> <272353.rc1416960384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272088#discussion_r1421671415
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272353#discussion_r1421672145
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
-> @@ -1,11 +1,64 @@
+> diff --git a/pkgs/development/libraries/libproxy/default.nix b/pkgs/development/libraries/libproxy/default.nix
+> @@ -1,82 +1,77 @@
 > [...]
-> +      else
-> +        echo "mpvScripts.\"${name}\" does not contain a script named \"${scriptName}\"" >&2
-> +        exit 1
-> +      fi
-> +    '';
-> +
-> +    # TODO(nicoo): Avoid emitting the test for scripts that aren't dir-packaged
-> +    single-main-in-script-dir = runCommand "mpvScripts.${name}.single-main-in-script-dir" {
+> -  cmakeFlags = [
+> -    "-DWITH_PYTHON2=OFF"
+> -    "-DPYTHON3_SITEPKG_DIR=${placeholder "py3"}/${python3.sitePackages}"
+> -  ] ++ lib.optional (enableJavaScript && !stdenv.hostPlatform.isDarwin) "-DWITH_MOZJS=ON";
+> -
+> -  postFixup = lib.optionalString stdenv.isLinux ''
+> -    # config_gnome3 uses the helper to find GNOME proxy settings
+> -    wrapProgram $out/libexec/pxgsettings --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
 
-```suggestion
-    single-main-in-script-dir = runCommand "mpvScripts.${name}.passthru.tests.single-main-in-script-dir" {
-```
+pxgsettings no longer exists.

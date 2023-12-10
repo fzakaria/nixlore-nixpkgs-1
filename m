@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdlib: 1.8.21 -> 1.8.22
-Date: Sun, 10 Dec 2023 02:47:33 +0000
-Message-ID: <272804.c1848840197@nixpkgs.nixlore.dev>
-In-Reply-To: <272804@nixpkgs.nixlore.dev>
-References: <272804@nixpkgs.nixlore.dev>
+Subject: Re: gerbil 0.18 cannot produce working executables on macOS
+Date: Sun, 10 Dec 2023 04:08:56 +0000
+Message-ID: <272967.c1848852049@nixpkgs.nixlore.dev>
+In-Reply-To: <272967@nixpkgs.nixlore.dev>
+References: <272967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272804#issuecomment-1848840197
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272967#issuecomment-1848852049
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Thanks a lot for the bug report. It looks like the default `(gerbil-home)` is wrong in `src/gerbil/compiler/driver.ss` and we should be using whatever `(path-expand "~~")` expands to, which looks like it works.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3066
+@vyzo any suggestion?

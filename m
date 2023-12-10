@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taler: fix determinism of `taler-exchange.src`
-Date: Sun, 10 Dec 2023 18:21:03 +0000
-Message-ID: <272816.merged.1702232463@nixpkgs.nixlore.dev>
-In-Reply-To: <272816@nixpkgs.nixlore.dev>
-References: <272816@nixpkgs.nixlore.dev>
+Subject: Re: gerbil 0.18 cannot produce working executables on macOS
+Date: Sun, 10 Dec 2023 18:26:22 +0000
+Message-ID: <272967.c1849042790@nixpkgs.nixlore.dev>
+In-Reply-To: <272967@nixpkgs.nixlore.dev>
+References: <272967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272816
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272967#issuecomment-1849042790
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dbbe1567e4e6d76baa70573cbd73345b4b8b5e4.
+Oops, the v0.18.1 wasn't merged. Now it is.

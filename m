@@ -1,15 +1,27 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Spacedrive
-Date: Sun, 10 Dec 2023 23:07:02 +0000
-Message-ID: <273417.closed.1702249622@nixpkgs.nixlore.dev>
-In-Reply-To: <273417@nixpkgs.nixlore.dev>
-References: <273417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frankenphp: fix php extensions loading
+Date: Sun, 10 Dec 2023 23:08:44 +0000
+Message-ID: <273378.rc1421834804@nixpkgs.nixlore.dev>
+In-Reply-To: <273378.rc1421796492@nixpkgs.nixlore.dev>
+References: <273378@nixpkgs.nixlore.dev> <273378.rc1421796492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273417
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273378#discussion_r1421834804
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/fr/frankenphp/package.nix b/pkgs/by-name/fr/frankenphp/package.nix
+> @@ -63,10 +64,13 @@ in buildGoModule rec {
+> [...]
+> +  '';
+>  
+> -    # remove when https://github.com/dunglas/frankenphp/pull/331 is merged and released
+> -    substituteInPlace ../frankenphp.go \
+> -      --replace "darwin pkg-config: libxml-2.0 sqlite3" "darwin pkg-config: libxml-2.0"
+> +  preFixup = ''
+> +    mkdir -p $out/lib
+> +    ln -s ${phpEmbedWithZts.extraInit} $out/lib/php.ini
+
+that's too simple. reverted my hack :)

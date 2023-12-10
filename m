@@ -1,96 +1,79 @@
-From: =?utf-8?q?Markus_L=C3=A4ll?= <markus.l2ll@gmail.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] Improve vendoring (only a bit)
-Date: Sun, 10 Dec 2023 01:04:58 +0000
-Message-ID: <273238.patch.afd1ba065e7e@nixpkgs.nixlore.dev>
-In-Reply-To: <273238@nixpkgs.nixlore.dev>
-References: <273238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xserver service: xkbvalidate: Respect `xkb.dir`
+Date: Sun, 10 Dec 2023 01:06:43 +0000
+Message-ID: <273239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273238/commits/afd1ba065e7ec8416151f6f1d038c5647064dd0c
-X-GitHub-Login: eyeinsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273239
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/misc/haskell/simplex-chat.nix | 20 ++++++----
- .../misc/haskell/simplex-chat/http2.nix       | 37 -------------------
- 2 files changed, 12 insertions(+), 45 deletions(-)
- delete mode 100644 pkgs/development/misc/haskell/simplex-chat/http2.nix
+Fixes #31138.
 
-diff --git a/pkgs/development/misc/haskell/simplex-chat.nix b/pkgs/development/misc/haskell/simplex-chat.nix
-index b22d4bb6cc1c..61a15f127cf9 100644
---- a/pkgs/development/misc/haskell/simplex-chat.nix
-+++ b/pkgs/development/misc/haskell/simplex-chat.nix
-@@ -6,16 +6,20 @@ let
-   hlib = haskell.lib;
- 
-   haskellOverrides = self: super: {
--    direct-sqlcipher = self.callPackage ./simplex-chat/direct-sqlcipher.nix {};
--    sqlcipher-simple = hlib.dontCheck (self.callPackage ./simplex-chat/sqlcipher-simple.nix {});
-+    # original
-     simplexmq = hlib.dontCheck (hlib.doJailbreak (self.callPackage ./simplex-chat/simplexmq.nix {}));
--    cryptostore = hlib.dontCheck super.cryptostore;
--    aeson = hlib.dontCheck (self.callPackage ./simplex-chat/aeson.nix {});
--    aeson-pretty = super.aeson-pretty_0_8_10;
--    vector = hlib.doJailbreak super.vector;
-+
-+    # specific versions, already in the package set
-     attoparsec-aeson = super.attoparsec-aeson_2_2_0_1;
--    http2 = self.callPackage ./simplex-chat/http2.nix {};
--    socks = self.callPackage ./simplex-chat/hs-socks.nix {};
-+    http2 = self.http2_4_2_2;
-+    aeson-pretty = super.aeson-pretty_0_8_10;
-+
-+    # forks
-+    direct-sqlcipher = self.callPackage ./simplex-chat/direct-sqlcipher.nix {}; # https://github.com/IreneKnapp/direct-sqlite
-+    sqlcipher-simple = hlib.dontCheck (self.callPackage ./simplex-chat/sqlcipher-simple.nix {}); # https://github.com/nurpax/sqlite-simple
-+    aeson = self.callPackage ./simplex-chat/aeson.nix {}; # https://github.com/haskell/aeson
-+    socks = self.callPackage ./simplex-chat/hs-socks.nix {}; # https://github.com/vincenthz/hs-socks, unmaintained, archived by the original author
-+
-     simplex-chat = self.callPackage ./simplex-chat/simplex-chat.nix {};
-   };
- 
-diff --git a/pkgs/development/misc/haskell/simplex-chat/http2.nix b/pkgs/development/misc/haskell/simplex-chat/http2.nix
-deleted file mode 100644
-index f30346a140af..000000000000
---- a/pkgs/development/misc/haskell/simplex-chat/http2.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{ mkDerivation, aeson, aeson-pretty, array, async, base
--, base16-bytestring, bytestring, case-insensitive, containers
--, crypton, directory, fetchgit, filepath, gauge, Glob, hspec
--, hspec-discover, http-types, lib, network, network-byte-order
--, network-control, network-run, random, stm, text, time-manager
--, typed-process, unix-time, unliftio, unordered-containers, vector
--}:
--mkDerivation {
--  pname = "http2";
--  version = "5.0.0";
--  src = fetchgit {
--    url = "https://github.com/kazu-yamamoto/http2";
--    sha256 = "sha256-ZiG0vBtm8FZW1Lpe6zJnBMkzfq0iiEtjShXudwgA3Ts=";
--    rev = "f5525b755ff2418e6e6ecc69e877363b0d0bcaeb";
--    fetchSubmodules = true;
--  };
--  isLibrary = true;
--  isExecutable = true;
--  libraryHaskellDepends = [
--    array async base bytestring case-insensitive containers http-types
--    network network-byte-order network-control stm time-manager
--    unix-time unliftio
--  ];
--  testHaskellDepends = [
--    aeson aeson-pretty async base base16-bytestring bytestring crypton
--    directory filepath Glob hspec http-types network network-byte-order
--    network-run random text typed-process unordered-containers vector
--  ];
--  testToolDepends = [ hspec-discover ];
--  benchmarkHaskellDepends = [
--    array base bytestring case-insensitive containers gauge
--    network-byte-order stm
--  ];
--  homepage = "https://github.com/kazu-yamamoto/http2";
--  description = "HTTP/2 library";
--  license = lib.licenses.bsd3;
--}
+Until now, if you set `services.xserver.xkb.dir` to a dir containing a custom keyboard layout, and making this layout the default via `services.xserver.xkb.layout`, `xkbvalidate` would complain:
+
+    The value `gb-CapsLockIsHyperL' for keyboard layout is invalid.
+
+    Please check the definition in `services.xserver.xkb.layout'.
+
+    Detailed XKB compiler errors:
+
+        Couldn't find file "symbols/gb-CapsLockIsHyperL" in include paths
+        1 include paths searched:
+            /nix/store/x1ahkafwzv66s3yxffvrjc0ixkcjiig6-xkeyboard-config-2.31/etc/X11/xkb
+        3 include paths could not be added:
+            /homeless-shelter/.config/xkb
+            /homeless-shelter/.xkb
+            /etc/xkb
+        Abandoning symbols file "(unnamed)"
+        Failed to compile xkb_symbols
+        Failed to compile keymap
+
+This is because the `xkb_*()` functions in `xkbvalidate` were not told to use our `xkbDir`.
+
+This commit fixes it by passing the dir as an environment variable as described on:
+
+* https://xkbcommon.org/doc/current/group__include-path.html
+* https://xkbcommon.org/doc/current/group__context.html
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+
+CC users from #31138: @Josh-Tilles @andir @nbp @rnhmjoj @ThomasMader
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273239
+base-commit: bb2a9ce1c7c72ff1d74a66426903feb411080fa7

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/53] home-assistant: 2023.11.3 -> 2023.12.0
-Date: Sun, 10 Dec 2023 13:51:43 +0000
-Message-ID: <272576.merged.1702216303@nixpkgs.nixlore.dev>
-In-Reply-To: <272576@nixpkgs.nixlore.dev>
-References: <272576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gawk: 5.2.2 -> 5.3.0, remove libsigsegv
+Date: Sun, 10 Dec 2023 13:52:17 +0000
+Message-ID: <272962.c1848971528@nixpkgs.nixlore.dev>
+In-Reply-To: <272962@nixpkgs.nixlore.dev>
+References: <272962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272576
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272962#issuecomment-1848971528
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebfca42b8b64c240020879148a5f74022367672f.
+@ofborg eval

@@ -1,50 +1,35 @@
-From: "ParetoOptimalDev" <ParetoOptimalDev@users.noreply.github.com>
+From: "paretoOptimalDev" <pareto.optimal@mailfence.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.llama-index: init at 0.9.13
-Date: Sun, 10 Dec 2023 02:37:24 +0000
-Message-ID: <273251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] add paretoOptimalDev to maintainers
+Date: Sun, 10 Dec 2023 02:37:25 +0000
+Message-ID: <273251.patch.0326387b0142@nixpkgs.nixlore.dev>
+In-Reply-To: <273251@nixpkgs.nixlore.dev>
+References: <273251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273251/commits/0326387b0142424a99875e728c71c3eb507f20f7
 X-GitHub-Login: ParetoOptimalDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://docs.llamaindex.ai/en/stable/
-https://github.com/run-llama/llama_index
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273251
-base-commit: 57cea6b6fdde7258a9610dc41f229d9388b002fb
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cd8feea7c86b..2d69687ee290 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13937,6 +13937,12 @@
+     githubId = 14935550;
+     name = "Brad Pfannmuller";
+   };
++  paretoOptimalDev = {
++    email = "pareot.optimal@mailfence.com";
++    github = "ParetoOptimalDev";
++    githubId = 93023868;
++    name = "ParetoOptimalDev";
++  };
+   parras = {
+     email = "c@philipp-arras.de";
+     github = "phiadaarr";

@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ugrep: 4.3.4 -> 4.3.6
-Date: Sun, 10 Dec 2023 12:25:43 +0000
-Message-ID: <273336.patch.addb42b4d53e@nixpkgs.nixlore.dev>
-In-Reply-To: <273336@nixpkgs.nixlore.dev>
-References: <273336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installation-device: remove warning about mdadm
+Date: Sun, 10 Dec 2023 12:26:49 +0000
+Message-ID: <273308.c1848950882@nixpkgs.nixlore.dev>
+In-Reply-To: <273308@nixpkgs.nixlore.dev>
+References: <273308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273336/commits/addb42b4d53edc0d9afb4482713f2c5b66d3342f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273308#issuecomment-1848950882
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/ugrep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changing the mdadm stuff has been a bit of a mixed blessing recently and test coverage is quite low.
 
-diff --git a/pkgs/tools/text/ugrep/default.nix b/pkgs/tools/text/ugrep/default.nix
-index ff034c853a7a..c1c4cef126ea 100644
---- a/pkgs/tools/text/ugrep/default.nix
-+++ b/pkgs/tools/text/ugrep/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ugrep";
--  version = "4.3.4";
-+  version = "4.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "Genivia";
-     repo = "ugrep";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-rA6qgjzlR7a7bf5v2q1vMx1QXcKgnK5wK1Ix9CfbPro=";
-+    hash = "sha256-eCOSUtSPIRaoc7pIyQAftcwG3P8321qk6GPbeDNNevI=";
-   };
- 
-   buildInputs = [
+Please test your changes (we have a check list for that) and also help against future regressions by adding it to e.g. [nixos/modules/installer/cd-dvd/installation-cd-base.nix](https://github.com/NixOS/nixpkgs/blob/0d8a9b0e113a3af077a823fc932d7eada776565e/nixos/modules/installer/cd-dvd/installation-cd-base.nix#L15) or [nixos/tests/installer.nix](https://github.com/NixOS/nixpkgs/blob/0d8a9b0e113a3af077a823fc932d7eada776565e/nixos/tests/installer.nix#L458)

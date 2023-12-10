@@ -1,51 +1,48 @@
-From: "emilylange" <git@emilylange.de>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] chromium: fix increased build time for non-cross-compilation builds
-Date: Sun, 10 Dec 2023 23:10:28 +0000
-Message-ID: <273435.patch.5dec2c975942@nixpkgs.nixlore.dev>
-In-Reply-To: <273435@nixpkgs.nixlore.dev>
-References: <273435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nix-direnv: 2.5.1 -> 3.0.0
+Date: Sun, 10 Dec 2023 23:11:28 +0000
+Message-ID: <273436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273435/commits/5dec2c975942e18ddd6c8c0461d86d942e3cfdd9
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273436
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having
+## Description of changes
+also migrated to by-name
 
-```nix
-host_toolchain = "//build/toolchain/linux/unbundle:host";
-v8_snapshot_toolchain = "//build/toolchain/linux/unbundle:host";
-```
+## Things done
 
-on native, non-cross-compilation builds roughly doubles the build steps
-and, by proxy, compute and time needed to build.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-So to resolve this, we conditionally change those values depending on
-whether we are cross-compiling or not.
-
-Co-authored-by: Adam Joseph <adam@westernsemico.com>
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 386957bed0c2..50d11ff39d84 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -387,9 +387,13 @@ let
-       # depending on which part of the codebase you are in; see:
-       # https://github.com/chromium/chromium/blob/d36462cc9279464395aea5e65d0893d76444a296/build/config/BUILDCONFIG.gn#L17-L44
-       custom_toolchain = "//build/toolchain/linux/unbundle:default";
-+      host_toolchain = "//build/toolchain/linux/unbundle:default";
-+      # We only build those specific toolchains when we cross-compile, as native non-cross-compilations would otherwise
-+      # end up building much more things than they need to (roughtly double the build steps and time/compute):
-+    } // lib.optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform) {
-       host_toolchain = "//build/toolchain/linux/unbundle:host";
-       v8_snapshot_toolchain = "//build/toolchain/linux/unbundle:host";
--
-+    } // {
-       host_pkg_config = "${pkgsBuildBuild.pkg-config}/bin/pkg-config";
-       pkg_config      = "${pkgsBuildHost.pkg-config}/bin/${stdenv.cc.targetPrefix}pkg-config";
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273436
+base-commit: 33f23ce7ed30ae69a531200d07112abd46b983c1

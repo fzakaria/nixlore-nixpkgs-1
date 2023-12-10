@@ -1,19 +1,25 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GNOME staging updates 2023-12-09
-Date: Sun, 10 Dec 2023 18:30:34 +0000
-Message-ID: <273161.r1774077311@nixpkgs.nixlore.dev>
-In-Reply-To: <273161@nixpkgs.nixlore.dev>
-References: <273161@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_setup-hooks/separate-debug-info.sh:_provide_`do?= =?utf-8?q?ntCompressDebugSection=E2=80=A6?=
+Date: Sun, 10 Dec 2023 18:30:39 +0000
+Message-ID: <273096.rc1421796289@nixpkgs.nixlore.dev>
+In-Reply-To: <273096.rc1421760193@nixpkgs.nixlore.dev>
+References: <273096@nixpkgs.nixlore.dev> <273096.rc1421760193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273161#pullrequestreview-1774077311
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273096#discussion_r1421796289
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
+> @@ -1,6 +1,13 @@
+>  export NIX_SET_BUILD_ID=1
+> -export NIX_LDFLAGS+=" --compress-debug-sections=zlib"
+> -export NIX_CFLAGS_COMPILE+=" -ggdb -Wa,--compress-debug-sections"
+> +export NIX_CFLAGS_COMPILE+=" -ggdb"
+> +if [[ -z "${dontCompressDebugSections-}" ]]; then
+> +    # Sometimes tools try to process debugging sections and fail on
+> +    # unusual compression mode like `bpftool`:
 
-Tests are happy again, thank you.
-
-Reviewed-by: amaxine <amaxine@users.noreply.github.com>
+OK

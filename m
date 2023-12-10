@@ -1,47 +1,52 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Quantenzitrone" <quantenzitrone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wl-gammarelay-rs: init at 0.3.2
-Date: Sun, 10 Dec 2023 16:43:28 +0000
-Message-ID: <273383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wl-gammarelay-rs: init at 0.3.2
+Date: Sun, 10 Dec 2023 16:43:29 +0000
+Message-ID: <273383.patch.3ba69a0eed98@nixpkgs.nixlore.dev>
+In-Reply-To: <273383@nixpkgs.nixlore.dev>
+References: <273383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273383/commits/3ba69a0eed98e4869fa79aacc40d34607d697429
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wl/wl-gammarelay-rs/package.nix | 27 ++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/wl/wl-gammarelay-rs/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273383
-base-commit: e52f0b97f07adc940feb9191d2606ce1b4c6d535
+diff --git a/pkgs/by-name/wl/wl-gammarelay-rs/package.nix b/pkgs/by-name/wl/wl-gammarelay-rs/package.nix
+new file mode 100644
+index 000000000000..b406e1466408
+--- /dev/null
++++ b/pkgs/by-name/wl/wl-gammarelay-rs/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "wl-gammarelay-rs";
++  version = "0.3.2";
++
++  src = fetchFromGitHub {
++    owner = "MaxVerevkin";
++    repo = "wl-gammarelay-rs";
++    rev = "v${version}";
++    hash = "sha256-md6e9nRCs6TZarwFD3/GQEoJSIhtdq++rIZTP7Vl0wQ=";
++  };
++
++  cargoHash = "sha256-TDP5RC7B7/ldpK22WsmXd6fSl2rHtvG0hP9NYzoEVYo=";
++
++  meta = {
++    description = "A simple program that provides DBus interface to control display temperature and brightness under wayland without flickering";
++    homepage = "https://github.com/MaxVerevkin/wl-gammarelay-rs";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "wl-gammarelay-rs";
++    maintainers = with lib.maintainers; [quantenzitrone];
++    platforms = lib.platforms.linux;
++  };
++}

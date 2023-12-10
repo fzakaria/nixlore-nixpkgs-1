@@ -1,36 +1,47 @@
-From: "PowerUser64" <blake@blakenorth.net>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raysession: 0.14.2 -> 0.14.3
-Date: Sun, 10 Dec 2023 06:30:21 +0000
-Message-ID: <273284.patch.1b6037891311@nixpkgs.nixlore.dev>
-In-Reply-To: <273284@nixpkgs.nixlore.dev>
-References: <273284@nixpkgs.nixlore.dev>
+Subject: Re: USB scanner does not work because SANE tries to write to lock file in /nix/store
+Date: Sun, 10 Dec 2023 06:31:33 +0000
+Message-ID: <273280.c1848873028@nixpkgs.nixlore.dev>
+In-Reply-To: <273280@nixpkgs.nixlore.dev>
+References: <273280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273284/commits/1b60378913119c9a69a2fb927d482de31cd37777
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273280#issuecomment-1848873028
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/raysession/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Probably the nix build sets `localstatedir` to a store path.
 
-diff --git a/pkgs/applications/audio/raysession/default.nix b/pkgs/applications/audio/raysession/default.nix
-index 4db6072a4805..61051f79b376 100644
---- a/pkgs/applications/audio/raysession/default.nix
-+++ b/pkgs/applications/audio/raysession/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonApplication rec {
-   pname = "raysession";
--  version = "0.14.2";
-+  version = "0.14.3";
- 
-   src = fetchurl {
-     url = "https://github.com/Houston4444/RaySession/releases/download/v${version}/RaySession-${version}-source.tar.gz";
--    sha256 = "sha256-qEN3zBK/goRLIZaU06XXm8H5yj4Qjj/NH+bkHkjhLaw=";
-+    sha256 = "sha256-3+g1zdjGkxNEpyuKuxzhr2p9gkEFjYAso4fPedbjmlY=";
-   };
- 
-   postPatch = ''
+Fixing it via:
+
+```
+  configureFlags = [
+    "--localstatedir=/var" # `sane-backends` puts e.g. lock files in here, must not be in /nix/store
+  ]
+```
+
+Other nixpkgs packages also set `"--localstatedir=/var"`.
+
+---
+
+Maybe nixpkgs should do this automatically for all `autoconf` packages?
+
+https://www.gnu.org/prep/standards/html_node/Directory-Variables.html
+
+> `localstatedir`
+> The directory for installing data files which the programs modify while they run
+> `$(localstatedir)` should normally be `/usr/local/var`, but write it as `$(prefix)/var`.
+
+Probably `$(prefix)/var` is what puts the nix store path in.
+
+---
+
+However, trying the workaround fails the build at step:
+
+```
+/nix/store/q1c2flcykgr4wwg5a6h450hxbk4ch589-bash-5.2-p15/bin/bash /build/sane-backends-1.2.1/install-sh -d -m 775 /var/lock
+mkdir: cannot create directory '/var': Permission denied
+mkdir: cannot create directory '/var': Permission denied
+```

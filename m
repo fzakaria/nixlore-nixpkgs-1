@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdenlive: Use ffmpeg-full for mlt
-Date: Sun, 10 Dec 2023 18:34:31 +0000
-Message-ID: <272656.merged.1702233271@nixpkgs.nixlore.dev>
-In-Reply-To: <272656@nixpkgs.nixlore.dev>
-References: <272656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: allow return to be an int
+Date: Sun, 10 Dec 2023 18:37:49 +0000
+Message-ID: <272920.r1774078145@nixpkgs.nixlore.dev>
+In-Reply-To: <272920@nixpkgs.nixlore.dev>
+References: <272920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272656
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272920#pullrequestreview-1774078145
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab09ab75a973afaab4fccf8181d3c07218fc3d53.
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

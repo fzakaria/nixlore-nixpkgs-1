@@ -1,15 +1,45 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.diffusers: init at 0.24.0
-Date: Sun, 10 Dec 2023 13:53:15 +0000
-Message-ID: <273097.merged.1702216395@nixpkgs.nixlore.dev>
-In-Reply-To: <273097@nixpkgs.nixlore.dev>
-References: <273097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-23.05] {ungoogled-,}chromium,chromedriver: 119.0.6045.199/105 -> 120.0.6099.71
+Date: Sun, 10 Dec 2023 13:55:39 +0000
+Message-ID: <273132.c1848972322@nixpkgs.nixlore.dev>
+In-Reply-To: <273132@nixpkgs.nixlore.dev>
+References: <273132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273097
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273132#issuecomment-1848972322
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7089845da9775aa1c6f176795aff726734a88317.
+Result of `nixpkgs-review pr 273132` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  20 packages built:
+
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- google-chrome
+- netflix
+- playwright-test
+- puppeteer-cli
+- python310Packages.pytest-playwright
+- python310Packages.pytest-playwright.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- reveal-md
+- selendroid
+- selenium-server-standalone
+- sharedown
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vhs
+- wayback
+
+---
+```
+nix-build -A stable -A ungoogled nixos/tests/chromium.nix
+/nix/store/4jz2kykr3gfrf4407lnh9slzbhbw2pl6-vm-test-run-chromium-stable
+/nix/store/ca237v7gvs7jrkhnw5nccp8nwvxl5k49-vm-test-run-chromium-ungoogled
+```

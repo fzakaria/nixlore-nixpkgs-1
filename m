@@ -1,26 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wilsonehusin" <wilsonehusin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sass: update deps to fix build failure
-Date: Sun, 10 Dec 2023 00:10:09 +0000
-Message-ID: <272950.c1848789206@nixpkgs.nixlore.dev>
-In-Reply-To: <272950@nixpkgs.nixlore.dev>
-References: <272950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonobuoy: 0.56.14 -> 0.57.1
+Date: Sun, 10 Dec 2023 00:13:03 +0000
+Message-ID: <272983.c1848790214@nixpkgs.nixlore.dev>
+In-Reply-To: <272983@nixpkgs.nixlore.dev>
+References: <272983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272950#issuecomment-1848789206
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272983#issuecomment-1848790214
+X-GitHub-Login: wilsonehusin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272950` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> version control information just don't belong into binaries.
 
-  1 package failed to build:
-
-- zitadel
-
-  4 packages built:
-
-- sass
-- styx
-- styx.lib
-- styx.themes
+I don't think I follow the reasoning here, but from end user standpoint it's valuable information to know which commit the binary came from and it's rather common practice to have it in many Go builds.

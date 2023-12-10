@@ -1,100 +1,55 @@
-From: "nanachi-gh" <nanachi-gh@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Shattered Pixel Dungeon, unable to initialize graphics display version 2.2.1
-Date: Sun, 10 Dec 2023 03:17:24 +0000
-Message-ID: <273261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: build a pythonEnv out of extraPackages to include dependencies
+Date: Sun, 10 Dec 2023 03:24:00 +0000
+Message-ID: <273262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273261
-X-GitHub-Login: nanachi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273262
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-unable to launch shattered pixel dungeon, crashes.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install shattered-pixel-dungeon with `nix-shell -p shattered-pixel-dungeon`
-2. launch shattered-pixel-dungeon in nix-shell
-3. ...
+By just appending site-packages to the extraPackages, you would get situations like pysaml2 being included in pythonpath, but not its dependencies like `pytz` and `dateutils`. This PR changes from just prepending site-packages to building a real pythonEnv including the extraPackages.
 
-### Expected behavior
-the game launches
+We could also mix the two pythonEnvs to a single one
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+This seems to work and resolve the issue of using saml2 with the new package structure, but maybe there's some reason it wasn't done like this in the first place?
 
-### Additional context
-```
-[nix-shell:~]$ shattered-pixel-dungeon 
-[LWJGL] [ThreadLocalUtil] Unsupported JNI version detected, this may result in a crash. Please inform LWJGL developers.
-[ALSOFT] (EE) Failed to set real-time priority for thread: Operation not permitted (1)
-[ALSOFT] (EE) Failed to set real-time priority for thread: Operation not permitted (1)
-[LWJGL] GLFW_API_UNAVAILABLE error
-        Description : GLX: Failed to load GLX
-        Stacktrace  :
-                org.lwjgl.glfw.GLFW.nglfwCreateWindow(GLFW.java:2024)
-                org.lwjgl.glfw.GLFW.glfwCreateWindow(GLFW.java:2197)
-                com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:520)
-                com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:462)
-                com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:448)
-                com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:162)
-                com.shatteredpixel.shatteredpixeldungeon.desktop.DesktopLauncher.main(DesktopLauncher.java:188)
-[GAME] com.badlogic.gdx.utils.GdxRuntimeException: Couldn't create window
-        at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createGlfwWindow(Lwjgl3Application.java:527)
-        at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:462)
-        at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.createWindow(Lwjgl3Application.java:448)
-        at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:162)
-        at com.shatteredpixel.shatteredpixeldungeon.desktop.DesktopLauncher.main(DesktopLauncher.java:188)
+This was tested in https://github.com/dali99/nixos-matrix-modules and the nixos tests in nixpkgs
 
+## Things done
 
-
-missing software! (we will try basic console input)
- ___________
-/           \ 
-| tiny file |
-|  dialogs  |
-\_____  ____/
-      \|
-tiny file dialogs on UNIX needs:
-   applescript or kdialog or yad or Xdialog
-or zenity (or matedialog or shellementary or qarma)
-or python (2 or 3) + tkinter + python-dbus (optional)
-or dialog (opens console if needed)
-or xterm + bash (opens console for basic input)
-or existing console for basic input
-
-
-Shattered Pixel Dungeon Has Crashed!
-
-Shattered Pixel Dungeon was not able to initialize its graphics display, sorry about that!
-
-This usually happens when your graphics card does not support OpenGL 2.0+, or has misconfigured graphics drivers.
-
-If you are certain the game should be working on your computer, feel free to message the developer (Evan@ShatteredPixel.com)
-
-version: 2.2.1
-
-press enter to continue
-```
-### Notify maintainers
-@fgaz
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.64, NixOS, 24.05 (Uakari), 24.05pre554642.f5c27c6136db`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(kunny): `"home-manager, nixpkgs"`
- - nixpkgs: `/home/kunny/.nix-defexpr/channels/nixpkgs`
-
-```
----
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/273261
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273262
+base-commit: b8c38597c9cc6ac11fc4ad61477880d7ddb14dcb

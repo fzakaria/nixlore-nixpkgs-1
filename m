@@ -1,57 +1,50 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: USB scanner does not work because SANE tries to write to lock file in /nix/store
-Date: Sun, 10 Dec 2023 05:59:00 +0000
-Message-ID: <273280.c1848868254@nixpkgs.nixlore.dev>
-In-Reply-To: <273280@nixpkgs.nixlore.dev>
-References: <273280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: 7.1.1-21 -> 7.1.1-23
+Date: Sun, 10 Dec 2023 06:02:36 +0000
+Message-ID: <273281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273280#issuecomment-1848868254
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273281
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect the code involved is this:
+## Description of changes
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-21...7.1.1-23
 
-https://github.com/miurahr/sane-backends/blob/9fc683d8837f176db761b0aaf2a9140feec8febf/sanei/sanei_access.c#L131-L136
+Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
 
-```c
-static void
-create_lock_filename( char *fn, const char *devname )
-{
-	char *p;
+## Things done
 
-	strcpy( fn, STRINGIFY(PATH_SANE_LOCK_DIR)"/LCK.." );
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-https://github.com/miurahr/sane-backends/blob/9fc683d8837f176db761b0aaf2a9140feec8febf/include/sane/sanei_access.h#L67-L84
+---
 
-```c
-/** Set a lock.
- *
- * The function tries to open/create exclusively a lock file in 
- * $PATH_SANE_LOCK_DIR.
- * If the file could be created successfully, the function fills in the
- * process ID.
- * The complete filename of the lockfile is created as follows:
- * $PATH_SANE_LOCK_DIR/LCK..&lt;devicename&gt;
- * If the lock could not be set, the function tries it until the timeout
- * period has been elapsed.
- *
- * @param devicename - unique part of the lockfile name
- * @param timeout    - time in seconds to try to set a lock
- * @return  
- * - SANE_STATUS_GOOD          - if the lock has been successfully set
- * - SANE_STATUS_ACCESS_DENIED - the lock could not set
- */
-extern SANE_Status sanei_access_lock( const char * devicename, SANE_Word timeout );
-```
+Add a :+1: [reaction] to [pull requests you find important].
 
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-```
-$ strings /nix/store/4wxksva2132pc1ddy4rk83mx2j8q9p82-sane-backends-1.2.1/lib/sane/libsane-plustek.so | grep /var/lock
-/nix/store/4wxksva2132pc1ddy4rk83mx2j8q9p82-sane-backends-1.2.1/1/var/lock/LCK..
-```
-
-Looks like the packaging overrode the `/var/lock/LCK..` string, putting the nix output store path prefix in front; that seems wrong.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273281
+base-commit: b576bc2681ccc45a341f8dafa3361fe4e6bbfd1f

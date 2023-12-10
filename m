@@ -1,50 +1,95 @@
-From: "ParetoOptimalDev" <ParetoOptimalDev@users.noreply.github.com>
+From: "codygman" <cody@codygman.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.llama-index: init at 0.9.13
-Date: Sun, 10 Dec 2023 02:32:18 +0000
-Message-ID: <273250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.llama-index: init at 0.9.13
+Date: Sun, 10 Dec 2023 02:32:19 +0000
+Message-ID: <273250.patch.6b4f37db84a2@nixpkgs.nixlore.dev>
+In-Reply-To: <273250@nixpkgs.nixlore.dev>
+References: <273250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273250/commits/6b4f37db84a2201f07d687c87b9318f539b63bfa
 X-GitHub-Login: ParetoOptimalDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://docs.llamaindex.ai/en/stable/
-https://github.com/run-llama/llama_index
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/llama-index/default.nix    | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llama-index/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273250
-base-commit: 2873a73123077953f3e6f34964466018876d87c4
+diff --git a/pkgs/development/python-modules/llama-index/default.nix b/pkgs/development/python-modules/llama-index/default.nix
+new file mode 100644
+index 000000000000..e3405b880a9a
+--- /dev/null
++++ b/pkgs/development/python-modules/llama-index/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, python
++, pydantic
++, dataclasses-json
++, httpx
++, openai
++, deprecated
++, tenacity
++, numpy
++, beautifulsoup4
++, pandas
++, fsspec
++, nest-asyncio
++, sqlalchemy
++, transformers
++, torch
++, nltk
++, aiostream
++}:
++
++buildPythonPackage rec {
++  pname = "llama-index";
++  version = "0.9.13";
++  format = "pyproject";
++
++  nativeBuildInputs = [ python.pkgs.poetry-core ];
++
++  propagatedBuildInputs = [
++    pydantic
++    dataclasses-json
++    httpx
++    openai
++    deprecated
++    tenacity
++    numpy
++    beautifulsoup4
++    pandas
++    fsspec
++    nest-asyncio
++    sqlalchemy
++    transformers
++    torch
++    nltk
++    aiostream
++  ];
++  src = fetchFromGitHub {
++    owner = "run-llama";
++    repo = "llama_index";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-sXG9yhls3zPHGYCSCJMDp4T02O4kCDp7pr40aWEplt8=";
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5f8285d98963..52e3b1a976dd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6477,6 +6477,8 @@ self: super: with self; {
+ 
+   lizard = callPackage ../development/python-modules/lizard { };
+ 
++  llama-index = callPackage ../development/python-modules/llama-index { };
++
+   llfuse = callPackage ../development/python-modules/llfuse {
+     inherit (pkgs) fuse;
+   };

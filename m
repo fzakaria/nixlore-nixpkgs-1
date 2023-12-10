@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] linux: drop XEN on 32-bit
-Date: Sun, 10 Dec 2023 15:16:19 +0000
-Message-ID: <273367.merged.1702221379@nixpkgs.nixlore.dev>
-In-Reply-To: <273367@nixpkgs.nixlore.dev>
-References: <273367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signalhound-spike: init at 3.9.0
+Date: Sun, 10 Dec 2023 15:18:05 +0000
+Message-ID: <273240.rc1421768977@nixpkgs.nixlore.dev>
+In-Reply-To: <273240.patch.360544f587c7@nixpkgs.nixlore.dev>
+References: <273240@nixpkgs.nixlore.dev> <273240.patch.360544f587c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273367
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273240#discussion_r1421768977
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as c2786e7084cbad90b4f9472d5b5e35ecb57958af.
+> diff --git a/pkgs/applications/science/electronics/signalhound-spike/default.nix b/pkgs/applications/science/electronics/signalhound-spike/default.nix
+> @@ -0,0 +1,149 @@
+> [...]
+> +    zlib
+> +    icu60
+> +    double-conversion1
+> +    glib
+> +  ]
+> +  + ":${stdenv.cc.cc.lib}/lib64";
+> +
+> +  installPhase = ''
+
+Make sure to run the preInstall and postInstall hooks with `runHook preInstall` and same for the post install

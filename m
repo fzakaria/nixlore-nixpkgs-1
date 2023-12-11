@@ -1,19 +1,16 @@
-From: "reinismu" <reinismu@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackmagic-desktop-video,decklink: 12.5a15 -> 12.7.1a1
-Date: Mon, 11 Dec 2023 15:04:36 +0000
-Message-ID: <266285.c1850260961@nixpkgs.nixlore.dev>
-In-Reply-To: <266285@nixpkgs.nixlore.dev>
-References: <266285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-session: init at 0-unstable-2024-01-17
+Date: Mon, 11 Dec 2023 16:47:07 +0000
+Message-ID: <266339.c1850464645@nixpkgs.nixlore.dev>
+In-Reply-To: <266339@nixpkgs.nixlore.dev>
+References: <266339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266285#issuecomment-1850260961
-X-GitHub-Login: reinismu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266339#issuecomment-1850464645
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I won't have time to debug the crash in the next 2 weeks or so; I can try to reproduce it after that.
-> 
-> With regards to bringing over the other utilities, including those in the mediaexpress package: i have plans to do so, just haven't had the time yet.
-
-Sorry to poke, but maybe you have recalled how you managed to fix driver crash?
+https://github.com/pop-os/cosmic-session/pull/19/commits/b5cd1a8c83500110296849e87befbb6b854877cd
+Might want to look at this and see what applicable.

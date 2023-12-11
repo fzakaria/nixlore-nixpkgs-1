@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.3.45 -> 6.3.46
-Date: Mon, 11 Dec 2023 10:43:46 +0000
-Message-ID: <273337.merged.1702291426@nixpkgs.nixlore.dev>
-In-Reply-To: <273337@nixpkgs.nixlore.dev>
-References: <273337@nixpkgs.nixlore.dev>
+Subject: Re: `msfconsole` of `metasploit` reported undefined method
+Date: Mon, 11 Dec 2023 10:43:48 +0000
+Message-ID: <273306.closed.1702291428@nixpkgs.nixlore.dev>
+In-Reply-To: <273306@nixpkgs.nixlore.dev>
+References: <273306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273306
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 703c832c76ec659bd8545d06eb2298c699131770.
+Closed.

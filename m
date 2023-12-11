@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "eskytthe" <eskytthe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Add contribution guidelines
-Date: Mon, 11 Dec 2023 16:23:46 +0000
-Message-ID: <272083.rc1422756804@nixpkgs.nixlore.dev>
-In-Reply-To: <272083.rc1422188965@nixpkgs.nixlore.dev>
-References: <272083@nixpkgs.nixlore.dev> <272083.rc1422188965@nixpkgs.nixlore.dev>
+Subject: Re: Systemd functions changed or broken running networkd and NixOS 23.11
+Date: Mon, 11 Dec 2023 16:45:22 +0000
+Message-ID: <272426.c1850461202@nixpkgs.nixlore.dev>
+In-Reply-To: <272426@nixpkgs.nixlore.dev>
+References: <272426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272083#discussion_r1422756804
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272426#issuecomment-1850461202
+X-GitHub-Login: eskytthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/README.md b/lib/README.md
-> @@ -36,6 +36,70 @@ The [module system](https://nixos.org/manual/nixpkgs/#module-system) spans multi
-> [...]
-> +### Name the interface appropriately
-> +
-> +When introducing new names to the interface, such as new function, or new function attributes,
-> +make sure to name it appropriately.
-> +
-> +Names should be self-explanatory and consistent with the rest of `lib`.
-> +If there's no obvious best name, include the alternatives you considered.
-> +If you don't know what name to choose, indicate this as a discussion point in the PR.
-
-I don't really mind either way, ping @h7x4
+@arianvp Thanks - yes will rename and try to test without that commit.

@@ -1,63 +1,58 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] discord: 0.0.35 -> 0.0.37
-Date: Mon, 11 Dec 2023 14:48:32 +0000
-Message-ID: <273559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] discord: 0.0.35 -> 0.0.37
+Date: Mon, 11 Dec 2023 14:48:33 +0000
+Message-ID: <273559.patch.fdb90f8daf5a@nixpkgs.nixlore.dev>
+In-Reply-To: <273559@nixpkgs.nixlore.dev>
+References: <273559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273559/commits/fdb90f8daf5aa2638f54edf75c9425f51c602f28
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Uncludes updates for all of these:
-
-Linux:
-- discord: 0.0.35 -> 0.0.37
-- discord-ptb: 0.0.56 -> 0.0.59
-- discord-canary: 0.0.184 -> 0.0.213
-- discord-development: 0.0.0 -> 0.0.1
-
-Darwin:
-- discord: 0.0.284 -> 0.0.287
-- discord-ptb: 0.0.87 -> 0.0.90
-- discord-canary: 0.0.340 -> 0.0.365
-- discord-development: 0.0.2 -> 0.0.10
-
-Superseeds PRs: #273524 #273530 #273531
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/discord/default.nix    | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273559
-base-commit: 5396aeb1b307c854982573df1061545eaa594834
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 6a5cdfd152de..0ab2012edee5 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -1,22 +1,23 @@
+ { branch ? "stable", callPackage, fetchurl, lib, stdenv }:
+ let
+-  versions = if stdenv.isLinux then {
+-    stable = "0.0.35";
+-    ptb = "0.0.56";
+-    canary = "0.0.184";
+-    development = "0.0.0";
+-  } else {
+-    stable = "0.0.284";
+-    ptb = "0.0.87";
+-    canary = "0.0.340";
+-    development = "0.0.2";
+-  };
++  versions =
++    if stdenv.isLinux then {
++      stable = "0.0.37";
++      ptb = "0.0.56";
++      canary = "0.0.184";
++      development = "0.0.0";
++    } else {
++      stable = "0.0.284";
++      ptb = "0.0.87";
++      canary = "0.0.340";
++      development = "0.0.2";
++    };
+   version = versions.${branch};
+   srcs = rec {
+     x86_64-linux = {
+       stable = fetchurl {
+         url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
+-        hash = "sha256-VcSRV9LDiUXduRt20kVeAnwinl6FmACQgn//W6eFyys=";
++        hash = "sha256-uyflZ1Zks7M1Re6DxuNUAkIuPY4wFSydf2AGMtIube8=";
+       };
+       ptb = fetchurl {
+         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";

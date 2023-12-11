@@ -1,40 +1,31 @@
 From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dialect: 2.1.1 -> 2.2.0
-Date: Mon, 11 Dec 2023 03:55:08 +0000
-Message-ID: <273475.patch.8c2765002feb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dialect: add foo-dogsquared and remove linsui in meta.maintainers
+Date: Mon, 11 Dec 2023 03:55:09 +0000
+Message-ID: <273475.patch.0dce92f856d6@nixpkgs.nixlore.dev>
 In-Reply-To: <273475@nixpkgs.nixlore.dev>
 References: <273475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273475/commits/8c2765002feb84c503bb1e75df1d367c42efefb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273475/commits/0dce92f856d622110b4bcda2201955dd5e3f5769
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/dialect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/dialect/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/dialect/default.nix b/pkgs/applications/misc/dialect/default.nix
-index 519f12490f18..aaa83b14d30a 100644
+index aaa83b14d30a..a9dc13e26be2 100644
 --- a/pkgs/applications/misc/dialect/default.nix
 +++ b/pkgs/applications/misc/dialect/default.nix
-@@ -19,7 +19,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "dialect";
--  version = "2.1.1";
-+  version = "2.2.0";
- 
-   format = "other";
- 
-@@ -28,7 +28,7 @@ python3.pkgs.buildPythonApplication rec {
-     repo = pname;
-     rev = version;
-     fetchSubmodules = true;
--    hash = "sha256-ytZnolQTOj0dpv+ouN1N7sypr1LxSN/Uhp7qP0ZOTHE=";
-+    hash = "sha256-+0qA+jFYrK3K3mJNvxTvnT/3q4c51H0KgEMjzvV34Zs=";
+@@ -74,7 +74,7 @@ python3.pkgs.buildPythonApplication rec {
+   meta = with lib; {
+     homepage = "https://github.com/dialect-app/dialect";
+     description = "A translation app for GNOME";
+-    maintainers = with maintainers; [ linsui ];
++    maintainers = with maintainers; [ foo-dogsquared ];
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
    };
- 
-   nativeBuildInputs = [

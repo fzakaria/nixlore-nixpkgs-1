@@ -1,21 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cxxtools, tntnet: 2.2.1 -> 3.0; tntdb: 1.3 -> 1.4
-Date: Mon, 11 Dec 2023 13:01:35 +0000
-Message-ID: <273440.c1850037216@nixpkgs.nixlore.dev>
-In-Reply-To: <273440@nixpkgs.nixlore.dev>
-References: <273440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland-run: init at 0.0.2
+Date: Mon, 11 Dec 2023 13:03:22 +0000
+Message-ID: <273453.rc1422439665@nixpkgs.nixlore.dev>
+In-Reply-To: <273453.patch.15a643171de0@nixpkgs.nixlore.dev>
+References: <273453@nixpkgs.nixlore.dev> <273453.patch.15a643171de0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273440#issuecomment-1850037216
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273453#discussion_r1422439665
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273440` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/xw/xwayland-run/package.nix b/pkgs/by-name/xw/xwayland-run/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    python3
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "A set of small utilities revolving around running Xwayland
+> +and various Wayland compositor headless.";
 
-  3 packages built:
-
-- cxxtools
-- tntdb
-- tntnet
+```suggestion
+    description = "A set of small utilities revolving around running Xwayland and various Wayland compositor headless";
+```

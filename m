@@ -1,19 +1,15 @@
-From: "JoshVanL" <JoshVanL@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmctl: 1.13.2 -> 1.13.3
-Date: Mon, 11 Dec 2023 12:53:22 +0000
-Message-ID: <273498.r1775076773@nixpkgs.nixlore.dev>
-In-Reply-To: <273498@nixpkgs.nixlore.dev>
-References: <273498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leftwm: add `meta.mainProgram`
+Date: Mon, 11 Dec 2023 12:59:19 +0000
+Message-ID: <273504.merged.1702299559@nixpkgs.nixlore.dev>
+In-Reply-To: <273504@nixpkgs.nixlore.dev>
+References: <273504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273498#pullrequestreview-1775076773
-X-GitHub-Login: JoshVanL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273504
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: JoshVanL <JoshVanL@users.noreply.github.com>
+Merged into master as 350930355b50364dbe08d102a7782e65cc52dae5.

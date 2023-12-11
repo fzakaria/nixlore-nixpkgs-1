@@ -1,17 +1,15 @@
-From: "eyeinsky" <eyeinsky@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add package simplex-chat
-Date: Mon, 11 Dec 2023 14:48:13 +0000
-Message-ID: <273238.c1850227875@nixpkgs.nixlore.dev>
-In-Reply-To: <273238@nixpkgs.nixlore.dev>
-References: <273238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firejail: fix typo
+Date: Mon, 11 Dec 2023 14:51:13 +0000
+Message-ID: <273545.merged.1702306273@nixpkgs.nixlore.dev>
+In-Reply-To: <273545@nixpkgs.nixlore.dev>
+References: <273545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273238#issuecomment-1850227875
-X-GitHub-Login: eyeinsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273545
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When within nixpkgs repo folder, does this work `nix-build . -A haskellPackages.integer-conversion`?
-
-I can at least see the package being present in pkgs/development/haskell-modules/hackage-packages.nix.
+Merged into master as 6e9bc19487cedca8c4d3c005a5c33ff59d454327.

@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_appstream:_0.15.5_=E2=86=92_1.0.1?=
-Date: Mon, 11 Dec 2023 15:47:39 +0000
-Message-ID: <273297.c1850347330@nixpkgs.nixlore.dev>
-In-Reply-To: <273297@nixpkgs.nixlore.dev>
-References: <273297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squid: 5.9 -> 6.6
+Date: Mon, 11 Dec 2023 15:49:04 +0000
+Message-ID: <273464.merged.1702309744@nixpkgs.nixlore.dev>
+In-Reply-To: <273464@nixpkgs.nixlore.dev>
+References: <273464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273297#issuecomment-1850347330
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273464
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM.
+Merged into master as c8137317aa204ccef28ee0f78cabaefcc1fdbace.

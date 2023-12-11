@@ -1,87 +1,79 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "TaTsuuYa" <TaTsuuYa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qlog: 0.29.2 -> 0.30.0
-Date: Mon, 11 Dec 2023 18:34:02 +0000
-Message-ID: <273607.patch.f19386d03dba@nixpkgs.nixlore.dev>
-In-Reply-To: <273607@nixpkgs.nixlore.dev>
-References: <273607@nixpkgs.nixlore.dev>
+Subject: Heroic protocol not working
+Date: Mon, 11 Dec 2023 18:35:03 +0000
+Message-ID: <273608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273607/commits/f19386d03dba0993c5f175d2982abef8f32fd5ae
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273608
+X-GitHub-Login: TaTsuuYa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/qlog/default.nix |  8 ++----
- pkgs/applications/radio/qlog/mac.patch   | 32 ------------------------
- 2 files changed, 2 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/applications/radio/qlog/mac.patch
+### Describe the bug
+So basically when I try launching games from the Heroic launcher nothing happens. When I checked the .desktop file, `Exec` set to: `xdg-open heroic://launch/legendary/0a2d9f6403244d12969e11da6713137b`.
+I tried running the command in the console I got:
+```console
+[tatsuuya@nixos:~]$ xdg-open heroic://launch/legendary/0a2d9f6403244d12969e11da6713137b
+gio: heroic://launch/legendary/0a2d9f6403244d12969e11da6713137b: The specified location is not supported
+```
 
-diff --git a/pkgs/applications/radio/qlog/default.nix b/pkgs/applications/radio/qlog/default.nix
-index 5a790a12cdae..9c43d40681f0 100644
---- a/pkgs/applications/radio/qlog/default.nix
-+++ b/pkgs/applications/radio/qlog/default.nix
-@@ -16,22 +16,18 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qlog";
--  version = "0.29.2";
-+  version = "0.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "foldynl";
-     repo = "QLog";
-     rev = "v${version}";
--    hash = "sha256-g7WgFQPMOaD+3YllZqpykslmPYT/jNVK7/1xaPdbti4=";
-+    hash = "sha256-WgLUIWggUKHPjVa6brkJzeRMZli/qhfu4jatf+JYIRU=";
-     fetchSubmodules = true;
-   };
- 
-   env.NIX_LDFLAGS = "-lhamlib";
- 
--  patches = [
--    ./mac.patch
--  ];
--
-   buildInputs = [
-     qtbase
-     qtcharts
-diff --git a/pkgs/applications/radio/qlog/mac.patch b/pkgs/applications/radio/qlog/mac.patch
-deleted file mode 100644
-index 661d508ab4e5..000000000000
---- a/pkgs/applications/radio/qlog/mac.patch
-+++ /dev/null
-@@ -1,32 +0,0 @@
--From 2b0ed30806b34315962da382cb41edf5f19b231e Mon Sep 17 00:00:00 2001
--From: =?UTF-8?q?Maciej=20Kr=C3=BCger?= <mkg20001@gmail.com>
--Date: Sat, 25 Nov 2023 14:22:24 +0100
--Subject: [PATCH] Add installation to PREFIX on mac when set
--
--This allows the app to be shipped in a non-bundeled version
--
--We need this to ship the app on macOS with nix
-----
-- QLog.pro | 6 ++++++
-- 1 file changed, 6 insertions(+)
--
--diff --git a/QLog.pro b/QLog.pro
--index db6686f..576bfe1 100644
----- a/QLog.pro
--+++ b/QLog.pro
--@@ -386,6 +386,12 @@ macx: {
--    equals(QT_MAJOR_VERSION, 6): LIBS += -lqt6keychain
--    equals(QT_MAJOR_VERSION, 5): LIBS += -lqt5keychain
--    DISTFILES +=
--+
--+   # This allows the app to be shipped in a non-bundeled version
--+   !isEmpty(PREFIX) {
--+     target.path = $$PREFIX
--+     INSTALLS += target
--+   }
-- }
-- 
-- win32: {
---- 
--2.42.0
--
+Running `xdg-open heroic` gives:
+```console
+[tatsuuya@nixos:~]$ xdg-open heroic
+gio: file:///home/tatsuuya/heroic: Error when getting information for file “/home/tatsuuya/heroic”: No such file or directory
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Serch for the game
+2. Click on it
+3. Nothing happens
+
+### Expected behavior
+The game should launch normally.
+
+### Additional context
+```console
+[tatsuuya@nixos:~]$ neofetch 
+          ▗▄▄▄       ▗▄▄▄▄    ▄▄▄▖
+          ▜███▙       ▜███▙  ▟███▛
+           ▜███▙       ▜███▙▟███▛             tatsuuya@nixos 
+            ▜███▙       ▜██████▛              -------------- 
+     ▟█████████████████▙ ▜████▛     ▟▙        OS: NixOS 23.11.1209.933d7dc15509 (Tapir) x86_64 
+    ▟███████████████████▙ ▜███▙    ▟██▙       Host: ASUSTeK COMPUTER INC. GU502LU 
+           ▄▄▄▄▖           ▜███▙  ▟███▛       Kernel: 6.1.64 
+          ▟███▛             ▜██▛ ▟███▛        Uptime: 2 hours, 6 mins 
+         ▟███▛               ▜▛ ▟███▛         Packages: 1502 (nix-system), 1854 (nix-user), 185 (nix-default) 
+▟███████████▛                  ▟██████████▙   Shell: bash 5.2.15 
+▜██████████▛                  ▟███████████▛   Resolution: 1920x1080 
+      ▟███▛ ▟▙               ▟███▛            DE: GNOME 45.1 (Wayland) 
+     ▟███▛ ▟██▙             ▟███▛             WM: Mutter 
+    ▟███▛  ▜███▙           ▝▀▀▀▀              WM Theme: Adwaita 
+    ▜██▛    ▜███▙ ▜██████████████████▛        Theme: Adwaita [GTK2/3] 
+     ▜▛     ▟████▙ ▜████████████████▛         Icons: Adwaita [GTK2/3] 
+           ▟██████▙       ▜███▙               Terminal: kgx 
+          ▟███▛▜███▙       ▜███▙              CPU: Intel i7-10750H (12) @ 5.000GHz 
+         ▟███▛  ▜███▙       ▜███▙             GPU: NVIDIA GeForce GTX 1660 Ti Mobile 
+         ▝▀▀▀    ▀▀▀▀▘       ▀▀▀▘             GPU: Intel CometLake-H GT2 [UHD Graphics] 
+                                              Memory: 5636MiB / 15789MiB
+```
+
+### Notify maintainers
+@aidalgol
+
+### Metadata
+
+```console
+[tatsuuya@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.64, NixOS, 23.11 (Tapir), 23.11.1209.933d7dc15509`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/273608

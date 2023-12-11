@@ -1,17 +1,16 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: electron_bin variants still have issues finding lib*GL
-Date: Mon, 11 Dec 2023 10:55:17 +0000
-Message-ID: <272912.c1849826511@nixpkgs.nixlore.dev>
-In-Reply-To: <272912@nixpkgs.nixlore.dev>
-References: <272912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.05] bluez: apply patch for CVE-2023-45866
+Date: Mon, 11 Dec 2023 11:03:24 +0000
+Message-ID: <272747.c1849839566@nixpkgs.nixlore.dev>
+In-Reply-To: <272747@nixpkgs.nixlore.dev>
+References: <272747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272912#issuecomment-1849826511
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272747#issuecomment-1849839566
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note what @lilyinstarlight wrote on the issues/PRs linked above:
-
-> It was working by accident before, because cairo lib pulled in libEGL so dlopen didn't need to search rpath when called in libGLESv2. The fix should be to add the rpath to the libGLESv2 lib in the chromium-unwrapped derivation postFixup rather than on the chromium executable itself. I'm preparing a PR now
+Whole stdenv (including coreutils) seems OK now on Hydra, on current staging-23.05 branch: https://hydra.nixos.org/build/243659440
+https://hydra.nixos.org/build/243659463

@@ -1,24 +1,27 @@
-From: "rake5k" <rake5k@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: hid-fanatecff
-Date: Sun, 10 Dec 2023 21:34:04 +0000
-Message-ID: <271117.c1849091934@nixpkgs.nixlore.dev>
-In-Reply-To: <271117@nixpkgs.nixlore.dev>
-References: <271117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: add shared libs and split llvm
+Date: Mon, 11 Dec 2023 03:44:00 +0000
+Message-ID: <271379.rc1421915247@nixpkgs.nixlore.dev>
+In-Reply-To: <271379.rc1421776743@nixpkgs.nixlore.dev>
+References: <271379@nixpkgs.nixlore.dev> <271379.rc1421776743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271117#issuecomment-1849091934
-X-GitHub-Login: rake5k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271379#discussion_r1421915247
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not at all, thank you a lot for looking into it! But I am glad to help out with testing if it would help.
-On Thursday, December 7th, 2023 at 23:00, Phil A Thompson ***@***.***> wrote:
+> diff --git a/pkgs/development/compilers/circt/circt-llvm.nix b/pkgs/development/compilers/circt/circt-llvm.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +, ninja
+> +, circt
+> +, llvm
+> +, python3
+> +}: stdenv.mkDerivation {
+> +  pname = circt.pname + "-llvm";
+> +  version = circt.version;
+> +  src = circt.src + /llvm;
 
-
-> @rake5k Have you got a working config for this? If not I'm working on it.
-> 
-
-> —
-> Reply to this email directly, view it on GitHub, or unsubscribe.
-> You are receiving this because you were mentioned.[https://mail.proton.me/api/core/v4/images?Url=https%3A%2F%2Fgithub.com%2Fnotifications%2Fbeacon%2FADDHT4KBWIOCXWOVJS5F2IDYII4A7A5CNFSM6AAAAABAATPINGWGG33NNVSW45C7OR4XAZNMJFZXG5LFINXW23LFNZ2KUY3PNVWWK3TUL5UWJTTOBJUL4.gif&DryRun=0&UID=33ljwl65sijafmrg6zc75tlsrz6a2iji]
+Less copies sounds good. I'll fix it.

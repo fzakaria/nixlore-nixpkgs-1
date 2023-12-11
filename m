@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webtorrent-mpv-hook:_1.3.3_=E2=86=92_1.4.1?=
-Date: Mon, 11 Dec 2023 15:43:17 +0000
-Message-ID: <273196.merged.1702309397@nixpkgs.nixlore.dev>
-In-Reply-To: <273196@nixpkgs.nixlore.dev>
-References: <273196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.11] upx: 4.2.0 -> 4.2.1, add update script, version test, finalAttrs
+Date: Mon, 11 Dec 2023 15:44:25 +0000
+Message-ID: <273553.merged.1702309465@nixpkgs.nixlore.dev>
+In-Reply-To: <273553@nixpkgs.nixlore.dev>
+References: <273553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273196
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273553
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5307b781bf98a46611f38729b8fc4a057c06cf6.
+Merged into release-23.11 as 7e9e33b5192e3280c4914c96209a3c18810b20f1.

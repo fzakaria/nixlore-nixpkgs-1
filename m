@@ -1,20 +1,19 @@
-From: "benichu" <benichu@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sparrow: 1.7.9 -> 1.8.1
-Date: Mon, 11 Dec 2023 12:02:30 +0000
-Message-ID: <270238.c1849941168@nixpkgs.nixlore.dev>
+Date: Mon, 11 Dec 2023 12:37:35 +0000
+Message-ID: <270238.c1849997184@nixpkgs.nixlore.dev>
 In-Reply-To: <270238@nixpkgs.nixlore.dev>
 References: <270238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270238#issuecomment-1849941168
-X-GitHub-Login: benichu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270238#issuecomment-1849997184
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this package update :pray: 
+Changes are not backported automatically.
 
-I just have a question about this kind of updates, are they automatically backported to the latest stable release (as of today `23-11`) ? 
-If not, what is the best way to selectively use some updated packages within a stable release?
+However, you can "pin" Nixpkgs to gain access to specific packages from the unstable branch. See https://nixos.wiki/wiki/FAQ/Pinning_Nixpkgs
 
-The answer might be here https://github.com/NixOS/nixpkgs/blob/d88425e91ca77d6041fd0c1801012bcbe0fae56b/CONTRIBUTING.md#backporting-changes but it's not very clear to me...
+If you're using Nix Flakes to build NixOS, then pinning is easier since you simply have to add the unstable branch as another flake input.

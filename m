@@ -1,22 +1,17 @@
-From: "larsr" <larsr@users.noreply.github.com>
+From: "nix-julia" <nix-julia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [coq] metacoq library, update checksums for coq 8.17 and 8.18
-Date: Mon, 11 Dec 2023 14:17:29 +0000
-Message-ID: <273541.c1850171067@nixpkgs.nixlore.dev>
-In-Reply-To: <273541@nixpkgs.nixlore.dev>
-References: <273541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add package simplex-chat
+Date: Mon, 11 Dec 2023 14:18:01 +0000
+Message-ID: <273238.r1775236122@nixpkgs.nixlore.dev>
+In-Reply-To: <273238@nixpkgs.nixlore.dev>
+References: <273238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273541#issuecomment-1850171067
-X-GitHub-Login: larsr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273238#pullrequestreview-1775236122
+X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes introduced in the default.nix by metacoq 
-will no longer build coq 8.16 and below, because the 
-build scripts were modified.
+Changes requested.
 
-Now it builds 8.17 and 8.18 
-but not 8.16, 8.15, 8.14.
-
-`default.nix` need to handle both old and new builds.
+i think you don't need to use pkgs at all just add everything you need from as attrs of function arg

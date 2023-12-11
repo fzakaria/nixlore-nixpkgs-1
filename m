@@ -1,15 +1,18 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c3c: unstable-2021-07-30 -> 0.5.5
-Date: Mon, 11 Dec 2023 10:49:14 +0000
-Message-ID: <271534.c1849816709@nixpkgs.nixlore.dev>
-In-Reply-To: <271534@nixpkgs.nixlore.dev>
-References: <271534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-12-01
+Date: Mon, 11 Dec 2023 11:22:09 +0000
+Message-ID: <271377.c1849873135@nixpkgs.nixlore.dev>
+In-Reply-To: <271377@nixpkgs.nixlore.dev>
+References: <271377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271534#issuecomment-1849816709
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377#issuecomment-1849873135
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SMFloris is this PR in draft, or ready for merge? I was wondering that at least for the time being, we could make the `x86-64-linux` version work properly.
+- `plasma5Packages.phonon` on `*-darwin`, blocking ~240 builds
+  https://hydra.nixos.org/build/243416145
+  https://hydra.nixos.org/build/243454165
+  EDIT: oops, that regressed on nixpkgs master already, so it doesn't really belong into this PR's thread

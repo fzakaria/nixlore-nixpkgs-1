@@ -1,21 +1,145 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] couchdb3: 3.3.2 -> 3.3.3
-Date: Mon, 11 Dec 2023 07:47:00 +0000
-Message-ID: <273117.r1774445291@nixpkgs.nixlore.dev>
-In-Reply-To: <273117@nixpkgs.nixlore.dev>
-References: <273117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.imageio: 2.33.0 -> 2.33.1
+Date: Mon, 11 Dec 2023 07:49:16 +0000
+Message-ID: <273488.c1849490955@nixpkgs.nixlore.dev>
+In-Reply-To: <273488@nixpkgs.nixlore.dev>
+References: <273488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273117#pullrequestreview-1774445291
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273488#issuecomment-1849490955
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 273488` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks good.
+  16 packages marked as broken and skipped:
 
-Changelog only mentions non-breaking fixes. Builds seem to work according to the github checks.
+- napari
+- napari.dist
+- ome_zarr
+- ome_zarr.dist
+- python310Packages.bsuite
+- python310Packages.bsuite.dist
+- python310Packages.napari
+- python310Packages.napari.dist
+- python310Packages.ome-zarr
+- python310Packages.ome-zarr.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.napari
+- python311Packages.napari.dist
+- python311Packages.ome-zarr
+- python311Packages.ome-zarr.dist
 
-Reviewed-by: ctheune <ctheune@users.noreply.github.com>
+  108 packages built:
+
+- deface
+- deface.dist
+- hydrus
+- hydrus.doc
+- python310Packages.albumentations
+- python310Packages.albumentations.dist
+- python310Packages.aplpy
+- python310Packages.aplpy.dist
+- python310Packages.batchgenerators
+- python310Packages.batchgenerators.dist
+- python310Packages.dask-image
+- python310Packages.dask-image.dist
+- python310Packages.dremel3dpy
+- python310Packages.dremel3dpy.dist
+- python310Packages.env-canada
+- python310Packages.env-canada.dist
+- python310Packages.glueviz
+- python310Packages.glueviz.dist
+- python310Packages.glymur
+- python310Packages.glymur.dist
+- python310Packages.handout
+- python310Packages.handout.dist
+- python310Packages.imagecorruptions
+- python310Packages.imagecorruptions.dist
+- python310Packages.imageio
+- python310Packages.imageio.dist
+- python310Packages.insightface
+- python310Packages.insightface.dist
+- python310Packages.lime
+- python310Packages.lime.dist
+- python310Packages.moviepy
+- python310Packages.moviepy.dist
+- python310Packages.mung
+- python310Packages.mung.dist
+- python310Packages.muscima
+- python310Packages.muscima.dist
+- python310Packages.napari-console
+- python310Packages.napari-console.dist
+- python310Packages.napari-svg
+- python310Packages.napari-svg.dist
+- python310Packages.omrdatasettools
+- python310Packages.omrdatasettools.dist
+- python310Packages.pims
+- python310Packages.pims.dist
+- python310Packages.psd-tools
+- python310Packages.psd-tools.dist
+- python310Packages.pvextractor
+- python310Packages.pvextractor.dist
+- python310Packages.pyvista
+- python310Packages.pyvista.dist
+- python310Packages.scikit-image
+- python310Packages.scikit-image.dist
+- python310Packages.slicedimage
+- python310Packages.slicedimage.dist
+- python310Packages.spectral-cube
+- python310Packages.spectral-cube.dist
+- python311Packages.albumentations
+- python311Packages.albumentations.dist
+- python311Packages.aplpy
+- python311Packages.aplpy.dist
+- python311Packages.batchgenerators
+- python311Packages.batchgenerators.dist
+- python311Packages.dask-image
+- python311Packages.dask-image.dist
+- python311Packages.dremel3dpy
+- python311Packages.dremel3dpy.dist
+- python311Packages.env-canada
+- python311Packages.env-canada.dist
+- python311Packages.glueviz
+- python311Packages.glueviz.dist
+- python311Packages.glymur
+- python311Packages.glymur.dist
+- python311Packages.handout
+- python311Packages.handout.dist
+- python311Packages.imagecorruptions
+- python311Packages.imagecorruptions.dist
+- python311Packages.imageio
+- python311Packages.imageio.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.lime
+- python311Packages.lime.dist
+- python311Packages.moviepy
+- python311Packages.moviepy.dist
+- python311Packages.mung
+- python311Packages.mung.dist
+- python311Packages.muscima
+- python311Packages.muscima.dist
+- python311Packages.napari-console
+- python311Packages.napari-console.dist
+- python311Packages.napari-svg
+- python311Packages.napari-svg.dist
+- python311Packages.omrdatasettools
+- python311Packages.omrdatasettools.dist
+- python311Packages.pims
+- python311Packages.pims.dist
+- python311Packages.psd-tools
+- python311Packages.psd-tools.dist
+- python311Packages.pvextractor
+- python311Packages.pvextractor.dist
+- python311Packages.pyvista
+- python311Packages.pyvista.dist
+- python311Packages.scikit-image
+- python311Packages.scikit-image.dist
+- python311Packages.slicedimage
+- python311Packages.slicedimage.dist
+- python311Packages.spectral-cube
+- python311Packages.spectral-cube.dist

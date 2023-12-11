@@ -1,56 +1,26 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "stackcoder" <stackcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] nixos/ipu6: add support for ipu6epmtl
-Date: Mon, 11 Dec 2023 16:26:18 +0000
-Message-ID: <273590.patch.d70968cece0d@nixpkgs.nixlore.dev>
-In-Reply-To: <273590@nixpkgs.nixlore.dev>
-References: <273590@nixpkgs.nixlore.dev>
+Subject: luksroot: Use keyctl over ramfs
+Date: Mon, 11 Dec 2023 16:27:47 +0000
+Message-ID: <273591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273590/commits/d70968cece0d57034f4f74de459316e26aaace07
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273591
+X-GitHub-Login: stackcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 85169ed61cb1a7bca075084e3ebe3cb96e359205)
----
- nixos/modules/hardware/video/webcam/ipu6.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+When the option [reusePassphrases](https://mynixos.com/nixpkgs/option/boot.initrd.luks.reusePassphrases) is activated nixos [stores](https://github.com/NixOS/nixpkgs/blob/cc4c44de5c0eaabb7c8cb3f0aa25ded435c9db17/nixos/modules/system/boot/luksroot.nix#L197) the plaintext passphrase on a ramdisk located at `/crypt-ramfs/passphrase`. The wohle ramdisk is destoryed using umount later by [postCommands](https://github.com/NixOS/nixpkgs/blob/cc4c44de5c0eaabb7c8cb3f0aa25ded435c9db17/nixos/modules/system/boot/luksroot.nix#L143). While umount [just frees](https://github.com/torvalds/linux/blob/a39b6ac3781d46ba18193c9dbb2110f31e9bffe9/fs/ramfs/inode.c#L259C23-L259C23) the memory the password might still resists somewhere.
 
-diff --git a/nixos/modules/hardware/video/webcam/ipu6.nix b/nixos/modules/hardware/video/webcam/ipu6.nix
-index acfacfbf114d..c2dbdc217bd6 100644
---- a/nixos/modules/hardware/video/webcam/ipu6.nix
-+++ b/nixos/modules/hardware/video/webcam/ipu6.nix
-@@ -13,11 +13,12 @@ in
-     enable = mkEnableOption (lib.mdDoc "support for Intel IPU6/MIPI cameras");
- 
-     platform = mkOption {
--      type = types.enum [ "ipu6" "ipu6ep" ];
-+      type = types.enum [ "ipu6" "ipu6ep" "ipu6epmtl" ];
-       description = lib.mdDoc ''
-         Choose the version for your hardware platform.
- 
--        Use `ipu6` for Tiger Lake and `ipu6ep` for Alder Lake respectively.
-+        Use `ipu6` for Tiger Lake, `ipu6ep` for Alder Lake or Raptor Lake,
-+        and `ipu6epmtl` for Meteor Lake.
-       '';
-     };
- 
-@@ -42,14 +43,13 @@ in
- 
-       extraPackages = with pkgs.gst_all_1; [ ]
-         ++ optional (cfg.platform == "ipu6") icamerasrc-ipu6
--        ++ optional (cfg.platform == "ipu6ep") icamerasrc-ipu6ep;
-+        ++ optional (cfg.platform == "ipu6ep") icamerasrc-ipu6ep
-+        ++ optional (cfg.platform == "ipu6epmtl") icamerasrc-ipu6epmtl;
- 
-       input = {
-         pipeline = "icamerasrc";
--        format = mkIf (cfg.platform == "ipu6ep") (mkDefault "NV12");
-+        format = mkIf (cfg.platform != "ipu6") (mkDefault "NV12");
-       };
-     };
--
-   };
--
- }
+Even if a ramdisk is used here, the [Kernel Key Retention Service](https://docs.kernel.org/security/keys/core.html) resp. [keyctl](https://manpages.debian.org/bullseye/keyutils/keyctl.1.en.html) is better suited for this purpose. That's how Debian implemented their luks passphrase caching, within mostly [two scripts](https://cryptsetup-team.pages.debian.net/cryptsetup/README.keyctl.html): [decrypt_keyctl](https://salsa.debian.org/cryptsetup-team/cryptsetup/-/blob/debian/bullseye/debian/scripts/decrypt_keyctl) and [cryptdisks-functions](https://salsa.debian.org/cryptsetup-team/cryptsetup/-/blob/debian/bullseye/debian/cryptdisks-functions).
+
+Compared to the current solution kernel keyring offers advantages:
+- More secure, the kernel handles expiry
+- No explicit and currently missing wipe of the passphrase file neccessary
+- Unlock multiple disks in paralell or disks attached later using systemd units
+- Could be accessible after initrd stage to derive sectrets for other services
+
+What do you think of using keyctl over ramfs for reusePassphrases, should we replace it or add an option? If I would make a PR for this, is there a chance to get it upstream?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/273591

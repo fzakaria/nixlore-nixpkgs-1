@@ -1,19 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.0.15 -> 1.0.16
-Date: Mon, 11 Dec 2023 03:30:16 +0000
-Message-ID: <273463.c1849268158@nixpkgs.nixlore.dev>
-In-Reply-To: <273463@nixpkgs.nixlore.dev>
-References: <273463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-git: init at 5.11.0
+Date: Mon, 11 Dec 2023 03:31:56 +0000
+Message-ID: <273259.c1849269176@nixpkgs.nixlore.dev>
+In-Reply-To: <273259@nixpkgs.nixlore.dev>
+References: <273259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273463#issuecomment-1849268158
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273259#issuecomment-1849269176
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273463` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- bun
+My bad. The original intention is just to attempt to package `go-git`, utilizing the new `by-name` directory. Currently, it is not a very useful tool in itself.

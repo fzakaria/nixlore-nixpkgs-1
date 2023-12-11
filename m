@@ -1,27 +1,15 @@
-From: "kugland" <kugland@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] subtitlecomposer: init at 0.8.0
-Date: Mon, 11 Dec 2023 15:02:31 +0000
-Message-ID: <273272.rc1422611105@nixpkgs.nixlore.dev>
-In-Reply-To: <273272.rc1422334521@nixpkgs.nixlore.dev>
-References: <273272@nixpkgs.nixlore.dev> <273272.rc1422334521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pylint: 3.0.2 -> 3.0.3
+Date: Mon, 11 Dec 2023 15:02:53 +0000
+Message-ID: <273540.c1850257375@nixpkgs.nixlore.dev>
+In-Reply-To: <273540@nixpkgs.nixlore.dev>
+References: <273540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273272#discussion_r1422611105
-X-GitHub-Login: kugland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273540#issuecomment-1850257375
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/subtitlecomposer/package.nix b/pkgs/by-name/su/subtitlecomposer/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    domain = "invent.kde.org";
-> +    owner = "multimedia";
-> +    repo = "subtitlecomposer";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-RKS3VTtpxnox0hzessMHmoGPpT+Ho0b3fxtQMGw9OrM=";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake extra-cmake-modules ];
-
-Should I add it?
+Fixed in d36abf0ca7552df075f44ac24acd8994e6b4896f

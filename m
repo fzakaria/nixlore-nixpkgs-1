@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcli: 2.0.0 -> 2.1.0
-Date: Mon, 11 Dec 2023 05:23:32 +0000
-Message-ID: <273482.patch.bc9e74ff4045@nixpkgs.nixlore.dev>
-In-Reply-To: <273482@nixpkgs.nixlore.dev>
-References: <273482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainer-list: make `github`, `githubId` mandatory fields
+Date: Mon, 11 Dec 2023 05:55:31 +0000
+Message-ID: <273220.c1849373146@nixpkgs.nixlore.dev>
+In-Reply-To: <273220@nixpkgs.nixlore.dev>
+References: <273220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273482/commits/bc9e74ff4045750db927267257cc337889f17ce1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#issuecomment-1849373146
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gc/gcli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> And if there's controversy around this (which there already appears to be), then it would be more appropriate to attempt an RFC for this.
 
-diff --git a/pkgs/by-name/gc/gcli/package.nix b/pkgs/by-name/gc/gcli/package.nix
-index 081f96f0804e..ff96de24f6ed 100644
---- a/pkgs/by-name/gc/gcli/package.nix
-+++ b/pkgs/by-name/gc/gcli/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gcli";
--  version = "2.0.0";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "herrhotzenplotz";
-     repo = "gcli";
-     rev = version;
--    hash = "sha256-ry+T39gFVPfHazAbv97UFpMIH1Dbbw6tZwsn9V4uRec=";
-+    hash = "sha256-JZL0AcbrGYBceQ6ctspgnbzlVD4pg95deg9BWUFQCv8=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config byacc flex ];
+I wouldn't go with RFC for this.  The whole discussion feels like a major waste of energy already.
+
+I'd either relatively quickly decide to finalize this PR or just drop the topic for a few years at least.  Because... we have lots of meta.maintainers who aren't really responsive, so who cares if there's one or two who are hard to collaborate with?  The discussions is mostly everyone repeating their own arguments endlessly, never getting anywhere.

@@ -1,30 +1,17 @@
-From: "Frank Lanitz" <fl@flyingcircus.io>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/teams: Add frlan to team flyingcircus
-Date: Mon, 11 Dec 2023 08:07:17 +0000
-Message-ID: <273495.patch.a1971b936efa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/teams: Add frlan to team flyingcircus
+Date: Mon, 11 Dec 2023 08:08:20 +0000
+Message-ID: <273495.r1774477376@nixpkgs.nixlore.dev>
 In-Reply-To: <273495@nixpkgs.nixlore.dev>
 References: <273495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273495/commits/a1971b936efaa9f606418136b672f427a861075d
-X-GitHub-Login: frlan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273495#pullrequestreview-1774477376
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 9885c9cfcf99..4209b5058790 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -290,6 +290,7 @@ with lib.maintainers; {
-     members = [
-       theuni
-       dpausp
-+      frlan
-       leona
-     ];
-     scope = "Team for Flying Circus employees who collectively maintain packages.";
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

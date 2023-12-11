@@ -1,16 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] check-meta: Improve performance
-Date: Mon, 11 Dec 2023 09:53:12 +0000
-Message-ID: <267309.c1849702009@nixpkgs.nixlore.dev>
-In-Reply-To: <267309@nixpkgs.nixlore.dev>
-References: <267309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aichat: Fix build and update
+Date: Mon, 11 Dec 2023 18:55:37 +0000
+Message-ID: <267390.c1850693888@nixpkgs.nixlore.dev>
+In-Reply-To: <267390@nixpkgs.nixlore.dev>
+References: <267390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267309#issuecomment-1849702009
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267390#issuecomment-1850693888
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's unclear how easily and broadly such a transformation can be applied. We don't want to accidentally make currently light weight closures heavier in places where we humans would not apply the rule. Here's an issue for it:
-- https://github.com/NixOS/nix/issues/9592
+Result of `nixpkgs-review pr 267390` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- aichat

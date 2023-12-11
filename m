@@ -1,50 +1,99 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] appdaemon: 4.2.1 -> 4.4.2
-Date: Mon, 11 Dec 2023 02:29:58 +0000
-Message-ID: <273465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] appdaemon: 4.2.1 -> 4.4.2
+Date: Mon, 11 Dec 2023 02:29:59 +0000
+Message-ID: <273465.patch.084df790dec9@nixpkgs.nixlore.dev>
+In-Reply-To: <273465@nixpkgs.nixlore.dev>
+References: <273465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273465/commits/084df790dec9e31740a7747b9b9f39ac539bfa63
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/AppDaemon/appdaemon/compare/refs/tags/4.2.1...4.4.2
 
 Changelog: https://github.com/AppDaemon/appdaemon/blob/4.4.2/docs/HISTORY.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/home-assistant/appdaemon.nix | 30 +++++++++--------------
+ 1 file changed, 12 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273465
-base-commit: 338c49e0c453b0525c47c0597c7e4e2797714676
+diff --git a/pkgs/servers/home-assistant/appdaemon.nix b/pkgs/servers/home-assistant/appdaemon.nix
+index b104bb15997d..89515fa265d3 100644
+--- a/pkgs/servers/home-assistant/appdaemon.nix
++++ b/pkgs/servers/home-assistant/appdaemon.nix
+@@ -5,53 +5,47 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "appdaemon";
+-  version = "4.2.1";
+-  format = "setuptools";
++  version = "4.4.2";
++  pyproject = true;
+ 
+-  disabled = python3.pythonOlder "3.7";
++  disabled = python3.pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "AppDaemon";
+     repo = "appdaemon";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-4sN0optkMmyWb5Cd3F7AhcXYHh7aidJE/bieYMEKgSY=";
++    hash = "sha256-T3InE4J4qYeFJTq6nrW8y5BOA7Z0n3t9eVpl641r/xk=";
+   };
+ 
+   postPatch = ''
+     # relax dependencies
+-    sed -i 's/==/>=/' requirements.txt
++    sed -i 's/~=/>=/' pyproject.toml
+   '';
+ 
++  nativeBuildInputs = with python3.pkgs; [
++    setuptools
++  ];
++
+   propagatedBuildInputs = with python3.pkgs; [
+-    aiodns
+     aiohttp
+     aiohttp-jinja2
+     astral
+-    azure-keyvault-secrets
+-    azure-mgmt-compute
+-    azure-mgmt-resource
+-    azure-mgmt-storage
+-    azure-storage-blob
+     bcrypt
+-    faust-cchardet
+     deepdiff
+     feedparser
+     iso8601
+-    jinja2
+     paho-mqtt
+     pid
+-    pygments
+     python-dateutil
+-    python-engineio
+     python-socketio
+     pytz
+     pyyaml
+     requests
+     sockjs
+     uvloop
+-    voluptuous
+     websocket-client
+-    yarl
++    tomli
++    tomli-w
+   ];
+ 
+   # no tests implemented
+@@ -62,7 +56,7 @@ python3.pkgs.buildPythonApplication rec {
+   meta = with lib; {
+     description = "Sandboxed Python execution environment for writing automation apps for Home Assistant";
+     homepage = "https://github.com/AppDaemon/appdaemon";
+-    changelog = "https://github.com/AppDaemon/appdaemon/blob/${version}/docs/HISTORY.rst";
++    changelog = "https://github.com/AppDaemon/appdaemon/blob/${version}/docs/HISTORY.md";
+     license = licenses.mit;
+     maintainers = teams.home-assistant.members;
+   };

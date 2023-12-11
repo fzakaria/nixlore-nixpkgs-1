@@ -1,23 +1,17 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tftui: init at v0.9
-Date: Sun, 10 Dec 2023 21:00:13 +0000
-Message-ID: <272013.rc1421815594@nixpkgs.nixlore.dev>
-In-Reply-To: <272013.rc1414490137@nixpkgs.nixlore.dev>
-References: <272013@nixpkgs.nixlore.dev> <272013.rc1414490137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: diagram explaining what it means for a dependency to be propagated
+Date: Mon, 11 Dec 2023 00:56:38 +0000
+Message-ID: <271797.rc1421856931@nixpkgs.nixlore.dev>
+In-Reply-To: <271797.rc1414563989@nixpkgs.nixlore.dev>
+References: <271797@nixpkgs.nixlore.dev> <271797.rc1414563989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272013#discussion_r1421815594
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271797#discussion_r1421856931
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -42155,4 +42155,6 @@ with pkgs;
->    insulator2 = callPackage ../applications/misc/insulator2 {};
->  
->    animdl = python3Packages.callPackage ../applications/video/animdl { };
-> +
-> +  tftui = callPackage ../by-name/tf/tftui/package.nix { };
+> diff --git a/doc/stdenv/propagation.svg b/doc/stdenv/propagation.svg
 
-He's suggesting this to be removed because it's not needed when using the `by-name` hierarchy.
+Fully agreeing with @Ericson2314 here, I never found propagated deps to be useful and wouldn't mind deprecating the concept!

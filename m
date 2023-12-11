@@ -1,20 +1,17 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hare: unstable-2023-10-23 -> unstable-2023-11-27; harec: unstable-2023-10-22 -> unstable-2023-11-29
-Date: Mon, 11 Dec 2023 22:26:52 +0000
-Message-ID: <271476.c1850991547@nixpkgs.nixlore.dev>
-In-Reply-To: <271476@nixpkgs.nixlore.dev>
-References: <271476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-ts-rainbow: deprecate
+Date: Mon, 11 Dec 2023 23:19:38 +0000
+Message-ID: <271262.r1776337848@nixpkgs.nixlore.dev>
+In-Reply-To: <271262@nixpkgs.nixlore.dev>
+References: <271262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476#issuecomment-1850991547
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271262#pullrequestreview-1776337848
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commits squashed, making this PR have 4 commits:
+Approved.
 
-1. move of `harec` to `pkgs/by-name`;
-2. move of `hare` to `pkgs/by-name`;
-3. update of `harec`;
-4. update of `hare`.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

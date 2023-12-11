@@ -1,15 +1,18 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-zfs-exporter: Add version label to _build_info
-Date: Mon, 11 Dec 2023 14:24:58 +0000
-Message-ID: <273316.c1850184818@nixpkgs.nixlore.dev>
-In-Reply-To: <273316@nixpkgs.nixlore.dev>
-References: <273316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking-interfaces: fix rootless ping
+Date: Mon, 11 Dec 2023 14:28:54 +0000
+Message-ID: <273510.c1850192007@nixpkgs.nixlore.dev>
+In-Reply-To: <273510@nixpkgs.nixlore.dev>
+References: <273510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273316#issuecomment-1850184818
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273510#issuecomment-1850192007
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's nothing wrong with this, but I'd argue that we should instead fix `buildGoModule` to automatically inject this as *every* go-thing we build needs this.
+> The real issue in my eyes is "disabling coredumps changes unrelated settings". Rootless ping not working is just one symptom of that.
+
+I agree, however I would still do this change before installing the systemd defaults unconditionally.
+I think fixing ping is safer and can be immediately backported to 23.11. It's also good to set the range explicitely in the NixOS module, rather than depending on systemd not changing it in the future.

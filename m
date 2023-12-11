@@ -1,44 +1,56 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "dvdkon" <dvdkon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unison-ucm: M5g -> M5j
-Date: Mon, 11 Dec 2023 14:53:47 +0000
-Message-ID: <273560.patch.2e2cf296d583@nixpkgs.nixlore.dev>
-In-Reply-To: <273560@nixpkgs.nixlore.dev>
-References: <273560@nixpkgs.nixlore.dev>
+Subject: QGIS PyQGIS bug/crash regression
+Date: Mon, 11 Dec 2023 14:53:52 +0000
+Message-ID: <273561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273560/commits/2e2cf296d5839f0ee3613a8b7cd5f1e719069fb8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273561
+X-GitHub-Login: dvdkon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b8138aa59ecb734ca07d2f790fd7e7066fd709ec)
----
- pkgs/development/compilers/unison/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+I ran into a bug in QGIS which I described in an [upstream bug report](https://github.com/qgis/QGIS/issues/55505). To summarise, constructing some objects in the embedded Python is not possible as usual, and trying to work around the bug results in a crash.
 
-diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
-index fbbfba7ae1a5..392a699857a3 100644
---- a/pkgs/development/compilers/unison/default.nix
-+++ b/pkgs/development/compilers/unison/default.nix
-@@ -11,17 +11,17 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unison-code-manager";
--  version = "M5g";
-+  version = "M5j";
- 
-   src = if stdenv.isDarwin then
-     fetchurl {
-       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-macos.tar.gz";
--      hash = "sha256-4E/8CfWmD+IVeXBqcTE74k2HZtk9dt/4G9GqBjVhtWo=";
-+      hash = "sha256-CDm5a4TR8GfM8QK5mYmEb63PSz469X3R5LaikAcvILI=";
-     }
-   else
-     fetchurl {
-       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-linux.tar.gz";
--      hash = "sha256-Gl447CSuLgEPPHzgxPTIC8QXGgk/1moNqFU+Phv6e/U=";
-+      hash = "sha256-5H4qOPh2tFgOp+uHNndwwh1K+Wb42Umfl0ok9Ixrlc8=";
-     };
- 
-   # The tarball is just the prebuilt binary, in the archive root.
+Importantly, this only happens in the current (unstable or 23.11) NixOS build of QGIS, not in the upstream Flatpak or in a 22.05 NixOS build.
+
+### Steps To Reproduce
+
+1. Run recent NixOS QGIS build with `nix run github:NixOS/nixpkgs/nixos-23.11#qgis`.
+1. Open Python Console (`Ctrl-Alt-P`) and run `QgsRuleBasedRenderer.Rule(QgsSymbol.defaultSymbol(QgsWkbTypes.LineGeometry))`
+   You should get this error: `Rule(): not enough arguments`
+1. Run `QgsRuleBasedRenderer.Rule(QgsSymbol.defaultSymbol(QgsWkbTypes.LineGeometry), None, label="")`
+   QGIS should crash with SIGSEGV.
+1. Run the same on an older package (`nix run github:NixOS/nixpkgs/nixos-22.05#qgis`) or from the Flatpak. The first example should work without errors and the second should throw an error (invalid args).
+
+### Expected behavior
+Same as the official Flatpak: no crashes and a success for the first code snippet.
+
+### Notify maintainers
+
+@imincik @lsix
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.7, NixOS, 24.05 (Uakari), 24.05pre555097.91050ea1e57e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/273561

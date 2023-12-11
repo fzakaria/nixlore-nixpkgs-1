@@ -1,29 +1,29 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] mdctags: set meta.mainProgram
-Date: Mon, 11 Dec 2023 20:50:17 +0000
-Message-ID: <273635.patch.2ffd71297ebc@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] matrix-appservice-discord: set meta.mainProgram
+Date: Mon, 11 Dec 2023 20:50:18 +0000
+Message-ID: <273635.patch.4b1cb3475d7d@nixpkgs.nixlore.dev>
 In-Reply-To: <273635@nixpkgs.nixlore.dev>
 References: <273635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273635/commits/2ffd71297ebc22a2c0fb26dfaa03d7e241a4618b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273635/commits/4b1cb3475d7d03c25ed8ad5d834cfcdef1dbac16
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/mdctags/default.nix | 1 +
+ pkgs/servers/matrix-appservice-discord/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/misc/mdctags/default.nix b/pkgs/development/tools/misc/mdctags/default.nix
-index 7d8992b4e201..acd6d39e97f6 100644
---- a/pkgs/development/tools/misc/mdctags/default.nix
-+++ b/pkgs/development/tools/misc/mdctags/default.nix
-@@ -18,5 +18,6 @@ rustPlatform.buildRustPackage {
-     homepage = "https://github.com/wsdjeg/mdctags.rs";
-     license = lib.licenses.mit;
+diff --git a/pkgs/servers/matrix-appservice-discord/default.nix b/pkgs/servers/matrix-appservice-discord/default.nix
+index b1d14319638d..605df82b5771 100644
+--- a/pkgs/servers/matrix-appservice-discord/default.nix
++++ b/pkgs/servers/matrix-appservice-discord/default.nix
+@@ -103,5 +103,6 @@ in mkYarnPackage rec {
+     license = lib.licenses.asl20;
      maintainers = with lib.maintainers; [ pacien ];
-+    mainProgram = "mdctags";
+     platforms = lib.platforms.linux;
++    mainProgram = "matrix-appservice-discord";
    };
  }

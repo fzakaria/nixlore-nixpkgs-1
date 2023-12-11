@@ -1,29 +1,29 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] urlscan: set meta.mainProgram
-Date: Mon, 11 Dec 2023 20:50:12 +0000
-Message-ID: <273635.patch.1dfada310646@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] notmuch-addrlookup: set meta.mainProgram
+Date: Mon, 11 Dec 2023 20:50:13 +0000
+Message-ID: <273635.patch.01abc57bf356@nixpkgs.nixlore.dev>
 In-Reply-To: <273635@nixpkgs.nixlore.dev>
 References: <273635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273635/commits/1dfada3106469f6be4580c66bcb6b59779dcfb2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273635/commits/01abc57bf356e8470a1b16f15c2ddd720eb95aad
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/urlscan/default.nix | 1 +
+ .../networking/mailreaders/notmuch-addrlookup/default.nix        | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/misc/urlscan/default.nix b/pkgs/applications/misc/urlscan/default.nix
-index e69b6330fef8..cd6964325106 100644
---- a/pkgs/applications/misc/urlscan/default.nix
-+++ b/pkgs/applications/misc/urlscan/default.nix
-@@ -39,5 +39,6 @@ python3.pkgs.buildPythonApplication rec {
-     changelog = "https://github.com/firecat53/urlscan/releases/tag/${version}";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ dpaetzel ];
-+    mainProgram = "urlscan";
+diff --git a/pkgs/applications/networking/mailreaders/notmuch-addrlookup/default.nix b/pkgs/applications/networking/mailreaders/notmuch-addrlookup/default.nix
+index 3ba78c743928..8fc12d5fd170 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch-addrlookup/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch-addrlookup/default.nix
+@@ -25,5 +25,6 @@ stdenv.mkDerivation {
+     maintainers = with maintainers; [ mog ];
+     platforms = platforms.unix;
+     license = licenses.mit;
++    mainProgram = "notmuch-addrlookup";
    };
  }

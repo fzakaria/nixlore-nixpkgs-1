@@ -1,47 +1,47 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cromfs: fix build with gcc 11+
-Date: Mon, 11 Dec 2023 00:44:56 +0000
-Message-ID: <273451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cromfs: fix build with gcc 11+
+Date: Mon, 11 Dec 2023 00:44:57 +0000
+Message-ID: <273451.patch.133fc77d70a8@nixpkgs.nixlore.dev>
+In-Reply-To: <273451@nixpkgs.nixlore.dev>
+References: <273451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273451/commits/133fc77d70a88f920dc72fb721b422169c870983
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/archivers/cromfs/default.nix | 2 ++
+ pkgs/top-level/all-packages.nix         | 4 +---
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273451
-base-commit: 0838486e9183ce39398f01b221766e68b50f405c
+diff --git a/pkgs/tools/archivers/cromfs/default.nix b/pkgs/tools/archivers/cromfs/default.nix
+index 899640d90c45..b775eb1561ef 100644
+--- a/pkgs/tools/archivers/cromfs/default.nix
++++ b/pkgs/tools/archivers/cromfs/default.nix
+@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ fuse perl ];
+ 
++  makeFlags = [ "CXXFLAGS=-std=c++03" ];
++
+   meta = with lib; {
+     description = "FUSE Compressed ROM filesystem with lzma";
+     homepage = "https://bisqwit.iki.fi/source/cromfs.html";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e59de08224d3..021b8008deb0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7299,9 +7299,7 @@ with pkgs;
+ 
+   cringify = callPackage ../tools/text/cringify { };
+ 
+-  cromfs = callPackage ../tools/archivers/cromfs {
+-    stdenv = gcc10StdenvCompat;
+-  };
++  cromfs = callPackage ../tools/archivers/cromfs { };
+ 
+   cron = callPackage ../tools/system/cron { };
+ 

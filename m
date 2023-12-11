@@ -1,15 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] free42: 3.1 -> 3.1.2
-Date: Mon, 11 Dec 2023 20:45:51 +0000
-Message-ID: <273568.c1850861151@nixpkgs.nixlore.dev>
-In-Reply-To: <273568@nixpkgs.nixlore.dev>
-References: <273568@nixpkgs.nixlore.dev>
+Subject: [Backport release-23.11] #273048
+Date: Mon, 11 Dec 2023 20:46:31 +0000
+Message-ID: <273633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273568#issuecomment-1850861151
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273633
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin didn't eval on one platform due to alsa, so I'm assuming it won't eval on the other either.
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-273048-to-release-23.11 origin/release-23.11
+cd .worktree/backport-273048-to-release-23.11
+git switch --create backport-273048-to-release-23.11
+git cherry-pick -x 810599277409a7d564c159983f3bb4a51aed1ea3 7c97d5f5c441cce6ad717a85676eec7c7ff1b27e
+```
+
+_Originally posted by @github-actions[bot] in https://github.com/NixOS/nixpkgs/issues/273048#issuecomment-1850858620_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/273633

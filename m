@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-12-01
-Date: Mon, 11 Dec 2023 16:06:52 +0000
-Message-ID: <271377.merged.1702310812@nixpkgs.nixlore.dev>
-In-Reply-To: <271377@nixpkgs.nixlore.dev>
-References: <271377@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg always throws segmentation fault at conversion
+Date: Mon, 11 Dec 2023 17:57:58 +0000
+Message-ID: <271313.closed.1702317478@nixpkgs.nixlore.dev>
+In-Reply-To: <271313@nixpkgs.nixlore.dev>
+References: <271313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271377
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271313
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 120a26f8ce32ac2bdc0e49a9fed830b7446416b4.
+Closed.

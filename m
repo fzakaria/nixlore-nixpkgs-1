@@ -1,15 +1,17 @@
-From: "notohh" <notohh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] spotify-player: 0.15.2 -> 0.16.2
-Date: Mon, 11 Dec 2023 15:45:37 +0000
-Message-ID: <273106.c1850343068@nixpkgs.nixlore.dev>
-In-Reply-To: <273106@nixpkgs.nixlore.dev>
-References: <273106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcfflasher: 4.0.3-beta -> 4.3.0-beta
+Date: Mon, 11 Dec 2023 15:46:30 +0000
+Message-ID: <273519.r1775474937@nixpkgs.nixlore.dev>
+In-Reply-To: <273519@nixpkgs.nixlore.dev>
+References: <273519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273106#issuecomment-1850343068
-X-GitHub-Login: notohh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273519#pullrequestreview-1775474937
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-another point release, gonna bump to `0.16.2`
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

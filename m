@@ -1,48 +1,27 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] web-ext: Include only production dependencies in build
-Date: Mon, 11 Dec 2023 03:25:50 +0000
-Message-ID: <273468.patch.0cb7d6d9e54e@nixpkgs.nixlore.dev>
-In-Reply-To: <273468@nixpkgs.nixlore.dev>
-References: <273468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appdaemon: 4.2.1 -> 4.4.2
+Date: Mon, 11 Dec 2023 03:26:36 +0000
+Message-ID: <273465.rc1421908791@nixpkgs.nixlore.dev>
+In-Reply-To: <273465.rc1421906800@nixpkgs.nixlore.dev>
+References: <273465@nixpkgs.nixlore.dev> <273465.rc1421906800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273468/commits/0cb7d6d9e54e8eb0a7b79f8719e6f2f906e9e4fe
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273465#discussion_r1421908791
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #273083.
+> diff --git a/pkgs/servers/home-assistant/appdaemon.nix b/pkgs/servers/home-assistant/appdaemon.nix
+> @@ -5,53 +5,47 @@
+> [...]
+> -    hash = "sha256-4sN0optkMmyWb5Cd3F7AhcXYHh7aidJE/bieYMEKgSY=";
+> +    hash = "sha256-T3InE4J4qYeFJTq6nrW8y5BOA7Z0n3t9eVpl641r/xk=";
+>    };
+>  
+>    postPatch = ''
+>      # relax dependencies
+> -    sed -i 's/==/>=/' requirements.txt
+> +    sed -i 's/~=/>=/' pyproject.toml
 
-(cherry picked from commit f66cb20232b52bc40cb7b5d1e97f3e40b09181a3)
----
- pkgs/development/tools/web-ext/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/development/tools/web-ext/default.nix b/pkgs/development/tools/web-ext/default.nix
-index acadcd94b57f..494eee2e6a96 100644
---- a/pkgs/development/tools/web-ext/default.nix
-+++ b/pkgs/development/tools/web-ext/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , buildNpmPackage
- , fetchFromGitHub
-+, runCommand
-+, web-ext
- }:
- 
- buildNpmPackage rec {
-@@ -16,6 +18,13 @@ buildNpmPackage rec {
- 
-   npmDepsHash = "sha256-KPBKUjCxva11w/E+Qhlx+1vikpCL7Hr9MiKenYHEVSU=";
- 
-+  npmBuildFlags = [ "--production" ];
-+
-+  passthru.tests.help = runCommand "${pname}-tests" { } ''
-+    ${web-ext}/bin/web-ext --help
-+    touch $out
-+  '';
-+
-   meta = {
-     description = "A command line tool to help build, run, and test web extensions";
-     homepage = "https://github.com/mozilla/web-ext";
+I wasn't sure either. My guess was that the dependency versions specified using `>=` and `<` rather than `~=` have actual significance.

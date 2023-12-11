@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Overview of the Apple source releases bump
-Date: Mon, 11 Dec 2023 17:06:05 +0000
-Message-ID: <273425.c1850497950@nixpkgs.nixlore.dev>
-In-Reply-To: <273425@nixpkgs.nixlore.dev>
-References: <273425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squid: 5.9 -> 6.6
+Date: Mon, 11 Dec 2023 17:10:07 +0000
+Message-ID: <273464.c1850504842@nixpkgs.nixlore.dev>
+In-Reply-To: <273464@nixpkgs.nixlore.dev>
+References: <273464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273425#issuecomment-1850497950
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273464#issuecomment-1850504842
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Hmm, it looks like Debian doesn't track all the pure-DoS conditions in that list? Not sure if we should, either, though.
 
-https://discourse.nixos.org/t/nix-macos-monthly/12330/47
+perhaps can remove it then ?

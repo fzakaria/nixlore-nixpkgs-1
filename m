@@ -1,24 +1,15 @@
-From: "ipetkov" <ipetkov@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dump_syms: fix building with LLVM 16
-Date: Mon, 11 Dec 2023 23:03:08 +0000
-Message-ID: <273614.rc1423219623@nixpkgs.nixlore.dev>
-In-Reply-To: <273614.rc1423207683@nixpkgs.nixlore.dev>
-References: <273614@nixpkgs.nixlore.dev> <273614.rc1423207683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbig2dec: Fix cross-compilation
+Date: Mon, 11 Dec 2023 23:10:02 +0000
+Message-ID: <273610.c1851040871@nixpkgs.nixlore.dev>
+In-Reply-To: <273610@nixpkgs.nixlore.dev>
+References: <273610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273614#discussion_r1423219623
-X-GitHub-Login: ipetkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273610#issuecomment-1851040871
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/dump_syms/default.nix b/pkgs/development/tools/dump_syms/default.nix
-> @@ -17,8 +17,13 @@
->  let
->    pname = "dump_syms";
->    version = "2.2.2";
-> +
-> +  # Workaround for https://github.com/nixos/nixpkgs/issues/166205
-> +  workaround = lib.optionalAttrs stdenv.cc.isClang {
-
-TIL about `env`, that works for me!
+@Mindavi from one side -- I like this suggestion,  but isn't it break stuff from here https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/setup.sh#L1221 ?

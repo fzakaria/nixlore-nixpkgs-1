@@ -1,31 +1,38 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/41] hacky override for secure boot filesystems
-Date: Mon, 11 Dec 2023 15:09:46 +0000
-Message-ID: <273567.patch.8fab616c200e@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/41] python310Packages.virt-firmware: 23.11 -> 24.1.1
+Date: Mon, 11 Dec 2023 15:09:47 +0000
+Message-ID: <273567.patch.e9cf27dff8a5@nixpkgs.nixlore.dev>
 In-Reply-To: <273567@nixpkgs.nixlore.dev>
 References: <273567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273567/commits/8fab616c200e91eb7163e69ce87d419fe6c8f0c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273567/commits/e9cf27dff8a5de0ca92dc34382a1a0b10f47ce02
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/installer/cd-dvd/iso-image-secureboot.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/virt-firmware/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/installer/cd-dvd/iso-image-secureboot.nix b/nixos/modules/installer/cd-dvd/iso-image-secureboot.nix
-index 21fbc5189c7c..81aed98faaa1 100644
---- a/nixos/modules/installer/cd-dvd/iso-image-secureboot.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image-secureboot.nix
-@@ -241,7 +241,7 @@ in
+diff --git a/pkgs/development/python-modules/virt-firmware/default.nix b/pkgs/development/python-modules/virt-firmware/default.nix
+index 108fe7966fd5..cd9d2441b9d1 100644
+--- a/pkgs/development/python-modules/virt-firmware/default.nix
++++ b/pkgs/development/python-modules/virt-firmware/default.nix
+@@ -9,13 +9,13 @@
  
-     boot.loader.grub.enable = false;
+ buildPythonPackage rec {
+   pname = "virt-firmware";
+-  version = "23.10";
++  version = "24.1.1";
  
--    fileSystems = {
-+    fileSystems = mkImageMediaOverride {
-       "/" = mkImageMediaOverride
-         {
-           fsType = "tmpfs";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-orTIduS4KVH4nTSRcOnn2+Tqeyd4OMnnN2+AK5p1xtM=";
++    hash = "sha256-dUDfDQypP8hCo4eZcnUsOovgMksSX7hxMQI8mliCx2c=";
+   };
+ 
+   pythonImportsCheck = [ "virt.firmware.efi" ];

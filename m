@@ -1,55 +1,65 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.imageio: 2.33.0 -> 2.33.1
-Date: Mon, 11 Dec 2023 07:40:53 +0000
-Message-ID: <273488.c1849480383@nixpkgs.nixlore.dev>
+Date: Mon, 11 Dec 2023 07:44:56 +0000
+Message-ID: <273488.c1849485533@nixpkgs.nixlore.dev>
 In-Reply-To: <273488@nixpkgs.nixlore.dev>
 References: <273488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273488#issuecomment-1849480383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273488#issuecomment-1849485533
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273488` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 273488` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  10 packages marked as broken and skipped:
+  22 packages marked as broken and skipped:
 
-- python310Packages.bpycv
-- python310Packages.bpycv.dist
+- python310Packages.caffe
+- python310Packages.caffe.bin
+- python310Packages.caffeWithCuda
+- python310Packages.caffeWithCuda.bin
+- python310Packages.dm-sonnet
+- python310Packages.dm-sonnet.dist
 - python310Packages.stytra
 - python310Packages.stytra.dist
 - python310Packages.sunpy
 - python310Packages.sunpy.dist
+- python310Packages.tensorflow-datasets
+- python310Packages.tensorflow-datasets.dist
+- python311Packages.caffeWithCuda
+- python311Packages.caffeWithCuda.bin
+- python311Packages.dm-sonnet
+- python311Packages.dm-sonnet.dist
 - python311Packages.stytra
 - python311Packages.stytra.dist
 - python311Packages.sunpy
 - python311Packages.sunpy.dist
+- python311Packages.tensorflow-datasets
+- python311Packages.tensorflow-datasets.dist
 
-  14 packages failed to build:
+  8 packages failed to build:
 
-- deface
-- deface.dist
 - python310Packages.bsuite
 - python310Packages.bsuite.dist
-- python310Packages.insightface
-- python310Packages.insightface.dist
 - python310Packages.rlax
 - python310Packages.rlax.dist
 - python311Packages.bsuite
 - python311Packages.bsuite.dist
-- python311Packages.insightface
-- python311Packages.insightface.dist
 - python311Packages.rlax
 - python311Packages.rlax.dist
 
-  160 packages built:
+  176 packages built:
 
+- deface
+- deface.dist
 - easyocr (python311Packages.easyocr)
 - easyocr.dist (python311Packages.easyocr.dist)
 - hydrus
 - hydrus.doc
+- intensity-normalization (python311Packages.intensity-normalization)
+- intensity-normalization.dist (python311Packages.intensity-normalization.dist)
 - napari (python311Packages.napari)
 - napari.dist (python311Packages.napari.dist)
 - ome_zarr (python311Packages.ome-zarr)
@@ -62,6 +72,8 @@ Result of `nixpkgs-review pr 273488` run on aarch64-linux [1](https://github.com
 - python310Packages.batchgenerators.dist
 - python310Packages.boxx
 - python310Packages.boxx.dist
+- python310Packages.bpycv
+- python310Packages.bpycv.dist
 - python310Packages.dask-image
 - python310Packages.dask-image.dist
 - python310Packages.dremel3dpy
@@ -84,6 +96,10 @@ Result of `nixpkgs-review pr 273488` run on aarch64-linux [1](https://github.com
 - python310Packages.imagecorruptions.dist
 - python310Packages.imageio
 - python310Packages.imageio.dist
+- python310Packages.insightface
+- python310Packages.insightface.dist
+- python310Packages.intensity-normalization
+- python310Packages.intensity-normalization.dist
 - python310Packages.k-diffusion
 - python310Packages.k-diffusion.dist
 - python310Packages.lime
@@ -138,6 +154,8 @@ Result of `nixpkgs-review pr 273488` run on aarch64-linux [1](https://github.com
 - python311Packages.aplpy.dist
 - python311Packages.batchgenerators
 - python311Packages.batchgenerators.dist
+- python311Packages.caffe
+- python311Packages.caffe.bin
 - python311Packages.dask-image
 - python311Packages.dask-image.dist
 - python311Packages.dremel3dpy
@@ -158,6 +176,8 @@ Result of `nixpkgs-review pr 273488` run on aarch64-linux [1](https://github.com
 - python311Packages.imagecorruptions.dist
 - python311Packages.imageio
 - python311Packages.imageio.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
 - python311Packages.k-diffusion
 - python311Packages.k-diffusion.dist
 - python311Packages.lime
@@ -206,3 +226,5 @@ Result of `nixpkgs-review pr 273488` run on aarch64-linux [1](https://github.com
 - tartube-yt-dlp
 - tartube-yt-dlp.dist
 - tartube.dist
+- tts
+- tts.dist

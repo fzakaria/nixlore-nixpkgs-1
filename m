@@ -1,47 +1,96 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Kamila Borowska" <kamila@borowska.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocksndiamonds: 4.1.1.0 -> 4.3.8.0
-Date: Mon, 11 Dec 2023 16:19:49 +0000
-Message-ID: <273589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocksndiamonds: 4.1.1.0 -> 4.3.8.0
+Date: Mon, 11 Dec 2023 16:19:50 +0000
+Message-ID: <273589.patch.af00309d20ad@nixpkgs.nixlore.dev>
+In-Reply-To: <273589@nixpkgs.nixlore.dev>
+References: <273589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273589/commits/af00309d20ad2e3c9b6e736d3e45fe8b5246c540
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/rocksndiamonds/default.nix | 40 ++++++++++++---------------
+ 1 file changed, 18 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273589
-base-commit: 581adae822129af2daf9801598cc92d355d9241a
+diff --git a/pkgs/games/rocksndiamonds/default.nix b/pkgs/games/rocksndiamonds/default.nix
+index 39df9615154c..da5451e21376 100644
+--- a/pkgs/games/rocksndiamonds/default.nix
++++ b/pkgs/games/rocksndiamonds/default.nix
+@@ -1,28 +1,24 @@
+-{ lib, stdenv, fetchurl, fetchpatch, makeDesktopItem, SDL2, SDL2_image, SDL2_mixer, SDL2_net }:
++{ lib
++, stdenv
++, fetchurl
++, fetchpatch
++, makeDesktopItem
++, SDL2
++, SDL2_image
++, SDL2_mixer
++, SDL2_net
++, zlib
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "rocksndiamonds";
+-  version = "4.1.1.0";
++  version = "4.3.8.0";
+ 
+   src = fetchurl {
+-    url = "https://www.artsoft.org/RELEASES/unix/${pname}/rocksndiamonds-${version}.tar.gz";
+-    sha256 = "1k0m6l5g886d9mwwh6q0gw75qsb85mpf8i0rglh047app56nsk72";
++    url = "https://www.artsoft.org/RELEASES/linux/${pname}/${pname}-${version}-linux.tar.gz";
++    hash = "sha256-6RHQEcO9/tngZZqSTin74HkZflnRLh+dfvvxczpdcGU=";
+   };
+ 
+-  patches = [
+-    # Pull upstream fix for -fno-common toolchain.
+-    (fetchpatch {
+-      name = "fno-common-p1.patch";
+-      url = "https://git.artsoft.org/?p=rocksndiamonds.git;a=patch;h=b4271393b10b7c664a58f3db7349a3875c1676fe";
+-      sha256 = "0bdy4d2ril917radmm0c2yh2gqfyh7q1c8kahig5xknn2rkf2iac";
+-    })
+-    (fetchpatch {
+-      name = "fno-common-p2.patch";
+-      url = "https://git.artsoft.org/?p=rocksndiamonds.git;a=patch;h=81dbde8a570a94dd2e938eff2f52dc5a3ecced21";
+-      sha256 = "1mk5yb8pxrpxvvsxw3pjcbgx2c658baq9vmqqipbj5byhkkw7v2l";
+-    })
+-  ];
+-
+   desktopItem = makeDesktopItem {
+     name = "rocksndiamonds";
+     exec = "rocksndiamonds";
+@@ -33,11 +29,11 @@ stdenv.mkDerivation rec {
+     categories = [ "Game" "LogicGame" ];
+   };
+ 
+-  buildInputs = [ SDL2 SDL2_image SDL2_mixer SDL2_net ];
++  buildInputs = [ SDL2 SDL2_image SDL2_mixer SDL2_net zlib ];
+ 
+   preBuild = ''
+     dataDir="$out/share/rocksndiamonds"
+-    makeFlags+="RO_GAME_DIR=$dataDir"
++    makeFlags+="BASE_PATH=$dataDir"
+   '';
+ 
+   installPhase = ''
+@@ -47,7 +43,7 @@ stdenv.mkDerivation rec {
+     cp rocksndiamonds $out/bin/
+     ln -s ${desktopItem}/share/applications/* $appDir/
+     ln -s $dataDir/graphics/gfx_classic/RocksIcon32x32.png $iconDir/rocksndiamonds.png
+-    cp -r docs graphics levels music sounds $dataDir
++    cp -r conf docs graphics levels music sounds $dataDir
+   '';
+ 
+   enableParallelBuilding = true;
+@@ -57,6 +53,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.artsoft.org/rocksndiamonds/";
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ orivej ];
++    maintainers = with maintainers; [ orivej xfix ];
+   };
+ }

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homepage-dashboard: 0.8.2 -> 0.8.3
-Date: Mon, 11 Dec 2023 11:36:39 +0000
-Message-ID: <273501.c1849894968@nixpkgs.nixlore.dev>
-In-Reply-To: <273501@nixpkgs.nixlore.dev>
-References: <273501@nixpkgs.nixlore.dev>
+Subject: Re: Firefox NixExtensions no longer works after upgrading to 23.11
+Date: Mon, 11 Dec 2023 11:36:40 +0000
+Message-ID: <273509.c1849895000@nixpkgs.nixlore.dev>
+In-Reply-To: <273509@nixpkgs.nixlore.dev>
+References: <273509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273501#issuecomment-1849894968
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273509#issuecomment-1849895000
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we set it as broken for this(ese) arch(s) ?
+Firefox ESR, from what I've been told, no longer supports unsigned/sideloaded add-ons, thus Nixpkgs' current behavior is correct. (And this change in behavior was intentional.)

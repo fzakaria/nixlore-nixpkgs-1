@@ -1,47 +1,53 @@
-From: "K900" <me@0upti.me>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iwd: revert test that's broken on aarch64-linux
-Date: Mon, 11 Dec 2023 21:20:30 +0000
-Message-ID: <273644.patch.4db77e5b1e61@nixpkgs.nixlore.dev>
-In-Reply-To: <273644@nixpkgs.nixlore.dev>
-References: <273644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bitwarden: 2023.10.1 -> 2023.12.0
+Date: Mon, 11 Dec 2023 21:22:32 +0000
+Message-ID: <273645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273644/commits/4db77e5b1e619b8fddf8594f2d23140922f1a6fc
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273645
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And maybe others
----
- pkgs/os-specific/linux/iwd/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
-index 072254bc3336..84813723fb05 100644
---- a/pkgs/os-specific/linux/iwd/default.nix
-+++ b/pkgs/os-specific/linux/iwd/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
- , fetchgit
-+, fetchpatch
- , autoreconfHook
- , pkg-config
- , ell
-@@ -21,6 +22,16 @@ stdenv.mkDerivation rec {
-     hash = "sha256-zePFmcQRFjcH6KToTpBFMQzGY+Eq7jijfn0R/MMKGrw=";
-   };
- 
-+  # Revert test that's broken on aarch64
-+  # FIXME: fix this properly
-+  patches = [
-+    (fetchpatch {
-+      url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git/patch/?id=aabedeeb6c20c0c053f11ef53413d542442a8f62";
-+      revert = true;
-+      hash = "sha256-hO4KzdLzW6Tn/4NNJEQO2OvgjSPVl46cwwZfv53R84U=";
-+    })
-+  ];
-+
-   outputs = [ "out" "man" "doc" ]
-     ++ lib.optional (stdenv.hostPlatform == stdenv.buildPlatform) "test";
- 
+Version bump. Unfortunately, this version doesn't yet include the upgrade of electron (will come next version).
+
+I tested this version using:
+```
+NIXPKGS_ALLOW_INSECURE=1 nix build --impure .#bitwarden
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273645
+base-commit: d9e518bf85492da6255eabab098291f284de1ee2

@@ -1,15 +1,15 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "wch" <wch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hare: unstable-2023-10-23 -> unstable-2023-11-27; harec: unstable-2023-10-22 -> unstable-2023-11-29
-Date: Mon, 11 Dec 2023 20:45:53 +0000
-Message-ID: <271476.c1850861192@nixpkgs.nixlore.dev>
-In-Reply-To: <271476@nixpkgs.nixlore.dev>
-References: <271476@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg always throws segmentation fault at conversion
+Date: Mon, 11 Dec 2023 20:53:39 +0000
+Message-ID: <271313.c1850871354@nixpkgs.nixlore.dev>
+In-Reply-To: <271313@nixpkgs.nixlore.dev>
+References: <271313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476#issuecomment-1850861192
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271313#issuecomment-1850871354
+X-GitHub-Login: wch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[#265124](https://github.com/NixOS/nixpkgs/pull/265124) was merged onto master, thus, this PR is ready for review.
+@DontEatOreo I see you closed this -- is this fixed? I don't see any changes in ffmpeg on master.  https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/ffmpeg/generic.nix

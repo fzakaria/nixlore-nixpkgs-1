@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins.harpoon: set correct branch for harpoon and add harpoon2
-Date: Mon, 11 Dec 2023 16:25:25 +0000
-Message-ID: <272574.merged.1702311925@nixpkgs.nixlore.dev>
-In-Reply-To: <272574@nixpkgs.nixlore.dev>
-References: <272574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensubdiv: use cuda_nvcc only if cudaSupport
+Date: Mon, 11 Dec 2023 16:27:25 +0000
+Message-ID: <272964.merged.1702312045@nixpkgs.nixlore.dev>
+In-Reply-To: <272964@nixpkgs.nixlore.dev>
+References: <272964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272574
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272964
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1baf4cd850c74c409429c37b63fb390b7f97d24.
+Merged into master as 3cb0c317d092855e3618d5dfe492b48201adb981.

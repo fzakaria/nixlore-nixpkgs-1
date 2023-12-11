@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tensorflow: 2.13.0 -> 2.15.0
-Date: Mon, 11 Dec 2023 13:20:01 +0000
-Message-ID: <270014.c1850066620@nixpkgs.nixlore.dev>
-In-Reply-To: <270014@nixpkgs.nixlore.dev>
-References: <270014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emscripten: 3.1.47 -> 3.1.50
+Date: Mon, 11 Dec 2023 16:50:57 +0000
+Message-ID: <269904.c1850471722@nixpkgs.nixlore.dev>
+In-Reply-To: <269904@nixpkgs.nixlore.dev>
+References: <269904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270014#issuecomment-1850066620
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269904#issuecomment-1850471722
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haha good that Connor started removing the hard-coded gcc references from cudaPackages
+Smaller than I thought. Bumped to 3.1.50 -- required updating the patch file to deal with upstream changes, and carrying the `table-base` patch from LLVM 16 to LLVM 17.

@@ -1,145 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.imageio: 2.33.0 -> 2.33.1
-Date: Mon, 11 Dec 2023 07:28:44 +0000
-Message-ID: <273488.c1849466742@nixpkgs.nixlore.dev>
-In-Reply-To: <273488@nixpkgs.nixlore.dev>
-References: <273488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/avahi: rename remaining config options
+Date: Mon, 11 Dec 2023 07:35:17 +0000
+Message-ID: <273491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273488#issuecomment-1849466742
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273491
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273488` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+services.avahi.nssmdns got split into services.avahi.nssmdns{4,6}, nothing should access the old alias anymore so there's no eval warnings.
 
-  16 packages marked as broken and skipped:
+Reported in https://github.com/NixOS/nixpkgs/pull/258424#issuecomment-1849428869
 
-- napari
-- napari.dist
-- ome_zarr
-- ome_zarr.dist
-- python310Packages.bsuite
-- python310Packages.bsuite.dist
-- python310Packages.napari
-- python310Packages.napari.dist
-- python310Packages.ome-zarr
-- python310Packages.ome-zarr.dist
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.napari
-- python311Packages.napari.dist
-- python311Packages.ome-zarr
-- python311Packages.ome-zarr.dist
+## Description of changes
 
-  108 packages built:
+## Things done
 
-- deface
-- deface.dist
-- hydrus
-- hydrus.doc
-- python310Packages.albumentations
-- python310Packages.albumentations.dist
-- python310Packages.aplpy
-- python310Packages.aplpy.dist
-- python310Packages.batchgenerators
-- python310Packages.batchgenerators.dist
-- python310Packages.dask-image
-- python310Packages.dask-image.dist
-- python310Packages.dremel3dpy
-- python310Packages.dremel3dpy.dist
-- python310Packages.env-canada
-- python310Packages.env-canada.dist
-- python310Packages.glueviz
-- python310Packages.glueviz.dist
-- python310Packages.glymur
-- python310Packages.glymur.dist
-- python310Packages.handout
-- python310Packages.handout.dist
-- python310Packages.imagecorruptions
-- python310Packages.imagecorruptions.dist
-- python310Packages.imageio
-- python310Packages.imageio.dist
-- python310Packages.insightface
-- python310Packages.insightface.dist
-- python310Packages.lime
-- python310Packages.lime.dist
-- python310Packages.moviepy
-- python310Packages.moviepy.dist
-- python310Packages.mung
-- python310Packages.mung.dist
-- python310Packages.muscima
-- python310Packages.muscima.dist
-- python310Packages.napari-console
-- python310Packages.napari-console.dist
-- python310Packages.napari-svg
-- python310Packages.napari-svg.dist
-- python310Packages.omrdatasettools
-- python310Packages.omrdatasettools.dist
-- python310Packages.pims
-- python310Packages.pims.dist
-- python310Packages.psd-tools
-- python310Packages.psd-tools.dist
-- python310Packages.pvextractor
-- python310Packages.pvextractor.dist
-- python310Packages.pyvista
-- python310Packages.pyvista.dist
-- python310Packages.scikit-image
-- python310Packages.scikit-image.dist
-- python310Packages.slicedimage
-- python310Packages.slicedimage.dist
-- python310Packages.spectral-cube
-- python310Packages.spectral-cube.dist
-- python311Packages.albumentations
-- python311Packages.albumentations.dist
-- python311Packages.aplpy
-- python311Packages.aplpy.dist
-- python311Packages.batchgenerators
-- python311Packages.batchgenerators.dist
-- python311Packages.dask-image
-- python311Packages.dask-image.dist
-- python311Packages.dremel3dpy
-- python311Packages.dremel3dpy.dist
-- python311Packages.env-canada
-- python311Packages.env-canada.dist
-- python311Packages.glueviz
-- python311Packages.glueviz.dist
-- python311Packages.glymur
-- python311Packages.glymur.dist
-- python311Packages.handout
-- python311Packages.handout.dist
-- python311Packages.imagecorruptions
-- python311Packages.imagecorruptions.dist
-- python311Packages.imageio
-- python311Packages.imageio.dist
-- python311Packages.insightface
-- python311Packages.insightface.dist
-- python311Packages.lime
-- python311Packages.lime.dist
-- python311Packages.moviepy
-- python311Packages.moviepy.dist
-- python311Packages.mung
-- python311Packages.mung.dist
-- python311Packages.muscima
-- python311Packages.muscima.dist
-- python311Packages.napari-console
-- python311Packages.napari-console.dist
-- python311Packages.napari-svg
-- python311Packages.napari-svg.dist
-- python311Packages.omrdatasettools
-- python311Packages.omrdatasettools.dist
-- python311Packages.pims
-- python311Packages.pims.dist
-- python311Packages.psd-tools
-- python311Packages.psd-tools.dist
-- python311Packages.pvextractor
-- python311Packages.pvextractor.dist
-- python311Packages.pyvista
-- python311Packages.pyvista.dist
-- python311Packages.scikit-image
-- python311Packages.scikit-image.dist
-- python311Packages.slicedimage
-- python311Packages.slicedimage.dist
-- python311Packages.spectral-cube
-- python311Packages.spectral-cube.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273491
+base-commit: e97b3e4186bcadf0ef1b6be22b8558eab1cdeb5d

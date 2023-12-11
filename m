@@ -1,30 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pymc: 5.10.0 -> 5.10.1, python311Packages.pytensor: 2.18.1 -> 2.18.2
-Date: Mon, 11 Dec 2023 07:51:44 +0000
-Message-ID: <273331.c1849494565@nixpkgs.nixlore.dev>
-In-Reply-To: <273331@nixpkgs.nixlore.dev>
-References: <273331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yt-dlp: 2023.10.13 -> 2023.11.14
+Date: Mon, 11 Dec 2023 07:52:08 +0000
+Message-ID: <273493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273331#issuecomment-1849494565
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273493
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273331` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This fixes #267565 
 
-  12 packages marked as broken and skipped:
+Originally:
 
-- python310Packages.bambi
-- python310Packages.bambi.dist
-- python310Packages.pymc
-- python310Packages.pymc.dist
-- python310Packages.pytensor
-- python310Packages.pytensor.dist
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python311Packages.pytensor
-- python311Packages.pytensor.dist
+Bot-based backport to release-23.05, triggered by a label in https://github.com/NixOS/nixpkgs/pull/267554.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273493
+base-commit: f3a9ecde534fa67c6fd5426083304463218875b6

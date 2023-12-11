@@ -1,73 +1,51 @@
-From: "Bujiraso" <Bujiraso@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gnome Desktop: Display bounds broken & mouse-click completely unusable, userland entirely broken on 23.11
-Date: Mon, 11 Dec 2023 14:20:45 +0000
-Message-ID: <273549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.aws-lambda-builders: 1.42.0 -> 1.43.0
+Date: Mon, 11 Dec 2023 14:23:40 +0000
+Message-ID: <273550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273549
-X-GitHub-Login: Bujiraso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273550
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Diff: https://github.com/awslabs/aws-lambda-builders/compare/refs/tags/v1.42.0...v1.43.0
 
-I upgraded to 23.11, booted in once fine enough I'm pretty sure, but then after a reboot Gnome is entirely unusable. No mouse click, the screen doesn't fit within the monitor, and the displays are generally FUBAR.
-I cannot find any configuration changes, so it may have just been package changes between boots.
+Changelog: https://github.com/aws/aws-lambda-builders/releases/tag/v1.43.0
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Upgrade from 23.05, Gnome Desktop
-2. Boot once, things are fine
-3. nixos-rebuild switch --upgrade
-4. Reboot
-5. Notice the madness creeping in and disable autologin in a last ditch effort to regain sanity
-6. Reboot
-7. Wait a very long time "just in case"
+## Description of changes
 
-### Expected behavior
-A usable Gnome desktop, where the mouse can click programs and the display fits within the visible bounds onscreen
+## Things done
 
-### Actual Behaviour
-1. If not auto-logged-in, the login screen never shows any options to log-in, and the display bounds are clearly wrong.
-2. If auto-logged-in, the application overview is showing and won't go away unless you try to open it, and then it closes and does so wrongly
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  - The mouse can't click any programs
-  - Drawable windows like guake are *outside* the screen bounds (upper part of the screen) until redrawn with F11
-  - Changing the display invites more non-Euclidean eldritch horrors in the form of half drawn screens on both internal and external (the rest is gray)
-
-### Screenshots
-Can't get them because the WM is unusable
-
-### Additional context
-  - It's a laptop
-  - It's a System76 Oryx Pro (oryp8) -- from hardware to firmware I have only been disappointed. Something may be at play there.
-  - I've tried `nixos-rebuild switch --upgrade` to bail me out and the same problem results
-  - I've tried with and without external display (internal, external, both, etc.) -- only the horrors change, but no usability occurs
-
-### Notify maintainers
-@NixOS/gnome
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - host os: `Linux 6.1.63, NixOS, 23.05 (Stoat), 23.05.4948.8f1180704ac3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.6`
- - channels(bujiraso): `"home-manager-23.05.tar.gz"`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-This above info is from my old working 23.05 build that I was forced back to... Obviously the 23.05 bits will be 23.11 on a theoretically working setup.
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/273549
+GitHub: https://github.com/NixOS/nixpkgs/pull/273550
+base-commit: db46548371277417e0740cb2c9a3475209881284

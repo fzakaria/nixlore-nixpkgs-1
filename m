@@ -1,79 +1,49 @@
-From: "TaTsuuYa" <TaTsuuYa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Heroic protocol not working
-Date: Mon, 11 Dec 2023 18:35:03 +0000
-Message-ID: <273608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluxus: cleanup, unbreak
+Date: Mon, 11 Dec 2023 18:35:43 +0000
+Message-ID: <273609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273608
-X-GitHub-Login: TaTsuuYa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273609
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-So basically when I try launching games from the Heroic launcher nothing happens. When I checked the .desktop file, `Exec` set to: `xdg-open heroic://launch/legendary/0a2d9f6403244d12969e11da6713137b`.
-I tried running the command in the console I got:
-```console
-[tatsuuya@nixos:~]$ xdg-open heroic://launch/legendary/0a2d9f6403244d12969e11da6713137b
-gio: heroic://launch/legendary/0a2d9f6403244d12969e11da6713137b: The specified location is not supported
-```
+## Description of changes
 
-Running `xdg-open heroic` gives:
-```console
-[tatsuuya@nixos:~]$ xdg-open heroic
-gio: file:///home/tatsuuya/heroic: Error when getting information for file “/home/tatsuuya/heroic”: No such file or directory
-```
+I have no idea why it was marked as broken. Anyway, cleaned up a bit and fixed the build with GCC 12/13.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Serch for the game
-2. Click on it
-3. Nothing happens
+## Things done
 
-### Expected behavior
-The game should launch normally.
-
-### Additional context
-```console
-[tatsuuya@nixos:~]$ neofetch 
-          ▗▄▄▄       ▗▄▄▄▄    ▄▄▄▖
-          ▜███▙       ▜███▙  ▟███▛
-           ▜███▙       ▜███▙▟███▛             tatsuuya@nixos 
-            ▜███▙       ▜██████▛              -------------- 
-     ▟█████████████████▙ ▜████▛     ▟▙        OS: NixOS 23.11.1209.933d7dc15509 (Tapir) x86_64 
-    ▟███████████████████▙ ▜███▙    ▟██▙       Host: ASUSTeK COMPUTER INC. GU502LU 
-           ▄▄▄▄▖           ▜███▙  ▟███▛       Kernel: 6.1.64 
-          ▟███▛             ▜██▛ ▟███▛        Uptime: 2 hours, 6 mins 
-         ▟███▛               ▜▛ ▟███▛         Packages: 1502 (nix-system), 1854 (nix-user), 185 (nix-default) 
-▟███████████▛                  ▟██████████▙   Shell: bash 5.2.15 
-▜██████████▛                  ▟███████████▛   Resolution: 1920x1080 
-      ▟███▛ ▟▙               ▟███▛            DE: GNOME 45.1 (Wayland) 
-     ▟███▛ ▟██▙             ▟███▛             WM: Mutter 
-    ▟███▛  ▜███▙           ▝▀▀▀▀              WM Theme: Adwaita 
-    ▜██▛    ▜███▙ ▜██████████████████▛        Theme: Adwaita [GTK2/3] 
-     ▜▛     ▟████▙ ▜████████████████▛         Icons: Adwaita [GTK2/3] 
-           ▟██████▙       ▜███▙               Terminal: kgx 
-          ▟███▛▜███▙       ▜███▙              CPU: Intel i7-10750H (12) @ 5.000GHz 
-         ▟███▛  ▜███▙       ▜███▙             GPU: NVIDIA GeForce GTX 1660 Ti Mobile 
-         ▝▀▀▀    ▀▀▀▀▘       ▀▀▀▘             GPU: Intel CometLake-H GT2 [UHD Graphics] 
-                                              Memory: 5636MiB / 15789MiB
-```
-
-### Notify maintainers
-@aidalgol
-
-### Metadata
-
-```console
-[tatsuuya@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.64, NixOS, 23.11 (Tapir), 23.11.1209.933d7dc15509`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/273608
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273609
+base-commit: a8dac2fa64af92360f126d2e20f47cd4ccf1c905

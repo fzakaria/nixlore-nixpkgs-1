@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.merlin:_4.12_=E2=86=92_4.13?=
-Date: Mon, 11 Dec 2023 13:46:55 +0000
-Message-ID: <271485.merged.1702302415@nixpkgs.nixlore.dev>
-In-Reply-To: <271485@nixpkgs.nixlore.dev>
-References: <271485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: make redirect status code configurable
+Date: Mon, 11 Dec 2023 14:10:17 +0000
+Message-ID: <271506.c1850157656@nixpkgs.nixlore.dev>
+In-Reply-To: <271506@nixpkgs.nixlore.dev>
+References: <271506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271485
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271506#issuecomment-1850157656
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b477b25191fc94ce764428520b83b6b64366e3c8.
+Thanks, @RaitoBezarius! Added an entry to the changelog.

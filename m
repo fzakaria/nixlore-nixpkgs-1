@@ -1,33 +1,40 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "suntropez" <suntropez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warzone2100: fix fetch url
-Date: Mon, 11 Dec 2023 16:03:11 +0000
-Message-ID: <273585.patch.c0cdf6cc79bd@nixpkgs.nixlore.dev>
-In-Reply-To: <273585@nixpkgs.nixlore.dev>
-References: <273585@nixpkgs.nixlore.dev>
+Subject: `pkgsStatic.php82` seems to evaluate forever
+Date: Mon, 11 Dec 2023 16:04:59 +0000
+Message-ID: <273586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273585/commits/c0cdf6cc79bd28838c7f039f6c7a3be379005b83
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273586
+X-GitHub-Login: suntropez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous url always redirects to the latest version.
-See #272701 and https://github.com/Warzone2100/warzone2100/issues/3565.
----
- pkgs/games/warzone2100/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+Entering `pkgsStatic.php82` leads to a long evaluation that ends up getting killed in my host due to memory usage. Both `pkgsMusl.php82` and regular `php82` seem fine.
 
-diff --git a/pkgs/games/warzone2100/default.nix b/pkgs/games/warzone2100/default.nix
-index 5dc2f6d4b8bb..efcc5c4c640f 100644
---- a/pkgs/games/warzone2100/default.nix
-+++ b/pkgs/games/warzone2100/default.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
-   version  = "4.4.1";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/${pname}/releases/${version}/${pname}_src.tar.xz";
-+    url = "mirror://sourceforge/project/warzone2100/releases/${version}/warzone2100_src.tar.xz";
-     hash = "sha256-8vbwO4PXEOyZqGiSz1yqhe8jfe4E4iv908mc+8xuH8I=";
-   };
- 
+### Steps To Reproduce
+```
+nix repl --expr 'import <nixpkgs> {}'
+
+pkgsStatic.php82
+```
+### Expected behavior
+Getting a derivation back as usual.
+
+### Additional context
+Running with `--print-function-calls` or something like that got me believing it's something to do with the package's `composeOverrides`.
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.4-200.fc39.x86_64, Fedora Linux, 39 (KDE Plasma), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(user): `"nixpkgs"`
+ - nixpkgs: `/home/<user>/.nix-defexpr/channels/nixpkgs`
+ - ^ = https://nixos.org/channels/nixpkgs-unstable as of 2023-12-11
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/273586

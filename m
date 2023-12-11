@@ -1,15 +1,17 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "judemille" <judemille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gerbil 0.18 cannot produce working executables on macOS
-Date: Mon, 11 Dec 2023 03:13:22 +0000
-Message-ID: <272967.c1849257740@nixpkgs.nixlore.dev>
-In-Reply-To: <272967@nixpkgs.nixlore.dev>
-References: <272967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] Update tmuxPlugins, en masse.
+Date: Mon, 11 Dec 2023 03:16:27 +0000
+Message-ID: <272954.c1849259670@nixpkgs.nixlore.dev>
+In-Reply-To: <272954@nixpkgs.nixlore.dev>
+References: <272954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272967#issuecomment-1849257740
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954#issuecomment-1849259670
+X-GitHub-Login: judemille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A variant of your `flake.nix` works for me, building executables without this `tmp/nix-build` nonsense. Are you sure your environment is clean? You shouldn't be exporting any `GERBIL_HOME`, `GERBIL_PREFIX`, `GERBIL_BUILD_PREFIX` or such variables.
+@ofborg build tmuxPlugins
+
+Realizing I can do this. Hopefully not considered being non-"gentle" with the thing. These derivations *should* be small. Apologies if I'm not meant to do that.

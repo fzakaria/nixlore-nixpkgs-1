@@ -1,131 +1,49 @@
-From: "Bujiraso" <Bujiraso@users.noreply.github.com>
+From: "Huy-Ngo" <Huy-Ngo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome Desktop: Display bounds broken & mouse-click completely unusable, userland entirely broken on 23.11
-Date: Mon, 11 Dec 2023 14:24:00 +0000
-Message-ID: <273549.c1850182991@nixpkgs.nixlore.dev>
-In-Reply-To: <273549@nixpkgs.nixlore.dev>
-References: <273549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.urwidgets: init at v0.1.1
+Date: Mon, 11 Dec 2023 14:24:38 +0000
+Message-ID: <273552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273549#issuecomment-1850182991
-X-GitHub-Login: Bujiraso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273552
+X-GitHub-Login: Huy-Ngo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My configuration.nix doesn't look special at all here, but here it is.
-```
-{ config, pkgs, ... }:
+A collection of widgets for urwid.
 
-{
-  imports = [ ./hardware-configuration.nix ];
+## Description of changes
 
-  hardware.system76.enableAll = true;
+## Things done
 
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  networking.hostName = "localhost";
-  networking.domain = "localdomain";
+---
 
-  # Block tracking
-  networking.extraHosts = let
-    hostsPath = "https://raw.githubusercontent.com/StevenBlack/hosts/95de13f369b7d4aad49e86448ea46d61eef3ffd1/hosts";
-    hostsFile = builtins.fetchurl hostsPath;
-  in builtins.readFile "${hostsFile}";
+Add a :+1: [reaction] to [pull requests you find important].
 
-  networking.networkmanager.enable = true;
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  time.timeZone = "America/New York";
-
-  i18n.defaultLocale = "en_CA.UTF-8";
-
-  services = {
-      xserver = {
-        enable = true;
-
-        desktopManager.gnome.enable = true;
-        displayManager= {
-          autoLogin.enable = false;
-          autoLogin.user = "bujiraso";
-
-          gdm.enable = true;
-        };
-
-        layout = "us";
-        xkbVariant = "";
-
-
-      };
-
-      printing.enable = true;
-      printing.drivers = [ pkgs.hplip ];
-
-      avahi =  {
-        enable = true;
-        nssmdns = true;
-        openFirewall = true; # for a WiFi printer
-      };
-
-      openssh.enable = true;
-      openssh.openFirewall = true;
-
-      pipewire = {
-        enable = true;
-        alsa.enable = true;
-        alsa.support32Bit = true;
-        pulse.enable = true;
-
-      };
-
-      syncthing = {
-        overrideDevices = false;
-        overrideFolders = false;
-        openDefaultPorts = true;
-      };
-  };
-
-  # SyncThing
-  networking.firewall.allowedTCPPorts = [ 8384 22000 ];
-  networking.firewall.allowedUDPPorts = [ 22000 21027 ];
-
-  sound.enable = true;
-  hardware.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-
-  users.users.bujiraso = {
-    uid = 1000;
-    isNormalUser = true;
-    description = "bujiraso";
-    extraGroups = [ "networkmanager" "wheel" "libvirtd" ];
-  };
-
-  systemd.services."getty@tty1".enable = false;
-  systemd.services."autovt@tty1".enable = false;
-
-  nixpkgs.config.allowUnfree = true;
-
-  environment.systemPackages = with pkgs; [
-    cached-nix-shell
-    gnome.eog
-    exfat
-    file
-    gnome.gnome-tweaks
-    gnomeExtensions.battery-health-charging
-    gnomeExtensions.gpu-profile-selector
-    gparted
-    nerdfonts
-    ntfs3g
-    spice-gtk
-    system76-keyboard-configurator
-    usbutils
-    vim
-    virtiofsd
-    virt-manager
-    wl-clipboard
-    zip
-  ];
-
-  system.stateVersion = "23.05"; # Did you read the comment?
-
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273552
+base-commit: fe443a862a3112470e0794c4da033bcba68b8080

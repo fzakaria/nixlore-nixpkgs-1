@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-canary: 0.0.184 -> 0.0.213
-Date: Mon, 11 Dec 2023 12:13:12 +0000
-Message-ID: <273530.patch.3cf472e7ebfe@nixpkgs.nixlore.dev>
-In-Reply-To: <273530@nixpkgs.nixlore.dev>
-References: <273530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: devendor bundled git
+Date: Mon, 11 Dec 2023 12:13:22 +0000
+Message-ID: <273098.rc1422380923@nixpkgs.nixlore.dev>
+In-Reply-To: <273098.rc1422281274@nixpkgs.nixlore.dev>
+References: <273098@nixpkgs.nixlore.dev> <273098.rc1422281274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273530/commits/3cf472e7ebfe520788958acf52d38982786410cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273098#discussion_r1422380923
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
+> @@ -127,10 +127,20 @@ let
+> [...]
+> +      mv nodegit-ubuntu-18.node nodegit-ubuntu-18-ssl-1.1.1.node
+> +      mv nodegit-ubuntu-18-ssl-static.node nodegit-ubuntu-18.node
+> +      chmod 755 nodegit-ubuntu-18.node
+> +      popd
+> +
+> +      rm -rf $out/share/${pname}/resources/app.asar.unpacked/git
+> +      ln -s ${git} $out/share/${pname}/resources/app.asar.unpacked/git
+> +      makeWrapper $out/share/${pname}/${pname} $out/bin/${pname} --set GIT_SSL_CAINFO "${cacert}/etc/ssl/certs/ca-bundle.crt"
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 6a5cdfd152de..f7d5c04da056 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -3,7 +3,7 @@ let
-   versions = if stdenv.isLinux then {
-     stable = "0.0.35";
-     ptb = "0.0.56";
--    canary = "0.0.184";
-+    canary = "0.0.213";
-     development = "0.0.0";
-   } else {
-     stable = "0.0.284";
-@@ -24,7 +24,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        hash = "sha256-Pu0kei/ls9yrDEpRQcgDAaEkRbYkFmp/jTwOkljoy18=";
-+        hash = "sha256-DGRq58Xj5p/7BunY/vFds9LVmxYOl9LcF8ESHrCLly4=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
+Regarding the PR title, would something like `gitkraken: patch bundled git` be more explicit about what this PR does?

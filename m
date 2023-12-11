@@ -1,61 +1,41 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv/check-meta: fix hint allowNonSourcePredicate for python packages
-Date: Mon, 11 Dec 2023 00:34:53 +0000
-Message-ID: <273449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv/check-meta: fix hint allowNonSourcePredicate for python packages
+Date: Mon, 11 Dec 2023 00:34:54 +0000
+Message-ID: <273449.patch.152175a9f2eb@nixpkgs.nixlore.dev>
+In-Reply-To: <273449@nixpkgs.nixlore.dev>
+References: <273449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273449/commits/152175a9f2eb2bc1ac4982c16cdc3ec9520c111c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Before this commit the following was displayed which does not work:
-```
+
 Alternatively you can configure a predicate to allow specific packages:
   { nixpkgs.config.allowNonSourcePredicate = pkg: builtins.elem (lib.getName pkg) [
       "python3.11-home-assistant-chip-core-2023.10.2"
     ];
   }
-```
-because lib.getName python3.pkgs.home-assistant-chip-core returns home-assistant-chip-core, not the string shown in the hint.
 
-Alternative would be to use lib.getName everywhere which would probably be slower or add special casing for python.
-
-Tested by adapting my config to this.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+because lib.getName python3.pkgs.home-assistant-chip-core returns
+home-assistant-chip-core, not the string shown in the hint.
 ---
+ pkgs/stdenv/generic/check-meta.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273449
-base-commit: 0838486e9183ce39398f01b221766e68b50f405c
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index f2d9233b6fdd..8359920712dd 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -169,7 +169,7 @@ let
+     ''
+ 
+       Alternatively you can configure a predicate to allow specific packages:
+-        { nixpkgs.config.${predicateConfigAttr} = pkg: builtins.elem (lib.getName pkg) [
++        { nixpkgs.config.${predicateConfigAttr} = pkg: builtins.elem pkg.name [
+             "${getName attrs}"
+           ];
+         }

@@ -1,42 +1,24 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emscripten: 3.1.47 -> 3.1.50
-Date: Mon, 11 Dec 2023 18:33:52 +0000
-Message-ID: <269904.c1850658333@nixpkgs.nixlore.dev>
-In-Reply-To: <269904@nixpkgs.nixlore.dev>
-References: <269904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-web: 0.1.0 -> 0.2.0
+Date: Mon, 11 Dec 2023 20:05:27 +0000
+Message-ID: <269716.rc1423062812@nixpkgs.nixlore.dev>
+In-Reply-To: <269716.rc1404653761@nixpkgs.nixlore.dev>
+References: <269716@nixpkgs.nixlore.dev> <269716.rc1404653761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269904#issuecomment-1850658333
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269716#discussion_r1423062812
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269904` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ni/nix-web/package.nix b/pkgs/by-name/ni/nix-web/package.nix
+> @@ -3,24 +3,26 @@
+>  , fetchFromGitea
+>  , pkg-config
+>  , openssl
+> -, nix
+> +, nixVersions
+> +, nixVersion ? "nix_2_17"
 
-  9 packages failed to build:
-
-- emscriptenPackages.json_c
-- emscriptenPackages.json_c.dev
-- emscriptenPackages.libxml2
-- emscriptenPackages.libxml2.bin
-- emscriptenPackages.libxml2.dev
-- emscriptenPackages.libxml2.doc
-- emscriptenPackages.xmlmirror
-- emscriptenPackages.xmlmirror.doc
-- emscriptenPackages.zlib
-
-  12 packages built:
-
-- emscripten
-- faust
-- faust2csound
-- faust2firefox
-- faust2jackrust
-- faust2ladspa
-- faust2lv2
-- lld_17
-- lld_17.dev
-- lld_17.lib
-- llvmPackages_17.bintools (llvmPackages_17.bintoolsNoLibc)
-- llvmPackages_17.bintools-unwrapped
+Seems fine to me for now.

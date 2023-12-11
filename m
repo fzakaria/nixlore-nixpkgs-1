@@ -1,23 +1,33 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing `man` page of `GNU parallel`
-Date: Mon, 11 Dec 2023 22:56:37 +0000
-Message-ID: <273650.c1851024677@nixpkgs.nixlore.dev>
-In-Reply-To: <273650@nixpkgs.nixlore.dev>
-References: <273650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] `lib.fileset.gitTracked,gitTrackedWith`: Minor improvements
+Date: Mon, 11 Dec 2023 22:57:45 +0000
+Message-ID: <273664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273650#issuecomment-1851024677
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273664
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The parallel package has [multiple outputs for its binary, documentation, and man-pages](https://hydra.nixos.org/build/243591569#tabs-details). Entering a shell with *nix-shell* will only use the output for the binaries. You can use the following to pull in the output for the man-pages too:
+## Description of changes
 
-```bash
-nix-shell -p parallel parallel.man
-```
+Just a refactoring and an improved error message for now.
+This is motivated by a follow-up PR that should fix https://github.com/NixOS/nixpkgs/issues/269283 though :)
 
-This will allow you to run `man parallel`.
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
 
-See also: https://discourse.nixos.org/t/missing-man-pages/4680/6
+## Things done
+
+- [x] Added a test and ran tests successfully
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273664
+base-commit: 796d699b28b06429016079271467ce8b8d378dda

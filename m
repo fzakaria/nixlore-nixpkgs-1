@@ -1,30 +1,20 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] highs: init at 1.6.0
-Date: Mon, 11 Dec 2023 11:40:02 +0000
-Message-ID: <273289.rc1422345030@nixpkgs.nixlore.dev>
-In-Reply-To: <273289.patch.4c7f26920eae@nixpkgs.nixlore.dev>
-References: <273289@nixpkgs.nixlore.dev> <273289.patch.4c7f26920eae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigma-cli: 0.7.10 -> 0.7.11
+Date: Mon, 11 Dec 2023 11:42:15 +0000
+Message-ID: <273523.c1849903460@nixpkgs.nixlore.dev>
+In-Reply-To: <273523@nixpkgs.nixlore.dev>
+References: <273523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273289#discussion_r1422345030
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273523#issuecomment-1849903460
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hi/highs/package.nix b/pkgs/by-name/hi/highs/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "HiGHS: High performance serial and parallel linear solver";
+Result of `nixpkgs-review pr 273523` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    description = "High performance serial and parallel linear solver";
-```
-per nixpkgs manual, package name shouldn't be in desc
+  2 packages built:
+
+- sigma-cli
+- sigma-cli.dist

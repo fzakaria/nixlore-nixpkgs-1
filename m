@@ -1,52 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evolution-ews: 3.50.1 -> 3.50.2
-Date: Mon, 11 Dec 2023 13:34:03 +0000
-Message-ID: <273543.patch.45041e4a8ec6@nixpkgs.nixlore.dev>
-In-Reply-To: <273543@nixpkgs.nixlore.dev>
-References: <273543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openclonk: unbreak
+Date: Mon, 11 Dec 2023 13:37:57 +0000
+Message-ID: <273420.c1850096544@nixpkgs.nixlore.dev>
+In-Reply-To: <273420@nixpkgs.nixlore.dev>
+References: <273420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273543/commits/45041e4a8ec66e2fc67d0aa7452d4e3fb7e24f1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273420#issuecomment-1850096544
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mailreaders/evolution/evolution-ews/default.nix           | 4 ++--
- .../evolution/evolution-ews/hardcode-gsettings.patch          | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-index b7948a9df97d..792a785317f8 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-@@ -22,11 +22,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "evolution-ews";
--  version = "3.50.1";
-+  version = "3.50.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "577S3Z/AhFf3W6ufiWJV8w/TTHu8nIqV74fi4pEqCa0=";
-+    sha256 = "gYgjez2TGnOrire1c5/0Pqoky8mtjnK4I5KZ9pizHmY=";
-   };
- 
-   patches = [
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch
-index aa1b1bcb89db..55fcb25f1551 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch
-@@ -1,8 +1,8 @@
- diff --git a/src/EWS/calendar/e-cal-backend-ews-utils.c b/src/EWS/calendar/e-cal-backend-ews-utils.c
--index 653a8fb..ad80283 100644
-+index b7c65ae..b334198 100644
- --- a/src/EWS/calendar/e-cal-backend-ews-utils.c
- +++ b/src/EWS/calendar/e-cal-backend-ews-utils.c
--@@ -2406,7 +2406,19 @@ e_cal_backend_ews_get_configured_evolution_icaltimezone (void)
-+@@ -2425,7 +2425,19 @@ e_cal_backend_ews_get_configured_evolution_icaltimezone (void)
-  		if (schema) {
-  			GSettings *settings;
-  
+Now pulling the GCC patch from the upstream PR. The GCC 13 part seems unneeded for 8.1, the package builds well with `gcc13Stdenv`.

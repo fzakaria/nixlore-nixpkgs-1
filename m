@@ -1,60 +1,53 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] web-ext: Include only production dependencies in build
-Date: Mon, 11 Dec 2023 02:13:44 +0000
-Message-ID: <273084.rc1421881727@nixpkgs.nixlore.dev>
-In-Reply-To: <273084.rc1421879137@nixpkgs.nixlore.dev>
-References: <273084@nixpkgs.nixlore.dev> <273084.rc1421879137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] squid: 5.9 -> 6.6
+Date: Mon, 11 Dec 2023 02:18:53 +0000
+Message-ID: <273464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273084#discussion_r1421881727
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273464
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/web-ext/default.nix b/pkgs/development/tools/web-ext/default.nix
-> @@ -16,6 +17,15 @@ buildNpmPackage rec {
->  
->    npmDepsHash = "sha256-KPBKUjCxva11w/E+Qhlx+1vikpCL7Hr9MiKenYHEVSU=";
->  
-> +  preBuild = ''
-> +    export NODE_ENV=production
-> +  '';
+- add finalAttrs support while here
 
-No, this breaks the build:
-```console
-❯ nix-build --attr web-ext.tests
-[…]
-Executing npmBuildHook
+## Description of changes
 
-> web-ext@7.6.2 build
-> node scripts/build
+http://www.squid-cache.org/Versions/v6/squid-6.6-RELEASENOTES.html
 
-node:internal/errors:496
-    ErrorCaptureStackTrace(err);
-    ^
+Looking at [Debian's security tracker page for squid](https://security-tracker.debian.org/tracker/source-package/squid), maybe we can mark it as invulnerable ?
 
-Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'shelljs' imported from /build/source/scripts/build.js
-    at new NodeError (node:internal/errors:405:5)
-    at packageResolve (node:internal/modules/esm/resolve:890:9)
-    at moduleResolve (node:internal/modules/esm/resolve:939:20)
-    at defaultResolve (node:internal/modules/esm/resolve:1132:11)
-    at nextResolve (node:internal/modules/esm/loader:163:28)
-    at ESMLoader.resolve (node:internal/modules/esm/loader:835:30)
-    at ESMLoader.getModuleJob (node:internal/modules/esm/loader:424:18)
-    at ModuleWrap.<anonymous> (node:internal/modules/esm/module_job:77:40)
-    at link (node:internal/modules/esm/module_job:76:36) {
-  code: 'ERR_MODULE_NOT_FOUND'
-}
+## Things done
 
-Node.js v18.18.2
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-ERROR: `npm build` failed
+---
 
-Here are a few things you can try, depending on the error:
-1. Make sure your build script (build) exists
-  If there is none, set `dontNpmBuild = true`.
-2. If the error being thrown is something similar to "error:0308010C:digital envelope routines::unsupported", add `NODE_OPTIONS = "--openssl-legacy-provider"` to your derivation
-  See https://github.com/webpack/webpack/issues/14532 for more information.
-```
-It seems that *only* the build phase should be run with `NODE_ENV=production` to achieve a working result.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273464
+base-commit: 338c49e0c453b0525c47c0597c7e4e2797714676

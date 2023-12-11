@@ -1,23 +1,20 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking-interfaces: fix rootless ping
-Date: Mon, 11 Dec 2023 12:25:15 +0000
-Message-ID: <273510.rc1422393343@nixpkgs.nixlore.dev>
-In-Reply-To: <273510.rc1422373740@nixpkgs.nixlore.dev>
-References: <273510@nixpkgs.nixlore.dev> <273510.rc1422373740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] lib.attrsets.longestValidPathPrefix: init
+Date: Mon, 11 Dec 2023 12:26:19 +0000
+Message-ID: <273533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273510#discussion_r1422393343
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273533
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -1396,6 +1396,8 @@ in
->        "net.ipv4.conf.all.forwarding" = mkDefault (any (i: i.proxyARP) interfaces);
->        "net.ipv6.conf.all.disable_ipv6" = mkDefault (!cfg.enableIPv6);
->        "net.ipv6.conf.default.disable_ipv6" = mkDefault (!cfg.enableIPv6);
-> +      # allow all users to do ICMP echo requests (ping)
-> +      "net.ipv4.ping_group_range" = "0 2147483647";
+Bot-based backport to `release-23.11`, triggered by a label in #273004.
 
-Right, I guess someone may want to restrict the range.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273533
+base-commit: 26780e483dd33582307d21b553608294a025f72d

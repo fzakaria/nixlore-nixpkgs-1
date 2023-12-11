@@ -1,50 +1,117 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "Anomalocaridid" <29845794+Anomalocaridid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] footswitch: unstable-2022-04-12 -> unstable-2023-10-10
-Date: Mon, 11 Dec 2023 20:21:35 +0000
-Message-ID: <273628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] footswitch: migrate to pkgs/by-name
+Date: Mon, 11 Dec 2023 20:21:36 +0000
+Message-ID: <273628.patch.6221bbdb87cd@nixpkgs.nixlore.dev>
+In-Reply-To: <273628@nixpkgs.nixlore.dev>
+References: <273628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273628/commits/6221bbdb87cd24e4a1e783295acb27b943aeed2a
 X-GitHub-Login: Anomalocaridid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update footswitch to latest commit.
-
-Changes: https://github.com/rgerganov/footswitch/compare/1cf6364...b749317
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fo/footswitch/package.nix        | 35 +++++++++++++++++++
+ .../tools/inputmethods/footswitch/default.nix | 35 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 35 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/by-name/fo/footswitch/package.nix
+ delete mode 100644 pkgs/tools/inputmethods/footswitch/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273628
-base-commit: f736b4902617bfc02e22c2145b99d60f6c8407c1
+diff --git a/pkgs/by-name/fo/footswitch/package.nix b/pkgs/by-name/fo/footswitch/package.nix
+new file mode 100644
+index 000000000000..a01069c9284f
+--- /dev/null
++++ b/pkgs/by-name/fo/footswitch/package.nix
+@@ -0,0 +1,35 @@
++{ lib, stdenv, fetchFromGitHub, pkg-config, hidapi }:
++
++stdenv.mkDerivation {
++  pname = "footswitch";
++  version = "unstable-2022-04-12";
++
++  src = fetchFromGitHub {
++    owner = "rgerganov";
++    repo = "footswitch";
++    rev = "1cf63643e18e688e4ebe96451db24edf52338cc0";
++    sha256 = "0gfvi2wgrljndyz889cjjh2q13994fnaf11n7hpdd82c4wgg06kj";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ hidapi ];
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace /usr/local $out \
++      --replace /usr/bin/install install \
++      --replace /etc/udev $out/lib/udev
++  '';
++
++  preInstall = ''
++    mkdir -p $out/bin $out/lib/udev/rules.d
++  '';
++
++  meta = with lib; {
++    description = "Command line utlities for programming PCsensor and Scythe foot switches.";
++    homepage    = "https://github.com/rgerganov/footswitch";
++    license     = licenses.mit;
++    platforms   = platforms.linux;
++    maintainers = with maintainers; [ baloo ];
++  };
++}
+diff --git a/pkgs/tools/inputmethods/footswitch/default.nix b/pkgs/tools/inputmethods/footswitch/default.nix
+deleted file mode 100644
+index a01069c9284f..000000000000
+--- a/pkgs/tools/inputmethods/footswitch/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, hidapi }:
+-
+-stdenv.mkDerivation {
+-  pname = "footswitch";
+-  version = "unstable-2022-04-12";
+-
+-  src = fetchFromGitHub {
+-    owner = "rgerganov";
+-    repo = "footswitch";
+-    rev = "1cf63643e18e688e4ebe96451db24edf52338cc0";
+-    sha256 = "0gfvi2wgrljndyz889cjjh2q13994fnaf11n7hpdd82c4wgg06kj";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ hidapi ];
+-
+-  postPatch = ''
+-    substituteInPlace Makefile \
+-      --replace /usr/local $out \
+-      --replace /usr/bin/install install \
+-      --replace /etc/udev $out/lib/udev
+-  '';
+-
+-  preInstall = ''
+-    mkdir -p $out/bin $out/lib/udev/rules.d
+-  '';
+-
+-  meta = with lib; {
+-    description = "Command line utlities for programming PCsensor and Scythe foot switches.";
+-    homepage    = "https://github.com/rgerganov/footswitch";
+-    license     = licenses.mit;
+-    platforms   = platforms.linux;
+-    maintainers = with maintainers; [ baloo ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1c80308d1b9a..93643e380885 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8331,8 +8331,6 @@ with pkgs;
+ 
+   fontmatrix = libsForQt5.callPackage ../applications/graphics/fontmatrix { };
+ 
+-  footswitch = callPackage ../tools/inputmethods/footswitch { };
+-
+   foremost = callPackage ../tools/system/foremost { };
+ 
+   forktty = callPackage ../os-specific/linux/forktty { };

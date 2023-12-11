@@ -1,34 +1,30 @@
-From: "Jonathan Davies" <jd@upthedownstair.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/thanos: Changed query.replica-labels to a list parameter.
-Date: Mon, 11 Dec 2023 00:00:32 +0000
-Message-ID: <273443.patch.c57a4037f5d2@nixpkgs.nixlore.dev>
-In-Reply-To: <273443@nixpkgs.nixlore.dev>
-References: <273443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-terminal-exec: init at unstable-2023-12-08
+Date: Mon, 11 Dec 2023 00:04:41 +0000
+Message-ID: <273386.rc1421845168@nixpkgs.nixlore.dev>
+In-Reply-To: <273386.patch.6ff039d24c4c@nixpkgs.nixlore.dev>
+References: <273386@nixpkgs.nixlore.dev> <273386.patch.6ff039d24c4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273443/commits/c57a4037f5d2a27de8ef9fde4006df7828a21d90
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273386#discussion_r1421845168
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #273432
----
- nixos/modules/services/monitoring/thanos.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/xd/xdg-terminal-exec/package.nix b/pkgs/by-name/xd/xdg-terminal-exec/package.nix
+> @@ -0,0 +1,31 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +}:
+> +stdenv.mkDerivation {
+> +  pname = "xdg-terminal-exec";
+> +  version = "unstable-20231208";
 
-diff --git a/nixos/modules/services/monitoring/thanos.nix b/nixos/modules/services/monitoring/thanos.nix
-index 5baa0d8446e5..02502816ef5d 100644
---- a/nixos/modules/services/monitoring/thanos.nix
-+++ b/nixos/modules/services/monitoring/thanos.nix
-@@ -394,9 +394,8 @@ let
-         Maximum number of queries processed concurrently by query node.
-       '';
- 
--      query.replica-labels = mkAttrsParam "query.replica-label" ''
-+      query.replica-labels = mkListParam "query.replica-label" ''
-         Labels to treat as a replica indicator along which data is
--
-         deduplicated.
- 
-         Still you will be able to query without deduplication using
+https://github.com/NixOS/nixpkgs/blob/0838486e9183ce39398f01b221766e68b50f405c/pkgs/README.md?plain=1#L353
+
+Date format is wrong. And the new convention sadly doesn't explain what to do when there is *no* latest upstream version ( :confused: ), but inventing some version `0`[`.0`[`.0`]] seems to be the way to go.
+
+(remember to adjust version in commit message as well)

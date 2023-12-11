@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SharzyL" <SharzyL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [23.05] mbedtls: add patches for CVE-2023-45199 & CVE-2023-43615, mbedtls_2: 2.28.3 -> 2.28.5
-Date: Mon, 11 Dec 2023 06:51:46 +0000
-Message-ID: <271778.merged.1702277506@nixpkgs.nixlore.dev>
-In-Reply-To: <271778@nixpkgs.nixlore.dev>
-References: <271778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-sabnzbd-exporter: disable DynamicUser
+Date: Mon, 11 Dec 2023 09:37:44 +0000
+Message-ID: <271751.c1849659230@nixpkgs.nixlore.dev>
+In-Reply-To: <271751@nixpkgs.nixlore.dev>
+References: <271751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271778
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271751#issuecomment-1849659230
+X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 86b5f18e69ced1f04999c0b7b68017274cc3bf31.
+> Is there a benefit to running this particular service with DynamicUser=true? 
+
+DynamicUser exempts the additional effort to create a user (`users.users.xxx = {}`). It also provides additional security benifits -- the file created by this service is only accessible by the service, and `RemoveIPC`, `PrivateTmp`, `ProtectSystem`, `ProtectHome`, `NoNewPrivileges`, `RestrictSUIDSGID` etc. are automatically implied.

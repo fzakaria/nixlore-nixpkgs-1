@@ -1,19 +1,19 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmus: fix feature detection on darwin
-Date: Mon, 11 Dec 2023 16:55:04 +0000
-Message-ID: <271584.c1850478823@nixpkgs.nixlore.dev>
-In-Reply-To: <271584@nixpkgs.nixlore.dev>
-References: <271584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] 2023/12/02 major updates (python312Packages, pythonRuntimeDepsCheckHook)
+Date: Mon, 11 Dec 2023 16:56:40 +0000
+Message-ID: <271586.c1850481637@nixpkgs.nixlore.dev>
+In-Reply-To: <271586@nixpkgs.nixlore.dev>
+References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271584#issuecomment-1850478823
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586#issuecomment-1850481637
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+My hydra has finally caught up again. Latest eval includes everything up to and including the yarl 1.9.3 bump.
 
-Are there any updates about this fix? It would be really nice to be able to use `cmus` with nix. Alternatively, is there a way I could put this branch with the fix in my `home-manager`'s configuration so that I could use the fixed `cmus` while waiting it to be merged?
+https://shells.darmstadt.ccc.de/~hexa/81.html
 
-Thank y'all so much again for fixing it <3 !
+Marking `nose` as disabled on `python312` removed a bit over 2000 jobs. I think the biggest chunk is due to scipy, fixed below.

@@ -1,49 +1,68 @@
-From: "mbsmith" <mbsmith@users.noreply.github.com>
+From: "Micheal Smith" <xulfer@cheapbsd.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] catppuccin-sddm-corners: Add missing qtgraphicaleffects dependency.
-Date: Mon, 11 Dec 2023 10:44:20 +0000
-Message-ID: <273514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] catppuccin-sddm-corners: Add missing qtgraphicaleffects dependency.
+Date: Mon, 11 Dec 2023 10:44:21 +0000
+Message-ID: <273514.patch.bb0e48d35f17@nixpkgs.nixlore.dev>
+In-Reply-To: <273514@nixpkgs.nixlore.dev>
+References: <273514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273514/commits/bb0e48d35f1749837e40b64d67ba415cccb41557
 X-GitHub-Login: mbsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The theme needs qtgraphicaleffects in order to work properly.  It was added.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../catppuccin-sddm-corners/default.nix       | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273514
-base-commit: eafb12ab314b6f44cf4430e092964cddea6d27e0
+diff --git a/pkgs/data/themes/catppuccin-sddm-corners/default.nix b/pkgs/data/themes/catppuccin-sddm-corners/default.nix
+index eca8bac5e498..92d1bb2b36a3 100644
+--- a/pkgs/data/themes/catppuccin-sddm-corners/default.nix
++++ b/pkgs/data/themes/catppuccin-sddm-corners/default.nix
+@@ -1,8 +1,9 @@
+-{ lib
++{
++  lib
+ , stdenvNoCC
+ , fetchFromGitHub
++, plasma5Packages
+ }:
+-
+ stdenvNoCC.mkDerivation {
+   pname = "catppuccin-sddm-corners";
+   version = "unstable-2023-02-17";
+@@ -14,8 +15,14 @@ stdenvNoCC.mkDerivation {
+     hash = "sha256-sTnt8RarNXz3RmYfmx4rD+nMlY8rr2n0EN3ntPzOurw=";
+   };
+ 
++  # Might also need qt-svg, qt-quickcontrols2
++  propagatedBuildInputs = [
++    plasma5Packages.qtgraphicaleffects
++  ];
++
+   dontConfigure = true;
+-  dontBuild = true;
++  #dontBuild = true;
++  dontWrapQtApps = true;
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -26,11 +33,16 @@ stdenvNoCC.mkDerivation {
+     runHook postInstall
+   '';
+ 
++  postFixup = ''
++    mkdir -p $out/nix-support
++    echo ${plasma5Packages.qtgraphicaleffects}  >> $out/nix-support/propagated-user-env-packages
++  '';
++
+   meta = {
+     description = "Soothing pastel theme for SDDM based on corners theme.";
+     homepage = "https://github.com/khaneliman/sddm-catppuccin-corners";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ khaneliman ];
++    maintainers = with lib.maintainers; [khaneliman];
+     platforms = lib.platforms.linux;
+   };
+ }

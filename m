@@ -1,17 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking-interfaces: fix rootless ping
-Date: Mon, 11 Dec 2023 12:37:24 +0000
-Message-ID: <273510.c1849996910@nixpkgs.nixlore.dev>
-In-Reply-To: <273510@nixpkgs.nixlore.dev>
-References: <273510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strelka: add aarch64-linux support
+Date: Mon, 11 Dec 2023 12:38:01 +0000
+Message-ID: <273382.c1849997884@nixpkgs.nixlore.dev>
+In-Reply-To: <273382@nixpkgs.nixlore.dev>
+References: <273382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273510#issuecomment-1849996910
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273382#issuecomment-1849997884
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The systemd defaults file has a lot of stuff that has nothing to do with coredumps. Wouldn't it be the better fix to apply that unconditionally?
+Oh, forgot to paste `cmakeFlags`.
 
-I think it may be good to at least evaluate those defaults, since we ran into things like this before. Given that we need a fix for 23.11, I think we should stick with the minimal solution in here.
+```
+$ NIXPKGS_ALLOW_INSECURE=1 nix-build -A strelka
+/nix/store/7j7zyd7bx3d9hfaxpc7zv1i20x14vbfc-strelka-2.9.10
+```

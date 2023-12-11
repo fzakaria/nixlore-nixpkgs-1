@@ -1,31 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Add contribution guidelines
-Date: Sun, 10 Dec 2023 23:46:07 +0000
-Message-ID: <272083.rc1421841775@nixpkgs.nixlore.dev>
-In-Reply-To: <272083.rc1419944676@nixpkgs.nixlore.dev>
-References: <272083@nixpkgs.nixlore.dev> <272083.rc1419944676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: fix unexpected nixpkgs data scheme breakage
+Date: Mon, 11 Dec 2023 00:45:48 +0000
+Message-ID: <272199.c1849156487@nixpkgs.nixlore.dev>
+In-Reply-To: <272199@nixpkgs.nixlore.dev>
+References: <272199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272083#discussion_r1421841775
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272199#issuecomment-1849156487
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/README.md b/lib/README.md
-> @@ -36,6 +36,69 @@ The [module system](https://nixos.org/manual/nixpkgs/#module-system) spans multi
-> [...]
-> +
-> +### Make one PR for each change
-> +
-> +Don't have multiple changes in one PR, instead split it up into multiple ones.
-> +
-> +This keeps the conversation focused and has a higher chance of getting merged.
-> +
-> +### Name the interface appropriately
+> > I'm not sure why nixpkgs explicitly refers to the GDPR (https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix#L52) if there is strong aversion within the maintainers against actually following it.
+> 
+> FWIW, this was added for a **very** different reason than what you're arguing here: [f13283c](https://github.com/NixOS/nixpkgs/commit/f13283c3f545a351661fe9e35ede1ca677fea06b)
 
-I added
-
-> If you don't know what name to choose, indicate this as a discussion point in the PR.
-
-to this item. I don't think we could have very concrete guidelines here for now.
+I'm aware of that. Still, it's misleading to claim doing something to comply with the GDPR when the very same file is maintained under outright denial of the GDPR.

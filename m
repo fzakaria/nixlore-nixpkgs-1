@@ -1,32 +1,50 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/41] iso-image: add minicmd to grub image for `exit`
-Date: Mon, 11 Dec 2023 15:09:24 +0000
-Message-ID: <273567.patch.cf52f3614990@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/41] ukify: init systemd override
+Date: Mon, 11 Dec 2023 15:09:25 +0000
+Message-ID: <273567.patch.4baae000a546@nixpkgs.nixlore.dev>
 In-Reply-To: <273567@nixpkgs.nixlore.dev>
 References: <273567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273567/commits/cf52f3614990de2acb49f73b0b797ed39bbd763e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273567/commits/4baae000a546e7f9ee11afb06674653add26cc8f
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is probably not the best way to deal with this (prefer splitting
+ukify into a separate output?), but let's worry about that later.
 ---
- nixos/modules/installer/cd-dvd/iso-image.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/os-specific/linux/systemd/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix            | 5 +++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index 7a6b1f880671..f269c01af95d 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -276,6 +276,9 @@ let
-       # Allows rebooting into firmware setup interface
-       "efifwsetup"
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 01054fa7fc6b..0fb09da0b40a 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -148,7 +148,7 @@ assert withImportd -> withCompression;
+ assert withCoredump -> withCompression;
+ assert withHomed -> withCryptsetup;
+ assert withHomed -> withPam;
+-assert withUkify -> withEfi;
++assert withUkify -> withEfi && withBootloader;
+ assert withRepart -> withCryptsetup;
+ assert withBootloader -> withEfi;
+ # passwdqc is not packaged in nixpkgs yet, if you want to fix this, please submit a PR.
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index af609d1e8a3a..b70eeccbc8e3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28811,6 +28811,11 @@ with pkgs;
+     withUkify = false;
+     withBootloader = false;
+   };
++  ukify = systemdMinimal.override {
++    withBootloader = true;
++    withEfi = true;
++    withUkify = true;
++  };
  
-+      # Provides `exit`, for passing on to the next thing in the EFI boot order
-+      "minicmd"
-+
-       # EFI Graphics Output Protocol
-       "efi_gop"
  
+   udev =

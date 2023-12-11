@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensubdiv: use cuda_nvcc only if cudaSupport
-Date: Mon, 11 Dec 2023 16:27:56 +0000
-Message-ID: <272964.c1850427196@nixpkgs.nixlore.dev>
-In-Reply-To: <272964@nixpkgs.nixlore.dev>
-References: <272964@nixpkgs.nixlore.dev>
+Subject: Re: gerbil 0.18 cannot produce working executables on macOS
+Date: Mon, 11 Dec 2023 17:02:39 +0000
+Message-ID: <272967.c1850491905@nixpkgs.nixlore.dev>
+In-Reply-To: <272967@nixpkgs.nixlore.dev>
+References: <272967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272964#issuecomment-1850427196
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272967#issuecomment-1850491905
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-272964-to-release-23.11 origin/release-23.11
-cd .worktree/backport-272964-to-release-23.11
-git switch --create backport-272964-to-release-23.11
-git cherry-pick -x 3b2e32b5117e3da6fa3de1c8b67f9bf6660095b7
-```
+Maybe `LD_LIBRARY_PATH` or some hack can help as a workaround, but we quite possibly need some magic linker flags to set the library path right when building `gsc` and the `bach` binary on mac. I don't have access to a mac at this point. Can you help? Maybe @drewc can.

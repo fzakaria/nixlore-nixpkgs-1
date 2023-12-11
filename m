@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.16.23 -> 1.16.24
-Date: Mon, 11 Dec 2023 14:02:30 +0000
-Message-ID: <273120.merged.1702303350@nixpkgs.nixlore.dev>
-In-Reply-To: <273120@nixpkgs.nixlore.dev>
-References: <273120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calc: 2.15.0.1 -> 2.15.0.2
+Date: Mon, 11 Dec 2023 14:02:47 +0000
+Message-ID: <273100.merged.1702303367@nixpkgs.nixlore.dev>
+In-Reply-To: <273100@nixpkgs.nixlore.dev>
+References: <273100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273100
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e0c488775f257f58562b370ce7a1f9aff721086.
+Merged into master as b7081671e308cde48fd85165f7b0def880d28478.

@@ -1,30 +1,32 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-terminal-exec: init at unstable-2023-12-08
-Date: Mon, 11 Dec 2023 00:04:41 +0000
-Message-ID: <273386.rc1421845168@nixpkgs.nixlore.dev>
-In-Reply-To: <273386.patch.6ff039d24c4c@nixpkgs.nixlore.dev>
-References: <273386@nixpkgs.nixlore.dev> <273386.patch.6ff039d24c4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: devendor bundled git
+Date: Mon, 11 Dec 2023 00:06:36 +0000
+Message-ID: <273098.rc1421845652@nixpkgs.nixlore.dev>
+In-Reply-To: <273098.rc1421597992@nixpkgs.nixlore.dev>
+References: <273098@nixpkgs.nixlore.dev> <273098.rc1421597992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273386#discussion_r1421845168
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273098#discussion_r1421845652
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xd/xdg-terminal-exec/package.nix b/pkgs/by-name/xd/xdg-terminal-exec/package.nix
-> @@ -0,0 +1,31 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +}:
-> +stdenv.mkDerivation {
-> +  pname = "xdg-terminal-exec";
-> +  version = "unstable-20231208";
+> diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
+> @@ -103,9 +106,11 @@ let
+>        comment = "Graphical Git client from Axosoft";
+>      }) ];
+>  
+> -    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook ];
+> +    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook cacert ];
+>      buildInputs = [ gtk3 gnome.adwaita-icon-theme ];
+>  
+> +    env.GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
 
-https://github.com/NixOS/nixpkgs/blob/0838486e9183ce39398f01b221766e68b50f405c/pkgs/README.md?plain=1#L353
+Ok then I won’t touch this PR further as everything seems to be working.
 
-Date format is wrong. And the new convention sadly doesn't explain what to do when there is *no* latest upstream version ( :confused: ), but inventing some version `0`[`.0`[`.0`]] seems to be the way to go.
+I’ll install it as my daily driver to see if there are any other issues, but I believe there won’t be.
 
-(remember to adjust version in commit message as well)
+As a side note, I’ll wait for the [update PR](https://github.com/NixOS/nixpkgs/pull/272139) to be merged in order to remove the duplicate commits and remove the draft status.
+
+Thanks a lot for your help on this.

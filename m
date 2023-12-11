@@ -1,55 +1,51 @@
-From: "amalgame21" <amalgame21@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing `man` page of `GNU parallel`
-Date: Mon, 11 Dec 2023 22:17:19 +0000
-Message-ID: <273650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana-loki,promtail: 2.9.2 -> 2.9.3
+Date: Mon, 11 Dec 2023 22:18:39 +0000
+Message-ID: <273651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273650
-X-GitHub-Login: amalgame21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273651
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I am so new to NixOS, maybe I just miss something.
-`man` page is of great importance for such a program like `GNU parallel`.
-`parallel --help` is not enough.
-Please let me know if there are some methods to install manpage in a way that is specific to NixOS.
-Thank you so much!
+## Description of changes
 
-### Describe the bug
-```
-$ man parallel
-No manual entry for parallel
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. ...install `parallel` in `/etc/nixos/configuration.nix`
-2. ...run `man parallel`
-3. ...return `No manual entry for parallel`
+https://github.com/grafana/loki/releases/tag/v2.9.3
+https://github.com/grafana/loki/blob/v2.9.3/CHANGELOG.md
+diff: https://github.com/grafana/loki/compare/v2.9.2...v2.9.3
 
-### Expected behavior
-parallel manual shows up.
+## Things done
 
-@pSub @vrthra @tomberek
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.61-hardened1, NixOS, 23.11 (Tapir), 23.11.20231202.933d7dc`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/273650
+
+```
+❯ nix-build -A grafana-loki.tests
+/nix/store/gzjh2q49r5qc2ar7qwsgs5aq9aijizxv-vm-test-run-loki
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273651
+base-commit: eef6384e98b48f0c12f8e74a387f4427959f1bdf

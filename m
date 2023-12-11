@@ -1,31 +1,22 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dialect: add foo-dogsquared and remove linsui in meta.maintainers
-Date: Mon, 11 Dec 2023 03:55:09 +0000
-Message-ID: <273475.patch.0dce92f856d6@nixpkgs.nixlore.dev>
-In-Reply-To: <273475@nixpkgs.nixlore.dev>
-References: <273475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strelka: add aarch64-linux support
+Date: Mon, 11 Dec 2023 04:02:12 +0000
+Message-ID: <273382.c1849288416@nixpkgs.nixlore.dev>
+In-Reply-To: <273382@nixpkgs.nixlore.dev>
+References: <273382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273475/commits/0dce92f856d622110b4bcda2201955dd5e3f5769
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273382#issuecomment-1849288416
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dialect/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Moving away from vendored boost has broken the build for me:
 
-diff --git a/pkgs/applications/misc/dialect/default.nix b/pkgs/applications/misc/dialect/default.nix
-index aaa83b14d30a..a9dc13e26be2 100644
---- a/pkgs/applications/misc/dialect/default.nix
-+++ b/pkgs/applications/misc/dialect/default.nix
-@@ -74,7 +74,7 @@ python3.pkgs.buildPythonApplication rec {
-   meta = with lib; {
-     homepage = "https://github.com/dialect-app/dialect";
-     description = "A translation app for GNOME";
--    maintainers = with maintainers; [ linsui ];
-+    maintainers = with maintainers; [ foo-dogsquared ];
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-   };
+```
+...
+include/boost/math/tools/config.hpp:23:6: error: #warning "The minimum language standard to use Boost.Math will be C++14 starting in July 2023 (Boost 1.82 release)" [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wcpp-Werror=cpp8;;]
+cc1plus: all warnings being treated as errors
+...
+```

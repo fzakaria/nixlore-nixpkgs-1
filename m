@@ -1,15 +1,32 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmd, dtools: 2.105.2 -> 2.106.0
-Date: Mon, 11 Dec 2023 15:20:27 +0000
-Message-ID: <273478.merged.1702308027@nixpkgs.nixlore.dev>
-In-Reply-To: <273478@nixpkgs.nixlore.dev>
-References: <273478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.11] upx: 4.2.0 -> 4.2.1, add update script, version test, finalAttrs
+Date: Mon, 11 Dec 2023 15:25:50 +0000
+Message-ID: <273553.r1775426405@nixpkgs.nixlore.dev>
+In-Reply-To: <273553@nixpkgs.nixlore.dev>
+References: <273553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273478
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273553#pullrequestreview-1775426405
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc4c44de5c0eaabb7c8cb3f0aa25ded435c9db17.
+Approved.
+
+Result of `nixpkgs-review pr 273553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- brogue
+- c64-debugger
+- kega-fusion
+- libtcod
+- peazip
+- retdec
+- retdec-full
+- teensyduino
+- upx
+- vlang
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

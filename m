@@ -1,49 +1,61 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.strings: Dont create scopes for getName/getVersion
-Date: Mon, 11 Dec 2023 01:51:08 +0000
-Message-ID: <273462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.strings: Dont create scopes for getName/getVersion
+Date: Mon, 11 Dec 2023 01:51:09 +0000
+Message-ID: <273462.patch.bd817120c4c6@nixpkgs.nixlore.dev>
+In-Reply-To: <273462@nixpkgs.nixlore.dev>
+References: <273462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273462/commits/bd817120c4c6705e693274e50c578c15e5ca6c13
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 We can create the `parse` function in a scope one level up to avoid recomputing it every time.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/strings.nix | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273462
-base-commit: b571c88ad3f8c92da9a7641a7e76f02817a122e4
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 695aaaacd348..3403f9f32bb6 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -715,12 +715,12 @@ rec {
+        getName pkgs.youtube-dl
+        => "youtube-dl"
+   */
+-  getName = x:
+-   let
+-     parse = drv: (parseDrvName drv).name;
+-   in if isString x
+-      then parse x
+-      else x.pname or (parse x.name);
++  getName = let
++    parse = drv: (parseDrvName drv).name;
++  in x:
++    if isString x
++    then parse x
++    else x.pname or (parse x.name);
+ 
+   /* This function takes an argument that's either a derivation or a
+      derivation's "name" attribute and extracts the version part from that
+@@ -732,12 +732,12 @@ rec {
+        getVersion pkgs.youtube-dl
+        => "2016.01.01"
+   */
+-  getVersion = x:
+-   let
+-     parse = drv: (parseDrvName drv).version;
+-   in if isString x
+-      then parse x
+-      else x.version or (parse x.name);
++  getVersion = let
++    parse = drv: (parseDrvName drv).version;
++  in x:
++    if isString x
++    then parse x
++    else x.version or (parse x.name);
+ 
+   /* Extract name with version from URL. Ask for separator which is
+      supposed to start extension.

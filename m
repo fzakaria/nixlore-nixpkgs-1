@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] colima: 0.6.5 -> 0.6.7
-Date: Mon, 11 Dec 2023 14:04:10 +0000
-Message-ID: <273031.merged.1702303450@nixpkgs.nixlore.dev>
-In-Reply-To: <273031@nixpkgs.nixlore.dev>
-References: <273031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsimd: 11.2.0 -> 12.1.1
+Date: Mon, 11 Dec 2023 14:06:36 +0000
+Message-ID: <272992.c1850150901@nixpkgs.nixlore.dev>
+In-Reply-To: <272992@nixpkgs.nixlore.dev>
+References: <272992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273031
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272992#issuecomment-1850150901
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38ac86c1b3f8fc5ee28a62374b5ba70d11a18cbb.
+Could we please wait for the next version? https://github.com/xtensor-stack/xsimd/pull/991 just got merged which fixes building issues on armv7l and riscv64

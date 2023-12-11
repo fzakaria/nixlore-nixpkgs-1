@@ -1,25 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.pipe: Avoid creating a scope
-Date: Mon, 11 Dec 2023 13:09:54 +0000
-Message-ID: <273467.rc1422446681@nixpkgs.nixlore.dev>
-In-Reply-To: <273467.patch.c8c2ae638aa2@nixpkgs.nixlore.dev>
-References: <273467@nixpkgs.nixlore.dev> <273467.patch.c8c2ae638aa2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] node 20 fixes
+Date: Mon, 11 Dec 2023 13:10:09 +0000
+Message-ID: <273521.merged.1702300209@nixpkgs.nixlore.dev>
+In-Reply-To: <273521@nixpkgs.nixlore.dev>
+References: <273521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273467#discussion_r1422446681
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273521
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/trivial.nix b/lib/trivial.nix
-> @@ -58,9 +58,7 @@ rec {
->       of the next function, and the last function returns the
->       final value.
->    */
-> -  pipe = val: functions:
-> -    let reverseApply = x: f: f x;
-> -    in builtins.foldl' reverseApply val functions;
-> +  pipe = builtins.foldl' (x: f: f x);
-
-Why?
+Merged into staging-next as 48b286bd263bdd6ae17e5f497b90fb67cbb1b72b.

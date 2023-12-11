@@ -1,32 +1,33 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: devendor bundled git
-Date: Mon, 11 Dec 2023 00:06:36 +0000
-Message-ID: <273098.rc1421845652@nixpkgs.nixlore.dev>
-In-Reply-To: <273098.rc1421597992@nixpkgs.nixlore.dev>
-References: <273098@nixpkgs.nixlore.dev> <273098.rc1421597992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/thanos: Changed query.replica-labels to a list parameter
+Date: Mon, 11 Dec 2023 00:07:31 +0000
+Message-ID: <273443.r1774132968@nixpkgs.nixlore.dev>
+In-Reply-To: <273443@nixpkgs.nixlore.dev>
+References: <273443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273098#discussion_r1421845652
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273443#pullrequestreview-1774132968
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
-> @@ -103,9 +106,11 @@ let
->        comment = "Graphical Git client from Axosoft";
->      }) ];
->  
-> -    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook ];
-> +    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook cacert ];
->      buildInputs = [ gtk3 gnome.adwaita-icon-theme ];
->  
-> +    env.GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+Approved.
 
-Ok then I won’t touch this PR further as everything seems to be working.
+Tested NixOS module with `query.replica-labels = ["replica" "rack"];`, the generated SystemD file contains the `query.replica-label` CLI argument as expected:
 
-I’ll install it as my daily driver to see if there are any other issues, but I believe there won’t be.
+```console
+ExecStart=/nix/store/iz2pvk2cd88k60sn8xpsqdxb0gm6gka9-thanos-0.32.5/bin/thanos query \
+  --endpoint="prometheus:19090" \
+  --http-address="0.0.0.0:9090" \
+  --query.replica-label="replica" \
+  --query.replica-label="rack"
+```
 
-As a side note, I’ll wait for the [update PR](https://github.com/NixOS/nixpkgs/pull/272139) to be merged in order to remove the duplicate commits and remove the draft status.
+:heavy_check_mark: 
 
-Thanks a lot for your help on this.
+Thank you for this fix! :+1: 
+
+EDIT: I added a backport: release-23.11 label to your PR to also fix this issue in NixOS 23.11
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>

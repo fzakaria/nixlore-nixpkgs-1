@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.11] bluez: apply patch for CVE-2023-45866
-Date: Mon, 11 Dec 2023 12:02:11 +0000
-Message-ID: <272751.merged.1702296131@nixpkgs.nixlore.dev>
-In-Reply-To: <272751@nixpkgs.nixlore.dev>
-References: <272751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.attrsets.longestValidPathPrefix: init
+Date: Mon, 11 Dec 2023 12:25:28 +0000
+Message-ID: <273004.rc1422393635@nixpkgs.nixlore.dev>
+In-Reply-To: <273004.rc1421838193@nixpkgs.nixlore.dev>
+References: <273004@nixpkgs.nixlore.dev> <273004.rc1421838193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272751
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273004#discussion_r1422393635
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.11 as 8ba508ba10d27f61fe9f40eb8513d8d0864fbe14.
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -80,6 +87,71 @@ rec {
+> [...]
+> +      => ["a"]
+> +      attrsets.longestValidPathPrefix ["z" "z"] x
+> +      => []
+> +      attrsets.longestValidPathPrefix ["z" "z"] (throw "no need")
+> +      => []
+> +
+> +    Type:
+> +      attrsets.longestValidPathPrefix :: [String] -> Value -> [String]
+
+In my use case, this optimization does not apply.
+I'd prefer not to complicate the code until there's a use for the extra function.

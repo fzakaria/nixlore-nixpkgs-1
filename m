@@ -1,33 +1,27 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.pipe: Avoid creating scopes
-Date: Mon, 11 Dec 2023 03:22:55 +0000
-Message-ID: <273467.patch.c8c2ae638aa2@nixpkgs.nixlore.dev>
-In-Reply-To: <273467@nixpkgs.nixlore.dev>
-References: <273467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appdaemon: 4.2.1 -> 4.4.2
+Date: Mon, 11 Dec 2023 03:23:16 +0000
+Message-ID: <273465.rc1421907563@nixpkgs.nixlore.dev>
+In-Reply-To: <273465.rc1421906800@nixpkgs.nixlore.dev>
+References: <273465@nixpkgs.nixlore.dev> <273465.rc1421906800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273467/commits/c8c2ae638aa2e723a2b3517c4390d3c46d671ee8
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273465#discussion_r1421907563
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/trivial.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+> diff --git a/pkgs/servers/home-assistant/appdaemon.nix b/pkgs/servers/home-assistant/appdaemon.nix
+> @@ -5,53 +5,47 @@
+> [...]
+> -    hash = "sha256-4sN0optkMmyWb5Cd3F7AhcXYHh7aidJE/bieYMEKgSY=";
+> +    hash = "sha256-T3InE4J4qYeFJTq6nrW8y5BOA7Z0n3t9eVpl641r/xk=";
+>    };
+>  
+>    postPatch = ''
+>      # relax dependencies
+> -    sed -i 's/==/>=/' requirements.txt
+> +    sed -i 's/~=/>=/' pyproject.toml
 
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index caff77190fde..9b7e4563444f 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -58,9 +58,7 @@ rec {
-      of the next function, and the last function returns the
-      final value.
-   */
--  pipe = val: functions:
--    let reverseApply = x: f: f x;
--    in builtins.foldl' reverseApply val functions;
-+  pipe = builtins.foldl' (x: f: f x);
- 
-   # note please don’t add a function like `compose = flip pipe`.
-   # This would confuse users, because the order of the functions
+On second thought, that is not quite the same. Leaving it to you, to decide whether the semantics change is a good idea here.

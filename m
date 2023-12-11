@@ -1,32 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.aarch64-darwin.stdenv
-Date: Mon, 11 Dec 2023 09:57:19 +0000
-Message-ID: <273442.c1849710233@nixpkgs.nixlore.dev>
-In-Reply-To: <273442@nixpkgs.nixlore.dev>
-References: <273442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.11] libsecret: 0.21.1 -> 0.21.2
+Date: Mon, 11 Dec 2023 10:01:25 +0000
+Message-ID: <273479.merged.1702288885@nixpkgs.nixlore.dev>
+In-Reply-To: <273479@nixpkgs.nixlore.dev>
+References: <273479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273442#issuecomment-1849710233
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273479
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running `$ nix-instantiate . -A pkgsCross.aarch64-darwin.stdenv --argstr system x86_64-darwin` on `linux` confirms the infinite recursion.
-
-Bisecting:
-
-```
-$ git bisect start origin/master origin/nixpkgs-23.05-darwin
-$ git bisect run nix-instantiate . -A pkgsCross.aarch64-darwin.stdenv --argstr system x86_64-darwin
-
-commit bcbdb800cf7659d6ff36ac114121a056fe8c9656
-Date:   Sun Jun 11 13:14:08 2023 -0400
-
-    llvmPackages: 11 -> 16 on Darwin
-
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-```
-
-bcbdb800cf7659d6ff36ac114121a056fe8c9656 sounds very plausible.
+Merged into staging-23.11 as f5cf92f30bd71bbcdf0c4a32eedbc33341338064.

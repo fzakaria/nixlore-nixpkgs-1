@@ -1,16 +1,27 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Obsidian requires Electron 25 now EOL
-Date: Mon, 11 Dec 2023 18:43:37 +0000
-Message-ID: <273611@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_linphone_5.0.16_=E2=86=92_5.1.2?=
+Date: Mon, 11 Dec 2023 18:44:04 +0000
+Message-ID: <273612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273611
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273612
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package Obsidian requires Electron 25. However, Electron 25 is now EOL. I've opened the following issue upstream to request an update to the version of Electron: https://forum.obsidian.md/t/electron-25-is-now-eol-please-upgrade-to-a-newer-version/72878
+- Package name: `linphone`
+- Latest released version: `5.1.2`
+- Current version on the unstable channel: `5.0.16`
+- Current version on the stable/release channel: `5.0.16`
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+I tried a quick naive version bump, but there's patch that fails to apply and I don't have time to dig in, unfortunately.
+
+**Notify maintainers**
+
+cc: @jluttine :pray:
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/273611
+GitHub: https://github.com/NixOS/nixpkgs/issues/273612

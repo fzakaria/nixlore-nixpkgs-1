@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: 2023.10.13 -> 2023.11.14
-Date: Mon, 11 Dec 2023 10:09:22 +0000
-Message-ID: <273493.r1774755435@nixpkgs.nixlore.dev>
-In-Reply-To: <273493@nixpkgs.nixlore.dev>
-References: <273493@nixpkgs.nixlore.dev>
+Subject: Re: Firefox NixExtensions no longer works after upgrading to 23.11
+Date: Mon, 11 Dec 2023 10:10:11 +0000
+Message-ID: <273509.c1849732147@nixpkgs.nixlore.dev>
+In-Reply-To: <273509@nixpkgs.nixlore.dev>
+References: <273509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273493#pullrequestreview-1774755435
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273509#issuecomment-1849732147
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+The current commit uses the following code, which breaks support for Firefox-ESR:
+```
+      else if browser.requireSigning || !browser.allowAddonSideload then
+        throw "Nix addons are only supported with signature enforcement disabled and addon sideloading enabled (eg. LibreWolf)"
+```
+@Infinidoge

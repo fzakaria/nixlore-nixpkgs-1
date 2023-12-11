@@ -1,25 +1,27 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdlib: 1.8.21 -> 1.8.22
-Date: Mon, 11 Dec 2023 00:03:19 +0000
-Message-ID: <272804.c1849135777@nixpkgs.nixlore.dev>
-In-Reply-To: <272804@nixpkgs.nixlore.dev>
-References: <272804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-azure-login: Link Puppeteer to Chromium
+Date: Mon, 11 Dec 2023 01:51:02 +0000
+Message-ID: <272592.rc1421873909@nixpkgs.nixlore.dev>
+In-Reply-To: <272592.patch.44896b15cb8c@nixpkgs.nixlore.dev>
+References: <272592@nixpkgs.nixlore.dev> <272592.patch.44896b15cb8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272804#issuecomment-1849135777
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272592#discussion_r1421873909
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/by-name/aw/aws-azure-login/package.nix b/pkgs/by-name/aw/aws-azure-login/package.nix
+> @@ -60,17 +62,40 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+>    meta = {
+>      description = "Use Azure AD SSO to log into the AWS via CLI";
+>      homepage = "https://github.com/aws-azure-login/aws-azure-login";
+>      license = lib.licenses.mit;
+>      mainProgram = "aws-azure-login";
+> -    maintainers = with lib.maintainers; [ yurrriq ];
+> +    maintainers = with lib.maintainers; [ l0b0 ];
 
-Peder Bergebakken Sundt ***@***.***> writes:
-
-> The nixpkgs-review seems to pass, but when it tries to load me into the review shell i get the following error:
-> So for some reason, the nixpkgs-review shell tries to source this non-executable text file...
-
-I can enter review shell successfully without any issues. My
-nixpkgs-review version is 2.10.3.
-
-By the way, your issue may be caused by nixpkgs-review instead of this
-pr itself.
+Thanks for this!

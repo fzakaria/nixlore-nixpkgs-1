@@ -1,49 +1,70 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/logseq-webapp: init; logseq-webapp: init at 0.10.3
-Date: Mon, 11 Dec 2023 12:21:38 +0000
-Message-ID: <273532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] logseq-webapp: init at 0.10.3
+Date: Mon, 11 Dec 2023 12:21:39 +0000
+Message-ID: <273532.patch.0b7212b0b795@nixpkgs.nixlore.dev>
+In-Reply-To: <273532@nixpkgs.nixlore.dev>
+References: <273532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273532/commits/0b7212b0b7951e1449de6efd22c1d94a1054ee49
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Packaging [LogSeq](http://logseq.com/), semantic knowledge wiki, as a web service.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2405.section.md   |  2 ++
+ pkgs/by-name/lo/logseq-webapp/package.nix     | 31 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/lo/logseq-webapp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273532
-base-commit: b15cd6d3b23114af9772cbf97033a732f00d6f81
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index a1d26f6a12f7..734fa90a311b 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -30,6 +30,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [ollama](https://ollama.ai), server for running large language models locally.
+ 
++- [logseq-webapp](ihttps://logseq.com), a privacy-first, open-source platform for knowledge management and collaboration. Available as [services.logseq-webapp](#opt-services.logseq-webapp.enable).
++
+ - [Anki Sync Server](https://docs.ankiweb.net/sync-server.html), the official sync server built into recent versions of Anki. Available as [services.anki-sync-server](#opt-services.anki-sync-server.enable).
+ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been marked deprecated and will be dropped after 24.05 due to lack of maintenance of the anki-sync-server softwares.
+ 
+diff --git a/pkgs/by-name/lo/logseq-webapp/package.nix b/pkgs/by-name/lo/logseq-webapp/package.nix
+new file mode 100644
+index 000000000000..b710fa68801f
+--- /dev/null
++++ b/pkgs/by-name/lo/logseq-webapp/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  stdenv,
++  fetchzip,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "logseq-webapp";
++  version = "0.10.9";
++
++  src = fetchzip {
++    url = "https://github.com/logseq/logseq/releases/download/${version}/Logseq-linux-x64-${version}.zip";
++    hash = "sha256-Ebvue4MWMWdFQt4S5dc9U0vTVUKa+0a+4dE1eC2l6nQ=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/
++    cp -r resources/app/. $out/
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Local-first, non-linear, outliner notebook for organizing and sharing your personal knowledge base";
++    homepage = "https://github.com/logseq/logseq";
++    changelog = "https://github.com/logseq/logseq/releases/tag/${version}";
++    license = licenses.agpl3Plus;
++    maintainers = with maintainers; [ onny ];
++    platforms = platforms.unix;
++  };
++}

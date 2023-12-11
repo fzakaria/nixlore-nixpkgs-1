@@ -1,57 +1,60 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "ahirner" <ahirner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qtbase: setup-hook: Don't override cmakeBuildType. Fixes #273632
-Date: Mon, 11 Dec 2023 21:31:07 +0000
-Message-ID: <273646.patch.324e9bcdea10@nixpkgs.nixlore.dev>
-In-Reply-To: <273646@nixpkgs.nixlore.dev>
-References: <273646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vector: add SystemConfiguration for darwin, fixes ld
+Date: Mon, 11 Dec 2023 21:33:40 +0000
+Message-ID: <273647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273646/commits/324e9bcdea106bb7e93a695923b648a2eb2f89d5
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273647
+X-GitHub-Login: ahirner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh | 6 +++---
- pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+## Description
 
-diff --git a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
-index 1b57d676e1fc..4d5d4d7e19e7 100644
---- a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
-+++ b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
-@@ -23,11 +23,11 @@ if [ -z "@debug@" ]; then
- fi
- 
- # Integration with CMake:
--# Set the CMake build type corresponding to how qtbase was built.
-+# If the CMake build type is not set explicitly, set it to how qtbase was built.
- if [ -n "@debug@" ]; then
--    cmakeBuildType="Debug"
-+    cmakeBuildType=${cmakeBuildType:-Debug}
- else
--    cmakeBuildType="Release"
-+    cmakeBuildType=${cmakeBuildType:-Release}
- fi
- 
- providesQtRuntime() {
-diff --git a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
-index 9bc68e6cd3d6..856dbee981d0 100644
---- a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
-+++ b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
-@@ -22,11 +22,11 @@ else # Only set up Qt once.
-     fi
- 
-     # Integration with CMake:
--    # Set the CMake build type corresponding to how qtbase was built.
-+    # If the CMake build type is not set explicitly, set it to how qtbase was built.
-     if [ -n "@debug@" ]; then
--        cmakeBuildType="Debug"
-+        cmakeBuildType=${cmakeBuildType:-Debug}
-     else
--        cmakeBuildType="Release"
-+        cmakeBuildType=${cmakeBuildType:-Release}
-     fi
- 
-     # Build tools are often confused if QMAKE is unset.
+`ld` complains on master and darwin x86 `13.4.1`:
+```
+...
+.drv-0/source/target/x86_64-apple-darwin/release/deps/vector-8e2977b38fe01fb2" "-Wl,-dead_strip" "-nodefaultlibs" "/private/tmp/nix-build-vector-0.34.1.drv-0/source/target/x86_64-apple-darwin/release/deps/vector_audit_data.o" "-Wl,-u,_AUDITABLE_VERSION_INFO"
+       >   = note: ld: framework not found SystemConfiguration
+       >           clang-16: error: linker command failed with exit code 1 (use -v to see invocation)
+       >
+       >
+       > error: could not compile `vector` (bin "vector") due to previous error
+       For full logs, run 'nix log /nix/store/cj3vxwscsgg5k8gxlqzdg1ql8bs9266x-vector-0.34.1.drv'.
+```
+## Things done
+
+Added `SystemConfiguration` to `buildInputs`.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273647
+base-commit: 8bdc624b2a85070de385eb8c6aa07be68c8d9e99

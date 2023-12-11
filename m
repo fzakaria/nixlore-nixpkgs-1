@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.sponsorblock-minimal: init at unstable-2023-08-20
-Date: Mon, 11 Dec 2023 23:16:25 +0000
-Message-ID: <273387.r1776334723@nixpkgs.nixlore.dev>
-In-Reply-To: <273387@nixpkgs.nixlore.dev>
-References: <273387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: Update
+Date: Mon, 11 Dec 2023 23:17:11 +0000
+Message-ID: <273412.merged.1702336631@nixpkgs.nixlore.dev>
+In-Reply-To: <273412@nixpkgs.nixlore.dev>
+References: <273412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273387#pullrequestreview-1776334723
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273412
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as efd004c4790d20a7f099b27d1999c8fc63490449.

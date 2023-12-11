@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.19.4 -> 0.20.0
-Date: Mon, 11 Dec 2023 15:34:27 +0000
-Message-ID: <273399.merged.1702308867@nixpkgs.nixlore.dev>
-In-Reply-To: <273399@nixpkgs.nixlore.dev>
-References: <273399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromium: fix increased build time for non-cross-compilation builds, add `ungoogled-` prefix to `chromium-unwrapped`, move stray patches to right location
+Date: Mon, 11 Dec 2023 15:34:41 +0000
+Message-ID: <273435.r1775448630@nixpkgs.nixlore.dev>
+In-Reply-To: <273435@nixpkgs.nixlore.dev>
+References: <273435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273399
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273435#pullrequestreview-1775448630
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d696464064c3ca1edb6f2f5fcfcf58ad66b187e.
+Approved.
+
+Reviewed-by: networkException <networkException@users.noreply.github.com>

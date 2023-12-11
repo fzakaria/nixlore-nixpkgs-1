@@ -1,24 +1,17 @@
-From: "trzpiot" <trzpiot@users.noreply.github.com>
+From: "WinterMute" <WinterMute@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/logseq-webapp: init; logseq-webapp: init at 0.10.3
-Date: Mon, 11 Dec 2023 16:26:38 +0000
-Message-ID: <273532.rc1422761388@nixpkgs.nixlore.dev>
-In-Reply-To: <273532.rc1422563121@nixpkgs.nixlore.dev>
-References: <273532@nixpkgs.nixlore.dev> <273532.rc1422563121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devkitPPC: init at r44.2
+Date: Mon, 11 Dec 2023 16:27:02 +0000
+Message-ID: <273547.c1850425391@nixpkgs.nixlore.dev>
+In-Reply-To: <273547@nixpkgs.nixlore.dev>
+References: <273547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273532#discussion_r1422761388
-X-GitHub-Login: trzpiot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273547#issuecomment-1850425391
+X-GitHub-Login: WinterMute
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3173,6 +3173,8 @@ with pkgs;
->  
->    logseq = callPackage ../applications/misc/logseq { };
->  
-> +  logseq-webapp = callPackage ../applications/misc/logseq/web-app.nix { };
+fwiw: devkitPro do not want their tools repackaged and paths changed. The entire point of what we do is standardisation of the tools and the supplied libraries. We recommend using pacman to obtain the tools and libraries for that reason and everything is self contained within /opt/devkitpro. Having packages maintained by others risks having out of date and/or incompatible packages which ultimately provide poor service to our users.
 
-Yep, you're right. Thanks for pointing that out.
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md
+Thanks for your understanding and apologies for any drama. It's certainly not our intention to cause problems for anyone.

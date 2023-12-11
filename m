@@ -1,16 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.05] bluez: apply patch for CVE-2023-45866
-Date: Mon, 11 Dec 2023 11:03:24 +0000
-Message-ID: <272747.c1849839566@nixpkgs.nixlore.dev>
-In-Reply-To: <272747@nixpkgs.nixlore.dev>
-References: <272747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: Added update script
+Date: Mon, 11 Dec 2023 11:41:12 +0000
+Message-ID: <272645.rc1422346409@nixpkgs.nixlore.dev>
+In-Reply-To: <272645.rc1422277817@nixpkgs.nixlore.dev>
+References: <272645@nixpkgs.nixlore.dev> <272645.rc1422277817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272747#issuecomment-1849839566
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272645#discussion_r1422346409
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whole stdenv (including coreutils) seems OK now on Hydra, on current staging-23.05 branch: https://hydra.nixos.org/build/243659440
-https://hydra.nixos.org/build/243659463
+> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-aarch64.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-aarch64.nix
+> @@ -0,0 +1,8 @@
+> +{ callPackage }:
+> +callPackage ./generic.nix { } rec {
+> +  pname = "signal-desktop";
+> +  dir = "Signal";
+> +  version = "6.40.0";
+> +  url = "https://github.com/0mniteck/Signal-Desktop-Mobian/raw/${version}/builds/release/signal-desktop_${version}_arm64.deb";
+> +  hash = "sha256-3Pi0c+CGcJR1M4ll51m+B5PmGIcIjjlc0qa9b8rkMeU=";
+> +}
+
+No. nix-update gets confused by this.

@@ -1,166 +1,70 @@
-From: "malteneuss" <malteneuss@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ollama and ollama-webui as NixOS modules
-Date: Mon, 11 Dec 2023 14:38:38 +0000
-Message-ID: <273556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] minetest: 5.7.0 -> 5.8.0, cleanup
+Date: Mon, 11 Dec 2023 14:46:48 +0000
+Message-ID: <273557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273556
-X-GitHub-Login: malteneuss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273557
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-To make open-source large langue models (LLM) accessible there are projects like [Ollama](ollama.ai) that make it almost trivial to download and run them locally on a consumer computer.
-We already have [Ollama in Nixpkgs](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/misc/ollama/default.nix), but that can only be run conveniently in a terminal (and doesn't store previous chats). What's missing is a web UI, e.g. [Ollama-WebUI](https://github.com/ollama-webui/ollama-webui) that mimics ChatGPT's frontend and integrates nicely with Ollama.
+https://blog.minetest.net/2023/12/04/5.8.0-released/
 
-My request is to add Ollama-WebUI (the only satisfactory web UI i could find) to Nixpkgs, and then to create NixOS modules to have them both as convenient services to deploy.
-I've managed to piece together some working config with some rough edges to start with:
+irrlichtmt: 1.9.0mt10 -> 1.9.0mt13
 
-```
-# Download LLMs per api
-# curl http://localhost:11434/api/pull -d '{ "name": "llama2" }'
-{ self, pkgs, config, lib, ... }:
+* Use finalAttrs
+* Touch support is now unconditional
 
-with lib;
+minetest: 5.7.0 -> 5.8.0, cleanup
 
-let
-  cfg = config.services.ollama;
+* Inline the generic builder, since we don't build multiple versions
+  anymore
+* Remove unused patches, flags, and overrides
+* Remove minetest_game, it has been debundled
+* Use finalAttrs
+* Use lib.cmake*
+* Add a top-level attribute for the touch variant
+* Define the server- and client-only variants through overrides in
+  all-packages.nix
+* Move the *_5 aliases to top-level/aliases.nix
+* General cleanup
 
-  ollama-webui-static = pkgs.buildNpmPackage rec {
-    pname = "ollama-webui";
-    version = "0.0.1";
+Closes NixOS#273207
 
-    src = pkgs.fetchFromGitHub {
-      owner = "ollama-webui";
-      repo = "ollama-webui";
-      rev = "970a71354b5dabc48862731dae2a0bfef733bfa9";
-      sha256 = "5cHxHh2rHk/WGw8XyroKqCBG1Do+GnTvkgnX711bPEQ=";
-      # hash = "sha256-noidea2er";
-    };
-    npmDepsHash = "sha256-N+wyvyKqsDfUqv3TQbxjuf8DF0uEJ7OBrwdCnX+IMZ4=";
+## Things done
 
-    PUBLIC_API_BASE_URL = "http://localhost:11434/api";
-
-    # Ollama URL for the backend to connect
-    # The path '/ollama/api' will be redirected to the specified backend URL
-    OLLAMA_API_BASE_URL = "http://localhost:11434/api";
-    # npm run build creates a static "build" folder.
-    installPhase = ''
-      cp -R ./build $out
-    '';
-    # meta = with pkgs.stdenv.lib; {
-    #   homepage = "https://github.com/my-username/my-repo";
-    #   description = "ChatGPT-Style Web Interface for Ollama";
-    #   license = licenses.mit;
-    #   # maintainers = [ maintainers.john ];
-    # };
-  };
-  ollama-webui = pkgs.writeShellScriptBin "ollama-webui" ''
-    # cors: allow broswer to make requests to ollama on different port than website
-    ${pkgs.nodePackages.http-server}/bin/http-server ${ollama-webui-static} --cors='*' --port 8080
-  '';
-in {
-
-  options = {
-    services.ollama = {
-      enable = mkOption {
-        type = types.bool;
-        description = "Enable Ollama service.";
-        default = true;
-      };
-
-      host = mkOption rec {
-        type = types.str;
-        default = "127.0.0.1";
-        example = default;
-        description = "The host/domain name";
-      };
-
-      port = mkOption {
-        type = types.port;
-        default = 11434;
-        description = ''
-          The port to serve ollama over.
-        '';
-      };
-
-    };
-  };
-
-  config = mkIf cfg.enable {
-
-    # create a Linux user that will run ollama
-    # and has access rights to store LLM files.
-    users.users.ollama = {
-      name = "ollama";
-      group = "ollama";
-      description = "Ollama user";
-      isSystemUser = true;
-    };
-    # suggested by Nix build, no idea why
-    users.groups.ollama = { };
-
-    systemd.services.ollama = {
-      description = "Ollama Service";
-      wantedBy = [ "multi-user.target" ];
-      after = [ "network.target" ];
-
-      environment = {
-        # make ollama accesible to outside of localhost
-        OLLAMA_HOST = "0.0.0.0:${toString cfg.port}";
-        # allow acces from web-uis under some url, otherwise ollama returns 403 forbidden due to CORS.
-        OLLAMA_ORIGINS = "http://localhost:8080,http://10.0.0.10:*";
-        # need to create this folder manually for user ollama for now.
-        HOME = "/var/lib/ollama";
-      };
-
-      serviceConfig = {
-        ExecStart = "${pkgs.unstable.ollama}/bin/ollama serve";
-        # DynamicUser = "true";
-        User = "ollama";
-        Type = "simple";
-        Restart = "always";
-        # RestartSec = 3;
-        KillMode = "process";
-      };
-    };
-    systemd.services.ollama-webui = {
-      description = "Ollama WebUI Service";
-      wantedBy = [ "multi-user.target" ];
-      after = [ "network.target" ];
-
-      serviceConfig = {
-        ExecStart = "${ollama-webui}/bin/ollama-webui";
-        # DynamicUser = "true";
-        User = "ollama";
-        Type = "simple";
-        Restart = "always";
-        # RestartSec = 3;
-        # KillMode = "process";
-      };
-    };
-  };
-}
-
-```
-
-@elohmeier  @dit7ya Would that be a good idea, since you were involved in adding Ollama to nixpkgs? (thanks a lot btw)
-
-**Metadata**
-
-* homepage URL:  None yet
-* source URL: https://github.com/ollama-webui/ollama-webui
-* license: mit
-* platforms: unix, linux, darwin
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/273556
+GitHub: https://github.com/NixOS/nixpkgs/pull/273557
+base-commit: a59c7364955e5f32798d0314fbb6aae347ff064d

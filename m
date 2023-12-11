@@ -1,38 +1,17 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.QuickChick:_1.6.5_=E2=86=92_2.0.1?=
-Date: Mon, 11 Dec 2023 05:55:53 +0000
-Message-ID: <273483.patch.66b402b82b09@nixpkgs.nixlore.dev>
-In-Reply-To: <273483@nixpkgs.nixlore.dev>
-References: <273483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocketchat-desktop: 3.9.10 -> 3.9.11
+Date: Mon, 11 Dec 2023 06:06:11 +0000
+Message-ID: <273193.r1774334432@nixpkgs.nixlore.dev>
+In-Reply-To: <273193@nixpkgs.nixlore.dev>
+References: <273193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273483/commits/66b402b82b097dcbce53ad51f45cca4845e7d961
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273193#pullrequestreview-1774334432
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/QuickChick/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/coq-modules/QuickChick/default.nix b/pkgs/development/coq-modules/QuickChick/default.nix
-index 60ab65d8b6ac..d68f0e2f0586 100644
---- a/pkgs/development/coq-modules/QuickChick/default.nix
-+++ b/pkgs/development/coq-modules/QuickChick/default.nix
-@@ -6,6 +6,7 @@ let recent = lib.versions.isGe "8.7" coq.coq-version; in
-   owner = "QuickChick";
-   inherit version;
-   defaultVersion = with lib; with versions; lib.switch [ coq.coq-version ssreflect.version ] [
-+      { cases = [ (range "8.15" "8.18") pred.true  ]; out = "2.0.1"; }
-       { cases = [ (range "8.13" "8.17") pred.true  ]; out = "1.6.5"; }
-       { cases = [ "8.13" pred.true  ]; out = "1.5.0"; }
-       { cases = [ "8.12" pred.true  ]; out = "1.4.0"; }
-@@ -17,6 +18,7 @@ let recent = lib.versions.isGe "8.7" coq.coq-version; in
-       { cases = [ "8.6"  pred.true  ];  out = "20171102"; }
-       { cases = [ "8.5"  pred.true  ];  out = "20170512"; }
-     ] null;
-+  release."2.0.1".sha256    = "sha256-gJc+9Or6tbqE00920Il4pnEvokRoiADX6CxP/Q0QZaY=";
-   release."1.6.5".sha256    = "sha256-rcFyRDH8UbB9KVk10P5qjtPkWs04p78VNHkCq4mXr3U=";
-   release."1.6.4".sha256    = "sha256-C1060wPSU33yZAFLxGmZlAMXASnx98qz3oSLO8DO+mM=";
-   release."1.6.2".sha256    = "0g5q9zw3xd4zndihq96nxkq4w3dh05418wzlwdk1nnn3b6vbx6z0";
+Reviewed-by: gbtb <gbtb@users.noreply.github.com>

@@ -1,39 +1,27 @@
-From: "K900" <me@0upti.me>
+From: "evalexpr" <evalexpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] path-of-building.data: 2.35.5 -> 2.36.1
-Date: Mon, 11 Dec 2023 15:30:00 +0000
-Message-ID: <273574.patch.0ff62f087220@nixpkgs.nixlore.dev>
-In-Reply-To: <273574@nixpkgs.nixlore.dev>
-References: <273574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prr: init at 0.11.0
+Date: Mon, 11 Dec 2023 15:30:18 +0000
+Message-ID: <273573.rc1422654775@nixpkgs.nixlore.dev>
+In-Reply-To: <273573.patch.f1c70b448cf4@nixpkgs.nixlore.dev>
+References: <273573@nixpkgs.nixlore.dev> <273573.patch.f1c70b448cf4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273574/commits/0ff62f08722077a317b16eab864fda1fbee6623f
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273573#discussion_r1422654775
+X-GitHub-Login: evalexpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PathOfBuildingCommunity/PathOfBuilding/compare/v2.35.5...v2.36.1
----
- pkgs/games/path-of-building/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pr/prr/package.nix b/pkgs/by-name/pr/prr/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "A tool that brings mailing list style code reviews to Github PRs. This means offline reviews and inline comments.";
+> +    homepage = "https://github.com/danobi/prr";
+> +    license = licenses.gpl2;
+> +    maintainers = with maintainers; [ evalexpr ];
+> +  };
+> +}
+> +
 
-diff --git a/pkgs/games/path-of-building/default.nix b/pkgs/games/path-of-building/default.nix
-index 38de693695b2..52e96a6e23ec 100644
---- a/pkgs/games/path-of-building/default.nix
-+++ b/pkgs/games/path-of-building/default.nix
-@@ -2,13 +2,13 @@
- let
-   data = stdenv.mkDerivation(finalAttrs: {
-     pname = "path-of-building-data";
--    version = "2.35.5";
-+    version = "2.36.1";
- 
-     src = fetchFromGitHub {
-       owner = "PathOfBuildingCommunity";
-       repo = "PathOfBuilding";
-       rev = "v${finalAttrs.version}";
--      hash = "sha256-SnsmXoxr5zSORLSpdDGw3OTTNJUDUEfCqBs6lYm4lP0=";
-+      hash = "sha256-lz0Nxn+HOFHcz/uKJZ3Jd7NDtkXmL7wLsD/W7Y3dKxQ=";
-     };
- 
-     nativeBuildInputs = [ unzip ];
+Test: this comment was added using `prr`.

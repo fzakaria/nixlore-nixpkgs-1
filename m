@@ -1,29 +1,15 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] colordiff: set meta.mainProgram
-Date: Mon, 11 Dec 2023 20:50:21 +0000
-Message-ID: <273635.patch.8a4824dbc6ab@nixpkgs.nixlore.dev>
-In-Reply-To: <273635@nixpkgs.nixlore.dev>
-References: <273635@nixpkgs.nixlore.dev>
+Subject: Re: [Backport release-23.11] #273048
+Date: Mon, 11 Dec 2023 20:52:24 +0000
+Message-ID: <273633.c1850869754@nixpkgs.nixlore.dev>
+In-Reply-To: <273633@nixpkgs.nixlore.dev>
+References: <273633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273635/commits/8a4824dbc6abf4f82c65f032ae9d3cc7b7ef8985
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273633#issuecomment-1850869754
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/colordiff/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/text/colordiff/default.nix b/pkgs/tools/text/colordiff/default.nix
-index 4146429e2839..69473bd2c6f6 100644
---- a/pkgs/tools/text/colordiff/default.nix
-+++ b/pkgs/tools/text/colordiff/default.nix
-@@ -35,5 +35,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Plus;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ SuperSandro2000 ];
-+    mainProgram = "colordiff";
-   };
- }
+This was also incorporated into https://github.com/NixOS/nixpkgs/pull/273040 xD

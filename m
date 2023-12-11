@@ -1,50 +1,239 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aaaaxy: 1.4.101 -> 1.4.119
-Date: Mon, 11 Dec 2023 22:20:49 +0000
-Message-ID: <273653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aaaaxy: migrate to by-name
+Date: Mon, 11 Dec 2023 22:20:50 +0000
+Message-ID: <273653.patch.56583f0ac1fa@nixpkgs.nixlore.dev>
+In-Reply-To: <273653@nixpkgs.nixlore.dev>
+References: <273653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273653/commits/56583f0ac1faf524bb9302d4a0f56748aa662175
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/divVerent/aaaaxy/releases/tag/v1.4.119
-Also migrate to by-name while we're at it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ pkgs/by-name/aa/aaaaxy/package.nix | 96 ++++++++++++++++++++++++++++++
+ pkgs/games/aaaaxy/default.nix      | 96 ------------------------------
+ pkgs/top-level/all-packages.nix    |  2 -
+ 3 files changed, 96 insertions(+), 98 deletions(-)
+ create mode 100644 pkgs/by-name/aa/aaaaxy/package.nix
+ delete mode 100644 pkgs/games/aaaaxy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273653
-base-commit: eef6384e98b48f0c12f8e74a387f4427959f1bdf
+diff --git a/pkgs/by-name/aa/aaaaxy/package.nix b/pkgs/by-name/aa/aaaaxy/package.nix
+new file mode 100644
+index 000000000000..3a5a0ecbbd09
+--- /dev/null
++++ b/pkgs/by-name/aa/aaaaxy/package.nix
+@@ -0,0 +1,96 @@
++{ lib
++, fetchFromGitHub
++, buildGoModule
++, alsa-lib
++, libglvnd
++, libX11
++, libXcursor
++, libXext
++, libXi
++, libXinerama
++, libXrandr
++, libXxf86vm
++, go-licenses
++, pkg-config
++, zip
++, advancecomp
++, nixosTests
++}:
++
++buildGoModule rec {
++  pname = "aaaaxy";
++  version = "1.4.101";
++
++  src = fetchFromGitHub {
++    owner = "divVerent";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-Eg8RvViTPqlVmvUX3k+/ph4YYU7xfFQY1Gs/e1at6No=";
++    fetchSubmodules = true;
++  };
++
++  vendorHash = "sha256-Qd5ytSrW42pDzKt9xg3hWD9rWFvQi1PPYF+m56+/cHE=";
++
++  buildInputs = [
++    alsa-lib
++    libglvnd
++    libX11 libXcursor libXext libXi libXinerama libXrandr
++    libXxf86vm
++  ];
++
++  nativeBuildInputs = [
++    go-licenses
++    pkg-config
++    zip
++    advancecomp
++  ];
++
++  outputs = [ "out" "testing_infra" ];
++
++  postPatch = ''
++    # Without patching, "go run" fails with the error message:
++    # package github.com/google/go-licenses: no Go files in /build/source/vendor/github.com/google/go-licenses
++    substituteInPlace scripts/build-licenses.sh --replace \
++      '$GO run ''${GO_FLAGS} github.com/google/go-licenses' 'go-licenses'
++
++    patchShebangs scripts/
++    substituteInPlace scripts/regression-test-demo.sh \
++      --replace 'sh scripts/run-timedemo.sh' "$testing_infra/scripts/run-timedemo.sh"
++  '';
++
++  makeFlags = [
++    "BUILDTYPE=release"
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++    AAAAXY_BUILD_USE_VERSION_FILE=true make $makeFlags
++    runHook postBuild
++  '';
++
++  postInstall = ''
++    install -Dm755 'aaaaxy' -t "$out/bin/"
++    install -Dm444 'aaaaxy.svg' -t "$out/share/icons/hicolor/scalable/apps/"
++    install -Dm644 'aaaaxy.png' -t "$out/share/icons/hicolor/128x128/apps/"
++    install -Dm644 'aaaaxy.desktop' -t "$out/share/applications/"
++    install -Dm644 'io.github.divverent.aaaaxy.metainfo.xml' -t "$out/share/metainfo/"
++
++    install -Dm755 'scripts/run-timedemo.sh' -t "$testing_infra/scripts/"
++    install -Dm755 'scripts/regression-test-demo.sh' -t "$testing_infra/scripts/"
++    install -Dm644 'assets/demos/benchmark.dem' -t "$testing_infra/assets/demos/"
++  '';
++
++  passthru.tests = {
++    aaaaxy = nixosTests.aaaaxy;
++  };
++
++  strictDeps = true;
++
++  meta = with lib; {
++    description = "A nonlinear 2D puzzle platformer taking place in impossible spaces";
++    homepage = "https://divverent.github.io/aaaaxy/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ Luflosi ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/games/aaaaxy/default.nix b/pkgs/games/aaaaxy/default.nix
+deleted file mode 100644
+index 3a5a0ecbbd09..000000000000
+--- a/pkgs/games/aaaaxy/default.nix
++++ /dev/null
+@@ -1,96 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, buildGoModule
+-, alsa-lib
+-, libglvnd
+-, libX11
+-, libXcursor
+-, libXext
+-, libXi
+-, libXinerama
+-, libXrandr
+-, libXxf86vm
+-, go-licenses
+-, pkg-config
+-, zip
+-, advancecomp
+-, nixosTests
+-}:
+-
+-buildGoModule rec {
+-  pname = "aaaaxy";
+-  version = "1.4.101";
+-
+-  src = fetchFromGitHub {
+-    owner = "divVerent";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-Eg8RvViTPqlVmvUX3k+/ph4YYU7xfFQY1Gs/e1at6No=";
+-    fetchSubmodules = true;
+-  };
+-
+-  vendorHash = "sha256-Qd5ytSrW42pDzKt9xg3hWD9rWFvQi1PPYF+m56+/cHE=";
+-
+-  buildInputs = [
+-    alsa-lib
+-    libglvnd
+-    libX11 libXcursor libXext libXi libXinerama libXrandr
+-    libXxf86vm
+-  ];
+-
+-  nativeBuildInputs = [
+-    go-licenses
+-    pkg-config
+-    zip
+-    advancecomp
+-  ];
+-
+-  outputs = [ "out" "testing_infra" ];
+-
+-  postPatch = ''
+-    # Without patching, "go run" fails with the error message:
+-    # package github.com/google/go-licenses: no Go files in /build/source/vendor/github.com/google/go-licenses
+-    substituteInPlace scripts/build-licenses.sh --replace \
+-      '$GO run ''${GO_FLAGS} github.com/google/go-licenses' 'go-licenses'
+-
+-    patchShebangs scripts/
+-    substituteInPlace scripts/regression-test-demo.sh \
+-      --replace 'sh scripts/run-timedemo.sh' "$testing_infra/scripts/run-timedemo.sh"
+-  '';
+-
+-  makeFlags = [
+-    "BUILDTYPE=release"
+-  ];
+-
+-  buildPhase = ''
+-    runHook preBuild
+-    AAAAXY_BUILD_USE_VERSION_FILE=true make $makeFlags
+-    runHook postBuild
+-  '';
+-
+-  postInstall = ''
+-    install -Dm755 'aaaaxy' -t "$out/bin/"
+-    install -Dm444 'aaaaxy.svg' -t "$out/share/icons/hicolor/scalable/apps/"
+-    install -Dm644 'aaaaxy.png' -t "$out/share/icons/hicolor/128x128/apps/"
+-    install -Dm644 'aaaaxy.desktop' -t "$out/share/applications/"
+-    install -Dm644 'io.github.divverent.aaaaxy.metainfo.xml' -t "$out/share/metainfo/"
+-
+-    install -Dm755 'scripts/run-timedemo.sh' -t "$testing_infra/scripts/"
+-    install -Dm755 'scripts/regression-test-demo.sh' -t "$testing_infra/scripts/"
+-    install -Dm644 'assets/demos/benchmark.dem' -t "$testing_infra/assets/demos/"
+-  '';
+-
+-  passthru.tests = {
+-    aaaaxy = nixosTests.aaaaxy;
+-  };
+-
+-  strictDeps = true;
+-
+-  meta = with lib; {
+-    description = "A nonlinear 2D puzzle platformer taking place in impossible spaces";
+-    homepage = "https://divverent.github.io/aaaaxy/";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ Luflosi ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ea0977e6f527..2628d7d0a1be 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37322,8 +37322,6 @@ with pkgs;
+ 
+   _90secondportraits = callPackage ../games/90secondportraits { love = love_0_10; };
+ 
+-  aaaaxy = callPackage ../games/aaaaxy { };
+-
+   ace-of-penguins = callPackage ../games/ace-of-penguins { };
+ 
+   among-sus = callPackage ../games/among-sus { };

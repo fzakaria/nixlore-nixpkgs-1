@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nix-julia" <nix-julia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pylint: 3.0.2 -> 3.0.3
-Date: Mon, 11 Dec 2023 14:55:36 +0000
-Message-ID: <273540.r1775345889@nixpkgs.nixlore.dev>
-In-Reply-To: <273540@nixpkgs.nixlore.dev>
-References: <273540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add package simplex-chat
+Date: Mon, 11 Dec 2023 14:57:00 +0000
+Message-ID: <273238.c1850245186@nixpkgs.nixlore.dev>
+In-Reply-To: <273238@nixpkgs.nixlore.dev>
+References: <273238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273540#pullrequestreview-1775345889
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273238#issuecomment-1850245186
+X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hash is not updated.
+sorry i don't know anything about haskell
+the changes i suggested were was just about writing package.nix in a way similar to other packages

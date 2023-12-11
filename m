@@ -1,12 +1,12 @@
 From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] discord-development: 0.0.0 -> 0.0.1
-Date: Mon, 11 Dec 2023 14:48:36 +0000
-Message-ID: <273559.patch.ee0d586f8c8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] discord: 0.0.284 -> 0.0.287
+Date: Mon, 11 Dec 2023 14:48:37 +0000
+Message-ID: <273559.patch.b6649b51c1ef@nixpkgs.nixlore.dev>
 In-Reply-To: <273559@nixpkgs.nixlore.dev>
 References: <273559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273559/commits/ee0d586f8c8b4e67a4135ffd49e8e29c13286f6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273559/commits/b6649b51c1efce823fae64c16bb190b88e1db9df
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index d2cb1c042219..1e192d8d5ace 100644
+index 1e192d8d5ace..2c4320bcce97 100644
 --- a/pkgs/applications/networking/instant-messengers/discord/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -5,7 +5,7 @@ let
-       stable = "0.0.37";
-       ptb = "0.0.59";
+@@ -7,7 +7,7 @@ let
        canary = "0.0.213";
--      development = "0.0.0";
-+      development = "0.0.1";
+       development = "0.0.1";
      } else {
-       stable = "0.0.284";
+-      stable = "0.0.284";
++      stable = "0.0.287";
        ptb = "0.0.87";
-@@ -29,7 +29,7 @@ let
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
--        hash = "sha256-/+9NyreRkXu2++uhwCh3/C1Cos39hfzB0Yjf0Otg9pk=";
-+        hash = "sha256-unzPakomF2hmiikrNfnOueBdcuZCz2z3oCA7Djn6OmY=";
-       };
-     };
+       canary = "0.0.340";
+       development = "0.0.2";
+@@ -35,7 +35,7 @@ let
      x86_64-darwin = {
+       stable = fetchurl {
+         url = "https://dl.discordapp.net/apps/osx/${version}/Discord.dmg";
+-        hash = "sha256-TTzhc6P0hFG9BFMviNx8CCg1cVEKDiB3gtb8oR/slNA=";
++        hash = "sha256-DTkWrUgSYP98IVFTWcm4muRR91Kfvs5pBxc1tvPmj/s=";
+       };
+       ptb = fetchurl {
+         url = "https://dl-ptb.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";

@@ -1,17 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking-interfaces: fix rootless ping
-Date: Mon, 11 Dec 2023 12:38:52 +0000
-Message-ID: <273510.c1849999140@nixpkgs.nixlore.dev>
-In-Reply-To: <273510@nixpkgs.nixlore.dev>
-References: <273510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flwrap: remove stdenv override
+Date: Mon, 11 Dec 2023 12:41:21 +0000
+Message-ID: <273424.c1850003086@nixpkgs.nixlore.dev>
+In-Reply-To: <273424@nixpkgs.nixlore.dev>
+References: <273424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273510#issuecomment-1849999140
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273424#issuecomment-1850003086
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  The systemd defaults file has a lot of stuff that has nothing to do with coredumps. Wouldn't it be the better fix to apply that unconditionally?
+Result of `nixpkgs-review pr 273424` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Probably, but that's another issue. I also don't know what most of [those settings](https://github.com/systemd/systemd/blob/main/sysctl.d/50-default.conf) do.
+  1 package built:
+
+- flwrap

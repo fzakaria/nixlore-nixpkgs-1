@@ -1,15 +1,27 @@
-From: "sergeykranga" <sergeykranga@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 23.05: EC2 Instance Status Check failure when using gp3 volumes and enabling cloud-init
-Date: Mon, 11 Dec 2023 13:21:59 +0000
-Message-ID: <268986.c1850069850@nixpkgs.nixlore.dev>
-In-Reply-To: <268986@nixpkgs.nixlore.dev>
-References: <268986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/hardware/ipu6: update all related packages
+Date: Mon, 11 Dec 2023 14:12:35 +0000
+Message-ID: <268618.rc1422522695@nixpkgs.nixlore.dev>
+In-Reply-To: <268618.patch.85169ed61cb1@nixpkgs.nixlore.dev>
+References: <268618@nixpkgs.nixlore.dev> <268618.patch.85169ed61cb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268986#issuecomment-1850069850
-X-GitHub-Login: sergeykranga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268618#discussion_r1422522695
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-well i guess with deprecation of 23.05, this no longer deserves attention and can be closed (unless someone disagrees). i will verify the behavior with 23.11
+> diff --git a/nixos/modules/hardware/video/webcam/ipu6.nix b/nixos/modules/hardware/video/webcam/ipu6.nix
+> @@ -44,14 +43,13 @@ in
+> [...]
+> -        ++ optional (cfg.platform == "ipu6ep") icamerasrc-ipu6ep;
+> +        ++ optional (cfg.platform == "ipu6ep") icamerasrc-ipu6ep
+> +        ++ optional (cfg.platform == "ipu6epmtl") icamerasrc-ipu6epmtl;
+>  
+>        input = {
+>          pipeline = "icamerasrc";
+> -        format = mkIf (cfg.platform == "ipu6ep") (mkDefault "NV12");
+> +        format = mkIf (cfg.platform != "ipu6") (mkDefault "NV12");
+
+why this change?

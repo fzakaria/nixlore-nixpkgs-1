@@ -1,42 +1,20 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shattered-pixel-dungeon: fix crash on startup
-Date: Mon, 11 Dec 2023 15:43:10 +0000
-Message-ID: <273579.patch.c3d645756f5a@nixpkgs.nixlore.dev>
-In-Reply-To: <273579@nixpkgs.nixlore.dev>
-References: <273579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] faircamp: 0.8.0 -> 0.11.0
+Date: Mon, 11 Dec 2023 15:49:12 +0000
+Message-ID: <273580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273579/commits/c3d645756f5a7f4d7edd733320c0e286337c38a3
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273580
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also affects the shattered-pixel-dungeon variants/mods.
+Bot-based backport to `release-23.11`, triggered by a label in #272636.
 
-Fixes #273261
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/games/shattered-pixel-dungeon/generic.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/games/shattered-pixel-dungeon/generic.nix b/pkgs/games/shattered-pixel-dungeon/generic.nix
-index 92427674c18a..fdd87ba2bd19 100644
---- a/pkgs/games/shattered-pixel-dungeon/generic.nix
-+++ b/pkgs/games/shattered-pixel-dungeon/generic.nix
-@@ -13,6 +13,7 @@
- , gradle
- , perl
- , jre
-+, libGL
- , libpulseaudio
- , makeDesktopItem
- , copyDesktopItems
-@@ -104,7 +105,7 @@ in stdenv.mkDerivation (cleanAttrs // {
-     install -Dm644 desktop/build/libs/desktop-*.jar $out/share/${pname}.jar
-     mkdir $out/bin
-     makeWrapper ${jre}/bin/java $out/bin/${pname} \
--      --prefix LD_LIBRARY_PATH : ${libpulseaudio}/lib \
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libGL libpulseaudio ]} \
-       --add-flags "-jar $out/share/${pname}.jar"
- 
-     for s in 16 32 48 64 128 256; do
+GitHub: https://github.com/NixOS/nixpkgs/pull/273580
+base-commit: 7e9e33b5192e3280c4914c96209a3c18810b20f1

@@ -1,23 +1,33 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ludusavi v0.21.0 requires setting ICED_BACKEND variable to tiny-skia in order to function/Vulkan support is broken
-Date: Mon, 11 Dec 2023 23:45:20 +0000
-Message-ID: <273626.c1851074184@nixpkgs.nixlore.dev>
-In-Reply-To: <273626@nixpkgs.nixlore.dev>
-References: <273626@nixpkgs.nixlore.dev>
+Subject: Package request: python3Packages.opencv-contrib-python
+Date: Mon, 11 Dec 2023 23:52:09 +0000
+Message-ID: <273668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273626#issuecomment-1851074184
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273668
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can't reproduce. Ludusavi launches with no problem on my end.
-> 
-> Using KDE Plasma, tested both X11 and Wayland.
-> 
-> Since you mentioned GPUs in the other issue, my GPU is an AMD RX 6700 XT.
-> 
-> 
+**Project description**
 
-I think that has to be the core of the issue, because on my laptop it works fine (it has a Intel iGPU) while the desktop on the other hand, the one that has the issue, has an Nvidia RTX 2600 🤔 Does NixOS have a version of Nvidia drivers that include Vulkan?
+Wrapper package for OpenCV python bindings
+
+I am trying to package [Fooocus](https://github.com/lllyasviel/Fooocus), but i am having some issues with setting up this package
+
+**Metadata**
+
+* homepage URL: https://github.com/opencv/opencv-python
+* source URL: https://github.com/opencv/opencv-python
+* license: mit, asl20
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/273668

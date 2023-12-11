@@ -1,23 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "crazazy" <crazazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking-interfaces: fix rootless ping
-Date: Mon, 11 Dec 2023 12:06:41 +0000
-Message-ID: <273510.rc1422373740@nixpkgs.nixlore.dev>
-In-Reply-To: <273510.patch.cdc24ab40989@nixpkgs.nixlore.dev>
-References: <273510@nixpkgs.nixlore.dev> <273510.patch.cdc24ab40989@nixpkgs.nixlore.dev>
+Subject: Re: Firefox NixExtensions no longer works after upgrading to 23.11
+Date: Mon, 11 Dec 2023 12:08:57 +0000
+Message-ID: <273509.c1849951497@nixpkgs.nixlore.dev>
+In-Reply-To: <273509@nixpkgs.nixlore.dev>
+References: <273509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273510#discussion_r1422373740
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273509#issuecomment-1849951497
+X-GitHub-Login: crazazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -1396,6 +1396,8 @@ in
->        "net.ipv4.conf.all.forwarding" = mkDefault (any (i: i.proxyARP) interfaces);
->        "net.ipv6.conf.all.disable_ipv6" = mkDefault (!cfg.enableIPv6);
->        "net.ipv6.conf.default.disable_ipv6" = mkDefault (!cfg.enableIPv6);
-> +      # allow all users to do ICMP echo requests (ping)
-> +      "net.ipv4.ping_group_range" = "0 2147483647";
+> Firefox ESR, from what I've been told, no longer supports unsigned/sideloaded add-ons, thus Nixpkgs' current behavior is correct. (And this change in behavior was intentional.)
 
-Any reason you are not `mkDefault`ing it?
+wouldn't the correct behavior be that the attributes are there, but they are set to the proper values? so for firefox-esr-unwrapped I'd assume that would be `browser.allowAddonSideload = false` and (possibly) `browser.requireSigning = false`

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] unison-ucm: M5g -> M5j
-Date: Mon, 11 Dec 2023 16:47:54 +0000
-Message-ID: <273560.merged.1702313274@nixpkgs.nixlore.dev>
-In-Reply-To: <273560@nixpkgs.nixlore.dev>
-References: <273560@nixpkgs.nixlore.dev>
+Subject: Re: luksroot: Use keyctl over ramfs
+Date: Mon, 11 Dec 2023 17:00:24 +0000
+Message-ID: <273591.c1850488070@nixpkgs.nixlore.dev>
+In-Reply-To: <273591@nixpkgs.nixlore.dev>
+References: <273591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273560
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273591#issuecomment-1850488070
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 4b4a8e497989e28121a759fbbd3dd3b16be03a25.
+I think the ramfs stuff will disappear as soon as we deprecate the scripted stage 1. So I don't know if this is a good idea to spend time on that.

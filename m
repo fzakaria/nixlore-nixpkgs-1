@@ -1,25 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] web-ext: Include only production dependencies in build
-Date: Mon, 11 Dec 2023 02:06:12 +0000
-Message-ID: <273084.rc1421879272@nixpkgs.nixlore.dev>
-In-Reply-To: <273084.patch.f66cb20232b5@nixpkgs.nixlore.dev>
-References: <273084@nixpkgs.nixlore.dev> <273084.patch.f66cb20232b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.19.4 -> 0.20.0
+Date: Mon, 11 Dec 2023 02:08:54 +0000
+Message-ID: <273399.r1774188061@nixpkgs.nixlore.dev>
+In-Reply-To: <273399@nixpkgs.nixlore.dev>
+References: <273399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273084#discussion_r1421879272
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273399#pullrequestreview-1774188061
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/web-ext/default.nix b/pkgs/development/tools/web-ext/default.nix
-> @@ -1,8 +1,9 @@
->  { lib
->  , buildNpmPackage
->  , fetchFromGitHub
-> +, runCommand
-> +, web-ext
->  }:
-> -
+Approved.
 
-Please don't remove this line.
+Built and tested for basic functionality on x86_64 Linux
+
+thx for your contribution :+1:
+
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>

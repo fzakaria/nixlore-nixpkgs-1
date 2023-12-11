@@ -1,51 +1,38 @@
-From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
+From: "fedx" <fedx-sudo@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quickemu: 4.9.1 -> 4.9.2
-Date: Mon, 11 Dec 2023 01:08:35 +0000
-Message-ID: <273457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quickemu: 4.9.1 -> 4.9.2
+Date: Mon, 11 Dec 2023 01:08:36 +0000
+Message-ID: <273457.patch.0fdc7bc6b5d3@nixpkgs.nixlore.dev>
+In-Reply-To: <273457@nixpkgs.nixlore.dev>
+References: <273457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273457/commits/0fdc7bc6b5d3cba6eadc1ba562a2efef535411dc
 X-GitHub-Login: FedX-sudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump Quickemu to version 4.9.2.
-
-## Things done
-
-Bump Quickemu to version 4.9.2
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [X] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/quickemu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273457
-base-commit: b571c88ad3f8c92da9a7641a7e76f02817a122e4
+diff --git a/pkgs/development/quickemu/default.nix b/pkgs/development/quickemu/default.nix
+index a8286ef5df9d..576c827e84b0 100644
+--- a/pkgs/development/quickemu/default.nix
++++ b/pkgs/development/quickemu/default.nix
+@@ -50,13 +50,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "quickemu";
+-  version = "4.9.1";
++  version = "4.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "quickemu-project";
+     repo = "quickemu";
+     rev = version;
+-    hash = "sha256-tWl16dd0a6pDz+cUZx9Ku2ov+LJZabR2cDso5tPbML4=";
++    hash = "sha256-StYgnFBnEJUkJDyFluMm01xhgejXc99AEldGGxIvZU0=";
+   };
+ 
+   postPatch = ''

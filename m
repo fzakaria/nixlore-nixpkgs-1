@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gebaar-libinput: fix build with gcc 11+
-Date: Mon, 11 Dec 2023 10:43:32 +0000
-Message-ID: <273452.r1774831951@nixpkgs.nixlore.dev>
-In-Reply-To: <273452@nixpkgs.nixlore.dev>
-References: <273452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.3.45 -> 6.3.46
+Date: Mon, 11 Dec 2023 10:43:40 +0000
+Message-ID: <273337.r1774832688@nixpkgs.nixlore.dev>
+In-Reply-To: <273337@nixpkgs.nixlore.dev>
+References: <273337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273452#pullrequestreview-1774831951
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273337#pullrequestreview-1774832688
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

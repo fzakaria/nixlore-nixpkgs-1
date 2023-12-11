@@ -1,12 +1,12 @@
 From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xwayland-run: init at 0.0.2
-Date: Mon, 11 Dec 2023 18:13:56 +0000
-Message-ID: <273453.rc1422922298@nixpkgs.nixlore.dev>
-In-Reply-To: <273453.rc1422283318@nixpkgs.nixlore.dev>
-References: <273453@nixpkgs.nixlore.dev> <273453.rc1422283318@nixpkgs.nixlore.dev>
+Date: Mon, 11 Dec 2023 18:14:05 +0000
+Message-ID: <273453.rc1422922478@nixpkgs.nixlore.dev>
+In-Reply-To: <273453.rc1422439665@nixpkgs.nixlore.dev>
+References: <273453@nixpkgs.nixlore.dev> <273453.rc1422439665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273453#discussion_r1422922298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273453#discussion_r1422922478
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

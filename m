@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] keycloak: 23.0.0 -> 23.0.1
-Date: Mon, 11 Dec 2023 14:46:58 +0000
-Message-ID: <273506.merged.1702306018@nixpkgs.nixlore.dev>
+Date: Mon, 11 Dec 2023 14:47:33 +0000
+Message-ID: <273506.c1850226569@nixpkgs.nixlore.dev>
 In-Reply-To: <273506@nixpkgs.nixlore.dev>
 References: <273506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273506
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273506#issuecomment-1850226569
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5396aeb1b307c854982573df1061545eaa594834.
+Successfully created backport PR for `release-23.11`:
+- #273558

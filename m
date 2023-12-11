@@ -1,27 +1,27 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Mon, 11 Dec 2023 16:16:13 +0000
-Message-ID: <272380.rc1422747506@nixpkgs.nixlore.dev>
-In-Reply-To: <272380.rc1422482943@nixpkgs.nixlore.dev>
-References: <272380@nixpkgs.nixlore.dev> <272380.rc1422482943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Add contribution guidelines
+Date: Mon, 11 Dec 2023 16:23:46 +0000
+Message-ID: <272083.rc1422756804@nixpkgs.nixlore.dev>
+In-Reply-To: <272083.rc1422188965@nixpkgs.nixlore.dev>
+References: <272083@nixpkgs.nixlore.dev> <272083.rc1422188965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1422747506
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272083#discussion_r1422756804
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-> @@ -147,4 +147,43 @@ rec {
+> diff --git a/lib/README.md b/lib/README.md
+> @@ -36,6 +36,70 @@ The [module system](https://nixos.org/manual/nixpkgs/#module-system) spans multi
 > [...]
-> +        (makeSetupHook { name = "gradle-setup-hook"; } (concatTextFile {
-> +          name = "setup-hook.sh";
-> +          files = [
-> +            (mitm-cache.setupHook)
-> +            (substituteAll {
-> +              src = /${build-support}/setup-hook.sh;
-> +              # jdk used for keytool
-> +              inherit jdk;
+> +### Name the interface appropriately
+> +
+> +When introducing new names to the interface, such as new function, or new function attributes,
+> +make sure to name it appropriately.
+> +
+> +Names should be self-explanatory and consistent with the rest of `lib`.
+> +If there's no obvious best name, include the alternatives you considered.
+> +If you don't know what name to choose, indicate this as a discussion point in the PR.
 
-True, that seems like a good solution
+I don't really mind either way, ping @h7x4

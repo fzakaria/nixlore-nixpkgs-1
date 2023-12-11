@@ -1,20 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: recommend lockfiles are fetched rather than vendored
-Date: Mon, 11 Dec 2023 09:42:10 +0000
-Message-ID: <273487.c1849669615@nixpkgs.nixlore.dev>
-In-Reply-To: <273487@nixpkgs.nixlore.dev>
-References: <273487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: 17.0.1 -> 17.1.0
+Date: Mon, 11 Dec 2023 09:42:56 +0000
+Message-ID: <273427.rc1422202343@nixpkgs.nixlore.dev>
+In-Reply-To: <273427.patch.525872310821@nixpkgs.nixlore.dev>
+References: <273427@nixpkgs.nixlore.dev> <273427.patch.525872310821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273487#issuecomment-1849669615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273427#discussion_r1422202343
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Higher burden on contributors to find a suitable lockfile host and upload it.
-> * Should we codeify a recommended file hosts? Can we tailor and self-host one for nixpkgs?
+> diff --git a/pkgs/tools/misc/atuin/default.nix b/pkgs/tools/misc/atuin/default.nix
+> @@ -12,20 +12,20 @@
+> [...]
+>      owner = "atuinsh";
+>      repo = "atuin";
+>      rev = "v${version}";
+> -    hash = "sha256-HJRlZwvBra2D7TzVKvMWJ0Hf17QgIEcBDQEHhxdVLIM=";
+> +    hash = "sha256-srFHVUZerxPmOQXVMoSgeLsylvILcOP7m62s4NCFDJE=";
+>    };
+>  
+>    # TODO: unify this to one hash because updater do not support this
 
-Also one big problem: if you create a PR with the lockfile and a different person does the next update, that one needs to to rethink this and potentially we open duplicated PRs or use some private repo.
-
-We could have an extra repo which sole purpose is to fetchurl files direc from it.
+Can someone look into this TODO?

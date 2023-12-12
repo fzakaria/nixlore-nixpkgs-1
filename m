@@ -1,38 +1,19 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt: 0.54.0 -> 0.54.1
-Date: Mon, 11 Dec 2023 23:53:53 +0000
-Message-ID: <273669.patch.e490b9f91777@nixpkgs.nixlore.dev>
-In-Reply-To: <273669@nixpkgs.nixlore.dev>
-References: <273669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] footswitch: unstable-2022-04-12 -> unstable-2023-10-10
+Date: Tue, 12 Dec 2023 00:03:20 +0000
+Message-ID: <273628.c1851089876@nixpkgs.nixlore.dev>
+In-Reply-To: <273628@nixpkgs.nixlore.dev>
+References: <273628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273669/commits/e490b9f91777f50a30dc9185042deef1f3e8ae62
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273628#issuecomment-1851089876
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/terragrunt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 273628` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
-index 25abb629cdf0..20c5249ab753 100644
---- a/pkgs/applications/networking/cluster/terragrunt/default.nix
-+++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "terragrunt";
--  version = "0.54.0";
-+  version = "0.54.1";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-PcQuPV0wZa+CgikI9grdsGqNwXlXnu/kM+h4KfPW7SU=";
-+    hash = "sha256-BbJ8XJ2zdKm1awDEkWZIZMDku/NWN3Y+nl/GtBBHgBQ=";
-   };
- 
-   vendorHash = "sha256-OIkrDvNk4XD11j/+BdOkzbw86cYUj0Vz7pZ5/vIZopY=";
+  1 package built:
+
+- footswitch

@@ -1,30 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/82] bloomrpc: fix build
-Date: Tue, 12 Dec 2023 07:04:30 +0000
-Message-ID: <273719.patch.5297301a254f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/82] bootstrap-studio: fix build
+Date: Tue, 12 Dec 2023 07:04:31 +0000
+Message-ID: <273719.patch.3f6810e1c918@nixpkgs.nixlore.dev>
 In-Reply-To: <273719@nixpkgs.nixlore.dev>
 References: <273719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273719/commits/5297301a254f4ca582855accd3396ebe2f6f21db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273719/commits/3f6810e1c91869c4081a0d3317490caa2a3a4f8e
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/bloomrpc/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/web/bootstrap-studio/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/web/bloomrpc/default.nix b/pkgs/development/web/bloomrpc/default.nix
-index fc14b131be8a..87ef45ba981b 100644
---- a/pkgs/development/web/bloomrpc/default.nix
-+++ b/pkgs/development/web/bloomrpc/default.nix
-@@ -25,7 +25,6 @@ appimageTools.wrapType2 {
-   extraPkgs = pkgs: appimageTools.defaultFhsEnvArgs.multiPkgs pkgs ++ [ pkgs.bash ];
+diff --git a/pkgs/development/web/bootstrap-studio/default.nix b/pkgs/development/web/bootstrap-studio/default.nix
+index 796095e109a5..1798fb881980 100644
+--- a/pkgs/development/web/bootstrap-studio/default.nix
++++ b/pkgs/development/web/bootstrap-studio/default.nix
+@@ -13,8 +13,6 @@ appimageTools.wrapType2 {
+   inherit pname version src;
  
    extraInstallCommands = ''
--    ln -s $out/bin/${pname}-${version} $out/bin/${pname}
-     install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
-     install -m 444 -D ${appimageContents}/${pname}.png \
-       $out/share/icons/hicolor/512x512/apps/${pname}.png
+-    mv $out/bin/${pname}-${version} $out/bin/${pname}
+-
+     install -m 444 -D ${appimageContents}/bstudio.desktop -t $out/share/applications
+ 
+     substituteInPlace $out/share/applications/bstudio.desktop \

@@ -1,42 +1,30 @@
-From: "ardishko" <ardishko@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] vinegar: add segrevert patch for wine
-Date: Tue, 12 Dec 2023 19:16:49 +0000
-Message-ID: <273810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] HaskellPackages.PortMidi: fix ALSA plugins load path
+Date: Tue, 12 Dec 2023 19:17:13 +0000
+Message-ID: <273757.c1852658668@nixpkgs.nixlore.dev>
+In-Reply-To: <273757@nixpkgs.nixlore.dev>
+References: <273757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273810
-X-GitHub-Login: ardishko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273757#issuecomment-1852658668
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Thanks for the feedback. It may be a bit more complex, though:
 
-Added segrevert patch for wine, as without it Roblox is unplayable. This also requires that wine staging be used instead of wine, so that has also been added.
+> This mechanism is kind of unusual and not too useful, since it only works for `ghcWithPackages`.
+>
 
-## Things done
+I thought `ghcWithPackages` would be the standard way to consume Haskell packages in a reproducible way, so I solved the issue for it. What other ways of consuming Haskall packages from `nixpkgs` did you have in mind? They can probably also be supported because you can get the environment variables for a given Haskell package by looking at its `passthru.processEnv`.
 
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+> My suggestion would be to patch `PortMidi`, so that it falls back to a hardcoded `alsa-plugins`-based path if `ALSA_PLUGINS_PATH`.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273810
-base-commit: c71de1b26252bbcabd49f736996cdcc64eeb386c
+`PortMidi` does not control the ALSA plugin load paths as this is done by `alsa-lib`. And `alsa-lib` can't be just patched to point to `alsa-plugins` since it's a dependency of `alsa-plugins`.
+
+Please see https://github.com/NixOS/nixpkgs/issues/6860 for more information on this (known for a long time but still not really fixed) ALSA issue. As can be seen there, the options people currently use rely on either setting shell environment variables (as I did), or adapting the ALSA configuration accordingly.
+
+> This has the additional benefit that the user can still override the variable to whatever they like.
+
+You're right. This should have been overridable as it is in other packages fixed for ALSA. Changed that.

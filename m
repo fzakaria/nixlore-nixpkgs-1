@@ -1,39 +1,36 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] CODEOWNERS: add myself as code owner of the Nix package manager
-Date: Tue, 12 Dec 2023 15:43:40 +0000
-Message-ID: <273777.patch.a327fd0f7162@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] gtkwave: 3.3.117 -> 3.3.118
+Date: Tue, 12 Dec 2023 15:43:41 +0000
+Message-ID: <273777.patch.6ae414b6deac@nixpkgs.nixlore.dev>
 In-Reply-To: <273777@nixpkgs.nixlore.dev>
 References: <273777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273777/commits/a327fd0f71622b7ec25ebd20a308b9b605d433ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273777/commits/6ae414b6deacc85dc7938da9cbe3def10fe1117a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given the prior attempts to encourage Nix package bumps to be more stable, we failed, failed and failed again.
-
-Today again, we shipped a broken Nix (2.19.2) without sufficient testing to unstable-small and it broke some users.
-
-As announced in the past, I am taking ownership of the package manager bumps and modifications
-as seemingly no one is interested to do it inside of Nixpkgs.
 ---
- .github/CODEOWNERS | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/science/electronics/gtkwave/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index f60b20dd8527..01fa32e397c3 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -66,6 +66,10 @@
- /doc/build-helpers/images/makediskimage.section.md  @raitobezarius
- /nixos/lib/make-disk-image.nix                 @raitobezarius
+diff --git a/pkgs/applications/science/electronics/gtkwave/default.nix b/pkgs/applications/science/electronics/gtkwave/default.nix
+index 3259f0f4ca95..7b7b54201bf7 100644
+--- a/pkgs/applications/science/electronics/gtkwave/default.nix
++++ b/pkgs/applications/science/electronics/gtkwave/default.nix
+@@ -16,11 +16,11 @@
  
-+# Nix, the package manager
-+pkgs/tools/package-management/nix/                    @raitobezarius
-+nixos/modules/installer/tools/nix-fallback-paths.nix  @raitobezarius
-+
- # Nixpkgs documentation
- /maintainers/scripts/db-to-md.sh @jtojnar @ryantm
- /maintainers/scripts/doc @jtojnar @ryantm
+ stdenv.mkDerivation rec {
+   pname = "gtkwave";
+-  version = "3.3.117";
++  version = "3.3.118";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/gtkwave/${pname}-gtk3-${version}.tar.gz";
+-    sha256 = "sha256-PPFTdYapEcuwYBr4+hjPbacIyKFKcfac48uRGOhXHbk=";
++    sha256 = "sha256-D0MwwCiiqz0vTUzur222kl2wEMS2/VLRECLQ5d6gSGo=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config wrapGAppsHook ];

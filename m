@@ -1,74 +1,47 @@
-From: "tompurl" <tompurl@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: makemkv broken after upgrade to 23.11 - "Failed to execute external program 'ccextractor' from location '/usr/local/bin/ccextractor'"
-Date: Tue, 12 Dec 2023 01:41:05 +0000
-Message-ID: <273687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsForQt5.phonon: fix build on darwin
+Date: Tue, 12 Dec 2023 01:43:58 +0000
+Message-ID: <273688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273687
-X-GitHub-Login: tompurl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273688
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I am using `makemkv` to rip a DVD to a series of mkv files. When I try to do so I get the following error for every file it tries to convert into an MKV:
+## Description of changes
 
-> ...
-> Failed to execute external program 'ccextractor' from location '/usr/local/bin/ccextractor'
-> Failed to save title 1 to file /home/tom/Videos/MANNIX_S1_D2/B1_t01.mkv
-> ...
+## Things done
 
-This affects both the GUI and command-line versions (makemkvcon) of the app. There is a workaround for the GUI that's not great but no workaround for the command-line version.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open `makemkv' gui on a computer with access to a DVD
-  1. For example, why not Season 1, Disc 1 of "Mannix". It's a really cool show.
-3. Click on the button to convert the titles on the disc to mkv's.
-4. Select the titles that you want using the check boxes and don't unselect any of their respective sub-check boxes.
-5. Press the go button.
-
-### Expected behavior
-1 MKV to be written to disc for each selected title.
-
-### Screenshots
-n/a
-
-### Additional context
-
-There *is* a workaround. When selecting the title checkboxes in the gui expand them and un-select the subtitles checkbox. This works around the issue but is a problem if you need subtitles.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Also, I tried fixing this by installing ccextractor but that didn't seem to have any effect.
-
----
-
-Finally, there is no `/usr/local/bin` in the NixOS world, so it's not like I can just go out and create a symlink there :-)
-
-### Notify maintainers
-
-@titanous
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.61-hardened1, NixOS, 23.11 (Tapir), 23.11.1494.b4372c4924d9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11"`
- - channels(tom): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/273687
+GitHub: https://github.com/NixOS/nixpkgs/pull/273688
+base-commit: 9c264295e1e5d1f10804c0e762b1fca1bf33264b

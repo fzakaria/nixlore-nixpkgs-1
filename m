@@ -1,31 +1,42 @@
 From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/guix: remove Service.MemoryDenyWriteExecute for GC service
-Date: Tue, 12 Dec 2023 02:41:52 +0000
-Message-ID: <273698.patch.5fb40a5816ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/guix: add test for GC service
+Date: Tue, 12 Dec 2023 02:41:53 +0000
+Message-ID: <273698.patch.9c423e191f2e@nixpkgs.nixlore.dev>
 In-Reply-To: <273698@nixpkgs.nixlore.dev>
 References: <273698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273698/commits/5fb40a5816cae8006558d5ed2bd0219aec4b2c10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273698/commits/9c423e191f2e2724a718ad9225ec4d05911d3d1b
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guile 3 uses JIT needing write and execute permissions.
 ---
- nixos/modules/services/misc/guix/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ nixos/tests/guix/basic.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/guix/default.nix b/nixos/modules/services/misc/guix/default.nix
-index 7b468e7067cc..3e1a212693b9 100644
---- a/nixos/modules/services/misc/guix/default.nix
-+++ b/nixos/modules/services/misc/guix/default.nix
-@@ -373,7 +373,6 @@ in
-         serviceConfig = {
-           Type = "oneshot";
+diff --git a/nixos/tests/guix/basic.nix b/nixos/tests/guix/basic.nix
+index 7f90bdeeb1e0..9b943b8965e6 100644
+--- a/nixos/tests/guix/basic.nix
++++ b/nixos/tests/guix/basic.nix
+@@ -11,7 +11,10 @@ import ../make-test-python.nix ({ lib, pkgs, ... }: {
  
--          MemoryDenyWriteExecute = true;
-           PrivateDevices = true;
-           PrivateNetworks = true;
-           ProtectControlGroups = true;
+   nodes.machine = { config, ... }: {
+     environment.etc."guix/scripts".source = ./scripts;
+-    services.guix.enable = true;
++    services.guix = {
++      enable = true;
++      gc.enable = true;
++    };
+   };
+ 
+   testScript = ''
+@@ -19,6 +22,7 @@ import ../make-test-python.nix ({ lib, pkgs, ... }: {
+ 
+     machine.wait_for_unit("multi-user.target")
+     machine.wait_for_unit("guix-daemon.service")
++    machine.succeed("systemctl start guix-gc.service")
+ 
+     # Can't do much here since the environment has restricted network access.
+     with subtest("Guix basic package management"):

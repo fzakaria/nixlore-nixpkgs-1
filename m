@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 3.10.2 -> 3.11.0
-Date: Tue, 12 Dec 2023 23:30:08 +0000
-Message-ID: <273755.r1778598549@nixpkgs.nixlore.dev>
-In-Reply-To: <273755@nixpkgs.nixlore.dev>
-References: <273755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio: fix build with alsa/pulseaudio/pipewire support disabled
+Date: Tue, 12 Dec 2023 23:40:20 +0000
+Message-ID: <273575.c1853033834@nixpkgs.nixlore.dev>
+In-Reply-To: <273575@nixpkgs.nixlore.dev>
+References: <273575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273755#pullrequestreview-1778598549
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273575#issuecomment-1853033834
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add `https://github.com/nextcloud/desktop/blob/v${version}/CHANGELOG.md` as `meta.changelog`
-EDIT: Nvm, looks like that's not being updated anymore.
+darwin isn't listed in `meta.platforms`, think it's just borgo being slow

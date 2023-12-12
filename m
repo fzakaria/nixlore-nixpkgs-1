@@ -1,51 +1,45 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xc3sprog: fix build with gcc 11+
-Date: Tue, 12 Dec 2023 01:15:54 +0000
-Message-ID: <273685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xc3sprog: fix build with gcc 11+
+Date: Tue, 12 Dec 2023 01:15:55 +0000
+Message-ID: <273685.patch.7fa100cdb694@nixpkgs.nixlore.dev>
+In-Reply-To: <273685@nixpkgs.nixlore.dev>
+References: <273685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273685/commits/7fa100cdb694e572c416774f4970123e8c7a6b10
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Just force C++14 instead, no need to downgrade to GCC 10.
-
-Tested with GCC 12/13.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/embedded/xc3sprog/default.nix | 2 ++
+ pkgs/top-level/all-packages.nix                | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273685
-base-commit: 9ea88b16b1db75f093bd2b896d86c256d4dc37f0
+diff --git a/pkgs/development/embedded/xc3sprog/default.nix b/pkgs/development/embedded/xc3sprog/default.nix
+index 393a11f8a448..fa9ceffafbbb 100644
+--- a/pkgs/development/embedded/xc3sprog/default.nix
++++ b/pkgs/development/embedded/xc3sprog/default.nix
+@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     # file RPATH_CHANGE could not write new RPATH
+     "-DCMAKE_SKIP_BUILD_RPATH=ON"
++    # fix build with gcc 11+
++    "-DCMAKE_CXX_STANDARD=14"
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1c80308d1b9a..890b6b4da2d7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20389,7 +20389,7 @@ with pkgs;
+     lua = lua5_4;
+   };
+ 
+-  xc3sprog = callPackage ../development/embedded/xc3sprog { stdenv = gcc10StdenvCompat; };
++  xc3sprog = callPackage ../development/embedded/xc3sprog { };
+ 
+   xcb-imdkit = callPackage ../development/libraries/xcb-imdkit { };
+ 

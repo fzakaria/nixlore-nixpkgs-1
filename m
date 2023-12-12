@@ -1,24 +1,27 @@
-From: "hgmich" <hgmich@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerbil: fix soname of libgerbil on darwin
-Date: Tue, 12 Dec 2023 19:05:12 +0000
-Message-ID: <273803.rc1424460381@nixpkgs.nixlore.dev>
-In-Reply-To: <273803.rc1424448147@nixpkgs.nixlore.dev>
-References: <273803@nixpkgs.nixlore.dev> <273803.rc1424448147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix corkscrew
+Date: Tue, 12 Dec 2023 19:05:24 +0000
+Message-ID: <273806.rc1424460573@nixpkgs.nixlore.dev>
+In-Reply-To: <273806.rc1424457175@nixpkgs.nixlore.dev>
+References: <273806@nixpkgs.nixlore.dev> <273806.rc1424457175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273803#discussion_r1424460381
-X-GitHub-Login: hgmich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273806#discussion_r1424460573
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gerbil/build.nix b/pkgs/development/compilers/gerbil/build.nix
-> @@ -106,6 +106,9 @@ stdenv.mkDerivation rec {
->      ./install.sh
->      (cd $out/bin ; ln -s ../gerbil/bin/* .)
->      runHook postInstall
-> +  '' + lib.optionalString stdenv.isDarwin ''
-> +    libgerbil="$(realpath "$out/gerbil/lib/libgerbil.so")"
-> +    install_name_tool -id "$libgerbil" "$libgerbil"
+> diff --git a/pkgs/tools/networking/corkscrew/default.nix b/pkgs/tools/networking/corkscrew/default.nix
+> @@ -1,23 +1,30 @@
+> [...]
+> -  src = fetchurl {
+> -    url = "http://agroman.net/corkscrew/corkscrew-${version}.tar.gz";
+> -    sha256 = "0d0fcbb41cba4a81c4ab494459472086f377f9edb78a2e2238ed19b58956b0be";
+> +  src = fetchFromGitHub {
+> +    owner = "bryanpkc";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "JiddvTbuOysenrVWGUEyKSzpCF1PJaYWQUdz3FuLCdw=";
 
-After reviewing it definitely is; is there some reason that this wouldn't already be run? I guess the obvious answer would be that the `fixupOutput` hook isn't being run, but wouldn't this package be broken on Linux too if that were the case?
+(`hash =` only works with the SRI format, so the hash also need to be changed.)

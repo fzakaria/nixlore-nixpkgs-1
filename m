@@ -1,17 +1,15 @@
-From: "johannwagner" <johannwagner@users.noreply.github.com>
+From: "viluon" <viluon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] irrd: 4.3.0.post1 -> 4.4.2
-Date: Tue, 12 Dec 2023 13:10:00 +0000
-Message-ID: <271179.r1777433504@nixpkgs.nixlore.dev>
-In-Reply-To: <271179@nixpkgs.nixlore.dev>
-References: <271179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gradle: 8.4 -> 8.5
+Date: Tue, 12 Dec 2023 13:17:57 +0000
+Message-ID: <271141.c1852018933@nixpkgs.nixlore.dev>
+In-Reply-To: <271141@nixpkgs.nixlore.dev>
+References: <271141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271179#pullrequestreview-1777433504
-X-GitHub-Login: johannwagner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271141#issuecomment-1852018933
+X-GitHub-Login: viluon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: johannwagner <johannwagner@users.noreply.github.com>
+Are there any blockers to merging this?

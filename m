@@ -1,17 +1,24 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zef: 0.21.0 -> 0.21.1
-Date: Tue, 12 Dec 2023 09:03:39 +0000
-Message-ID: <273322.c1851574275@nixpkgs.nixlore.dev>
-In-Reply-To: <273322@nixpkgs.nixlore.dev>
-References: <273322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildFHSEnv, steam: various fixes
+Date: Tue, 12 Dec 2023 09:05:07 +0000
+Message-ID: <273068.rc1423679776@nixpkgs.nixlore.dev>
+In-Reply-To: <273068.rc1423612792@nixpkgs.nixlore.dev>
+References: <273068@nixpkgs.nixlore.dev> <273068.rc1423612792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273322#issuecomment-1851574275
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273068#discussion_r1423679776
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @drupol, notice that this PR also includes an additional ~~unrelated~~ commit with changes not described in the title or PR description https://github.com/NixOS/nixpkgs/pull/273322/commits/507902558c92350919981c1a33d1928dd11446bc
+> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+> @@ -279,7 +285,16 @@ in buildFHSEnv rec {
+>      exec steam ${extraArgs} "$@"
+>    '';
+>  
+> -  inherit extraBwrapArgs;
+> +  # steamwebhelper deletes unrelated electron programs' singleton cookies from /tmp on startup
+> +  privateTmp = true;
 
-Although this is unlikely to break `zef` or cause any downstream issues, I think it would be nice with some additional context (i.e. is the `finalAttrs` pattern related to the `makeBinaryWrapper` change?) before it is self merged.
+It is already in the commit message, which can be seen through git blame, but if you really want me to put it in the comment, too, I can.

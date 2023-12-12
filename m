@@ -1,17 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_{16,17,git}: reenable LLVMgold plugin
-Date: Tue, 12 Dec 2023 23:20:35 +0000
-Message-ID: <273788.c1852980682@nixpkgs.nixlore.dev>
-In-Reply-To: <273788@nixpkgs.nixlore.dev>
-References: <273788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.yte: 1.5.1 -> 1.5.4
+Date: Tue, 12 Dec 2023 23:29:25 +0000
+Message-ID: <273845.c1853004408@nixpkgs.nixlore.dev>
+In-Reply-To: <273845@nixpkgs.nixlore.dev>
+References: <273845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273788#issuecomment-1852980682
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273845#issuecomment-1853004408
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eval failure is a timeout.
+Result of `nixpkgs-review pr 273845` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Tested build of clang, llvm and a test build using the LLVMgold plugin for llvmPackages 16, 17 and git.
+  6 packages built:
+
+- python310Packages.yte
+- python310Packages.yte.dist
+- python311Packages.yte
+- python311Packages.yte.dist
+- snakemake
+- snakemake.dist

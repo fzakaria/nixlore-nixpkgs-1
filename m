@@ -1,51 +1,98 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-components.waste_collection_schedule: init at 1.44.0
-Date: Tue, 12 Dec 2023 05:59:22 +0000
-Message-ID: <273717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.icalevents: init at 0.1.27
+Date: Tue, 12 Dec 2023 05:59:23 +0000
+Message-ID: <273717.patch.969f3a45ab54@nixpkgs.nixlore.dev>
+In-Reply-To: <273717@nixpkgs.nixlore.dev>
+References: <273717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273717/commits/969f3a45ab54efafa307ce9714f47e3e194cc3cf
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the `icalevents` Python package and `waste_collection_schedule` Home Assistant custom component.
-
-There is one patch applied to `waste_collection_schedule` that is in PR upstream: https://github.com/mampfes/hacs_waste_collection_schedule/pull/1515
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/icalevents/default.nix     | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/icalevents/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273717
-base-commit: cd8026269779f32c6d7f4aff13f2fccdc6b905d1
+diff --git a/pkgs/development/python-modules/icalevents/default.nix b/pkgs/development/python-modules/icalevents/default.nix
+new file mode 100644
+index 000000000000..f8f211b65993
+--- /dev/null
++++ b/pkgs/development/python-modules/icalevents/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, pytestCheckHook
++, poetry-core
++, datetime
++, httplib2
++, icalendar
++, python-dateutil
++, pytz
++}:
++
++buildPythonPackage rec {
++  pname = "icalevents";
++  version = "0.1.27";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "jazzband";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-vSYQEJFBjXUF4WwEAtkLtcO3y/am00jGS+8Vj+JMMqQ=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    datetime
++    httplib2
++    icalendar
++    python-dateutil
++    pytz
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # Makes HTTP calls
++    "test_events_url"
++    "test_events_async_url"
++  ];
++
++  pythonImportsCheck = [ "icalevents" ];
++
++  meta = with lib; {
++    changelog = "https://github.com/jazzband/icalevents/releases/tag/v${version}";
++    description = "Python module for iCal URL/file parsing and querying";
++    homepage = "https://github.com/jazzband/icalevents";
++    maintainers = with maintainers; [ jamiemagee ];
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 35ca0d3fd5fe..b6db9b6129bb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5345,6 +5345,8 @@ self: super: with self; {
+ 
+   icalendar = callPackage ../development/python-modules/icalendar { };
+ 
++  icalevents = callPackage ../development/python-modules/icalevents { };
++
+   icecream = callPackage ../development/python-modules/icecream { };
+ 
+   iceportal = callPackage ../development/python-modules/iceportal { };

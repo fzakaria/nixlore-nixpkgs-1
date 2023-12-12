@@ -1,27 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Changes to build GHC 9.8 (and HLS) on `aarch64-darwin`
-Date: Tue, 12 Dec 2023 16:18:44 +0000
-Message-ID: <273710.rc1424250215@nixpkgs.nixlore.dev>
-In-Reply-To: <273710.rc1423403079@nixpkgs.nixlore.dev>
-References: <273710@nixpkgs.nixlore.dev> <273710.rc1423403079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] grafana-loki,promtail: 2.9.2 -> 2.9.3
+Date: Tue, 12 Dec 2023 16:32:05 +0000
+Message-ID: <273753.r1777959437@nixpkgs.nixlore.dev>
+In-Reply-To: <273753@nixpkgs.nixlore.dev>
+References: <273753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273710#discussion_r1424250215
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273753#pullrequestreview-1777959437
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-> @@ -48,27 +49,119 @@ self: super: {
-> [...]
-> +  ChasingBottoms = dontCheck (doJailbreak super.ChasingBottoms); # base >=4.2 && <4.19
-> +
-> +  # https://github.com/obsidiansystems/commutative-semigroups/issues/13
-> +  commutative-semigroups = doJailbreak super.commutative-semigroups; # base >=4.6 && <4.19
-> +
-> +  dates = doJailbreak super.dates; # base >=4.9 && <4.16
-> +
-> +  double-conversion = overrideCabal (drv: {
+Approved.
 
-Try running `${pkgs.buildPackages.dos2unix}/bin/dos2unix *.cabal` in `prePatch`.
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

@@ -1,47 +1,131 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages_{16,17,git}: reenable LLVMgold plugin
-Date: Tue, 12 Dec 2023 16:45:05 +0000
-Message-ID: <273788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages_*: update name for LLVMgold patch for clang >= 11
+Date: Tue, 12 Dec 2023 16:45:06 +0000
+Message-ID: <273788.patch.6db6c6df7b29@nixpkgs.nixlore.dev>
+In-Reply-To: <273788@nixpkgs.nixlore.dev>
+References: <273788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273788/commits/6db6c6df7b29062f980150435cf357efee22d13b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It no longer applies to clang >= 16, let's make the name correspond to
+the versions it applies to.
 ---
+ .../development/compilers/llvm/11/clang/default.nix |  2 +-
+ .../development/compilers/llvm/12/clang/default.nix |  2 +-
+ .../development/compilers/llvm/13/clang/default.nix |  2 +-
+ .../development/compilers/llvm/14/clang/default.nix |  2 +-
+ .../development/compilers/llvm/15/clang/default.nix |  2 +-
+ .../compilers/llvm/clang-11-12-LLVMgold-path.patch  | 13 -------------
+ .../compilers/llvm/clang-11-15-LLVMgold-path.patch  | 13 +++++++++++++
+ 7 files changed, 18 insertions(+), 18 deletions(-)
+ delete mode 100644 pkgs/development/compilers/llvm/clang-11-12-LLVMgold-path.patch
+ create mode 100644 pkgs/development/compilers/llvm/clang-11-15-LLVMgold-path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273788
-base-commit: e8dd1cf066d9e605f72e4ce2dd6c4bef1ac76986
+diff --git a/pkgs/development/compilers/llvm/11/clang/default.nix b/pkgs/development/compilers/llvm/11/clang/default.nix
+index a4fe7199e080..0e61930f1c0e 100644
+--- a/pkgs/development/compilers/llvm/11/clang/default.nix
++++ b/pkgs/development/compilers/llvm/11/clang/default.nix
+@@ -50,7 +50,7 @@ let
+       # https://reviews.llvm.org/D51899
+       ./gnu-install-dirs.patch
+       (substituteAll {
+-        src = ../../clang-11-12-LLVMgold-path.patch;
++        src = ../../clang-11-15-LLVMgold-path.patch;
+         libllvmLibdir = "${libllvm.lib}/lib";
+       })
+     ];
+diff --git a/pkgs/development/compilers/llvm/12/clang/default.nix b/pkgs/development/compilers/llvm/12/clang/default.nix
+index 7ecd4efc0837..c46776d38ac3 100644
+--- a/pkgs/development/compilers/llvm/12/clang/default.nix
++++ b/pkgs/development/compilers/llvm/12/clang/default.nix
+@@ -47,7 +47,7 @@ let
+       # https://reviews.llvm.org/D51899
+       ./gnu-install-dirs.patch
+       (substituteAll {
+-        src = ../../clang-11-12-LLVMgold-path.patch;
++        src = ../../clang-11-15-LLVMgold-path.patch;
+         libllvmLibdir = "${libllvm.lib}/lib";
+       })
+     ];
+diff --git a/pkgs/development/compilers/llvm/13/clang/default.nix b/pkgs/development/compilers/llvm/13/clang/default.nix
+index a070e64c7ddd..6604ae0efc3f 100644
+--- a/pkgs/development/compilers/llvm/13/clang/default.nix
++++ b/pkgs/development/compilers/llvm/13/clang/default.nix
+@@ -43,7 +43,7 @@ let
+       ./revert-malloc-alignment-assumption.patch
+       ../../common/clang/add-nostdlibinc-flag.patch
+       (substituteAll {
+-        src = ../../clang-11-12-LLVMgold-path.patch;
++        src = ../../clang-11-15-LLVMgold-path.patch;
+         libllvmLibdir = "${libllvm.lib}/lib";
+       })
+     ];
+diff --git a/pkgs/development/compilers/llvm/14/clang/default.nix b/pkgs/development/compilers/llvm/14/clang/default.nix
+index 976ff7580ac3..9f0da7a9f46c 100644
+--- a/pkgs/development/compilers/llvm/14/clang/default.nix
++++ b/pkgs/development/compilers/llvm/14/clang/default.nix
+@@ -46,7 +46,7 @@ let
+       ./gnu-install-dirs.patch
+       ../../common/clang/add-nostdlibinc-flag.patch
+       (substituteAll {
+-        src = ../../clang-11-12-LLVMgold-path.patch;
++        src = ../../clang-11-15-LLVMgold-path.patch;
+         libllvmLibdir = "${libllvm.lib}/lib";
+       })
+     ];
+diff --git a/pkgs/development/compilers/llvm/15/clang/default.nix b/pkgs/development/compilers/llvm/15/clang/default.nix
+index 894db1a4975f..c49d6368cb97 100644
+--- a/pkgs/development/compilers/llvm/15/clang/default.nix
++++ b/pkgs/development/compilers/llvm/15/clang/default.nix
+@@ -52,7 +52,7 @@ let
+       ./gnu-install-dirs.patch
+       ../../common/clang/add-nostdlibinc-flag.patch
+       (substituteAll {
+-        src = ../../clang-11-12-LLVMgold-path.patch;
++        src = ../../clang-11-15-LLVMgold-path.patch;
+         libllvmLibdir = "${libllvm.lib}/lib";
+       })
+     ];
+diff --git a/pkgs/development/compilers/llvm/clang-11-12-LLVMgold-path.patch b/pkgs/development/compilers/llvm/clang-11-12-LLVMgold-path.patch
+deleted file mode 100644
+index 8f8991976f33..000000000000
+--- a/pkgs/development/compilers/llvm/clang-11-12-LLVMgold-path.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/lib/Driver/ToolChains/CommonArgs.cpp b/lib/Driver/ToolChains/CommonArgs.cpp
+-index 6b6e276b8ce7..7896542a1202 100644
+---- a/lib/Driver/ToolChains/CommonArgs.cpp
+-+++ b/lib/Driver/ToolChains/CommonArgs.cpp
+-@@ -409,7 +409,7 @@ void tools::addLTOOptions(const ToolChain &ToolChain, const ArgList &Args,
+- 
+-     SmallString<1024> Plugin;
+-     llvm::sys::path::native(
+--        Twine(D.Dir) + "/../lib" CLANG_LIBDIR_SUFFIX "/LLVMgold" + Suffix,
+-+        Twine("@libllvmLibdir@" "/LLVMgold") + Suffix,
+-         Plugin);
+-     CmdArgs.push_back(Args.MakeArgString(Plugin));
+-   }
+diff --git a/pkgs/development/compilers/llvm/clang-11-15-LLVMgold-path.patch b/pkgs/development/compilers/llvm/clang-11-15-LLVMgold-path.patch
+new file mode 100644
+index 000000000000..8f8991976f33
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/clang-11-15-LLVMgold-path.patch
+@@ -0,0 +1,13 @@
++diff --git a/lib/Driver/ToolChains/CommonArgs.cpp b/lib/Driver/ToolChains/CommonArgs.cpp
++index 6b6e276b8ce7..7896542a1202 100644
++--- a/lib/Driver/ToolChains/CommonArgs.cpp
+++++ b/lib/Driver/ToolChains/CommonArgs.cpp
++@@ -409,7 +409,7 @@ void tools::addLTOOptions(const ToolChain &ToolChain, const ArgList &Args,
++ 
++     SmallString<1024> Plugin;
++     llvm::sys::path::native(
++-        Twine(D.Dir) + "/../lib" CLANG_LIBDIR_SUFFIX "/LLVMgold" + Suffix,
+++        Twine("@libllvmLibdir@" "/LLVMgold") + Suffix,
++         Plugin);
++     CmdArgs.push_back(Args.MakeArgString(Plugin));
++   }

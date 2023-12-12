@@ -1,30 +1,24 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-extension-manager: unbreak on aarch64-linux
-Date: Tue, 12 Dec 2023 19:33:53 +0000
-Message-ID: <273816.patch.52af4c8c0f41@nixpkgs.nixlore.dev>
-In-Reply-To: <273816@nixpkgs.nixlore.dev>
-References: <273816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.97.0 -> 1.98.0
+Date: Tue, 12 Dec 2023 19:33:59 +0000
+Message-ID: <273801.c1852681589@nixpkgs.nixlore.dev>
+In-Reply-To: <273801@nixpkgs.nixlore.dev>
+References: <273801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273816/commits/52af4c8c0f41daf6701eed2472bf377755920b7b
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273801#issuecomment-1852681589
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gnome-extension-manager/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/applications/misc/gnome-extension-manager/default.nix b/pkgs/applications/misc/gnome-extension-manager/default.nix
-index 1dfa17981e89..5a0a1c3cf682 100644
---- a/pkgs/applications/misc/gnome-extension-manager/default.nix
-+++ b/pkgs/applications/misc/gnome-extension-manager/default.nix
-@@ -60,7 +60,5 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ foo-dogsquared ];
--    # never built on aarch64-linux since first introduction in nixpkgs
--    broken = stdenv.isLinux && stdenv.isAarch64;
-   };
- }
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.05
+git worktree add -d .worktree/backport-273801-to-release-23.05 origin/release-23.05
+cd .worktree/backport-273801-to-release-23.05
+git switch --create backport-273801-to-release-23.05
+git cherry-pick -x 5c640240561a332b97eb20121d098fb0146efe18
+```

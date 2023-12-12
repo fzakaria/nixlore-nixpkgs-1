@@ -1,42 +1,21 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.1-21 -> 7.1.1-23
-Date: Tue, 12 Dec 2023 16:26:36 +0000
-Message-ID: <273784.patch.99aa283655e5@nixpkgs.nixlore.dev>
-In-Reply-To: <273784@nixpkgs.nixlore.dev>
-References: <273784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/openrazer: add additional battery notifier options
+Date: Tue, 12 Dec 2023 16:29:02 +0000
+Message-ID: <273761.r1777951622@nixpkgs.nixlore.dev>
+In-Reply-To: <273761@nixpkgs.nixlore.dev>
+References: <273761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273784/commits/99aa283655e5e04de775b332169a474ff9244359
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273761#pullrequestreview-1777951622
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-21...7.1.1-23
+Changes requested.
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
-(cherry picked from commit 48fd74ccdf9e83eca9e8e40d26b6726cd5323731)
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Given the module's current style, it might be more coherent/idiomatic to have `mouseBatteryNotifier` (or just `batteryNotifier`?) be an attrset with `{ enable, frequency, percentage }`.
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index d248b845ddf0..3bc649490ffd 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -49,13 +49,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-21";
-+  version = "7.1.1-23";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = finalAttrs.version;
--    hash = "sha256-DqVonNh6bFNK91Pd6MwIO1yMrshfGAWNWPpHHQUA2sQ=";
-+    hash = "sha256-ytDMCZN+vavOtiPju5z87nJmSafRTt1gGycZtl3seGI=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+Moreover, the [currently-recommended approach] would be to have `openrazer.settings` be a Nix representation of the config file, which can be populated from other options.
+
+[currently-recommended approach]: https://nixos.org/manual/nixos/unstable/#sec-settings-options

@@ -1,38 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfcpu: 0.5.0 -> 0.6.0
-Date: Tue, 12 Dec 2023 08:05:44 +0000
-Message-ID: <273438.rc1423592578@nixpkgs.nixlore.dev>
-In-Reply-To: <273438.rc1422450315@nixpkgs.nixlore.dev>
-References: <273438@nixpkgs.nixlore.dev> <273438.rc1422450315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librealsense: 2.45.0 -> 2.54.2
+Date: Tue, 12 Dec 2023 08:11:11 +0000
+Message-ID: <273539.rc1423599237@nixpkgs.nixlore.dev>
+In-Reply-To: <273539.patch.a52660a52dbf@nixpkgs.nixlore.dev>
+References: <273539@nixpkgs.nixlore.dev> <273539.patch.a52660a52dbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273438#discussion_r1423592578
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273539#discussion_r1423599237
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/pdfcpu/default.nix b/pkgs/applications/graphics/pdfcpu/default.nix
-> @@ -2,16 +2,36 @@
+> diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
+> @@ -42,22 +42,9 @@ stdenv.mkDerivation rec {
 > [...]
-> +    "-X main.version=v${version}"
-> +  ];
-> +
-> +  # ldflags based on metadata from git and source
-> +  preBuild = ''
-> +    ldflags+=" -X main.commit=$(cat COMMIT)"
-> +    ldflags+=" -X main.date=$(cat SOURCE_DATE_EPOCH)"
-> +  '';
+> -    # https://github.com/IntelRealSense/librealsense/pull/9253
+> -    (fetchpatch {
+> -      url = "https://github.com/IntelRealSense/librealsense/commit/beb4c44debc8336de991c983274cad841eb5c323.patch";
+> -      sha256 = "05mxsd2pz3xrvywdqyxkwdvxx8hjfxzcgl51897avz4v2j89pyq8";
+> -    })
+> -    ./py_sitepackage_dir.patch
+>      ./py_pybind11_no_external_download.patch
+>    ];
 
-As for the `main.commit` information - it is trivial to infer the commit hash from the version - and definitely upstream should be able to do that themselves. As for the date of commit, that's also infer-able from the version if you trust the distribution to not do funky stuff when distributing a package built from source. I think that these attributes are relevant for those who really build from source, and not for distributors who strictly stick to releases.
+```suggestion
 
-Maybe I wouldn't have minded if this wasn't a package I maintain, but I do :) - I don't like the maintenance overhead of the Git clone vs the GitHub tarball and I also prefer the `ldflags` to be cleanly set. I also had a bit experience communicating with upstream, and I'm fairly sure they won't mind too much that this is how we distribute.
+  preInstall = ''
+    export HOME="$(mktemp -d)"
+  '';
 
-Perhaps we can insert the word `Nix` to indicate that Nix built and packaged the executable, with something like:
-
-```nix
-ldflags = [
-  "-X main.date=1970-01-01 (Nix)"
-  "-X main.commit=${version}"
-];
 ```

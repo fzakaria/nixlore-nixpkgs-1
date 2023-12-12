@@ -1,43 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.emoji: 2.9.0 -> 2.10.1
-Date: Tue, 12 Dec 2023 15:09:00 +0000
-Message-ID: <273772.patch.61cbcf9b0c51@nixpkgs.nixlore.dev>
-In-Reply-To: <273772@nixpkgs.nixlore.dev>
-References: <273772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] doc: Test for broken URLs in `manpage-urls.json`
+Date: Tue, 12 Dec 2023 15:11:03 +0000
+Message-ID: <273773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273772/commits/61cbcf9b0c51e22fae91d5a6d976217497a9d931
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273773
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/carpedm20/emoji/compare/refs/tags/v2.9.0...v2.10.1
+## Description of changes
 
-Changelog: https://github.com/carpedm20/emoji/blob/v2.10.1/CHANGES.md
+- [x] Add `maintainers/scripts/doc/check-manpage-urls.py`
+- [x] Fix broken manpage URLs
+- [x] Document the script & its usage in `maintainers/scripts/README.md`
+
+
+## Things done
+
+- [x] Successfully run `check-manpage-urls.py` (on `x86_64-linux`)
+- [x] Check with linter (`ruff`) and gradual type checker (`mypy`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
 ---
- pkgs/development/python-modules/emoji/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/emoji/default.nix b/pkgs/development/python-modules/emoji/default.nix
-index 9e8a5cff0bff..f2c036f7be02 100644
---- a/pkgs/development/python-modules/emoji/default.nix
-+++ b/pkgs/development/python-modules/emoji/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "emoji";
--  version = "2.9.0";
-+  version = "2.10.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "carpedm20";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-unPd0Z9hKN1mNsHleytYaKsnnMhpUn5K0ByH8vHc0AU=";
-+    hash = "sha256-cCYZ+0IFHIR9++RfUbFTRMKYB9nC5dBaPMH6dSiAXK0=";
-   };
- 
-   nativeCheckInputs = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273773
+base-commit: 4bfea513e208c4175fae8b59c0f94233b508c958

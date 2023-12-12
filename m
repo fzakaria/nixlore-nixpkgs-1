@@ -1,44 +1,22 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.dev>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] default jdk: 19 -> 21
-Date: Tue, 12 Dec 2023 19:18:00 +0000
-Message-ID: <273811.patch.0a45465507d3@nixpkgs.nixlore.dev>
-In-Reply-To: <273811@nixpkgs.nixlore.dev>
-References: <273811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppp systemd integration
+Date: Tue, 12 Dec 2023 19:18:24 +0000
+Message-ID: <273756.c1852660492@nixpkgs.nixlore.dev>
+In-Reply-To: <273756@nixpkgs.nixlore.dev>
+References: <273756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273811/commits/0a45465507d3ce0ab8948f1e9892fafc6441e06b
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273756#issuecomment-1852660492
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ccedcb21216..8d5fa17965fa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15484,8 +15484,8 @@ with pkgs;
-   temurin-bin-8 = javaPackages.compiler.temurin-bin.jdk-8;
-   temurin-jre-bin-8 = javaPackages.compiler.temurin-bin.jre-8;
- 
--  temurin-bin = temurin-bin-19;
--  temurin-jre-bin = temurin-jre-bin-19;
-+  temurin-bin = temurin-bin-21;
-+  temurin-jre-bin = temurin-jre-bin-21;
- 
-   semeru-bin-17 = javaPackages.compiler.semeru-bin.jdk-17;
-   semeru-jre-bin-17 = javaPackages.compiler.semeru-bin.jre-17;
-@@ -16483,8 +16483,8 @@ with pkgs;
-   jdk21_headless = openjdk21_headless;
- 
-   /* default JDK */
--  jdk = jdk19;
--  jdk_headless = jdk19_headless;
-+  jdk = jdk21;
-+  jdk_headless = jdk21_headless;
- 
-   # Since the introduction of the Java Platform Module System in Java 9, Java
-   # no longer ships a separate JRE package.
+```
+$ nix why-depends --derivation -f '<nixpkgs>' gimp ppp
+/nix/store/56q1icjbhp1hw3pfw84ql28amh5pz8dw-gimp-2.10.36.drv
+└───/nix/store/7mrc8nqy2g3l1x5wan00bngrz76c52s2-glib-networking-2.76.1.drv
+    └───/nix/store/n1cmpcjqfbb2bx6ryk1dhnkrfy47y321-libproxy-0.4.18.drv
+        └───/nix/store/h9vb1n184ws0rvyccyhb7q86mhi0q5gz-networkmanager-1.44.2.drv
+            └───/nix/store/8p1lcy555m1vk0x0n8xvky7s01d57k2v-ppp-2.5.0.drv
+```

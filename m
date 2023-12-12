@@ -1,79 +1,95 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] peertube: add peertube-runnerr utility
-Date: Tue, 12 Dec 2023 14:50:20 +0000
-Message-ID: <273769.patch.1bdbfd577811@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/tests/peertube: update peertube-cli tests
+Date: Tue, 12 Dec 2023 14:50:21 +0000
+Message-ID: <273769.patch.b0b1f7347376@nixpkgs.nixlore.dev>
 In-Reply-To: <273769@nixpkgs.nixlore.dev>
 References: <273769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273769/commits/1bdbfd5778114ea49b94be97bd99ba3b3be394f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273769/commits/b0b1f7347376cede73bbdc51756d4843c6721cb4
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/peertube/default.nix | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ nixos/tests/web-apps/peertube.nix | 28 +++++++++++++++++++---------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
-index d06a3a49b981..871f9abb74b8 100644
---- a/pkgs/servers/peertube/default.nix
-+++ b/pkgs/servers/peertube/default.nix
-@@ -69,7 +69,12 @@ stdenv.mkDerivation rec {
-     hash = "sha256-xsB71bnaPn/9/f1KHyU3TTwx+Q+1dLjWmNK2aVJgoRY=";
-   };
+diff --git a/nixos/tests/web-apps/peertube.nix b/nixos/tests/web-apps/peertube.nix
+index 0e5f39c08a02..83c7cf03701e 100644
+--- a/nixos/tests/web-apps/peertube.nix
++++ b/nixos/tests/web-apps/peertube.nix
+@@ -17,16 +17,18 @@ import ../make-test-python.nix ({pkgs, ...}:
+       services.postgresql = {
+         enable = true;
+         enableTCPIP = true;
++        ensureDatabases = [ "peertube_test" ];
++        ensureUsers = [
++          {
++            name = "peertube_test";
++            ensureDBOwnership = true;
++          }
++        ];
+         authentication = ''
+-          hostnossl peertube_local peertube_test 192.168.2.11/32 md5
++          hostnossl peertube_test peertube_test 192.168.2.11/32 md5
+         '';
+         initialScript = pkgs.writeText "postgresql_init.sql" ''
+           CREATE ROLE peertube_test LOGIN PASSWORD '0gUN0C1mgST6czvjZ8T9';
+-          CREATE DATABASE peertube_local TEMPLATE template0 ENCODING UTF8;
+-          GRANT ALL PRIVILEGES ON DATABASE peertube_local TO peertube_test;
+-          \connect peertube_local
+-          CREATE EXTENSION IF NOT EXISTS pg_trgm;
+-          CREATE EXTENSION IF NOT EXISTS unaccent;
+         '';
+       };
  
--  outputs = [ "out" "cli" ];
-+  yarnOfflineCacheAppsRunner = fetchYarnDeps {
-+    yarnLock = "${src}/apps/peertube-runner/yarn.lock";
-+    hash = "sha256-9w3aLuiLs7SU00YwuE0ixfiD77gCakXT4YeRpfsgGz0=";
-+  };
+@@ -41,6 +43,9 @@ import ../make-test-python.nix ({pkgs, ...}:
+     server = { pkgs, ... }: {
+       environment = {
+         etc = {
++          "peertube/password-init-root".text = ''
++            PT_INITIAL_ROOT_PASSWORD=zw4SqYVdcsXUfRX8aaFX
++          '';
+           "peertube/secrets-peertube".text = ''
+             063d9c60d519597acef26003d5ecc32729083965d09181ef3949200cbe5f09ee
+           '';
+@@ -70,13 +75,15 @@ import ../make-test-python.nix ({pkgs, ...}:
+         localDomain = "peertube.local";
+         enableWebHttps = false;
+ 
++        serviceEnvironmentFile = "/etc/peertube/password-init-root";
 +
-+  outputs = [ "out" "cli" "runner" ];
+         secrets = {
+           secretsFile = "/etc/peertube/secrets-peertube";
+         };
  
-   nativeBuildInputs = [ brotli prefetch-yarn-deps jq which yarn ];
+         database = {
+           host = "192.168.2.10";
+-          name = "peertube_local";
++          name = "peertube_test";
+           user = "peertube_test";
+           passwordFile = "/etc/peertube/password-posgressql-db";
+         };
+@@ -99,7 +106,7 @@ import ../make-test-python.nix ({pkgs, ...}:
+     };
  
-@@ -81,6 +86,7 @@ stdenv.mkDerivation rec {
-     fixup-yarn-lock ~/yarn.lock
-     fixup-yarn-lock ~/client/yarn.lock
-     fixup-yarn-lock ~/apps/peertube-cli/yarn.lock
-+    fixup-yarn-lock ~/apps/peertube-runner/yarn.lock
-     yarn config --offline set yarn-offline-mirror $yarnOfflineCacheServer
-     yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress
-     cd ~/client
-@@ -89,8 +95,11 @@ stdenv.mkDerivation rec {
-     cd ~/apps/peertube-cli
-     yarn config --offline set yarn-offline-mirror $yarnOfflineCacheAppsCli
-     yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress
-+    cd ~/apps/peertube-runner
-+    yarn config --offline set yarn-offline-mirror $yarnOfflineCacheAppsRunner
-+    yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress
+     client = {
+-      environment.systemPackages = [ pkgs.jq ];
++      environment.systemPackages = [ pkgs.jq pkgs.peertube.cli ];
+       networking = {
+        interfaces.eth1 = {
+           ipv4.addresses = [
+@@ -130,7 +137,10 @@ import ../make-test-python.nix ({pkgs, ...}:
+     client.succeed("curl --fail http://peertube.local:9000/api/v1/config/about | jq -r '.instance.name' | grep 'PeerTube\ Test\ Server'")
  
--    patchShebangs ~/{node_modules,client/node_modules,/apps/peertube-cli/node_modules,scripts}
-+    patchShebangs ~/{node_modules,client/node_modules,/apps/peertube-cli/node_modules,apps/peertube-runner/node_modules,scripts}
+     # Check PeerTube CLI version
+-    assert "${pkgs.peertube.version}" in server.succeed('su - peertube -s /bin/sh -c "peertube --version"')
++    client.succeed('peertube-cli auth add -u "http://peertube.local:9000" -U "root" --password "zw4SqYVdcsXUfRX8aaFX"')
++    client.succeed('peertube-cli auth list | grep "http://peertube.local:9000"')
++    client.succeed('peertube-cli auth del "http://peertube.local:9000"')
++    client.fail('peertube-cli auth list | grep "http://peertube.local:9000"')
  
-     # Fix bcrypt node module
-     cd ~/node_modules/bcrypt
-@@ -113,6 +122,10 @@ stdenv.mkDerivation rec {
-     npm run build:peertube-cli
-     patchShebangs ~/apps/peertube-cli/dist/peertube.js
- 
-+    # Build PeerTube runner
-+    npm run build:peertube-runner
-+    patchShebangs ~/apps/peertube-runner/dist/peertube-runner.js
-+
-     # Clean up declaration files
-     find ~/dist/ \
-       ~/packages/core-utils/dist/ \
-@@ -143,6 +156,10 @@ stdenv.mkDerivation rec {
-     mv ~/apps/peertube-cli/{dist,node_modules,package.json,yarn.lock} $cli
-     ln -s $cli/dist/peertube.js $cli/bin/peertube-cli
- 
-+    mkdir -p $runner/bin
-+    mv ~/apps/peertube-runner/{dist,node_modules,package.json,yarn.lock} $runner
-+    ln -s $runner/dist/peertube-runner.js $runner/bin/peertube-runner
-+
-     # Create static gzip and brotli files
-     find $out/client/dist -type f -regextype posix-extended -iregex '.*\.(css|eot|html|js|json|svg|webmanifest|xlf)' | while read file; do
-       gzip -9 -n -c $file > $file.gz
+     client.shutdown()
+     server.shutdown()

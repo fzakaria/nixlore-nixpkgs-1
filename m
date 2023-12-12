@@ -1,37 +1,31 @@
 From: "Isidor Zeuner" <nix@quidecco.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] haskellPackages.PortMidi: fix ALSA plugins load path
-Date: Tue, 12 Dec 2023 12:17:01 +0000
-Message-ID: <273757.patch.540505500c09@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] haskellPackages: leave package default process environment variables overridable
+Date: Tue, 12 Dec 2023 12:17:02 +0000
+Message-ID: <273757.patch.e03c0ecf1757@nixpkgs.nixlore.dev>
 In-Reply-To: <273757@nixpkgs.nixlore.dev>
 References: <273757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273757/commits/540505500c0935506df0b9ec71734a6aabf655be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273757/commits/e03c0ecf1757d188404b84026eab220bb5a713dc
 X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/haskell-modules/with-packages-wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 833d85d2ddd3..b6328c14f109 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -321,6 +321,14 @@ self: super: {
-   # https://github.com/FPtje/GLuaFixer/issues/165
-   glualint = dontCheck super.glualint;
- 
-+  # PortMidi needs an environment variable to have ALSA find its plugins:
-+  # https://github.com/NixOS/nixpkgs/issues/6860
-+  PortMidi = overrideCabal (drv: {
-+    processEnvVars = [
-+      { key = "ALSA_PLUGIN_DIR"; value = "${pkgs.alsa-plugins}/lib/alsa-lib"; }
-+    ];
-+  }) super.PortMidi;
-+
-   # The Hackage tarball is purposefully broken, because it's not intended to be, like, useful.
-   # https://git-annex.branchable.com/bugs/bash_completion_file_is_missing_in_the_6.20160527_tarball_on_hackage/
-   git-annex = overrideCabal (drv: {
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+index ceaef3b4c91b..481c35dfeb97 100644
+--- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
++++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+@@ -109,7 +109,7 @@ symlinkJoin {
+             ''--set NODE_PATH "${ghc.socket-io}/lib/node_modules"''
+           } \
+           ${lib.concatMapStringsSep " "
+-            (entry: ''--set "${entry.key}" "${entry.value}"'')
++            (entry: ''--set-default "${entry.key}" "${entry.value}"'')
+             shellEnv
+           } \
+           ${lib.optionalString useLLVM ''--prefix "PATH" ":" "${llvm}"''}

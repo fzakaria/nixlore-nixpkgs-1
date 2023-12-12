@@ -1,19 +1,20 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gum: 0.12.0 -> 0.13.0
-Date: Tue, 12 Dec 2023 20:07:25 +0000
-Message-ID: <273820.r1778351849@nixpkgs.nixlore.dev>
-In-Reply-To: <273820@nixpkgs.nixlore.dev>
-References: <273820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] remmina: Add `meta.mainProgram`
+Date: Tue, 12 Dec 2023 20:15:07 +0000
+Message-ID: <273822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273820#pullrequestreview-1778351849
-X-GitHub-Login: maaslalani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273822
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #273804.
 
-Thank you so much @MikaelFangel! ❤️
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: maaslalani <maaslalani@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273822
+base-commit: 5108e579cbdc7f6603240e31e329cdca77719b8d

@@ -1,15 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] Merge pull request #280256 from K900/xwayland-libei
-Date: Tue, 12 Dec 2023 15:42:58 +0000
-Message-ID: <273777.patch.c72f6b28babb@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] mesa: 23.3.2 -> 23.3.3
+Date: Tue, 12 Dec 2023 15:42:59 +0000
+Message-ID: <273777.patch.e3613515f13e@nixpkgs.nixlore.dev>
 In-Reply-To: <273777@nixpkgs.nixlore.dev>
 References: <273777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273777/commits/c72f6b28babb8c5521b8c5affd8fab9ac511656f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273777/commits/e3613515f13e680a7258c792b1bdb3ee9d6a5b30
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c72f6b28babb8c5521b8c5affd8fab9ac511656f is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 28656a5b78a6..cb9d19c30c84 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -85,8 +85,8 @@
+ */
+ 
+ let
+-  version = "23.3.2";
+-  hash = "sha256-PPy4H6FvicVqvjhV0mN9OW7k4DhJtlkACmuOX1fmmtw=";
++  version = "23.3.3";
++  hash = "sha256-UYMHwAV/o87otY33i+Qx1N9ar6ftxg0JJ4stegqA87Q=";
+ 
+   # Release calendar: https://www.mesa3d.org/release-calendar.html
+   # Release frequency: https://www.mesa3d.org/releasing.html#schedule

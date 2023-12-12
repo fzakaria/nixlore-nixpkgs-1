@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: `gruvbox-plus-icon-pack`
-Date: Tue, 12 Dec 2023 15:09:31 +0000
-Message-ID: <266170.closed.1702393771@nixpkgs.nixlore.dev>
-In-Reply-To: <266170@nixpkgs.nixlore.dev>
-References: <266170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-session: init at 0-unstable-2024-01-17
+Date: Tue, 12 Dec 2023 18:27:57 +0000
+Message-ID: <266339.c1852585939@nixpkgs.nixlore.dev>
+In-Reply-To: <266339@nixpkgs.nixlore.dev>
+References: <266339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266170
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266339#issuecomment-1852585939
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks @Nyabinary

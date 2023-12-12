@@ -1,15 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway*: move to pkgs/by-name && swayfx: wrap like sway
-Date: Tue, 12 Dec 2023 16:57:22 +0000
-Message-ID: <273762.c1852436831@nixpkgs.nixlore.dev>
-In-Reply-To: <273762@nixpkgs.nixlore.dev>
-References: <273762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] b2sum: Fix build on darwin
+Date: Tue, 12 Dec 2023 17:00:41 +0000
+Message-ID: <273767.c1852442300@nixpkgs.nixlore.dev>
+In-Reply-To: <273767@nixpkgs.nixlore.dev>
+References: <273767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273762#issuecomment-1852436831
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273767#issuecomment-1852442300
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested the minimally changed `sway` and the now wrapped `swayfx` with the NixOS module `packages.sway` in vm. Everything works.
+@ofborg eval

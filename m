@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Enter C++ mode when -lc++ is passed
-Date: Tue, 12 Dec 2023 05:02:13 +0000
-Message-ID: <269694.c1851305368@nixpkgs.nixlore.dev>
-In-Reply-To: <269694@nixpkgs.nixlore.dev>
-References: <269694@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking Issue] bcachefs in NixOS
+Date: Tue, 12 Dec 2023 09:08:15 +0000
+Message-ID: <269580.c1851581932@nixpkgs.nixlore.dev>
+In-Reply-To: <269580@nixpkgs.nixlore.dev>
+References: <269580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269694#issuecomment-1851305368
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269580#issuecomment-1851581932
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nix-macos-monthly/12330/49
+``linux_testing_bcachefs`` is broken on ``release-23.11`` and ``master`` with no clear way to fix either.
+Unless we find a way to fix the kernel on ``release-23.11``, we honestly may want to backport #268394.

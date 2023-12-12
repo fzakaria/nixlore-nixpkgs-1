@@ -1,39 +1,50 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "ngkz" <ngkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbig2dec: Fix cross-compilation
-Date: Tue, 12 Dec 2023 12:32:04 +0000
-Message-ID: <273610.c1851948125@nixpkgs.nixlore.dev>
-In-Reply-To: <273610@nixpkgs.nixlore.dev>
-References: <273610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/update-users-groups: fix uid/gid instability
+Date: Tue, 12 Dec 2023 12:34:23 +0000
+Message-ID: <273758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273610#issuecomment-1851948125
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273758
+X-GitHub-Login: ngkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mindavi I affraid, that following logic could break, because grep some stuff in $configureScript
+## Description of changes
+nixos/update-users-groups: don't mark previously used ids as used during uid/gid iteration
 
-```sh
-    if [[ -f "$configureScript" ]]; then
-        # Add --disable-dependency-tracking to speed up some builds.
-        if [ -z "${dontAddDisableDepTrack:-}" ]; then
-            if grep -q dependency-tracking "$configureScript"; then
-                prependToVar configureFlags --disable-dependency-tracking
-            fi
-        fi
+[this line](https://github.com/NixOS/nixpkgs/blob/205b56cffc54f7e9626595429bd407902fc7b04a/nixos/modules/config/update-users-groups.pl#L64) breaks uid/gid allocation and causes uid/gid instability when `/var/lib/(uid|gid)-map` exist but `/etc/(passwd|group)` don't exist.
 
-        # By default, disable static builds.
-        if [ -z "${dontDisableStatic:-}" ]; then
-            if grep -q enable-static "$configureScript"; then
-                prependToVar configureFlags --disable-static
-            fi
-        fi
+## Things done
 
-        if [ -z "${dontPatchShebangsInConfigure:-}" ]; then
-            patchShebangs --build "$configureScript"
-        fi
-    fi
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-But I can change, to $configureScript if you like
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273758
+base-commit: 55ca7939944136731b34316a4c6fc2d4a11da122

@@ -1,27 +1,26 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QGIS PyQGIS bug/crash regression
-Date: Tue, 12 Dec 2023 18:23:28 +0000
-Message-ID: <273561.c1852579607@nixpkgs.nixlore.dev>
-In-Reply-To: <273561@nixpkgs.nixlore.dev>
-References: <273561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: 3.20.0 -> 3.22.0
+Date: Tue, 12 Dec 2023 18:42:27 +0000
+Message-ID: <273660.r1778219909@nixpkgs.nixlore.dev>
+In-Reply-To: <273660@nixpkgs.nixlore.dev>
+References: <273660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273561#issuecomment-1852579607
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273660#pullrequestreview-1778219909
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at failed tests from #267919 , many of them fail on `not enough arguments`.
+Approved.
 
-Like this one 
-```
-ERROR: testSimpleLineWithOffset (__main__.TestQgsFillSymbolLayers.testSimpleLineWithOffset)
-test that rendering a polygon with simple line symbol with offset results in closed line
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/imincik/Projects/geonix/code/dev/source/tests/src/python/test_qgsfillsymbollayers.py", line 59, in testSimpleLineWithOffset
-    symbol = QgsFillSymbol()
-             ^^^^^^^^^^^^^^^
-TypeError: QgsFillSymbol(): not enough arguments
-```
+Result of `nixpkgs-review pr 273660` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- git-machete
+- git-machete.dist
+
+Use the `discover` command of the binary output on nixpkgs repo. works fine.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

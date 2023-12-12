@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] lxgw-wenkai: 1.311 -> 1.312
-Date: Tue, 12 Dec 2023 01:51:11 +0000
-Message-ID: <273414.merged.1702345871@nixpkgs.nixlore.dev>
-In-Reply-To: <273414@nixpkgs.nixlore.dev>
-References: <273414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildFHSEnv, steam: various fixes
+Date: Tue, 12 Dec 2023 02:07:06 +0000
+Message-ID: <273068.rc1423321446@nixpkgs.nixlore.dev>
+In-Reply-To: <273068.rc1422900088@nixpkgs.nixlore.dev>
+References: <273068@nixpkgs.nixlore.dev> <273068.rc1422900088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273414
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273068#discussion_r1423321446
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as e204c68b73598826b97c8d7863e8e4e8203d52b7.
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+> @@ -152,8 +152,8 @@ let
+>        fi
+>        if [[ -L $i ]]; then
+>          symlinks+=(--symlink "$(${coreutils}/bin/readlink "$i")" "$i")
+> -      else
+> -        ro_mounts+=(--ro-bind-try "$i" "$i")
+> +      elif [[ -e $i ]]; then
+> +        symlinks+=(--symlink "/.host-etc/''${i#/etc/}" "$i")
+
+Fair enough.

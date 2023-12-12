@@ -1,24 +1,27 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildFHSEnv, steam: various fixes
-Date: Tue, 12 Dec 2023 09:05:07 +0000
-Message-ID: <273068.rc1423679776@nixpkgs.nixlore.dev>
-In-Reply-To: <273068.rc1423612792@nixpkgs.nixlore.dev>
-References: <273068@nixpkgs.nixlore.dev> <273068.rc1423612792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zef: 0.21.0 -> 0.21.1
+Date: Tue, 12 Dec 2023 09:08:49 +0000
+Message-ID: <273322.c1851582788@nixpkgs.nixlore.dev>
+In-Reply-To: <273322@nixpkgs.nixlore.dev>
+References: <273322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273068#discussion_r1423679776
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273322#issuecomment-1851582788
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-> @@ -279,7 +285,16 @@ in buildFHSEnv rec {
->      exec steam ${extraArgs} "$@"
->    '';
->  
-> -  inherit extraBwrapArgs;
-> +  # steamwebhelper deletes unrelated electron programs' singleton cookies from /tmp on startup
-> +  privateTmp = true;
+Hi @stigtsp,
 
-It is already in the commit message, which can be seen through git blame, but if you really want me to put it in the comment, too, I can.
+Don't worry about these changes, they are for the greater good of the package and just like you said, this is unlikely to break the package which has been tested manually before committing those changes.
+
+Basically:
+
+1. I switched the derivation to using the `finalAttrs` pattern and remove the `rec` keyword.
+2. I replace `makeWrapper` with the equivalent `makeBinaryWrapper` which offers a better compatibility on Darwin platforms
+3. I added the missing phases hooks
+4. Switched from `sha256` to `hash` attribute
+5. Removed the `with lib;`
+
+If you prefer me to revert those changes (all at once), just let me know and I'll push the PR to revert them.

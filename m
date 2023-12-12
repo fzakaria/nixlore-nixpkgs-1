@@ -1,52 +1,101 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <claudio.bley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bazel_6: Fix empty bzlmod lock file
-Date: Tue, 12 Dec 2023 15:19:34 +0000
-Message-ID: <273774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bazel_6: Fix bootstrapping bazel with bzlmod lock file support
+Date: Tue, 12 Dec 2023 15:19:35 +0000
+Message-ID: <273774.patch.b75fc95cbcf1@nixpkgs.nixlore.dev>
+In-Reply-To: <273774@nixpkgs.nixlore.dev>
+References: <273774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273774/commits/b75fc95cbcf14aaa3ea2359b15383dab91cc7862
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This works around an issue with bootstrapping bazel from scratch, see
 https://github.com/bazelbuild/bazel/issues/20501
 
 Fixes #273500
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../bazel/bazel_6/bootstrap.patch             | 35 +++++++++++++++++++
+ .../build-managers/bazel/bazel_6/default.nix  | 11 ++++++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/bazel/bazel_6/bootstrap.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273774
-base-commit: b736a8a80116dc7c03ba7b3e481ade72a488e894
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_6/bootstrap.patch b/pkgs/development/tools/build-managers/bazel/bazel_6/bootstrap.patch
+new file mode 100644
+index 000000000000..1a92e6575926
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/bazel/bazel_6/bootstrap.patch
+@@ -0,0 +1,35 @@
++diff --git a/src/java_tools/buildjar/java/com/google/devtools/build/buildjar/BUILD b/src/java_tools/buildjar/java/com/google/devtools/build/buildjar/BUILD
++index 4ec5588541..18dbec994c 100644
++--- a/src/java_tools/buildjar/java/com/google/devtools/build/buildjar/BUILD
+++++ b/src/java_tools/buildjar/java/com/google/devtools/build/buildjar/BUILD
++@@ -1,5 +1,5 @@
++-load("@rules_java//java:defs.bzl", "java_binary", "java_library")
++ load("//tools/build_rules:java_rules_skylark.bzl", "bootstrap_java_binary", "bootstrap_java_library")
+++load("@rules_java//java:defs.bzl", "java_binary", "java_library")
++ 
++ # Description:
++ #   The Java library builders, which are used by Bazel to compile Java
++@@ -170,7 +170,6 @@ bootstrap_java_library(
++     name = "starlark-deps",
++     srcs = ["//:bootstrap-derived-java-srcs"],
++     jars = [
++-        "//third_party:auto_value-jars",
++         "//:bootstrap-derived-java-jars",
++         "//third_party:bootstrap_guava_and_error_prone-jars",
++         "//third_party:jsr305-jars",
++@@ -178,6 +177,7 @@ bootstrap_java_library(
++         "//third_party/grpc-java:bootstrap-grpc-jars",
++         "//third_party:tomcat_annotations_api-jars",
++     ],
+++    neverlink_jars = ["//third_party:auto_value-jars"],
++     tags = ["manual"],
++ )
++ 
++@@ -209,6 +209,7 @@ bootstrap_java_binary(
++         "javac/WerrorCustomOption.java",
++     ],
++     main_class = "com.google.devtools.build.buildjar.VanillaJavaBuilder",
+++    neverlink_jars = ["//third_party:auto_value-jars"],
++     tags = ["manual"],
++     deps = [
++         ":starlark-deps",
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
+index a32c2fc536b6..6e11eb0589d5 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
+@@ -199,6 +199,9 @@ stdenv.mkDerivation rec {
+   inherit src;
+   inherit sourceRoot;
+   patches = [
++    # fixes bootstrapping issue https://github.com/bazelbuild/bazel/issues/20501
++    ./bootstrap.patch
++
+     # upb definition inside bazel sets its own copts that take precedence
+     # over flags we set externally, so need to patch them at the source
+     ./upb-clang16.patch
+@@ -593,6 +596,7 @@ stdenv.mkDerivation rec {
+     # executable name, version checks should work fine
+     export EMBED_LABEL="${version}- (@non-git)"
+     ${bash}/bin/bash ./bazel_src/compile.sh
++
+     ./bazel_src/scripts/generate_bash_completion.sh \
+         --bazel=./bazel_src/output/bazel \
+         --output=./bazel_src/output/bazel-complete.bash \
+@@ -686,6 +690,13 @@ stdenv.mkDerivation rec {
+     # second call succeeds because it defers to $out/bin/bazel-{version}-{os_arch}
+     hello_test
+ 
++    ## Test that the GSON serialisation files are present
++    gson_classes=$(unzip -l $($out/bin/bazel info install_base)/A-server.jar | grep -F -c GsonTypeAdapter.class)
++    if [ "$gson_classes" -lt 10 ]; then
++      echo "Missing GsonTypeAdapter classes in A-server.jar. Lockfile generation will not work"
++      exit 1
++    fi
++
+     runHook postInstall
+   '';
+ 

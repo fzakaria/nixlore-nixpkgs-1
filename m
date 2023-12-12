@@ -1,53 +1,49 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ntninja" <ntninja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-python.nix: allow evaluation with openssl_1_1
-Date: Tue, 12 Dec 2023 03:15:21 +0000
-Message-ID: <273702.patch.18523dedab77@nixpkgs.nixlore.dev>
-In-Reply-To: <273702@nixpkgs.nixlore.dev>
-References: <273702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.django-otp: 1.1.3 -> 1.3.0
+Date: Tue, 12 Dec 2023 03:21:04 +0000
+Message-ID: <273703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273702/commits/18523dedab7742c80abf1cef31c49f8f2884625a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273703
+X-GitHub-Login: ntninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Home Assistant is a big part of nixpkgs python ecosystem and how I
-started participating in python maintenance.
+## Description of changes
+Changelog: https://github.com/django-otp/django-otp/blob/v1.3.0/CHANGES.rst
 
-Recently it started including `openssl_1_1` in its transitive dependency
-closure, which resulted in its exclusion from python-updates.
+Note that this package is now using hatch/hatchling for packaging when the previous version used setuptools.
 
-This is detrimental to the health of the `home-assistant` ecosystem,
-since it would not be built and tested anymore.
+## Things done
 
-Permitting `openssl_1_1` for python-updates, as was done for
-`release.nix`, will allow me to get in contact with the upstream, to
-hopefully arrive at a favorable outcome.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/release-python.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/release-python.nix b/pkgs/top-level/release-python.nix
-index 33080d5620f0..d1baf51745c7 100644
---- a/pkgs/top-level/release-python.nix
-+++ b/pkgs/top-level/release-python.nix
-@@ -9,7 +9,17 @@
-     "x86_64-linux"
-   ]
- , # Attributes passed to nixpkgs. Don't build packages marked as unfree.
--  nixpkgsArgs ? { config = { allowUnfree = false; inHydra = true; }; }
-+  nixpkgsArgs ? { config = {
-+    allowUnfree = false;
-+    allowInsecure = false;
-+    inHydra = true;
-+    permittedInsecurePackages = [
-+      # Keep evaluating home-assistant, which is transitively affected
-+      # by home-assistant-chip-core consuming OpenSSL 1.1. Affects roughly
-+      # 800 jobs.
-+      "openssl-1.1.1w"
-+    ];
-+  }; }
- }:
- 
- with import ./release-lib.nix {inherit supportedSystems nixpkgsArgs; };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273703
+base-commit: 8eee3fad66915e64d6fb1a0f643ab21768ef4f2e

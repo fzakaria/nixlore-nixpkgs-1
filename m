@@ -1,131 +1,218 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] llvmPackages_*: update name for LLVMgold patch for clang >= 11
-Date: Tue, 12 Dec 2023 16:45:06 +0000
-Message-ID: <273788.patch.6db6c6df7b29@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] llvmPackages_{16,17,git}: reenable LLVMgold plugin
+Date: Tue, 12 Dec 2023 16:45:07 +0000
+Message-ID: <273788.patch.3e8355df84c7@nixpkgs.nixlore.dev>
 In-Reply-To: <273788@nixpkgs.nixlore.dev>
 References: <273788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273788/commits/6db6c6df7b29062f980150435cf357efee22d13b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273788/commits/3e8355df84c7352c908bfbe3ac0231c9d6ea24a2
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It no longer applies to clang >= 16, let's make the name correspond to
-the versions it applies to.
----
- .../development/compilers/llvm/11/clang/default.nix |  2 +-
- .../development/compilers/llvm/12/clang/default.nix |  2 +-
- .../development/compilers/llvm/13/clang/default.nix |  2 +-
- .../development/compilers/llvm/14/clang/default.nix |  2 +-
- .../development/compilers/llvm/15/clang/default.nix |  2 +-
- .../compilers/llvm/clang-11-12-LLVMgold-path.patch  | 13 -------------
- .../compilers/llvm/clang-11-15-LLVMgold-path.patch  | 13 +++++++++++++
- 7 files changed, 18 insertions(+), 18 deletions(-)
- delete mode 100644 pkgs/development/compilers/llvm/clang-11-12-LLVMgold-path.patch
- create mode 100644 pkgs/development/compilers/llvm/clang-11-15-LLVMgold-path.patch
+See https://github.com/nixos/nixpkgs/issues/123361 for context regarding
+the clang patch.
 
-diff --git a/pkgs/development/compilers/llvm/11/clang/default.nix b/pkgs/development/compilers/llvm/11/clang/default.nix
-index a4fe7199e080..0e61930f1c0e 100644
---- a/pkgs/development/compilers/llvm/11/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/11/clang/default.nix
-@@ -50,7 +50,7 @@ let
+Seems like the https://github.com/llvm/llvm-project/issues/61350 crash
+no longer occurs in the test suite and we can reenable the gold plugin
+by default.
+---
+ .../compilers/llvm/16/clang/default.nix            | 11 +++++------
+ .../development/compilers/llvm/16/llvm/default.nix |  3 ++-
+ .../compilers/llvm/17/clang/default.nix            | 11 +++++------
+ .../development/compilers/llvm/17/llvm/default.nix | 10 +++++-----
+ .../llvm/clang-at-least-16-LLVMgold-path.patch     | 14 ++++++++++++++
+ .../compilers/llvm/git/clang/default.nix           | 11 +++++------
+ .../compilers/llvm/git/llvm/default.nix            |  9 ++++-----
+ 7 files changed, 40 insertions(+), 29 deletions(-)
+ create mode 100644 pkgs/development/compilers/llvm/clang-at-least-16-LLVMgold-path.patch
+
+diff --git a/pkgs/development/compilers/llvm/16/clang/default.nix b/pkgs/development/compilers/llvm/16/clang/default.nix
+index b801bdda5292..5f28e810f603 100644
+--- a/pkgs/development/compilers/llvm/16/clang/default.nix
++++ b/pkgs/development/compilers/llvm/16/clang/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, llvm_meta
+ , monorepoSrc, runCommand
+-, cmake, ninja, libxml2, libllvm, version, python3
++, substituteAll, cmake, ninja, libxml2, libllvm, version, python3
+ , buildLlvmTools
+ , fixDarwinDylibNames
+ , enableManpages ? false
+@@ -51,11 +51,10 @@ let
        # https://reviews.llvm.org/D51899
        ./gnu-install-dirs.patch
-       (substituteAll {
--        src = ../../clang-11-12-LLVMgold-path.patch;
-+        src = ../../clang-11-15-LLVMgold-path.patch;
-         libllvmLibdir = "${libllvm.lib}/lib";
-       })
+       ../../common/clang/add-nostdlibinc-flag.patch
+-      # FIMXE: do we need this patch?
+-      # (substituteAll {
+-      #   src = ../../clang-11-12-LLVMgold-path.patch;
+-      #  libllvmLibdir = "${libllvm.lib}/lib";
+-      # })
++      (substituteAll {
++        src = ../../clang-at-least-16-LLVMgold-path.patch;
++       libllvmLibdir = "${libllvm.lib}/lib";
++      })
      ];
-diff --git a/pkgs/development/compilers/llvm/12/clang/default.nix b/pkgs/development/compilers/llvm/12/clang/default.nix
-index 7ecd4efc0837..c46776d38ac3 100644
---- a/pkgs/development/compilers/llvm/12/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/12/clang/default.nix
-@@ -47,7 +47,7 @@ let
+ 
+     postPatch = ''
+diff --git a/pkgs/development/compilers/llvm/16/llvm/default.nix b/pkgs/development/compilers/llvm/16/llvm/default.nix
+index 9994076bbdab..a6faf9fd635d 100644
+--- a/pkgs/development/compilers/llvm/16/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/16/llvm/default.nix
+@@ -325,7 +325,8 @@ in
+     "-DSPHINX_OUTPUT_MAN=ON"
+     "-DSPHINX_OUTPUT_HTML=OFF"
+     "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
+-  ] ++ optionals (false) [
++  ] ++ optionals enableGoldPlugin [
++    # For LLVMgold plugin
+     "-DLLVM_BINUTILS_INCDIR=${libbfd.dev}/include"
+   ] ++ optionals isDarwin [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+diff --git a/pkgs/development/compilers/llvm/17/clang/default.nix b/pkgs/development/compilers/llvm/17/clang/default.nix
+index a576c07d3661..3184437830a2 100644
+--- a/pkgs/development/compilers/llvm/17/clang/default.nix
++++ b/pkgs/development/compilers/llvm/17/clang/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, llvm_meta
+ , monorepoSrc, runCommand
+-, cmake, ninja, libxml2, libllvm, version, python3
++, substituteAll, cmake, ninja, libxml2, libllvm, version, python3
+ , buildLlvmTools
+ , fixDarwinDylibNames
+ , enableManpages ? false
+@@ -52,11 +52,10 @@ let
        # https://reviews.llvm.org/D51899
        ./gnu-install-dirs.patch
-       (substituteAll {
--        src = ../../clang-11-12-LLVMgold-path.patch;
-+        src = ../../clang-11-15-LLVMgold-path.patch;
-         libllvmLibdir = "${libllvm.lib}/lib";
-       })
-     ];
-diff --git a/pkgs/development/compilers/llvm/13/clang/default.nix b/pkgs/development/compilers/llvm/13/clang/default.nix
-index a070e64c7ddd..6604ae0efc3f 100644
---- a/pkgs/development/compilers/llvm/13/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/13/clang/default.nix
-@@ -43,7 +43,7 @@ let
-       ./revert-malloc-alignment-assumption.patch
        ../../common/clang/add-nostdlibinc-flag.patch
-       (substituteAll {
--        src = ../../clang-11-12-LLVMgold-path.patch;
-+        src = ../../clang-11-15-LLVMgold-path.patch;
-         libllvmLibdir = "${libllvm.lib}/lib";
-       })
+-      # FIMXE: do we need this patch?
+-      # (substituteAll {
+-      #   src = ../../clang-11-12-LLVMgold-path.patch;
+-      #  libllvmLibdir = "${libllvm.lib}/lib";
+-      # })
++      (substituteAll {
++        src = ../../clang-at-least-16-LLVMgold-path.patch;
++       libllvmLibdir = "${libllvm.lib}/lib";
++      })
      ];
-diff --git a/pkgs/development/compilers/llvm/14/clang/default.nix b/pkgs/development/compilers/llvm/14/clang/default.nix
-index 976ff7580ac3..9f0da7a9f46c 100644
---- a/pkgs/development/compilers/llvm/14/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/14/clang/default.nix
-@@ -46,7 +46,7 @@ let
-       ./gnu-install-dirs.patch
-       ../../common/clang/add-nostdlibinc-flag.patch
-       (substituteAll {
--        src = ../../clang-11-12-LLVMgold-path.patch;
-+        src = ../../clang-11-15-LLVMgold-path.patch;
-         libllvmLibdir = "${libllvm.lib}/lib";
-       })
-     ];
-diff --git a/pkgs/development/compilers/llvm/15/clang/default.nix b/pkgs/development/compilers/llvm/15/clang/default.nix
-index 894db1a4975f..c49d6368cb97 100644
---- a/pkgs/development/compilers/llvm/15/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/15/clang/default.nix
-@@ -52,7 +52,7 @@ let
-       ./gnu-install-dirs.patch
-       ../../common/clang/add-nostdlibinc-flag.patch
-       (substituteAll {
--        src = ../../clang-11-12-LLVMgold-path.patch;
-+        src = ../../clang-11-15-LLVMgold-path.patch;
-         libllvmLibdir = "${libllvm.lib}/lib";
-       })
-     ];
-diff --git a/pkgs/development/compilers/llvm/clang-11-12-LLVMgold-path.patch b/pkgs/development/compilers/llvm/clang-11-12-LLVMgold-path.patch
-deleted file mode 100644
-index 8f8991976f33..000000000000
---- a/pkgs/development/compilers/llvm/clang-11-12-LLVMgold-path.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/lib/Driver/ToolChains/CommonArgs.cpp b/lib/Driver/ToolChains/CommonArgs.cpp
--index 6b6e276b8ce7..7896542a1202 100644
----- a/lib/Driver/ToolChains/CommonArgs.cpp
--+++ b/lib/Driver/ToolChains/CommonArgs.cpp
--@@ -409,7 +409,7 @@ void tools::addLTOOptions(const ToolChain &ToolChain, const ArgList &Args,
-- 
--     SmallString<1024> Plugin;
--     llvm::sys::path::native(
---        Twine(D.Dir) + "/../lib" CLANG_LIBDIR_SUFFIX "/LLVMgold" + Suffix,
--+        Twine("@libllvmLibdir@" "/LLVMgold") + Suffix,
--         Plugin);
--     CmdArgs.push_back(Args.MakeArgString(Plugin));
--   }
-diff --git a/pkgs/development/compilers/llvm/clang-11-15-LLVMgold-path.patch b/pkgs/development/compilers/llvm/clang-11-15-LLVMgold-path.patch
+ 
+     postPatch = ''
+diff --git a/pkgs/development/compilers/llvm/17/llvm/default.nix b/pkgs/development/compilers/llvm/17/llvm/default.nix
+index 3d05837d45da..b38fef333135 100644
+--- a/pkgs/development/compilers/llvm/17/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/17/llvm/default.nix
+@@ -8,8 +8,7 @@
+ , python3
+ , python3Packages
+ , libffi
+-# TODO: Gold plugin on LLVM16 has a severe memory corruption bug: https://github.com/llvm/llvm-project/issues/61350.
+-, enableGoldPlugin ? false
++, enableGoldPlugin ? true
+ , libbfd
+ , libpfm
+ , libxml2
+@@ -66,8 +65,8 @@ let
+   else python3;
+ 
+ in
+-  assert (lib.assertMsg (!enableGoldPlugin) "Gold plugin cannot be enabled on LLVM16 due to a upstream issue: https://github.com/llvm/llvm-project/issues/61350");
+-  stdenv.mkDerivation (rec {
++
++stdenv.mkDerivation (rec {
+   pname = "llvm";
+   inherit version;
+ 
+@@ -325,7 +324,8 @@ in
+     "-DSPHINX_OUTPUT_MAN=ON"
+     "-DSPHINX_OUTPUT_HTML=OFF"
+     "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
+-  ] ++ optionals (false) [
++  ] ++ optionals enableGoldPlugin [
++    # For LLVMgold plugin
+     "-DLLVM_BINUTILS_INCDIR=${libbfd.dev}/include"
+   ] ++ optionals isDarwin [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+diff --git a/pkgs/development/compilers/llvm/clang-at-least-16-LLVMgold-path.patch b/pkgs/development/compilers/llvm/clang-at-least-16-LLVMgold-path.patch
 new file mode 100644
-index 000000000000..8f8991976f33
+index 000000000000..74cdbacc8a71
 --- /dev/null
-+++ b/pkgs/development/compilers/llvm/clang-11-15-LLVMgold-path.patch
-@@ -0,0 +1,13 @@
++++ b/pkgs/development/compilers/llvm/clang-at-least-16-LLVMgold-path.patch
+@@ -0,0 +1,14 @@
 +diff --git a/lib/Driver/ToolChains/CommonArgs.cpp b/lib/Driver/ToolChains/CommonArgs.cpp
-+index 6b6e276b8ce7..7896542a1202 100644
++index 34640b3c450d..93c4a4f4ec5c 100644
 +--- a/lib/Driver/ToolChains/CommonArgs.cpp
 ++++ b/lib/Driver/ToolChains/CommonArgs.cpp
-+@@ -409,7 +409,7 @@ void tools::addLTOOptions(const ToolChain &ToolChain, const ArgList &Args,
++@@ -589,8 +589,7 @@ void tools::addLTOOptions(const ToolChain &ToolChain, const ArgList &Args,
++ #endif
 + 
 +     SmallString<1024> Plugin;
-+     llvm::sys::path::native(
-+-        Twine(D.Dir) + "/../lib" CLANG_LIBDIR_SUFFIX "/LLVMgold" + Suffix,
-++        Twine("@libllvmLibdir@" "/LLVMgold") + Suffix,
-+         Plugin);
-+     CmdArgs.push_back(Args.MakeArgString(Plugin));
-+   }
++-    llvm::sys::path::native(Twine(D.Dir) +
++-                                "/../" CLANG_INSTALL_LIBDIR_BASENAME +
+++    llvm::sys::path::native(Twine("@libllvmLibdir@") +
++                                 PluginName + Suffix,
++                             Plugin);
++     CmdArgs.push_back(Args.MakeArgString(Twine(PluginPrefix) + Plugin));
+diff --git a/pkgs/development/compilers/llvm/git/clang/default.nix b/pkgs/development/compilers/llvm/git/clang/default.nix
+index b193ebba3d6d..d8fe08569f3f 100644
+--- a/pkgs/development/compilers/llvm/git/clang/default.nix
++++ b/pkgs/development/compilers/llvm/git/clang/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, llvm_meta
+ , monorepoSrc, runCommand
+-, cmake, ninja, libxml2, libllvm, version, python3
++, substituteAll, cmake, ninja, libxml2, libllvm, version, python3
+ , buildLlvmTools
+ , fixDarwinDylibNames
+ , enableManpages ? false
+@@ -52,11 +52,10 @@ let
+       # https://reviews.llvm.org/D51899
+       ./gnu-install-dirs.patch
+       ../../common/clang/add-nostdlibinc-flag.patch
+-      # FIMXE: do we need this patch?
+-      # (substituteAll {
+-      #   src = ../../clang-11-12-LLVMgold-path.patch;
+-      #  libllvmLibdir = "${libllvm.lib}/lib";
+-      # })
++      (substituteAll {
++        src = ../../clang-at-least-16-LLVMgold-path.patch;
++       libllvmLibdir = "${libllvm.lib}/lib";
++      })
+     ];
+ 
+     postPatch = ''
+diff --git a/pkgs/development/compilers/llvm/git/llvm/default.nix b/pkgs/development/compilers/llvm/git/llvm/default.nix
+index 3d05837d45da..36edfee8a091 100644
+--- a/pkgs/development/compilers/llvm/git/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/git/llvm/default.nix
+@@ -8,8 +8,7 @@
+ , python3
+ , python3Packages
+ , libffi
+-# TODO: Gold plugin on LLVM16 has a severe memory corruption bug: https://github.com/llvm/llvm-project/issues/61350.
+-, enableGoldPlugin ? false
++, enableGoldPlugin ? true
+ , libbfd
+ , libpfm
+ , libxml2
+@@ -66,8 +65,8 @@ let
+   else python3;
+ 
+ in
+-  assert (lib.assertMsg (!enableGoldPlugin) "Gold plugin cannot be enabled on LLVM16 due to a upstream issue: https://github.com/llvm/llvm-project/issues/61350");
+-  stdenv.mkDerivation (rec {
++
++stdenv.mkDerivation (rec {
+   pname = "llvm";
+   inherit version;
+ 
+@@ -325,7 +324,7 @@ in
+     "-DSPHINX_OUTPUT_MAN=ON"
+     "-DSPHINX_OUTPUT_HTML=OFF"
+     "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
+-  ] ++ optionals (false) [
++  ] ++ optionals enableGoldPlugin [
+     "-DLLVM_BINUTILS_INCDIR=${libbfd.dev}/include"
+   ] ++ optionals isDarwin [
+     "-DLLVM_ENABLE_LIBCXX=ON"

@@ -1,59 +1,49 @@
-From: "Lena" <126529524+acuteenvy@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nushellPlugins: update to nushell 0.88.0
-Date: Tue, 12 Dec 2023 19:25:31 +0000
-Message-ID: <273813.patch.171062b6a226@nixpkgs.nixlore.dev>
-In-Reply-To: <273813@nixpkgs.nixlore.dev>
-References: <273813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Offpunk 2.1
+Date: Tue, 12 Dec 2023 19:29:35 +0000
+Message-ID: <273814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273813/commits/171062b6a2266214e303b4171e517915ba7c5226
-X-GitHub-Login: acuteenvy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273814
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/plugins/formats.nix | 2 +-
- pkgs/shells/nushell/plugins/gstat.nix   | 2 +-
- pkgs/shells/nushell/plugins/query.nix   | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/shells/nushell/plugins/formats.nix b/pkgs/shells/nushell/plugins/formats.nix
-index 279edd1f6bca..3a9ebe9002fc 100644
---- a/pkgs/shells/nushell/plugins/formats.nix
-+++ b/pkgs/shells/nushell/plugins/formats.nix
-@@ -11,7 +11,7 @@
- rustPlatform.buildRustPackage rec {
-   pname = "nushell_plugin_formats";
-   inherit (nushell) version src;
--  cargoHash = "sha256-rryKNRCf8i/jlqN5O6+UDvV5tDNxcVxS+KewCaIlZVM=";
-+  cargoHash = "sha256-K1ZKz0635yWE16mPtJwlfwt2QrqnwsbDm1ot5nTr0RI=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = lib.optionals stdenv.isDarwin [ IOKit Foundation ];
-diff --git a/pkgs/shells/nushell/plugins/gstat.nix b/pkgs/shells/nushell/plugins/gstat.nix
-index 5e3a8186245f..e72f3b19f8a2 100644
---- a/pkgs/shells/nushell/plugins/gstat.nix
-+++ b/pkgs/shells/nushell/plugins/gstat.nix
-@@ -11,7 +11,7 @@
- rustPlatform.buildRustPackage rec {
-   pname = "nushell_plugin_gstat";
-   inherit (nushell) version src;
--  cargoHash = "sha256-9wUOKj6kMfXEFdYvVBqxme4MRkR6HORx+spTVT9t9VM=";
-+  cargoHash = "sha256-veQfK1eeVi15TCEiTZaaNAxUXc0LgjLgfP3WJ6rWtWQ=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
-diff --git a/pkgs/shells/nushell/plugins/query.nix b/pkgs/shells/nushell/plugins/query.nix
-index 0994182305c4..71679cf069ff 100644
---- a/pkgs/shells/nushell/plugins/query.nix
-+++ b/pkgs/shells/nushell/plugins/query.nix
-@@ -10,7 +10,7 @@
- rustPlatform.buildRustPackage {
-   pname = "nushell_plugin_query";
-   inherit (nushell) version src;
--  cargoHash = "sha256-HCGq0tvSNvWlZBD0Kn9H9qKFW+VgGON3z2ly3qaURSE=";
-+  cargoHash = "sha256-oS6FtCNWi5eL+uTlH5DiFrXvtwrE9GyXNL15cSFbBcU=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ IOKit CoreFoundation ];
-   cargoBuildFlags = [ "--package nu_plugin_query" ];
+https://git.sr.ht/~lioploum/offpunk/refs/v2.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273814
+base-commit: 0b157469b7afebfe31e008e532c48540c78082a9

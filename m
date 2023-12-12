@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feather: 2.5.2 -> 2.6.1; bc-ur: init at 0.3.0
-Date: Tue, 12 Dec 2023 23:36:46 +0000
-Message-ID: <273854.c1853024531@nixpkgs.nixlore.dev>
-In-Reply-To: <273854@nixpkgs.nixlore.dev>
-References: <273854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: prefix libPath with lib in manifest builder
+Date: Tue, 12 Dec 2023 23:37:01 +0000
+Message-ID: <273779.c1853025190@nixpkgs.nixlore.dev>
+In-Reply-To: <273779@nixpkgs.nixlore.dev>
+References: <273779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273854#issuecomment-1853024531
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273779#issuecomment-1853025190
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3088
+I guess we're good
+```bash
+❯ nix build -I nixpkgs=flake:github:ConnorBaker/nixpkgs/fix/cudaPackages-libPath-manifest-builder -f '<nixpkgs>' --arg config '{ allowUnfree = true; }' cudaPackages.cutensor
+❯ ls result/lib
+libcutensorMg.so  libcutensorMg.so.1  libcutensorMg.so.1.7.0  libcutensorMg_static.a  libcutensor.so  libcutensor.so.1  libcutensor.so.1.7.0  libcutensor_static.a
+```
+Btw I only now noticed that `pname = "libcutensor"` but the attribute is `"cutensor"`. Has it always been this way? 🤔

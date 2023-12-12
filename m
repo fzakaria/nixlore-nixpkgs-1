@@ -1,27 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] yq-go: 4.40.4 -> 4.40.5
-Date: Tue, 12 Dec 2023 13:15:06 +0000
-Message-ID: <273760.r1777444190@nixpkgs.nixlore.dev>
-In-Reply-To: <273760@nixpkgs.nixlore.dev>
-References: <273760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unbreak haskellPackages.rapid
+Date: Tue, 12 Dec 2023 13:23:41 +0000
+Message-ID: <273759.c1852027986@nixpkgs.nixlore.dev>
+In-Reply-To: <273759@nixpkgs.nixlore.dev>
+References: <273759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273760#pullrequestreview-1777444190
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273759#issuecomment-1852027986
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 273760` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- k3s
-- k3s_1_24
-- k3s_1_25
-- k3s_1_26
-- yq-go
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+Cherry-picked as https://github.com/NixOS/nixpkgs/pull/272097/commits/66ea46be076e4ea891d2c647b53701c12dae46ea.

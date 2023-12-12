@@ -1,21 +1,31 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] haskellPackages.selda: unbreak
-Date: Tue, 12 Dec 2023 12:08:32 +0000
-Message-ID: <273305.rc1423900614@nixpkgs.nixlore.dev>
-In-Reply-To: <273305.rc1423331344@nixpkgs.nixlore.dev>
-References: <273305@nixpkgs.nixlore.dev> <273305.rc1423331344@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_nixos/doc:_Add_chapter_=E2=80=9Cnecessary_syste?= =?utf-8?q?m_state=E2=80=9D?=
+Date: Tue, 12 Dec 2023 12:09:49 +0000
+Message-ID: <273384.c1851914680@nixpkgs.nixlore.dev>
+In-Reply-To: <273384@nixpkgs.nixlore.dev>
+References: <273384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273305#discussion_r1423900614
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273384#issuecomment-1851914680
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -265109,7 +265109,6 @@ self: {
->         description = "Multi-backend, high-level EDSL for interacting with SQL databases";
->         license = lib.licenses.mit;
->         hydraPlatforms = lib.platforms.none;
+You could document this by making each module declare its state locations, and then gather that up. Added benefit is that you can use it with an actual configuration, or even derive more configuration from it.
 
-Ah, I see, I had thought you had just done this by hand!
+If a module implementation were to look like the following, it would imply being able to determine both all locations statically (by ignoring `state.<name>.enable`), for docs, as well as determining the locations in use by your actual config.
+```
+  config = mkMerge [
+    (mkIf cfg.enable ...)
+    {
+      state."my-module" = {
+        locations = [
+          "/var/lib/my-module";
+        ];
+        enable = cfg.enable;
+      };
+      meta.maintainers = ...;
+    }
+  ];
+```

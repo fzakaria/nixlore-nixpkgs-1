@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] discord: 0.0.35 -> 0.0.37
-Date: Tue, 12 Dec 2023 13:53:21 +0000
-Message-ID: <273559.merged.1702389201@nixpkgs.nixlore.dev>
-In-Reply-To: <273559@nixpkgs.nixlore.dev>
-References: <273559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: fix cuda_compat missing a autoPatchElfIgnoreMissingDep
+Date: Tue, 12 Dec 2023 14:04:23 +0000
+Message-ID: <273748.r1777550762@nixpkgs.nixlore.dev>
+In-Reply-To: <273748@nixpkgs.nixlore.dev>
+References: <273748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273559
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273748#pullrequestreview-1777550762
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 808680393a8e9b714e7ade1b3971a328c338a31c.
+Approved.
+
+Excellent! Sorry I forgot it!
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>

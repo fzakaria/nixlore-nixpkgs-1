@@ -1,27 +1,15 @@
-From: "johannwagner" <johannwagner@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] irrd: 4.3.0.post1 -> 4.4.2
-Date: Tue, 12 Dec 2023 12:58:25 +0000
-Message-ID: <271179.rc1423955587@nixpkgs.nixlore.dev>
-In-Reply-To: <271179.rc1423917615@nixpkgs.nixlore.dev>
-References: <271179@nixpkgs.nixlore.dev> <271179.rc1423917615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: make redirect status code configurable
+Date: Tue, 12 Dec 2023 13:05:33 +0000
+Message-ID: <271506.merged.1702386333@nixpkgs.nixlore.dev>
+In-Reply-To: <271506@nixpkgs.nixlore.dev>
+References: <271506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271179#discussion_r1423955587
-X-GitHub-Login: johannwagner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271506
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/irrd/default.nix b/pkgs/servers/misc/irrd/default.nix
-> @@ -134,10 +139,16 @@ py.pkgs.buildPythonPackage rec {
-> [...]
->  
-> +    export SMTPD_HOST=127.0.0.1
->      export IRRD_DATABASE_URL="postgres:///$PGDATABASE"
->      export IRRD_REDIS_URL="redis://localhost/1"
->    '';
->  
-> +  postgresqlTestSetupPost = ''
-> +    echo "track_commit_timestamp=on" >> $PGDATA/postgresql.conf
-
-Oh, I missed the comment above, makes sense.
+Merged into master as 3bb93fb2cd3cb72f54e477b828a0fc717676fa51.

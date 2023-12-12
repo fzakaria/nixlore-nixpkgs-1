@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.dlib: Inherit stdenv and build flags from main derivation, fix tests
-Date: Tue, 12 Dec 2023 03:04:09 +0000
-Message-ID: <273665.rc1423350678@nixpkgs.nixlore.dev>
+Date: Tue, 12 Dec 2023 03:05:41 +0000
+Message-ID: <273665.rc1423351432@nixpkgs.nixlore.dev>
 In-Reply-To: <273665.patch.d794669e128d@nixpkgs.nixlore.dev>
 References: <273665@nixpkgs.nixlore.dev> <273665.patch.d794669e128d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273665#discussion_r1423350678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273665#discussion_r1423351432
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/dlib/default.nix b/pkgs/development/python-modules/dlib/default.nix
 > @@ -20,17 +17,24 @@ buildPythonPackage {
 > [...]
-> +      # although AVX can be enabled, we never test with it. Some Hydra machines
-> +      # fail because of this, however their build results are probably used on hardware
-> +      # with AVX support.
-> +      || dlib.avxSupport
-> +  );
-> +
-> +  checkPhase = ''
-> +    ${python.interpreter} nix_run_setup test
+> 
+> -  setupPyBuildFlags = [
+> -    "--set USE_SSE4_INSTRUCTIONS=${if sse4Support then "yes" else "no"}"
+> -    "--set USE_AVX_INSTRUCTIONS=${if avxSupport then "yes" else "no"}"
+> -  ];
+> +  doCheck = !(
+> +    # The tests attempt to use CUDA on the build platform.
+> +    dlib.cudaSupport
 
-Any advantage using `"${python.interpreter}"` over `"python"`?
+Is there a way to disable just a subset of tests?

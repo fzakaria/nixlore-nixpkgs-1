@@ -1,35 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jibri: 8.0-145-g1a4bb8e -> 8.0-160-g5af7dd7
-Date: Tue, 12 Dec 2023 03:01:29 +0000
-Message-ID: <273700.patch.09650c6ba599@nixpkgs.nixlore.dev>
-In-Reply-To: <273700@nixpkgs.nixlore.dev>
-References: <273700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dlib: Inherit stdenv and build flags from main derivation, fix tests
+Date: Tue, 12 Dec 2023 03:03:08 +0000
+Message-ID: <273665.rc1423350231@nixpkgs.nixlore.dev>
+In-Reply-To: <273665.patch.d794669e128d@nixpkgs.nixlore.dev>
+References: <273665@nixpkgs.nixlore.dev> <273665.patch.d794669e128d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273700/commits/09650c6ba599594f3969614607db0d7f5cf438ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273665#discussion_r1423350231
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jibri/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/dlib/default.nix b/pkgs/development/python-modules/dlib/default.nix
+> @@ -20,17 +17,24 @@ buildPythonPackage {
+> [...]
+> -  # with AVX support.
+> -  checkPhase = ''
+> -    ${python.interpreter} nix_run_setup test --no USE_AVX_INSTRUCTIONS
+> +  dontUseCmakeConfigure = true;
+> +
+> +  # Pass CMake flags through to the build script
+> +  preConfigure = ''
+> +    setupPyBuildFlags="$setupPyBuildFlags $(sed 's/-D\(\S*\)/--set \1/g' <<< "$cmakeFlags")"
 
-diff --git a/pkgs/servers/jibri/default.nix b/pkgs/servers/jibri/default.nix
-index 8ac17d930ffc..1c97d18d98c3 100644
---- a/pkgs/servers/jibri/default.nix
-+++ b/pkgs/servers/jibri/default.nix
-@@ -13,10 +13,10 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "jibri";
--  version = "8.0-145-g1a4bb8e";
-+  version = "8.0-160-g5af7dd7";
-   src = fetchurl {
-     url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
--    sha256 = "Qemr2108R/Lg1C5UvWQbK7PSbrKvBkfATNpvFDqJ3bI=";
-+    sha256 = "UuRGGbga7Yo/rp5PobOxhyUQ8FaZWnMsLL89vt9hKcA=";
-   };
- 
-   dontBuild = true;
+I'm ok with this, I guess. But to add more options:
+- a `for`-loop would avoid spawning subprocesses, and `--set ${flag#-D}` might be more readable than `sed`
+- one could also patch the upstream scripts e.g. like so: https://github.com/NixOS/nixpkgs/blob/b576bc2681ccc45a341f8dafa3361fe4e6bbfd1f/pkgs/development/python-modules/torchaudio/0001-setup.py-propagate-cmakeFlags.patch#L4

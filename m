@@ -1,25 +1,15 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "Lenchog" <Lenchog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildFHSEnv, steam: various fixes
-Date: Tue, 12 Dec 2023 02:44:22 +0000
-Message-ID: <273068.rc1423340495@nixpkgs.nixlore.dev>
-In-Reply-To: <273068.rc1422890724@nixpkgs.nixlore.dev>
-References: <273068@nixpkgs.nixlore.dev> <273068.rc1422890724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdrm: 2.4.117 -> 2.4.118
+Date: Tue, 12 Dec 2023 03:04:27 +0000
+Message-ID: <273402.c1851228168@nixpkgs.nixlore.dev>
+In-Reply-To: <273402@nixpkgs.nixlore.dev>
+References: <273402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273068#discussion_r1423340495
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273402#issuecomment-1851228168
+X-GitHub-Login: Lenchog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-> @@ -192,6 +192,8 @@ let
->        ${lib.optionalString unshareCgroup "--unshare-cgroup"}
->        ${lib.optionalString dieWithParent "--die-with-parent"}
->        --ro-bind /nix /nix
-> +      --ro-bind /etc /.host-etc
-> +      --tmpfs /tmp
-
-Ok, yeah. After some thought, I agree.
-
-The goal of `buildFHSEnv` is compatibility, and isolating `/tmp` is not a sensible default from the perspective of that goal.
+Alright, I'll delete this and start again. To clarify, I fork the whole repo and then make changes to the "staging" branch, right? This is my first time contributing to any kind of open source, thanks for helping

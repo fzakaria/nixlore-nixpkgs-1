@@ -1,21 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/openrazer: add additional battery notifier options
-Date: Tue, 12 Dec 2023 16:29:02 +0000
-Message-ID: <273761.r1777951622@nixpkgs.nixlore.dev>
-In-Reply-To: <273761@nixpkgs.nixlore.dev>
-References: <273761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.buildLua: remove unused inherits
+Date: Tue, 12 Dec 2023 16:29:23 +0000
+Message-ID: <273783.c1852386280@nixpkgs.nixlore.dev>
+In-Reply-To: <273783@nixpkgs.nixlore.dev>
+References: <273783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273761#pullrequestreview-1777951622
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273783#issuecomment-1852386280
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Given the module's current style, it might be more coherent/idiomatic to have `mouseBatteryNotifier` (or just `batteryNotifier`?) be an attrset with `{ enable, frequency, percentage }`.
-
-Moreover, the [currently-recommended approach] would be to have `openrazer.settings` be a Nix representation of the config file, which can be populated from other options.
-
-[currently-recommended approach]: https://nixos.org/manual/nixos/unstable/#sec-settings-options
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3083

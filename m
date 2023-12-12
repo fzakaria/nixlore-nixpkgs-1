@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: add SystemConfiguration for darwin, fixes ld
-Date: Tue, 12 Dec 2023 14:29:37 +0000
-Message-ID: <273647.c1852146985@nixpkgs.nixlore.dev>
-In-Reply-To: <273647@nixpkgs.nixlore.dev>
-References: <273647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qlog: 0.29.2 -> 0.30.0
+Date: Tue, 12 Dec 2023 14:30:50 +0000
+Message-ID: <273607.merged.1702391450@nixpkgs.nixlore.dev>
+In-Reply-To: <273607@nixpkgs.nixlore.dev>
+References: <273607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273647#issuecomment-1852146985
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273607
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`8.has: clean-up` means something doesn't evaluate. Did you forget to add `inherit (darwin.apple_sdk.frameworks) SystemConfiguration` somewhere?
+Merged into master as 102c34231850b2f18bc2eb295f2ff69b20d07c05.

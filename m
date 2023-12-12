@@ -1,31 +1,21 @@
-From: "nicoo" <nicoo@mur.at>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mpvScripts.simple-mpv-webui: Drop superfluous `.lua` suffix in `scriptName`
-Date: Tue, 12 Dec 2023 17:42:04 +0000
-Message-ID: <273799.patch.ffd4482a7dd5@nixpkgs.nixlore.dev>
-In-Reply-To: <273799@nixpkgs.nixlore.dev>
-References: <273799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sway*: move to pkgs/by-name && swayfx: wrap like sway
+Date: Tue, 12 Dec 2023 17:42:30 +0000
+Message-ID: <273762.c1852514931@nixpkgs.nixlore.dev>
+In-Reply-To: <273762@nixpkgs.nixlore.dev>
+References: <273762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273799/commits/ffd4482a7dd54e66a4d14190c56db61edad3c9a9
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273762#issuecomment-1852514931
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/simple-mpv-webui.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 273762` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/mpv/scripts/simple-mpv-webui.nix b/pkgs/applications/video/mpv/scripts/simple-mpv-webui.nix
-index c3b53c618396..b1f3f4595632 100644
---- a/pkgs/applications/video/mpv/scripts/simple-mpv-webui.nix
-+++ b/pkgs/applications/video/mpv/scripts/simple-mpv-webui.nix
-@@ -13,7 +13,7 @@ buildLua rec {
-   };
- 
-   scriptPath = ".";
--  passthru.scriptName = "webui.lua";
-+  passthru.scriptName = "webui";
- 
-   meta = with lib; {
-     description = "A web based user interface with controls for the mpv mediaplayer";
+  3 packages built:
+
+- sway-assign-cgroups
+- swayfx
+- swayfx-unwrapped

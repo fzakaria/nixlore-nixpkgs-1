@@ -1,17 +1,22 @@
-From: "evalexpr" <evalexpr@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/pulseaudio:_don't_create_config_file_or_e?= =?utf-8?q?nable_avahi_when_pulse=E2=80=A6?=
-Date: Mon, 11 Dec 2023 15:54:27 +0000
-Message-ID: <263661.r1775511878@nixpkgs.nixlore.dev>
-In-Reply-To: <263661@nixpkgs.nixlore.dev>
-References: <263661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeModulesClosure: handle firmware glob patterns
+Date: Tue, 12 Dec 2023 02:03:33 +0000
+Message-ID: <264052.rc1423319727@nixpkgs.nixlore.dev>
+In-Reply-To: <264052.rc1413182523@nixpkgs.nixlore.dev>
+References: <264052@nixpkgs.nixlore.dev> <264052.rc1413182523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263661#pullrequestreview-1775511878
-X-GitHub-Login: evalexpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264052#discussion_r1423319727
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
+> @@ -66,8 +66,8 @@ for module in $rootModules; do
+>      fi
+>  done
+>  
+> -mkdir -p $out/lib/firmware
 
-Reviewed-by: evalexpr <evalexpr@users.noreply.github.com>
+#273695

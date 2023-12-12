@@ -1,15 +1,15 @@
-From: "JackSullivan" <JackSullivan@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llm-ls for aarch64-darwin
-Date: Tue, 12 Dec 2023 14:27:33 +0000
-Message-ID: <273596.c1852143178@nixpkgs.nixlore.dev>
-In-Reply-To: <273596@nixpkgs.nixlore.dev>
-References: <273596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: add SystemConfiguration for darwin, fixes ld
+Date: Tue, 12 Dec 2023 14:29:37 +0000
+Message-ID: <273647.c1852146985@nixpkgs.nixlore.dev>
+In-Reply-To: <273647@nixpkgs.nixlore.dev>
+References: <273647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273596#issuecomment-1852143178
-X-GitHub-Login: JackSullivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273647#issuecomment-1852146985
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm happy to make the PR for `llm-ls` on `darwin` and to do the testing for it, though I don't have the knowledge to debug the problems in the log I posted, so I'll need some help
+`8.has: clean-up` means something doesn't evaluate. Did you forget to add `inherit (darwin.apple_sdk.frameworks) SystemConfiguration` somewhere?

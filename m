@@ -1,27 +1,16 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Changes to build GHC 9.8 (and HLS) on `aarch64-darwin`
-Date: Tue, 12 Dec 2023 23:17:30 +0000
-Message-ID: <273710.rc1424674267@nixpkgs.nixlore.dev>
-In-Reply-To: <273710.rc1423405413@nixpkgs.nixlore.dev>
-References: <273710@nixpkgs.nixlore.dev> <273710.rc1423405413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.10.2 -> 3.11.0
+Date: Tue, 12 Dec 2023 23:30:08 +0000
+Message-ID: <273755.r1778598549@nixpkgs.nixlore.dev>
+In-Reply-To: <273755@nixpkgs.nixlore.dev>
+References: <273755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273710#discussion_r1424674267
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273755#pullrequestreview-1778598549
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-> @@ -48,27 +49,119 @@ self: super: {
-> [...]
-> +  tagged = super.tagged_0_8_8;
-> +  tasty-hspec = super.tasty-hspec_1_2_0_4;
-> +  th-abstraction = super.th-abstraction_0_6_0_0;
-> +
-> +  cabal-fmt =
-> +    if pkgs.stdenv.targetPlatform.isDarwin && pkgs.stdenv.targetPlatform.isAarch64 then
-> +      overrideCabal (drv: {
-> +        enableSeparateBinOutput = false;
-
-Got merged, so if you rebase on haskell-updates, you can just drop this override.
+add `https://github.com/nextcloud/desktop/blob/v${version}/CHANGELOG.md` as `meta.changelog`
+EDIT: Nvm, looks like that's not being updated anymore.

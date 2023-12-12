@@ -1,100 +1,112 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "crabdancing" <crabdancing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clisp: fix build
-Date: Tue, 12 Dec 2023 00:38:34 +0000
-Message-ID: <273677.patch.baed870448c0@nixpkgs.nixlore.dev>
-In-Reply-To: <273677@nixpkgs.nixlore.dev>
-References: <273677@nixpkgs.nixlore.dev>
+Subject: Constant Moonraker warnings
+Date: Tue, 12 Dec 2023 00:47:11 +0000
+Message-ID: <273678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273677/commits/baed870448c01b07b2799401ce546ed80cc99693
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273678
+X-GitHub-Login: crabdancing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this patch, the following build error occurs for me on NixOS:
+### Describe the bug
 
+Moonraker shows warning:
 ```
-$ nix-build -A clisp --check
-<snipped>
-Running phase: buildPhase
-build flags: SHELL=/nix/store/q8qq40xg2grfh9ry1d9x4g7lq4ra7n81-bash-5.2-p21/bin/bash
-ln -s ../src/.gdbinit .gdbinit
-rm -f build-aux
-ln -s ../src/build-aux build-aux
-mkdir -p gllib
-test -f gllib/Makefile || sh config.status gllib/Makefile depfiles
-cd gllib && make CFLAGS="-g -O2 -no-integrated-cpp -W -Wswitch -Wcomment -Wpointer-arith -Wreturn-type -Wmissing-declarations -Wimplicit -Wno-sign-compare -Wno-format-nonliteral -Wno-shift-negative-value -O -fwrapv -pthread -fno-strict-aliasing -DNO_ASM -DENABLE_UNICODE -DMULTITHREAD -DPOSIX_THREADS -DDYNAMIC_FFI -DDYNAMIC_MODULES  -fPIC -DPIC " top_srcdir="/build/source/src"
-make[1]: Entering directory '/build/source/builddir/gllib'
- cd /build/source/src && /nix/store/q8qq40xg2grfh9ry1d9x4g7lq4ra7n81-bash-5.2-p21/bin/bash /build/source/src/build-aux/missing automake-1.16 --gnits gllib/Makefile
-/build/source/src/build-aux/missing: line 81: automake-1.16: command not found
-WARNING: 'automake-1.16' is missing on your system.
-         You should only need it if you modified 'Makefile.am' or
-         'configure.ac' or m4 files included by 'configure.ac'.
-         The 'automake' program is part of the GNU Automake package:
-         <https://www.gnu.org/software/automake>
-         It also requires GNU Autoconf, GNU m4 and Perl in order to run:
-         <https://www.gnu.org/software/autoconf>
-         <https://www.gnu.org/software/m4/>
-         <https://www.perl.org/>
-make[1]: *** [Makefile:1333: ../../src/gllib/Makefile.in] Error 127
-make[1]: Leaving directory '/build/source/builddir/gllib'
-make: *** [Makefile:648: gllib/libgnu.a] Error 2
+Moonraker warnings found.
+file_manager: Klipper configuration file not located in 'config' folder.
+
+Klipper Config Path: /etc/klipper.cfg
+
+Config Folder: /var/lib/moonraker/config
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```nix
+services.moonraker = {
+  ## Requires group klipper to access /run/klipper/api socket
+  group = "klipper";
+  enable = true;
+  address = "0.0.0.0";
+
+  # Allows control of system wide reboot, shutdown etc via client API
+  allowSystemControl = true;
+
+  settings = {
+    server = {
+      max_upload_size = 16384;
+    };
+    octoprint_compat = {
+      enable_ufp = true;
+      webcam_enabled = true;
+    };
+    authorization = {
+      force_logins = true;
+      cors_domains = [
+        "http://*.lan"
+        "http://*.local"
+      ];
+      trusted_clients = [
+        "10.0.0.0/8"
+        "127.0.0.1"
+      ];
+    };
+  };
+};
+
+users.groups.klipper = {
+  gid = 982;
+};
+users.users.klipper = {
+  uid = 982;
+  group = "klipper";
+  isSystemUser = true;
+};
+
+services.klipper = {
+  package = cfg.package;
+  enable = true;
+  # I think octoprint integration requires the same user
+  # as octoprint, thus 'octoprint' by default.
+  # Thus, we cannot set it without a conflict if we're using octoprint.
+  user = "klipper";
+  group = "klipper";
+  # DO NOT ENABLE! DOES NOT TRIGGER UPDATES WHEN CHANGE
+  # copy config to mutable file path
+  # mutableConfig = true;
+    firmwares = {
+      mcu = {
+        enable = true;
+        configFile = ./printers/${cfg.printerType}/mcu.env;
+      };
+    };
+};
+```
+### Expected behavior
+No warnings.
+
+### Screenshots
+
+![image](https://github.com/NixOS/nixpkgs/assets/28266167/3419fc6a-505e-4fc1-ad24-a13c22c01365)
+
+### Notify maintainers
+
+@cab404
+@vtuan10
+@zhaofengli
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.1.52, NixOS, 23.11 (Tapir), 23.11.20231128.7c4c205`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/etc/nixPath`
 ```
 
-This message was also reproduced by @2xsaiko on their NAS machine.
-
-I don't know why this error sometimes occurs and sometimes does not.
-On my Ubuntu machines, this error does not occur, and instead it does this:
-
-```
-Running phase: buildPhase
-build flags: SHELL=/nix/store/q8qq40xg2grfh9ry1d9x4g7lq4ra7n81-bash-5.2-p21/bin/bash
-ln -s ../src/.gdbinit .gdbinit
-rm -f build-aux
-ln -s ../src/build-aux build-aux
-mkdir -p gllib
-test -f gllib/Makefile || sh config.status gllib/Makefile depfiles
-cd gllib && make CFLAGS="-g -O2 -no-integrated-cpp -W -Wswitch -Wcomment -Wpointer-arith -Wreturn-type -Wmissing-declarations -Wimplicit -Wno-sign-compare -Wno-format-nonliteral -Wno-shift-negative-value -O -fwrapv -pthread -fno-strict-aliasing -DNO_ASM -DENABLE_UNICODE -DMULTITHREAD -DPOSIX_THREADS -DDYNAMIC_FFI -DDYNAMIC_MODULES  -fPIC -DPIC " top_srcdir="/build/source/src"
-make[1]: Entering directory '/build/source/builddir/gllib'
-make[2]: Entering directory '/build/source/builddir'
-make[2]: Nothing to be done for 'am--refresh'.
-make[2]: Leaving directory '/build/source/builddir'
-cd .. && make  am--refresh
-make[2]: Entering directory '/build/source/builddir'
-make[2]: Nothing to be done for 'am--refresh'.
-make[2]: Leaving directory '/build/source/builddir'
-<snipped>
-```
-
-In any case, these changes work successfully on all platforms I've tested them on:
-
-1. NixOS
-2. Ubuntu 22.04
-3. MacOS x86_64
-4. MacOS aarch64
 ---
- pkgs/development/interpreters/clisp/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/interpreters/clisp/default.nix b/pkgs/development/interpreters/clisp/default.nix
-index 127541c727ec..0ff0f6a49816 100644
---- a/pkgs/development/interpreters/clisp/default.nix
-+++ b/pkgs/development/interpreters/clisp/default.nix
-@@ -58,7 +58,7 @@ stdenv.mkDerivation {
-   };
- 
-   strictDeps = true;
--  nativeBuildInputs = lib.optionals stdenv.isDarwin [ autoconf269 automake libtool ];
-+  nativeBuildInputs = [ autoconf269 automake libtool ];
-   buildInputs = [libsigsegv]
-   ++ lib.optional (gettext != null) gettext
-   ++ lib.optional (ncurses != null) ncurses
-@@ -81,6 +81,7 @@ stdenv.mkDerivation {
-   postPatch = ''
-     sed -e 's@9090@64237@g' -i tests/socket.tst
-     sed -i 's@/bin/pwd@${coreutils}&@' src/clisp-link.in
-+    sed -i 's@1\.16\.2@${automake.version}@' src/aclocal.m4
-     find . -type f | xargs sed -e 's/-lICE/-lXau &/' -i
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/273678

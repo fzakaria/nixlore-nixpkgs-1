@@ -1,15 +1,15 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slimserver isn't working with tidal plugin
-Date: Tue, 12 Dec 2023 21:56:12 +0000
-Message-ID: <271880.c1852871652@nixpkgs.nixlore.dev>
-In-Reply-To: <271880@nixpkgs.nixlore.dev>
-References: <271880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] disk-inventory-x: add support for aarch64-darwin
+Date: Tue, 12 Dec 2023 22:58:46 +0000
+Message-ID: <271672.c1852944584@nixpkgs.nixlore.dev>
+In-Reply-To: <271672@nixpkgs.nixlore.dev>
+References: <271672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271880#issuecomment-1852871652
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271672#issuecomment-1852944584
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also encountering this issue with the qobuz plugin. Also I haven't figured out why, but indexing doesn't work for me, but if i try to play a local file (finding it via the file system option) I also get similar errors complaining about `_scan` not being found etc.
+We have to mark Disk Inventory X as `x86_64-darwin` only as its release is not a universal binary and hasn't been updated to natively support Apple Silicon. As an alternative it can still be installed as `pkgsx86_64Darwin.disk-inventory-x`. Apologies this is a confusing system 😓

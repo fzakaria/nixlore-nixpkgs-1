@@ -1,27 +1,15 @@
 From: "loco-choco" <loco-choco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] simulide: init at 0.4.15-SR10
-Date: Tue, 12 Dec 2023 02:05:00 +0000
-Message-ID: <273641.rc1423320414@nixpkgs.nixlore.dev>
-In-Reply-To: <273641.patch.4745b5edf3b7@nixpkgs.nixlore.dev>
-References: <273641@nixpkgs.nixlore.dev> <273641.patch.4745b5edf3b7@nixpkgs.nixlore.dev>
+Date: Tue, 12 Dec 2023 02:06:18 +0000
+Message-ID: <273641.r1776471154@nixpkgs.nixlore.dev>
+In-Reply-To: <273641@nixpkgs.nixlore.dev>
+References: <273641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273641#discussion_r1423320414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273641#pullrequestreview-1776471154
 X-GitHub-Login: loco-choco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/simulide/default.nix b/pkgs/applications/science/electronics/simulide/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +    postBuild = ''
-> +      mkdir -p $out/share/pixmaps/ $out/share/applications
-> +      cp ${appimage-contents}/simulide.png $out/share/pixmaps
-> +      cp ${desktopItem}/share/applications/* $out/share/applications/
-> +    '';
-> +
-> +    meta = with lib; {
-
-Might be good to add the `mainProgram` on meta.
+Changes requested.

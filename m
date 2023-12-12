@@ -1,49 +1,48 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] docker-compose: 2.23.3 -> 2.24.0
-Date: Tue, 12 Dec 2023 15:43:08 +0000
-Message-ID: <273777.patch.b2447f8c24de@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] trivy: 0.48.2 -> 0.48.3
+Date: Tue, 12 Dec 2023 15:43:09 +0000
+Message-ID: <273777.patch.ec33394a85b5@nixpkgs.nixlore.dev>
 In-Reply-To: <273777@nixpkgs.nixlore.dev>
 References: <273777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273777/commits/b2447f8c24dee0bcbcc8eee686281740f9a71125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273777/commits/ec33394a85b51a21c0762fa4e6723399751c3fe9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/docker/compose/compare/v2.23.3...v2.24.0
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
+Diff: https://github.com/aquasecurity/trivy/compare/refs/tags/v0.48.2...v0.48.3
+
+Changelog: https://github.com/aquasecurity/trivy/releases/tag/v0.48.3
 ---
- pkgs/applications/virtualization/docker/compose.nix | 6 +++---
+ pkgs/tools/admin/trivy/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
-index 24809f9450b4..aadc42643577 100644
---- a/pkgs/applications/virtualization/docker/compose.nix
-+++ b/pkgs/applications/virtualization/docker/compose.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
+index 8a9a521ca4b3..c3a8a71947af 100644
+--- a/pkgs/tools/admin/trivy/default.nix
++++ b/pkgs/tools/admin/trivy/default.nix
+@@ -10,19 +10,19 @@
  
  buildGoModule rec {
-   pname = "docker-compose";
--  version = "2.23.3";
-+  version = "2.24.0";
+   pname = "trivy";
+-  version = "0.48.2";
++  version = "0.48.3";
  
    src = fetchFromGitHub {
-     owner = "docker";
-     repo = "compose";
-     rev = "v${version}";
--    hash = "sha256-Rp13xK7pRyjHaDclAfL+yzNf4ppOy9S+XFbydj4TDL4=";
-+    hash = "sha256-6wa4kIl65z3kk+wzDX+WhS50J+e0AZ+W8A++bdnRc2M=";
+     owner = "aquasecurity";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-b7lwy1erESjSg+pPZelYNBfIcbdcfDdM3klefQ6+L00=";
++    hash = "sha256-zWv/4dDzWfR9qbbBaMaHFMId1OVhcOja7lTy3gcm77w=";
    };
  
-   postPatch = ''
-@@ -16,7 +16,7 @@ buildGoModule rec {
-     rm -rf e2e/
-   '';
+   # Hash mismatch on across Linux and Darwin
+   proxyVendor = true;
  
--  vendorHash = "sha256-iKBMd4e1oVNdKuk08tYPexQqs9JLofhdf4yEP1s97EQ=";
-+  vendorHash = "sha256-03jlomVb3jS+SkmIxRtPsaMx2VKLYX/Lp9JH/mlJvK4=";
+-  vendorHash = "sha256-1jznsC6VFUph7AKk86iGAV7GKFoAcA87Ltt4n0EaX4c=";
++  vendorHash = "sha256-EOu4VHfrQbIP1vSWF3UkZDMyEIcbjQKjzdch9c6cVg4=";
  
-   ldflags = [ "-X github.com/docker/compose/v2/internal.Version=${version}" "-s" "-w" ];
+   subPackages = [ "cmd/trivy" ];
  

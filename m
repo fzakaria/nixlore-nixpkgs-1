@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pongo1231" <pongo1231@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] angie: init at 1.4.0
-Date: Tue, 12 Dec 2023 15:21:10 +0000
-Message-ID: <268806.c1852251249@nixpkgs.nixlore.dev>
-In-Reply-To: <268806@nixpkgs.nixlore.dev>
-References: <268806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] distrobox: 1.5.0.2 -> 1.6.0.1
+Date: Tue, 12 Dec 2023 16:42:23 +0000
+Message-ID: <268800.rc1424289583@nixpkgs.nixlore.dev>
+In-Reply-To: <268800.rc1423066057@nixpkgs.nixlore.dev>
+References: <268800@nixpkgs.nixlore.dev> <268800.rc1423066057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268806#issuecomment-1852251249
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268800#discussion_r1424289583
+X-GitHub-Login: pongo1231
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/virtualization/distrobox/default.nix b/pkgs/applications/virtualization/distrobox/default.nix
+> @@ -2,19 +2,22 @@
+> [...]
+>    };
+>  
+>    dontConfigure = true;
+>    dontBuild = true;
+>  
+>    nativeBuildInputs = [ makeWrapper ];
+> +
+> +  patches = [ ./always-mount-nix.patch ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3082
+Added a reference to the upstream PR

@@ -1,15 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] Merge pull request #253133 from jiegec/libunwind
-Date: Tue, 12 Dec 2023 15:43:46 +0000
-Message-ID: <273777.patch.43d0e3ff3363@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] dbus: enable debug info
+Date: Tue, 12 Dec 2023 15:43:47 +0000
+Message-ID: <273777.patch.da0100beaf68@nixpkgs.nixlore.dev>
 In-Reply-To: <273777@nixpkgs.nixlore.dev>
 References: <273777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273777/commits/43d0e3ff336309ccc7d6f8eac0b5e4c5b885b78b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273777/commits/da0100beaf6885dc0d68712927cbe18d818381c2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 43d0e3ff336309ccc7d6f8eac0b5e4c5b885b78b is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/dbus/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+index a809eda31c0d..cb5fe9e4fbd3 100644
+--- a/pkgs/development/libraries/dbus/default.nix
++++ b/pkgs/development/libraries/dbus/default.nix
+@@ -43,6 +43,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   outputs = [ "out" "dev" "lib" "doc" "man" ];
++  separateDebugInfo = true;
+ 
+   strictDeps = true;
+   nativeBuildInputs = [

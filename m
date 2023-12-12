@@ -1,15 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles-unwrapped: 51.9 -> 2022.12.14.1
-Date: Tue, 12 Dec 2023 00:11:43 +0000
-Message-ID: <273563.c1851097913@nixpkgs.nixlore.dev>
-In-Reply-To: <273563@nixpkgs.nixlore.dev>
-References: <273563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Initrd verify stage 2
+Date: Tue, 12 Dec 2023 00:19:40 +0000
+Message-ID: <273593.c1851104484@nixpkgs.nixlore.dev>
+In-Reply-To: <273593@nixpkgs.nixlore.dev>
+References: <273593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273563#issuecomment-1851097913
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273593#issuecomment-1851104484
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uhm... this is a downgrade, not an upgrade.
+This work is part of the [supply chain security project funded by the STF](https://discourse.nixos.org/t/nixpkgs-supply-chain-security-project/34345), so indeed there is some background real-time discussion because we're trying to make the deadline. Feel free to get in touch if you have any questions and let's take it to another channel (public if you wish) and keep the PRs for technical discussion.

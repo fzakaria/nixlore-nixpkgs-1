@@ -1,30 +1,49 @@
-From: "Marcel" <34819524+MarcelCoding@users.noreply.github.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] nixos/pgadmin: disable upgrade check
-Date: Tue, 12 Dec 2023 15:43:07 +0000
-Message-ID: <273777.patch.0be0d8a86012@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] docker-compose: 2.23.3 -> 2.24.0
+Date: Tue, 12 Dec 2023 15:43:08 +0000
+Message-ID: <273777.patch.b2447f8c24de@nixpkgs.nixlore.dev>
 In-Reply-To: <273777@nixpkgs.nixlore.dev>
 References: <273777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273777/commits/0be0d8a860120de3d78400e6e358535a60817a70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273777/commits/b2447f8c24dee0bcbcc8eee686281740f9a71125
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/docker/compose/compare/v2.23.3...v2.24.0
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
- nixos/modules/services/admin/pgadmin.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/virtualization/docker/compose.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/admin/pgadmin.nix b/nixos/modules/services/admin/pgadmin.nix
-index 5eaa911e37f1..3d820db59f4c 100644
---- a/nixos/modules/services/admin/pgadmin.nix
-+++ b/nixos/modules/services/admin/pgadmin.nix
-@@ -117,6 +117,7 @@ in
-     services.pgadmin.settings = {
-       DEFAULT_SERVER_PORT = cfg.port;
-       SERVER_MODE = true;
-+      UPGRADE_CHECK_ENABLED = false;
-     } // (optionalAttrs cfg.openFirewall {
-       DEFAULT_SERVER = mkDefault "::";
-     }) // (optionalAttrs cfg.emailServer.enable {
+diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
+index 24809f9450b4..aadc42643577 100644
+--- a/pkgs/applications/virtualization/docker/compose.nix
++++ b/pkgs/applications/virtualization/docker/compose.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "docker-compose";
+-  version = "2.23.3";
++  version = "2.24.0";
+ 
+   src = fetchFromGitHub {
+     owner = "docker";
+     repo = "compose";
+     rev = "v${version}";
+-    hash = "sha256-Rp13xK7pRyjHaDclAfL+yzNf4ppOy9S+XFbydj4TDL4=";
++    hash = "sha256-6wa4kIl65z3kk+wzDX+WhS50J+e0AZ+W8A++bdnRc2M=";
+   };
+ 
+   postPatch = ''
+@@ -16,7 +16,7 @@ buildGoModule rec {
+     rm -rf e2e/
+   '';
+ 
+-  vendorHash = "sha256-iKBMd4e1oVNdKuk08tYPexQqs9JLofhdf4yEP1s97EQ=";
++  vendorHash = "sha256-03jlomVb3jS+SkmIxRtPsaMx2VKLYX/Lp9JH/mlJvK4=";
+ 
+   ldflags = [ "-X github.com/docker/compose/v2/internal.Version=${version}" "-s" "-w" ];
+ 

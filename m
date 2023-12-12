@@ -1,19 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: init boot counting
-Date: Tue, 12 Dec 2023 17:20:54 +0000
-Message-ID: <273062.c1852476586@nixpkgs.nixlore.dev>
-In-Reply-To: <273062@nixpkgs.nixlore.dev>
-References: <273062@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_memtree:_unstable-2023-11-04_=E2=86=92_2023-11-?= =?utf-8?q?22?=
+Date: Tue, 12 Dec 2023 17:25:32 +0000
+Message-ID: <273143.merged.1702401932@nixpkgs.nixlore.dev>
+In-Reply-To: <273143@nixpkgs.nixlore.dev>
+References: <273143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273062#issuecomment-1852476586
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273143
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @JulienMalka documenting the behavior seems good to me. If it's understood, people can also "use" specializations as a configuration to try with boot counting.
-
-Exactly, it's even not unlikely that a main generation doesn't reach `boot-complete` for some reason but that one of its specialisations does. 
-
-@RaitoBezarius even told me even about some usecases where you could do that by design (have for example one different kernel version by specialisation)
+Merged into master as 47e05d0c58b2ab935e91ad5bd2adbe0e5b297a8d.

@@ -1,30 +1,20 @@
-From: "arthsmn" <arth.sh@proton.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.buildLua: remove unused inherits
-Date: Tue, 12 Dec 2023 16:25:57 +0000
-Message-ID: <273783.patch.000a43d5fcd2@nixpkgs.nixlore.dev>
-In-Reply-To: <273783@nixpkgs.nixlore.dev>
-References: <273783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] imagemagick: 7.1.1-21 -> 7.1.1-23
+Date: Tue, 12 Dec 2023 16:26:35 +0000
+Message-ID: <273784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273783/commits/000a43d5fcd2f6ba752eceb077afb10cb4b08e8e
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273784
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/buildLua.nix | 1 -
- 1 file changed, 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #273281.
 
-diff --git a/pkgs/applications/video/mpv/scripts/buildLua.nix b/pkgs/applications/video/mpv/scripts/buildLua.nix
-index 4c1e1957c097..21fbde93d7ca 100644
---- a/pkgs/applications/video/mpv/scripts/buildLua.nix
-+++ b/pkgs/applications/video/mpv/scripts/buildLua.nix
-@@ -2,7 +2,6 @@
- , stdenvNoCC }:
- 
- let
--  inherit (lib) hasPrefix hasSuffix removeSuffix;
-   escapedList = with lib; concatMapStringsSep " " (s: "'${escape [ "'" ] s}'");
-   fileName = pathStr: lib.last (lib.splitString "/" pathStr);
-   scriptsDir = "$out/share/mpv/scripts";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273784
+base-commit: ecebc052d25eac396dfd6e3b8fb3feb1fe28dcc1

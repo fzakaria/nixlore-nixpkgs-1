@@ -1,36 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/82] arduino-cli: fix build
-Date: Tue, 12 Dec 2023 07:04:25 +0000
-Message-ID: <273719.patch.6ae5e8e80893@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/82] bazecor: fix build
+Date: Tue, 12 Dec 2023 07:04:26 +0000
+Message-ID: <273719.patch.3fcb74886056@nixpkgs.nixlore.dev>
 In-Reply-To: <273719@nixpkgs.nixlore.dev>
 References: <273719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273719/commits/6ae5e8e8089328d053b79208a8bbbcd6d245101b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273719/commits/3fcb74886056c3de831b73535db1002f3f3858a6
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/embedded/arduino/arduino-cli/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/applications/misc/bazecor/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/embedded/arduino/arduino-cli/default.nix b/pkgs/development/embedded/arduino/arduino-cli/default.nix
-index c41f884d4fe1..874c19483666 100644
---- a/pkgs/development/embedded/arduino/arduino-cli/default.nix
-+++ b/pkgs/development/embedded/arduino/arduino-cli/default.nix
-@@ -79,12 +79,11 @@ if stdenv.isLinux then
- # /lib64/ld-linux-x86-64.so.2
-   buildFHSEnv
-   {
--    inherit (pkg) name meta;
-+    inherit (pkg) pname version meta;
+diff --git a/pkgs/applications/misc/bazecor/default.nix b/pkgs/applications/misc/bazecor/default.nix
+index 894f2af320dd..596fd81ff8c2 100644
+--- a/pkgs/applications/misc/bazecor/default.nix
++++ b/pkgs/applications/misc/bazecor/default.nix
+@@ -37,8 +37,6 @@ appimageTools.wrapAppImage rec {
+   # to allow non-root modifications to the keyboards.
  
-     runScript = "${pkg.outPath}/bin/arduino-cli";
- 
-     extraInstallCommands = ''
--      mv $out/bin/$name $out/bin/arduino-cli
-       cp -r ${pkg.outPath}/share $out/share
-     '';
-     passthru.pureGoPkg = pkg;
+   extraInstallCommands = ''
+-    mv $out/bin/bazecor-* $out/bin/bazecor
+-
+     mkdir -p $out/lib/udev/rules.d
+     ln -s --target-directory=$out/lib/udev/rules.d ${./10-dygma.rules}
+   '';

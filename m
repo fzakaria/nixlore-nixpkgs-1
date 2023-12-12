@@ -1,15 +1,21 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-zfs-exporter: Add version label to _build_info
-Date: Tue, 12 Dec 2023 09:21:26 +0000
-Message-ID: <273316.c1851611060@nixpkgs.nixlore.dev>
-In-Reply-To: <273316@nixpkgs.nixlore.dev>
-References: <273316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zef: 0.21.0 -> 0.21.1
+Date: Tue, 12 Dec 2023 09:24:00 +0000
+Message-ID: <273322.c1851617668@nixpkgs.nixlore.dev>
+In-Reply-To: <273322@nixpkgs.nixlore.dev>
+References: <273322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273316#issuecomment-1851611060
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273322#issuecomment-1851617668
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't about prometheus - we very often end up having to pass the same arguments to other go applications or we simply don't and the application doesn't show its version. We have the infrastructure to allow us to handle this properly.
+I'm not concerned about these code changes, they seem fine, and it's great that nixpkgs is receiving improvements and work like this.
+
+But I'm a little bit uncomfortable on how they were applied:
+
+- An additional commit was added to an automated package bump without any mention in the PR title or description
+- The commit description was not accurate
+- It was self-merged a couple of hours after being pushed

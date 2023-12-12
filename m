@@ -1,39 +1,27 @@
-From: "DarkOnion0" <darkonion0@clapot.org>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devspace: 6.3.5 -> 6.3.7
-Date: Tue, 12 Dec 2023 19:57:03 +0000
-Message-ID: <273821.patch.fe98636ee438@nixpkgs.nixlore.dev>
-In-Reply-To: <273821@nixpkgs.nixlore.dev>
-References: <273821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nushell: 0.87.1 -> 0.88.0
+Date: Tue, 12 Dec 2023 20:02:24 +0000
+Message-ID: <273813.c1852720099@nixpkgs.nixlore.dev>
+In-Reply-To: <273813@nixpkgs.nixlore.dev>
+References: <273813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273821/commits/fe98636ee4382518d1ad49598916130594059f19
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273813#issuecomment-1852720099
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/devspace-sh/devspace/releases/tag/v6.3.7
----
- pkgs/development/tools/misc/devspace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This needs some plugin updates too?
 
-diff --git a/pkgs/development/tools/misc/devspace/default.nix b/pkgs/development/tools/misc/devspace/default.nix
-index 04c5cb0a83e4..52dc80fd0ac6 100644
---- a/pkgs/development/tools/misc/devspace/default.nix
-+++ b/pkgs/development/tools/misc/devspace/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "devspace";
--  version = "6.3.5";
-+  version = "6.3.7";
- 
-   src = fetchFromGitHub {
-     owner = "devspace-sh";
-     repo = "devspace";
-     rev = "v${version}";
--    hash = "sha256-hfUs+tCu0HW0mqUZVyJFyp9fneTsolpf6BjshA5FHQQ=";
-+    hash = "sha256-pvAN1AbyqVw7zgqjZrNFxdfQLn3lYraQ1o7YZUYy6Y8=";
-   };
- 
-   vendorHash = null;
+```
+error: hash mismatch in fixed-output derivation '/nix/store/aawmhz3laf924349ah3817ndjizia2qm-nushell_plugin_formats-0.88.0-vendor.tar.gz.drv':
+         specified: sha256-rryKNRCf8i/jlqN5O6+UDvV5tDNxcVxS+KewCaIlZVM=
+            got:    sha256-K1ZKz0635yWE16mPtJwlfwt2QrqnwsbDm1ot5nTr0RI=
+error: hash mismatch in fixed-output derivation '/nix/store/vjylwy6dihmq345fq779gzsz488kq7fy-nushell_plugin_gstat-0.88.0-vendor.tar.gz.drv':
+         specified: sha256-9wUOKj6kMfXEFdYvVBqxme4MRkR6HORx+spTVT9t9VM=
+            got:    sha256-veQfK1eeVi15TCEiTZaaNAxUXc0LgjLgfP3WJ6rWtWQ=
+error: hash mismatch in fixed-output derivation '/nix/store/x6wph7mqhv8lz0sgl5l1pwv91zmah9ac-nushell_plugin_query-0.88.0-vendor.tar.gz.drv':
+         specified: sha256-HCGq0tvSNvWlZBD0Kn9H9qKFW+VgGON3z2ly3qaURSE=
+            got:    sha256-oS6FtCNWi5eL+uTlH5DiFrXvtwrE9GyXNL15cSFbBcU=
+```

@@ -1,53 +1,42 @@
-From: "kylehendricks" <kylehendricks@users.noreply.github.com>
+From: "Kyle Hendricks" <kyle-github@mail.hendricks.nu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gasket: 1.0-18 -> 1.0-18-unstable-2023-09-05
-Date: Tue, 12 Dec 2023 01:37:27 +0000
-Message-ID: <273686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gasket: 1.0-18 -> 1.0-18-unstable-2023-09-05
+Date: Tue, 12 Dec 2023 01:37:28 +0000
+Message-ID: <273686.patch.528365383f85@nixpkgs.nixlore.dev>
+In-Reply-To: <273686@nixpkgs.nixlore.dev>
+References: <273686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273686/commits/528365383f85194ac9b330534cc2aaf9b7969f8f
 X-GitHub-Login: kylehendricks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes building on kernels >= 6.4
-
 Diff: https://github.com/google/gasket-driver/compare/97aeba..09385d
 
-Fixes https://github.com/NixOS/nixpkgs/issues/244009
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Most importantly, this fixes building on kernels >= 6.4.
 ---
+ pkgs/os-specific/linux/gasket/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273686
-base-commit: b576bc2681ccc45a341f8dafa3361fe4e6bbfd1f
+diff --git a/pkgs/os-specific/linux/gasket/default.nix b/pkgs/os-specific/linux/gasket/default.nix
+index c0790ae6a278..b9aebacca641 100644
+--- a/pkgs/os-specific/linux/gasket/default.nix
++++ b/pkgs/os-specific/linux/gasket/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gasket";
+-  version = "1.0-18";
++  version = "1.0-18-unstable-2023-09-05";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "gasket-driver";
+-    rev = "97aeba584efd18983850c36dcf7384b0185284b3";
+-    sha256 = "pJwrrI7jVKFts4+bl2xmPIAD01VKFta2SRuElerQnTo=";
++    rev = "09385d485812088e04a98a6e1227bf92663e0b59";
++    sha256 = "fcnqCBh04e+w8g079JyuyY2RPu34M+/X+Q8ObE+42i4=";
+   };
+ 
+   makeFlags = [

@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv fix avd directory, and making config options more available
-Date: Tue, 12 Dec 2023 06:56:01 +0000
-Message-ID: <265504.rc1423511398@nixpkgs.nixlore.dev>
-In-Reply-To: <265504.rc1416511431@nixpkgs.nixlore.dev>
-References: <265504@nixpkgs.nixlore.dev> <265504.rc1416511431@nixpkgs.nixlore.dev>
+Subject: Re: Kernel update to 6.6.0 breaks CIFS/SMB mounting for DNS-based share addresses
+Date: Tue, 12 Dec 2023 08:59:37 +0000
+Message-ID: <265521.closed.1702371577@nixpkgs.nixlore.dev>
+In-Reply-To: <265521@nixpkgs.nixlore.dev>
+References: <265521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265504#discussion_r1423511398
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265521
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/emulate-app.nix b/pkgs/development/mobile/androidenv/emulate-app.nix
-> @@ -1,16 +1,26 @@
-> [...]
-> +, app ? null
->  , platformVersion ? "33"
->  , abiVersion ? "armeabi-v7a"
->  , systemImageType ? "default"
-> -, enableGPU ? false
-> -, extraAVDFiles ? []
-> +, enableGPU ? false # Enable GPU acceleration. It's deprecated, instead use `configOptions` below.
-> +, configOptions ? (
-
-Aside from the typo in the git commit message it looks good to me :+1:
+Closed.

@@ -1,32 +1,19 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cudaPackages.autoAddCudaCompatRunpathHook: dummy libcudaPath when broken
-Date: Tue, 12 Dec 2023 16:16:19 +0000
-Message-ID: <273781.patch.445ab0553f2c@nixpkgs.nixlore.dev>
-In-Reply-To: <273781@nixpkgs.nixlore.dev>
-References: <273781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.7.4 -> 1.7.5
+Date: Tue, 12 Dec 2023 16:16:22 +0000
+Message-ID: <273764.c1852359219@nixpkgs.nixlore.dev>
+In-Reply-To: <273764@nixpkgs.nixlore.dev>
+References: <273764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273781/commits/445ab0553f2c6a3e68508c2d62566bb234db4524
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273764#issuecomment-1852359219
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/cuda-modules/setup-hooks/extension.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 273764` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/cuda-modules/setup-hooks/extension.nix b/pkgs/development/cuda-modules/setup-hooks/extension.nix
-index 3ca69a38233a..930730ce6c06 100644
---- a/pkgs/development/cuda-modules/setup-hooks/extension.nix
-+++ b/pkgs/development/cuda-modules/setup-hooks/extension.nix
-@@ -58,7 +58,8 @@ final: _: {
-           {
-             name = "auto-add-cuda-compat-runpath-hook";
-             substitutions = {
--              libcudaPath = "${cuda_compat}/compat";
-+              # Hotfix Ofborg evaluation
-+              libcudaPath = if final.flags.isJetsonBuild then "${cuda_compat}/compat" else null;
-             };
-             meta.broken = !final.flags.isJetsonBuild;
-           }
+  1 package built:
+
+- sing-box

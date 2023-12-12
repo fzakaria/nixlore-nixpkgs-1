@@ -1,20 +1,39 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 3.10.2 -> 3.11.0
-Date: Tue, 12 Dec 2023 12:28:29 +0000
-Message-ID: <273755.c1851942699@nixpkgs.nixlore.dev>
-In-Reply-To: <273755@nixpkgs.nixlore.dev>
-References: <273755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbig2dec: Fix cross-compilation
+Date: Tue, 12 Dec 2023 12:32:04 +0000
+Message-ID: <273610.c1851948125@nixpkgs.nixlore.dev>
+In-Reply-To: <273610@nixpkgs.nixlore.dev>
+References: <273610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273755#issuecomment-1851942699
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273610#issuecomment-1851948125
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273755` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@Mindavi I affraid, that following logic could break, because grep some stuff in $configureScript
 
-  2 packages built:
+```sh
+    if [[ -f "$configureScript" ]]; then
+        # Add --disable-dependency-tracking to speed up some builds.
+        if [ -z "${dontAddDisableDepTrack:-}" ]; then
+            if grep -q dependency-tracking "$configureScript"; then
+                prependToVar configureFlags --disable-dependency-tracking
+            fi
+        fi
 
-- nextcloud-client
-- nextcloud-client.dev
+        # By default, disable static builds.
+        if [ -z "${dontDisableStatic:-}" ]; then
+            if grep -q enable-static "$configureScript"; then
+                prependToVar configureFlags --disable-static
+            fi
+        fi
+
+        if [ -z "${dontPatchShebangsInConfigure:-}" ]; then
+            patchShebangs --build "$configureScript"
+        fi
+    fi
+```
+
+But I can change, to $configureScript if you like

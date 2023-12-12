@@ -1,17 +1,29 @@
-From: "kingarrrt" <kingarrrt@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: patch shebang in fzf-tmux
-Date: Tue, 12 Dec 2023 17:31:16 +0000
-Message-ID: <272497.c1852492582@nixpkgs.nixlore.dev>
-In-Reply-To: <272497@nixpkgs.nixlore.dev>
-References: <272497@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_mpvScripts.{blacklistExtensions,_seekTo}:_unsta?= =?utf-8?q?ble-2022-10-02_=E2=86=92_2023-11-25?=
+Date: Tue, 12 Dec 2023 18:21:06 +0000
+Message-ID: <272108.rc1424412295@nixpkgs.nixlore.dev>
+In-Reply-To: <272108.rc1424337362@nixpkgs.nixlore.dev>
+References: <272108@nixpkgs.nixlore.dev> <272108.rc1424337362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272497#issuecomment-1852492582
-X-GitHub-Login: kingarrrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272108#discussion_r1424412295
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the detailed explanation.
+> diff --git a/pkgs/applications/video/mpv/scripts/occivink.nix b/pkgs/applications/video/mpv/scripts/occivink.nix
+> @@ -1,27 +1,55 @@
+> [...]
+> +  inherit (lib) getAttrs recursiveUpdate;
+> +
+>    camelToKebab = let
+>      inherit (lib.strings) match stringAsChars toLower;
+>      isUpper = match "[A-Z]";
+>    in stringAsChars (c: if isUpper c != null then "-${toLower c}" else c);
+>  
+> +  repoMetadata = lib.importJSON ./occivink.json;
 
-I believe this satisfies your points.
+Because `nix-update` and friends seem incapable of handling the case where the drv is produced by an `mkDerivation` wrapper.
+
+I addressed some of it in #273195, but I don't think that was enough for this case to work. (Otherwise, I'd *very gladly* just stuff a premade updater in there)

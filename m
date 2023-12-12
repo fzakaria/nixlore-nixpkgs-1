@@ -1,41 +1,37 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] sbclPackages.nsymbols: 0.3.1 -> 0.3.2
-Date: Tue, 12 Dec 2023 11:25:20 +0000
-Message-ID: <273750.patch.cb5f05ece443@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] sbclPackages.nkeymaps: 1.1.0 -> 1.1.1
+Date: Tue, 12 Dec 2023 11:25:21 +0000
+Message-ID: <273750.patch.9ac712646015@nixpkgs.nixlore.dev>
 In-Reply-To: <273750@nixpkgs.nixlore.dev>
 References: <273750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273750/commits/cb5f05ece443faace5740c39d4a10f5510160311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273750/commits/9ac7126460157d0735e7ebbff88107a022cac95f
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lisp-modules/packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/lisp-modules/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index 3cd374a5d72b..0733e68dedd0 100644
+index 0733e68dedd0..a2eb19dfb81a 100644
 --- a/pkgs/development/lisp-modules/packages.nix
 +++ b/pkgs/development/lisp-modules/packages.nix
-@@ -280,14 +280,14 @@ let
-     systems = [ "njson" "njson/cl-json" "njson/jzon"];
-   };
+@@ -341,12 +341,12 @@ let
  
--  nsymbols = build-asdf-system {
-+  nsymbols = build-asdf-system rec {
-     pname = "nsymbols";
--    version = "0.3.1";
-+    version = "0.3.2";
+   nkeymaps = build-asdf-system rec {
+     pname = "nkeymaps";
+-    version = "1.1.0";
++    version = "1.1.1";
      src = pkgs.fetchFromGitHub {
        owner = "atlas-engineer";
-       repo = "nsymbols";
--      rev = "0.3.1";
--      sha256 = "sha256-KcrE06bG5Khp5/807wb/TbPG3nWTlNWHrDpmK6bm7ZM=";
-+      rev = version;
-+      sha256 = "sha256-psk29WEA7Hxgp29oUniBNvI+lyZfMkdpa5A7okc6kKs=";
+       repo = "nkeymaps";
+       rev = version;
+-      hash = "sha256-ewMu2IgEzCYY72vG91IA7l8X78Ph6jpQvbKeOFZdAyM=";
++      hash = "sha256-/t85Yh4EvnSyIM6xeDBLmfVz3wddmavInXzeYafNMJ0=";
      };
-     lispLibs = [ super.closer-mop ];
-     systems = [ "nsymbols" "nsymbols/star" ];
+     lispLibs = with self; [ alexandria fset trivial-package-local-nicknames
+                             str ];

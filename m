@@ -1,35 +1,23 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "gmemstr" <gmemstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_asusctl_4.x.x_=E2=86=92_5.0.0?=
-Date: Tue, 12 Dec 2023 18:23:29 +0000
-Message-ID: <273805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu: 1.6.0-beta3 -> 1.6.0-beta4
+Date: Tue, 12 Dec 2023 18:24:26 +0000
+Message-ID: <273791.r1778189092@nixpkgs.nixlore.dev>
+In-Reply-To: <273791@nixpkgs.nixlore.dev>
+References: <273791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273805
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273791#pullrequestreview-1778189092
+X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: `asusctl`
-- Latest released version: `5.0.0`
-- Current version on the unstable channel: `4.7.2`
-- Current version on the stable/release channel: 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Approved.
 
-Commits: https://gitlab.com/asus-linux/asusctl/-/commits/5.0.0/?ref_type=tags
+Result of `nixpkgs-review pr 273791` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://gitlab.com/asus-linux/asusctl/-/blob/5.0.0/CHANGELOG.md?ref_type=tags
+  1 package built:
 
-**Extra**
+- opentofu
 
-Note: there's an open issue about `rog-control-center`, part of the `asusctl` pacakge:
-https://github.com/NixOS/nixpkgs/issues/271793
-
-It would be good to see if 5.0.0 fixes it, or provides more useful information.
-
-**Notify maintainers**
-
-cc: @K900 @aacebedo
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/273805
+Reviewed-by: gmemstr <gmemstr@users.noreply.github.com>

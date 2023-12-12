@@ -1,17 +1,24 @@
-From: "Chili-Man" <Chili-Man@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize: 5.2.1 -> 5.3.0
-Date: Tue, 12 Dec 2023 17:05:28 +0000
-Message-ID: <272887.r1778032144@nixpkgs.nixlore.dev>
-In-Reply-To: <272887@nixpkgs.nixlore.dev>
-References: <272887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17.libclc: init
+Date: Tue, 12 Dec 2023 17:09:41 +0000
+Message-ID: <272924.c1852457845@nixpkgs.nixlore.dev>
+In-Reply-To: <272924@nixpkgs.nixlore.dev>
+References: <272924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272887#pullrequestreview-1778032144
-X-GitHub-Login: Chili-Man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272924#issuecomment-1852457845
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 272924` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
+  6 packages built:
+
+- llvmPackages.libclc
+- llvmPackages.libclc.dev
+- llvmPackages_16.libclc
+- llvmPackages_16.libclc.dev
+- llvmPackages_17.libclc
+- llvmPackages_17.libclc.dev

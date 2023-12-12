@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.1.33 -> 3.1.34
-Date: Tue, 12 Dec 2023 23:19:02 +0000
-Message-ID: <273846.c1852976708@nixpkgs.nixlore.dev>
-In-Reply-To: <273846@nixpkgs.nixlore.dev>
-References: <273846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_{16,17,git}: reenable LLVMgold plugin
+Date: Tue, 12 Dec 2023 23:20:35 +0000
+Message-ID: <273788.c1852980682@nixpkgs.nixlore.dev>
+In-Reply-To: <273788@nixpkgs.nixlore.dev>
+References: <273788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273846#issuecomment-1852976708
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273788#issuecomment-1852980682
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Eval failure is a timeout.
 
-  2 packages built:
-
-- checkov
-- checkov.dist
+Tested build of clang, llvm and a test build using the LLVMgold plugin for llvmPackages 16, 17 and git.

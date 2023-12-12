@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.getExe: Make more efficient
-Date: Tue, 12 Dec 2023 04:28:07 +0000
-Message-ID: <273704.r1776567351@nixpkgs.nixlore.dev>
-In-Reply-To: <273704@nixpkgs.nixlore.dev>
-References: <273704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cljfmt: 0.11.2 -> 0.12.0
+Date: Tue, 12 Dec 2023 04:35:29 +0000
+Message-ID: <273706.c1851286304@nixpkgs.nixlore.dev>
+In-Reply-To: <273706@nixpkgs.nixlore.dev>
+References: <273706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273704#pullrequestreview-1776567351
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273706#issuecomment-1851286304
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, but I'll let infinisil have the last word.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+testing is good

@@ -1,32 +1,56 @@
-From: "Gregor Kleen" <20089782+gkleen@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pppd: switch systemd service type to notify
-Date: Tue, 12 Dec 2023 12:04:38 +0000
-Message-ID: <273756.patch.59da4bfd3883@nixpkgs.nixlore.dev>
-In-Reply-To: <273756@nixpkgs.nixlore.dev>
-References: <273756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] HaskellPackages.PortMidi: fix ALSA plugins load path
+Date: Tue, 12 Dec 2023 12:16:59 +0000
+Message-ID: <273757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273756/commits/59da4bfd388357116bf933b9782fae5eb29d66c4
-X-GitHub-Login: gkleen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273757
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/pppd.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/networking/pppd.nix b/nixos/modules/services/networking/pppd.nix
-index a21ff203fea0..ed41512e14df 100644
---- a/nixos/modules/services/networking/pppd.nix
-+++ b/nixos/modules/services/networking/pppd.nix
-@@ -96,7 +96,8 @@ in
-               ];
-             in
-             {
--              ExecStart = "${getBin cfg.package}/sbin/pppd call ${peerCfg.name} nodetach nolog";
-+              Type = "notify";
-+              ExecStart = "${getBin cfg.package}/sbin/pppd call ${peerCfg.name} up_sdnotify nolog";
-               Restart = "always";
-               RestartSec = 5;
- 
+Implements a mechanism that allows Haskell packages to define the process environment variables they require, having the existing wrapper mechanism from `ghcWithPackages` add it to processes like `ghci`. This is done also for transitive dependencies of the `ghc` environment.
+
+This mechanism is used to fix ALSA plugin loading in `PortMidi`.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/273407
+
+This is the first readily usable implementation. I'm happy about comments/criticism/suggestions. I also consider to switch from a list to an attrset for collecting the process environment variables, as this might avoid duplications when transitive dependencies get pulled into the environment multiple times.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273757
+base-commit: 1a5412e14030d2a00281021d5f8ef05b31027912

@@ -1,30 +1,30 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] mdctags: set meta.mainProgram
-Date: Tue, 12 Dec 2023 01:49:13 +0000
-Message-ID: <273691.patch.34014660c257@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] matrix-appservice-discord: set meta.mainProgram
+Date: Tue, 12 Dec 2023 01:49:14 +0000
+Message-ID: <273691.patch.11fe879dca77@nixpkgs.nixlore.dev>
 In-Reply-To: <273691@nixpkgs.nixlore.dev>
 References: <273691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273691/commits/34014660c257a56da46630aaea7e78da278e774a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273691/commits/11fe879dca776d7140ba081fbfecb2c9033d02ca
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2ffd71297ebc22a2c0fb26dfaa03d7e241a4618b)
+(cherry picked from commit 4b1cb3475d7d03c25ed8ad5d834cfcdef1dbac16)
 ---
- pkgs/development/tools/misc/mdctags/default.nix | 1 +
+ pkgs/servers/matrix-appservice-discord/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/misc/mdctags/default.nix b/pkgs/development/tools/misc/mdctags/default.nix
-index 7d8992b4e201..acd6d39e97f6 100644
---- a/pkgs/development/tools/misc/mdctags/default.nix
-+++ b/pkgs/development/tools/misc/mdctags/default.nix
-@@ -18,5 +18,6 @@ rustPlatform.buildRustPackage {
-     homepage = "https://github.com/wsdjeg/mdctags.rs";
-     license = lib.licenses.mit;
+diff --git a/pkgs/servers/matrix-appservice-discord/default.nix b/pkgs/servers/matrix-appservice-discord/default.nix
+index b1d14319638d..605df82b5771 100644
+--- a/pkgs/servers/matrix-appservice-discord/default.nix
++++ b/pkgs/servers/matrix-appservice-discord/default.nix
+@@ -103,5 +103,6 @@ in mkYarnPackage rec {
+     license = lib.licenses.asl20;
      maintainers = with lib.maintainers; [ pacien ];
-+    mainProgram = "mdctags";
+     platforms = lib.platforms.linux;
++    mainProgram = "matrix-appservice-discord";
    };
  }

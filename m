@@ -1,52 +1,63 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] feather: 2.5.2 -> 2.6.1; bc-ur: init at 0.3.0
-Date: Tue, 12 Dec 2023 23:34:55 +0000
-Message-ID: <273854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bc-ur: init at 0.3.0
+Date: Tue, 12 Dec 2023 23:34:56 +0000
+Message-ID: <273854.patch.96937447e73f@nixpkgs.nixlore.dev>
+In-Reply-To: <273854@nixpkgs.nixlore.dev>
+References: <273854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273854/commits/96937447e73f0034993df01dc37d04313f408a1d
 X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Feather 2.6.0 adds support for airgapped hardware wallets that depends on https://github.com/BlockchainCommons/bc-ur
-This new part builds but I'm unable to test it.
-
-I tested built-in TOR, Ledger support and making transactions and it works for me.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bc/bc-ur/package.nix | 38 +++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/bc/bc-ur/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273854
-base-commit: 08b15dd557506426ac5c82279581d94ee6c25050
+diff --git a/pkgs/by-name/bc/bc-ur/package.nix b/pkgs/by-name/bc/bc-ur/package.nix
+new file mode 100644
+index 000000000000..2e7cda7764b5
+--- /dev/null
++++ b/pkgs/by-name/bc/bc-ur/package.nix
+@@ -0,0 +1,38 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, fetchpatch
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "bc-ur";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "BlockchainCommons";
++    repo = "bc-ur";
++    rev = finalAttrs.version;
++    hash = "sha256-j7nmAZH1OL7R5H3jqQomg7kwPOvIHMqrfSk7mq/f7Cg=";
++  };
++
++  patches = [
++    # Fix missing includes, building on gcc13, add CMakeList.txt
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/feather-wallet/feather/632963a9e22bf4c8bbe6b5b4d895e31bda17bafd/contrib/depends/patches/bc-ur/build-fix.patch";
++      hash = "sha256-F53/z0maUGfdzJ7qjcLjTzn6+80oxu4sqfQPsDo4HZ0=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/BlockchainCommons/bc-ur";
++    description = "UR reference library in C++";
++    license = licenses.bsd2Patent;
++    maintainers = with maintainers; [ surfaceflinger ];
++    platforms = platforms.linux;
++  };
++})

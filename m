@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] endlines: init at 1.9.2
-Date: Tue, 12 Dec 2023 00:46:51 +0000
-Message-ID: <271173.rc1423276301@nixpkgs.nixlore.dev>
-In-Reply-To: <271173.rc1423171159@nixpkgs.nixlore.dev>
-References: <271173@nixpkgs.nixlore.dev> <271173.rc1423171159@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg always throws segmentation fault at conversion
+Date: Tue, 12 Dec 2023 00:50:58 +0000
+Message-ID: <271313.c1851129871@nixpkgs.nixlore.dev>
+In-Reply-To: <271313@nixpkgs.nixlore.dev>
+References: <271313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271173#discussion_r1423276301
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271313#issuecomment-1851129871
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/endlines/package.nix b/pkgs/by-name/en/endlines/package.nix
-
-Today I learned.
+@wch the issue wasn't in ffmpeg but x264.

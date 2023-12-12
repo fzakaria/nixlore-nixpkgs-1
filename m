@@ -1,29 +1,23 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildFHSEnv, steam: various fixes
-Date: Tue, 12 Dec 2023 00:55:15 +0000
-Message-ID: <273068.rc1423280775@nixpkgs.nixlore.dev>
-In-Reply-To: <273068.rc1422885351@nixpkgs.nixlore.dev>
-References: <273068@nixpkgs.nixlore.dev> <273068.rc1422885351@nixpkgs.nixlore.dev>
+Date: Tue, 12 Dec 2023 00:56:19 +0000
+Message-ID: <273068.rc1423281318@nixpkgs.nixlore.dev>
+In-Reply-To: <273068.rc1422890724@nixpkgs.nixlore.dev>
+References: <273068@nixpkgs.nixlore.dev> <273068.rc1422890724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273068#discussion_r1423280775
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273068#discussion_r1423281318
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-> @@ -279,7 +293,8 @@ in buildFHSEnv rec {
->      exec steam ${extraArgs} "$@"
->    '';
->  
-> -  inherit extraBwrapArgs;
-> +  extraBwrapArgs = extraBwrapArgs-modified;
-> +  extraPreBwrapCmds = extraPreBwrapCmds-modified;
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+> @@ -192,6 +192,8 @@ let
+>        ${lib.optionalString unshareCgroup "--unshare-cgroup"}
+>        ${lib.optionalString dieWithParent "--die-with-parent"}
+>        --ro-bind /nix /nix
+> +      --ro-bind /etc /.host-etc
+> +      --tmpfs /tmp
 
-Ah, I see the problem. The usual solution to this is the `args@` pattern or `finalAttrs` pattern. Not sure the latter would work here without unreasonable effort.
-
-```suggestion
-  extraBwrapArgs = "..." + args.extraBwrapArgs;
-  extraPreBwrapCmds = "..." + args.extraPreBwrapCmds;
-```
+I made it configurable, but on by default for now. More discussion may be needed to figure out what the default should be.

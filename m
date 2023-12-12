@@ -1,31 +1,36 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/82] simplex-chat-desktop: fix build
-Date: Tue, 12 Dec 2023 07:05:24 +0000
-Message-ID: <273719.patch.00991ee94532@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/82] sonixd: fix build
+Date: Tue, 12 Dec 2023 07:05:25 +0000
+Message-ID: <273719.patch.7ce739c00ab6@nixpkgs.nixlore.dev>
 In-Reply-To: <273719@nixpkgs.nixlore.dev>
 References: <273719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273719/commits/00991ee9453297e95a9fc51e4fe7bd8b9da184a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273719/commits/7ce739c00ab6ac6af4cf5032670ef8445743a6a7
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/simplex-chat-desktop/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/applications/audio/sonixd/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-index 0e1d3d8abcc4..abc6eece8528 100644
---- a/pkgs/by-name/si/simplex-chat-desktop/package.nix
-+++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-@@ -27,8 +27,6 @@ in appimageTools.wrapType2 {
-     ];
+diff --git a/pkgs/applications/audio/sonixd/default.nix b/pkgs/applications/audio/sonixd/default.nix
+index d13c398eabd8..cf400afd145f 100644
+--- a/pkgs/applications/audio/sonixd/default.nix
++++ b/pkgs/applications/audio/sonixd/default.nix
+@@ -16,8 +16,6 @@ appimageTools.wrapType2 rec {
+   inherit pname version src;
  
-     extraInstallCommands = ''
--      mv $out/bin/${pname}-${version} $out/bin/${pname}
+   extraInstallCommands = ''
+-    mv $out/bin/${pname}-${version} $out/bin/${pname}
 -
-       install --mode=444 -D ${appimageContents}/chat.simplex.app.desktop --target-directory=$out/share/applications
-       substituteInPlace $out/share/applications/chat.simplex.app.desktop \
-         --replace 'Exec=simplex' 'Exec=${pname}'
+     install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+     substituteInPlace $out/share/applications/${pname}.desktop \
+       --replace 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}'
+@@ -32,4 +30,3 @@ appimageTools.wrapType2 rec {
+     platforms = [ "x86_64-linux" ];
+   };
+ }
+-

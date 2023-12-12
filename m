@@ -1,15 +1,23 @@
-From: "Xaver106" <Xaver106@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartgithg: 22.1.5 -> 23.1.0
-Date: Tue, 12 Dec 2023 17:14:40 +0000
-Message-ID: <272053.closed.1702401280@nixpkgs.nixlore.dev>
-In-Reply-To: <272053@nixpkgs.nixlore.dev>
-References: <272053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tftui: init at v0.9
+Date: Tue, 12 Dec 2023 17:54:51 +0000
+Message-ID: <272013.rc1424385555@nixpkgs.nixlore.dev>
+In-Reply-To: <272013.rc1414490137@nixpkgs.nixlore.dev>
+References: <272013@nixpkgs.nixlore.dev> <272013.rc1414490137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272053
-X-GitHub-Login: Xaver106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272013#discussion_r1424385555
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -42155,4 +42155,6 @@ with pkgs;
+>    insulator2 = callPackage ../applications/misc/insulator2 {};
+>  
+>    animdl = python3Packages.callPackage ../applications/video/animdl { };
+> +
+> +  tftui = callPackage ../by-name/tf/tftui/package.nix { };
+
+Thanks removed it.

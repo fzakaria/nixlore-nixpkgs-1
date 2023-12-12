@@ -1,32 +1,54 @@
 From: "div72" <noreply@div72.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gridcoin-research: change supported platforms to unix
-Date: Tue, 12 Dec 2023 10:31:45 +0000
-Message-ID: <273743.patch.d7606e92709b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gridcoin-research: patch scrypt assembly to not use macros
+Date: Tue, 12 Dec 2023 10:31:46 +0000
+Message-ID: <273743.patch.a97d53731b0a@nixpkgs.nixlore.dev>
 In-Reply-To: <273743@nixpkgs.nixlore.dev>
 References: <273743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273743/commits/d7606e92709b84a36d414a0b73c6f2f49e92a0df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273743/commits/a97d53731b0a18e4c4f5248965632624f1453c6c
 X-GitHub-Login: div72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gridcoin supports any platforms, and I just verified that the package
-works on AArch64 Darwin.
+LLVM Assembler on x86_64 Darwin hosts can choke on macros in the scrypt
+assembly. Use a perl script to resolve macros before compiling.
 ---
- pkgs/applications/blockchains/gridcoin-research/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../blockchains/gridcoin-research/default.nix            | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/applications/blockchains/gridcoin-research/default.nix b/pkgs/applications/blockchains/gridcoin-research/default.nix
-index 2e1b6563afe4..6b9ff5aea98d 100644
+index 6b9ff5aea98d..5ac8d6e2534e 100644
 --- a/pkgs/applications/blockchains/gridcoin-research/default.nix
 +++ b/pkgs/applications/blockchains/gridcoin-research/default.nix
-@@ -68,6 +68,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://gridcoin.us/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ gigglesquid ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+@@ -16,6 +16,7 @@
+ , libtool
+ , miniupnpc
+ , hexdump
++, perl
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -35,6 +36,8 @@ stdenv.mkDerivation rec {
+     autoreconfHook
+     libtool
+     hexdump
++  ] ++ lib.optionals stdenv.isDarwin [
++    perl
+   ];
+ 
+   buildInputs = [
+@@ -49,6 +52,12 @@ stdenv.mkDerivation rec {
+     curl
+   ];
+ 
++  patchPhase = lib.optionalString stdenv.isDarwin ''
++    cd src/
++    ../contrib/nomacro.pl
++    cd ..
++  '';
++
+   configureFlags = [
+     "--with-gui=qt5"
+     "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"

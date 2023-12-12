@@ -1,17 +1,20 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/nix-serve: fix module compatibility with unflaked Nix
-Date: Tue, 12 Dec 2023 16:40:08 +0000
-Message-ID: <273786.r1777981691@nixpkgs.nixlore.dev>
-In-Reply-To: <273786@nixpkgs.nixlore.dev>
-References: <273786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.buildLua: remove unused inherits
+Date: Tue, 12 Dec 2023 16:40:35 +0000
+Message-ID: <273783.r1777982527@nixpkgs.nixlore.dev>
+In-Reply-To: <273783@nixpkgs.nixlore.dev>
+References: <273783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273786#pullrequestreview-1777981691
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273783#pullrequestreview-1777982527
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: tazjin <tazjin@users.noreply.github.com>
+LGTM, provided `nixpkgs-review` goes through (just started it on my workstation)
+... and sorry for failing to clean that up, I'll have a good look through once I have fewer `mpvScripts` PRs in-flight
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

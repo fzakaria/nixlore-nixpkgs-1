@@ -1,35 +1,43 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clisp: fix build
-Date: Tue, 12 Dec 2023 04:44:37 +0000
-Message-ID: <273677.c1851292713@nixpkgs.nixlore.dev>
-In-Reply-To: <273677@nixpkgs.nixlore.dev>
-References: <273677@nixpkgs.nixlore.dev>
+Subject: `mutool -v` fails on Darwin
+Date: Tue, 12 Dec 2023 04:47:13 +0000
+Message-ID: <273711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273677#issuecomment-1851292713
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273711
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't have linux so I cannot test this but removing host-specific if-guards is always nice.  I don't know anything about automake. Or autoconf. I don't even know what the difference is between the two. 🤷‍♀️🙂
-
-Long story short, they're the old GNU way to do a build system on UNIX-like systems. From the various GNU sites:
-
-> [GNU Automake](https://www.gnu.org/software/automake/) is a tool for automatically generating Makefile.in files compliant with the GNU Coding Standards. Automake requires the use of [GNU Autoconf](https://www.gnu.org/software/autoconf/autoconf.html).
->
-> Autoconf is an extensible package of M4 macros that produce shell scripts to automatically configure software source code packages. These scripts can adapt the packages to many kinds of UNIX-like systems without manual user intervention. Autoconf creates a configuration script for a package from a template file that lists the operating system features that the package can use, in the form of M4 macro calls.
->
-> Producing configuration scripts using Autoconf requires [GNU M4](https://www.gnu.org/software/m4/m4.html).
-
-It's a maze of twisty shell scripts and domain-specific languages.
-
-> I'm surprised the version of automake is hard-coded like that--is that normal?
-
-No, and on Linux, it's not required -- `clisp` builds successfully. On MacOS, when I try to use bare `autoconf`, I get this error:
-
+### Describe the bug
+```console
+$ mutool -v
+dyld[36604]: Library not loaded: build/shared-release/libmupdf.dylib
+  Referenced from: <A9E5344D-4608-38EF-8FCF-9F3FFD530711> /nix/store/b8qsxwrqsysmg62b42g4l0q2q1sybj9h-mupdf-1.23.6-bin/bin/mutool
+  Reason: tried: 'build/shared-release/libmupdf.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OSbuild/shared-release/libmupdf.dylib' (no such file), 'build/shared-release/libmupdf.dylib' (no such file), '/usr/local/lib/libmupdf.dylib' (no such file), '/usr/lib/libmupdf.dylib' (no such file, not in dyld cache)
 ```
-autoreconf: error: cannot create /build-aux: No such file or directory
-```
+### Steps To Reproduce
+Run `git checkout b576bc2 && nix-build -A mupdf && ./result-bin/bin/mutool -v`.
 
-Like everything, I bet this too could be worked around.
+### Notify maintainers
+@vrthra @fpletz @lilyinstarlight
+
+### Metadata
+```console
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.6.0, macOS 13.6.1`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/store/2blpc1wdp6y5pncfmi3iqyz8d235jn45-plh9qjk66d6f8pibcybj33cppyvz48in-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/273711

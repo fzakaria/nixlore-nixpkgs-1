@@ -1,15 +1,15 @@
-From: "PgBiel" <PgBiel@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: typst-lsp
-Date: Tue, 12 Dec 2023 22:21:54 +0000
-Message-ID: <273835.c1852906014@nixpkgs.nixlore.dev>
-In-Reply-To: <273835@nixpkgs.nixlore.dev>
-References: <273835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Linux hardened kernel updates for 2023-12-12
+Date: Tue, 12 Dec 2023 22:23:35 +0000
+Message-ID: <273841.c1852908016@nixpkgs.nixlore.dev>
+In-Reply-To: <273841@nixpkgs.nixlore.dev>
+References: <273841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273835#issuecomment-1852906014
-X-GitHub-Login: PgBiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273841#issuecomment-1852908016
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be at 1.73.0 for the 23.11 channel (as opposed to 1.74.0 in the unstable channel), perhaps the wrong channel is being used to build? (Only idea I could think of for now :P)
+Built and booted into `Linux nixos 6.6.6-hardened1 #1-NixOS SMP PREEMPT_DYNAMIC Mon Dec 11 09:40:17 UTC 2023 x86_64 GNU/Linux`

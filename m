@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages.autoAddCudaCompatRunpathHook: broken on jetsons
-Date: Tue, 12 Dec 2023 16:39:08 +0000
-Message-ID: <273781.merged.1702399148@nixpkgs.nixlore.dev>
-In-Reply-To: <273781@nixpkgs.nixlore.dev>
-References: <273781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/nix-serve: fix module compatibility with unflaked Nix
+Date: Tue, 12 Dec 2023 16:39:58 +0000
+Message-ID: <273786.c1852406686@nixpkgs.nixlore.dev>
+In-Reply-To: <273786@nixpkgs.nixlore.dev>
+References: <273786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273781
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273786#issuecomment-1852406686
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 076fc3ad3158bdf0b04374570dfaa30fd0aaf9a9.
+I approve of my own code :+1:

@@ -1,45 +1,36 @@
-From: "unfokus" <unfokus@users.noreply.github.com>
+From: "Fiona Weber" <git@vidister.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor: 0.4.8.9 -> 0.4.8.10
-Date: Tue, 12 Dec 2023 02:39:56 +0000
-Message-ID: <273696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor: 0.4.8.9 -> 0.4.8.10
+Date: Tue, 12 Dec 2023 02:39:57 +0000
+Message-ID: <273696.patch.e580e17a7795@nixpkgs.nixlore.dev>
+In-Reply-To: <273696@nixpkgs.nixlore.dev>
+References: <273696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273696/commits/e580e17a779587fdaa1c9001e633f5b9ab9e8354
 X-GitHub-Login: unfokus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Updates Tor to v0.4.8.10.**
-
-There are security vulnerabilities in versions prior v0.4.8.10, the Tor team advises to update asap.
-See: https://gitlab.torproject.org/tpo/core/tor/-/raw/release-0.4.8/ReleaseNotes
-
-Patch created by running `passthru.UpdateScript`.
-GPG signature of release has been verified successfully.
-
-Should be backported to 23.11 in my opinion.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - `nixosTests.tor` succeeds
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/273696
-base-commit: b576bc2681ccc45a341f8dafa3361fe4e6bbfd1f
+ pkgs/tools/security/tor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
+index 34088e3afbc6..5fc68c0a1c29 100644
+--- a/pkgs/tools/security/tor/default.nix
++++ b/pkgs/tools/security/tor/default.nix
+@@ -30,11 +30,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "tor";
+-  version = "0.4.8.9";
++  version = "0.4.8.10";
+ 
+   src = fetchurl {
+     url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-Wbt9iJD2ExtM5TRPPc6l3rIYK39PEP8MtOTYHxGyz2U=";
++    sha256 = "sha256-5ii0+rcO20cncVsjzykxN1qfdoWsCPLFnqSYoXhGOoY=";
+   };
+ 
+   outputs = [ "out" "geoip" ];

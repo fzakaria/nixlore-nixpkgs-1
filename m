@@ -1,68 +1,17 @@
-From: "crabdancing" <crabdancing@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `klipper-firmware` fails to build when compiling for `avr` target
-Date: Tue, 12 Dec 2023 01:08:03 +0000
-Message-ID: <271063.c1851143251@nixpkgs.nixlore.dev>
-In-Reply-To: <271063@nixpkgs.nixlore.dev>
-References: <271063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hare: unstable-2023-10-23 -> unstable-2023-11-27; harec: unstable-2023-10-22 -> unstable-2023-11-29
+Date: Tue, 12 Dec 2023 01:51:33 +0000
+Message-ID: <271476.r1776462640@nixpkgs.nixlore.dev>
+In-Reply-To: <271476@nixpkgs.nixlore.dev>
+References: <271476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271063#issuecomment-1851143251
-X-GitHub-Login: crabdancing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476#pullrequestreview-1776462640
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How does it look outdated? I tried rerunning with `klipper-genconf` from a recent nixpkgs, with the same settings (ATMEGA1284, with everything else set to default), and it gave me what looks to be basically the same thing:
+Approved.
 
-```
-# CONFIG_LOW_LEVEL_OPTIONS is not set
-CONFIG_MACH_AVR=y
-# CONFIG_MACH_ATSAM is not set
-# CONFIG_MACH_ATSAMD is not set
-# CONFIG_MACH_LPC176X is not set
-# CONFIG_MACH_STM32 is not set
-# CONFIG_MACH_HC32F460 is not set
-# CONFIG_MACH_RP2040 is not set
-# CONFIG_MACH_PRU is not set
-# CONFIG_MACH_AR100 is not set
-# CONFIG_MACH_LINUX is not set
-# CONFIG_MACH_SIMU is not set
-CONFIG_AVR_SELECT=y
-CONFIG_BOARD_DIRECTORY="avr"
-# CONFIG_MACH_atmega2560 is not set
-# CONFIG_MACH_atmega1280 is not set
-# CONFIG_MACH_at90usb1286 is not set
-# CONFIG_MACH_at90usb646 is not set
-# CONFIG_MACH_atmega32u4 is not set
-CONFIG_MACH_atmega1284p=y
-# CONFIG_MACH_atmega644p is not set
-# CONFIG_MACH_atmega328p is not set
-# CONFIG_MACH_atmega328 is not set
-# CONFIG_MACH_atmega168 is not set
-CONFIG_MCU="atmega1284p"
-CONFIG_AVRDUDE_PROTOCOL="arduino"
-CONFIG_CLOCK_FREQ=16000000
-CONFIG_AVR_CLKPR=-1
-CONFIG_AVR_STACK_SIZE=256
-CONFIG_AVR_WATCHDOG=y
-CONFIG_SERIAL=y
-CONFIG_SERIAL_BAUD_U2X=y
-CONFIG_SERIAL_PORT=0
-CONFIG_SERIAL_BAUD=250000
-CONFIG_USB_VENDOR_ID=0x1d50
-CONFIG_USB_DEVICE_ID=0x614e
-CONFIG_USB_SERIAL_NUMBER="12345"
-CONFIG_CANBUS_FREQUENCY=500000
-CONFIG_HAVE_GPIO=y
-CONFIG_HAVE_GPIO_ADC=y
-CONFIG_HAVE_GPIO_SPI=y
-CONFIG_HAVE_GPIO_I2C=y
-CONFIG_HAVE_GPIO_HARD_PWM=y
-CONFIG_HAVE_GPIO_BITBANGING=y
-CONFIG_HAVE_STRICT_TIMING=y
-CONFIG_INLINE_STEPPER_HACK=y
-```
-
-Edit: diff shows the output to have not changed since the last time this utility was run.
-
-Edit 2: tried with klipper-genconf from a recent _master_ version of nixpkgs, (8cfef6986adfb599ba379ae53c9f5631ecd2fd9c) with the same result.
+Reviewed-by: ghost <ghost@users.noreply.github.com>

@@ -1,23 +1,27 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-static-sites-client: 1.0.024941 -> 1.0.025241
-Date: Tue, 12 Dec 2023 08:11:56 +0000
-Message-ID: <273481.r1776874368@nixpkgs.nixlore.dev>
-In-Reply-To: <273481@nixpkgs.nixlore.dev>
-References: <273481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librealsense: 2.45.0 -> 2.54.2
+Date: Tue, 12 Dec 2023 08:16:28 +0000
+Message-ID: <273539.rc1423606087@nixpkgs.nixlore.dev>
+In-Reply-To: <273539.rc1423599237@nixpkgs.nixlore.dev>
+References: <273539@nixpkgs.nixlore.dev> <273539.rc1423599237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273481#pullrequestreview-1776874368
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273539#discussion_r1423606087
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
+> @@ -42,22 +42,9 @@ stdenv.mkDerivation rec {
+> [...]
+> -    # https://github.com/IntelRealSense/librealsense/pull/9253
+> -    (fetchpatch {
+> -      url = "https://github.com/IntelRealSense/librealsense/commit/beb4c44debc8336de991c983274cad841eb5c323.patch";
+> -      sha256 = "05mxsd2pz3xrvywdqyxkwdvxx8hjfxzcgl51897avz4v2j89pyq8";
+> -    })
+> -    ./py_sitepackage_dir.patch
+>      ./py_pybind11_no_external_download.patch
+>    ];
 
-Result of `nixpkgs-review pr 273481` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- azure-static-sites-client
-
-Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
+or if possible, put the presets in `$out/share/librealsense2`

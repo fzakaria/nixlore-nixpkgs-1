@@ -1,23 +1,27 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/48] Changes to build GHC 9.8 (and HLS) on `aarch64-darwin`
-Date: Tue, 12 Dec 2023 22:23:56 +0000
-Message-ID: <273710.r1778536622@nixpkgs.nixlore.dev>
-In-Reply-To: <273710@nixpkgs.nixlore.dev>
-References: <273710@nixpkgs.nixlore.dev>
+Date: Tue, 12 Dec 2023 23:17:30 +0000
+Message-ID: <273710.rc1424674267@nixpkgs.nixlore.dev>
+In-Reply-To: <273710.rc1423405413@nixpkgs.nixlore.dev>
+References: <273710@nixpkgs.nixlore.dev> <273710.rc1423405413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273710#pullrequestreview-1778536622
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273710#discussion_r1424674267
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+> @@ -48,27 +49,119 @@ self: super: {
+> [...]
+> +  tagged = super.tagged_0_8_8;
+> +  tasty-hspec = super.tasty-hspec_1_2_0_4;
+> +  th-abstraction = super.th-abstraction_0_6_0_0;
+> +
+> +  cabal-fmt =
+> +    if pkgs.stdenv.targetPlatform.isDarwin && pkgs.stdenv.targetPlatform.isAarch64 then
+> +      overrideCabal (drv: {
+> +        enableSeparateBinOutput = false;
 
-Thank you so much! This was certainly quite some work and I am super grateful.
-
-I agree with @sternenseemann’s feedback. 
-
-I noticed that quite a few of the packages you are fixing are not actually used by hls, but that’s not a problem. It will be helpful in the future, once hls supports more plugins.
-
-Reviewed-by: maralorn <maralorn@users.noreply.github.com>
+Got merged, so if you rebase on haskell-updates, you can just drop this override.

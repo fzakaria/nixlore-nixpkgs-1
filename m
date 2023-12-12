@@ -1,27 +1,19 @@
-From: "CarlosCraveiro" <CarlosCraveiro@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simulide: init at 0.4.15-SR10
-Date: Tue, 12 Dec 2023 02:43:58 +0000
-Message-ID: <273641.rc1423340284@nixpkgs.nixlore.dev>
-In-Reply-To: <273641.rc1423320414@nixpkgs.nixlore.dev>
-References: <273641@nixpkgs.nixlore.dev> <273641.rc1423320414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages.cudnn: hash correction and 8.9.6.50 -> 8.9.7.29
+Date: Tue, 12 Dec 2023 02:45:39 +0000
+Message-ID: <273604.c1851215044@nixpkgs.nixlore.dev>
+In-Reply-To: <273604@nixpkgs.nixlore.dev>
+References: <273604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273641#discussion_r1423340284
-X-GitHub-Login: CarlosCraveiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273604#issuecomment-1851215044
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/simulide/default.nix b/pkgs/applications/science/electronics/simulide/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +    postBuild = ''
-> +      mkdir -p $out/share/pixmaps/ $out/share/applications
-> +      cp ${appimage-contents}/simulide.png $out/share/pixmaps
-> +      cp ${desktopItem}/share/applications/* $out/share/applications/
-> +    '';
-> +
-> +    meta = with lib; {
+@ConnorBaker yes https://hercules-ci.com/github/SomeoneSerge/nixpkgs-cuda-ci/jobs/7448
 
-Thanks for the suggestion! I applied the changes and now it's working!!
+> I agree, but I don't have the bandwidth at the moment to work on that.
+
+Yea this is definitely not the top priority

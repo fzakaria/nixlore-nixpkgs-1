@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dvc-data: 2.22.6 -> 2.23.1
-Date: Tue, 12 Dec 2023 13:45:41 +0000
-Message-ID: <273723.merged.1702388741@nixpkgs.nixlore.dev>
-In-Reply-To: <273723@nixpkgs.nixlore.dev>
-References: <273723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2023-12-07 -> 2023-12-12
+Date: Tue, 12 Dec 2023 13:45:55 +0000
+Message-ID: <273722.merged.1702388755@nixpkgs.nixlore.dev>
+In-Reply-To: <273722@nixpkgs.nixlore.dev>
+References: <273722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273722
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5aeccda923b90a744708f3ba140ef85245dbad72.
+Merged into master as 81256a3c2062c11cf18a537e64078047efd252fb.

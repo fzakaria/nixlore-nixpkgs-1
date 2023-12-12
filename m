@@ -1,16 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-{beta,devedition}-unwrapped: 121.0b5 -> 121.0b9
+Subject: [PATCH 1/2] firefox-beta-unwrapped: 121.0b5 -> 121.0b9
 Date: Tue, 12 Dec 2023 00:49:36 +0000
-Message-ID: <273667.c1851128841@nixpkgs.nixlore.dev>
-In-Reply-To: <273667@nixpkgs.nixlore.dev>
-References: <273667@nixpkgs.nixlore.dev>
+Message-ID: <273679.patch.5728846f3fd1@nixpkgs.nixlore.dev>
+In-Reply-To: <273679@nixpkgs.nixlore.dev>
+References: <273679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273667#issuecomment-1851128841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273679/commits/5728846f3fd16baf0a85d945fda478052eeee88e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #273679
+(cherry picked from commit 1ee947324d9fe05e3075216887110cb8393059a0)
+---
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 9a59b5c4f4ea..6ba1488f44e3 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -29,11 +29,11 @@
+ 
+   firefox-beta = buildMozillaMach rec {
+     pname = "firefox-beta";
+-    version = "121.0b5";
++    version = "121.0b9";
+     applicationName = "Mozilla Firefox Beta";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "1c9d2e8fe32687e95af5cf335ef219e70847977568ca636a322c2804f6408d054236df4196e03fc666ac3245ca4a3a9785caf56e1d928a1850f4b34ab5237f8c";
++      sha512 = "a107ba7127f40763325335136c5aeaf6d873dd9ca1c8ca95d93e96b377b41a0974056c84e8323c51ed57e01a2e4ef9996ef2ee2d804053aa2226bd837026523a";
+     };
+ 
+     meta = {

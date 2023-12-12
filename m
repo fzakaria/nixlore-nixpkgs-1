@@ -1,41 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "moonshxne" <moonshxne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catch2_3: 3.4.0 -> 3.5.0
-Date: Tue, 12 Dec 2023 05:00:37 +0000
-Message-ID: <273712.patch.701410a98791@nixpkgs.nixlore.dev>
-In-Reply-To: <273712@nixpkgs.nixlore.dev>
-References: <273712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Changes to build GHC 9.8 (and HLS) on `aarch64-darwin`
+Date: Tue, 12 Dec 2023 05:01:23 +0000
+Message-ID: <273710.rc1423405413@nixpkgs.nixlore.dev>
+In-Reply-To: <273710.patch.c238ff1fff06@nixpkgs.nixlore.dev>
+References: <273710@nixpkgs.nixlore.dev> <273710.patch.c238ff1fff06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273712/commits/701410a98791b01678c89c56a9d4fa2e1a01e6dc
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273710#discussion_r1423405413
+X-GitHub-Login: moonshxne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/catchorg/Catch2/compare/v3.4.0...v3.5.0
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+> @@ -48,27 +49,119 @@ self: super: {
+> [...]
+> +  tagged = super.tagged_0_8_8;
+> +  tasty-hspec = super.tasty-hspec_1_2_0_4;
+> +  th-abstraction = super.th-abstraction_0_6_0_0;
+> +
+> +  cabal-fmt =
+> +    if pkgs.stdenv.targetPlatform.isDarwin && pkgs.stdenv.targetPlatform.isAarch64 then
+> +      overrideCabal (drv: {
+> +        enableSeparateBinOutput = false;
 
-Changelog: https://github.com/catchorg/Catch2/blob/v3.5.0/docs/release-notes.md
----
- pkgs/development/libraries/catch2/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/catch2/3.nix b/pkgs/development/libraries/catch2/3.nix
-index f064eb7a4fdb..ba93701b5669 100644
---- a/pkgs/development/libraries/catch2/3.nix
-+++ b/pkgs/development/libraries/catch2/3.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "catch2";
--  version = "3.4.0";
-+  version = "3.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "catchorg";
-     repo = "Catch2";
-     rev = "v${version}";
--    hash = "sha256-DqGGfNjKPW9HFJrX9arFHyNYjB61uoL6NabZatTWrr0=";
-+    hash = "sha256-jXrLZiVHi/TAZ0lEENHkCYlcCW59wOrXCfz1mHBFEfQ=";
-   };
- 
-   nativeBuildInputs = [
+Encountered https://github.com/NixOS/nixpkgs/issues/140774 but for `cabal-fmt` and setting `enableSeparateBinOutput` actually worked. Not sure if this is cause for concern?

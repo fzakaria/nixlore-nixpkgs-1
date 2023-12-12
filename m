@@ -1,19 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svt-av1: 1.7.0 -> 1.8.0
-Date: Tue, 12 Dec 2023 16:34:14 +0000
-Message-ID: <273751.r1777967864@nixpkgs.nixlore.dev>
-In-Reply-To: <273751@nixpkgs.nixlore.dev>
-References: <273751@nixpkgs.nixlore.dev>
+Subject: Re: Kde Partition Manager has entire window disabled
+Date: Tue, 12 Dec 2023 16:37:44 +0000
+Message-ID: <273659.c1852402674@nixpkgs.nixlore.dev>
+In-Reply-To: <273659@nixpkgs.nixlore.dev>
+References: <273659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273751#pullrequestreview-1777967864
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273659#issuecomment-1852402674
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, and the upstream performance improvements sound quite nice  :ok_hand:
-
-Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>
+kpmcore needs dbus access for the program to work, so you have to use `programs.partition-manager.enable` instead.

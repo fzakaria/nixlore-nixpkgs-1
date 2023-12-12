@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosquitto: fix pkg-config files
-Date: Tue, 12 Dec 2023 20:38:45 +0000
-Message-ID: <273652.c1852777237@nixpkgs.nixlore.dev>
-In-Reply-To: <273652@nixpkgs.nixlore.dev>
-References: <273652@nixpkgs.nixlore.dev>
+Subject: Re: QGIS PyQGIS bug/crash regression
+Date: Tue, 12 Dec 2023 20:46:25 +0000
+Message-ID: <273561.c1852786417@nixpkgs.nixlore.dev>
+In-Reply-To: <273561@nixpkgs.nixlore.dev>
+References: <273561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273652#issuecomment-1852777237
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273561#issuecomment-1852786417
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+In latest nixpkgs master:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3087
+```
+nix why-depends .#qgis .#python3Packages.pyqt5_sip
+
+nix/store/q0sbp8brz7j6frpkc9gs8xqyknf5wkah-qgis-3.34.1
+└───/nix/store/d46yqf5f2cmjz8dm3y26hwqdqc54zkih-python3.11-pyqt5-sip-12.11.0
+```

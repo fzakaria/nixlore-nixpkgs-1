@@ -1,47 +1,140 @@
-From: "sinanmohd" <sinanmohd@users.noreply.github.com>
+From: "sinanmohd" <sinan@sinanmohd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dendrite: 0.13.4 -> 0.13.5
-Date: Tue, 12 Dec 2023 16:33:37 +0000
-Message-ID: <273785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dendrite: 0.13.4 -> 0.13.5
+Date: Tue, 12 Dec 2023 16:33:38 +0000
+Message-ID: <273785.patch.75db2823b4a6@nixpkgs.nixlore.dev>
+In-Reply-To: <273785@nixpkgs.nixlore.dev>
+References: <273785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273785/commits/75db2823b4a61d32495869750877c846d5552cc6
 X-GitHub-Login: sinanmohd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/so/solr/package.nix  | 90 +++++++++++++++++++++++++++++++
+ pkgs/servers/dendrite/default.nix |  6 +--
+ 2 files changed, 93 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/so/solr/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273785
-base-commit: 624c1f56c3fbe37130a6c96195023907d20c8062
+diff --git a/pkgs/by-name/so/solr/package.nix b/pkgs/by-name/so/solr/package.nix
+new file mode 100644
+index 000000000000..a9f2e8e239f1
+--- /dev/null
++++ b/pkgs/by-name/so/solr/package.nix
+@@ -0,0 +1,90 @@
++{ stdenv
++, lib
++, fetchzip
++, makeWrapper
++, jre
++, nixosTests
++, callPackage
++, confFile ? null
++, plugins ? [ ]
++, extraFeatures ? [ ]
++, disabledFeatures ? [ ]
++}:
++
++let
++  featuresSubcommand = ''
++    ${lib.optionalString (extraFeatures != [ ]) "--features=${lib.concatStringsSep "," extraFeatures}"} \
++    ${lib.optionalString (disabledFeatures != [ ]) "--features-disabled=${lib.concatStringsSep "," disabledFeatures}"}
++  '';
++in stdenv.mkDerivation rec {
++  pname = "keycloak";
++  version = "23.0.0";
++
++  src = fetchzip {
++    url = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
++    hash = "sha256-PlOlrWWIBE4wdGp6yVBYj4Ju1QRd/aCMrSv8+LffvFo=";
++  };
++
++  nativeBuildInputs = [ makeWrapper jre ];
++
++  patches = [
++    # Make home.dir and config.dir configurable through the
++    # KC_HOME_DIR and KC_CONF_DIR environment variables.
++    ./config_vars.patch
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++  '' + lib.optionalString (confFile != null) ''
++    install -m 0600 ${confFile} conf/keycloak.conf
++  '' + ''
++    install_plugin() {
++      if [ -d "$1" ]; then
++        find "$1" -type f \( -iname \*.ear -o -iname \*.jar \) -exec install -m 0500 "{}" "providers/" \;
++      else
++        install -m 0500 "$1" "providers/"
++      fi
++    }
++    ${lib.concatMapStringsSep "\n" (pl: "install_plugin ${lib.escapeShellArg pl}") plugins}
++  '' + ''
++    patchShebangs bin/kc.sh
++    export KC_HOME_DIR=$(pwd)
++    export KC_CONF_DIR=$(pwd)/conf
++    bin/kc.sh build ${featuresSubcommand}
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    cp -r * $out
++
++    rm $out/bin/*.{ps1,bat}
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    for script in $(find $out/bin -type f -executable); do
++      wrapProgram "$script" --set JAVA_HOME ${jre} --prefix PATH : ${jre}/bin
++    done
++  '';
++
++  passthru = {
++    tests = nixosTests.keycloak;
++    plugins = callPackage ./all-plugins.nix { };
++    enabledPlugins = plugins;
++  };
++
++  meta = with lib; {
++    homepage = "https://www.keycloak.org/";
++    description = "Identity and access management for modern applications and services";
++    sourceProvenance = with sourceTypes; [ binaryBytecode ];
++    license = licenses.asl20;
++    platforms = jre.meta.platforms;
++    maintainers = with maintainers; [ ngerstle talyz ];
++  };
++
++}
+diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
+index 4dfe4b33318c..720b41a9350c 100644
+--- a/pkgs/servers/dendrite/default.nix
++++ b/pkgs/servers/dendrite/default.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule rec {
+   pname = "matrix-dendrite";
+-  version = "0.13.4";
++  version = "0.13.5";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "dendrite";
+     rev = "v${version}";
+-    hash = "sha256-Hy3QuwAHmZSsjy5A/1mrmrxdtle466HsQtDat3tYS8s=";
++    hash = "sha256-tKywmFSSWc538i7raCrZnFpMDnFMT23hYVoYndnIKJ4=";
+   };
+ 
+-  vendorHash = "sha256-M7ogR1ya+sqlWVQpaXlvJy9YwhdM4XBDw8e2ZBPvEGY=";
++  vendorHash = "sha256-eFoXUroJgrstNYjSYsP6o0vTEW2k/+6JjyVn6bb4um8=";
+ 
+   subPackages = [
+     # The server

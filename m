@@ -1,43 +1,32 @@
 From: "Fiona Zhao" <fiona.zyue@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/48] Jailbreak `hw-fingertree`, `hw-fingertree-strict`, and `hw-prim` for GHC 9.8
-Date: Tue, 12 Dec 2023 04:42:29 +0000
-Message-ID: <273710.patch.6f3c90335d59@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/48] dontCheck `lifted-base` because GHC 9.8 can't compile test suite
+Date: Tue, 12 Dec 2023 04:42:30 +0000
+Message-ID: <273710.patch.ff3321176974@nixpkgs.nixlore.dev>
 In-Reply-To: <273710@nixpkgs.nixlore.dev>
 References: <273710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273710/commits/6f3c90335d597d8ffa5f2dc8c11b1ddd8f44d48c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273710/commits/ff332117697430a259b4f9ff9a2b902a776bf487
 X-GitHub-Login: moonshxne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/basvandijk/lifted-base/issues/36
 ---
- .../development/haskell-modules/configuration-ghc-9.8.x.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index 38284be543a9..9a8f7ef05b9f 100644
+index 9a8f7ef05b9f..04b1e46f60c4 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -51,9 +51,9 @@ self: super: {
+@@ -89,6 +89,9 @@ self: super: {
+   hw-fingertree-strict = doJailbreak super.hw-fingertree-strict; # deepseq >=1.4 && <1.5
+   hw-prim = doJailbreak super.hw-prim; # ghc-prim >=0.5 && <0.11
  
-   alex = super.alex_3_4_0_1;
-   bifunctors = super.bifunctors_5_6_1;
-+  doctest = super.doctest_0_22_2;
-   fourmolu = super.fourmolu_0_14_1_0;
-   free = super.free_5_2;
--  doctest = super.doctest_0_22_2;
-   # ghc-lib 9.8.1.20231121 required for Cabal to build: https://github.com/digital-asset/ghc-lib/issues/495
-   ghc-lib = super.ghc-lib_9_8_1_20231121;
-   ghc-lib-parser = super.ghc-lib-parser_9_8_1_20231121;
-@@ -85,6 +85,10 @@ self: super: {
- 
-   hpc-coveralls = doJailbreak super.hpc-coveralls; # https://github.com/guillaume-nargeot/hpc-coveralls/issues/82
- 
-+  hw-fingertree = doJailbreak super.hw-fingertree; # deepseq >=1.4 && <1.5
-+  hw-fingertree-strict = doJailbreak super.hw-fingertree-strict; # deepseq >=1.4 && <1.5
-+  hw-prim = doJailbreak super.hw-prim; # ghc-prim >=0.5 && <0.11
++  # Can't compile test suite: https://github.com/basvandijk/lifted-base/issues/36
++  lifted-base = dontCheck super.lifted-base;
 +
    newtype-generics = doJailbreak super.newtype-generics; # base >=4.9 && <4.19
  

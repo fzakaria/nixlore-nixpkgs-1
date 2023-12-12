@@ -1,50 +1,49 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "ostrolucky" <ostrolucky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] check-jsonschema: 0.25.0 -> 0.27.3
-Date: Tue, 12 Dec 2023 21:14:20 +0000
-Message-ID: <273831.patch.15e7f1e4f973@nixpkgs.nixlore.dev>
-In-Reply-To: <273831@nixpkgs.nixlore.dev>
-References: <273831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpExtensions.relay: Fix dylib in Darwin
+Date: Tue, 12 Dec 2023 21:20:14 +0000
+Message-ID: <273832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273831/commits/15e7f1e4f9733c340ccfe7352068e02278e2c746
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273832
+X-GitHub-Login: ostrolucky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
-Co-Authored-By: Victor Engmark <victor@engmark.name>
----
- pkgs/development/tools/check-jsonschema/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/check-jsonschema/default.nix b/pkgs/development/tools/check-jsonschema/default.nix
-index 01b31266d0a3..3731e3e7e5f3 100644
---- a/pkgs/development/tools/check-jsonschema/default.nix
-+++ b/pkgs/development/tools/check-jsonschema/default.nix
-@@ -4,7 +4,7 @@ with python3.pkgs;
- 
- buildPythonApplication rec {
-   pname = "check-jsonschema";
--  version = "0.25.0";
-+  version = "0.27.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -13,7 +13,7 @@ buildPythonApplication rec {
-     owner = "python-jsonschema";
-     repo = "check-jsonschema";
-     rev = version;
--    hash = "sha256-Hss4MgE09v2KvL8OIapFgocO+5EWE2WEr5xBAjhwNeE=";
-+    hash = "sha256-WXvhlkU1dRNKhW3sMakd644W56xv8keMjSZL4MrQEc8=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -21,6 +21,7 @@ buildPythonApplication rec {
-     jsonschema
-     requests
-     click
-+    regress
-   ];
- 
-   nativeCheckInputs = [
+Regression from https://github.com/NixOS/nixpkgs/pull/270128
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273832
+base-commit: 1a5412e14030d2a00281021d5f8ef05b31027912

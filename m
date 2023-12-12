@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile_3_0: remove inactive maintainers
-Date: Tue, 12 Dec 2023 14:24:50 +0000
-Message-ID: <272224.merged.1702391090@nixpkgs.nixlore.dev>
-In-Reply-To: <272224@nixpkgs.nixlore.dev>
-References: <272224@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_mpvScripts.{blacklistExtensions,_seekTo}:_unsta?= =?utf-8?q?ble-2022-10-02_=E2=86=92_2023-11-25?=
+Date: Tue, 12 Dec 2023 17:19:57 +0000
+Message-ID: <272108.rc1424337362@nixpkgs.nixlore.dev>
+In-Reply-To: <272108.patch.941397c1b141@nixpkgs.nixlore.dev>
+References: <272108@nixpkgs.nixlore.dev> <272108.patch.941397c1b141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272224
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272108#discussion_r1424337362
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a9a16276e1ea4d4c7b9475cce06e514139ccb0a.
+> diff --git a/pkgs/applications/video/mpv/scripts/occivink.nix b/pkgs/applications/video/mpv/scripts/occivink.nix
+> @@ -1,27 +1,55 @@
+> [...]
+> +  inherit (lib) getAttrs recursiveUpdate;
+> +
+>    camelToKebab = let
+>      inherit (lib.strings) match stringAsChars toLower;
+>      isUpper = match "[A-Z]";
+>    in stringAsChars (c: if isUpper c != null then "-${toLower c}" else c);
+>  
+> +  repoMetadata = lib.importJSON ./occivink.json;
+
+why are you loading it as json?

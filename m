@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Arjun31415" <Arjun31415@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmus: fix feature detection on darwin
-Date: Tue, 12 Dec 2023 01:45:13 +0000
-Message-ID: <271584.c1851171217@nixpkgs.nixlore.dev>
-In-Reply-To: <271584@nixpkgs.nixlore.dev>
-References: <271584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-dekstop-beta: 6.40.0-beta.2 -> 6.41.0-beta.1
+Date: Tue, 12 Dec 2023 06:56:04 +0000
+Message-ID: <271588.closed.1702364164@nixpkgs.nixlore.dev>
+In-Reply-To: <271588@nixpkgs.nixlore.dev>
+References: <271588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271584#issuecomment-1851171217
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271588
+X-GitHub-Login: Arjun31415
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My apologies this slipped my mind! I've made those changes and it should be good to go now
+Closed without merging.

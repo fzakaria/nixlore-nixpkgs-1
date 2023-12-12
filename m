@@ -1,15 +1,28 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hare: unstable-2023-10-23 -> unstable-2023-11-27; harec: unstable-2023-10-22 -> unstable-2023-11-29
-Date: Tue, 12 Dec 2023 22:56:52 +0000
-Message-ID: <271476.c1852942773@nixpkgs.nixlore.dev>
-In-Reply-To: <271476@nixpkgs.nixlore.dev>
-References: <271476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] plasmahud: fix runtime errors and other cleanup
+Date: Tue, 12 Dec 2023 23:41:45 +0000
+Message-ID: <271479.rc1424687567@nixpkgs.nixlore.dev>
+In-Reply-To: <271479.rc1424497239@nixpkgs.nixlore.dev>
+References: <271479@nixpkgs.nixlore.dev> <271479.rc1424497239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476#issuecomment-1852942773
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271479#discussion_r1424687567
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds, anything else needed before the merge?
+> diff --git a/pkgs/misc/plasma-hud/default.nix b/pkgs/misc/plasma-hud/default.nix
+> @@ -1,42 +1,54 @@
+> [...]
+> +    pygobject3
+>      setproctitle
+>      xlib
+> -    pygobject3
+> -    gobject-introspection
+> -  ];
+> -  format = "other";
+> +  ]) ++ [ rofi ];
+
+I'm aware, but I would rather be explicit.
+Frankly I'd just remove the `with` entirely, if this was my own codebase.

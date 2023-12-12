@@ -1,19 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_nixos/doc:_Add_chapter_=E2=80=9Cnecessary_syste?= =?utf-8?q?m_state=E2=80=9D?=
-Date: Tue, 12 Dec 2023 21:32:11 +0000
-Message-ID: <273384.r1778469902@nixpkgs.nixlore.dev>
-In-Reply-To: <273384@nixpkgs.nixlore.dev>
-References: <273384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add package simplex-chat
+Date: Tue, 12 Dec 2023 22:33:02 +0000
+Message-ID: <273238.c1852918954@nixpkgs.nixlore.dev>
+In-Reply-To: <273238@nixpkgs.nixlore.dev>
+References: <273238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273384#pullrequestreview-1778469902
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273238#issuecomment-1852918954
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This is really good, ready to merge from my side.
-
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+I would actually really like to try out simplex-chat. But the amount of vendoring here is a real bummer. I am also tentatively against merging like this.

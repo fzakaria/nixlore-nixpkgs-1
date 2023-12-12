@@ -1,31 +1,41 @@
 From: "Fiona Zhao" <fiona.zyue@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/48] Qualify `lib`
-Date: Tue, 12 Dec 2023 04:42:38 +0000
-Message-ID: <273710.patch.f64b3550b3dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/48] Jailbreak `primitive-unlifted` for GHC 9.8.1
+Date: Tue, 12 Dec 2023 04:42:39 +0000
+Message-ID: <273710.patch.630f48075fa0@nixpkgs.nixlore.dev>
 In-Reply-To: <273710@nixpkgs.nixlore.dev>
 References: <273710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273710/commits/f64b3550b3dc75e884b6a5bd04174190becdf6c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273710/commits/630f48075fa045dce05cf9dd6dd2929da937dc53
 X-GitHub-Login: moonshxne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index d6211f854d1d..eeffe2b4bd7a 100644
+index eeffe2b4bd7a..a147af945d6f 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -87,7 +87,7 @@ self: super: {
-       sha256 = "1f2q5p9nh4ccyrkc2fx6xjiq8v15i6myf01ajcw541dqc8z5aiw0";
-     };
-     editedCabalFile = null;
--    license = lib.licenses.bsd2;
-+    license = pkgs.lib.licenses.bsd2;
-   }) super.double-conversion;
+@@ -75,7 +75,7 @@ self: super: {
+   ChasingBottoms = dontCheck (doJailbreak super.ChasingBottoms); # base >=4.2 && <4.19
  
-   generic-lens-core = doJailbreak super.generic-lens-core; # text >= 1.2 && < 1.3 || >= 2.0 && < 2.1
+   # https://github.com/obsidiansystems/commutative-semigroups/issues/13
+-  commutative-semigroups = doJailbreak super.commutative-semigroups;
++  commutative-semigroups = doJailbreak super.commutative-semigroups; # base >=4.6 && <4.19
+ 
+   dates = doJailbreak super.dates; # base >=4.9 && <4.16
+ 
+@@ -106,6 +106,9 @@ self: super: {
+ 
+   newtype-generics = doJailbreak super.newtype-generics; # base >=4.9 && <4.19
+ 
++  # https://github.com/haskell-primitive/primitive-unlifted/issues/39
++  primitive-unlifted = doJailbreak super.primitive-unlifted; # bytestring >=0.10.8.2 && <0.12
++
+   retrie = doJailbreak super.retrie; # base >=4.11 && <4.18, bytestring >=0.10.8 && <0.12
+ 
+   wl-pprint-extras = doJailbreak super.wl-pprint-extras; # containers >=0.4 && <0.6 is too tight; https://github.com/ekmett/wl-pprint-extras/issues/17

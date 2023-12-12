@@ -1,20 +1,17 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "ahirner" <ahirner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentelemetry-collector: 0.90.1 -> 0.92.0, opentelemetry-collector-contrib: 0.87.0 -> 0.92.0
-Date: Tue, 12 Dec 2023 16:41:54 +0000
-Message-ID: <273739.c1852410143@nixpkgs.nixlore.dev>
-In-Reply-To: <273739@nixpkgs.nixlore.dev>
-References: <273739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: add SystemConfiguration for darwin, fixes ld
+Date: Tue, 12 Dec 2023 16:41:55 +0000
+Message-ID: <273647.c1852410178@nixpkgs.nixlore.dev>
+In-Reply-To: <273647@nixpkgs.nixlore.dev>
+References: <273647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273739#issuecomment-1852410143
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273647#issuecomment-1852410178
+X-GitHub-Login: ahirner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273739` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+`nix run .#vector` evaluated and ran on my nix-darwin `2.18.1` with flakes.
 
-  2 packages built:
-
-- opentelemetry-collector
-- opentelemetry-collector-contrib
+How to repro this [ofborg-eval](https://gist.github.com/GrahamcOfBorg/ed8ca08ea0a1c71907cce35b27373c29)?

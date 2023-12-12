@@ -1,66 +1,95 @@
-From: "nixdrin" <nixdrin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.rider: fix dotnet linking
-Date: Tue, 12 Dec 2023 10:52:34 +0000
-Message-ID: <272842.rc1423819769@nixpkgs.nixlore.dev>
-In-Reply-To: <272842.patch.33207dd7fcb3@nixpkgs.nixlore.dev>
-References: <272842@nixpkgs.nixlore.dev> <272842.patch.33207dd7fcb3@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llama-cpp
+Date: Tue, 12 Dec 2023 10:59:33 +0000
+Message-ID: <272569.c1851811237@nixpkgs.nixlore.dev>
+In-Reply-To: <272569@nixpkgs.nixlore.dev>
+References: <272569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272842#discussion_r1423819769
-X-GitHub-Login: nixdrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272569#issuecomment-1851811237
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-> @@ -183,25 +185,34 @@ rec {
-> [...]
-> +        fontconfig  # plugins/dotTrace/DotFiles/linux-*/libSkiaSharp.so
-> +      ];
-> +      dontAutoPatchelf = true;
-> +      postFixup = (attrs.postFixup or "") + lib.optionalString (stdenv.isLinux) ''
->          (
->            cd $out/rider
-> -
-> -          ls -d $PWD/plugins/cidr-debugger-plugin/bin/lldb/linux/*/lib/python3.8/lib-dynload/* |
-
-Sorry, I'm just slowly beginning to understand now what's really going on here. I'm afraid I may have mislead you with my initial comment.
-
-The reason `autoPatchelf` is gone is perhaps not because it was mistakenly removed. Actually the `autoPatchelfHook` is already in `bin/linux.nix` and it just unconditionally patches all binaries it finds if `dontAutoPatchelf` is not set. So we don't necessarily need to have the explicit `autoPatchelf` at some point, and we probably also shouldn't remove the line I have commented on here.
-
-As far as I can tell the **actual problem** is simply that the dotnet symlinking doesn't happen properly, because the line removing the original copy was removed. If one looks at the resulting directory in the Nix store then one sees a funny symlink of 
-
-- rider/lib/ReSharperHost/linux-x64/dotnet/ighiv2ngd0w1ccizg95y07kc5zzr5drr-dotnet-sdk-7.0.404
-  - to /nix/store/ighiv2ngd0w1ccizg95y07kc5zzr5drr-dotnet-sdk-7.0.404
-
-but it's actually supposed to be
-
-- rider/lib/ReSharperHost/linux-x64/dotnet
-  - to /nix/store/ighiv2ngd0w1ccizg95y07kc5zzr5drr-dotnet-sdk-7.0.404
-
-What I think you should do to fix this properly is:
-
-1. Drop the following commits again:
-   - [jetbrains.rider: fix dependencies](https://github.com/NixOS/nixpkgs/pull/272842/commits/8e78fc8f58dbb08f5b2bc79f80d9f60c5f2b90ff)
-   - [jetbrains.rider: re-introduce autoPatchelf](https://github.com/NixOS/nixpkgs/pull/272842/commits/994803fb989213aeb2cc320c0e5e48cfaf9b41ce)
-   - [jetbrains.rider: do not hardcode x64 paths](https://github.com/NixOS/nixpkgs/pull/272842/commits/d3128e692b9542981ea631df7104f183148cf265)
-2. Just fix the dotnet symlinking, e.g. with
-
-```diff
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index fc73117ec82b..cedde88b3f36 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -201,6 +201,7 @@ rec {
-             --replace-needed libcrypt.so.1 libcrypt.so
- 
-           for dir in lib/ReSharperHost/linux-*; do
-+            rm -r $dir/dotnet
-             ln -s ${dotnet-sdk_7} $dir/dotnet
-           done
-         )
+the `openblasSupport = false` worked  for me until I updated to the latest nixos-unstable:
 ```
-
-I'd keep the `dotnet-sdk` at version 7 because that's what JetBrains normally still ships with Rider.
-
-This makes everything work properly in my quick tests. Sorry for all the back and forth :sweat_smile:
+       >   "-L/nix/store/sxr2bhshikyqylhbdk3zjwlxkw5pxns7-cudatoolkit-11.8.0-merged/bin/..//lib64/stubs"
+       >   "-L/nix/store/sxr2bhshikyqylhbdk3zjwlxkw5pxns7-cudatoolkit-11.8.0-merged/bin/..//lib64"
+       >
+       >
+       >   #$ CUDAFE_FLAGS=
+       >
+       >   #$ PTXAS_FLAGS=
+       >
+       >   #$ rm tmp/a_dlink.reg.c
+       >
+       >   #$ gcc -D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -E -x c++
+       >   -DCUDA_DOUBLE_MATH_FUNCTIONS -D__CUDACC__ -D__NVCC__
+       >   "-I/nix/store/sxr2bhshikyqylhbdk3zjwlxkw5pxns7-cudatoolkit-11.8.0-merged/bin/..//include"
+       >   -D__CUDACC_VER_MAJOR__=11 -D__CUDACC_VER_MINOR__=8
+       >   -D__CUDACC_VER_BUILD__=89 -D__CUDA_API_VER_MAJOR__=11
+       >   -D__CUDA_API_VER_MINOR__=8 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -include
+       >   "cuda_runtime.h" -m64 "CMakeCUDACompilerId.cu" -o
+       >   "tmp/CMakeCUDACompilerId.cpp1.ii"
+       >
+       >   In file included from
+       >   /nix/store/i1xwyzjcyyz2msv89blck1afz4am979n-cudatoolkit-11.8.0/include/cuda_runtime.h:83,
+       >
+       >
+       >                    from <command-line>:
+       >
+       >
+       >   /nix/store/i1xwyzjcyyz2msv89blck1afz4am979n-cudatoolkit-11.8.0/include/crt/host_config.h:132:2:
+       >   error: #error -- unsupported GNU version! gcc versions later than 11 are
+       >   not supported! The nvcc flag '-allow-unsupported-compiler' can be used to
+       >   override this version check; however, using an unsupported host compiler
+       >   may cause compilation failure or incorrect run time execution.  Use at your
+       >   own risk.
+       >
+       >     132 | #error -- unsupported GNU version! gcc versions later than 11 are not supported! The nvcc flag '-allow-unsupported-compiler' can be used to override this version check; however, using an unsupported host compiler may cause compilation failure or incorrect run time execution. Use at your own risk.
+       >         |  ^~~~~
+       >
+       >   # --error 0x1 --
+       >
+       >
+       >
+       >
+       >
+       > Call Stack (most recent call first):
+       >   /nix/store/vnhl4zdy7igx9gd3q1d548vwzz15a9ma-cmake-3.27.7/share/cmake-3.27/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)
+       >   /nix/store/vnhl4zdy7igx9gd3q1d548vwzz15a9ma-cmake-3.27.7/share/cmake-3.27/Modules/CMakeDetermineCompilerId.cmake:53 (__determine_compiler_id_test)
+       >   /nix/store/vnhl4zdy7igx9gd3q1d548vwzz15a9ma-cmake-3.27.7/share/cmake-3.27/Modules/CMakeDetermineCUDACompiler.cmake:307 (CMAKE_DETERMINE_COMPILER_ID)
+       >   CMakeLists.txt:266 (enable_language)
+       >
+       > 
+       > -- Configuring incomplete, errors occurred!
+       For full logs, run 'nix log /nix/store/1yx1q8s57ld4ccsn9d3sk6ndcq5yka99-llama-cpp-1573.drv'.
+error: 1 dependencies of derivation '/nix/store/b9pr1axpr2sf748xsf8sm4hkrjfvk57b-ollama-0.1.11.drv' failed to build
+```
+I fixerd it with
+```
+diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+index 77a452a26cb0..adb610ddfb7a 100644
+--- a/pkgs/by-name/ll/llama-cpp/package.nix
++++ b/pkgs/by-name/ll/llama-cpp/package.nix
+@@ -4,7 +4,7 @@
+ , fetchFromGitHub
+ , fetchpatch
+ , nix-update-script
+-, stdenv
++, gcc11Stdenv
+ , symlinkJoin
+ 
+ , config
+@@ -23,6 +23,9 @@
+ }:
+ 
+ let
++
++  stdenv = gcc11Stdenv;
++
+   cudatoolkit_joined = symlinkJoin {
+     name = "${cudaPackages.cudatoolkit.name}-merged";
+     paths = [
+     ```

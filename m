@@ -1,27 +1,50 @@
-From: "moonshxne" <moonshxne@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] Changes to build GHC 9.8 (and HLS) on `aarch64-darwin`
-Date: Tue, 12 Dec 2023 04:56:52 +0000
-Message-ID: <273710.rc1423403079@nixpkgs.nixlore.dev>
-In-Reply-To: <273710.patch.c238ff1fff06@nixpkgs.nixlore.dev>
-References: <273710@nixpkgs.nixlore.dev> <273710.patch.c238ff1fff06@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] catch2_3: 3.4.0 -> 3.5.0
+Date: Tue, 12 Dec 2023 05:00:36 +0000
+Message-ID: <273712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273710#discussion_r1423403079
-X-GitHub-Login: moonshxne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273712
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-> @@ -48,27 +49,119 @@ self: super: {
-> [...]
-> +  ChasingBottoms = dontCheck (doJailbreak super.ChasingBottoms); # base >=4.2 && <4.19
-> +
-> +  # https://github.com/obsidiansystems/commutative-semigroups/issues/13
-> +  commutative-semigroups = doJailbreak super.commutative-semigroups; # base >=4.6 && <4.19
-> +
-> +  dates = doJailbreak super.dates; # base >=4.9 && <4.16
-> +
-> +  double-conversion = overrideCabal (drv: {
+## Description of changes
+Diff: https://github.com/catchorg/Catch2/compare/v3.4.0...v3.5.0
 
-This [commit to `double-conversion`](https://github.com/haskell/double-conversion/commit/d480fb057c5387251b8cfdeb3666b24087811219) configures Cabal to use `cxx-sources` instead of `c-sources`. Without this change, this derivation wouldn't build because no `cbits/hs-double-conversion-embed.o` would be produced from `cbits/hs-double-conversion-embed.cc` (because of `aarch64-darwin` weirdness? not sure).
+Changelog: https://github.com/catchorg/Catch2/blob/v3.5.0/docs/release-notes.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273712
+base-commit: 40c81c49dcbcebfd7d1a5d05f3e7d12215186bb1

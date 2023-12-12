@@ -1,42 +1,43 @@
-From: "ardishko" <ardishko@users.noreply.github.com>
+From: "ardishco" <109692107+ardishco-the-great@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vinegar: 1.5.8 -> 1.5.9
-Date: Tue, 12 Dec 2023 15:05:14 +0000
-Message-ID: <273770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vinegar: 1.5.8 -> 1.5.9
+Date: Tue, 12 Dec 2023 15:05:15 +0000
+Message-ID: <273770.patch.a06043c0acf7@nixpkgs.nixlore.dev>
+In-Reply-To: <273770@nixpkgs.nixlore.dev>
+References: <273770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273770/commits/a06043c0acf7bc528fbea59177ba392b2c2a9cb8
 X-GitHub-Login: ardishko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Updates all the required hashes and package version to match the latest version of vinegar (which at the time of writing is 1.5.9).
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/273770
-base-commit: 666fc80e7b2afb570462423cb0e1cf1a3a34fedd
+ pkgs/by-name/vi/vinegar/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vinegar/package.nix b/pkgs/by-name/vi/vinegar/package.nix
+index 6fe0035dab6b..ddfe5e9e6f5e 100644
+--- a/pkgs/by-name/vi/vinegar/package.nix
++++ b/pkgs/by-name/vi/vinegar/package.nix
+@@ -11,16 +11,16 @@
+ 
+ buildGoModule rec {
+   pname = "vinegar";
+-  version = "1.5.8";
++  version = "1.5.9";
+ 
+   src = fetchFromGitHub {
+     owner = "vinegarhq";
+     repo = "vinegar";
+     rev = "v${version}";
+-    hash = "sha256-1KDcc9Hms1hQgpvf/49zFJ85kDUsieNcoOTYaZWV+S0=";
++    hash = "sha256-cLzQnNmQYyAIdTGygk/CNU/mxGgcgoFTg5G/0DNwpz4=";
+   };
+ 
+-  vendorHash = "sha256-UJLwSOJ4vZt3kquKllm5OMfFheZtAG5gLSA20313PpA=";
++  vendorHash = "sha256-DZI4APnrldnwOmLZ9ucFBGQDxzPXTIi44eLu74WrSBI=";
+ 
+   nativeBuildInputs = [ pkg-config makeBinaryWrapper ];
+   buildInputs = [ libGL libxkbcommon xorg.libX11 xorg.libXcursor xorg.libXfixes wine ];

@@ -1,41 +1,51 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] agdaPackages.functional-linear-algebra: 0.4.1 -> 0.5.0
-Date: Tue, 12 Dec 2023 14:04:14 +0000
-Message-ID: <273765.patch.4c395aa8e3a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] agdaPackages.agda-categories: 0.1.7.2 -> 0.2.0
+Date: Tue, 12 Dec 2023 14:04:15 +0000
+Message-ID: <273765.patch.5692c3bc501f@nixpkgs.nixlore.dev>
 In-Reply-To: <273765@nixpkgs.nixlore.dev>
 References: <273765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273765/commits/4c395aa8e3a01333b7250ddf1b02bcaed05388bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273765/commits/5692c3bc501ffe00c1e9a4ef92ad7b014f351fdf
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ryanorendorff/functional-linear-algebra/releases/tag/v0.5.0
+https://github.com/agda/agda-categories/releases/tag/v0.2.0
 ---
- .../libraries/agda/functional-linear-algebra/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/agda/agda-categories/default.nix            | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/agda/functional-linear-algebra/default.nix b/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
-index c32c301dd3b3..c91896993ce5 100644
---- a/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
-+++ b/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
-@@ -1,7 +1,7 @@
- { fetchFromGitHub, lib, mkDerivation, standard-library }:
+diff --git a/pkgs/development/libraries/agda/agda-categories/default.nix b/pkgs/development/libraries/agda/agda-categories/default.nix
+index 2b26a9562965..11c129badd64 100644
+--- a/pkgs/development/libraries/agda/agda-categories/default.nix
++++ b/pkgs/development/libraries/agda/agda-categories/default.nix
+@@ -1,14 +1,14 @@
+ { lib, mkDerivation, fetchFromGitHub, standard-library }:
  
  mkDerivation rec {
--  version = "0.4.1";
-+  version = "0.5.0";
-   pname = "functional-linear-algebra";
+-  version = "0.1.7.2";
++  version = "0.2.0";
+   pname = "agda-categories";
  
-   buildInputs = [ standard-library ];
-@@ -10,7 +10,7 @@ mkDerivation rec {
-     repo = "functional-linear-algebra";
-     owner = "ryanorendorff";
+   src = fetchFromGitHub {
+     owner = "agda";
+     repo = "agda-categories";
      rev = "v${version}";
--    sha256 = "GrTeMEHEXb0t2RgHWiGfvvofNYl8YYaaoCE18JrG6Q4=";
-+    sha256 = "sha256-3nme/eH4pY6bD0DkhL4Dj/Vp/WnZqkQtZTNk+n1oAyY=";
+-    sha256 = "sha256-lQzAfPqkdb0pG5seYVODPngSLrJxhbH1jf0K6qqoj3c=";
++    sha256 = "sha256-GQuQxzYSQxAIVSJ1vf0blRC0juoxAqD1AHW66H/6NSk=";
    };
  
-   preConfigure = ''
+   postPatch = ''
+@@ -26,6 +26,10 @@ mkDerivation rec {
+     find src -name '*.agda' | sed -e 's|^src/[/]*|import |' -e 's|/|.|g' -e 's/.agda//' -e '/import Everything/d' | LC_COLLATE='C' sort > Everything.agda
+   '';
+ 
++  # agda: Heap exhausted;
++  # agda: Current maximum heap size is 4294967296 bytes (4096 MB).
++  GHCRTS = "-M5G";
++
+   buildInputs = [ standard-library ];
+ 
+   meta = with lib; {

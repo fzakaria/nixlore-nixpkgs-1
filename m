@@ -1,42 +1,15 @@
-From: "sinanmohd" <sinan@sinanmohd.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dendrite: 0.13.4 -> 0.13.5
-Date: Tue, 12 Dec 2023 16:38:08 +0000
-Message-ID: <273787.patch.8a8994c862f4@nixpkgs.nixlore.dev>
-In-Reply-To: <273787@nixpkgs.nixlore.dev>
-References: <273787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages.autoAddCudaCompatRunpathHook: broken on jetsons
+Date: Tue, 12 Dec 2023 16:39:08 +0000
+Message-ID: <273781.merged.1702399148@nixpkgs.nixlore.dev>
+In-Reply-To: <273781@nixpkgs.nixlore.dev>
+References: <273781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273787/commits/8a8994c862f4e9ccd35e1ee543d0ec05a94b8a3b
-X-GitHub-Login: sinanmohd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273781
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dendrite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
-index 4dfe4b33318c..720b41a9350c 100644
---- a/pkgs/servers/dendrite/default.nix
-+++ b/pkgs/servers/dendrite/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "matrix-dendrite";
--  version = "0.13.4";
-+  version = "0.13.5";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "dendrite";
-     rev = "v${version}";
--    hash = "sha256-Hy3QuwAHmZSsjy5A/1mrmrxdtle466HsQtDat3tYS8s=";
-+    hash = "sha256-tKywmFSSWc538i7raCrZnFpMDnFMT23hYVoYndnIKJ4=";
-   };
- 
--  vendorHash = "sha256-M7ogR1ya+sqlWVQpaXlvJy9YwhdM4XBDw8e2ZBPvEGY=";
-+  vendorHash = "sha256-eFoXUroJgrstNYjSYsP6o0vTEW2k/+6JjyVn6bb4um8=";
- 
-   subPackages = [
-     # The server
+Merged into master as 076fc3ad3158bdf0b04374570dfaa30fd0aaf9a9.

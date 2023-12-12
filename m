@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Introduce 10.13 Libc
-Date: Tue, 12 Dec 2023 04:45:46 +0000
-Message-ID: <273012.rc1423397365@nixpkgs.nixlore.dev>
-In-Reply-To: <273012.patch.a9470a52f144@nixpkgs.nixlore.dev>
-References: <273012@nixpkgs.nixlore.dev> <273012.patch.a9470a52f144@nixpkgs.nixlore.dev>
+Date: Tue, 12 Dec 2023 04:46:48 +0000
+Message-ID: <273012.rc1423397844@nixpkgs.nixlore.dev>
+In-Reply-To: <273012.rc1423397365@nixpkgs.nixlore.dev>
+References: <273012@nixpkgs.nixlore.dev> <273012.rc1423397365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273012#discussion_r1423397365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273012#discussion_r1423397844
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    export PRIVATE_HEADERS_FOLDER_PATH=include
 > +    bash xcodescripts/headers.sh
 
-```suggestion
-    FEATURE_LEGACY_RUNE_APIS=1 FEATURE_LEGACY_UTMP_APIS=1 bash xcodescripts/headers.sh
-```
+That will ensure `rune.h` and `utmp.h` are installed. Those headers are included in the Apple SDKs but not installed with the libc sources by default. The lack of `utmp.h` broke inettools during the LLVM 16 update. It has a workaround, but I wanted to fix libc to install the missing header.

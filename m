@@ -1,32 +1,15 @@
-From: "0n-s" <0n-s@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ktls-utils
-Date: Tue, 12 Dec 2023 20:41:55 +0000
-Message-ID: <273827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] remmina: Add `meta.mainProgram`
+Date: Tue, 12 Dec 2023 20:41:59 +0000
+Message-ID: <273822.merged.1702413719@nixpkgs.nixlore.dev>
+In-Reply-To: <273822@nixpkgs.nixlore.dev>
+References: <273822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273827
-X-GitHub-Login: 0n-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273822
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-TLS handshake utilities for in-kernel TLS consumers. Notably, provides a critical userspace component for NFS over TLS.
-
-**Metadata**
-
-* homepage URL: https://github.com/oracle/ktls-utils
-* source URL: https://github.com/oracle/ktls-utils
-* license: GPL2
-* platforms: Linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/273827
+Merged into release-23.11 as 09f0c5efc1c66c54dc6cb844f7285bdf0a68dc01.

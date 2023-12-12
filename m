@@ -1,40 +1,49 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/82] immersed-vr: fix build
-Date: Tue, 12 Dec 2023 07:04:47 +0000
-Message-ID: <273719.patch.c9988c22651b@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/82] irccloud: fix build
+Date: Tue, 12 Dec 2023 07:04:48 +0000
+Message-ID: <273719.patch.ec1b12349828@nixpkgs.nixlore.dev>
 In-Reply-To: <273719@nixpkgs.nixlore.dev>
 References: <273719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273719/commits/c9988c22651bd7fb4b80fb1ab34ab56c9b83a241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273719/commits/ec1b123498288a15a093d71d3c20e7ae185c3ac8
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/im/immersed-vr/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/applications/networking/irc/irccloud/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/im/immersed-vr/package.nix b/pkgs/by-name/im/immersed-vr/package.nix
-index 0cf8ef3e17ab..09afbb9a6740 100644
---- a/pkgs/by-name/im/immersed-vr/package.nix
-+++ b/pkgs/by-name/im/immersed-vr/package.nix
-@@ -5,17 +5,12 @@
- appimageTools.wrapType2 rec {
-   pname = "immersed-vr";
-   version = "9.6";
+diff --git a/pkgs/applications/networking/irc/irccloud/default.nix b/pkgs/applications/networking/irc/irccloud/default.nix
+index d6b7af7c0a86..21c579e44283 100644
+--- a/pkgs/applications/networking/irc/irccloud/default.nix
++++ b/pkgs/applications/networking/irc/irccloud/default.nix
+@@ -3,7 +3,6 @@
+ let
+   pname = "irccloud";
+   version = "0.16.0";
 -  name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "http://web.archive.org/web/20231011083250/https://static.immersed.com/dl/Immersed-x86_64.AppImage";
-     hash = "sha256-iA0SQlPktETFXEqCbSoWV9NaWVahkPa6qO4Cfju0aBQ=";
+     url = "https://github.com/irccloud/irccloud-desktop/releases/download/v${version}/IRCCloud-${version}-linux-x86_64.AppImage";
+@@ -11,16 +10,15 @@ let
    };
  
--  extraInstallCommands = ''
--    mv $out/bin/{${name},${pname}}
--  '';
--
-   extraPkgs = pkgs: with pkgs; [
-     libthai
-   ];
+   appimageContents = appimageTools.extractType2 {
+-    inherit name src;
++    inherit pname version src;
+   };
+ 
+ in appimageTools.wrapType2 {
+-  inherit name src;
++  inherit pname version src;
+ 
+   extraPkgs = pkgs: with pkgs; [ at-spi2-core ];
+ 
+   extraInstallCommands = ''
+-    mv $out/bin/${name} $out/bin/${pname}
+     install -m 444 -D ${appimageContents}/irccloud.desktop $out/share/applications/irccloud.desktop
+     install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/irccloud.png \
+       $out/share/icons/hicolor/512x512/apps/irccloud.png

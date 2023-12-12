@@ -1,47 +1,47 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/82] neo4j-desktop: fix build
-Date: Tue, 12 Dec 2023 07:05:06 +0000
-Message-ID: <273719.patch.fb62cce905e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/82] notable: fix build
+Date: Tue, 12 Dec 2023 07:05:07 +0000
+Message-ID: <273719.patch.143aa4e5d2d4@nixpkgs.nixlore.dev>
 In-Reply-To: <273719@nixpkgs.nixlore.dev>
 References: <273719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273719/commits/fb62cce905e5c6bd10a2d7ba1dee1955dbb95ab1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273719/commits/143aa4e5d2d41fe0be9a3ac0479ea39cc9e09fe8
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/neo4j-desktop/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/notable/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/neo4j-desktop/default.nix b/pkgs/applications/misc/neo4j-desktop/default.nix
-index d3058dbf1834..c24178933eea 100644
---- a/pkgs/applications/misc/neo4j-desktop/default.nix
-+++ b/pkgs/applications/misc/neo4j-desktop/default.nix
-@@ -2,21 +2,19 @@
- let
-   pname = "neo4j-desktop";
-   version = "1.5.8";
--  name = "${pname}-${version}";
+diff --git a/pkgs/applications/misc/notable/default.nix b/pkgs/applications/misc/notable/default.nix
+index 4606ee943278..45416035f7b3 100644
+--- a/pkgs/applications/misc/notable/default.nix
++++ b/pkgs/applications/misc/notable/default.nix
+@@ -5,15 +5,13 @@ let
+   version = "1.8.4";
+   sha256 = "0rvz8zwsi62kiq89pv8n2wh9h5yb030kvdr1vf65xwqkhqcrzrby";
  
+-  name = "${pname}-${version}";
+-
    src = fetchurl {
--    url = "https://s3-eu-west-1.amazonaws.com/dist.neo4j.org/${pname}/linux-offline/${name}-x86_64.AppImage";
-+    url = "https://s3-eu-west-1.amazonaws.com/dist.neo4j.org/${pname}/linux-offline/${pname}-${version}-x86_64.AppImage";
-     hash = "sha256-RqzR4TuvDasbkj/wKvOOS7r46sXDxvw3B5ydFGZeHX8=";
+     url = "https://github.com/notable/notable/releases/download/v${version}/Notable-${version}.AppImage";
+     inherit sha256;
    };
  
--  appimageContents = appimageTools.extract { inherit name src; };
-+  appimageContents = appimageTools.extract { inherit pname version src; };
- in appimageTools.wrapType2 {
--  inherit name src;
-+  inherit pname version src;
+   appimageContents = appimageTools.extract {
+-    inherit name src;
++    inherit pname version src;
+   };
  
-   extraPkgs = pkgs: with pkgs; [ libsecret ];
- 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -29,7 +27,6 @@ appimageTools.wrapType2 rec {
+   multiArch = false; # no 32bit needed
+   extraPkgs = p: (appimageTools.defaultFhsEnvArgs.multiPkgs p) ++ [ p.at-spi2-atk p.at-spi2-core ];
    extraInstallCommands = ''
--    mv $out/bin/${name} $out/bin/${pname}
-     install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
-     substituteInPlace $out/share/applications/${pname}.desktop \
-       --replace 'Exec=AppRun' 'Exec=${pname}'
+-    mv $out/bin/{${name},${pname}}
+     install -m 444 -D ${appimageContents}/notable.desktop $out/share/applications/notable.desktop
+     install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/1024x1024/apps/notable.png \
+       $out/share/icons/hicolor/1024x1024/apps/notable.png

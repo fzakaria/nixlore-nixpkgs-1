@@ -1,44 +1,42 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] sbclPackages.njson: 1.1.0 -> 1.2.2
-Date: Tue, 12 Dec 2023 11:25:18 +0000
-Message-ID: <273750.patch.89591aebbd1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] sbclPackages.prompter: 0.1.0 -> 0.1.1
+Date: Tue, 12 Dec 2023 11:25:19 +0000
+Message-ID: <273750.patch.1f664005cbad@nixpkgs.nixlore.dev>
 In-Reply-To: <273750@nixpkgs.nixlore.dev>
 References: <273750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273750/commits/89591aebbd1da7ce58b36ae7b0e5da2dbdbae35e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273750/commits/1f664005cbad931261bbbec3e920c2aa6c37e35c
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lisp-modules/packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/lisp-modules/packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index 224093fab085..f53ffb86c258 100644
+index f53ffb86c258..3cd374a5d72b 100644
 --- a/pkgs/development/lisp-modules/packages.nix
 +++ b/pkgs/development/lisp-modules/packages.nix
-@@ -267,16 +267,16 @@ let
+@@ -230,15 +230,15 @@ let
      };
    };
  
--  njson = build-asdf-system {
-+  njson = build-asdf-system rec {
-     pname = "njson";
--    version = "1.1.0";
-+    version = "1.2.2";
+-  prompter = build-asdf-system {
++  prompter = build-asdf-system rec {
+     pname = "prompter";
+-    version = "0.1.0";
++    version = "0.1.1";
+ 
      src = pkgs.fetchFromGitHub {
        owner = "atlas-engineer";
-       repo = "njson";
--      rev = "1.1.0";
--      sha256 = "sha256-hVo5++QCns7Mv3zATpAP3EVz1pbj+jbQmzSLqs6hqQo=";
+       repo = "prompter";
+-      rev = "0.1.0";
+-      sha256 = "sha256-Duv7L2lMjr3VXsoujQDOMNHCbdUDX4RWoncVm9LDCZE=";
 +      rev = version;
-+      sha256 = "sha256-kw5DD0GJp/TeCiYATBY8GL8UKqYS6Q4j0a0eQsdcZRc=";
++      sha256 = "sha256-A9gIUBj0oUDFGR5aqHz+tdNR6t03LPMrx0n9qM3ACwE=";
      };
--    lispLibs = [ self.nasdf super.cl-json super.com_dot_inuoe_dot_jzon];
-+    lispLibs = [ super.cl-json super.com_dot_inuoe_dot_jzon];
-     systems = [ "njson" "njson/cl-json" "njson/jzon"];
-   };
  
+     lispLibs = [

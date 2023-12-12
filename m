@@ -1,99 +1,266 @@
-From: "Roman Melnikov" <roman.melnikov@serokell.io>
+From: "Sergey Gulin" <sergeygulin96@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] Add copr-cli and dput to nixpkgs
-Date: Tue, 12 Dec 2023 08:47:34 +0000
-Message-ID: <273738.patch.bc9197946f30@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] REMOVE ON NEXT REPIN: Revert "docker.nix: Add options for named volumes and networks"
+Date: Tue, 12 Dec 2023 08:47:35 +0000
+Message-ID: <273738.patch.2aee082626c1@nixpkgs.nixlore.dev>
 In-Reply-To: <273738@nixpkgs.nixlore.dev>
 References: <273738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273738/commits/bc9197946f30ffe4265f7e3c7825f8bf70f7416e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273738/commits/2aee082626c13330b262ad1a2aa26362059e9465
 X-GitHub-Login: Sereja313
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These tools are needed for publishing Fedora and Ubuntu packages to Copr
-and Launchpad.
+This reverts commit 4f5445aa6317f5f1aa67cecc35cd5c6207f50f9b.
 ---
- .../package-management/copr-cli/default.nix   | 25 +++++++++++++++++++
- .../tools/package-management/dput/default.nix | 16 ++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +++
- 3 files changed, 45 insertions(+)
- create mode 100644 pkgs/tools/package-management/copr-cli/default.nix
- create mode 100644 pkgs/tools/package-management/dput/default.nix
+ nixos/modules/virtualisation/docker.nix | 162 ------------------------
+ nixos/tests/docker.nix                  |  25 +---
+ 2 files changed, 3 insertions(+), 184 deletions(-)
 
-diff --git a/pkgs/tools/package-management/copr-cli/default.nix b/pkgs/tools/package-management/copr-cli/default.nix
-new file mode 100644
-index 000000000000..00d2fc837879
---- /dev/null
-+++ b/pkgs/tools/package-management/copr-cli/default.nix
-@@ -0,0 +1,25 @@
-+{ fetchFromGitHub, python39Packages }:
-+
-+let
-+  inherit (python39Packages) buildPythonApplication;
-+  common-src = fetchFromGitHub {
-+    owner = "fedora-copr";
-+    repo = "copr";
-+    rev = "copr-cli-1.95-1";
-+    sha256 = "1qhn1l4ikkf6z391q1n68m9c50h1wvxya4w25pnzryklqz9xfra4";
-+  };
-+  python-copr = buildPythonApplication {
-+    propagatedBuildInputs = with python39Packages;
-+      [ requests-toolbelt requests marshmallow six munch ];
-+    src = "${common-src}/python";
-+    name = "copr";
-+    version = "1.112";
-+  };
-+in buildPythonApplication rec {
-+  propagatedBuildInputs = with python39Packages;
-+    [ requests humanize jinja2 simplejson python-copr ];
-+  src = "${common-src}/cli";
-+  name = "copr-cli";
-+  version = "1.95-1";
-+  doCheck = false;
-+}
-diff --git a/pkgs/tools/package-management/dput/default.nix b/pkgs/tools/package-management/dput/default.nix
-new file mode 100644
-index 000000000000..3eabc4b555d9
---- /dev/null
-+++ b/pkgs/tools/package-management/dput/default.nix
-@@ -0,0 +1,16 @@
-+{ fetchzip, python39Packages }:
-+
-+let
-+  inherit (python39Packages) buildPythonApplication;
-+in
-+buildPythonApplication rec {
-+  propagatedBuildInputs = with python39Packages;
-+    [ debian gpgme pygpgme testscenarios pkgs.gpgme setuptools ];
-+  src = fetchzip {
-+    url = "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/dput/1.1.0ubuntu1/dput_1.1.0ubuntu1.tar.xz";
-+    sha256 = "1dgmyhmpnw71y1qs9z6npi9m46qh2vjs5g2vvaj1ak57333w2f7d";
-+  };
-+  name = "dput";
-+  version = "1.1.0";
-+  doCheck = false;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 545175af47f0..91bcc8202c43 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3665,6 +3665,8 @@ with pkgs;
+diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+index 647b6c6d3664..b0d61ee06091 100644
+--- a/nixos/modules/virtualisation/docker.nix
++++ b/nixos/modules/virtualisation/docker.nix
+@@ -10,68 +10,6 @@ let
+   proxy_env = config.networking.proxy.envVars;
+   settingsFormat = pkgs.formats.json {};
+   daemonSettingsFile = settingsFormat.generate "daemon.json" cfg.daemon.settings;
+-
+-  inherit (builtins) attrNames;
+-
+-  mkUncreateMaybe = networks: volumes: ''
+-    set -euo pipefail
+-
+-    nexisting=$(${pkgs.coreutils}/bin/mktemp)
+-    nwanted=$(${pkgs.coreutils}/bin/mktemp)
+-    vexisting=$(${pkgs.coreutils}/bin/mktemp)
+-    vwanted=$(${pkgs.coreutils}/bin/mktemp)
+-
+-    cleanup() {
+-      rm -f "$nexisting" "$nwanted" "$vexisting" "$vwanted"
+-    }
+-    trap cleanup EXIT
+-
+-    ${pkgs.docker}/bin/docker network ls --format '{{.Name}}' > "$nexisting"
+-    echo -e "bridge\nhost\nnone\n${concatStringsSep "\n" networks}" > "$nwanted"
+-
+-    ${pkgs.docker}/bin/docker volume ls --format '{{.Name}}' > "$vexisting"
+-    echo -e "${concatStringsSep "\n" volumes}" > "$vwanted"
+-
+-    nsuperfluous="$(${pkgs.gnugrep}/bin/grep -vxF -f $nwanted $nexisting || true)"
+-    vsuperfluous="$(${pkgs.gnugrep}/bin/grep -vxF -f $vwanted $vexisting || true)"
+-
+-    while read -r net; do
+-      if [[ ! -z "$net" ]]; then
+-        echo -n "Removed superfluous Docker network: "
+-        ${pkgs.docker}/bin/docker network rm "$net" || true
+-      fi
+-    done <<< "$nsuperfluous"
+-
+-    while read -r vol; do
+-      if [[ ! -z "$vol" ]]; then
+-        echo -n "Removed superfluous Docker volume: "
+-        ${pkgs.docker}/bin/docker volume rm "$vol" || true
+-      fi
+-    done <<< "$vsuperfluous"
+-  '';
+-
+-  mkNetworkOpts = opts: concatStringsSep " "
+-    ([ "--driver=${opts.driver}" ]
+-    ++ optional (cfg ? subnet && cfg.subnet != null) "--subnet=${opts.subnet}"
+-    ++ optional (cfg ? ip-range && cfg.ip-range != null) "--ip-range=${opts.ip-range}"
+-    ++ optional (cfg ? gateway && cfg.gateway != null) "--gateway=${opts.gateway}"
+-    ++ optional (cfg ? ipv6 && cfg.ipv6) "--ipv6"
+-    ++ optional (cfg ? internal && cfg.internal) "--internal");
+-
+-
+-  mkNetwork = name: opts: ''
+-    if [[ $(${pkgs.docker}/bin/docker network ls --quiet --filter name=${name} | wc -c) -eq 0 ]]; then
+-      echo "*** docker network create ${mkNetworkOpts opts} ${name}"
+-      ${pkgs.docker}/bin/docker network create ${mkNetworkOpts opts} ${name}
+-    fi
+-  '';
+-
+-  mkVolume = name: ''
+-    if [[ $(${pkgs.docker}/bin/docker volume ls --quiet --filter name=${name} | wc -c) -eq 0 ]]; then
+-      echo "*** docker volume create ${name}"
+-      ${pkgs.docker}/bin/docker volume create ${name}
+-    fi
+-  '';
+ in
  
-   coolreader = libsForQt5.callPackage ../applications/misc/coolreader { };
+ {
+@@ -170,16 +108,6 @@ in
+           '';
+       };
  
-+  copr-cli = callPackage ../tools/package-management/copr-cli {};
-+
-   corsair = with python3Packages; toPythonApplication corsair-scan;
- 
-   cosign = callPackage ../tools/security/cosign {
-@@ -3759,6 +3761,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
+-    logLevel =
+-      mkOption {
+-        type = types.enum ["debug" "info" "warn" "error" "fatal"];
+-        default = "info";
+-        description =
+-          ''
+-            This option determines the log level for the Docker daemon.
+-          '';
+-      };
+-
+     extraOptions =
+       mkOption {
+         type = types.separatedString " ";
+@@ -232,89 +160,6 @@ in
+         Extra packages to add to PATH for the docker daemon process.
+       '';
+     };
+-
+-    volumes = mkOption {
+-      default = [];
+-      type = types.listOf types.str;
+-      example = [ "volume_1" "volume_2" ];
+-      description = ''
+-        A list of named volumes that should be created.
+-      '';
+-    };
+-
+-    networks = mkOption {
+-      default = {};
+-      type = types.attrsOf (types.submodule {
+-        options = {
+-          driver = mkOption {
+-            default = "bridge";
+-            type = types.str;
+-            example = "overlay";
+-            description = ''
+-              Driver to manage the network. One of bridge, or overlay.
+-            '';
+-          };
+-
+-          subnet = mkOption {
+-            default = null;
+-            type = types.nullOr types.str;
+-            example = "172.28.0.0/16";
+-            description = ''
+-              Subnet in CIDR format that represents a network segment.
+-            '';
+-          };
+-
+-          ip-range = mkOption {
+-            default = null;
+-            type = types.nullOr types.str;
+-            example = "172.28.5.0/24";
+-            description = ''
+-              Allocate container ip from a sub-range.
+-            '';
+-          };
+-
+-          gateway = mkOption {
+-            default = null;
+-            type = types.nullOr types.str;
+-            example = "172.28.5.254";
+-            description = ''
+-              IPv4 or IPv6 Gateway for the master subnet.
+-            '';
+-          };
+-
+-          ipv6 = mkOption {
+-            default = false;
+-            type = types.bool;
+-            example = true;
+-            description = ''
+-              Enable IPv6 networking.
+-            '';
+-          };
+-
+-          internal = mkOption {
+-            default = false;
+-            type = types.bool;
+-            example = true;
+-            description = ''
+-              Restrict external access to the network.
+-            '';
+-          };
+-        };
+-      });
+-
+-      example = {
+-        my-network = {
+-          driver = "bridge";
+-          subnet = "172.28.0.0/16";
+-          ip-range = "172.28.5.0/24";
+-          gateway = "172.28.5.254";
+-        };
+-      };
+-
+-      description = ''
+-        A list of named networks to be created.
+-      '';
+-    };
    };
  
-+  dput = callPackage ../tools/package-management/dput {};
-+
-   droidcam = callPackage ../applications/video/droidcam { };
+   ###### implementation
+@@ -335,11 +180,6 @@ in
+         after = [ "network.target" "docker.socket" ];
+         requires = [ "docker.socket" ];
+         environment = proxy_env;
+-
+-        postStart = mkUncreateMaybe (attrNames cfg.networks) cfg.volumes
+-                  + concatStrings (mapAttrsToList mkNetwork cfg.networks)
+-                  + concatStrings (map mkVolume cfg.volumes);
+-
+         serviceConfig = {
+           Type = "notify";
+           ExecStart = [
+@@ -347,10 +187,8 @@ in
+             ''
+               ${cfg.package}/bin/dockerd \
+                 --config-file=${daemonSettingsFile} \
+-                --log-level=${cfg.logLevel} \
+                 ${cfg.extraOptions}
+             ''];
+-
+           ExecReload=[
+             ""
+             "${pkgs.procps}/bin/kill -s HUP $MAINPID"
+diff --git a/nixos/tests/docker.nix b/nixos/tests/docker.nix
+index 1a2ca8619da0..93baa198088b 100644
+--- a/nixos/tests/docker.nix
++++ b/nixos/tests/docker.nix
+@@ -10,19 +10,9 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+     docker =
+       { pkgs, ... }:
+         {
+-          virtualisation.docker = {
+-            enable = true;
+-            package = pkgs.docker;
+-            volumes = [ "thevolume" ];
+-            networks.thenetwork = {
+-              driver = "bridge";
+-              subnet = "172.28.0.0/16";
+-              ip-range = "172.28.5.0/24";
+-              gateway = "172.28.5.254";
+-            };
+-
+-            logLevel = "warn";
+-          };
++          virtualisation.docker.enable = true;
++          virtualisation.docker.autoPrune.enable = true;
++          virtualisation.docker.package = pkgs.docker;
  
-   droidmote = callPackage ../tools/inputmethods/droidmote { };
+           users.users = {
+             noprivs = {
+@@ -54,15 +44,6 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+     docker.fail("sudo -u noprivs docker ps")
+     docker.succeed("docker stop sleeping")
+ 
+-    $docker->succeed("docker volume ls | grep thevolume");
+-    $docker->succeed("docker network ls | grep thenetwork");
+-
+-    $docker->succeed("docker volume create superfluousvolume");
+-    $docker->succeed("docker network create superfluousnetwork");
+-    $docker->systemctl("restart docker");
+-    $docker->waitForUnit("docker.service");
+-    $docker->fail("docker volume ls | grep superfluous");
+-
+     # Must match version 4 times to ensure client and server git commits and versions are correct
+     docker.succeed('[ $(docker version | grep ${pkgs.docker.version} | wc -l) = "4" ]')
+     docker.succeed("systemctl restart systemd-sysctl")

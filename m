@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "johannwagner" <johannwagner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hare: unstable-2023-10-23 -> unstable-2023-11-27; harec: unstable-2023-10-22 -> unstable-2023-11-29
-Date: Tue, 12 Dec 2023 11:51:23 +0000
-Message-ID: <271476.c1851888406@nixpkgs.nixlore.dev>
-In-Reply-To: <271476@nixpkgs.nixlore.dev>
-References: <271476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] irrd: 4.3.0.post1 -> 4.4.2
+Date: Tue, 12 Dec 2023 12:21:08 +0000
+Message-ID: <271179.rc1423914087@nixpkgs.nixlore.dev>
+In-Reply-To: <271179.patch.456fb81283c0@nixpkgs.nixlore.dev>
+References: <271179@nixpkgs.nixlore.dev> <271179.patch.456fb81283c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476#issuecomment-1851888406
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271179#discussion_r1423914087
+X-GitHub-Login: johannwagner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/servers/misc/irrd/default.nix b/pkgs/servers/misc/irrd/default.nix
+> @@ -19,31 +20,23 @@ let
+>          };
+>          doCheck = false;
+>        });
+> -      starlette = prev.starlette.overridePythonAttrs (oldAttrs: rec {
+> -        version = "0.20.4";
+> +      flask-sqlalchemy = prev.flask-sqlalchemy.overridePythonAttrs (oldAttrs: rec {
+> +        version = "2.5.1";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1300
+Would you mind adding a hint, why we do an override here? 
+Probably "irrd needs an v2 version of flask-sqlachemy, we package a v3"?

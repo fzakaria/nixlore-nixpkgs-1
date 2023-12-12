@@ -1,27 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] irrd: 4.3.0.post1 -> 4.4.2
-Date: Tue, 12 Dec 2023 13:37:31 +0000
-Message-ID: <271179.rc1424005101@nixpkgs.nixlore.dev>
-In-Reply-To: <271179.patch.456fb81283c0@nixpkgs.nixlore.dev>
-References: <271179@nixpkgs.nixlore.dev> <271179.patch.456fb81283c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jextract: 2023-04-14 -> 2023-11-27 (JDK 21)
+Date: Tue, 12 Dec 2023 14:01:00 +0000
+Message-ID: <271127.rc1424036123@nixpkgs.nixlore.dev>
+In-Reply-To: <271127.rc1422933462@nixpkgs.nixlore.dev>
+References: <271127@nixpkgs.nixlore.dev> <271127.rc1422933462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271179#discussion_r1424005101
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271127#discussion_r1424036123
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/irrd/default.nix b/pkgs/servers/misc/irrd/default.nix
-> @@ -61,24 +42,24 @@ in
+> diff --git a/pkgs/development/tools/java/jextract/default.nix b/pkgs/development/tools/java/jextract/default.nix
+> @@ -38,13 +38,13 @@ in
 > [...]
->    ];
-> +
->    postPatch = ''
-> -    substituteInPlace setup.py --replace psycopg2-binary psycopg2
-> +    substituteInPlace pyproject.toml \
-> +    --replace poetry.masonry.api poetry.core.masonry.api \
-> +    --replace "[\"poetry\"]" "[\"poetry-core\"]"
->    '';
+>  
+>    src = fetchFromGitHub {
+>      owner = "openjdk";
+>      repo = "jextract";
+> -    rev = "cf3afe9ca71592c8ebb32f219707285dd1d5b28a";
+> -    hash = "sha256-8qRD1Xg39vxtFAdguD8XvkQ8u7YzFU55MhyyJozVffo=";
+> +    rev = "a3c3644580a5144840de341e7c1cbf7dc4de3206"; # Tweak build for JDK 21
+> +    hash = "sha256-0Z8IskIF9GT3Y+Pah2G+TvCVGBK6++/1ctirv8ZsGBA=";
 
-Submit this upstream.
+Since jextract doesn't have any releases yet, I'd go with https://github.com/openjdk/jextract/commit/8730fcf05c229d035b0db52ee6bd82622e9d03e9 since it included a fix. But that's my personal opinion.

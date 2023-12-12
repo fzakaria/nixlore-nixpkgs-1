@@ -1,19 +1,17 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "CarlosCraveiro" <CarlosCraveiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-hammering: unstable-2023-03-09 -> unstable-2023-11-06
-Date: Tue, 12 Dec 2023 14:11:07 +0000
-Message-ID: <273672.c1852113609@nixpkgs.nixlore.dev>
-In-Reply-To: <273672@nixpkgs.nixlore.dev>
-References: <273672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simulide: init at 0.4.15-SR10
+Date: Tue, 12 Dec 2023 14:15:51 +0000
+Message-ID: <273641.c1852121943@nixpkgs.nixlore.dev>
+In-Reply-To: <273641@nixpkgs.nixlore.dev>
+References: <273641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273672#issuecomment-1852113609
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273641#issuecomment-1852121943
+X-GitHub-Login: CarlosCraveiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273672` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> @CarlosCraveiro can you please test @TomaSajt's file to see if it works for you? If it works, you can change your PR to use the indicated code instead. Some changes are needed, but as long it works and can be built from source, it is the recommended course of action.
 
-  1 package built:
-
-- nixpkgs-hammering
+Sure, I will test the package file as soon as possible and update here. Thanks a lot for the help and advices!

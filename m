@@ -1,27 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librealsense: 2.45.0 -> 2.54.2
-Date: Tue, 12 Dec 2023 08:16:28 +0000
-Message-ID: <273539.rc1423606087@nixpkgs.nixlore.dev>
-In-Reply-To: <273539.rc1423599237@nixpkgs.nixlore.dev>
-References: <273539@nixpkgs.nixlore.dev> <273539.rc1423599237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildFHSEnv, steam: various fixes
+Date: Tue, 12 Dec 2023 08:21:28 +0000
+Message-ID: <273068.rc1423612792@nixpkgs.nixlore.dev>
+In-Reply-To: <273068.patch.0913b535e04c@nixpkgs.nixlore.dev>
+References: <273068@nixpkgs.nixlore.dev> <273068.patch.0913b535e04c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273539#discussion_r1423606087
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273068#discussion_r1423612792
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
-> @@ -42,22 +42,9 @@ stdenv.mkDerivation rec {
-> [...]
-> -    # https://github.com/IntelRealSense/librealsense/pull/9253
-> -    (fetchpatch {
-> -      url = "https://github.com/IntelRealSense/librealsense/commit/beb4c44debc8336de991c983274cad841eb5c323.patch";
-> -      sha256 = "05mxsd2pz3xrvywdqyxkwdvxx8hjfxzcgl51897avz4v2j89pyq8";
-> -    })
-> -    ./py_sitepackage_dir.patch
->      ./py_pybind11_no_external_download.patch
->    ];
+> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+> @@ -279,7 +285,16 @@ in buildFHSEnv rec {
+>      exec steam ${extraArgs} "$@"
+>    '';
+>  
+> -  inherit extraBwrapArgs;
+> +  # steamwebhelper deletes unrelated electron programs' singleton cookies from /tmp on startup
+> +  privateTmp = true;
 
-or if possible, put the presets in `$out/share/librealsense2`
+Nit: Mention the upstream issue here

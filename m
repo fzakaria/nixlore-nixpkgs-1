@@ -1,183 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SpriteOvO" <SpriteOvO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] appimageTools.wrapAppImage: remove version from `pname`
-Date: Tue, 12 Dec 2023 08:05:23 +0000
-Message-ID: <271071.c1851482967@nixpkgs.nixlore.dev>
-In-Reply-To: <271071@nixpkgs.nixlore.dev>
-References: <271071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jextract: 2023-04-14 -> 2023-11-27 (JDK 21)
+Date: Tue, 12 Dec 2023 08:15:47 +0000
+Message-ID: <271127.rc1423605155@nixpkgs.nixlore.dev>
+In-Reply-To: <271127.rc1422933462@nixpkgs.nixlore.dev>
+References: <271127@nixpkgs.nixlore.dev> <271127.rc1422933462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271071#issuecomment-1851482967
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271127#discussion_r1423605155
+X-GitHub-Login: SpriteOvO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 271071` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/java/jextract/default.nix b/pkgs/development/tools/java/jextract/default.nix
+> @@ -38,13 +38,13 @@ in
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "openjdk";
+>      repo = "jextract";
+> -    rev = "cf3afe9ca71592c8ebb32f219707285dd1d5b28a";
+> -    hash = "sha256-8qRD1Xg39vxtFAdguD8XvkQ8u7YzFU55MhyyJozVffo=";
+> +    rev = "a3c3644580a5144840de341e7c1cbf7dc4de3206"; # Tweak build for JDK 21
+> +    hash = "sha256-0Z8IskIF9GT3Y+Pah2G+TvCVGBK6++/1ctirv8ZsGBA=";
 
-  1 package blacklisted:
-
-- appimage-run-tests
-
-  57 packages failed to build:
-
-- altair
-- bazecor
-- beekeeper-studio
-- beeper
-- bloomrpc
-- bootstrap-studio
-- buttercup-desktop
-- caprine-bin
-- chrysalis
-- cider
-- ciscoPacketTracer7
-- codux
-- firefly-desktop
-- flexoptix-app
-- fluent-reader
-- framesh
-- fspy
-- hifile
-- houdini
-- immersed-vr
-- jbrowse
-- jetbrains-toolbox
-- joplin-desktop
-- keet
-- ledger-live-desktop
-- losslesscut-bin
-- lunar-client
-- lunatask
-- marktext
-- mendeley
-- mockoon
-- molotov
-- motrix
-- museeks
-- notable
-- notesnook
-- nuclear
-- openlens
-- osu-lazer-bin
-- plexamp
-- polypane
-- protonup-qt
-- pureref
-- radicle-upstream
-- raven-reader
-- remnote
-- requestly
-- session-desktop
-- simplex-chat-desktop
-- sonixd
-- timeular
-- todoist-electron
-- tusk
-- upscayl
-- wootility
-- zecwallet-lite
-- zulip
-
-  101 packages built:
-
-- Sylk
-- android-studio
-- androidStudioPackages.beta
-- androidStudioPackages.canary
-- androidStudioPackages.dev
-- anytype
-- appimage-run
-- arduino
-- arduino-ci
-- arduino-cli
-- arduino-core
-- betterdiscord-installer
-- beyond-identity
-- bitscope.chart
-- bitscope.console
-- bitscope.display
-- bitscope.dso
-- bitscope.logic
-- bitscope.meter
-- bitscope.proto
-- bitscope.server
-- bottles
-- conda
-- cozy-drive
-- crypto-org-wallet
-- davinci-resolve
-- devdocs-desktop
-- dropbox
-- dropbox-cli
-- dropbox-cli.nautilusExtension
-- electron-mail
-- electronplayer
-- esphome
-- esphome.dist
-- expressvpn
-- game-rs
-- hamsket
-- heroic
-- hover
-- insync
-- irccloud
-- itch
-- kingstvis
-- kodiPackages.steam-launcher
-- lbry
-- ldtk
-- left4gore-bin
-- lens
-- lightworks
-- lutris
-- lutris-free
-- mate.caja-dropbox
-- mathpix-snipping-tool
-- minigalaxy
-- minigalaxy.dist
-- mobilecoin-wallet
-- mycrypto
-- neo4j-desktop
-- nextflow
-- notion-app-enhanced
-- onlyoffice-bin_7_5
-- p3x-onenote
-- pdfstudio2021
-- pdfstudio2022
-- pdfstudio2023
-- pdfstudioviewer
-- platformio
-- playonlinux
-- plex
-- protontricks
-- protontricks.dist
-- quartus-prime-lite
-- rambox
-- saleae-logic-2
-- shticker-book-unwritten
-- sidequest
-- space-station-14-launcher
-- sparrow
-- ssb-patchwork
-- station
-- steam
-- steam-rom-manager
-- steam-run
-- steam-small
-- steam-tui
-- steamPackages.steam-fhsenv-without-steam
-- steamPackages.steamcmd
-- teensyduino
-- trezor-suite
-- typora
-- unityhub
-- unvanquished
-- via
-- vial
-- vmware-workstation
-- vscode-fhs
-- vscodium-fhs
-- xivlauncher
-- xlights
-- ytmdesktop
-- zettlr
+@msgilligan Just curious how did you know that the commit corresponds with the release? I've looked into it but didn't find any clues, there doesn't seem to be a git commit ID on the official site.

@@ -1,42 +1,49 @@
-From: "yannham" <yannham@users.noreply.github.com>
+From: "kingarrrt" <kingarrrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cudaPackages: improve the handling of cuda_compat
-Date: Tue, 12 Dec 2023 17:37:23 +0000
-Message-ID: <273797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxPlugins.tmux-thumbs: 0.7.1 -> 0.8.0
+Date: Tue, 12 Dec 2023 17:39:53 +0000
+Message-ID: <273798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273797
-X-GitHub-Login: yannham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273798
+X-GitHub-Login: kingarrrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/cuda-maintainers
+## Description of changes
 
-## Issue description
+Update tmux-thumbs
 
-#267247 is a first toward enabling `cuda_compat` by default on platforms that support it (currently, the Jetson). However, other solutions - potentially better on the longer term - were mentioned there. This issue gathers them as not to be forgotten.
+## Things done
 
-## Current situation
-
-#267247 adds `cuda_compat` to the DT_RUNPATH of members of the CUDA package set with a mechanism very similar to `autoAddOpenGLRunpathHook` (which, as of now, should rather be called `autoAddDriverPath`).
-
-## Limitations
-
-As mentioned in https://github.com/NixOS/nixpkgs/pull/267247#discussion_r1423182729, things can get hairy if we want to actually _not use_ the current `cuda_compat` for whatever reason (this should be rare, but isn't impossible). The story isn't entirely crystal clear on non-NixOS (Ubuntu-based Jetpack) as well.
-
-## Alternatives or improvements
-
-### Impure binding: put it in `run/openl-driver`
-
-On jetpack-nixos, one possible alternative is to make jetpack responsible of making `cuda_compat` available in the driver path. That is, both the decision and the responsibility to put `cuda_compat/lib/libcuda.so` in `/run/opengl-driver` in place of the original driver. It's easier to change dynamically, without impacting Nixpkgs. It also means cuda packages don't have to care about `cuda_compat` and `autoAddCudaCompatRuntimePath` at all (beside making `cuda_compat` available as a package).
-
-This can't be done currently because `cuda_compat` isn't available in a released NixOS at the time of writing (but will probably be backported to 23.11), and jetpack-nixos is still based on 22.11. So, as long as jetpack-nixos isn't based on a NixOS version recent enough to include `cudaPackages.cuda_compat` available, this isn't possible.
-
-### Pure binding: use stubs for missing libs
-
-This is a variant of the approach of #267247, and the what we actually tried first. The idea is just to add `cuda_compat` to the required `buildInputs` of core cuda packages, maybe with a `patchelf --add-needed` (as most of the time `libcuda` is `dlopen`ed) and let `autoPatchElf` do its magic for the rest.
-
-Unfortunately, `libcuda` itself `dlopen`s two other impure library `libnvrm_mem` and `libnvrm_gpu` which are provided by the driver located in `/run/opengl-driver`. They can't found at build time, and Nix complains. Those are provided by .deb-based packages built as part of jetpack-nixos, and aren't available currently in Nixpkgs. One possibility would be to build against _stubs_ of those libraries instead, which them could be included in Nixpkgs with a relatively low cost. Currently, jetpack [has been patched](https://github.com/anduril/jetpack-nixos/pull/160) instead to make those libraries available as part of `/run/opengl-driver`, but a direct dependency to the actual store location is probably better. This is blocked on knowing if those stubs exist, and getting them from Nvidia.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/273797
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273798
+base-commit: eab72db9b0cac0265d0dc4ac79f5511887ab1495

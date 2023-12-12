@@ -1,17 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.functoria:_4.3.6_=E2=86=92_4.4.1?=
-Date: Tue, 12 Dec 2023 13:07:02 +0000
-Message-ID: <273727.r1777427986@nixpkgs.nixlore.dev>
-In-Reply-To: <273727@nixpkgs.nixlore.dev>
-References: <273727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minetest: 5.7.0 -> 5.8.0, cleanup
+Date: Tue, 12 Dec 2023 13:11:44 +0000
+Message-ID: <273557.rc1423972120@nixpkgs.nixlore.dev>
+In-Reply-To: <273557.rc1423137781@nixpkgs.nixlore.dev>
+References: <273557@nixpkgs.nixlore.dev> <273557.rc1423137781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273727#pullrequestreview-1777427986
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273557#discussion_r1423972120
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
+> @@ -38,106 +38,102 @@
+> [...]
+> +    # ...but make it clear that this is a nix package
+> +    (lib.cmakeFeature "VERSION_EXTRA" "NixOS")
+> +
+> +    # Remove when https://github.com/NixOS/nixpkgs/issues/144170 is fixed
+> +    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
+> +    (lib.cmakeFeature "CMAKE_INSTALL_DATADIR" "share")
+> +    (lib.cmakeFeature "CMAKE_INSTALL_DOCDIR" "share/doc")
+> +    (lib.cmakeFeature "CMAKE_INSTALL_DOCDIR" "share/doc")
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+Done

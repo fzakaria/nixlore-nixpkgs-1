@@ -1,15 +1,17 @@
-From: "PhilT" <PhilT@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: hid-fanatecff
-Date: Tue, 12 Dec 2023 11:06:06 +0000
-Message-ID: <271117.c1851821457@nixpkgs.nixlore.dev>
-In-Reply-To: <271117@nixpkgs.nixlore.dev>
-References: <271117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hare: unstable-2023-10-23 -> unstable-2023-11-27; harec: unstable-2023-10-22 -> unstable-2023-11-29
+Date: Tue, 12 Dec 2023 11:51:23 +0000
+Message-ID: <271476.c1851888406@nixpkgs.nixlore.dev>
+In-Reply-To: <271476@nixpkgs.nixlore.dev>
+References: <271476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271117#issuecomment-1851821457
-X-GitHub-Login: PhilT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271476#issuecomment-1851888406
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to hold off adding this to nixpkgs for now until more people here request it. Happy to do it once more :+1: are added.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1300

@@ -1,27 +1,49 @@
-From: "SharzyL" <SharzyL@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jextract: 2023-04-14 -> 2023-11-27 (JDK 21)
-Date: Tue, 12 Dec 2023 16:17:51 +0000
-Message-ID: <271127.rc1424249013@nixpkgs.nixlore.dev>
-In-Reply-To: <271127.rc1422933462@nixpkgs.nixlore.dev>
-References: <271127@nixpkgs.nixlore.dev> <271127.rc1422933462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gradle: 8.4 -> 8.5
+Date: Tue, 12 Dec 2023 19:11:22 +0000
+Message-ID: <271141.r1778265035@nixpkgs.nixlore.dev>
+In-Reply-To: <271141@nixpkgs.nixlore.dev>
+References: <271141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271127#discussion_r1424249013
-X-GitHub-Login: SharzyL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271141#pullrequestreview-1778265035
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/java/jextract/default.nix b/pkgs/development/tools/java/jextract/default.nix
-> @@ -38,13 +38,13 @@ in
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "openjdk";
->      repo = "jextract";
-> -    rev = "cf3afe9ca71592c8ebb32f219707285dd1d5b28a";
-> -    hash = "sha256-8qRD1Xg39vxtFAdguD8XvkQ8u7YzFU55MhyyJozVffo=";
-> +    rev = "a3c3644580a5144840de341e7c1cbf7dc4de3206"; # Tweak build for JDK 21
-> +    hash = "sha256-0Z8IskIF9GT3Y+Pah2G+TvCVGBK6++/1ctirv8ZsGBA=";
+Approved.
 
-If you find these new changes useful, it is totally fine to include these new changes. Just remember to update the commit message, PR title and do tests. jextract have no release tags hence we can and only can pick commits from master.
+Result of `nixpkgs-review pr 271141` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  27 packages built:
+
+- aeron
+- apkleaks
+- apkleaks.dist
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- experienced-pixel-dungeon
+- gradle (gradle_8)
+- gscan2pdf
+- gscan2pdf.man
+- jabref
+- jadx
+- jextract
+- kotlin-language-server
+- mindustry
+- mindustry-server
+- mindustry-wayland
+- pdf-sign
+- pdfchain
+- pdftk
+- pidginPackages.purple-signald
+- rat-king-adventure
+- rkpd2
+- shattered-pixel-dungeon
+- shorter-pixel-dungeon
+- signald
+- signaturepdf
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

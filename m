@@ -1,159 +1,48 @@
-From: "Quantenzitrone" <quantenzitrone@protonmail.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] swayfx: wrap like sway
-Date: Tue, 12 Dec 2023 13:46:16 +0000
-Message-ID: <273762.patch.376998128e22@nixpkgs.nixlore.dev>
-In-Reply-To: <273762@nixpkgs.nixlore.dev>
-References: <273762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildah: 1.32.2 -> 1.33.1
+Date: Tue, 12 Dec 2023 13:47:57 +0000
+Message-ID: <273763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273762/commits/376998128e22962fc9ce291f9489591f739bde49
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273763
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swayfx-unwrapped/package.nix | 60 ++++++++++++++++++
- pkgs/by-name/sw/swayfx/package.nix           | 67 ++++++++------------
- 2 files changed, 85 insertions(+), 42 deletions(-)
- create mode 100644 pkgs/by-name/sw/swayfx-unwrapped/package.nix
+## Description of changes
+Update to the latest releaes.
+cc @NixOS/podman
+## Things done
 
-diff --git a/pkgs/by-name/sw/swayfx-unwrapped/package.nix b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
-new file mode 100644
-index 000000000000..b49496f1383d
---- /dev/null
-+++ b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  sway-unwrapped,
-+  stdenv,
-+  systemd,
-+  # Used by the NixOS module:
-+  isNixOS ? false,
-+  enableXWayland ? true,
-+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
-+  trayEnabled ? systemdSupport,
-+}:
-+
-+(sway-unwrapped.override {
-+  inherit
-+    isNixOS
-+    enableXWayland
-+    systemdSupport
-+    trayEnabled
-+    ;
-+}).overrideAttrs (oldAttrs: rec {
-+  pname = "swayfx-unwrapped";
-+  version = "0.3.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "WillPower3309";
-+    repo = "swayfx";
-+    rev = version;
-+    sha256 = "sha256-Gwewb0yDVhEBrefSSGDf1hLtpWcntzifPCPJQhqLqI0=";
-+  };
-+
-+  # This patch was backported into SwayFX
-+  # remove when next release is rebased on Sway 1.9
-+  patches =
-+    let
-+      removePatches = [
-+        "LIBINPUT_CONFIG_ACCEL_PROFILE_CUSTOM.patch"
-+      ];
-+    in
-+    builtins.filter
-+      (patch: !builtins.elem (patch.name or null) removePatches)
-+      (oldAttrs.patches or [ ]);
-+
-+  meta = with lib; {
-+    description = "Sway, but with eye candy!";
-+    homepage = "https://github.com/WillPower3309/swayfx";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ eclairevoyant ricarch97 ];
-+    platforms = platforms.linux;
-+    mainProgram = "sway";
-+
-+    longDescription = ''
-+      Fork of Sway, an incredible and one of the most well established Wayland
-+      compositors, and a drop-in replacement for the i3 window manager for X11.
-+      SwayFX adds extra options and effects to the original Sway, such as rounded corners,
-+      shadows and inactive window dimming to bring back some of the Picom X11
-+      compositor functionality, which was commonly used with the i3 window manager.
-+    '';
-+  };
-+})
-diff --git a/pkgs/by-name/sw/swayfx/package.nix b/pkgs/by-name/sw/swayfx/package.nix
-index d8ca9cfb7f48..9583f9b7a710 100644
---- a/pkgs/by-name/sw/swayfx/package.nix
-+++ b/pkgs/by-name/sw/swayfx/package.nix
-@@ -1,43 +1,26 @@
--{ fetchFromGitHub, lib, sway-unwrapped }:
-+{
-+  lib,
-+  swayfx-unwrapped,
-+  sway,
-+  # Used by the NixOS module:
-+  withBaseWrapper ? true,
-+  extraSessionCommands ? "",
-+  withGtkWrapper ? false,
-+  extraOptions ? [ ], # E.g.: [ "--verbose" ]
-+  isNixOS ? false,
-+  enableXWayland ? true,
-+  dbusSupport ? true,
-+}:
- 
--sway-unwrapped.overrideAttrs (oldAttrs: rec {
--  pname = "swayfx";
--  version = "0.3.2";
--
--  src = fetchFromGitHub {
--    owner = "WillPower3309";
--    repo = "swayfx";
--    rev = version;
--    sha256 = "sha256-Gwewb0yDVhEBrefSSGDf1hLtpWcntzifPCPJQhqLqI0=";
--  };
--
--  # This patch was backported into SwayFX
--  # remove when next release is rebased on Sway 1.9
--  patches =
--    let
--      removePatches = [
--        "LIBINPUT_CONFIG_ACCEL_PROFILE_CUSTOM.patch"
--      ];
--    in
--    builtins.filter
--      (patch: !builtins.elem (patch.name or null) removePatches)
--      (oldAttrs.patches or [ ]);
--
--
--  meta = with lib; {
--    description = "Sway, but with eye candy!";
--    homepage = "https://github.com/WillPower3309/swayfx";
--    license = licenses.mit;
--    maintainers = with maintainers; [ eclairevoyant ricarch97 ];
--    platforms = platforms.linux;
--    mainProgram = "sway";
--
--    longDescription = ''
--      Fork of Sway, an incredible and one of the most well established Wayland
--      compositors, and a drop-in replacement for the i3 window manager for X11.
--      SwayFX adds extra options and effects to the original Sway, such as rounded corners,
--      shadows and inactive window dimming to bring back some of the Picom X11
--      compositor functionality, which was commonly used with the i3 window manager.
--    '';
--  };
--})
-+sway.override {
-+  inherit
-+    withBaseWrapper
-+    extraSessionCommands
-+    withGtkWrapper
-+    extraOptions
-+    isNixOS
-+    enableXWayland
-+    dbusSupport
-+    ;
-+  sway-unwrapped = swayfx-unwrapped;
-+}
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273763
+base-commit: 354184a83e7360c7c5a6fd76d9f6d28508ac3461

@@ -1,30 +1,43 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/82] ledger-live-desktop: fix build
-Date: Tue, 12 Dec 2023 07:04:54 +0000
-Message-ID: <273719.patch.d50fb54127b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/82] lens: fix build
+Date: Tue, 12 Dec 2023 07:04:55 +0000
+Message-ID: <273719.patch.621811d4875c@nixpkgs.nixlore.dev>
 In-Reply-To: <273719@nixpkgs.nixlore.dev>
 References: <273719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273719/commits/d50fb54127b43852f55533976643180a58395cd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273719/commits/621811d4875c55c6ac4addb4aaa80fc2205ecdbe
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/ledger-live-desktop/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/applications/networking/cluster/lens/linux.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-index 5f96baba174b..efb2a6f46dfe 100644
---- a/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-+++ b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-@@ -17,7 +17,6 @@ appimageTools.wrapType2 rec {
-   inherit pname version src;
+diff --git a/pkgs/applications/networking/cluster/lens/linux.nix b/pkgs/applications/networking/cluster/lens/linux.nix
+index 8a21ceb432da..1ac9fe729d59 100644
+--- a/pkgs/applications/networking/cluster/lens/linux.nix
++++ b/pkgs/applications/networking/cluster/lens/linux.nix
+@@ -6,18 +6,16 @@ let
  
-   extraInstallCommands = ''
--    mv $out/bin/${pname}-${version} $out/bin/${pname}
-     install -m 444 -D ${appimageContents}/ledger-live-desktop.desktop $out/share/applications/ledger-live-desktop.desktop
-     install -m 444 -D ${appimageContents}/ledger-live-desktop.png $out/share/icons/hicolor/1024x1024/apps/ledger-live-desktop.png
-     ${imagemagick}/bin/convert ${appimageContents}/ledger-live-desktop.png -resize 512x512 ledger-live-desktop_512.png
+   inherit (common) pname version;
+   src = common.sources.${stdenv.hostPlatform.system} or (throw "Source for ${pname} is not available for ${system}");
+-  name = "${pname}-${version}";
+ 
+   appimageContents = appimageTools.extractType2 {
+-    inherit name src;
++    inherit pname version src;
+   };
+ in
+ appimageTools.wrapType2 {
+-  inherit name src;
++  inherit pname version src;
+ 
+   extraInstallCommands =
+     ''
+-      mv $out/bin/${name} $out/bin/${pname}
+       source "${makeWrapper}/nix-support/setup-hook"
+       wrapProgram $out/bin/${pname} \
+         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"

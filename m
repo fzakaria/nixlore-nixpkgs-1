@@ -1,44 +1,41 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] sbclPackages.nfiles: 20230705-git -> 1.1.4
-Date: Tue, 12 Dec 2023 11:25:16 +0000
-Message-ID: <273750.patch.195e46267a05@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] sbclPackages.nhooks: 1.2.1 -> 1.2.2
+Date: Tue, 12 Dec 2023 11:25:17 +0000
+Message-ID: <273750.patch.5aa52578d484@nixpkgs.nixlore.dev>
 In-Reply-To: <273750@nixpkgs.nixlore.dev>
 References: <273750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273750/commits/195e46267a05c098de0b3fbfdb00ebe98734d95b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273750/commits/5aa52578d484f47c808f31607876f0fd6ec90e31
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lisp-modules/packages.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/lisp-modules/packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index b078e70545be..c87ce861aa15 100644
+index c87ce861aa15..224093fab085 100644
 --- a/pkgs/development/lisp-modules/packages.nix
 +++ b/pkgs/development/lisp-modules/packages.nix
-@@ -306,17 +306,16 @@ let
-     lispLibs = [ super.moptilities ];
+@@ -327,14 +327,14 @@ let
+     ];
    };
  
--  nfiles = build-asdf-system {
-+  nfiles = build-asdf-system rec {
-     pname = "nfiles";
--    version = "20230705-git";
-+    version = "1.1.4";
+-  nhooks = build-asdf-system {
++  nhooks = build-asdf-system rec {
+     pname = "nhooks";
+-    version = "1.2.1";
++    version = "1.2.2";
      src = pkgs.fetchFromGitHub {
        owner = "atlas-engineer";
-       repo = "nfiles";
--      rev = "3626e8d512a84efc12479ceb3969d194511757f7";
--      sha256 = "sha256-MoJdbTOVfw2rJk4cf/rEnR55BxdXkoqqu9Txd/R9OYQ=";
+       repo = "nhooks";
+-      rev = "1.2.1";
+-      hash = "sha256-D61QHxHTceIu5mCGKf3hy53niQMfs0idEYQK1ZYn1YM=";
 +      rev = version;
-+      sha256 = "sha256-4rhpBErQgZHcwZRblxgiYaUmKalvllSbJjnRteDVH6k=";
++      hash = "sha256-6A3fsemsv2KbTmdGMQeL9iHFUBHc4kK6CRNVyc91LdU=";
      };
-     lispLibs = [
--      self.nasdf
-       self.nclasses
-       super.quri
-       super.alexandria
+     lispLibs = with self; [ bordeaux-threads closer-mop serapeum ];
+   };

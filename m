@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: Test for broken URLs in `manpage-urls.json`
-Date: Tue, 12 Dec 2023 17:34:02 +0000
-Message-ID: <273773.r1778086061@nixpkgs.nixlore.dev>
-In-Reply-To: <273773@nixpkgs.nixlore.dev>
-References: <273773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trunk: add ctron as maintainer
+Date: Tue, 12 Dec 2023 17:37:19 +0000
+Message-ID: <273792.r1778091832@nixpkgs.nixlore.dev>
+In-Reply-To: <273792@nixpkgs.nixlore.dev>
+References: <273792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273773#pullrequestreview-1778086061
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273792#pullrequestreview-1778091832
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>

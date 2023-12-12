@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.openai-triton: 2.0.0 -> 2.1.0
-Date: Tue, 12 Dec 2023 13:33:32 +0000
-Message-ID: <272364.c1852043714@nixpkgs.nixlore.dev>
-In-Reply-To: <272364@nixpkgs.nixlore.dev>
-References: <272364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/96] haskellPackages: update stackage and hackage
+Date: Tue, 12 Dec 2023 13:50:26 +0000
+Message-ID: <272097.c1852076302@nixpkgs.nixlore.dev>
+In-Reply-To: <272097@nixpkgs.nixlore.dev>
+References: <272097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272364#issuecomment-1852043714
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097#issuecomment-1852076302
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3080
+`rapid` is still broken but should unbreak itself with the next Hackage bump, so probably not worth making broken again. (See https://github.com/NixOS/nixpkgs/pull/273759#issuecomment-1852033097)

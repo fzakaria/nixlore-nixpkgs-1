@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma5Packages.polonium: init at 0.6.0
-Date: Tue, 12 Dec 2023 10:52:46 +0000
-Message-ID: <272445.merged.1702378366@nixpkgs.nixlore.dev>
-In-Reply-To: <272445@nixpkgs.nixlore.dev>
-References: <272445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mpvScripts: Add generic tests to all drvs
+Date: Tue, 12 Dec 2023 10:57:20 +0000
+Message-ID: <272088.c1851807708@nixpkgs.nixlore.dev>
+In-Reply-To: <272088@nixpkgs.nixlore.dev>
+References: <272088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272445
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272088#issuecomment-1851807708
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c979d0efb4babbb00f8c52a27298804adc28355a.
+PS: Resolved the one TODO I had introduced, now only emitting `single-main-in-script-dir` for dir-packaged scripts.

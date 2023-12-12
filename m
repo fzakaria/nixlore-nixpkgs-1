@@ -1,28 +1,29 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "yannham" <yannham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hyprland: move to programs/wayland
-Date: Tue, 12 Dec 2023 00:07:20 +0000
-Message-ID: <267287.c1851093831@nixpkgs.nixlore.dev>
-In-Reply-To: <267287@nixpkgs.nixlore.dev>
-References: <267287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use cuda_compat drivers when available
+Date: Tue, 12 Dec 2023 10:55:00 +0000
+Message-ID: <267247.rc1423822721@nixpkgs.nixlore.dev>
+In-Reply-To: <267247.rc1423182729@nixpkgs.nixlore.dev>
+References: <267247@nixpkgs.nixlore.dev> <267247.rc1423182729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267287#issuecomment-1851093831
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267247#discussion_r1423822721
+X-GitHub-Login: yannham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like you accidentally mass-pinged a bunch of people, which are now subscribed
-and getting notifications for everything in this pull request. Unfortunately, they
-cannot be automatically unsubscribed from the issue (removing review request does not
-unsubscribe), therefore development cannot continue in this pull request anymore.
+> diff --git a/pkgs/development/cuda-modules/setup-hooks/extension.nix b/pkgs/development/cuda-modules/setup-hooks/extension.nix
+> @@ -44,4 +44,24 @@ final: _: {
+> [...]
+> +            name = "auto-add-cuda-compat-runpath-hook";
+> +            substitutions = {
+> +              libcudaPath = "${cuda_compat}/compat";
+> +            };
+> +          }
+> +          ./auto-add-cuda-compat-runpath.sh
+> +      )
+> +      {};
 
-Please open a new pull request with your changes, link back to this one and ping the
-people actually involved in here over there.
+All in all, I think I agree with you. The driver is provided impurely in `/run/opengl-driver`, and as `cuda_compat` is supposed be a drop-in replacement for the driver, I don't see a good reason why it should be treated differently.
 
-In order to avoid this in the future, there are instructions for how to properly
-rebase between branches in our [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
-Setting your pull request to draft prior to rebasing is strongly recommended.
-In draft status, you can preview the list of people that are about to be requested
-for review, which allows you to sidestep this issue.
-This is not a bulletproof method though, as OfBorg still does review requests even on draft PRs.
+That being said, I think right now jetpack-nixos is lagging behind (based on NixOS 22.11), so this PR would still be a temporary (TM) way to get cuda_compat working there without waiting for a newer jetpack? But, I would be tempted to get rid of this once #256324 and associated PRs all make it into a NixOS release, and jetpack-nixos supports that release.

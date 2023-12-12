@@ -1,19 +1,27 @@
 From: "david-r-cox" <david-r-cox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soplex: init at 7.1.0
-Date: Tue, 12 Dec 2023 06:09:09 +0000
-Message-ID: <273296.c1851361243@nixpkgs.nixlore.dev>
-In-Reply-To: <273296@nixpkgs.nixlore.dev>
-References: <273296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] highs: init at 1.6.0
+Date: Tue, 12 Dec 2023 06:12:37 +0000
+Message-ID: <273289.rc1423466431@nixpkgs.nixlore.dev>
+In-Reply-To: <273289.rc1423459740@nixpkgs.nixlore.dev>
+References: <273289@nixpkgs.nixlore.dev> <273289.rc1423459740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273296#issuecomment-1851361243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273289#discussion_r1423466431
 X-GitHub-Login: david-r-cox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273296` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/hi/highs/package.nix b/pkgs/by-name/hi/highs/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-Wa5ivUJk0t58FhZD0zy0zxHHj4/p8e9WcxXwu5zenxI=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +  ];
+> +
 
-  1 package built:
-
-- soplex
+Good call, thanks @eclairevoyant

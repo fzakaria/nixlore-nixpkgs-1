@@ -1,49 +1,80 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] lib/modules: A round of assorted performance improvements
-Date: Tue, 12 Dec 2023 08:39:12 +0000
-Message-ID: <273737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lib.mergeDefinitions: Reduce the number of envs
+Date: Tue, 12 Dec 2023 08:39:13 +0000
+Message-ID: <273737.patch.4befb46ac455@nixpkgs.nixlore.dev>
+In-Reply-To: <273737@nixpkgs.nixlore.dev>
+References: <273737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273737/commits/4befb46ac4555c4837f26f0e30a651feb93f94e6
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This should also help with better NixOS evaluation performance because it improves value merging.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/modules.nix | 44 ++++++++++++++++++++++----------------------
+ 1 file changed, 22 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273737
-base-commit: d2a5f168590d7c5b3c4aa219a12a269ad7d703a9
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 64939a1eae81..22f6c6f48e05 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -817,28 +817,21 @@ let
+       };
+ 
+   # Merge definitions of a value of a given type.
+-  mergeDefinitions = loc: type: defs: rec {
+-    defsFinal' =
+-      let
+-        # Process mkMerge and mkIf properties.
+-        defs' = concatMap (m:
+-          map (value: { inherit (m) file; inherit value; }) (builtins.addErrorContext "while evaluating definitions from `${m.file}':" (dischargeProperties m.value))
+-        ) defs;
+-
+-        # Process mkOverride properties.
+-        defs'' = filterOverrides' defs';
+-
+-        # Sort mkOrder properties.
+-        defs''' =
+-          # Avoid sorting if we don't have to.
+-          if any (def: def.value._type or "" == "order") defs''.values
+-          then sortProperties defs''.values
+-          else defs''.values;
+-      in {
+-        values = defs''';
+-        inherit (defs'') highestPrio;
+-      };
+-    defsFinal = defsFinal'.values;
++  mergeDefinitions = loc: type: defs: let
++    # Process mkOverride properties.
++    defs' = filterOverrides' (
++      # Process mkMerge and mkIf properties.
++      concatMap (m:
++        map (value: { inherit (m) file; inherit value; }) (builtins.addErrorContext "while evaluating definitions from `${m.file}':" (dischargeProperties m.value))
++      ) defs
++    );
++
++    # Sort mkOrder properties.
++    defsFinal =
++      # Avoid sorting if we don't have to.
++      if any (def: def.value._type or "" == "order") defs'.values
++      then sortProperties defs'.values
++      else defs'.values;
+ 
+     # Type-check the remaining definitions, and merge them. Or throw if no definitions.
+     mergedValue =
+@@ -856,6 +849,13 @@ let
+     optionalValue =
+       if isDefined then { value = mergedValue; }
+       else {};
++
++  in {
++    inherit defsFinal mergedValue isDefined optionalValue;
++    defsFinal' = {
++      inherit (defs') highestPrio;
++      values = defsFinal;
++    };
+   };
+ 
+   /* Given a config set, expand mkMerge properties, and push down the

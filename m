@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages: fix cuda_compat missing a autoPatchElfIgnoreMissingDep
-Date: Tue, 12 Dec 2023 14:05:05 +0000
-Message-ID: <273748.c1852102134@nixpkgs.nixlore.dev>
-In-Reply-To: <273748@nixpkgs.nixlore.dev>
-References: <273748@nixpkgs.nixlore.dev>
+Subject: Re: `clang-tools_17` undefined variable
+Date: Tue, 12 Dec 2023 14:05:14 +0000
+Message-ID: <273744.c1852102429@nixpkgs.nixlore.dev>
+In-Reply-To: <273744@nixpkgs.nixlore.dev>
+References: <273744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273748#issuecomment-1852102134
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273744#issuecomment-1852102429
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+>  Shouldnt `nix flake update` be enough ? I updated a few days ago
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-273748-to-release-23.11 origin/release-23.11
-cd .worktree/backport-273748-to-release-23.11
-git switch --create backport-273748-to-release-23.11
-git cherry-pick -x a3ac436cfb2d494729ad40d75e4762dc3c4de83b
-```
+It would be enough, but llvm17 has been merged [just 5 days ago](https://github.com/nixos/nixpkgs/commits/99fa28912a521a1c6c0b699cf0c2ce03426328db/pkgs/development/compilers/llvm/17/default.nix), so you've probably run that command 6 days ago or more 👀

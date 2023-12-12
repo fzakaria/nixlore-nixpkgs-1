@@ -1,41 +1,53 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] lib.sortProperties: Reduce the number of envs
-Date: Tue, 12 Dec 2023 08:39:15 +0000
-Message-ID: <273737.patch.b0092bc75221@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] lib/modules: Eliminate intermediate attrset defsFinal'
+Date: Tue, 12 Dec 2023 08:39:16 +0000
+Message-ID: <273737.patch.4b50c32ea4f5@nixpkgs.nixlore.dev>
 In-Reply-To: <273737@nixpkgs.nixlore.dev>
 References: <273737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273737/commits/b0092bc75221ea5ec68ebaea0839837e43eaa007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273737/commits/4b50c32ea4f56ee0852d8bd6fb0907496a9ae869
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ lib/modules.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index b61623e360d7..a514c8c956b5 100644
+index a514c8c956b5..341cf51cb80d 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -944,15 +944,15 @@ let
-   /* Sort a list of properties.  The sort priority of a property is
-      defaultOrderPriority by default, but can be overridden by wrapping the property
-      using mkOrder. */
--  sortProperties = defs:
-+  sortProperties =
-     let
-       strip = def:
-         if def.value._type or "" == "order"
-         then def // { value = def.value.content; inherit (def.value) priority; }
-         else def;
--      defs' = map strip defs;
-       compare = a: b: (a.priority or defaultOrderPriority) < (b.priority or defaultOrderPriority);
--    in sort compare defs';
-+    in
-+    defs: sort compare (map strip defs);
+@@ -807,7 +807,7 @@ let
  
-   # This calls substSubModules, whose entire purpose is only to ensure that
-   # option declarations in submodules have accurate position information.
+     in warnDeprecation opt //
+       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
+-        inherit (res.defsFinal') highestPrio;
++        inherit (res) highestPrio;
+         definitions = map (def: def.value) res.defsFinal;
+         files = map (def: def.file) res.defsFinal;
+         definitionsWithLocations = res.defsFinal;
+@@ -855,11 +855,7 @@ let
+       else {};
+ 
+   in {
+-    inherit defsFinal mergedValue isDefined optionalValue;
+-    defsFinal' = {
+-      inherit highestPrio;
+-      values = defsFinal;
+-    };
++    inherit defsFinal mergedValue isDefined optionalValue highestPrio;
+   };
+ 
+   /* Given a config set, expand mkMerge properties, and push down the
+@@ -993,7 +989,7 @@ let
+                   let merging = lib.mergeDefinitions (opt.loc ++ [k]) opt.type.nestedTypes.elemType v;
+                   in {
+                     value = merging.mergedValue;
+-                    inherit (merging.defsFinal') highestPrio;
++                    inherit (merging) highestPrio;
+                   })
+                 defsByAttr;
+ 

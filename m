@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-ts-rainbow: deprecate
-Date: Mon, 11 Dec 2023 23:19:38 +0000
-Message-ID: <271262.r1776337848@nixpkgs.nixlore.dev>
-In-Reply-To: <271262@nixpkgs.nixlore.dev>
-References: <271262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] endlines: init at 1.9.2
+Date: Tue, 12 Dec 2023 00:44:49 +0000
+Message-ID: <271173.rc1423275107@nixpkgs.nixlore.dev>
+In-Reply-To: <271173.rc1423171159@nixpkgs.nixlore.dev>
+References: <271173@nixpkgs.nixlore.dev> <271173.rc1423171159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271262#pullrequestreview-1776337848
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271173#discussion_r1423275107
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/en/endlines/package.nix b/pkgs/by-name/en/endlines/package.nix
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+No, there is no official formatter for nixpkgs, and it's certainly not nixpkgs-fmt regardless. see https://github.com/NixOS/rfcs/pull/166

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diopser: fix build with gcc 11+
-Date: Tue, 12 Dec 2023 00:52:37 +0000
-Message-ID: <273600.merged.1702342357@nixpkgs.nixlore.dev>
-In-Reply-To: <273600@nixpkgs.nixlore.dev>
-References: <273600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clisp: fix build
+Date: Tue, 12 Dec 2023 00:53:10 +0000
+Message-ID: <273677.c1851131565@nixpkgs.nixlore.dev>
+In-Reply-To: <273677@nixpkgs.nixlore.dev>
+References: <273677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273600
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273677#issuecomment-1851131565
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c5db275ec0d612f4a1f097d2ad4b3fa614b4f2c.
+To see if you also reproduce this issue, run `nix-build -I nixpkgs=flake:github:nixos/nixpkgs '<nixpkgs>' -A clisp --check`

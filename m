@@ -1,27 +1,19 @@
-From: "CarlosCraveiro" <CarlosCraveiro@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simulide: init at 0.4.15-SR10
-Date: Tue, 12 Dec 2023 04:27:55 +0000
-Message-ID: <273641.rc1423388574@nixpkgs.nixlore.dev>
-In-Reply-To: <273641.rc1423355007@nixpkgs.nixlore.dev>
-References: <273641@nixpkgs.nixlore.dev> <273641.rc1423355007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.getExe: Make more efficient
+Date: Tue, 12 Dec 2023 04:28:07 +0000
+Message-ID: <273704.r1776567351@nixpkgs.nixlore.dev>
+In-Reply-To: <273704@nixpkgs.nixlore.dev>
+References: <273704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273641#discussion_r1423388574
-X-GitHub-Login: CarlosCraveiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273704#pullrequestreview-1776567351
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/simulide/default.nix b/pkgs/applications/science/electronics/simulide/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +let
-> +  pname = "simulide";
-> +  version = "0.4.15";
-> +  release = "SR10";
-> +
-> +  src = fetchurl {
-> +    url = "https://launchpad.net/${pname}/${version}/${version}-stable/+download/SimulIDE_${version}-${release}.AppImage";
-> +    sha256 = "25f85f5262b39c8b25da042f11a0fd517c5d2750e81e538ac15992659ebea03c";
+Approved.
 
-Ok, I just changed the hash.
+LGTM, but I'll let infinisil have the last word.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

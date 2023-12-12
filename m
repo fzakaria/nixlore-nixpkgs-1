@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.virt-firmware: init at 23.10
-Date: Mon, 11 Dec 2023 15:34:10 +0000
-Message-ID: <267914.merged.1702308850@nixpkgs.nixlore.dev>
-In-Reply-To: <267914@nixpkgs.nixlore.dev>
-References: <267914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] when: init at 1.1.45
+Date: Tue, 12 Dec 2023 07:27:48 +0000
+Message-ID: <268055.c1851437651@nixpkgs.nixlore.dev>
+In-Reply-To: <268055@nixpkgs.nixlore.dev>
+References: <268055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267914
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268055#issuecomment-1851437651
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a6dc4263a1ebd4c397db5ad74bb2c8fa48bf8c8.
+@Vonixxx Do you plan to finish this PR?
+
+If not, that would be definitely sad... but feel free to close it to let us know.

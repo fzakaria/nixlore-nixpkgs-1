@@ -1,57 +1,49 @@
-From: "Xyz00777" <Xyz00777@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: betterbird graphic bug
-Date: Tue, 12 Dec 2023 22:43:22 +0000
-Message-ID: <273848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] karmor: 0.14.3 -> 1.0.0
+Date: Tue, 12 Dec 2023 22:45:25 +0000
+Message-ID: <273849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273848
-X-GitHub-Login: Xyz00777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273849
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-betterbird in version 23.05 (betterbird version 102.15.1) worked but version 23.11 (betterbird version 115.4.2) not.
-I have the graphic bug that my emails are not getting showed.... if i open it in email preview its not working, if i open it in a new tab its not working BUT if i open it in a new browser than its working and the mail is getting shown.
-These but is also on the system of a friend of me who didnt used betterbird but thunderbird before.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. configured thunderbird
-2. nix-shell -p betterbird
-3. betterbird
+https://github.com/kubearmor/kubearmor-client/releases/tag/v1.0.0
 
-Steps with working version:
-1. configured thunderbird
-2. nix run github:nixos/nixpkgs/nixos-23.05#betterbird --extra-experimental-features nix-command --extra-experimental-features flakes
-3. betterbird
+## Things done
 
-### Expected behavior
-My E-Mails should get showed
-
-### Screenshots
-i get no error so it does not bring anything
-
-### Additional context
-Descriped in Description
-
-### Notify maintainers
-@SuperSandro2000 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.66, NixOS, 24.05 (Uakari), 24.05pre557885.666fc80e7b2a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(xyz00777): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/273848
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273849
+base-commit: 1a5412e14030d2a00281021d5f8ef05b31027912

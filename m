@@ -1,30 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 79/82] golden-cheetah: fix build
-Date: Tue, 12 Dec 2023 07:05:38 +0000
-Message-ID: <273719.patch.474edbbc5c66@nixpkgs.nixlore.dev>
+Subject: [PATCH 80/82] caprine-bin: fix build
+Date: Tue, 12 Dec 2023 07:05:39 +0000
+Message-ID: <273719.patch.ed42cafa5ef9@nixpkgs.nixlore.dev>
 In-Reply-To: <273719@nixpkgs.nixlore.dev>
 References: <273719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273719/commits/474edbbc5c66af37c5434f8c1c8a068f18ccebf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273719/commits/ed42cafa5ef92d2a9ebc8ee1c56bb0d1c98e142e
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/golden-cheetah-bin/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ .../instant-messengers/caprine-bin/build-from-appimage.nix      | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/golden-cheetah-bin/default.nix b/pkgs/applications/misc/golden-cheetah-bin/default.nix
-index ff46b57e1a3c..9da4f11e6992 100644
---- a/pkgs/applications/misc/golden-cheetah-bin/default.nix
-+++ b/pkgs/applications/misc/golden-cheetah-bin/default.nix
-@@ -17,7 +17,6 @@ appimageTools.wrapType2 {
-   extraPkgs = pkgs: with pkgs; [ R zlib libusb-compat-0_1 ];
+diff --git a/pkgs/applications/networking/instant-messengers/caprine-bin/build-from-appimage.nix b/pkgs/applications/networking/instant-messengers/caprine-bin/build-from-appimage.nix
+index 104f39f4460b..cceea293adbd 100644
+--- a/pkgs/applications/networking/instant-messengers/caprine-bin/build-from-appimage.nix
++++ b/pkgs/applications/networking/instant-messengers/caprine-bin/build-from-appimage.nix
+@@ -30,8 +30,6 @@ in
+   extraPkgs = pkgs: appimageTools.defaultFhsEnvArgs.multiPkgs pkgs;
  
    extraInstallCommands = ''
--    mv $out/bin/${pname}-${version} $out/bin/GoldenCheetah
-     mkdir -p $out/share/applications
-     mkdir -p $out/share/pixmaps
-     cp ${appimageContents}/GoldenCheetah.desktop $out/share/applications/
+-    mv $out/bin/{${pname}-${version},caprine}
+-
+     mkdir -p $out/share
+     "${xorg.lndir}/bin/lndir" -silent "${extracted}/usr/share" "$out/share"
+     ln -s ${extracted}/caprine.png $out/share/icons/caprine.png

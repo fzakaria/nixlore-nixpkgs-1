@@ -1,70 +1,58 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] heimdal: 7.8.0 -> 7.8.0-unstable-2023-11-29, large cleanup
-Date: Tue, 12 Dec 2023 18:47:06 +0000
-Message-ID: <273807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] heimdal: 7.8.0 -> 7.8.0-unstable-2023-11-29
+Date: Tue, 12 Dec 2023 18:47:07 +0000
+Message-ID: <273807.patch.068372ee6f01@nixpkgs.nixlore.dev>
+In-Reply-To: <273807@nixpkgs.nixlore.dev>
+References: <273807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273807/commits/068372ee6f0146af5e7e01aa10252dbd85fdf826
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This cleans up the heimdal package expression. This package has been unusable for quite some time, due to OpenSSL 1 reaching EOL, with the error message `rc4 8: EVP_CipherInit_ex einit` (https://github.com/heimdal/heimdal/issues/1005). There have been several changes since `7.8.0` that makes the software more compatible with OpenSSL 3, hence the version bump.
-
-Other than that, I have disabled the OpenLDAP as HDB module support by default. This would compile as a shared library for external use, making ldap unusable as a backend in kdc. I have not found any package that depends on this shared module, and I strongly believe using LDAP as a backend is a more common usecase. I could not find any details about how the module was supposed to be used in heimdals docs.
-
-Although this is probably a breaking change due to the commits from 7.8.0 to now and the HDB-module-off-by-default thing, I'd argue that it should be backported due to the currently unusable state of the package.
-
-This would also fix nixos tests relevant for #243169
-
-Possibly relevant to #259461
-
-## Changes
-
-- 7.8.0 -> 7.8.0-unstable-29-11-2023
-- Make inputs more diff friendly
-- Add flags for enabling certain libraries
-- Disable LDAP support as HDB module by default
-- Add support for CJSON
-- Use SRI hash
-- Enable package tests
-- Add `passthru.tests.nixos`
-- Add `meta.homepage` and `meta.changelog`
-- Add h7x4 as maintainer
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/kerberos/heimdal.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273807
-base-commit: 71bea86b4c04f8917258380843b3628e0ca96f8f
+diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
+index e4a61a3c0731..29fd897c7fee 100644
+--- a/pkgs/development/libraries/kerberos/heimdal.nix
++++ b/pkgs/development/libraries/kerberos/heimdal.nix
+@@ -4,21 +4,19 @@
+ , CoreFoundation, Security, SystemConfiguration
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "heimdal";
+-  version = "7.8.0";
++  version = "7.8.0-unstable-2023-11-29";
+ 
+   src = fetchFromGitHub {
+     owner = "heimdal";
+     repo = "heimdal";
+-    rev = "heimdal-${version}";
+-    sha256 = "sha256-iXOaar1S3y0xHdL0S+vS0uxoFQjy43kABxqE+KEhxjU=";
++    rev = "3253c49544eacb33d5ad2f6f919b0696e5aab794";
++    sha256 = "sha256-uljzQBzXrZCZjcIWfioqHN8YsbUUNy14Vo+A3vZIXzM=";
+   };
+ 
+   outputs = [ "out" "dev" "man" "info" ];
+ 
+-  patches = [ ./heimdal-make-missing-headers.patch ];
+-
+   nativeBuildInputs = [ autoreconfHook pkg-config python3 perl bison flex texinfo ]
+     ++ (with perlPackages; [ JSON ]);
+   buildInputs = lib.optionals (stdenv.isLinux) [ libcap_ng ]
+@@ -71,9 +69,6 @@ stdenv.mkDerivation rec {
+     (cd include/hcrypto; make -j $NIX_BUILD_CORES install)
+     (cd lib/hcrypto; make -j $NIX_BUILD_CORES install)
+ 
+-    # Do we need it?
+-    rm $out/bin/su
+-
+     mkdir -p $dev/bin
+     mv $out/bin/krb5-config $dev/bin/
+ 

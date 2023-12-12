@@ -1,48 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] trivy: 0.48.2 -> 0.48.3
-Date: Tue, 12 Dec 2023 15:43:09 +0000
-Message-ID: <273777.patch.ec33394a85b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] eza: 0.17.0 -> 0.17.1
+Date: Tue, 12 Dec 2023 15:43:10 +0000
+Message-ID: <273777.patch.305b723bfdbb@nixpkgs.nixlore.dev>
 In-Reply-To: <273777@nixpkgs.nixlore.dev>
 References: <273777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273777/commits/ec33394a85b51a21c0762fa4e6723399751c3fe9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273777/commits/305b723bfdbba0a90439bf39cc24021e39b55b6b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aquasecurity/trivy/compare/refs/tags/v0.48.2...v0.48.3
-
-Changelog: https://github.com/aquasecurity/trivy/releases/tag/v0.48.3
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
- pkgs/tools/admin/trivy/default.nix | 6 +++---
+ pkgs/by-name/ez/eza/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
-index 8a9a521ca4b3..c3a8a71947af 100644
---- a/pkgs/tools/admin/trivy/default.nix
-+++ b/pkgs/tools/admin/trivy/default.nix
-@@ -10,19 +10,19 @@
+diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
+index 192176d19827..8bc5951ddeb7 100644
+--- a/pkgs/by-name/ez/eza/package.nix
++++ b/pkgs/by-name/ez/eza/package.nix
+@@ -17,16 +17,16 @@
  
- buildGoModule rec {
-   pname = "trivy";
--  version = "0.48.2";
-+  version = "0.48.3";
+ rustPlatform.buildRustPackage rec {
+   pname = "eza";
+-  version = "0.17.0";
++  version = "0.17.1";
  
    src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-b7lwy1erESjSg+pPZelYNBfIcbdcfDdM3klefQ6+L00=";
-+    hash = "sha256-zWv/4dDzWfR9qbbBaMaHFMId1OVhcOja7lTy3gcm77w=";
+     owner = "eza-community";
+     repo = "eza";
+     rev = "v${version}";
+-    hash = "sha256-BYzt8PLqMbxlp8CdBJuBXGbTsC9e/dWhB4j1Ak2Fjbo=";
++    hash = "sha256-PItKMPaqDG8L0dYHl8cLoyieljNpP41HLIFfpcLerNg=";
    };
  
-   # Hash mismatch on across Linux and Darwin
-   proxyVendor = true;
+-  cargoHash = "sha256-xyIFGPQkXZZLLXY5qwiRvFPvjhAIRc90RD2NpsuwrB4=";
++  cargoHash = "sha256-PrKP9Akv+qionFTHtlrY8bzaX9HaobhBJGVRMvXWfZU=";
  
--  vendorHash = "sha256-1jznsC6VFUph7AKk86iGAV7GKFoAcA87Ltt4n0EaX4c=";
-+  vendorHash = "sha256-EOu4VHfrQbIP1vSWF3UkZDMyEIcbjQKjzdch9c6cVg4=";
- 
-   subPackages = [ "cmd/trivy" ];
- 
+   nativeBuildInputs = [ cmake pkg-config installShellFiles pandoc ];
+   buildInputs = [ zlib ]

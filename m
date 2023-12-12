@@ -1,45 +1,41 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] agdaPackages.standard-library: 1.7.3 -> 2.0
-Date: Tue, 12 Dec 2023 14:04:13 +0000
-Message-ID: <273765.patch.38baa1f3af43@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] agdaPackages.functional-linear-algebra: 0.4.1 -> 0.5.0
+Date: Tue, 12 Dec 2023 14:04:14 +0000
+Message-ID: <273765.patch.4c395aa8e3a0@nixpkgs.nixlore.dev>
 In-Reply-To: <273765@nixpkgs.nixlore.dev>
 References: <273765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273765/commits/38baa1f3af43f967824b1b3ecfadf94717dfe2e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273765/commits/4c395aa8e3a01333b7250ddf1b02bcaed05388bd
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agda/agda-stdlib/blob/v2.0/CHANGELOG.md
+https://github.com/ryanorendorff/functional-linear-algebra/releases/tag/v0.5.0
 ---
- .../development/libraries/agda/standard-library/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../libraries/agda/functional-linear-algebra/default.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/agda/standard-library/default.nix b/pkgs/development/libraries/agda/standard-library/default.nix
-index 10fd1034ebe2..d7b49893b96f 100644
---- a/pkgs/development/libraries/agda/standard-library/default.nix
-+++ b/pkgs/development/libraries/agda/standard-library/default.nix
-@@ -2,18 +2,18 @@
+diff --git a/pkgs/development/libraries/agda/functional-linear-algebra/default.nix b/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
+index c32c301dd3b3..c91896993ce5 100644
+--- a/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
++++ b/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
+@@ -1,7 +1,7 @@
+ { fetchFromGitHub, lib, mkDerivation, standard-library }:
  
  mkDerivation rec {
-   pname = "standard-library";
--  version = "1.7.3";
-+  version = "2.0";
+-  version = "0.4.1";
++  version = "0.5.0";
+   pname = "functional-linear-algebra";
  
-   src = fetchFromGitHub {
-     repo = "agda-stdlib";
-     owner = "agda";
+   buildInputs = [ standard-library ];
+@@ -10,7 +10,7 @@ mkDerivation rec {
+     repo = "functional-linear-algebra";
+     owner = "ryanorendorff";
      rev = "v${version}";
--    hash = "sha256-vtL6VPvTXhl/mepulUm8SYyTjnGsqno4RHDmTIy22Xg=";
-+    hash = "sha256-TjGvY3eqpF+DDwatT7A78flyPcTkcLHQ1xcg+MKgCoE=";
+-    sha256 = "GrTeMEHEXb0t2RgHWiGfvvofNYl8YYaaoCE18JrG6Q4=";
++    sha256 = "sha256-3nme/eH4pY6bD0DkhL4Dj/Vp/WnZqkQtZTNk+n1oAyY=";
    };
  
-   nativeBuildInputs = [ (ghcWithPackages (self : [ self.filemanip ])) ];
    preConfigure = ''
--    runhaskell GenerateEverything.hs
-+    runhaskell GenerateEverything.hs --include-deprecated
-     # We will only build/consider Everything.agda, in particular we don't want Everything*.agda
-     # do be copied to the store.
-     rm EverythingSafe.agda

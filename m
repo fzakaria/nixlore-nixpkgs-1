@@ -1,49 +1,56 @@
-From: "JackSullivan" <JackSullivan@users.noreply.github.com>
+From: "John Sullivan" <john.t.sullivan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix corkscrew
-Date: Tue, 12 Dec 2023 18:44:05 +0000
-Message-ID: <273806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] corkscrew: fix build
+Date: Tue, 12 Dec 2023 18:44:06 +0000
+Message-ID: <273806.patch.762d26ae8905@nixpkgs.nixlore.dev>
+In-Reply-To: <273806@nixpkgs.nixlore.dev>
+References: <273806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273806/commits/762d26ae89057d717331f30f73a959eeb65d1806
 X-GitHub-Login: JackSullivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates the source of corkscrew from a dead link to a more recent github, and fixes it such that it compile and runs (tested on aarch64-darwin). Fixes #273771.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #273771, update source to maintained location
 ---
+ pkgs/tools/networking/corkscrew/default.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273806
-base-commit: c4e2e52a2113b59cf58da441f6833fd86c682f71
+diff --git a/pkgs/tools/networking/corkscrew/default.nix b/pkgs/tools/networking/corkscrew/default.nix
+index 3aacb0da6a2e..757a07c91989 100644
+--- a/pkgs/tools/networking/corkscrew/default.nix
++++ b/pkgs/tools/networking/corkscrew/default.nix
+@@ -1,23 +1,22 @@
+-{ lib, stdenv, fetchurl, automake }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "corkscrew";
+   version = "2.0";
+-
+-  src = fetchurl {
+-    url = "http://agroman.net/corkscrew/corkscrew-${version}.tar.gz";
+-    sha256 = "0d0fcbb41cba4a81c4ab494459472086f377f9edb78a2e2238ed19b58956b0be";
++  src = fetchFromGitHub {
++    owner = "bryanpkc";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-JiddvTbuOysenrVWGUEyKSzpCF1PJaYWQUdz3FuLCdw=";
+   };
+ 
+-  preConfigure = ''
+-    ln -sf ${automake}/share/automake-*/config.sub config.sub
+-    ln -sf ${automake}/share/automake-*/config.guess config.guess
+-  '';
++  nativeBuildInputs = [ autoreconfHook ];
+ 
+   meta = with lib; {
+-    homepage    = "http://agroman.net/corkscrew/";
++    homepage = "https://github.com/bryanpkc/corkscrew";
+     description = "A tool for tunneling SSH through HTTP proxies";
+     license = lib.licenses.gpl2;
+     platforms = platforms.unix;
+   };
+ }
++

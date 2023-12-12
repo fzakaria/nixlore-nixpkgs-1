@@ -1,16 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/starship: change module logic that sets STARSHIP_CONFIG to not override user config
-Date: Mon, 11 Dec 2023 20:42:26 +0000
-Message-ID: <268156.c1850856605@nixpkgs.nixlore.dev>
-In-Reply-To: <268156@nixpkgs.nixlore.dev>
-References: <268156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openvpn: 2.5.8 -> 2.6.8
+Date: Tue, 12 Dec 2023 06:19:24 +0000
+Message-ID: <268146.c1851370505@nixpkgs.nixlore.dev>
+In-Reply-To: <268146@nixpkgs.nixlore.dev>
+References: <268146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268156#issuecomment-1850856605
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268146#issuecomment-1851370505
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, OK! :)
-I'll leave this review to the maintainer, since it involves more specific things.
+> `nixosTests.systemd-initrd-networkd-openvpn` does not seem to evaluate right now.
+> 
+> Can you add some relevant nixos tests to `passthru.tests` and maybe look into fixing that test?
+
+Sure thing. I'll give it a try this weekend.

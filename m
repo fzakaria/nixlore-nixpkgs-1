@@ -1,31 +1,17 @@
-From: "Isidor Zeuner" <nix@quidecco.pl>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellPackages: leave package default process environment variables overridable
-Date: Tue, 12 Dec 2023 12:17:02 +0000
-Message-ID: <273757.patch.e03c0ecf1757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] HaskellPackages.PortMidi: fix ALSA plugins load path
+Date: Tue, 12 Dec 2023 12:26:54 +0000
+Message-ID: <273757.c1851940293@nixpkgs.nixlore.dev>
 In-Reply-To: <273757@nixpkgs.nixlore.dev>
 References: <273757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273757/commits/e03c0ecf1757d188404b84026eab220bb5a713dc
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273757#issuecomment-1851940293
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/with-packages-wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This mechanism is kind of unusual and not too useful, since it only works for `ghcWithPackages`.
 
-diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-index ceaef3b4c91b..481c35dfeb97 100644
---- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
-+++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-@@ -109,7 +109,7 @@ symlinkJoin {
-             ''--set NODE_PATH "${ghc.socket-io}/lib/node_modules"''
-           } \
-           ${lib.concatMapStringsSep " "
--            (entry: ''--set "${entry.key}" "${entry.value}"'')
-+            (entry: ''--set-default "${entry.key}" "${entry.value}"'')
-             shellEnv
-           } \
-           ${lib.optionalString useLLVM ''--prefix "PATH" ":" "${llvm}"''}
+My suggestion would be to patch `PortMidi`, so that it falls back to a hardcoded `alsa-plugins`-based path if `ALSA_PLUGINS_PATH`. This has the additional benefit that the user can still override the variable to whatever they like.

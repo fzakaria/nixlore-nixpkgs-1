@@ -1,15 +1,19 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtx: 2023.11.2 -> 2023.12.18
-Date: Tue, 12 Dec 2023 00:40:50 +0000
-Message-ID: <272668.merged.1702341650@nixpkgs.nixlore.dev>
-In-Reply-To: <272668@nixpkgs.nixlore.dev>
-References: <272668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 23.10.3.5 -> 23.11.1.2711
+Date: Tue, 12 Dec 2023 01:25:07 +0000
+Message-ID: <272662.c1851156330@nixpkgs.nixlore.dev>
+In-Reply-To: <272662@nixpkgs.nixlore.dev>
+References: <272662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272668
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272662#issuecomment-1851156330
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1747ae1d9ef28dc65a2165dd48140d74d5f2d8c6.
+Result of `nixpkgs-review pr 272662` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- clickhouse

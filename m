@@ -1,31 +1,20 @@
-From: "Jens Reimann" <ctron@dentrassi.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trunk: add ctron as maintainer
-Date: Tue, 12 Dec 2023 17:07:37 +0000
-Message-ID: <273792.patch.bfbaff18e09c@nixpkgs.nixlore.dev>
-In-Reply-To: <273792@nixpkgs.nixlore.dev>
-References: <273792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] llvmPackages_17.libclc: init
+Date: Tue, 12 Dec 2023 17:10:31 +0000
+Message-ID: <273793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273792/commits/bfbaff18e09cf4614c5ee2e62af87a4470b2a5c7
-X-GitHub-Login: ctron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273793
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/trunk/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #272924.
 
-diff --git a/pkgs/development/tools/trunk/default.nix b/pkgs/development/tools/trunk/default.nix
-index 13352f11c5c9..39662c40edc1 100644
---- a/pkgs/development/tools/trunk/default.nix
-+++ b/pkgs/development/tools/trunk/default.nix
-@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/trunk-rs/trunk";
-     description = "Build, bundle & ship your Rust WASM application to the web";
-     mainProgram = "trunk";
--    maintainers = with maintainers; [ freezeboy ];
-+    maintainers = with maintainers; [ freezeboy ctron ];
-     license = with licenses; [ asl20 ];
-   };
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273793
+base-commit: 56afa6331da4a9c8b8a376dd67a900d5dbfaf747

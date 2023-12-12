@@ -1,51 +1,224 @@
-From: "elijahimmer" <elijahimmer@users.noreply.github.com>
+From: "Elijah M. Immer" <me@eimmer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/hyprland: move to programs/wayland
-Date: Tue, 12 Dec 2023 00:10:05 +0000
-Message-ID: <273671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hyprland: move to programs/wayland
+Date: Tue, 12 Dec 2023 00:10:06 +0000
+Message-ID: <273671.patch.c847e364eacd@nixpkgs.nixlore.dev>
+In-Reply-To: <273671@nixpkgs.nixlore.dev>
+References: <273671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273671/commits/c847e364eacd9b0ae888b7fcdc235a321d1de52a
 X-GitHub-Login: elijahimmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just moved to hyprland module to programs/wayland. This has no effect on the module side (still accessed the same way in the module `programs.hyprland`) just moved to be inline with other wayland compositors.
+Just moved to hyprland module to programs/wayland.
+This has no effect on the module side (still accessed the same way in
+the module `programs.hyprland`) just moved to be inline with other
+wayland compositors.
 
 Also edit the module list to reflect where the file is located.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix               |  2 +-
+ nixos/modules/programs/hyprland.nix         | 82 ---------------------
+ nixos/modules/programs/wayland/hyprland.nix | 82 +++++++++++++++++++++
+ 3 files changed, 83 insertions(+), 83 deletions(-)
+ delete mode 100644 nixos/modules/programs/hyprland.nix
+ create mode 100644 nixos/modules/programs/wayland/hyprland.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273671
-base-commit: 854f4671883250e456dc1553c783ac9741a0e9a4
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 815061639c69..fa9ca2225530 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -195,7 +195,6 @@
+   ./programs/haguichi.nix
+   ./programs/hamster.nix
+   ./programs/htop.nix
+-  ./programs/hyprland.nix
+   ./programs/iay.nix
+   ./programs/iftop.nix
+   ./programs/i3lock.nix
+@@ -273,6 +272,7 @@
+   ./programs/wavemon.nix
+   ./programs/wayland/cardboard.nix
+   ./programs/wayland/labwc.nix
++  ./programs/wayland/hyprland.nix
+   ./programs/wayland/river.nix
+   ./programs/wayland/sway.nix
+   ./programs/wayland/waybar.nix
+diff --git a/nixos/modules/programs/hyprland.nix b/nixos/modules/programs/hyprland.nix
+deleted file mode 100644
+index 9061ce5da83a..000000000000
+--- a/nixos/modules/programs/hyprland.nix
++++ /dev/null
+@@ -1,82 +0,0 @@
+-{ config
+-, lib
+-, pkgs
+-, ...
+-}:
+-with lib; let
+-  cfg = config.programs.hyprland;
+-
+-  finalPortalPackage = cfg.portalPackage.override {
+-    hyprland = cfg.finalPackage;
+-  };
+-in
+-{
+-  options.programs.hyprland = {
+-    enable = mkEnableOption null // {
+-      description = mdDoc ''
+-        Hyprland, the dynamic tiling Wayland compositor that doesn't sacrifice on its looks.
+-
+-        You can manually launch Hyprland by executing {command}`Hyprland` on a TTY.
+-
+-        A configuration file will be generated in {file}`~/.config/hypr/hyprland.conf`.
+-        See <https://wiki.hyprland.org> for more information.
+-      '';
+-    };
+-
+-    package = mkPackageOption pkgs "hyprland" { };
+-
+-    finalPackage = mkOption {
+-      type = types.package;
+-      readOnly = true;
+-      default = cfg.package.override {
+-        enableXWayland = cfg.xwayland.enable;
+-      };
+-      defaultText = literalExpression
+-        "`programs.hyprland.package` with applied configuration";
+-      description = mdDoc ''
+-        The Hyprland package after applying configuration.
+-      '';
+-    };
+-
+-    portalPackage = mkPackageOption pkgs "xdg-desktop-portal-hyprland" { };
+-
+-    xwayland.enable = mkEnableOption (mdDoc "XWayland") // { default = true; };
+-  };
+-
+-  config = mkIf cfg.enable {
+-    environment.systemPackages = [ cfg.finalPackage ];
+-
+-    fonts.enableDefaultPackages = mkDefault true;
+-    hardware.opengl.enable = mkDefault true;
+-
+-    programs = {
+-      dconf.enable = mkDefault true;
+-      xwayland.enable = mkDefault cfg.xwayland.enable;
+-    };
+-
+-    security.polkit.enable = true;
+-
+-    services.xserver.displayManager.sessionPackages = [ cfg.finalPackage ];
+-
+-    xdg.portal = {
+-      enable = mkDefault true;
+-      extraPortals = [ finalPortalPackage ];
+-      configPackages = mkDefault [ cfg.finalPackage ];
+-    };
+-  };
+-
+-  imports = with lib; [
+-    (mkRemovedOptionModule
+-      [ "programs" "hyprland" "xwayland" "hidpi" ]
+-      "XWayland patches are deprecated. Refer to https://wiki.hyprland.org/Configuring/XWayland"
+-    )
+-    (mkRemovedOptionModule
+-      [ "programs" "hyprland" "enableNvidiaPatches" ]
+-      "Nvidia patches are no longer needed"
+-    )
+-    (mkRemovedOptionModule
+-      [ "programs" "hyprland" "nvidiaPatches" ]
+-      "Nvidia patches are no longer needed"
+-    )
+-  ];
+-}
+diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
+new file mode 100644
+index 000000000000..9061ce5da83a
+--- /dev/null
++++ b/nixos/modules/programs/wayland/hyprland.nix
+@@ -0,0 +1,82 @@
++{ config
++, lib
++, pkgs
++, ...
++}:
++with lib; let
++  cfg = config.programs.hyprland;
++
++  finalPortalPackage = cfg.portalPackage.override {
++    hyprland = cfg.finalPackage;
++  };
++in
++{
++  options.programs.hyprland = {
++    enable = mkEnableOption null // {
++      description = mdDoc ''
++        Hyprland, the dynamic tiling Wayland compositor that doesn't sacrifice on its looks.
++
++        You can manually launch Hyprland by executing {command}`Hyprland` on a TTY.
++
++        A configuration file will be generated in {file}`~/.config/hypr/hyprland.conf`.
++        See <https://wiki.hyprland.org> for more information.
++      '';
++    };
++
++    package = mkPackageOption pkgs "hyprland" { };
++
++    finalPackage = mkOption {
++      type = types.package;
++      readOnly = true;
++      default = cfg.package.override {
++        enableXWayland = cfg.xwayland.enable;
++      };
++      defaultText = literalExpression
++        "`programs.hyprland.package` with applied configuration";
++      description = mdDoc ''
++        The Hyprland package after applying configuration.
++      '';
++    };
++
++    portalPackage = mkPackageOption pkgs "xdg-desktop-portal-hyprland" { };
++
++    xwayland.enable = mkEnableOption (mdDoc "XWayland") // { default = true; };
++  };
++
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ cfg.finalPackage ];
++
++    fonts.enableDefaultPackages = mkDefault true;
++    hardware.opengl.enable = mkDefault true;
++
++    programs = {
++      dconf.enable = mkDefault true;
++      xwayland.enable = mkDefault cfg.xwayland.enable;
++    };
++
++    security.polkit.enable = true;
++
++    services.xserver.displayManager.sessionPackages = [ cfg.finalPackage ];
++
++    xdg.portal = {
++      enable = mkDefault true;
++      extraPortals = [ finalPortalPackage ];
++      configPackages = mkDefault [ cfg.finalPackage ];
++    };
++  };
++
++  imports = with lib; [
++    (mkRemovedOptionModule
++      [ "programs" "hyprland" "xwayland" "hidpi" ]
++      "XWayland patches are deprecated. Refer to https://wiki.hyprland.org/Configuring/XWayland"
++    )
++    (mkRemovedOptionModule
++      [ "programs" "hyprland" "enableNvidiaPatches" ]
++      "Nvidia patches are no longer needed"
++    )
++    (mkRemovedOptionModule
++      [ "programs" "hyprland" "nvidiaPatches" ]
++      "Nvidia patches are no longer needed"
++    )
++  ];
++}

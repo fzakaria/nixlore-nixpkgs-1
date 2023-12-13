@@ -1,31 +1,19 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] heimdal: 7.8.0 -> 7.8.0-unstable-2023-11-29, large cleanup
-Date: Wed, 13 Dec 2023 18:59:51 +0000
-Message-ID: <273807.rc1425766360@nixpkgs.nixlore.dev>
-In-Reply-To: <273807.patch.fe2a639aa74b@nixpkgs.nixlore.dev>
-References: <273807@nixpkgs.nixlore.dev> <273807.patch.fe2a639aa74b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jigasi: update to use literalExpression
+Date: Wed, 13 Dec 2023 19:01:29 +0000
+Message-ID: <274013.r1780301577@nixpkgs.nixlore.dev>
+In-Reply-To: <274013@nixpkgs.nixlore.dev>
+References: <274013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273807#discussion_r1425766360
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274013#pullrequestreview-1780301577
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
-> @@ -1,65 +1,126 @@
-> [...]
-> +, withSQLite3 ? true
->  }:
->  
-> +assert lib.assertMsg (withOpenLDAPAsHDBModule -> withOpenLDAP) ''
-> +  OpenLDAP needs to be enabled in order to build the OpenLDAP HDB Module.
-> +'';
-> +
->  stdenv.mkDerivation rec {
+Approved.
 
-```suggestion
-stdenv.mkDerivation (self: {
-```
+Oh, thank you for spotting this!
 
-while you're at it, maybe get rid of the `rec` :P
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>

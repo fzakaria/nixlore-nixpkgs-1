@@ -1,20 +1,59 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport release-23.11] discord: 0.0.35 -> 0.0.37
-Date: Wed, 13 Dec 2023 19:07:33 +0000
-Message-ID: <274040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] discord: 0.0.35 -> 0.0.37
+Date: Wed, 13 Dec 2023 19:07:34 +0000
+Message-ID: <274040.patch.ce28b6af53e6@nixpkgs.nixlore.dev>
+In-Reply-To: <274040@nixpkgs.nixlore.dev>
+References: <274040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274040/commits/ce28b6af53e671a22702ae215cb8da59355d4c9c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #273559.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit fdb90f8daf5aa2638f54edf75c9425f51c602f28)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/274040
-base-commit: 750644b56300bfa3312710e47ab087904e0c655b
+ .../instant-messengers/discord/default.nix    | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 6a5cdfd152de..0ab2012edee5 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -1,22 +1,23 @@
+ { branch ? "stable", callPackage, fetchurl, lib, stdenv }:
+ let
+-  versions = if stdenv.isLinux then {
+-    stable = "0.0.35";
+-    ptb = "0.0.56";
+-    canary = "0.0.184";
+-    development = "0.0.0";
+-  } else {
+-    stable = "0.0.284";
+-    ptb = "0.0.87";
+-    canary = "0.0.340";
+-    development = "0.0.2";
+-  };
++  versions =
++    if stdenv.isLinux then {
++      stable = "0.0.37";
++      ptb = "0.0.56";
++      canary = "0.0.184";
++      development = "0.0.0";
++    } else {
++      stable = "0.0.284";
++      ptb = "0.0.87";
++      canary = "0.0.340";
++      development = "0.0.2";
++    };
+   version = versions.${branch};
+   srcs = rec {
+     x86_64-linux = {
+       stable = fetchurl {
+         url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
+-        hash = "sha256-VcSRV9LDiUXduRt20kVeAnwinl6FmACQgn//W6eFyys=";
++        hash = "sha256-uyflZ1Zks7M1Re6DxuNUAkIuPY4wFSydf2AGMtIube8=";
+       };
+       ptb = fetchurl {
+         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";

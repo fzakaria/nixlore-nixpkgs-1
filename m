@@ -1,19 +1,27 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprland: 0.32.3 -> 0.33.1
-Date: Wed, 13 Dec 2023 18:44:06 +0000
-Message-ID: <272333.r1780274464@nixpkgs.nixlore.dev>
-In-Reply-To: <272333@nixpkgs.nixlore.dev>
-References: <272333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Add contribution guidelines
+Date: Wed, 13 Dec 2023 19:45:29 +0000
+Message-ID: <272083.rc1425810155@nixpkgs.nixlore.dev>
+In-Reply-To: <272083.rc1422188965@nixpkgs.nixlore.dev>
+References: <272083@nixpkgs.nixlore.dev> <272083.rc1422188965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272333#pullrequestreview-1780274464
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272083#discussion_r1425810155
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/README.md b/lib/README.md
+> @@ -36,6 +36,70 @@ The [module system](https://nixos.org/manual/nixpkgs/#module-system) spans multi
+> [...]
+> +### Name the interface appropriately
+> +
+> +When introducing new names to the interface, such as new function, or new function attributes,
+> +make sure to name it appropriately.
+> +
+> +Names should be self-explanatory and consistent with the rest of `lib`.
+> +If there's no obvious best name, include the alternatives you considered.
+> +If you don't know what name to choose, indicate this as a discussion point in the PR.
 
-It works as expected
-
-Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
+@h7x4 I was hoping to get some thoughts :sweat_smile:

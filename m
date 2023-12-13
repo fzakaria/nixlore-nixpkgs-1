@@ -1,21 +1,17 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainer-list: make `github`, `githubId` mandatory fields
-Date: Wed, 13 Dec 2023 10:43:11 +0000
-Message-ID: <273220.c1853674419@nixpkgs.nixlore.dev>
-In-Reply-To: <273220@nixpkgs.nixlore.dev>
-References: <273220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrc-get: 1.3.0 -> 1.5.2
+Date: Wed, 13 Dec 2023 10:50:46 +0000
+Message-ID: <273192.r1779359985@nixpkgs.nixlore.dev>
+In-Reply-To: <273192@nixpkgs.nixlore.dev>
+References: <273192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#issuecomment-1853674419
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273192#pullrequestreview-1779359985
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When I do stuff concerning a package and see `foo` in `meta.maintainers`, I evaluate `lib.maintainers.foo.github`
+Approved.
 
-For many years, this was not supposed to work (although it might happen). So if there are reasons for this to work, you should probably open a feature request.
-
-Anyway, if pinging maintainers that use e-mail seems to be a problem, this is a script that do a basic ping that could be processed by a MTA with pipelining support:
-
-https://codeberg.org/gm6k/nix-maintainer-tooling/src/branch/main/mail-maintainers.nix
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

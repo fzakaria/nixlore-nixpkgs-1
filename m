@@ -1,42 +1,32 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] linuxPackages.apfs: 0.3.4 -> 0.3.5
-Date: Wed, 13 Dec 2023 19:29:48 +0000
-Message-ID: <274041.patch.b332517a5f70@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] prefetch-yarn-deps: re-add git hash for fixup
+Date: Wed, 13 Dec 2023 19:29:49 +0000
+Message-ID: <274041.patch.4679e5e50751@nixpkgs.nixlore.dev>
 In-Reply-To: <274041@nixpkgs.nixlore.dev>
 References: <274041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/b332517a5f7016324aa9a8ac8f7ccc27dfc24c11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/4679e5e50751a07622eb05a782e8d98a0457973d
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linux-apfs/linux-apfs-rw/releases/tag/v0.3.5
-(cherry picked from commit 53def8b8d18fcc5688269528e1302d753e6229bc)
+(cherry picked from commit d02eb2d0e5256c112dd61ce8ce590875ef2b1e2a)
 ---
- pkgs/os-specific/linux/apfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/node/fetch-yarn-deps/fixup.js | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/apfs/default.nix b/pkgs/os-specific/linux/apfs/default.nix
-index 1df3237dd1ca..6070d03b1717 100644
---- a/pkgs/os-specific/linux/apfs/default.nix
-+++ b/pkgs/os-specific/linux/apfs/default.nix
-@@ -6,7 +6,7 @@
- }:
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/fixup.js b/pkgs/build-support/node/fetch-yarn-deps/fixup.js
+index 8b91e7efa63f..732e569aba7b 100755
+--- a/pkgs/build-support/node/fetch-yarn-deps/fixup.js
++++ b/pkgs/build-support/node/fetch-yarn-deps/fixup.js
+@@ -21,6 +21,8 @@ const fixupYarnLock = async (lockContents, verbose) => {
  
- let
--  tag = "0.3.4";
-+  tag = "0.3.5";
- in
- stdenv.mkDerivation {
-   pname = "apfs";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation {
-     owner = "linux-apfs";
-     repo = "linux-apfs-rw";
-     rev = "v${tag}";
--    hash = "sha256-EeVOrZtmKi5VfPerW9IntjRvdU3AbFPHG+pyAI4ciGk=";
-+    hash = "sha256-rKz9a4Z+tx63rhknQIl/zu/WIMjxxM0+NGyaxnzxLk4=";
-   };
+ 			if (verbose) console.log(`Rewriting URL ${url} for dependency ${dep}`)
+ 			pkg.resolved = urlToName(url)
++			if (hash)
++				pkg.resolved += `#${hash}`
  
-   hardeningDisable = [ "pic" ];
+ 			return [dep, pkg]
+ 		})

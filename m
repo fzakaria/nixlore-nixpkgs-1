@@ -1,32 +1,15 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "gngram" <gngram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] prefetch-yarn-deps: re-add git hash for fixup
-Date: Wed, 13 Dec 2023 19:29:49 +0000
-Message-ID: <274041.patch.4679e5e50751@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] Merge #267329: thunderbird*: 115.4.1 -> 115.4.2
+Date: Wed, 13 Dec 2023 19:29:50 +0000
+Message-ID: <274041.patch.2af91613c61e@nixpkgs.nixlore.dev>
 In-Reply-To: <274041@nixpkgs.nixlore.dev>
 References: <274041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/4679e5e50751a07622eb05a782e8d98a0457973d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/2af91613c61e71b278ee156099f9390447490e43
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d02eb2d0e5256c112dd61ce8ce590875ef2b1e2a)
----
- pkgs/build-support/node/fetch-yarn-deps/fixup.js | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/build-support/node/fetch-yarn-deps/fixup.js b/pkgs/build-support/node/fetch-yarn-deps/fixup.js
-index 8b91e7efa63f..732e569aba7b 100755
---- a/pkgs/build-support/node/fetch-yarn-deps/fixup.js
-+++ b/pkgs/build-support/node/fetch-yarn-deps/fixup.js
-@@ -21,6 +21,8 @@ const fixupYarnLock = async (lockContents, verbose) => {
- 
- 			if (verbose) console.log(`Rewriting URL ${url} for dependency ${dep}`)
- 			pkg.resolved = urlToName(url)
-+			if (hash)
-+				pkg.resolved += `#${hash}`
- 
- 			return [dep, pkg]
- 		})
+[nixlore: commit 2af91613c61e71b278ee156099f9390447490e43 is a merge and has no patch of its own.]

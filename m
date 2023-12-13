@@ -1,17 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainer-list: make `github`, `githubId` mandatory fields
-Date: Wed, 13 Dec 2023 06:25:55 +0000
-Message-ID: <273220.c1853337974@nixpkgs.nixlore.dev>
-In-Reply-To: <273220@nixpkgs.nixlore.dev>
-References: <273220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mosh: add `programs.mosh.openFirewall`
+Date: Wed, 13 Dec 2023 06:30:46 +0000
+Message-ID: <273313.rc1424904099@nixpkgs.nixlore.dev>
+In-Reply-To: <273313.patch.5a211498edf9@nixpkgs.nixlore.dev>
+References: <273313@nixpkgs.nixlore.dev> <273313.patch.5a211498edf9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#issuecomment-1853337974
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273313#discussion_r1424904099
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Besides, if we accuse someone of being "hard to collaborate with", it would be good if there was some actual evidence where communication regarding some piece of Nix* code didn't work out well.
+> diff --git a/nixos/modules/programs/mosh.nix b/nixos/modules/programs/mosh.nix
+> @@ -1,36 +1,29 @@
+> [...]
+>      };
+> -    withUtempter = mkOption {
+> -      description = lib.mdDoc ''
+> -        Whether to enable libutempter for mosh.
+> -        This is required so that mosh can write to /var/run/utmp (which can be queried with `who` to display currently connected user sessions).
+> -        Note, this will add a guid wrapper for the group utmp!
+> -      '';
+> +    withUtempter = lib.mkEnableOption (lib.mdDoc ''
 
-I'll be more explicit for you.  Several policies say that when a pull request or issue concerns a package (these get open on github.com), we should `@mention` the `meta.maintainers` of the package.  You want to avoid participating in that by trying to hide your GitHub handle.  Yes, I do see that as obstruction in collaboration.
+```suggestion
+    withUtempter = lib.mkEnableOption (''
+```

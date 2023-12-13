@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcc: 0.28.0 -> 0.29.1
-Date: Wed, 13 Dec 2023 08:42:09 +0000
-Message-ID: <272951.c1853487446@nixpkgs.nixlore.dev>
-In-Reply-To: <272951@nixpkgs.nixlore.dev>
-References: <272951@nixpkgs.nixlore.dev>
+Subject: Re: Unwanted boilerplate: finalAttrs.finalPackage.doCheck
+Date: Wed, 13 Dec 2023 08:52:46 +0000
+Message-ID: <272978.c1853502273@nixpkgs.nixlore.dev>
+In-Reply-To: <272978@nixpkgs.nixlore.dev>
+References: <272978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272951#issuecomment-1853487446
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272978#issuecomment-1853502273
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #273928
+Expressing it as a global `overrideAttrs (old: { doCheck = old.doCheck && stdenv.buildPlatform.canExecute stdenv.hostPlatform; })` may work, but the cross infra is to me too daunting to try to make major changes to.

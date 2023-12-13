@@ -1,27 +1,26 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "eyeinsky" <eyeinsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages.cuda_cuobjdump: $out is empty
-Date: Wed, 13 Dec 2023 15:35:51 +0000
-Message-ID: <273321.c1854158328@nixpkgs.nixlore.dev>
-In-Reply-To: <273321@nixpkgs.nixlore.dev>
-References: <273321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add package simplex-chat
+Date: Wed, 13 Dec 2023 15:46:52 +0000
+Message-ID: <273238.c1854178634@nixpkgs.nixlore.dev>
+In-Reply-To: <273238@nixpkgs.nixlore.dev>
+References: <273238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273321#issuecomment-1854158328
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273238#issuecomment-1854178634
+X-GitHub-Login: eyeinsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I suppose it wouldn't be unfair to say that this is an instance of the "we've stringified our data and failed to parse it again" issue?
+Thus far I pretty much followed the cabal.project to get it compiling.
 
-I think that’s fair to say.
-
-As I view it, the actual build is always done by a bash script. We can either write it entirely in bash, or template it (like we do currently). Both come with tradeoffs.
-
-In my opinion, the boost we get in expressivity from lifting some parts of the build up into Nix expressions (so we can use attribute sets and functions in the library) outweigh the cost of making sure we’re producing well-formed bash.
-
-Although, that does fall apart sometimes (like here, where we were missing a new line).
-
-I’ve not tried to rewrite the install phase as a static bash script which leverages structured attributes, but I do wonder if it would have been as easy to debug? At least with the approach of using Nix as a templating language for bash we can use nix eval on the install phase to see the result.
-
-@SomeoneSerge thoughts?
+I now went over the custom dependencies and forks:
+- for http2 the pinning to a commit wasn't actually required (it was just pinned to version 4.2.2)
+- With respect to vendoring, is this acceptable, as these are already available from nixpkgs:
+  ```nix
+  attoparsec-aeson = super.attoparsec-aeson_2_2_0_1;
+  http2 = self.http2_4_2_2;
+  aeson-pretty = super.aeson-pretty_0_8_10; 
+  ```
+- hs-socks can likely be updated on hackage, as Vincent Hanquez has stopped maintaining it, somebody (e.g I) can maybe overtake it
+- direct-sqlcipher, sqlcipher-simple and aeson have orignal work in them and are maintained, so whether that work is accepted is unknown

@@ -1,37 +1,19 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_juce_7.0.7_=E2=86=92_7.0.9?=
-Date: Wed, 13 Dec 2023 14:42:56 +0000
-Message-ID: <273988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-dns: 3.3.2 -> 3.3.3
+Date: Wed, 13 Dec 2023 14:42:57 +0000
+Message-ID: <273923.r1779802745@nixpkgs.nixlore.dev>
+In-Reply-To: <273923@nixpkgs.nixlore.dev>
+References: <273923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273988
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273923#pullrequestreview-1779802745
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: juce
-- Latest released version: 7.0.9
-- Current version on the unstable channel: 7.0.7
-- Current version on the stable/release channel: 7.0.7
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Approved.
 
-**Notify maintainers**
+Tested on my nameservers.
 
-@kashw2
-
-https://github.com/juce-framework/JUCE/releases/tag/7.0.9
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/273988
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

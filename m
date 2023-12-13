@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pipewire: add pipewire config
-Date: Wed, 13 Dec 2023 23:25:33 +0000
-Message-ID: <272534.r1780649554@nixpkgs.nixlore.dev>
-In-Reply-To: <272534@nixpkgs.nixlore.dev>
-References: <272534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: Adds support for `aarch64-linux`
+Date: Wed, 13 Dec 2023 23:40:18 +0000
+Message-ID: <272432.c1854860879@nixpkgs.nixlore.dev>
+In-Reply-To: <272432@nixpkgs.nixlore.dev>
+References: <272432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272534#pullrequestreview-1780649554
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272432#issuecomment-1854860879
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Ahh nice work @uninsane. I also have some local nix file, but this is clearly not as advanced as your nix file:D
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+A source build would IMO be better as all platforms could use the same.

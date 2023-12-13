@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.dvc-objects: 1.4.9 -> 2.0.1
-Date: Wed, 13 Dec 2023 22:48:11 +0000
-Message-ID: <274086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.dvc-objects: 1.4.9 -> 2.0.1
+Date: Wed, 13 Dec 2023 22:48:12 +0000
+Message-ID: <274086.patch.7f075f16ad02@nixpkgs.nixlore.dev>
+In-Reply-To: <274086@nixpkgs.nixlore.dev>
+References: <274086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274086/commits/7f075f16ad0238b7a2ea126503d0ce23d2e31d67
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,69 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/iterative/dvc-objects/compare/refs/tags/1.4.9...2.0.1
 
 Changelog: https://github.com/iterative/dvc-objects/releases/tag/2.0.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/dvc-objects/default.nix    | 21 ++++++++-----------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274086
-base-commit: 3a80a22e76e769a7e7e993217ad24bcd6b28153f
+diff --git a/pkgs/development/python-modules/dvc-objects/default.nix b/pkgs/development/python-modules/dvc-objects/default.nix
+index 0458828812d3..b5df60a987e6 100644
+--- a/pkgs/development/python-modules/dvc-objects/default.nix
++++ b/pkgs/development/python-modules/dvc-objects/default.nix
+@@ -1,48 +1,45 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, flatten-dict
+ , fsspec
+ , funcy
+-, pygtrie
+ , pytest-mock
+ , pytestCheckHook
+ , pythonOlder
+ , reflink
+ , setuptools-scm
+ , shortuuid
+-, tqdm
+-, typing-extensions
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "dvc-objects";
+-  version = "1.4.9";
+-  format = "pyproject";
++  version = "2.0.1";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "iterative";
+-    repo = pname;
++    repo = "dvc-objects";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-9fuxlZDy83nl+rnVEFdAza1NHun8PdewgowMl3G5wZU=";
++    hash = "sha256-nxZN0Q9mRAZJUOoxfE58lXZVOrY0r05iROcuo+nV99A=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace " --benchmark-skip" ""
++  '';
++
+   nativeBuildInputs = [
+     setuptools-scm
+   ];
+ 
+   propagatedBuildInputs = [
+-    flatten-dict
+     fsspec
+     funcy
+-    pygtrie
+     shortuuid
+-    tqdm
+-    typing-extensions
+   ];
+ 
+   nativeCheckInputs = [

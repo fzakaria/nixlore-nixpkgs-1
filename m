@@ -1,37 +1,21 @@
-From: "nicoo" <nicoo@mur.at>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.chapterskip: Add missing metadata
-Date: Wed, 13 Dec 2023 14:30:09 +0000
-Message-ID: <273984.patch.85f9f0fe8e59@nixpkgs.nixlore.dev>
-In-Reply-To: <273984@nixpkgs.nixlore.dev>
-References: <273984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flake: allow specifying the lib argument to nixosSystem
+Date: Wed, 13 Dec 2023 14:30:39 +0000
+Message-ID: <273942.c1854023765@nixpkgs.nixlore.dev>
+In-Reply-To: <273942@nixpkgs.nixlore.dev>
+References: <273942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273984/commits/85f9f0fe8e59e42b839af6d4389383ac794f2fe2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273942#issuecomment-1854023765
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 86e2b649ab4f7394faf934d030173f6d0119776c)
----
- pkgs/applications/video/mpv/scripts/chapterskip.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> So what's the downside of keeping things flexible, open, and extensible for those who want to experiment?
 
-diff --git a/pkgs/applications/video/mpv/scripts/chapterskip.nix b/pkgs/applications/video/mpv/scripts/chapterskip.nix
-index bffc27bd1eac..20de5d88fd33 100644
---- a/pkgs/applications/video/mpv/scripts/chapterskip.nix
-+++ b/pkgs/applications/video/mpv/scripts/chapterskip.nix
-@@ -14,7 +14,13 @@ buildLua {
-   };
- 
-   meta = {
-+    description = "Automatically skips chapters based on title";
-+    longDescription = ''
-+    MPV script that skips chapters based on their title, categorized using regexes.
-+    The set of skipped categories can be configured globally, or by an auto-profile.
-+    '';
-     homepage = "https://github.com/po5/chapterskip";
-+    license = lib.licenses.unfree;  # https://github.com/po5/chapterskip/issues/10
-     maintainers = with lib.maintainers; [ nicoo ];
-   };
- }
+I believe it already is even more flexible by different means, which cause less trouble for you and other users down the road.
+
+> Do we really want to lock things down to the point where you need to fork the repo in order to add a function to lib?
+
+If `lib` is just `lib`, everywhere, that's a lot easier to understand than everyone having their own customizations that may or may not be composable, and may or may not be propagated to other components, where they may or may not cause problems. It creates a lot of clarity.

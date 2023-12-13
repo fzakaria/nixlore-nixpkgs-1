@@ -1,48 +1,62 @@
-From: "heisfer" <heisfer@users.noreply.github.com>
+From: "heisfer" <heisfer@refract.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sigma-file-manager: init at 1.7.0
-Date: Wed, 13 Dec 2023 11:19:43 +0000
-Message-ID: <273954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sigma-file-manager: init at 1.7.0
+Date: Wed, 13 Dec 2023 11:19:44 +0000
+Message-ID: <273954.patch.4b97f4964448@nixpkgs.nixlore.dev>
+In-Reply-To: <273954@nixpkgs.nixlore.dev>
+References: <273954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273954/commits/4b97f496444821dc7c145ba859ca4943ae0f260e
 X-GitHub-Login: heisfer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-source: https://github.com/aleksey-hoffman/sigma-file-manager
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+sigma-file-manager: Version name missing
 ---
+ .../by-name/si/sigma-file-manager/package.nix | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/si/sigma-file-manager/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273954
-base-commit: 2723a8b755c6eb58328e8f9927a21d8dcd2df738
+diff --git a/pkgs/by-name/si/sigma-file-manager/package.nix b/pkgs/by-name/si/sigma-file-manager/package.nix
+new file mode 100644
+index 000000000000..844951f27df1
+--- /dev/null
++++ b/pkgs/by-name/si/sigma-file-manager/package.nix
+@@ -0,0 +1,36 @@
++{ appimageTools
++, fetchurl
++, lib
++,
++}:
++let
++  pname = "sigma-file-manager";
++  version = "1.7.0";
++  src = fetchurl {
++    url = "https://github.com/aleksey-hoffman/sigma-file-manager/releases/download/v${version}/Sigma-File-Manager-${version}-Linux-Debian.AppImage";
++    hash = "sha256-UZK45HvPrnomdhQe76ntKWNuF+fkyOCVhU4WAyjMxY4=";
++  };
++  appimageContents = appimageTools.extractType2 { inherit pname version src; };
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  extraInstallCommands = ''
++
++      # Installs .desktop files
++      install -Dm444 ${appimageContents}/${pname}.desktop -t $out/share/applications
++      install -Dm444 ${appimageContents}/${pname}.png -t $out/share/pixmaps
++      substituteInPlace $out/share/applications/${pname}.desktop \
++        --replace 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}'
++    '';
++
++  meta = with lib; {
++    description = "An open-source, quickly evolving, modern file manager (explorer / finder) app";
++    homepage = "https://github.com/aleksey-hoffman/sigma-file-manager";
++    platforms = [ "x86_64-linux" ];
++    license = licenses.agpl3Plus;
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    maintainers = with maintainers; [ heisfer ];
++    mainProgram = "sigma-file-manager";
++  };
++}

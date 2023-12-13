@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3-open-next-ws: init at 0.1.5
-Date: Wed, 13 Dec 2023 21:21:26 +0000
-Message-ID: <273418.r1780510102@nixpkgs.nixlore.dev>
-In-Reply-To: <273418@nixpkgs.nixlore.dev>
-References: <273418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfcpu: 0.5.0 -> 0.6.0
+Date: Wed, 13 Dec 2023 21:29:00 +0000
+Message-ID: <273438.rc1425904167@nixpkgs.nixlore.dev>
+In-Reply-To: <273438.rc1425855888@nixpkgs.nixlore.dev>
+References: <273438@nixpkgs.nixlore.dev> <273438.rc1425855888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273418#pullrequestreview-1780510102
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273438#discussion_r1425904167
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/graphics/pdfcpu/default.nix b/pkgs/applications/graphics/pdfcpu/default.nix
+> @@ -2,16 +2,36 @@
+> [...]
+>      rev = "v${version}";
+> -    sha256 = "sha256-dEAlOKjNXL7zqlll6lqGmbopjdplDR3ewMMNu9TMsmw=";
+> +    hash = "sha256-410DIdsPXKMxnBL+1KX/DIPktqoB/ZxgF5GXEiqLcbw=";
+> +    leaveDotGit = true;
+> +    postFetch = ''
+> +      cd "$out"
+> +      git rev-parse HEAD > $out/COMMIT
+> +      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
+
+I copied the code from another nix package, but I do not remember which.
+`git log -1 --pretty=%ct` returns a unix timestamp, so that's probably why the file has the `_EPOCH` suffix.

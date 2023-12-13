@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] napi-rs-cli: 2.12.0 -> 2.17.0
-Date: Wed, 13 Dec 2023 02:25:00 +0000
-Message-ID: <272524.c1853166659@nixpkgs.nixlore.dev>
-In-Reply-To: <272524@nixpkgs.nixlore.dev>
-References: <272524@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_framac:_27.1_(Cobalt)_=E2=86=92_28.0_(Nickel)?=
+Date: Wed, 13 Dec 2023 05:09:58 +0000
+Message-ID: <272407.merged.1702444198@nixpkgs.nixlore.dev>
+In-Reply-To: <272407@nixpkgs.nixlore.dev>
+References: <272407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272524#issuecomment-1853166659
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272407
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1305
+Merged into master as a2b78690c34c2d1d1e3bd175f3f7e572b225d930.

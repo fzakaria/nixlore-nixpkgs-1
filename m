@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `libcutensor` build failure on x86_64-linux as of `402ae9be`
-Date: Wed, 13 Dec 2023 01:09:17 +0000
-Message-ID: <272797.closed.1702429757@nixpkgs.nixlore.dev>
-In-Reply-To: <272797@nixpkgs.nixlore.dev>
-References: <272797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.rider: fix dotnet linking
+Date: Wed, 13 Dec 2023 01:15:14 +0000
+Message-ID: <272842.c1853111406@nixpkgs.nixlore.dev>
+In-Reply-To: <272842@nixpkgs.nixlore.dev>
+References: <272842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272797
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272842#issuecomment-1853111406
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Same as #265558 ?

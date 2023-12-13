@@ -1,41 +1,62 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python311Packages.pyhiveapi: 0.5.15 -> 0.5.16
-Date: Wed, 13 Dec 2023 20:02:18 +0000
-Message-ID: <274050.patch.d375c67fb6f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] home-assistant: 2023.12.1 -> 2023.12.2
+Date: Wed, 13 Dec 2023 20:02:19 +0000
+Message-ID: <274050.patch.9ec56a870ebe@nixpkgs.nixlore.dev>
 In-Reply-To: <274050@nixpkgs.nixlore.dev>
 References: <274050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274050/commits/d375c67fb6f1bf65333b61b9f03a6367d48e2052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274050/commits/9ec56a870ebed35c3bfd4f208d8e3dbf1aa78d30
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Pyhass/Pyhiveapi/compare/refs/tags/v0.5.15...v0.5.16
+https://github.com/home-assistant/core/releases/tag/2023.12.2
 ---
- pkgs/development/python-modules/pyhiveapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyhiveapi/default.nix b/pkgs/development/python-modules/pyhiveapi/default.nix
-index ec6d51191966..989b1d115d8d 100644
---- a/pkgs/development/python-modules/pyhiveapi/default.nix
-+++ b/pkgs/development/python-modules/pyhiveapi/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index f22263d55c0f..b7b7d702cc79 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "pyhiveapi";
--  version = "0.5.15";
-+  version = "0.5.16";
+ {
+-  version = "2023.12.1";
++  version = "2023.12.2";
+   components = {
+     "3_day_blinds" = ps: with ps; [
+     ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 3d76446d3406..55a368af3bb6 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -311,7 +311,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
  
-   format = "pyproject";
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2023.12.1";
++  hassVersion = "2023.12.2";
  
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "Pyhass";
-     repo = "Pyhiveapi";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tR2PCR1qGn4KnqAjEpcRTcVlMEpKCwn5RAm99AXBSnk=";
-+    hash = "sha256-gPou5KGLFEFP29qSpRg+6sCiXOwfoF1gyhBVERYJ1LI=";
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -329,13 +329,13 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-S9o1xhhqiSRan1BXnN0AndFPfLL0KqqH42WKOi3Yl+g=";
++    hash = "sha256-uP4aX8Fo4GopvzpZGKFw99rXxudEgsKfhdeMHhXv47s=";
    };
  
-   postPatch = ''
+   # Secondary source is pypi sdist for translations
+   sdist = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-e9OtUsluYlNBVmQ8u71dF0Q+wDdV8mvmYFdN8syl5rI=";
++    hash = "sha256-1KMTn/iuey/Cug1gq4+54J+ZJTqcU+sW5Zw5tS+DwcQ=";
+   };
+ 
+   nativeBuildInputs = with python.pkgs; [

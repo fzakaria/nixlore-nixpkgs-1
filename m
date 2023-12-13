@@ -1,8 +1,8 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-23.11] zoxide: 0.9.2 -> unstable-2023-11-20
-Date: Wed, 13 Dec 2023 16:35:01 +0000
-Message-ID: <274010.closed.1702485301@nixpkgs.nixlore.dev>
+Date: Wed, 13 Dec 2023 16:35:03 +0000
+Message-ID: <274010.reopened.1702485303@nixpkgs.nixlore.dev>
 In-Reply-To: <274010@nixpkgs.nixlore.dev>
 References: <274010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

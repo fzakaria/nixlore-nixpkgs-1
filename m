@@ -1,91 +1,51 @@
-From: "Rhys Davies" <rhys@memes.nz>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 119.0.2151.72 -> 120.0.2210.77
-Date: Wed, 13 Dec 2023 02:31:49 +0000
-Message-ID: <273872.patch.c2e9041e80e7@nixpkgs.nixlore.dev>
-In-Reply-To: <273872@nixpkgs.nixlore.dev>
-References: <273872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudaPackages: add missing newline to manifest builder
+Date: Wed, 13 Dec 2023 02:34:02 +0000
+Message-ID: <273873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273872/commits/c2e9041e80e747a332f4233acc6d69034d3410b0
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273873
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../browsers/microsoft-edge/browser.nix           | 15 ++++-----------
- .../browsers/microsoft-edge/default.nix           | 12 ++++++------
- 2 files changed, 10 insertions(+), 17 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/browser.nix b/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
-index 12ef901bbcb3..9d3da97fff8c 100644
---- a/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
-+++ b/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
-@@ -94,9 +94,6 @@ stdenv.mkDerivation rec {
-       libGLESv2 = lib.makeLibraryPath [
-         xorg.libX11 xorg.libXext xorg.libxcb wayland
-       ];
--      libsmartscreenn = lib.makeLibraryPath [
--        libuuid
--      ];
-       liboneauth = lib.makeLibraryPath [
-         libuuid xorg.libX11
-       ];
-@@ -115,11 +112,6 @@ stdenv.mkDerivation rec {
-       --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-       opt/microsoft/${shortName}/msedge_crashpad_handler
- 
--    patchelf \
--      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--      --set-rpath "${libPath.naclHelper}" \
--      opt/microsoft/${shortName}/nacl_helper
--
-     patchelf \
-       --set-rpath "${libPath.libwidevinecdm}" \
-       opt/microsoft/${shortName}/WidevineCdm/_platform_specific/linux_x64/libwidevinecdm.so
-@@ -131,10 +123,11 @@ stdenv.mkDerivation rec {
-     patchelf \
-       --set-rpath "${libPath.liboneauth}" \
-       opt/microsoft/${shortName}/liboneauth.so
--  '' + lib.optionalString (lib.versionOlder version "120") ''
-+  '' + lib.optionalString (lib.versionOlder version "121") ''
-     patchelf \
--      --set-rpath "${libPath.libsmartscreenn}" \
--      opt/microsoft/${shortName}/libsmartscreenn.so
-+      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+      --set-rpath "${libPath.naclHelper}" \
-+      opt/microsoft/${shortName}/nacl_helper
-   '';
- 
-   installPhase = ''
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-index 51b3d6730862..d9dea8f312ec 100644
---- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-+++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-@@ -1,20 +1,20 @@
- {
-   stable = import ./browser.nix {
-     channel = "stable";
--    version = "119.0.2151.72";
-+    version = "120.0.2210.77";
-     revision = "1";
--    hash = "sha256-thBx/+6thNXXKppA11IOG5EiMx7pA9FA3vSkwa9+F0o=";
-+    hash = "sha256-mSIx/aYutmA/hGycNapvm8/BnADtXA6NRlMmns+yM5k=";
-   };
-   beta = import ./browser.nix {
-     channel = "beta";
--    version = "120.0.2210.22";
-+    version = "121.0.2277.4";
-     revision = "1";
--    hash = "sha256-GayVVZbtGLQmmXu+k4wdsD+rPwGiSPHnQwzVYyKWhHM=";
-+    hash = "sha256-Qn0H5JUMZUASqfaJfM1cpKj9E6XHjArvZ3jE+GpREOs=";
-   };
-   dev = import ./browser.nix {
-     channel = "dev";
--    version = "121.0.2220.3";
-+    version = "121.0.2277.4";
-     revision = "1";
--    hash = "sha256-M3r+SLp3lQ7oWDYoM7aNZDC5wbMxFZggsu0Iuyyw/cw=";
-+    hash = "sha256-41hOoZANy5hWrHAzxZGLX69apNMoAn7PiarWl6wicPA=";
-   };
- }
+Closes #273321.
+
+Bugfix is from https://github.com/NixOS/nixpkgs/issues/273321#issuecomment-1853155830.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273873
+base-commit: 6458f9f1f4f3c7706d3f2ff15ea475df17227d8a

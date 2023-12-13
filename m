@@ -1,17 +1,17 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.6.4-zen1 -> 6.6.6-zen1, linuxKernel.kernels.linux_lqx: 6.6.4-lqx1 -> 6.6.6-lqx1
-Date: Wed, 13 Dec 2023 09:28:19 +0000
-Message-ID: <273938.r1779202044@nixpkgs.nixlore.dev>
-In-Reply-To: <273938@nixpkgs.nixlore.dev>
-References: <273938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxd: 5.19 -> 5.20
+Date: Wed, 13 Dec 2023 09:29:04 +0000
+Message-ID: <273782.c1853557907@nixpkgs.nixlore.dev>
+In-Reply-To: <273782@nixpkgs.nixlore.dev>
+References: <273782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273938#pullrequestreview-1779202044
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273782#issuecomment-1853557907
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Please relicense to agplv3. Thanks!
 
-Reviewed-by: JerrySM64 <JerrySM64@users.noreply.github.com>
+Done :)

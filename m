@@ -1,15 +1,15 @@
-From: "este-rs" <este-rs@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_renoise:_3.3.2_=E2=86=92_3.4.3?=
-Date: Wed, 13 Dec 2023 22:07:52 +0000
-Message-ID: <271772.c1854774937@nixpkgs.nixlore.dev>
-In-Reply-To: <271772@nixpkgs.nixlore.dev>
-References: <271772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.lspce: unstable-2023-10-30 -> unstable-2023-12-01
+Date: Wed, 13 Dec 2023 22:27:57 +0000
+Message-ID: <271779.merged.1702506477@nixpkgs.nixlore.dev>
+In-Reply-To: <271779@nixpkgs.nixlore.dev>
+References: <271779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271772#issuecomment-1854774937
-X-GitHub-Login: este-rs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271779
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirillrdy Sorry for taking so much time – I’ve just added the necessary buildInputs as per your request. Please rereview now :)
+Merged into master as fc2a0af49f9c3b80cec8b6aac6f279dea80df763.

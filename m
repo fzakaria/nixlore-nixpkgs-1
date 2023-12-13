@@ -1,34 +1,37 @@
-From: "K900" <me@0upti.me>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] linux_4_14: 4.14.329 -> 4.14.330
-Date: Wed, 13 Dec 2023 19:30:56 +0000
-Message-ID: <274041.patch.f741f8a83991@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] firefox-unwrapped: 119.0.1 -> 120.0
+Date: Wed, 13 Dec 2023 19:30:57 +0000
+Message-ID: <274041.patch.197b65e46daf@nixpkgs.nixlore.dev>
 In-Reply-To: <274041@nixpkgs.nixlore.dev>
 References: <274041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/f741f8a839912e272d7e87ccf4b9dbc6012cdaf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/197b65e46dafcb7167964bf4af6700ab7abc52a0
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9cd26085fda6f16afc58bf9e8b991ea91fceae82)
+https://www.mozilla.org/en-US/firefox/120.0/releasenotes/
+(cherry picked from commit 307f1a287879a84880dbe3569db3400ba17b5e9b)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index eeaeb26b3a6f..a521360392d7 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -32,8 +32,8 @@
-         "hash": "sha256:12p431p2jqjfsf0all3fgn47z9fr2cdqyxipfrf4s4mlw4hpbyy6"
-     },
-     "4.14": {
--        "version": "4.14.329",
--        "hash": "sha256:1dvb4xf0b7snabznl7bg7gga7ffdmywy8vr8q65pzl9yf6fnhdny"
-+        "version": "4.14.330",
-+        "hash": "sha256:0rwgzyfmrns6zir0dpxkwz2hm3z8c0af3wy11lmxamaa5i2wq3k7"
-     },
-     "6.6": {
-         "version": "6.6.2",
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 83fafbe1280e..484fbc1f9bb1 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -3,10 +3,10 @@
+ {
+   firefox = buildMozillaMach rec {
+     pname = "firefox";
+-    version = "119.0.1";
++    version = "120.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "4f3201aee10e7b831cc384b2c7430a24f4de81f703115a917f9eb7acecb2ae1725f11af56c41257a056bb9d7a4d749d590cc9baffcd6e13852be45aaecf8163a";
++      sha512 = "31d5f9e1d4173280c8de6d9b8551bc6bba5e2c49b84f944f50d42002d5b39c2fb743bc130f26c81160388a102b8301b94a0a378ecdfa6f943860f971a860df8c";
+     };
+ 
+     meta = {

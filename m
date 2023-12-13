@@ -1,15 +1,31 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: 1.7.5004 -> 1.7.5318
-Date: Wed, 13 Dec 2023 13:08:48 +0000
-Message-ID: <273330.c1853888467@nixpkgs.nixlore.dev>
-In-Reply-To: <273330@nixpkgs.nixlore.dev>
-References: <273330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfcpu: 0.5.0 -> 0.6.0
+Date: Wed, 13 Dec 2023 13:27:02 +0000
+Message-ID: <273438.rc1425354459@nixpkgs.nixlore.dev>
+In-Reply-To: <273438.rc1422450315@nixpkgs.nixlore.dev>
+References: <273438@nixpkgs.nixlore.dev> <273438.rc1422450315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273330#issuecomment-1853888467
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273438#discussion_r1425354459
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I managed to implement `I_WANT_A_BROKEN_WAYLAND_UI` correctly.
+> diff --git a/pkgs/applications/graphics/pdfcpu/default.nix b/pkgs/applications/graphics/pdfcpu/default.nix
+> @@ -2,16 +2,36 @@
+> [...]
+> +    "-X main.version=v${version}"
+> +  ];
+> +
+> +  # ldflags based on metadata from git and source
+> +  preBuild = ''
+> +    ldflags+=" -X main.commit=$(cat COMMIT)"
+> +    ldflags+=" -X main.date=$(cat SOURCE_DATE_EPOCH)"
+> +  '';
+
+Hmm upstream really surprised me with how strict they want their `pdfcpu version` output to be... Now after observing the interactions with them, I think I am convinced that the original solution that was proposed in this PR is indeed the best - as it:
+
+ - Satisfies upstream
+ - Should make `nix-update` able to update this package automatically (it'll take it a bit longer but that's not too bad)
+ - Will still be reproducible from a Nix perspective, unless upstream will force push again, which they probably won't.

@@ -1,15 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-23.11] Linux hardened kernel updates for 2023-12-12
-Date: Wed, 13 Dec 2023 20:10:10 +0000
-Message-ID: <274044.merged.1702498210@nixpkgs.nixlore.dev>
-In-Reply-To: <274044@nixpkgs.nixlore.dev>
-References: <274044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/attrsets: Document and link Nix language operators
+Date: Wed, 13 Dec 2023 20:12:53 +0000
+Message-ID: <274022.r1780412555@nixpkgs.nixlore.dev>
+In-Reply-To: <274022@nixpkgs.nixlore.dev>
+References: <274022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274044
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274022#pullrequestreview-1780412555
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 1bcbbec35d3de0b8657cf58740a5aaa891199354.
+Approved.
+
+Nice!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

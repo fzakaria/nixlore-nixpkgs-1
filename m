@@ -1,38 +1,52 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] brave: 1.59.124 -> 1.60.118
-Date: Wed, 13 Dec 2023 19:29:45 +0000
-Message-ID: <274041.patch.8357a9c550a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] linux_testing: 6.6-rc7 -> 6.7-rc1
+Date: Wed, 13 Dec 2023 19:29:46 +0000
+Message-ID: <274041.patch.aa1dae33591d@nixpkgs.nixlore.dev>
 In-Reply-To: <274041@nixpkgs.nixlore.dev>
 References: <274041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/8357a9c550a65dd0e4849b376e0641396932fb32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/aa1dae33591d14e039e71394455f39422bc998b7
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-60-118/516549
-(cherry picked from commit 6c7ff97b7cd4da677c6ecfc8d386f21a0b879dd5)
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ZSMALLOC is now the default allocator for ZSWAP, so if the allocator
+isn't changed, ZSMALLOC must be y on 6.7 (and will default to that).
+The script will set all options that can be modules to m anyway, so
+there was no need for us to be explicitly setting it to module before
+anyway.
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 434d52d67d64..135d1edf278e 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -90,11 +90,11 @@ in
+(cherry picked from commit 3a7daebe139b6e82f238dc7782b478b3a693ac15)
+---
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 -
+ pkgs/os-specific/linux/kernel/kernels-org.json  | 4 ++--
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 3f2d30c1a486..e2390141800a 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -698,7 +698,6 @@ let
+       ZRAM_WRITEBACK = option yes;
+       ZSWAP          = option yes;
+       ZBUD           = option yes;
+-      ZSMALLOC       = module;
+     };
  
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.59.124";
-+  version = "1.60.118";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "sha256-uY9i0TxTsSvOfMA98amxwWpQh1nsRVEgxeSZ2sv8NEU=";
-+    sha256 = "sha256-Lo9F7z8gJJRId7LBfVTj18C65swDr8C7Mt1gNmXoSoY=";
-   };
- 
-   dontConfigure = true;
+     brcmfmac = {
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index aeb6bbb27206..5201a4248f85 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.6-rc7",
+-        "hash": "sha256:1zzd32ya4hldfywicgpnc2cyd412s7q9c31qvxx2nl9nkx11xsxv"
++        "version": "6.7-rc1",
++        "hash": "sha256:1a071vvmm08sp48d0arqzcmqnz5xdb1vflfhxcqwmpzaabjrgadk"
+     },
+     "6.5": {
+         "version": "6.5.11",

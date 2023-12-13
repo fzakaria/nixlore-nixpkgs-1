@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] nixos/jenkins: set StateDirectory if home is /var/lib/jenkins
-Date: Wed, 13 Dec 2023 13:16:43 +0000
-Message-ID: <273969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/jenkins: set StateDirectory if home is /var/lib/jenkins
+Date: Wed, 13 Dec 2023 13:16:44 +0000
+Message-ID: <273969.patch.ea4c05f7118d@nixpkgs.nixlore.dev>
+In-Reply-To: <273969@nixpkgs.nixlore.dev>
+References: <273969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273969/commits/ea4c05f7118d3025707e7fa1310a6a564c1d53ad
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #272679.
+This will cause systemd to chown /var/lib/jenkins to the user that
+the jenkins systemd service runs as, fixing permission issues when
+mounting /var/lib/jenkins from another data volume.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+It uses the same logic that garage is using, too, checking for the
+prefix.
 
+(cherry picked from commit 70808d0217b2860d3f5bf2d662fff8667433ba91)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/273969
-base-commit: 9d1846043a8b93f214ad414aee3d3822462bd5db
+ .../modules/services/continuous-integration/jenkins/default.nix  | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/continuous-integration/jenkins/default.nix b/nixos/modules/services/continuous-integration/jenkins/default.nix
+index e4d54b0cb0f4..11f30e6e4906 100644
+--- a/nixos/modules/services/continuous-integration/jenkins/default.nix
++++ b/nixos/modules/services/continuous-integration/jenkins/default.nix
+@@ -241,6 +241,7 @@ in {
+ 
+       serviceConfig = {
+         User = cfg.user;
++        StateDirectory = mkIf (hasPrefix "/var/lib/jenkins" cfg.home) "jenkins";
+       };
+     };
+   };

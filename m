@@ -1,20 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aemet-opendata: 0.4.6 -> 0.4.7
-Date: Wed, 13 Dec 2023 20:35:36 +0000
-Message-ID: <274057.c1854664604@nixpkgs.nixlore.dev>
-In-Reply-To: <274057@nixpkgs.nixlore.dev>
-References: <274057@nixpkgs.nixlore.dev>
+Subject: Package request: vimPlugins.leetcode-nvim
+Date: Wed, 13 Dec 2023 20:37:07 +0000
+Message-ID: <274061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274057#issuecomment-1854664604
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274061
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274057` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  2 packages built:
+ A Neovim plugin enabling you to solve LeetCode problems. 
 
-- python311Packages.aemet-opendata
-- python311Packages.aemet-opendata.dist
+**Metadata**
+
+* homepage URL: https://github.com/kawre/leetcode.nvim
+* source URL: https://github.com/kawre/leetcode.nvim
+* license: mit
+* platforms: vim
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/274061

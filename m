@@ -1,46 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JoshVanL" <JoshVanL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeium: 1.4.26 -> 1.6.9
-Date: Wed, 13 Dec 2023 22:10:10 +0000
-Message-ID: <274074.patch.17567b01e179@nixpkgs.nixlore.dev>
-In-Reply-To: <274074@nixpkgs.nixlore.dev>
-References: <274074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmctl: 1.13.3 -> 1.12.7
+Date: Wed, 13 Dec 2023 22:12:54 +0000
+Message-ID: <274073.c1854780440@nixpkgs.nixlore.dev>
+In-Reply-To: <274073@nixpkgs.nixlore.dev>
+References: <274073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274074/commits/17567b01e179fa6d18aa059291a073c2c4407252
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274073#issuecomment-1854780440
+X-GitHub-Login: JoshVanL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codeium/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+@AndersonTorres there seems to be a bug in the package update code in that it considers the latest GitHub release by time to be be the latest release by semver.. We obviously want to stay on `v1.13.3` over the previous minor new patch release `v1.12.7`. https://github.com/cert-manager/cert-manager/releases
 
-diff --git a/pkgs/by-name/co/codeium/package.nix b/pkgs/by-name/co/codeium/package.nix
-index 5891372364d9..5c4cf0345def 100644
---- a/pkgs/by-name/co/codeium/package.nix
-+++ b/pkgs/by-name/co/codeium/package.nix
-@@ -13,10 +13,10 @@ let
-   }.${system} or throwSystem;
- 
-   hash = {
--    x86_64-linux = "sha256-/6ss/VRH4ehEgC0DCMoGHxnJzD7zNJXWZ0ZAE5odyig=";
--    aarch64-linux = "sha256-vIAy/2FNIZINyfYedvAsvmXntcvzeCilDsoLtTDDE8c=";
--    x86_64-darwin = "sha256-1nqAaU6zQ4cMmYBDffNpeO6cPQqwx4efZGSPX6fRRZA=";
--    aarch64-darwin = "sha256-TjPOr7+GbEyE8s3XZNczkjAzlEhz9Gd47nhU6rQiga4=";
-+    x86_64-linux = "sha256-b2mLg+7xoEZv3JTKaGcyHdwIWvKg/nKbPLEBJIOZIRE=";
-+    aarch64-linux = "sha256-C4zY1VIVXGJsJwpuMkHh7J7RfZxq6nbkRkgu3Qnv0NQ=";
-+    x86_64-darwin = "sha256-/lMLCAnFePovf1qTJhfsrEthOR8WRNaqjL2tEpdxY2s=";
-+    aarch64-darwin = "sha256-B6n9j68Ddf4czLaRFVCF2gIEQqxw4nM4yruSWSLi7xo=";
-   }.${system} or throwSystem;
- 
-   bin = "$out/bin/codeium_language_server";
-@@ -24,7 +24,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "codeium";
--  version = "1.4.26";
-+  version = "1.6.9";
-   src = fetchurl {
-     name = "${finalAttrs.pname}-${finalAttrs.version}.gz";
-     url = "https://github.com/Exafunction/codeium/releases/download/language-server-v${finalAttrs.version}/language_server_${plat}.gz";
+Please close this pull request, the current `1.13.3` version is correct.

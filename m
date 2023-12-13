@@ -1,17 +1,17 @@
-From: "SharzyL" <SharzyL@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jextract: 2023-04-14 -> 2023-11-27 (JDK 21)
-Date: Wed, 13 Dec 2023 07:25:30 +0000
-Message-ID: <271127.r1778991694@nixpkgs.nixlore.dev>
-In-Reply-To: <271127@nixpkgs.nixlore.dev>
-References: <271127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gradle: 8.4 -> 8.5
+Date: Wed, 13 Dec 2023 08:02:31 +0000
+Message-ID: <271141.c1853433977@nixpkgs.nixlore.dev>
+In-Reply-To: <271141@nixpkgs.nixlore.dev>
+References: <271141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271127#pullrequestreview-1778991694
-X-GitHub-Login: SharzyL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271141#issuecomment-1853433977
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+There have been potential breaking changes in pretty much every single minor Gradle release, so I’m not sure how seriously breaking those actually are 😅 
 
-Reviewed-by: SharzyL <SharzyL@users.noreply.github.com>
+However, if a backport were to be made, we might want to keep the JDK at 17 in it?

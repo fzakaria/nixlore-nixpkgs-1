@@ -1,23 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "zeorin" <zeorin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.waste_collection_schedule: init at 1.44.0
-Date: Wed, 13 Dec 2023 06:05:53 +0000
-Message-ID: <273717.c1853321234@nixpkgs.nixlore.dev>
-In-Reply-To: <273717@nixpkgs.nixlore.dev>
-References: <273717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: 2023-09-14 -> unstable-2023-12-31
+Date: Wed, 13 Dec 2023 06:30:55 +0000
+Message-ID: <273694.c1853342059@nixpkgs.nixlore.dev>
+In-Reply-To: <273694@nixpkgs.nixlore.dev>
+References: <273694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273717#issuecomment-1853321234
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273694#issuecomment-1853342059
+X-GitHub-Login: zeorin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-custom-components.waste_collection_schedule
-- python310Packages.icalevents
-- python310Packages.icalevents.dist
-- python311Packages.icalevents
-- python311Packages.icalevents.dist
+Please can this be backported to `nixos-23.11`? Will likely solve https://github.com/nix-community/home-manager/issues/4483.

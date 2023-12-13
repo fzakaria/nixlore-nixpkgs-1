@@ -1,17 +1,17 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pscale: 0.172.0 -> 0.174.0
-Date: Wed, 13 Dec 2023 02:03:12 +0000
-Message-ID: <273837.r1778722279@nixpkgs.nixlore.dev>
-In-Reply-To: <273837@nixpkgs.nixlore.dev>
-References: <273837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rio: v0.0.30 -> v0.0.32
+Date: Wed, 13 Dec 2023 02:05:58 +0000
+Message-ID: <273824.r1778724154@nixpkgs.nixlore.dev>
+In-Reply-To: <273824@nixpkgs.nixlore.dev>
+References: <273824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273837#pullrequestreview-1778722279
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273824#pullrequestreview-1778724154
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: aqrln <aqrln@users.noreply.github.com>
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

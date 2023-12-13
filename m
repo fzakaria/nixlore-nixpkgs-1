@@ -1,66 +1,49 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos/nextcloud: updates for nc28
-Date: Wed, 13 Dec 2023 00:22:00 +0000
-Message-ID: <273858.patch.f718012d9226@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/doc: mention nc28
+Date: Wed, 13 Dec 2023 00:22:01 +0000
+Message-ID: <273858.patch.bec9edfd20fc@nixpkgs.nixlore.dev>
 In-Reply-To: <273858@nixpkgs.nixlore.dev>
 References: <273858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273858/commits/f718012d9226547766f6d4fc45712d89fe06de8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273858/commits/bec9edfd20fcd84243a8dffbe86b892574ee8314
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Always use PHP 8.2: at the time of writing, Nextcloud also suggests to
-  use 8.2 rather than 8.3 in the manual for v28.
-
-  One contributing factor is probably that all plugins need new releases
-  to declare PHP 8.3 support.
-
-* Fix upgradeWarning for installing v27 now that v28 is out.
-
-* Drop upgrade warning for v24. This one is EOL for quite a while
-  already, so right now everybody should've switched (or carefully
-  studied the release notes in case they were upgrading from <23.05) and
-  we can clean up the module a little bit.
-
-  v25 was dropped not so long ago, so if it's still referenced (because
-  somebody didn't declare `services.nextcloud.package` and has
-  `system.stateVersion = "22.11";`) it's appropriate to still give a
-  specialized error.
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 6 ++++++
+ nixos/modules/services/web-apps/nextcloud.md      | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 7c78abd087ed..2a3db4cd13f9 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -702,7 +702,7 @@ in {
-         ++ (optional (versionOlder cfg.package.version "25") (upgradeWarning 24 "22.11"))
-         ++ (optional (versionOlder cfg.package.version "26") (upgradeWarning 25 "23.05"))
-         ++ (optional (versionOlder cfg.package.version "27") (upgradeWarning 26 "23.11"))
--        ++ (optional (versionOlder cfg.package.version "28") (upgradeWarning 26 "24.05"));
-+        ++ (optional (versionOlder cfg.package.version "28") (upgradeWarning 27 "24.05"));
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 2e9cd781ffb1..3ea887bfee40 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -32,6 +32,12 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ - `mkosi` was updated to v19. Parts of the user interface have changed. Consult the
+   [release notes](https://github.com/systemd/mkosi/releases/tag/v19) for a list of changes.
  
-       services.nextcloud.package = with pkgs;
-         mkDefault (
-@@ -712,16 +712,13 @@ in {
-               nextcloud defined in an overlay, please set `services.nextcloud.package` to
-               `pkgs.nextcloud`.
-             ''
--          else if versionOlder stateVersion "22.11" then nextcloud24
-           else if versionOlder stateVersion "23.05" then nextcloud25
-           else if versionOlder stateVersion "23.11" then nextcloud26
-           else if versionOlder stateVersion "24.05" then nextcloud27
-           else nextcloud28
-         );
++- The latest available version of Nextcloud is v28 (available as `pkgs.nextcloud28`). The installation logic is as follows:
++  - If [`services.nextcloud.package`](#opt-services.nextcloud.package) is specified explicitly, this package will be installed (**recommended**)
++  - If [`system.stateVersion`](#opt-system.stateVersion) is >=24.05, `pkgs.nextcloud28` will be installed by default.
++  - If [`system.stateVersion`](#opt-system.stateVersion) is >=23.11, `pkgs.nextcloud27` will be installed by default.
++  - Please note that an upgrade from v26 (or older) to v28 directly is not possible. Please upgrade to `nextcloud27` (or earlier) first. Nextcloud prohibits skipping major versions while upgrading. You can upgrade by declaring [`services.nextcloud.package = pkgs.nextcloud27;`](options.html#opt-services.nextcloud.package).
++
+ - `services.avahi.nssmdns` got split into `services.avahi.nssmdns4` and `services.avahi.nssmdns6` which enable the mDNS NSS switch for IPv4 and IPv6 respectively.
+   Since most mDNS responders only register IPv4 addresses, most users want to keep the IPv6 support disabled to avoid long timeouts.
  
--      services.nextcloud.phpPackage =
--        if versionOlder cfg.package.version "26" then pkgs.php81
--        else pkgs.php82;
-+      services.nextcloud.phpPackage = pkgs.php82;
+diff --git a/nixos/modules/services/web-apps/nextcloud.md b/nixos/modules/services/web-apps/nextcloud.md
+index ecc7f380592a..b10fd566abb3 100644
+--- a/nixos/modules/services/web-apps/nextcloud.md
++++ b/nixos/modules/services/web-apps/nextcloud.md
+@@ -5,7 +5,7 @@ self-hostable cloud platform. The server setup can be automated using
+ [services.nextcloud](#opt-services.nextcloud.enable). A
+ desktop client is packaged at `pkgs.nextcloud-client`.
  
-       services.nextcloud.phpOptions = mkMerge [
-         (mapAttrs (const mkOptionDefault) defaultPHPSettings)
+-The current default by NixOS is `nextcloud27` which is also the latest
++The current default by NixOS is `nextcloud28` which is also the latest
+ major version available.
+ 
+ ## Basic usage {#module-services-nextcloud-basic-usage}

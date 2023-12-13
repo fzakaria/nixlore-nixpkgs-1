@@ -1,52 +1,51 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: Update `modules.sh` test for Nix #9606
-Date: Wed, 13 Dec 2023 22:21:13 +0000
-Message-ID: <274077.patch.424d2b274306@nixpkgs.nixlore.dev>
-In-Reply-To: <274077@nixpkgs.nixlore.dev>
-References: <274077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.packagse.ghc96.cborg-json remove unnecessary jailbreak
+Date: Wed, 13 Dec 2023 22:23:26 +0000
+Message-ID: <274078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274077/commits/424d2b27430674443703ff9fd7795b35ffe8d157
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274078
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nix/pull/9606 changes how values are printed in
-some cases. This updates the lib tests to work with the new output
-format, which should be familiar to `nix repl` users.
----
- lib/tests/modules.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+cborg-json 0.2.5.0 was jailbroken on ghc9.6.x due to invalid bounds, this has been fixed upstream
 
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index c81febb4156f..8636dc084738 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -33,7 +33,7 @@ reportFailure() {
- checkConfigOutput() {
-     local outputContains=$1
-     shift
--    if evalConfig "$@" 2>/dev/null | grep --silent "$outputContains" ; then
-+    if evalConfig "$@" 2>/dev/null | grep -E --silent "$outputContains" ; then
-         ((++pass))
-     else
-         echo 2>&1 "error: Expected result matching '$outputContains', while evaluating"
-@@ -318,7 +318,7 @@ checkConfigOutput '^null$' config.value.null ./types-anything/equal-atoms.nix
- checkConfigOutput '^0.1$' config.value.float ./types-anything/equal-atoms.nix
- # Functions can't be merged together
- checkConfigError "The option .value.multiple-lambdas.<function body>. has conflicting option types" config.applied.multiple-lambdas ./types-anything/functions.nix
--checkConfigOutput '^<LAMBDA>$' config.value.single-lambda ./types-anything/functions.nix
-+checkConfigOutput '^(<LAMBDA>|«lambda @ [^ ]+»)$' config.value.single-lambda ./types-anything/functions.nix
- checkConfigOutput '^null$' config.applied.merging-lambdas.x ./types-anything/functions.nix
- checkConfigOutput '^null$' config.applied.merging-lambdas.y ./types-anything/functions.nix
- # Check that all mk* modifiers are applied
-@@ -354,7 +354,7 @@ checkConfigError 'The option .int.a. is used but not defined' config.int.a ./emp
- checkConfigError 'The option .nonEmptyList.a. is used but not defined' config.nonEmptyList.a ./emptyValues.nix
- 
- ## types.raw
--checkConfigOutput "{ foo = <CODE>; }" config.unprocessedNesting ./raw.nix
-+checkConfigOutput "{ foo = (<CODE>|«thunk»); }" config.unprocessedNesting ./raw.nix
- checkConfigOutput "10" config.processedToplevel ./raw.nix
- checkConfigError "The option .multiple. is defined multiple times" config.multiple ./raw.nix
- checkConfigOutput "bar" config.priorities ./raw.nix
+This is blocking me.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- n/a For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - ~~`sandbox = relaxed`~~
+  - ~~`sandbox = true`~~
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- n/a ~~Tested basic functionality of all binary files (usually in `./result/bin/`)~~
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - n/a ~~(Package updates) Added a release notes entry if the change is major or breaking~~
+  - n/a ~~(Module updates) Added a release notes entry if the change is significant~~
+  - n/a ~~(Module addition) Added a release notes entry if adding a new NixOS module~~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274078
+base-commit: 54491cc25bbc0810b0ebc201529f60aa29fb050a

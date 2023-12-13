@@ -1,54 +1,58 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] batman-adv: 2023.2 -> 2023.3
-Date: Wed, 13 Dec 2023 20:56:23 +0000
-Message-ID: <274067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] batman-adv: 2023.2 -> 2023.3
+Date: Wed, 13 Dec 2023 20:56:24 +0000
+Message-ID: <274067.patch.e69fccca1307@nixpkgs.nixlore.dev>
+In-Reply-To: <274067@nixpkgs.nixlore.dev>
+References: <274067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274067/commits/e69fccca13079902bdc08d99a092f8f8ee7192bd
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://www.open-mesh.org/news/114
-
-```
-    support latest kernels (4.14 - 6.7)
-    coding style cleanups and refactoring
-    only warn about too small MTU when soft interfaces wasn't already reduced
-    bugs squashed:
-        Hold rtnl lock during MTU update via netlink
-```
-
-Add myself to the maintainers, since I did the last update too. 
-
-* https://github.com/NixOS/nixpkgs/pull/262984
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/274067
-base-commit: 2723a8b755c6eb58328e8f9927a21d8dcd2df738
+ pkgs/os-specific/linux/batman-adv/default.nix |  2 +-
+ pkgs/os-specific/linux/batman-adv/version.nix | 15 +++++++++++----
+ 2 files changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/batman-adv/default.nix b/pkgs/os-specific/linux/batman-adv/default.nix
+index 3d22720b9625..4300d576b8d9 100644
+--- a/pkgs/os-specific/linux/batman-adv/default.nix
++++ b/pkgs/os-specific/linux/batman-adv/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.open-mesh.org/projects/batman-adv/wiki/Wiki";
+     description = "B.A.T.M.A.N. routing protocol in a linux kernel module for layer 2";
+     license = lib.licenses.gpl2;
+-    maintainers = with lib.maintainers; [ fpletz hexa ];
++    maintainers = with lib.maintainers; [ fpletz hexa philiptaron ];
+     platforms = with lib.platforms; linux;
+   };
+ }
+diff --git a/pkgs/os-specific/linux/batman-adv/version.nix b/pkgs/os-specific/linux/batman-adv/version.nix
+index 53a255fc2157..f78191489d0f 100644
+--- a/pkgs/os-specific/linux/batman-adv/version.nix
++++ b/pkgs/os-specific/linux/batman-adv/version.nix
+@@ -1,9 +1,16 @@
+ {
+-  version = "2023.2";
++  version = "2023.3";
+ 
++  # To get these, run:
++  #
++  # ```
++  # for tool in alfred batctl batman-adv; do
++  #   nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2023.3/$tool-2023.3.tar.gz --type sha256 | xargs nix hash to-sri --type sha256
++  # done
++  # ```
+   sha256 = {
+-    batman-adv = "sha256-OQfc1X4sW/2dQHE5YLlAK/HaT4DFm1/wN3ifu7vY+iU=";
+-    alfred = "sha256-qSBgKFZPieW/t3FK4piDoWEPYr4+YcCW4f6zYgBxjg4=";
+-    batctl = "sha256-cLX5MfpjYyVpe9829tE0oDxJBvTBfLdlCjxxSQFDbsg=";
++    alfred = "sha256-rVrUFJ+uz351MCpXeqpnOxz8lAXSAksrSpFjuscMjk8=";
++    batctl = "sha256-mswxFwkwwXl8OHY7h73/iAVMNNHwEvu4EAaCc/7zEhI=";
++    batman-adv = "sha256-98bFPlk0PBYmQsubRPEBZ2XUv1E+A5ACvmEremweo2w=";
+   };
+ }

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlang: weekly.2023.44 -> 0.4.3
-Date: Tue, 12 Dec 2023 19:43:27 +0000
-Message-ID: <272219.c1852694700@nixpkgs.nixlore.dev>
-In-Reply-To: <272219@nixpkgs.nixlore.dev>
-References: <272219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosdepth: 0.3.5 -> 0.3.6
+Date: Wed, 13 Dec 2023 00:20:16 +0000
+Message-ID: <272451.merged.1702426816@nixpkgs.nixlore.dev>
+In-Reply-To: <272451@nixpkgs.nixlore.dev>
+References: <272451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272219#issuecomment-1852694700
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272451
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #273818
+Merged into master as c9945b177c01fb8df21efb70c2be34614f679254.

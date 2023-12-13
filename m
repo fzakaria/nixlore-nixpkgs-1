@@ -1,48 +1,15 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensc: 0.23.0 -> 0.24.0
-Date: Wed, 13 Dec 2023 13:37:21 +0000
-Message-ID: <273975.patch.ba3aa62c3f77@nixpkgs.nixlore.dev>
-In-Reply-To: <273975@nixpkgs.nixlore.dev>
-References: <273975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 1.21.2-0 -> 1.21.2-1
+Date: Wed, 13 Dec 2023 13:37:36 +0000
+Message-ID: <273823.merged.1702474656@nixpkgs.nixlore.dev>
+In-Reply-To: <273823@nixpkgs.nixlore.dev>
+References: <273823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273975/commits/ba3aa62c3f77bc2ab9314cd4f1732d41cf308c35
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273823
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/opensc/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/tools/security/opensc/default.nix b/pkgs/tools/security/opensc/default.nix
-index 9b5b6fba8b24..856921edbf18 100644
---- a/pkgs/tools/security/opensc/default.nix
-+++ b/pkgs/tools/security/opensc/default.nix
-@@ -8,23 +8,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "opensc";
--  version = "0.23.0";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenSC";
-     repo = "OpenSC";
-     rev = version;
--    sha256 = "sha256-Yo8dwk7+d6q+hi7DmJ0GJM6/pmiDOiyEm/tEBSbCU8k=";
-+    sha256 = "sha256-1mm0b4AAtX0AgjShpU1FR6e7pUkea5TOJdIGkNQgjuE=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "CVE-2023-2977.patch";
--      url = "https://github.com/OpenSC/OpenSC/commit/81944d1529202bd28359bede57c0a15deb65ba8a.patch";
--      hash = "sha256-rCeYYKPtv3pii5zgDP5x9Kl2r98p3uxyBSCYlPJZR/s=";
--    })
--  ];
--
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
-   buildInputs = [
-     zlib readline openssl libassuan
+Merged into master as 9d12c7a8167e6380add23a8060282cc2b72bd693.

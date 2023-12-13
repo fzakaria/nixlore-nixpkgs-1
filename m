@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tuxclocker: init at 1.4.0
-Date: Wed, 13 Dec 2023 20:53:02 +0000
-Message-ID: <273219.rc1425872969@nixpkgs.nixlore.dev>
+Date: Wed, 13 Dec 2023 20:53:37 +0000
+Message-ID: <273219.rc1425873626@nixpkgs.nixlore.dev>
 In-Reply-To: <273219.patch.46e9f8243e02@nixpkgs.nixlore.dev>
 References: <273219@nixpkgs.nixlore.dev> <273219.patch.46e9f8243e02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273219#discussion_r1425872969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273219#discussion_r1425873626
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tuxclocker-nvidia-plugin/package.nix b/pkgs/by-name/tu/tuxclocker-nvidia-plugin/package.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/by-name/tu/tuxclocker-plugins/package.nix b/pkgs/by-name/tu/tuxclocker-plugins/package.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +, libXext
-> +, linuxPackages
-> +, openssl
-> +, tuxclocker-plugins
-> +}:
-> +
 > +stdenv.mkDerivation {
-> +  name = "tuxclocker-nvidia-plugin";
+> +  inherit (tuxclocker) src version meta BOOST_INCLUDEDIR BOOST_LIBRARYDIR;
+> +
+> +  pname = "tuxclocker-plugins";
+> +
+> +  nativeBuildInputs = [
+> +    gettext
+> +    git
 
-```suggestion
-  pname = "tuxclocker-nvidia-plugin";
-```
+Why do we need git here?

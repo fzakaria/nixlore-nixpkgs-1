@@ -1,32 +1,18 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tectonic, biber-for-tectonic: wrap tectonic with biber-2.17, fix #88067
-Date: Wed, 13 Dec 2023 13:56:43 +0000
-Message-ID: <273740.rc1425392038@nixpkgs.nixlore.dev>
-In-Reply-To: <273740.rc1425315729@nixpkgs.nixlore.dev>
-References: <273740@nixpkgs.nixlore.dev> <273740.rc1425315729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins.yanky-nvim: init at 2023-11-27, vimPlugins.startup-nvim: init at 2023-11-02
+Date: Wed, 13 Dec 2023 14:02:49 +0000
+Message-ID: <273636.c1853976766@nixpkgs.nixlore.dev>
+In-Reply-To: <273636@nixpkgs.nixlore.dev>
+References: <273636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273740#discussion_r1425392038
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273636#issuecomment-1853976766
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tectonic/wrapper.nix b/pkgs/tools/typesetting/tectonic/wrapper.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +      This serves as a fix for:
-> +      - https://github.com/tectonic-typesetting/tectonic/issues/893
-> +    '';
-> +    maintainers = with lib.maintainers; [ bryango ];
-> +  };
-> +
-> +  ## produce the correct `meta.position` for `symlinkJoin`
-> +  pos = builtins.unsafeGetAttrPos "description" meta;
-
-Oh, this is a fancy trick I learned! Passing the `pos` argument to `mkDerivation` will lead to a nice source code back trace link, which will be presented on search.nixos.org.
-
-For a usual `mkDerivation` this `pos` attribute can be automatically generated, but this is not the case for trivial builders such as `symlinkJoin`. But, we can always supply the correct `pos` ourselves. See:
-https://github.com/NixOS/nixpkgs/blob/9d12c7a8167e6380add23a8060282cc2b72bd693/pkgs/stdenv/generic/make-derivation.nix#L174-L179
-
-I will add this comment to the code.
+it's not clear to me how startup.nvim differs from dashboard-nvim. The author insists it depends on plenary though, can you add the dependency in overrides.nix please ? 
+Since you are this involved in the neovim ecosystem, you must have noticed some neovim plugins are packaged from their rockspecs to handle their dependencies. 
+If you like the approach, you might want to contribute rockspecs to the plugins. 
+Note: There is a package manager still WIP that handles neovim plugin dependencies https://github.com/nvim-neorocks/rocks.nvim/

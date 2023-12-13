@@ -1,39 +1,20 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xwayland: 23.2.2 -> 23.2.3
-Date: Wed, 13 Dec 2023 15:36:46 +0000
-Message-ID: <274001.patch.352fd9f9de50@nixpkgs.nixlore.dev>
-In-Reply-To: <274001@nixpkgs.nixlore.dev>
-References: <274001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/check-meta: Use bespoke type checking
+Date: Wed, 13 Dec 2023 15:43:50 +0000
+Message-ID: <273935.c1854173100@nixpkgs.nixlore.dev>
+In-Reply-To: <273935@nixpkgs.nixlore.dev>
+References: <273935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274001/commits/352fd9f9de50a3378966d153d03e698e8aba1e46
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273935#issuecomment-1854173100
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-6377 and CVE-2023-6478.
+Good thing these checks were off by default.
 
-Announcement: https://lists.x.org/archives/xorg-announce/2023-December/003437.html
----
- pkgs/servers/x11/xorg/xwayland.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+-----
 
-diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
-index 9bfc745ff51a..facde1667747 100644
---- a/pkgs/servers/x11/xorg/xwayland.nix
-+++ b/pkgs/servers/x11/xorg/xwayland.nix
-@@ -45,11 +45,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xwayland";
--  version = "23.2.2";
-+  version = "23.2.3";
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/xserver/${pname}-${version}.tar.xz";
--    sha256 = "sha256-n3wJONKkHpQf+gT5nDXl2yvNPuwDSv6NNdXIEKIusKg=";
-+    sha256 = "sha256-652apyMsR0EsiDXsFal8V18DVjcmx4d1T/DAGb0H4wI=";
-   };
- 
-   depsBuildBuild = [
+As mentioned in discussions with @piegamesde in earlier threads, I'm open to the idea of adding such checks to the module system `types`. Conceptually they are checks on the output of the type, and normally they don't have to run because `merge` has the responsibility to return a correct instance of the output type.
+cc @infinisil wdyt?

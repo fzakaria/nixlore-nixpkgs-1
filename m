@@ -1,43 +1,19 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unison-ucm: M5j -> 0.5.11
-Date: Wed, 13 Dec 2023 19:06:15 +0000
-Message-ID: <274038.patch.dad002c322a8@nixpkgs.nixlore.dev>
-In-Reply-To: <274038@nixpkgs.nixlore.dev>
-References: <274038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains: 2023.3 -> 2023.3.1
+Date: Wed, 13 Dec 2023 19:07:16 +0000
+Message-ID: <273957.r1780310492@nixpkgs.nixlore.dev>
+In-Reply-To: <273957@nixpkgs.nixlore.dev>
+References: <273957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274038/commits/dad002c322a8a4a697791d6c238d06b518b1c563
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273957#pullrequestreview-1780310492
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/unison/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
-index 392a699857a3..75df4243e573 100644
---- a/pkgs/development/compilers/unison/default.nix
-+++ b/pkgs/development/compilers/unison/default.nix
-@@ -11,17 +11,17 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unison-code-manager";
--  version = "M5j";
-+  version = "0.5.11";
- 
-   src = if stdenv.isDarwin then
-     fetchurl {
-       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-macos.tar.gz";
--      hash = "sha256-CDm5a4TR8GfM8QK5mYmEb63PSz469X3R5LaikAcvILI=";
-+      hash = "sha256-e6arK4TpN7CXOZWjlVx0ReI6hz8sEHFMgpl5/S04aEs=";
-     }
-   else
-     fetchurl {
-       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-linux.tar.gz";
--      hash = "sha256-5H4qOPh2tFgOp+uHNndwwh1K+Wb42Umfl0ok9Ixrlc8=";
-+      hash = "sha256-GlHy2/g64kvKHNltgUOdHrpjt6nFh9gl9KXk4JFrrig=";
-     };
- 
-   # The tarball is just the prebuilt binary, in the archive root.
+rider works
+
+Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>

@@ -1,23 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-channel: do not set empty nix-path when disabling channels
-Date: Wed, 13 Dec 2023 17:55:49 +0000
-Message-ID: <273170.r1780197755@nixpkgs.nixlore.dev>
-In-Reply-To: <273170@nixpkgs.nixlore.dev>
-References: <273170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ups: fix shutting down the UPS from primary monitors
+Date: Wed, 13 Dec 2023 19:13:32 +0000
+Message-ID: <273397.rc1425779497@nixpkgs.nixlore.dev>
+In-Reply-To: <273397.rc1423234696@nixpkgs.nixlore.dev>
+References: <273397@nixpkgs.nixlore.dev> <273397.rc1423234696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273170#pullrequestreview-1780197755
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273397#discussion_r1425779497
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/monitoring/ups.nix b/nixos/modules/services/monitoring/ups.nix
+> @@ -590,6 +590,7 @@ in
+>        "d /var/lib/nut 700"
+>      ];
+>  
+> +    services.udev.packages = [ pkgs.nut ];
 
-I see two ways to move this forward without breaking users' expectations.
+> Do you think we should exclude this rule until we know better that it should be included? I'm open to doing this if needed!
 
-- Either print a clear warning in the activation script if the channel data still exists in `/nix/var/...` and can therefore still be found by Nix,
-- or make this an explicit opt-in: add an option such as `nix.dontUnsetNixPath`.
-
-In the latter case, we can deprecate the option when the root cause has been solved in Nix.
-- https://github.com/NixOS/nix/issues/9574
+Yeah, I do think so. Should just be an `rm` in the `installPhase` somewhere.

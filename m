@@ -1,29 +1,32 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] tectonic, biber-for-tectonic: wrap tectonic with biber-2.17, fix #88067
-Date: Wed, 13 Dec 2023 13:14:59 +0000
-Message-ID: <273740.c1853898279@nixpkgs.nixlore.dev>
-In-Reply-To: <273740@nixpkgs.nixlore.dev>
-References: <273740@nixpkgs.nixlore.dev>
+Date: Wed, 13 Dec 2023 13:56:43 +0000
+Message-ID: <273740.rc1425392038@nixpkgs.nixlore.dev>
+In-Reply-To: <273740.rc1425315729@nixpkgs.nixlore.dev>
+References: <273740@nixpkgs.nixlore.dev> <273740.rc1425315729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273740#issuecomment-1853898279
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273740#discussion_r1425392038
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but I later settled on the `biberVersions` abstraction because by doing this, when it comes to updating biber, everything can be done by updating `biber/versions.nix`, without touching any other file. We don't need to touch `all-packages.nix` or `biber` at all.
+> diff --git a/pkgs/tools/typesetting/tectonic/wrapper.nix b/pkgs/tools/typesetting/tectonic/wrapper.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +      This serves as a fix for:
+> +      - https://github.com/tectonic-typesetting/tectonic/issues/893
+> +    '';
+> +    maintainers = with lib.maintainers; [ bryango ];
+> +  };
+> +
+> +  ## produce the correct `meta.position` for `symlinkJoin`
+> +  pos = builtins.unsafeGetAttrPos "description" meta;
 
-I agree that touching `all-packages.nix` is a headache :) Still you can create that derivation in a separate file, (use `pkgs/by-name/bi/biber-for-tectonic` to further ease yourself).
+Oh, this is a fancy trick I learned! Passing the `pos` argument to `mkDerivation` will lead to a nice source code back trace link, which will be presented on search.nixos.org.
 
-> > I was thinking, perhaps we can force Tectonic to use a web bundle that we know for sure is compatible with a certain Biber package? Then at least we know we will overcome the downside presented above.
-> 
-> That's brilliant, but I am not sure whether there is an API for that in tectonic...
+For a usual `mkDerivation` this `pos` attribute can be automatically generated, but this is not the case for trivial builders such as `symlinkJoin`. But, we can always supply the correct `pos` ourselves. See:
+https://github.com/NixOS/nixpkgs/blob/9d12c7a8167e6380add23a8060282cc2b72bd693/pkgs/stdenv/generic/make-derivation.nix#L174-L179
 
-See the main comment of the last review about the `--web-bundle` Tectonic option.
-
-> Yes, I agree and I share all your concerns. The reason I chose to do this now is that the [tectonic development is slowing down](https://github.com/tectonic-typesetting/tectonic/discussions/1122). This is bad news for tectonic but good news for downstream, since it would not be too difficult to keep up. Also since I am a keen user of both biber and tectonic, I have committed myself to be the maintainer (of the wrappers).
-
-Thanks for the link! I think it should be mentioned in the comments at the `biber-for-tectonic/package.nix` file that this thread strengthens our motivation to maintain `tectonic` as we do and that `biber-for-tectonic` package this way. In fact, if the `--web-bundle` option proves to work, perhaps we can even feel confident enough to force this wrapping for main tectonic as well, and not introduce a new `tectonic-with-biber` attribute.
-
-There's also the middle-way betweeen your approach and the above, which would be to provide an unwrapped `tectonic.unwrapped` and keep the main `tectonic` derivation the wrapped one.
+I will add this comment to the code.

@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah-unwrapped: 1.32.2 -> 1.33.2
-Date: Wed, 13 Dec 2023 22:27:26 +0000
-Message-ID: <273945.merged.1702506446@nixpkgs.nixlore.dev>
-In-Reply-To: <273945@nixpkgs.nixlore.dev>
-References: <273945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nextcloud28: init at 28.0.0, nextcloud27: 27.1.4 -> 27.1.5, nextcloud26: 26.0.9 -> 26.0.10
+Date: Wed, 13 Dec 2023 22:27:52 +0000
+Message-ID: <273858.c1854796454@nixpkgs.nixlore.dev>
+In-Reply-To: <273858@nixpkgs.nixlore.dev>
+References: <273858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273945
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273858#issuecomment-1854796454
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80dca0b64743025c4d4f6504ecaac753718040e2.
+Also I am hitting https://github.com/nextcloud/server/issues/42254

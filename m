@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mobilizon: 4.0.0 -> 4.0.2
-Date: Wed, 13 Dec 2023 01:44:59 +0000
-Message-ID: <273605.r1778709654@nixpkgs.nixlore.dev>
-In-Reply-To: <273605@nixpkgs.nixlore.dev>
-References: <273605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: add `databaseDir` option
+Date: Wed, 13 Dec 2023 01:55:14 +0000
+Message-ID: <273693.c1853145225@nixpkgs.nixlore.dev>
+In-Reply-To: <273693@nixpkgs.nixlore.dev>
+References: <273693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273605#pullrequestreview-1778709654
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273693#issuecomment-1853145225
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Thanks @lopsided98!!

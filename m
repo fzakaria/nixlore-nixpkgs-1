@@ -1,38 +1,20 @@
-From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <65870+suhr@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: 1573 -> 1671
-Date: Wed, 13 Dec 2023 13:10:05 +0000
-Message-ID: <273967.patch.6141d1bdd564@nixpkgs.nixlore.dev>
-In-Reply-To: <273967@nixpkgs.nixlore.dev>
-References: <273967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flake: allow specifying the lib argument to nixosSystem
+Date: Wed, 13 Dec 2023 13:10:50 +0000
+Message-ID: <273942.c1853892128@nixpkgs.nixlore.dev>
+In-Reply-To: <273942@nixpkgs.nixlore.dev>
+References: <273942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273967/commits/6141d1bdd564db542b9c2d3ee1ec6f25c02d740f
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273942#issuecomment-1853892128
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I don't really like this attitude. It's a lot of hassle to get things into nixpkgs, especially when they are not necessarily widely useful.
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 77a452a26cb0..6795d22e9782 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -38,13 +38,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "1573";
-+  version = "1671";
- 
-   src = fetchFromGitHub {
-     owner = "ggerganov";
-     repo = "llama.cpp";
-     rev = "refs/tags/b${finalAttrs.version}";
--    hash = "sha256-FEH0SI87qtezc++TAR38wfldx6/1GknuTBWGn+UyFPI=";
-+    hash = "sha256-OFRc3gHKQboVCsDlQVHwzEBurIsOMj/bVGYuCLilydE=";
-   };
- 
-   patches = [
+This attitude also makes it unnecessarily difficult to experiment with things or work on future contributions. I don't think it's your life goal either to protect people from themselves or from using nixpkgs in the way they like to (and maybe end up contributing back parts of it when they work out well).
+
+So what's the downside of keeping things flexible, open, and extensible for those who want to experiment?
+Do we really want to lock things down to the point where you need to fork the repo in order to add a function to lib?

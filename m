@@ -1,24 +1,36 @@
-From: "phunehehe" <phunehehe@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quinze: init at 2018-09-22
-Date: Wed, 13 Dec 2023 13:35:02 +0000
-Message-ID: <273789.rc1425364467@nixpkgs.nixlore.dev>
-In-Reply-To: <273789.rc1424982818@nixpkgs.nixlore.dev>
-References: <273789@nixpkgs.nixlore.dev> <273789.rc1424982818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains: 2023.3 -> 2023.3.1
+Date: Wed, 13 Dec 2023 13:36:59 +0000
+Message-ID: <273957.c1853933315@nixpkgs.nixlore.dev>
+In-Reply-To: <273957@nixpkgs.nixlore.dev>
+References: <273957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273789#discussion_r1425364467
-X-GitHub-Login: phunehehe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273957#issuecomment-1853933315
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -30026,6 +30026,8 @@ with pkgs;
->  
->    quattrocento-sans = callPackage ../data/fonts/quattrocento-sans { };
->  
-> +  quinze = callPackage ../data/fonts/quinze { };
-> +
+Result of `nixpkgs-review pr 273957` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-oh that's nice <3
-done
+  1 package failed to build:
+
+- jetbrains.datagrip
+
+  14 packages built:
+
+- jetbrains.clion
+- jetbrains.dataspell
+- jetbrains.goland
+- jetbrains.idea-community (jetbrains.idea-community-src)
+- jetbrains.idea-community-bin
+- jetbrains.idea-ultimate
+- jetbrains.phpstorm
+- jetbrains.pycharm-community (jetbrains.pycharm-community-src)
+- jetbrains.pycharm-community-bin
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm

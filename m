@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.jsonschema: 4.19.0 -> 4.20.0, python3Packages.regress: init at 0.4.2, check-jsonschema: 0.25.0 -> 0.27.1
-Date: Wed, 13 Dec 2023 11:17:55 +0000
-Message-ID: <269426.closed.1702466275@nixpkgs.nixlore.dev>
-In-Reply-To: <269426@nixpkgs.nixlore.dev>
-References: <269426@nixpkgs.nixlore.dev>
+Subject: Re: Segfault in Cabal on x86_64-darwin
+Date: Wed, 13 Dec 2023 12:26:33 +0000
+Message-ID: <269478.c1853825717@nixpkgs.nixlore.dev>
+In-Reply-To: <269478@nixpkgs.nixlore.dev>
+References: <269478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269426
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269478#issuecomment-1853825717
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It was entirely reproducible but I don't have access to the hardware anymore since yesterday, unfortunately. I don't think it was under memory pressure, certainly when I re-ran the individual derivation, but I can't say with certainty.

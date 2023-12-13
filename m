@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flake: allow specifying the lib argument to nixosSystem
-Date: Wed, 13 Dec 2023 16:28:08 +0000
-Message-ID: <273942.r1780038096@nixpkgs.nixlore.dev>
-In-Reply-To: <273942@nixpkgs.nixlore.dev>
-References: <273942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] rio: v0.0.30 -> v0.0.32
+Date: Wed, 13 Dec 2023 16:29:32 +0000
+Message-ID: <273982.r1780041570@nixpkgs.nixlore.dev>
+In-Reply-To: <273982@nixpkgs.nixlore.dev>
+References: <273982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273942#pullrequestreview-1780038096
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273982#pullrequestreview-1780041570
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth I think this is the wrong place to discuss this. Customising `lib` in this way has worked before and was broken with the linked commit. This is a regression (though it depends on experimental features) that should be fixed.
+Approved.
+
+Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>

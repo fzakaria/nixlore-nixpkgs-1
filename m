@@ -1,51 +1,15 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-stage-control: pin to nodejs_18 for now
-Date: Wed, 13 Dec 2023 19:59:44 +0000
-Message-ID: <274048.patch.59619586ca26@nixpkgs.nixlore.dev>
-In-Reply-To: <274048@nixpkgs.nixlore.dev>
-References: <274048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: Test for broken URLs in `manpage-urls.json`
+Date: Wed, 13 Dec 2023 19:59:45 +0000
+Message-ID: <273773.r1780391749@nixpkgs.nixlore.dev>
+In-Reply-To: <273773@nixpkgs.nixlore.dev>
+References: <273773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274048/commits/59619586ca262f747c9400e11568379f6654128c
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273773#pullrequestreview-1780391749
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/open-stage-control/default.nix          | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/open-stage-control/default.nix b/pkgs/applications/audio/open-stage-control/default.nix
-index e0d284bc951e..08b1a106a3d5 100644
---- a/pkgs/applications/audio/open-stage-control/default.nix
-+++ b/pkgs/applications/audio/open-stage-control/default.nix
-@@ -1,4 +1,14 @@
--{ lib, buildNpmPackage, fetchFromGitHub, makeBinaryWrapper, makeDesktopItem, copyDesktopItems, electron, python3, nix-update-script }:
-+{ lib
-+, buildNpmPackage
-+, fetchFromGitHub
-+, makeBinaryWrapper
-+, makeDesktopItem
-+, copyDesktopItems
-+, nodejs_18
-+, electron
-+, python3
-+, nix-update-script
-+}:
- 
- buildNpmPackage rec {
-   pname = "open-stage-control";
-@@ -18,10 +28,11 @@ buildNpmPackage rec {
- 
-   npmDepsHash = "sha256-UqjYNXdNoQmirIgU9DRgkp14SIrawfrfi9mD2h6ACyU=";
- 
-+  nodejs = nodejs_18;
-+
-   nativeBuildInputs = [
-     copyDesktopItems
-     makeBinaryWrapper
--    python3
-   ];
- 
-   buildInputs = [
+How about automating this as part of the docs build? It already runs [for every PR that updates the docs](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/manual-nixpkgs.yml), and this check could be done similarly to the [maintainer GitHub id check](https://github.com/NixOS/nixpkgs/blob/master/lib/tests/maintainers.nix). This could be done in `doc/default.nix`.

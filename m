@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tectonic, biber-for-tectonic: wrap tectonic with biber-2.17, fix #88067
-Date: Wed, 13 Dec 2023 13:04:46 +0000
-Message-ID: <273740.r1779568594@nixpkgs.nixlore.dev>
-In-Reply-To: <273740@nixpkgs.nixlore.dev>
-References: <273740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbmuxd2: unstable-2022-02-07 -> unstable-2023-12-12
+Date: Wed, 13 Dec 2023 13:12:02 +0000
+Message-ID: <273735.rc1425335823@nixpkgs.nixlore.dev>
+In-Reply-To: <273735.patch.ec50f136903d@nixpkgs.nixlore.dev>
+References: <273735@nixpkgs.nixlore.dev> <273735.patch.ec50f136903d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273740#pullrequestreview-1779568594
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273735#discussion_r1425335823
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In addition to the below comments, if we'll settle down upon such a wrapper, maybe the `--web-bundle` option could allow us to stick to a specific bundle version which includes a biblatex version that supports our `biber` version we force here. Using this option needs testing though, and perhaps even documentation in the `meta.longDescription`.
+> diff --git a/pkgs/tools/misc/usbmuxd2/default.nix b/pkgs/tools/misc/usbmuxd2/default.nix
+> @@ -38,23 +38,15 @@
+> [...]
+>      repo = pname;
+> -    rev = "753b79eaf317c56df6c8b1fb6da5847cc54a0bb0";
+> -    hash = "sha256-T9bt3KOJwFpdPeFuXfBhkBZNaNzix3Q3D47vASR+fVg=";
+> +    rev = "a96527e98cf4aaf2bba42bde61e1095a51f20371";
+> +    hash = "sha256-Gyp2a0GynySYSajN/zY6FflAirxBon9AedCZxu8R/+k=";
+>    };
+>  
+> -  patches = [
+
+Please remove the unused fetchpatch from inputs.

@@ -1,23 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainer-list: make `github`, `githubId` mandatory fields
-Date: Wed, 13 Dec 2023 08:05:12 +0000
-Message-ID: <273220.c1853437293@nixpkgs.nixlore.dev>
+Date: Wed, 13 Dec 2023 08:21:06 +0000
+Message-ID: <273220.c1853458112@nixpkgs.nixlore.dev>
 In-Reply-To: <273220@nixpkgs.nixlore.dev>
 References: <273220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#issuecomment-1853437293
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#issuecomment-1853458112
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am a human.  When I do stuff concerning a package and see `foo` in `meta.maintainers`, I evaluate `lib.maintainers.foo.github` and mention that name.  (Ideally I wouldn't have to, as they're preferably the same string, but that's a tangent.)  Now I won't be able to do this, as you very strongly wanted to remove this information (done in PR #273332)
+@vcunat: Again theoretical scenarios...
 
-EDIT: note that this is not some theoretical scenario.  I've been doing that commonly for years.  The theoretical part is that I'll run into _your_ package in particular, which is why I'm fine with dropping myself out of this topic.
+I didn't ask you to do "policy discussions" by coming up with wrongful accusations against a single person.
 
-If I reach you by other means, you either
-- won't react on those PRs/issues; that's quite a significant obstruction to maintainership, or
-- will react and thereby reveal the github handle, which makes me wonder what's the point of not publishing it in the first place.
+We might continue discussing when you're willing to read what I wrote. Until then, yes, it's not productive, but I strongly oppose the attempt to blame that on me based on arbitrarily invented scenarios.
 
-I'm sorry.  I'll engage much less in this discussion.  I tried but this doesn't look like going anywhere productive.  We're talking past each other.  Feel free to find better ways, but I think it won't be easy to shape policies in discussion focused around a single person.
+Until then, I'll sum it up as: I asked you about _existing_ difficulties in communication in some actual development situation, and you were unable to come up with one example.

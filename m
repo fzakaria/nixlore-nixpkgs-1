@@ -1,13 +1,13 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] tectonic, biber-for-tectonic: wrap tectonic with biber-2.17, fix #88067
-Date: Wed, 13 Dec 2023 12:45:54 +0000
-Message-ID: <273740.rc1425306013@nixpkgs.nixlore.dev>
-In-Reply-To: <273740@nixpkgs.nixlore.dev>
-References: <273740@nixpkgs.nixlore.dev>
+Date: Wed, 13 Dec 2023 12:49:46 +0000
+Message-ID: <273740.rc1425310462@nixpkgs.nixlore.dev>
+In-Reply-To: <273740.r1779568594@nixpkgs.nixlore.dev>
+References: <273740@nixpkgs.nixlore.dev> <273740.r1779568594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273740#discussion_r1425306013
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273740#discussion_r1425310462
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/typesetting/biber/versions.nix b/pkgs/tools/typesetting/biber/versions.nix
 > @@ -0,0 +1,30 @@
 > [...]
-> +  biber-for-tectonic = let version = "2.17"; in (
-> +    biber.override {
-> +      ## this is necessary, otherwise wrong `meta.name`
-> +      texlive.pkgs.biber.texsource = {
-> +        inherit version;
-> +        inherit (biber) pname meta;
-> +      };
-> +    }
+> +    src = fetchFromGitHub {
+> +      owner = "plk";
+> +      repo = "biber";
+> +      rev = "v${version}";
+> +      hash = "sha256-Tt2sN2b2NGxcWyZDj5uXNGC8phJwFRiyH72n3yhFCi0=";
+> +    };
+> +    patches = [
+> +      (fetchpatch {
 
-It is necessary to first override the `version` data here, which is passed to `buildPerlModule` in biber, and then passed to `mkDerivation`. If we simply do `biber.overrideAttrs` the resulting package name will be wrong (`perl5.38.0-biber-2.19` instead of `2.17`), since it has already been preprocessed by `buildPerlModule`.
+```suggestion
+      # Perl 5.38 compatibility
+      (fetchpatch {
+```

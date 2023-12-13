@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud28: init at 28.0.0; nextcloud28Packages: init
-Date: Wed, 13 Dec 2023 21:38:31 +0000
-Message-ID: <274000.closed.1702503511@nixpkgs.nixlore.dev>
-In-Reply-To: <274000@nixpkgs.nixlore.dev>
-References: <274000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nextcloud28: init at 28.0.0, nextcloud27: 27.1.4 -> 27.1.5, nextcloud26: 26.0.9 -> 26.0.10
+Date: Wed, 13 Dec 2023 21:39:19 +0000
+Message-ID: <273858.r1780534180@nixpkgs.nixlore.dev>
+In-Reply-To: <273858@nixpkgs.nixlore.dev>
+References: <273858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273858#pullrequestreview-1780534180
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can you do https://github.com/NixOS/nixpkgs/pull/274000#discussion_r1425911424 ?

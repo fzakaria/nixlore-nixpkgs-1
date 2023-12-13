@@ -1,68 +1,47 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] jetbrains: Add Minecraft plugins
-Date: Wed, 13 Dec 2023 16:00:35 +0000
-Message-ID: <274006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jetbrains.plugins: add "Minecraft Development"
+Date: Wed, 13 Dec 2023 16:00:36 +0000
+Message-ID: <274006.patch.59ce3ab457db@nixpkgs.nixlore.dev>
+In-Reply-To: <274006@nixpkgs.nixlore.dev>
+References: <274006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274006/commits/59ce3ab457db4d4adbd09576e5253506005b0210
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated plugins and added three Minecraft-related plugins:
-
-- [Minecraft Development](https://plugins.jetbrains.com/plugin/8327-minecraft-development)
-- [Architectury](https://plugins.jetbrains.com/plugin/16210-architectury)
-- [Minecraft NBT Support](https://plugins.jetbrains.com/plugin/12839-minecraft-nbt-support)
-
-This being my first PR to nixpkgs, I'm somewhat unfamiliar with building/testing on master. [This](https://nixos.wiki/wiki/Nixpkgs/Create_and_debug_packages#How_to_install_from_the_local_repository) looks like the relevant documentation?
-
-I've done `nix-build --attr jetbrains.idea-community`, which builds fine, however when I try to run binaries in `./result` the shell script appears to be launching intellij installed on my system (2023.2.2) rather than the one built from this branch (2023.3).
-
-If I try to build using `nix-build --expr` (to test `plugins.addPlugins`) I get "undefined variable" errors - I'm not sure how I should be passing an expression such as `pkgs.jetbrains.plugins.addPlugins pkgs.jetbrains.idea-community [ "minecraft-development" ]` so that `pkgs` is defined...?
-
-I'm not going to check the box below until I'm confident I'm doing this correctly.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## Maintainers
-
-Tagging @GenericNerdyUsername, @wegank & @pbsds as they seem to be active recently
-And also the listed maintainers:  @edwtjo @gytis-ivaskevicius @steinybot @AnatolyPopov @tymscar
-
-(Is tagging maintainers like this this the _done thing_?)
-
 ---
+ .../editors/jetbrains/plugins/plugins.json            | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274006
-base-commit: 87057f834acbea25da9f23c4d9f09efdc3f4218c
+diff --git a/pkgs/applications/editors/jetbrains/plugins/plugins.json b/pkgs/applications/editors/jetbrains/plugins/plugins.json
+index 17e26e6bba5e..0bf34862eb14 100644
+--- a/pkgs/applications/editors/jetbrains/plugins/plugins.json
++++ b/pkgs/applications/editors/jetbrains/plugins/plugins.json
+@@ -180,6 +180,16 @@
+       },
+       "name": "-deprecated-rust-beta"
+     },
++    "8327": {
++      "compatible": [
++        "idea-community",
++        "idea-ultimate"
++      ],
++      "builds": {
++        "233.11799.300": "https://plugins.jetbrains.com/files/8327/439463/Minecraft_Development-2023.3-1.6.11.zip"
++      },
++      "name": "minecraft-development"
++    },
+     "8554": {
+       "compatible": [
+         "goland",
+@@ -493,6 +503,7 @@
+     "https://plugins.jetbrains.com/files/8182/372556/intellij-rust-0.4.200.5420-232-beta.zip": "sha256-ZlSfPvhPixEz5JxU9qyG0nL3jiSjr4gKaf/xYcQI1vQ=",
+     "https://plugins.jetbrains.com/files/8182/373256/intellij-rust-0.4.200.5421-232.zip": "sha256-NeAF3umfaSODjpd6J1dT8Ei5hF8g8OA+sgk7VjBodoU=",
+     "https://plugins.jetbrains.com/files/8182/395553/intellij-rust-0.4.201.5424-232.zip": "sha256-pVwBEyUCx/DJET9uIm8vxFeChE8FskWyfLjDpfg2mAE=",
++    "https://plugins.jetbrains.com/files/8327/439463/Minecraft_Development-2023.3-1.6.11.zip": "sha256-ny1ECCBb6GgjKyEnc2b7QDWxNqPDthvaF47tS9BON8Q=",
+     "https://plugins.jetbrains.com/files/8554/445635/featuresTrainer-233.11799.172.zip": "sha256-xN0FUCIa4KcqFAGwaOWf74qpIEY2f/QtksEeNTKG7zw=",
+     "https://plugins.jetbrains.com/files/8607/422943/NixIDEA-0.4.0.11.zip": "sha256-Dwitpu5yLPWx+IUilpN5iqnN8FkKgaxUNjroBEx5lkM=",
+     "https://plugins.jetbrains.com/files/9568/445967/go-plugin-233.11799.196.zip": "sha256-d8O5VRNdw7ru20l0VOicVJRUcVxje5A2Gua1O9yXogM="

@@ -1,21 +1,19 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nebula: wait for start notification to prevent startup race
-Date: Wed, 13 Dec 2023 03:33:50 +0000
-Message-ID: <273878.r1778781618@nixpkgs.nixlore.dev>
-In-Reply-To: <273878@nixpkgs.nixlore.dev>
-References: <273878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allure: 2.24.1 -> 2.25.0
+Date: Wed, 13 Dec 2023 03:36:27 +0000
+Message-ID: <273881.c1853214959@nixpkgs.nixlore.dev>
+In-Reply-To: <273881@nixpkgs.nixlore.dev>
+References: <273881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273878#pullrequestreview-1778781618
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273881#issuecomment-1853214959
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 273881` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package built:
 
-Can https://github.com/NixOS/nixpkgs/pull/273273 be reverted after we have this change?
-
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+- allure

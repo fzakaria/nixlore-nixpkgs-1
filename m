@@ -1,34 +1,81 @@
-From: "Cynthia Fox" <cyntheticfox@gh0st.sh>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim-qt: Add `meta.mainProgram`
-Date: Wed, 13 Dec 2023 15:19:21 +0000
-Message-ID: <273997.patch.c5daa0ff33e7@nixpkgs.nixlore.dev>
-In-Reply-To: <273997@nixpkgs.nixlore.dev>
-References: <273997@nixpkgs.nixlore.dev>
+Subject: Build failure: grafana on aarch64-darwin
+Date: Wed, 13 Dec 2023 15:25:34 +0000
+Message-ID: <273998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273997/commits/c5daa0ff33e75abc998a140a4bf4ff4c33415484
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273998
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a `meta.mainProgram` attribute to allow use of `lib.getExe` properly
-with this program.
+### Steps To Reproduce
 
-(cherry picked from commit cef02b1a2484cfb0edd13dae5d71e5c31f4846af)
+Steps to reproduce the behavior:
+
+1. `nix run nixpkgs#grafana` on aarch64-darwin
+
+### Build log
+
+```
+$ nix run -L nixpkgs#grafana
+grafana> unpacking sources
+grafana> unpacking source archive /nix/store/0ncdnawnzfzllb291ci8khkkhrwh4vdv-source
+grafana> source root is source
+grafana> patching sources
+grafana> updateAutotoolsGnuConfigScriptsPhase
+grafana> configuring
+grafana> building
+grafana> wire: github.com/grafana/grafana/pkg/server: wrote /private/tmp/nix-build-grafana-10.2.2.drv-0/source/pkg/server/wire_gen.go
+grafana> Building subPackage .
+grafana> Building subPackage ./.github/workflows/scripts/kinds
+grafana> Building subPackage ./kinds
+grafana> package github.com/grafana/grafana/kinds: build constraints exclude all Go files in /private/tmp/nix-build-grafana-10.2.2.drv-0/source/kinds
+grafana> Building subPackage ./pkg
+grafana> package github.com/grafana/grafana/pkg: build constraints exclude all Go files in /private/tmp/nix-build-grafana-10.2.2.drv-0/source/pkg
+grafana> Building subPackage ./pkg/api
+grafana> pkg/tsdb/mssql/mssql.go:20:2: cannot find module providing package github.com/microsoft/go-mssqldb: import lookup disabled by -mod=vendor
+grafana> pkg/tsdb/mssql/mssql.go:21:2: cannot find module providing package github.com/microsoft/go-mssqldb/azuread: import lookup disabled by -mod=vendor
+error: builder for '/nix/store/acvann56zagva3jni5mg8yfwxrfn1vrf-grafana-10.2.2.drv' failed with exit code 1;
+       last 17 log lines:
+       > unpacking sources
+       > unpacking source archive /nix/store/0ncdnawnzfzllb291ci8khkkhrwh4vdv-source
+       > source root is source
+       > patching sources
+       > updateAutotoolsGnuConfigScriptsPhase
+       > configuring
+       > building
+       > wire: github.com/grafana/grafana/pkg/server: wrote /private/tmp/nix-build-grafana-10.2.2.drv-0/source/pkg/server/wire_gen.go
+       > Building subPackage .
+       > Building subPackage ./.github/workflows/scripts/kinds
+       > Building subPackage ./kinds
+       > package github.com/grafana/grafana/kinds: build constraints exclude all Go files in /private/tmp/nix-build-grafana-10.2.2.drv-0/source/kinds
+       > Building subPackage ./pkg
+       > package github.com/grafana/grafana/pkg: build constraints exclude all Go files in /private/tmp/nix-build-grafana-10.2.2.drv-0/source/pkg
+       > Building subPackage ./pkg/api
+       > pkg/tsdb/mssql/mssql.go:20:2: cannot find module providing package github.com/microsoft/go-mssqldb: import lookup disabled by -mod=vendor
+       > pkg/tsdb/mssql/mssql.go:21:2: cannot find module providing package github.com/microsoft/go-mssqldb/azuread: import lookup disabled by -mod=vendor
+       For full logs, run 'nix log /nix/store/acvann56zagva3jni5mg8yfwxrfn1vrf-grafana-10.2.2.drv'.
+```
+
+### Additional context
+
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.1.0, macOS 14.1.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(bouke): `""`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
 ---
- pkgs/applications/editors/neovim/neovim-qt.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/editors/neovim/neovim-qt.nix b/pkgs/applications/editors/neovim/neovim-qt.nix
-index a8483f0db348..75067585653b 100644
---- a/pkgs/applications/editors/neovim/neovim-qt.nix
-+++ b/pkgs/applications/editors/neovim/neovim-qt.nix
-@@ -37,6 +37,7 @@ mkDerivation rec {
-     description = "Neovim client library and GUI, in Qt5";
-     homepage = "https://github.com/equalsraf/neovim-qt";
-     license     = licenses.isc;
-+    mainProgram = "nvim-qt";
-     maintainers = with maintainers; [ peterhoeg ];
-     inherit (neovim.meta) platforms;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/issues/273998

@@ -1,17 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.14.2 -> 2.15.0
-Date: Wed, 13 Dec 2023 23:18:22 +0000
-Message-ID: <273913.r1780643294@nixpkgs.nixlore.dev>
-In-Reply-To: <273913@nixpkgs.nixlore.dev>
-References: <273913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] knot-dns: 3.3.2 -> 3.3.3
+Date: Wed, 13 Dec 2023 23:19:16 +0000
+Message-ID: <273990.merged.1702509556@nixpkgs.nixlore.dev>
+In-Reply-To: <273990@nixpkgs.nixlore.dev>
+References: <273990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273913#pullrequestreview-1780643294
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273990
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+Merged into release-23.11 as c15f414581b4eb4113eed52ed303a1e62771fb6f.

@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ns-3: remove unused input, add a comment on dependency for root
-Date: Wed, 13 Dec 2023 17:23:58 +0000
-Message-ID: <273842.c1854408220@nixpkgs.nixlore.dev>
-In-Reply-To: <273842@nixpkgs.nixlore.dev>
-References: <273842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbig2dec: Fix cross-compilation
+Date: Wed, 13 Dec 2023 17:24:37 +0000
+Message-ID: <274011.c1854409101@nixpkgs.nixlore.dev>
+In-Reply-To: <274011@nixpkgs.nixlore.dev>
+References: <274011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273842#issuecomment-1854408220
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274011#issuecomment-1854409101
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would bundle this in the next ns-3 update.
+Nah, rebasing and pushing caused the review requests. Next time mark as draft before the rebase, then ofborg/github doesn't start requesting reviews.

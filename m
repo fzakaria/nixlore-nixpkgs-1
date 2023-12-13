@@ -1,50 +1,40 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] signal-desktop: fix screensharing on wayland
-Date: Wed, 13 Dec 2023 19:30:46 +0000
-Message-ID: <274041.patch.9faf91e6d0b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] signal-desktop: 6.38.0 -> 6.39.0, 6.39.0-beta.2 -> 6.40.0-beta.1
+Date: Wed, 13 Dec 2023 19:30:47 +0000
+Message-ID: <274041.patch.0d4cad0a9f0f@nixpkgs.nixlore.dev>
 In-Reply-To: <274041@nixpkgs.nixlore.dev>
 References: <274041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/9faf91e6d0b7743d41cce3b63a8e5c733dc696a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/0d4cad0a9f0f4f50b8e944ebbedaff97c09f808b
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change, starting a screenshare in signal-desktop on wayland
-(sway) only produces a blank, black screen after selecting which screen
-to share, with the following error in the logs:
-
-ERROR:shared_screencast_stream.cc(412)] Unable to open PipeWire library
-ERROR:base_capturer_pipewire.cc(81)] ScreenCastPortal failed: 1
-
-Upstream has fixed screensharing in general according to
-https://github.com/signalapp/Signal-Desktop/issues/5350#issuecomment-1664092786.
-
-(cherry picked from commit 60f0edfb950f981ab616b897cb8e1ea4e6200b21)
+(cherry picked from commit 30e6ba32cd98ad91c1b8f6d8b5516ce6c6c96574)
 ---
- .../networking/instant-messengers/signal-desktop/generic.nix   | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../instant-messengers/signal-desktop/default.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-index 38719920d8a2..aec46a8c0f6b 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-@@ -15,6 +15,7 @@
- , at-spi2-atk
- , cairo
- , pango
-+, pipewire
- , gdk-pixbuf
- , glib
- , freetype
-@@ -150,7 +151,7 @@ stdenv.mkDerivation rec {
- 
-   preFixup = ''
-     gappsWrapperArgs+=(
--      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc ] }"
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc pipewire ] }"
-       # Currently crashes see https://github.com/NixOS/nixpkgs/issues/222043
-       #--add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index a18afedaecdc..0e66707349db 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -1,12 +1,12 @@
+ { callPackage }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
+   signal-desktop = {
+     dir = "Signal";
+-    version = "6.38.0";
+-    hash = "sha256-y2mwO7Qc01vuIeJUcAxYDD97DXOwXCd8wNZmkG4maF0=";
++    version = "6.39.0";
++    hash = "sha256-cG8ZFWpx92haTgMkpMMcFDV0OB7lmU540g9fNj4ofy8=";
+   };
+   signal-desktop-beta = {
+     dir = "Signal Beta";
+-    version = "6.39.0-beta.2";
+-    hash = "sha256-1+1wvkMtEovBBs2bS9zUV5kpSxkPy0EqBAU01el8uko=";
++    version = "6.40.0-beta.1";
++    hash = "sha256-daXh1Uh2lHw0NA/j7qhQK7nrVljbr/fP2iLjcqnuvns=";
+   };
+ }

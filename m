@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_appstream:_0.15.5_=E2=86=92_1.0.1?=
-Date: Wed, 13 Dec 2023 10:59:30 +0000
-Message-ID: <273297.c1853699339@nixpkgs.nixlore.dev>
-In-Reply-To: <273297@nixpkgs.nixlore.dev>
-References: <273297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] decent-sampler: init at 1.9.4
+Date: Wed, 13 Dec 2023 11:05:02 +0000
+Message-ID: <273059.c1853708190@nixpkgs.nixlore.dev>
+In-Reply-To: <273059@nixpkgs.nixlore.dev>
+References: <273059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273297#issuecomment-1853699339
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273059#issuecomment-1853708190
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well anything is _acceptable_ for staging really. I guess it makes sense to keep it here for the merge conflicts.
+Thanks, but a random questions: why do you use buildFHSEnv instead of autopatchelfhook? We usually try to avoid BuildFHS as it creates a sandbox that makes integration with other softwares more complicated, espetially when dealing with VST plugins, and in 90% of cases autopatchelfhook does a good enough job.

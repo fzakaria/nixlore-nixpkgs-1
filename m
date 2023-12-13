@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] knot-dns: 3.3.2 -> 3.3.3
-Date: Wed, 13 Dec 2023 23:19:16 +0000
-Message-ID: <273990.merged.1702509556@nixpkgs.nixlore.dev>
-In-Reply-To: <273990@nixpkgs.nixlore.dev>
-References: <273990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] portfolio: 0.65.6 -> 0.66.2
+Date: Wed, 13 Dec 2023 23:19:33 +0000
+Message-ID: <273993.c1854844259@nixpkgs.nixlore.dev>
+In-Reply-To: <273993@nixpkgs.nixlore.dev>
+References: <273993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273990
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273993#issuecomment-1854844259
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as c15f414581b4eb4113eed52ed303a1e62771fb6f.
+Result of `nixpkgs-review pr 273993` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- portfolio

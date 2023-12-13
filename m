@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mpvScripts: Add generic tests to all drvs
-Date: Wed, 13 Dec 2023 22:32:13 +0000
-Message-ID: <272088.c1854800971@nixpkgs.nixlore.dev>
-In-Reply-To: <272088@nixpkgs.nixlore.dev>
-References: <272088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/no-x-libs: add ghostscript
+Date: Wed, 13 Dec 2023 22:33:34 +0000
+Message-ID: <272552.rc1425954564@nixpkgs.nixlore.dev>
+In-Reply-To: <272552.patch.801ecec7851e@nixpkgs.nixlore.dev>
+References: <272552@nixpkgs.nixlore.dev> <272552.patch.801ecec7851e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272088#issuecomment-1854800971
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272552#discussion_r1425954564
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the case of `thumbnail`, could `scriptName` also support being a list of strings?
+> diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
+> @@ -34,6 +34,7 @@ with lib;
+>        ffmpeg_5 = super.ffmpeg_5.override { ffmpegVariant = "headless"; };
+>        # dep of graphviz, libXpm is optional for Xpm support
+>        gd = super.gd.override { withXorg = false; };
+> +      ghostscript = super.ghostscript.override { cupsSupport = false; x11Support = false; };
+
+Why no cups?

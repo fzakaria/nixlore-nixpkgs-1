@@ -1,40 +1,33 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] signal-desktop: 6.38.0 -> 6.39.0, 6.39.0-beta.2 -> 6.40.0-beta.1
-Date: Wed, 13 Dec 2023 19:30:47 +0000
-Message-ID: <274041.patch.0d4cad0a9f0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] linux_testing: 6.7-rc1 -> 6.7-rc2
+Date: Wed, 13 Dec 2023 19:30:48 +0000
+Message-ID: <274041.patch.e6f041a691d5@nixpkgs.nixlore.dev>
 In-Reply-To: <274041@nixpkgs.nixlore.dev>
 References: <274041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/0d4cad0a9f0f4f50b8e944ebbedaff97c09f808b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/e6f041a691d5c4e34076f3510c4b67f5008d76a0
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 30e6ba32cd98ad91c1b8f6d8b5516ce6c6c96574)
+(cherry picked from commit 318024f8a707f3c0ed68c7debff8f8b557240d1c)
 ---
- .../instant-messengers/signal-desktop/default.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index a18afedaecdc..0e66707349db 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -1,12 +1,12 @@
- { callPackage }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
-   signal-desktop = {
-     dir = "Signal";
--    version = "6.38.0";
--    hash = "sha256-y2mwO7Qc01vuIeJUcAxYDD97DXOwXCd8wNZmkG4maF0=";
-+    version = "6.39.0";
-+    hash = "sha256-cG8ZFWpx92haTgMkpMMcFDV0OB7lmU540g9fNj4ofy8=";
-   };
-   signal-desktop-beta = {
-     dir = "Signal Beta";
--    version = "6.39.0-beta.2";
--    hash = "sha256-1+1wvkMtEovBBs2bS9zUV5kpSxkPy0EqBAU01el8uko=";
-+    version = "6.40.0-beta.1";
-+    hash = "sha256-daXh1Uh2lHw0NA/j7qhQK7nrVljbr/fP2iLjcqnuvns=";
-   };
- }
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 5201a4248f85..838e6204c9a4 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.7-rc1",
+-        "hash": "sha256:1a071vvmm08sp48d0arqzcmqnz5xdb1vflfhxcqwmpzaabjrgadk"
++        "version": "6.7-rc2",
++        "hash": "sha256:026aqfblls4zl2j8rpnl7rjh9ma82jlwb6x00jryvv44kvwm0fgs"
+     },
+     "6.5": {
+         "version": "6.5.11",

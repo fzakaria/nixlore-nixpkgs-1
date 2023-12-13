@@ -1,15 +1,15 @@
-From: "eskytthe" <eskytthe@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd functions changed or broken running networkd and NixOS 23.11
-Date: Wed, 13 Dec 2023 08:49:14 +0000
-Message-ID: <272426.c1853497239@nixpkgs.nixlore.dev>
-In-Reply-To: <272426@nixpkgs.nixlore.dev>
-References: <272426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] prefetch-npm-deps: add support for npm alias schema in version spec
+Date: Wed, 13 Dec 2023 08:59:29 +0000
+Message-ID: <272331.merged.1702457969@nixpkgs.nixlore.dev>
+In-Reply-To: <272331@nixpkgs.nixlore.dev>
+References: <272331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272426#issuecomment-1853497239
-X-GitHub-Login: eskytthe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272331
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry - late update: have renamed, and test is on the way ...
+Merged into staging-next-23.05 as 0765978252f4e67c1b9020df485883e78e0ea150.

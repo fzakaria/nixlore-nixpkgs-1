@@ -1,34 +1,27 @@
-From: "Sophie Tauchert" <sophie@999eagle.moe>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxKernel.kernels.linux_lqx: 6.6.4-lqx1 -> 6.6.6-lqx1
-Date: Wed, 13 Dec 2023 09:12:12 +0000
-Message-ID: <273938.patch.f6d681d974ea@nixpkgs.nixlore.dev>
-In-Reply-To: <273938@nixpkgs.nixlore.dev>
-References: <273938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotools: 0.7.0 -> 0.16.1
+Date: Wed, 13 Dec 2023 09:24:57 +0000
+Message-ID: <273865.rc1425075636@nixpkgs.nixlore.dev>
+In-Reply-To: <273865.rc1424746490@nixpkgs.nixlore.dev>
+References: <273865@nixpkgs.nixlore.dev> <273865.rc1424746490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273938/commits/f6d681d974eab8e1143bcb852b081685868626cd
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273865#discussion_r1425075636
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/godeadcode/default.nix b/pkgs/development/tools/godeadcode/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +, fetchgit
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "deadcode";
+> +  version = "0.16.1";
+> +
+> +  src = fetchgit {
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 6aea1e63c524..55d32587766c 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -11,9 +11,9 @@ let
-   };
-   # ./update-zen.py lqx
-   lqxVariant = {
--    version = "6.6.4"; #lqx
-+    version = "6.6.6"; #lqx
-     suffix = "lqx1"; #lqx
--    sha256 = "049pga9bc5pbnwki5vmnz9pdx0p5r7sssb66b4580h9x9skzi9m2"; #lqx
-+    sha256 = "0p3ilsikd0v2k6d40n5s3smipww817yw2y47ayi1xj8m44rlp8gg"; #lqx
-     isLqx = true;
-   };
-   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
+Is this not part of pkgs/development/tools/gotools/default.nix ?

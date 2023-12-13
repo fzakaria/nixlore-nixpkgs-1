@@ -1,19 +1,17 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvpn: 2.5.8 -> 2.6.8
-Date: Tue, 12 Dec 2023 06:19:24 +0000
-Message-ID: <268146.c1851370505@nixpkgs.nixlore.dev>
-In-Reply-To: <268146@nixpkgs.nixlore.dev>
-References: <268146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchgitlab: add sparseCheckout and forceFetchGit args
+Date: Wed, 13 Dec 2023 09:59:06 +0000
+Message-ID: <268304.c1853605885@nixpkgs.nixlore.dev>
+In-Reply-To: <268304@nixpkgs.nixlore.dev>
+References: <268304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268146#issuecomment-1851370505
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268304#issuecomment-1853605885
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `nixosTests.systemd-initrd-networkd-openvpn` does not seem to evaluate right now.
-> 
-> Can you add some relevant nixos tests to `passthru.tests` and maybe look into fixing that test?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Sure thing. I'll give it a try this weekend.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1308

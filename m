@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] authentik: init at 2023.10.7
-Date: Wed, 13 Dec 2023 21:28:48 +0000
-Message-ID: <271885.rc1425904021@nixpkgs.nixlore.dev>
+Date: Wed, 13 Dec 2023 21:29:15 +0000
+Message-ID: <271885.rc1425904368@nixpkgs.nixlore.dev>
 In-Reply-To: <271885.patch.3d9a9b12aba3@nixpkgs.nixlore.dev>
 References: <271885@nixpkgs.nixlore.dev> <271885.patch.3d9a9b12aba3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271885#discussion_r1425904021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271885#discussion_r1425904368
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
 > @@ -0,0 +1,236 @@
 > [...]
+> +    npmBuildScript = "build-docs-only";
+> +  };
 > +
-> +  webui = buildNpmPackage {
-> +    pname = "authentik-webui";
-> +    inherit version;
-> +    src = runCommand "authentik-webui-source" {} ''
-> +      mkdir -p $out/web/node_modules/@goauthentik/
-> +      cp -r ${src}/web $out/
-> +      cp -r ${src}/website $out/
+> +  clientapi = stdenvNoCC.mkDerivation {
+> +    pname = "authentik-client-api";
+> +    inherit version src;
+> +
+> +    patchPhase = ''
 
-Using symlinks is not possible when constructing the src?
+```suggestion
+    postPatch = ''
+```

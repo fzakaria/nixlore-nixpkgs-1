@@ -1,27 +1,26 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbitcoin{,client,explorer,network,protocol}: 3.5.0 -> 3.8.0
-Date: Wed, 13 Dec 2023 21:51:56 +0000
-Message-ID: <273030.r1780551746@nixpkgs.nixlore.dev>
-In-Reply-To: <273030@nixpkgs.nixlore.dev>
-References: <273030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] Backport 271078 to staging 23.11
+Date: Wed, 13 Dec 2023 21:54:24 +0000
+Message-ID: <273040.rc1425924798@nixpkgs.nixlore.dev>
+In-Reply-To: <273040.patch.e5d569fa2e15@nixpkgs.nixlore.dev>
+References: <273040@nixpkgs.nixlore.dev> <273040.patch.e5d569fa2e15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273030#pullrequestreview-1780551746
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273040#discussion_r1425924798
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/nvidia-optical-flow-sdk/default.nix b/pkgs/development/libraries/nvidia-optical-flow-sdk/default.nix
+> @@ -18,6 +18,11 @@ stdenv.mkDerivation {
+>      cp -R * $out/include
+>    '';
+>  
+> +  postFixup = ''
+> +    mkdir -p $out/nix-support
+> +    echo $pname >> "$out/nix-support/include-in-cudatoolkit-root"
+> +  '';
+> +
 
-Result of `nixpkgs-review pr 273030` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- libbitcoin
-- libbitcoin-client
-- libbitcoin-explorer
-- libbitcoin-network
-- libbitcoin-protocol
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+This feels a tiny bit like magic -- is it possible to get the same effect by including the CUDA setup hook?

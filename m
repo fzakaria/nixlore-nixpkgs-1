@@ -1,15 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden: use Electron 27 instead of 26 to fix bug
-Date: Wed, 13 Dec 2023 00:58:02 +0000
-Message-ID: <273861.r1778664991@nixpkgs.nixlore.dev>
-In-Reply-To: <273861@nixpkgs.nixlore.dev>
-References: <273861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpvScripts.chapterskip: Add missing metadata
+Date: Wed, 13 Dec 2023 00:59:18 +0000
+Message-ID: <273862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273861#pullrequestreview-1778664991
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273862
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we apply https://github.com/bitwarden/clients/commit/d76602343f36d8e17a9b0204e0290488456c96d5 as patch and re-enable the version check?
+## Description of changes
+
+- `mpvScripts.chapterskip`: add missing metadata
+  - `description` & `longDescription`
+  - `license` (oops~)
+
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested compilation of all affected packages.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Request backport, as the license metadata is missing in nixpkgs 23.11
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273862
+base-commit: 14c5d38b5326311cb5f6e11a2740d27bea6d83bf

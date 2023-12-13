@@ -1,27 +1,18 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] plasmahud: fix runtime errors and other cleanup
-Date: Tue, 12 Dec 2023 23:43:34 +0000
-Message-ID: <271479.rc1424688617@nixpkgs.nixlore.dev>
-In-Reply-To: <271479.rc1424498839@nixpkgs.nixlore.dev>
-References: <271479@nixpkgs.nixlore.dev> <271479.rc1424498839@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rPackages.tesseract
+Date: Wed, 13 Dec 2023 00:43:57 +0000
+Message-ID: <271529.c1853087029@nixpkgs.nixlore.dev>
+In-Reply-To: <271529@nixpkgs.nixlore.dev>
+References: <271529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271479#discussion_r1424688617
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271529#issuecomment-1853087029
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/plasma-hud/default.nix b/pkgs/misc/plasma-hud/default.nix
-> @@ -1,42 +1,54 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "Zren";
-> -    repo = pname;
-> +    repo = "plasma-hud";
->      rev = version;
-> -    sha256 = "19vlc156jfdamw7q1pc78fmlf0h3sff5ar3di9j316vbb60js16l";
-> +    hash = "sha256-1AQtgVlrmzBkim1kVZzTAwJHq0OH3YAPr6o5aUpgdKc=";
-
-That's why there's multiple commits, to separate the fix vs other refactoring.
+This seems to be a bug with pkg-config not including leptonica's cflags. I initially thought it was a problem with tesseract, but it doesn't seem to be as tesseract.pc contains
+```
+Requires.private: lept
+```

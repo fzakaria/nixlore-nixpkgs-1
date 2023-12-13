@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] allure: 2.24.1 -> 2.25.0
-Date: Wed, 13 Dec 2023 03:40:19 +0000
-Message-ID: <273881.merged.1702438819@nixpkgs.nixlore.dev>
-In-Reply-To: <273881@nixpkgs.nixlore.dev>
-References: <273881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoxide: 0.9.2 -> unstable-2023-11-20
+Date: Wed, 13 Dec 2023 03:41:34 +0000
+Message-ID: <273882.rc1424812450@nixpkgs.nixlore.dev>
+In-Reply-To: <273882.patch.7d1cb7dbaaa2@nixpkgs.nixlore.dev>
+References: <273882@nixpkgs.nixlore.dev> <273882.patch.7d1cb7dbaaa2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273881
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273882#discussion_r1424812450
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f83bb17bb65c21a8f3c198aee0ee871d65c3cc4f.
+> diff --git a/pkgs/tools/misc/zoxide/default.nix b/pkgs/tools/misc/zoxide/default.nix
+> @@ -10,13 +10,13 @@
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "zoxide";
+> -  version = "0.9.2";
+> +  version = "unstable-20-11-2023";
+
+```suggestion
+  version = "unstable-2023-11-20";
+```
+
+(Same with the commit message and PR title, please)

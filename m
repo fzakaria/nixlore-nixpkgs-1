@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nextcloud28: init at 28.0.0, nextcloud27: 27.1.4 -> 27.1.5, nextcloud26: 26.0.9 -> 26.0.10
-Date: Wed, 13 Dec 2023 22:19:02 +0000
-Message-ID: <273858.r1780584858@nixpkgs.nixlore.dev>
-In-Reply-To: <273858@nixpkgs.nixlore.dev>
-References: <273858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah-unwrapped: 1.32.2 -> 1.33.2
+Date: Wed, 13 Dec 2023 22:27:26 +0000
+Message-ID: <273945.merged.1702506446@nixpkgs.nixlore.dev>
+In-Reply-To: <273945@nixpkgs.nixlore.dev>
+References: <273945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273858#pullrequestreview-1780584858
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273945
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I've deployed this to my instance and next to a new optional index I've hit the following which we should fix
-
-```
-This instance is missing some recommended PHP modules. For improved performance and better compatibility it is highly recommended to install them: bz2. For more details see the [documentation ↗](https://docs.nextcloud.com/server/28/go.php?to=admin-php-modules).
-```
+Merged into master as 80dca0b64743025c4d4f6504ecaac753718040e2.

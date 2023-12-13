@@ -1,67 +1,50 @@
-From: "nicoo" <nicoo@mur.at>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.reload: init at `unstable-2022-01-27`
-Date: Wed, 13 Dec 2023 00:31:29 +0000
-Message-ID: <273859.patch.15295367cb8b@nixpkgs.nixlore.dev>
-In-Reply-To: <273859@nixpkgs.nixlore.dev>
-References: <273859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dataclasses-json: 0.6.1 -> 0.6.3
+Date: Wed, 13 Dec 2023 00:32:12 +0000
+Message-ID: <273860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273859/commits/15295367cb8bf76bfb79d0769f3decb00b0b036e
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273860
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/mpv/scripts/default.nix             |  1 +
- .../applications/video/mpv/scripts/reload.nix | 29 +++++++++++++++++++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/video/mpv/scripts/reload.nix
+## Description of changes
 
-diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
-index 158a7c491007..e544bb183de5 100644
---- a/pkgs/applications/video/mpv/scripts/default.nix
-+++ b/pkgs/applications/video/mpv/scripts/default.nix
-@@ -73,6 +73,7 @@ let
-     mpv-webm = callPackage ./mpv-webm.nix { };
-     mpvacious = callPackage ./mpvacious.nix { };
-     quality-menu = callPackage ./quality-menu.nix { };
-+    reload = callPackage ./reload.nix { };
-     simple-mpv-webui = callPackage ./simple-mpv-webui.nix { };
-     sponsorblock = callPackage ./sponsorblock.nix { };
-     sponsorblock-minimal = callPackage ./sponsorblock-minimal.nix { };
-diff --git a/pkgs/applications/video/mpv/scripts/reload.nix b/pkgs/applications/video/mpv/scripts/reload.nix
-new file mode 100644
-index 000000000000..6f316e2f5d42
---- /dev/null
-+++ b/pkgs/applications/video/mpv/scripts/reload.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, fetchFromGitHub
-+, unstableGitUpdater
-+, buildLua }:
-+
-+buildLua rec {
-+  pname = "mpv-reload";
-+
-+  version = "unstable-2023-12-19";
-+  src = fetchFromGitHub {
-+    owner = "4e6";
-+    repo  = pname;
-+    rev   = "133d596f6d369f320b4595bbed1f4a157b7b9ee5";
-+    hash  = "sha256-B+4TCmf1T7MuwtbL+hGZoN1ktI31hnO5yayMG1zW8Ng=";
-+  };
-+  passthru.updateScript = unstableGitUpdater {};
-+
-+  meta = {
-+    description = "Manual & automatic reloading of videos";
-+    longDescription = ''
-+      This script adds reloading of videos, automatically on timers (when stuck
-+      buffering etc.) or manually on keybinds, to help with cases where a stream
-+      is not loading further due to a network or remote issue.
-+    '';
-+    homepage = "https://github.com/4e6/mpv-reload";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ nicoo ];
-+  };
-+}
+https://github.com/lidatong/dataclasses-json/releases/tag/v0.6.3
+Signed-off-by: Sumner Evans <me@sumnerevans.com>
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273860
+base-commit: c9945b177c01fb8df21efb70c2be34614f679254

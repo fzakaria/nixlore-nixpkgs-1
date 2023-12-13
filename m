@@ -1,48 +1,84 @@
-From: "networkException" <git@nwex.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] ungoogled-chromium: 119.0.6045.123-1 -> 119.0.6045.159-1
-Date: Wed, 13 Dec 2023 19:29:54 +0000
-Message-ID: <274041.patch.86b6a026c606@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python311Packages.python-ldap: 3.4.3 -> 3.4.4
+Date: Wed, 13 Dec 2023 19:29:55 +0000
+Message-ID: <274041.patch.3ed5533ad00c@nixpkgs.nixlore.dev>
 In-Reply-To: <274041@nixpkgs.nixlore.dev>
 References: <274041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/86b6a026c6062a647f5dfd9266520d9ac04e15e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/3ed5533ad00c60a50a0903acf804d6ac69b17a5e
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2023/11/stable-channel-update-for-desktop_14.html
-
-This update includes 4 security fixes.
-
-CVEs:
-CVE-2023-5997 CVE-2023-6112
-
-(cherry picked from commit b105acfc31c89a3d54bef8b749dd7bf9fcef5bee)
+https://github.com/python-ldap/python-ldap/releases/tag/python-ldap-3.4.4
+(cherry picked from commit 31a8e9236733e939eb9482fb57d1e4e2cb6a784d)
 ---
- .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/python-ldap/default.nix    | 32 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index ef91323f61c9..87f15e49daf0 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -54,12 +54,12 @@
-         version = "2023-09-12";
-       };
-       ungoogled-patches = {
--        rev = "119.0.6045.123-1";
--        sha256 = "0ca2kdr8cni2lyiq051vlzslcpnxgjfw45mn3qknzf4amlrxyip0";
-+        rev = "119.0.6045.159-1";
-+        sha256 = "1ixhch6zasw5hfn675xgxgb1dwv07a14j90pgpqgfsmngihjn1cj";
-       };
-     };
--    sha256 = "042apqqiaflfhnan4l5j1d50gv9kpz80pyhgm6yawrqq0fih87si";
--    sha256bin64 = "08a1rsbd6npwqh4zp4y6n0lcjc14m5lzs4bcwdvb7zql5j85d01w";
--    version = "119.0.6045.123";
-+    sha256 = "08x1bsshn4jn5d66isk249z8rcfgw8z4zc5p5zgpil25yggfc4zk";
-+    sha256bin64 = "1zllank3wl6d6csdqczbilgag5xziirb8lv3a7xr1717zdnbn2f4";
-+    version = "119.0.6045.159";
+diff --git a/pkgs/development/python-modules/python-ldap/default.nix b/pkgs/development/python-modules/python-ldap/default.nix
+index db9565607a66..5bc9f3fecfcc 100644
+--- a/pkgs/development/python-modules/python-ldap/default.nix
++++ b/pkgs/development/python-modules/python-ldap/default.nix
+@@ -2,27 +2,41 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
+-, pyasn1
+-, pyasn1-modules
+-, pythonAtLeast
+ , pythonOlder
+-, pytestCheckHook
++
++# build-system
++, setuptools
++
++# native dependencies
+ , openldap
+ , cyrus_sasl
++
++# dependencies
++, pyasn1
++, pyasn1-modules
++
++# tests
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-ldap";
+-  version = "3.4.3";
++  version = "3.4.4";
++  pyproject = true;
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
++    owner = "python-ldap";
++    repo = "python-ldap";
+     rev = "refs/tags/python-ldap-${version}";
+-    hash = "sha256-/ehvSs2qjuTPhaaOP0agPbWyyRugBpUlPq/Ny9t2C58=";
++    hash = "sha256-v1cWoRGxbvvFnHqnwoIfmiQQcxfaA8Bf3+M5bE5PtuU=";
    };
- }
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   buildInputs = [
+     openldap
+     cyrus_sasl
+@@ -53,7 +67,9 @@ buildPythonPackage rec {
+   doCheck = !stdenv.isDarwin;
+ 
+   meta = with lib; {
++    changelog = "https://github.com/python-ldap/python-ldap/releases/tag/python-ldap-${version}";
+     description = "Python modules for implementing LDAP clients";
++    downloadPage = "https://github.com/python-ldap/python-ldap";
+     homepage = "https://www.python-ldap.org/";
+     license = licenses.psfl;
+   };

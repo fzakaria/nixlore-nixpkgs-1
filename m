@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosquitto: fix pkg-config files
-Date: Wed, 13 Dec 2023 22:13:18 +0000
-Message-ID: <273652.rc1425939762@nixpkgs.nixlore.dev>
-In-Reply-To: <273652.rc1425913709@nixpkgs.nixlore.dev>
-References: <273652@nixpkgs.nixlore.dev> <273652.rc1425913709@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gnomeExtensions.flypie
+Date: Wed, 13 Dec 2023 22:31:46 +0000
+Message-ID: <273655.c1854800597@nixpkgs.nixlore.dev>
+In-Reply-To: <273655@nixpkgs.nixlore.dev>
+References: <273655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273652#discussion_r1425939762
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273655#issuecomment-1854800597
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mqtt/mosquitto/default.nix b/pkgs/servers/mqtt/mosquitto/default.nix
-> @@ -70,12 +66,18 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    cmakeFlags = [
-> -    "-DWITH_THREADING=ON"
-> -    "-DWITH_WEBSOCKETS=ON"
-> -  ] ++ lib.optional withSystemd "-DWITH_SYSTEMD=ON";
-> +    (lib.cmakeBool "WITH_BUNDLED_DEPS" false)
-> +    (lib.cmakeBool "WITH_WEBSOCKETS" true)
-> +  ] ++ lib.optional withSystemd (lib.cmakeBool "WITH_SYSTEMD" true);
-
-Sure
+Tested and looks to work fine :+1:

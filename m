@@ -1,53 +1,32 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "Jack Wilsdon" <jack.wilsdon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.fly-pie: reenable
-Date: Wed, 13 Dec 2023 22:31:07 +0000
-Message-ID: <274080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.fly-pie: reenable
+Date: Wed, 13 Dec 2023 22:31:08 +0000
+Message-ID: <274080.patch.2ac26181702f@nixpkgs.nixlore.dev>
+In-Reply-To: <274080@nixpkgs.nixlore.dev>
+References: <274080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274080/commits/2ac26181702fee23e6c8e87a55b44da2098f5091
 X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`gnomeExtensions.fly-pie` was disabled due to #118612 as it contained unicode filenames. #118612 has since been fixed by #176253, meaning we can re-enable the extension.
-
-It also turns out that Fly-Pie renamed the offending files a while back anyway: https://github.com/Schneegans/Fly-Pie/commit/66e43312496f50a3279ff812cf70d8d078db8369
-
-Fixes #273655.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome/extensions/extensionRenames.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274080
-base-commit: a1f9853678c933c55b7d3ef874371bd6a84e5ebe
+diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
+index ebd2cc93f2a2..3339126dc4dc 100644
+--- a/pkgs/desktops/gnome/extensions/extensionRenames.nix
++++ b/pkgs/desktops/gnome/extensions/extensionRenames.nix
+@@ -110,9 +110,6 @@
+   "azan@faissal.bensefia.id" = "azan-islamic-prayer-times";
+   "azan@hatem.masmoudi.org" = null;
+ 
+-  # That extension is broken because of https://github.com/NixOS/nixpkgs/issues/118612
+-  "flypie@schneegans.github.com" = null;
+-
+   # ############################################################################
+   # Overrides for extensions that were manually packaged in the past but are gradually
+   # being replaced by automatic packaging where possible.

@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flake: allow specifying the lib argument to nixosSystem
-Date: Wed, 13 Dec 2023 16:37:50 +0000
-Message-ID: <273942.rc1425613907@nixpkgs.nixlore.dev>
-In-Reply-To: <273942.rc1425601398@nixpkgs.nixlore.dev>
-References: <273942@nixpkgs.nixlore.dev> <273942.rc1425601398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbig2dec: Fix cross-compilation
+Date: Wed, 13 Dec 2023 16:38:38 +0000
+Message-ID: <274011.c1854290510@nixpkgs.nixlore.dev>
+In-Reply-To: <274011@nixpkgs.nixlore.dev>
+References: <274011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273942#discussion_r1425613907
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274011#issuecomment-1854290510
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/flake.nix b/flake.nix
-> @@ -21,12 +21,13 @@
-> [...]
-> +            {
-> +              lib = final;
->                # Allow system to be set modularly in nixpkgs.system.
->                # We set it to null, to remove the "legacy" entrypoint's
->                # non-hermetic default.
->                system = null;
-> -            }
-> +            } // args
+@Mindavi I reopened it clean.
 
-Ah right! I confused `self` with `final`
+Have no idea why change base branch cause massive pinging by bot. I made clean branch from staging and cherry-picked to avoid accidents

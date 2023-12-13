@@ -1,15 +1,15 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxd: 5.19 -> 5.20
-Date: Wed, 13 Dec 2023 09:44:01 +0000
-Message-ID: <273782.c1853581494@nixpkgs.nixlore.dev>
-In-Reply-To: <273782@nixpkgs.nixlore.dev>
-References: <273782@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.11]_ocaml-ng.ocamlPackages?= =?utf-8?q?=5F5=5F1.ocaml:_5.1.0_=E2=86=92_5.1.1?=
+Date: Wed, 13 Dec 2023 09:46:26 +0000
+Message-ID: <273931.c1853585384@nixpkgs.nixlore.dev>
+In-Reply-To: <273931@nixpkgs.nixlore.dev>
+References: <273931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273782#issuecomment-1853581494
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273931#issuecomment-1853585384
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The "relicense" to AGPL3 is not 100% accurate. Canonical employee contributions have been relicensed and future contributions will be under AGPL3 but the *current code base* includes Apache-2 licensed community contributions (lots of them). That makes the current release some unclear dual license situation with a mix of APL2 and AGPL3. Canonical has not properly called out this situation either at the project level nor in the relevant source files.
+@GrahamcOfBorg build ocaml-ng.ocamlPackages_5_1.telegraml

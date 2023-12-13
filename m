@@ -1,19 +1,21 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dnf-plugins-core: init at 4.4.3
-Date: Wed, 13 Dec 2023 22:35:31 +0000
-Message-ID: <272997.c1854804139@nixpkgs.nixlore.dev>
-In-Reply-To: <272997@nixpkgs.nixlore.dev>
-References: <272997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nullmailer: be flexible about time related types
+Date: Wed, 13 Dec 2023 22:39:13 +0000
+Message-ID: <272910.r1780606567@nixpkgs.nixlore.dev>
+In-Reply-To: <272910@nixpkgs.nixlore.dev>
+References: <272910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272997#issuecomment-1854804139
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272910#pullrequestreview-1780606567
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your review.
+Approved.
 
-> Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.
+I don't use the changed options in my configs, but the change looks reasonable.
 
-I'm sorry, I don't get what's wrong with the name of my commit, could you please give me a hint?
+After adding these options to my config, nullmailer works as expected and I didn't observe any problem.
+
+Reviewed-by: wentasah <wentasah@users.noreply.github.com>

@@ -1,41 +1,163 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] vips: 8.14.3 -> 8.14.4
-Date: Wed, 13 Dec 2023 19:30:35 +0000
-Message-ID: <274041.patch.2147f47fee14@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] changelog-d: init
+Date: Wed, 13 Dec 2023 19:30:36 +0000
+Message-ID: <274041.patch.9a1fc97de4b2@nixpkgs.nixlore.dev>
 In-Reply-To: <274041@nixpkgs.nixlore.dev>
 References: <274041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/2147f47fee147a8ef9d2472548b6ff06ba42c49d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/9a1fc97de4b20e6506b8b289bb33d7bb13f7af57
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c033c47cb3b51c700993bfa9e7e1e368eb0e7cac)
----
- pkgs/tools/graphics/vips/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Move the overrides to top-level (pkgs/by-name).
 
-diff --git a/pkgs/tools/graphics/vips/default.nix b/pkgs/tools/graphics/vips/default.nix
-index 0d9290acd14d..85f9e4c3d9e7 100644
---- a/pkgs/tools/graphics/vips/default.nix
-+++ b/pkgs/tools/graphics/vips/default.nix
-@@ -39,7 +39,7 @@
+(cherry picked from commit 2e1a0993183796f2beb47d413da25742c865a4b7)
+---
+ pkgs/by-name/ch/changelog-d/package.nix       | 62 +++++++++++++++++++
+ .../haskell-modules/non-hackage-packages.nix  |  2 +-
+ .../misc/haskell/changelog-d/default.nix      | 51 ---------------
+ 3 files changed, 63 insertions(+), 52 deletions(-)
+ create mode 100644 pkgs/by-name/ch/changelog-d/package.nix
+ delete mode 100644 pkgs/development/misc/haskell/changelog-d/default.nix
+
+diff --git a/pkgs/by-name/ch/changelog-d/package.nix b/pkgs/by-name/ch/changelog-d/package.nix
+new file mode 100644
+index 000000000000..770673714475
+--- /dev/null
++++ b/pkgs/by-name/ch/changelog-d/package.nix
+@@ -0,0 +1,62 @@
++{
++  cabal2nix,
++  lib,
++  haskell,
++  haskellPackages,
++  runCommand,
++  writeShellApplication,
++}:
++
++let
++  hsPkg = haskellPackages.changelog-d;
++
++  haskellModifications = x: x;
++
++  mkDerivationOverrides = finalAttrs: oldAttrs: {
++
++    version = oldAttrs.version + "-git-${lib.strings.substring 0 7 oldAttrs.src.rev}";
++
++    passthru.updateScript = lib.getExe (writeShellApplication {
++      name = "update-changelog-d";
++      runtimeInputs = [
++        cabal2nix
++      ];
++      text = ''
++        cd pkgs/development/misc/haskell/changelog-d
++        cabal2nix https://codeberg.org/fgaz/changelog-d >changelog-d.nix
++      '';
++    });
++    passthru.tests = {
++      basic = runCommand "changelog-d-basic-test" {
++          nativeBuildInputs = [ finalAttrs.finalPackage ];
++        } ''
++          mkdir changelogs
++          cat > changelogs/config <<EOF
++          organization: NixOS
++          repository: boondoggle
++          EOF
++          cat > changelogs/a <<EOF
++          synopsis: Support numbers with incrementing base-10 digits
++          issues: #1234
++          description: {
++          This didn't work before.
++          }
++          EOF
++          changelog-d changelogs >$out
++          cat -n $out
++          echo Checking the generated output
++          set -x
++          grep -F 'Support numbers with incrementing base-10 digits' $out >/dev/null
++          grep -F 'https://github.com/NixOS/boondoggle/issues/1234' $out >/dev/null
++          set +x
++        '';
++    };
++
++    meta = oldAttrs.meta // {
++      homepage = "https://codeberg.org/fgaz/changelog-d";
++      maintainers = [ lib.maintainers.roberth ];
++    };
++
++  };
++in
++  (haskellModifications hsPkg).overrideAttrs mkDerivationOverrides
+diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
+index f5831ed3c7ab..135c16516469 100644
+--- a/pkgs/development/haskell-modules/non-hackage-packages.nix
++++ b/pkgs/development/haskell-modules/non-hackage-packages.nix
+@@ -7,7 +7,7 @@
+ # files.
+ self: super: {
  
- stdenv.mkDerivation rec {
-   pname = "vips";
--  version = "8.14.3";
-+  version = "8.14.4";
+-  changelog-d = self.callPackage ../misc/haskell/changelog-d {};
++  changelog-d = self.callPackage ../misc/haskell/changelog-d/changelog-d.nix {};
  
-   outputs = [ "bin" "out" "man" "dev" ] ++ lib.optionals (!stdenv.isDarwin) [ "devdoc" ];
+   dconf2nix = self.callPackage ../tools/haskell/dconf2nix/dconf2nix.nix { };
  
-@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
-     owner = "libvips";
-     repo = "libvips";
-     rev = "v${version}";
--    hash = "sha256-2BE/cDQU/FP0Lo9/gZiG1IAskTbnhBtzbcL2dRziHmU=";
-+    hash = "sha256-y2Tyi8rxal3s3jLURRGPuCAUuHITRPl1+zJZDp557+I=";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     postFetch = ''
+diff --git a/pkgs/development/misc/haskell/changelog-d/default.nix b/pkgs/development/misc/haskell/changelog-d/default.nix
+deleted file mode 100644
+index e4ba565808cf..000000000000
+--- a/pkgs/development/misc/haskell/changelog-d/default.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{ callPackage
+-, lib
+-, pkgs
+-}:
+-
+-(callPackage ./changelog-d.nix { }).overrideAttrs (finalAttrs: oldAttrs: {
+-
+-  version = oldAttrs.version + "-git-${lib.strings.substring 0 7 oldAttrs.src.rev}";
+-
+-  passthru.updateScript = lib.getExe (pkgs.writeShellApplication {
+-    name = "update-changelog-d";
+-    runtimeInputs = [
+-      pkgs.cabal2nix
+-    ];
+-    text = ''
+-      cd pkgs/development/misc/haskell/changelog-d
+-      cabal2nix https://codeberg.org/fgaz/changelog-d >changelog-d.nix
+-    '';
+-  });
+-  passthru.tests = {
+-    basic = pkgs.runCommand "changelog-d-basic-test" {
+-        nativeBuildInputs = [ finalAttrs.finalPackage ];
+-      } ''
+-        mkdir changelogs
+-        cat > changelogs/config <<EOF
+-        organization: NixOS
+-        repository: boondoggle
+-        EOF
+-        cat > changelogs/a <<EOF
+-        synopsis: Support numbers with incrementing base-10 digits
+-        issues: #1234
+-        description: {
+-        This didn't work before.
+-        }
+-        EOF
+-        changelog-d changelogs >$out
+-        cat -n $out
+-        echo Checking the generated output
+-        set -x
+-        grep -F 'Support numbers with incrementing base-10 digits' $out >/dev/null
+-        grep -F 'https://github.com/NixOS/boondoggle/issues/1234' $out >/dev/null
+-        set +x
+-      '';
+-  };
+-
+-  meta = oldAttrs.meta // {
+-    homepage = "https://codeberg.org/fgaz/changelog-d";
+-    maintainers = [ lib.maintainers.roberth ];
+-  };
+-
+-})

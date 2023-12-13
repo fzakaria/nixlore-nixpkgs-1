@@ -1,16 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unify pkg.override and drv.overrideAttrs
-Date: Tue, 12 Dec 2023 19:53:17 +0000
-Message-ID: <295039.c1988794210@nixpkgs.nixlore.dev>
-In-Reply-To: <295039@nixpkgs.nixlore.dev>
-References: <295039@nixpkgs.nixlore.dev>
+Subject: Re: package.nix / recipes
+Date: Wed, 13 Dec 2023 04:09:46 +0000
+Message-ID: <295027.c1988790457@nixpkgs.nixlore.dev>
+In-Reply-To: <295027@nixpkgs.nixlore.dev>
+References: <295027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295039#issuecomment-1988794210
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295027#issuecomment-1988790457
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dream2nix has a `deps` pattern that achieves this unification without loss.
-In https://github.com/NixOS/nixpkgs/issues/273815 I propose to use that idea as well.
+> Expose the original function directly. 
+
+https://github.com/NixOS/nixpkgs/pull/267792

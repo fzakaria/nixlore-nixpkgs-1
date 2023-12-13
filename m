@@ -1,41 +1,36 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts.chapterskip: Add missing metadata
-Date: Wed, 13 Dec 2023 00:59:18 +0000
-Message-ID: <273862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.chapterskip: Add missing metadata
+Date: Wed, 13 Dec 2023 00:59:19 +0000
+Message-ID: <273862.patch.86e2b649ab4f@nixpkgs.nixlore.dev>
+In-Reply-To: <273862@nixpkgs.nixlore.dev>
+References: <273862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273862/commits/86e2b649ab4f7394faf934d030173f6d0119776c
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- `mpvScripts.chapterskip`: add missing metadata
-  - `description` & `longDescription`
-  - `license` (oops~)
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested compilation of all affected packages.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-- [x] Request backport, as the license metadata is missing in nixpkgs 23.11
-
-
 ---
+ pkgs/applications/video/mpv/scripts/chapterskip.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273862
-base-commit: 14c5d38b5326311cb5f6e11a2740d27bea6d83bf
+diff --git a/pkgs/applications/video/mpv/scripts/chapterskip.nix b/pkgs/applications/video/mpv/scripts/chapterskip.nix
+index bffc27bd1eac..20de5d88fd33 100644
+--- a/pkgs/applications/video/mpv/scripts/chapterskip.nix
++++ b/pkgs/applications/video/mpv/scripts/chapterskip.nix
+@@ -14,7 +14,13 @@ buildLua {
+   };
+ 
+   meta = {
++    description = "Automatically skips chapters based on title";
++    longDescription = ''
++    MPV script that skips chapters based on their title, categorized using regexes.
++    The set of skipped categories can be configured globally, or by an auto-profile.
++    '';
+     homepage = "https://github.com/po5/chapterskip";
++    license = lib.licenses.unfree;  # https://github.com/po5/chapterskip/issues/10
+     maintainers = with lib.maintainers; [ nicoo ];
+   };
+ }

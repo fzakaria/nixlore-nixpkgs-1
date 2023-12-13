@@ -1,15 +1,37 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bomber-go: 0.4.5 -> 0.4.7
-Date: Wed, 13 Dec 2023 14:42:17 +0000
-Message-ID: <273922.merged.1702478537@nixpkgs.nixlore.dev>
-In-Reply-To: <273922@nixpkgs.nixlore.dev>
-References: <273922@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_juce_7.0.7_=E2=86=92_7.0.9?=
+Date: Wed, 13 Dec 2023 14:42:56 +0000
+Message-ID: <273988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273922
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273988
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74edc08665c660e18f66e7629dadafd54693c253.
+- Package name: juce
+- Latest released version: 7.0.9
+- Current version on the unstable channel: 7.0.7
+- Current version on the stable/release channel: 7.0.7
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@kashw2
+
+https://github.com/juce-framework/JUCE/releases/tag/7.0.9
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/273988

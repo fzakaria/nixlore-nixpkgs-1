@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [Backport release-23.11] cuda-modules
-Date: Wed, 13 Dec 2023 15:53:02 +0000
-Message-ID: <272784.c1854190209@nixpkgs.nixlore.dev>
-In-Reply-To: <272784@nixpkgs.nixlore.dev>
-References: <272784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iroh: 0.5.1 -> 0.11.0
+Date: Wed, 13 Dec 2023 17:16:47 +0000
+Message-ID: <272988.c1854397219@nixpkgs.nixlore.dev>
+In-Reply-To: <272988@nixpkgs.nixlore.dev>
+References: <272988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272784#issuecomment-1854190209
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272988#issuecomment-1854397219
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mentioned this in the matrix chat, but I'll reiterate here: I don't see a particular rush for backporting these changes to 23.11, unless there's a specific user/customer interested in the new functionality (meaning mostly jetsons) but otherwise limited to using the release branches. I haven't any objections either
+@ofborg build iroh

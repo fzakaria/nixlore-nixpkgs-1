@@ -1,49 +1,31 @@
-From: "yvt" <yvt@users.noreply.github.com>
+From: "yvt" <i@yvt.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iptsd: build iptsd-calibrate
-Date: Wed, 13 Dec 2023 16:51:02 +0000
-Message-ID: <274016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iptsd: build iptsd-calibrate
+Date: Wed, 13 Dec 2023 16:51:03 +0000
+Message-ID: <274016.patch.d0f6538ca067@nixpkgs.nixlore.dev>
+In-Reply-To: <274016@nixpkgs.nixlore.dev>
+References: <274016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274016/commits/d0f6538ca067d51b84dccc6d1c2c7b2ee3d6898a
 X-GitHub-Login: yvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Enables the building of `iptsd-calibrate` tool, which can be used to manually [calibrate](https://github.com/linux-surface/iptsd/wiki/Calibrating-iptsd) the touch detection parameters of `iptsd`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/iptsd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274016
-base-commit: 09beff8fb50904996000b8c77b4a756fd01ce162
+diff --git a/pkgs/applications/misc/iptsd/default.nix b/pkgs/applications/misc/iptsd/default.nix
+index d1b873eae8cd..2ee445336e3b 100644
+--- a/pkgs/applications/misc/iptsd/default.nix
++++ b/pkgs/applications/misc/iptsd/default.nix
+@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
+   mesonFlags = [
+     "-Dservice_manager=systemd"
+     "-Dsample_config=false"
+-    "-Ddebug_tools="
++    "-Ddebug_tools=calibrate"
+     "-Db_lto=false"  # plugin needed to handle lto object -> undefined reference to ...
+   ];
+ 

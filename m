@@ -1,19 +1,21 @@
-From: "n-hass" <n-hass@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Boot broken on Raspberry Pi CM4 when using linux_rpi4 kernel package
-Date: Wed, 13 Dec 2023 01:17:54 +0000
-Message-ID: <270343.c1853113443@nixpkgs.nixlore.dev>
-In-Reply-To: <270343@nixpkgs.nixlore.dev>
-References: <270343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: filter more options when listening has quic
+Date: Wed, 13 Dec 2023 11:41:31 +0000
+Message-ID: <270270.c1853761556@nixpkgs.nixlore.dev>
+In-Reply-To: <270270@nixpkgs.nixlore.dev>
+References: <270270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270343#issuecomment-1853113443
-X-GitHub-Login: n-hass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270270#issuecomment-1853761556
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please see my edits in the bug description.
-
-The root cause is actually loading the `bcm2711-rpi-cm4.dtb`, not the patched kernel… mainline does not load this dtb, linux_rpi4 does, hence the issue is reproduced only with linux_rpi4. Removing the dtb does not fix the issue. loading the dtb in mainline reproduces the issue.
-
-Could I please have some input on this problem?
+Reproduced error with parameters `fastopen=1024` `deferred`:
+```
+  [alert] 2360#2360: setsockopt(TCP_FASTOPEN, 1024) 192.168.252.221:443 failed, ignored (92: Protocol not available)
+  [alert] 2360#2360: setsockopt(TCP_DEFER_ACCEPT, 1) for 192.168.252.221:443 failed, ignored (92: Protocol not available)
+```
+Here can immediately see that they are used only in the TCP protocol.
+An error in nginx using the `backlog=1024` parameter could not be reproduced. Maybe this works with QUIC?

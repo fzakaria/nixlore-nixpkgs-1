@@ -1,49 +1,64 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libheif: 1.15.2 -> 1.17.6, python3Packages.pillow-heif: 0.14.0 -> 0.15.0
-Date: Wed, 13 Dec 2023 15:53:59 +0000
-Message-ID: <274003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libheif: 1.15.2 -> 1.17.6
+Date: Wed, 13 Dec 2023 15:54:00 +0000
+Message-ID: <274003.patch.62b6a96351f4@nixpkgs.nixlore.dev>
+In-Reply-To: <274003@nixpkgs.nixlore.dev>
+References: <274003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274003/commits/62b6a96351f40cf5276248df337246d320b58e57
 X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes #254708 and updates `pillow-heif` as well to make sure tests don't fail.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libheif/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274003
-base-commit: e25a9aa66c9dd8ada2bce39d4aedce9d124e0b9d
+diff --git a/pkgs/development/libraries/libheif/default.nix b/pkgs/development/libraries/libheif/default.nix
+index d14df84d3483..a44c81047130 100644
+--- a/pkgs/development/libraries/libheif/default.nix
++++ b/pkgs/development/libraries/libheif/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, autoreconfHook
++, cmake
+ , pkg-config
+ , dav1d
+ , rav1e
+@@ -22,7 +22,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libheif";
+-  version = "1.15.2";
++  version = "1.17.6";
+ 
+   outputs = [ "bin" "out" "dev" "man" ];
+ 
+@@ -30,12 +30,12 @@ stdenv.mkDerivation rec {
+     owner = "strukturag";
+     repo = "libheif";
+     rev = "v${version}";
+-    sha256 = "sha256-VbMBZ17leGezng2FYKgiSq04Se0PT0a3WqjM6xZ3zS4=";
++    sha256 = "sha256-pp+PjV/pfExLqzFE61mxliOtVAYOePh1+i1pwZxDLAM=";
+   };
+ 
+   nativeBuildInputs = [
+-    autoreconfHook
+     pkg-config
++    cmake
+   ];
+ 
+   buildInputs = [
+@@ -49,8 +49,6 @@ stdenv.mkDerivation rec {
+     gdk-pixbuf
+   ];
+ 
+-  enableParallelBuilding = true;
+-
+   # Fix installation path for gdk-pixbuf module
+   PKG_CONFIG_GDK_PIXBUF_2_0_GDK_PIXBUF_MODULEDIR = "${placeholder "out"}/${gdk-pixbuf.moduleDir}";
+ 

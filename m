@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyqt5_sip: 12.11.0 -> 12.13.0
-Date: Wed, 13 Dec 2023 07:38:21 +0000
-Message-ID: <273914.c1853407203@nixpkgs.nixlore.dev>
-In-Reply-To: <273914@nixpkgs.nixlore.dev>
-References: <273914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ark-pixel-font: 2023.08.15 -> 2023.11.26
+Date: Wed, 13 Dec 2023 07:40:45 +0000
+Message-ID: <273894.merged.1702453245@nixpkgs.nixlore.dev>
+In-Reply-To: <273894@nixpkgs.nixlore.dev>
+References: <273894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273914#issuecomment-1853407203
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273894
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR  should be re-target at the staging branch because it causes a mass rebuild
+Merged into master as fd050c26a92b43c3e9c6881dfb7674951c9ba209.

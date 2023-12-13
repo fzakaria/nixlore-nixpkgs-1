@@ -1,12 +1,12 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] chromium: 119.0.6045.123 -> 119.0.6045.159
-Date: Wed, 13 Dec 2023 19:29:53 +0000
-Message-ID: <274041.patch.916b68e847fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] ungoogled-chromium: 119.0.6045.123-1 -> 119.0.6045.159-1
+Date: Wed, 13 Dec 2023 19:29:54 +0000
+Message-ID: <274041.patch.86b6a026c606@nixpkgs.nixlore.dev>
 In-Reply-To: <274041@nixpkgs.nixlore.dev>
 References: <274041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/916b68e847fe901955768e4a3bdbbc5ca34a8e80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/86b6a026c6062a647f5dfd9266520d9ac04e15e2
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,17 +19,23 @@ This update includes 4 security fixes.
 CVEs:
 CVE-2023-5997 CVE-2023-6112
 
-(cherry picked from commit be18e0d37a7e1d4bd51ae33ba8481b72f65f897c)
+(cherry picked from commit b105acfc31c89a3d54bef8b749dd7bf9fcef5bee)
 ---
- .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 5504bf381882..ef91323f61c9 100644
+index ef91323f61c9..87f15e49daf0 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -41,9 +41,9 @@
+@@ -54,12 +54,12 @@
          version = "2023-09-12";
+       };
+       ungoogled-patches = {
+-        rev = "119.0.6045.123-1";
+-        sha256 = "0ca2kdr8cni2lyiq051vlzslcpnxgjfw45mn3qknzf4amlrxyip0";
++        rev = "119.0.6045.159-1";
++        sha256 = "1ixhch6zasw5hfn675xgxgb1dwv07a14j90pgpqgfsmngihjn1cj";
        };
      };
 -    sha256 = "042apqqiaflfhnan4l5j1d50gv9kpz80pyhgm6yawrqq0fih87si";
@@ -39,5 +45,4 @@ index 5504bf381882..ef91323f61c9 100644
 +    sha256bin64 = "1zllank3wl6d6csdqczbilgag5xziirb8lv3a7xr1717zdnbn2f4";
 +    version = "119.0.6045.159";
    };
-   ungoogled-chromium = {
-     deps = {
+ }

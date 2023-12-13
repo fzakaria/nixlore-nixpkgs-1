@@ -1,49 +1,49 @@
-From: "Morgan Jones" <me@numin.it>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nebula: fix possibly flaky tests
-Date: Wed, 13 Dec 2023 03:05:16 +0000
-Message-ID: <273877.patch.229d6571982a@nixpkgs.nixlore.dev>
-In-Reply-To: <273877@nixpkgs.nixlore.dev>
-References: <273877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nebula: wait for start notification to prevent startup race
+Date: Wed, 13 Dec 2023 03:05:17 +0000
+Message-ID: <273878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273877/commits/229d6571982a37f11413ebb7488a5a2ac337f07c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273878
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ce5124df923d09ca9db71768b831f17cf065b1a2)
----
- nixos/tests/nebula.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## Description of changes
 
-diff --git a/nixos/tests/nebula.nix b/nixos/tests/nebula.nix
-index 89b91d89fcb3..1bece2200f23 100644
---- a/nixos/tests/nebula.nix
-+++ b/nixos/tests/nebula.nix
-@@ -144,6 +144,7 @@ in
- 
-     restartAndCheckNebula = name: ip: ''
-       ${name}.systemctl("restart nebula@smoke.service")
-+      ${name}.wait_for_unit("nebula@smoke.service")
-       ${name}.succeed("ping -c5 ${ip}")
-     '';
- 
-@@ -179,6 +180,8 @@ in
-       ${nodeB}.succeed("iptables -I INPUT -s " + node_a + " -j DROP")
-       ${nodeA}.systemctl("restart nebula@smoke.service")
-       ${nodeB}.systemctl("restart nebula@smoke.service")
-+      ${nodeA}.wait_for_unit("nebula@smoke.service")
-+      ${nodeB}.wait_for_unit("nebula@smoke.service")
-     '';
-     allowTrafficBetween = nodeA: nodeB: ''
-       node_a = ${getPublicIp nodeA}
-@@ -187,6 +190,8 @@ in
-       ${nodeB}.succeed("iptables -D INPUT -s " + node_a + " -j DROP")
-       ${nodeA}.systemctl("restart nebula@smoke.service")
-       ${nodeB}.systemctl("restart nebula@smoke.service")
-+      ${nodeA}.wait_for_unit("nebula@smoke.service")
-+      ${nodeB}.wait_for_unit("nebula@smoke.service")
-     '';
-   in ''
-     # Create the certificate and sign the lighthouse's keys.
+Support https://github.com/slackhq/nebula/pull/929. Marks the service as started when the tunnel is up.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273878
+base-commit: 987845b73e265113c1368efe4a5825fc7eed61bb

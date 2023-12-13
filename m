@@ -1,39 +1,27 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinyproxy: add meta.mainProgram
-Date: Wed, 13 Dec 2023 10:58:46 +0000
-Message-ID: <273952.patch.7a0fffdfe958@nixpkgs.nixlore.dev>
-In-Reply-To: <273952@nixpkgs.nixlore.dev>
-References: <273952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.chapterskip: Add missing metadata
+Date: Wed, 13 Dec 2023 10:59:08 +0000
+Message-ID: <273862.rc1425190293@nixpkgs.nixlore.dev>
+In-Reply-To: <273862.rc1424777047@nixpkgs.nixlore.dev>
+References: <273862@nixpkgs.nixlore.dev> <273862.rc1424777047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273952/commits/7a0fffdfe9589ff60c5b3dfed154a7ae552ada70
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273862#discussion_r1425190293
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the following warning when using services.tinyproxy:
+> diff --git a/pkgs/applications/video/mpv/scripts/chapterskip.nix b/pkgs/applications/video/mpv/scripts/chapterskip.nix
+> @@ -14,7 +14,13 @@ buildLua {
+> [...]
+>    meta = {
+> +    description = "Automatically skips chapters based on title";
+> +    longDescription = ''
+> +    MPV script that skips chapters based on their title, categorized using regexes.
+> +    The set of skipped categories can be configured globally, or by an auto-profile.
+> +    '';
+>      homepage = "https://github.com/po5/chapterskip";
+> +    license = lib.licenses.unfree;  # po5/chapterskip#10
 
-trace: warning: getExe: Package "tinyproxy-1.11.1" does not have the
-meta.mainProgram attribute. We'll assume that the main program has the same
-name for now, but this behavior is deprecated, because it leads to surprising
-errors when the assumption does not hold. If the package has a main program,
-please set `meta.mainProgram` in its definition to make this warning go away.
-Otherwise, if the package does not have a main program, or if you don't control
-its definition, use getExe' to specify the name to the program, such as
-lib.getExe' foo "bar".
----
- pkgs/tools/networking/tinyproxy/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/networking/tinyproxy/default.nix b/pkgs/tools/networking/tinyproxy/default.nix
-index 8778b90b2b02..855c559448a2 100644
---- a/pkgs/tools/networking/tinyproxy/default.nix
-+++ b/pkgs/tools/networking/tinyproxy/default.nix
-@@ -39,5 +39,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Only;
-     platforms = platforms.all;
-     maintainers = [ maintainers.carlosdagos ];
-+    mainProgram = "tinyproxy";
-   };
- }
+Done!  Though I thought it was a common-enough shortening that IDEs usually interpret those as links (both Spacemacs and VS Code do, for instance)

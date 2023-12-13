@@ -1,13 +1,13 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.packagesFromDirectoryRecursive: init
-Date: Tue, 12 Dec 2023 18:25:05 +0000
-Message-ID: <270537.rc1424416768@nixpkgs.nixlore.dev>
+Date: Wed, 13 Dec 2023 00:15:23 +0000
+Message-ID: <270537.rc1424705055@nixpkgs.nixlore.dev>
 In-Reply-To: <270537.rc1421847207@nixpkgs.nixlore.dev>
 References: <270537@nixpkgs.nixlore.dev> <270537.rc1421847207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#discussion_r1424416768
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#discussion_r1424705055
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,15 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      #   (Path | AttrSet -> a) -> AttrSet -> a
 > +      callPackage
 
-But also I could see adding another argument to provide overrides, maybe bundling this up with `lib.makeScope`:
-
-```nix
-packagesFromDirectoryRecursive {
-  overrides = self: {
-    packageName = {
-      useX11 = false;
-      python = self.python2;
-    };
-  };
-}
-```
+Yes, an ergonomic variant of makeScope is good. I'll try to elaborate later.

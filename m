@@ -1,64 +1,56 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "Sophie Tauchert" <sophie@999eagle.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libheif: 1.15.2 -> 1.17.6
-Date: Wed, 13 Dec 2023 15:54:00 +0000
-Message-ID: <274003.patch.62b6a96351f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pillow-heif: 0.14.0 -> 0.15.0
+Date: Wed, 13 Dec 2023 15:54:01 +0000
+Message-ID: <274003.patch.902d2dc5d78d@nixpkgs.nixlore.dev>
 In-Reply-To: <274003@nixpkgs.nixlore.dev>
 References: <274003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274003/commits/62b6a96351f40cf5276248df337246d320b58e57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274003/commits/902d2dc5d78d01ed322737d4dd2fd0d7d38d15b2
 X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libheif/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/pillow-heif/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libheif/default.nix b/pkgs/development/libraries/libheif/default.nix
-index d14df84d3483..a44c81047130 100644
---- a/pkgs/development/libraries/libheif/default.nix
-+++ b/pkgs/development/libraries/libheif/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, autoreconfHook
-+, cmake
+diff --git a/pkgs/development/python-modules/pillow-heif/default.nix b/pkgs/development/python-modules/pillow-heif/default.nix
+index 2496bd1b3609..51c377eb771a 100644
+--- a/pkgs/development/python-modules/pillow-heif/default.nix
++++ b/pkgs/development/python-modules/pillow-heif/default.nix
+@@ -7,6 +7,7 @@
+ , cmake
+ , nasm
  , pkg-config
- , dav1d
- , rav1e
-@@ -22,7 +22,7 @@
++, setuptools
  
- stdenv.mkDerivation rec {
-   pname = "libheif";
--  version = "1.15.2";
-+  version = "1.17.6";
+ # native dependencies
+ , libheif
+@@ -26,14 +27,14 @@
  
-   outputs = [ "bin" "out" "dev" "man" ];
+ buildPythonPackage rec {
+   pname = "pillow-heif";
+-  version = "0.14.0";
+-  format = "setuptools";
++  version = "0.15.0";
++  pyproject = true;
  
-@@ -30,12 +30,12 @@ stdenv.mkDerivation rec {
-     owner = "strukturag";
-     repo = "libheif";
-     rev = "v${version}";
--    sha256 = "sha256-VbMBZ17leGezng2FYKgiSq04Se0PT0a3WqjM6xZ3zS4=";
-+    sha256 = "sha256-pp+PjV/pfExLqzFE61mxliOtVAYOePh1+i1pwZxDLAM=";
+   src = fetchFromGitHub {
+     owner = "bigcat88";
+     repo = "pillow_heif";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-HFcywrH687CBGTbZQ2rQrr/AdJ2+pFoI+NvYhUCanic=";
++    hash = "sha256-zSPbOb7+U45Vmad6IwNtkunLXdT3ledKAE4QWlSeP0g=";
    };
  
-   nativeBuildInputs = [
--    autoreconfHook
+   postPatch = ''
+@@ -44,6 +45,7 @@ buildPythonPackage rec {
+     cmake
+     nasm
      pkg-config
-+    cmake
++    setuptools
    ];
  
-   buildInputs = [
-@@ -49,8 +49,6 @@ stdenv.mkDerivation rec {
-     gdk-pixbuf
-   ];
- 
--  enableParallelBuilding = true;
--
-   # Fix installation path for gdk-pixbuf module
-   PKG_CONFIG_GDK_PIXBUF_2_0_GDK_PIXBUF_MODULEDIR = "${placeholder "out"}/${gdk-pixbuf.moduleDir}";
- 
+   dontUseCmakeConfigure = true;

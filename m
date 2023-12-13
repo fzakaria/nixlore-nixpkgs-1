@@ -1,17 +1,26 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jsonschema: 4.19.0 -> 4.20.0; python3Packages.regress: init at 0.4.5; check-jsonschema: 0.25.0 -> 0.27.3
-Date: Wed, 13 Dec 2023 00:20:18 +0000
-Message-ID: <273831.c1853068340@nixpkgs.nixlore.dev>
-In-Reply-To: <273831@nixpkgs.nixlore.dev>
-References: <273831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ns-3: remove unused input, add a comment on dependency for root
+Date: Wed, 13 Dec 2023 00:21:24 +0000
+Message-ID: <273842.rc1424708094@nixpkgs.nixlore.dev>
+In-Reply-To: <273842.rc1424695699@nixpkgs.nixlore.dev>
+References: <273842@nixpkgs.nixlore.dev> <273842.rc1424695699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273831#issuecomment-1853068340
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273842#discussion_r1424708094
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The version bump for jsonschema is already on `python-updates`. Feel free to rebase onto that.
+> diff --git a/pkgs/development/libraries/science/networking/ns-3/default.nix b/pkgs/development/libraries/science/networking/ns-3/default.nix
+> @@ -79,7 +78,7 @@ stdenv.mkDerivation rec {
+>      sqlite.dev
+>      gsl
+>      boost
+> -    root
+> +    root # provides cppyy
 
-Done, thanks!
+this
+https://github.com/wlav/cppyy
+or
+https://github.com/root-project/root/tree/master/bindings/pyroot/cppyy/cppyy

@@ -1,15 +1,78 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] Merge staging-next-23.05 into staging-23.05
-Date: Wed, 13 Dec 2023 09:04:19 +0000
-Message-ID: <273936.patch.f6a75627678e@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] http-parser: Build on windows
+Date: Wed, 13 Dec 2023 09:04:20 +0000
+Message-ID: <273936.patch.cf9858d08afc@nixpkgs.nixlore.dev>
 In-Reply-To: <273936@nixpkgs.nixlore.dev>
 References: <273936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273936/commits/f6a75627678e9eee08aff2f8a80d01ff47deb631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273936/commits/cf9858d08afc1ad72ad56c8127174b7a5be680df
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f6a75627678e9eee08aff2f8a80d01ff47deb631 is a merge and has no patch of its own.]
+It actually does without modification, but what it installs isn't quite
+right. This fixes that.
+
+Specifying `uname` is in general more robust for cross, and specifying
+those other variables always (when we just need to for Windows) helps
+keep cross/native more similar for maintainability's sake.
+
+The package is no longer maintained, so there isn't really anything to
+upstream here.
+
+(cherry picked from commit 966e7af193c8c5c0c3df1a9e0b0deab8b7bc0585)
+---
+ .../libraries/http-parser/default.nix         | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/http-parser/default.nix b/pkgs/development/libraries/http-parser/default.nix
+index dd1ea3559d7a..ba5c56d9615c 100644
+--- a/pkgs/development/libraries/http-parser/default.nix
++++ b/pkgs/development/libraries/http-parser/default.nix
+@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   env.NIX_CFLAGS_COMPILE = "-Wno-error";
++
+   patches = [
+     ./build-shared.patch
+   ] ++ lib.optionals stdenv.isAarch32 [
+@@ -21,16 +22,34 @@ stdenv.mkDerivation rec {
+       sha256 = "sha256-rZZMJeow3V1fTnjadRaRa+xTq3pdhZn/eJ4xjxEDoU4=";
+     })
+   ];
+-  makeFlags = [ "DESTDIR=" "PREFIX=$(out)" ];
++
++  makeFlags = [
++    "DESTDIR="
++    "PREFIX=$(out)"
++    "SOEXT=${lib.strings.removePrefix "." stdenv.hostPlatform.extensions.sharedLibrary}"
++    "BINEXT=${stdenv.hostPlatform.extensions.executable}"
++    "Platform=${lib.toLower stdenv.hostPlatform.uname.system}"
++  ] ++ lib.optionals stdenv.hostPlatform.isWindows [
++    "SONAME=$(SOLIBNAME).$(SOMAJOR).$(SOMINOR).$(SOEXT)"
++    "LIBNAME=$(SOLIBNAME).$(SOMAJOR).$(SOMINOR).$(SOREV).$(SOEXT)"
++    "LDFLAGS=-Wl,--out-implib=$(LIBNAME).a"
++  ];
++
+   buildFlags = [ "library" ];
++
+   doCheck = true;
+   checkTarget = "test";
+ 
++  postInstall = lib.optionalString stdenv.hostPlatform.isWindows ''
++    install -D *.dll.a $out/lib
++    ln -sf libhttp_parser.${version}.dll.a $out/lib/libhttp_parser.dll.a
++  '';
++
+   meta = with lib; {
+     description = "An HTTP message parser written in C";
+     homepage = "https://github.com/nodejs/http-parser";
+     maintainers = with maintainers; [ matthewbauer ];
+     license = licenses.mit;
+-    platforms = platforms.unix;
++    platforms = platforms.all;
+   };
+ }

@@ -1,49 +1,177 @@
-From: "timothyklim" <timothyklim@users.noreply.github.com>
+From: "timothy" <git@timothyklim.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia_x11.dc_535: 535.129.03
-Date: Wed, 13 Dec 2023 02:54:33 +0000
-Message-ID: <273876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia_x11.dc_535: 535.129.03
+Date: Wed, 13 Dec 2023 02:54:34 +0000
+Message-ID: <273876.patch.6e4d90f0b035@nixpkgs.nixlore.dev>
+In-Reply-To: <273876@nixpkgs.nixlore.dev>
+References: <273876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273876/commits/6e4d90f0b0351e9fd7510c2bb627b8bc2cfb5152
 X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://docs.nvidia.com/datacenter/tesla/tesla-release-notes-535-129-03/index.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/hardware/video/nvidia.nix       | 72 +++++++++++++------
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 11 +++
+ .../linux/nvidia-x11/fabricmanager.nix        |  2 +-
+ pkgs/os-specific/linux/nvidia-x11/generic.nix |  2 +-
+ pkgs/top-level/linux-kernels.nix              |  1 +
+ 5 files changed, 64 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273876
-base-commit: c9e01dafc067d8c5a3580346c9142aa282ba3fb3
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index c76883b656d4..3b983f768f91 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -47,7 +47,8 @@ in {
+           TRUNK_LINK_FAILURE_MODE=0;
+           NVSWITCH_FAILURE_MODE=0;
+           ABORT_CUDA_JOBS_ON_FM_EXIT=1;
+-          TOPOLOGY_FILE_PATH=nvidia_x11.fabricmanager + "/share/nvidia-fabricmanager/nvidia/nvswitch";
++          TOPOLOGY_FILE_PATH="${nvidia_x11.fabricmanager}/share/nvidia-fabricmanager/nvidia/nvswitch";
++          DATABASE_PATH="${nvidia_x11.fabricmanager}/share/nvidia-fabricmanager/nvidia/nvswitch";
+         };
+         defaultText = lib.literalExpression ''
+         {
+@@ -69,7 +70,8 @@ in {
+           TRUNK_LINK_FAILURE_MODE=0;
+           NVSWITCH_FAILURE_MODE=0;
+           ABORT_CUDA_JOBS_ON_FM_EXIT=1;
+-          TOPOLOGY_FILE_PATH=nvidia_x11.fabricmanager + "/share/nvidia-fabricmanager/nvidia/nvswitch";
++          TOPOLOGY_FILE_PATH="''${nvidia_x11.fabricmanager}/share/nvidia-fabricmanager/nvidia/nvswitch";
++          DATABASE_PATH="''${nvidia_x11.fabricmanager}/share/nvidia-fabricmanager/nvidia/nvswitch";
+         }
+         '';
+         description = lib.mdDoc ''
+@@ -584,24 +586,50 @@ in {
+         boot.extraModulePackages = [
+           nvidia_x11.bin
+         ];
+-        systemd.services.nvidia-fabricmanager = {
+-          enable = true;
+-          description = "Start NVIDIA NVLink Management";
+-          wantedBy = [ "multi-user.target" ];
+-          unitConfig.After = [ "network-online.target" ];
+-          unitConfig.Requires = [ "network-online.target" ];
+-          serviceConfig = {
+-            Type = "forking";
+-            TimeoutStartSec = 240;
+-            ExecStart = let
+-              nv-fab-conf = settingsFormat.generate "fabricmanager.conf" cfg.datacenter.settings;
+-              in
+-                nvidia_x11.fabricmanager + "/bin/nv-fabricmanager -c " + nv-fab-conf;
+-            LimitCORE="infinity";
+-          };
+-        };
+-        environment.systemPackages =
+-          lib.optional cfg.datacenter.enable nvidia_x11.fabricmanager;
+-      })
+-    ]);
++
++        systemd = {
++          tmpfiles.rules =
++            lib.optional (nvidia_x11.persistenced != null && config.virtualisation.docker.enableNvidia)
++            "L+ /run/nvidia-docker/extras/bin/nvidia-persistenced - - - - ${nvidia_x11.persistenced}/origBin/nvidia-persistenced";
++
++          services = lib.mkMerge [
++            ({
++              nvidia-fabricmanager = {
++                enable = true;
++                description = "Start NVIDIA NVLink Management";
++                wantedBy = [ "multi-user.target" ];
++                unitConfig.After = [ "network-online.target" ];
++                unitConfig.Requires = [ "network-online.target" ];
++                serviceConfig = {
++                  Type = "forking";
++                  TimeoutStartSec = 240;
++                  ExecStart = let
++                    nv-fab-conf = settingsFormat.generate "fabricmanager.conf" cfg.datacenter.settings;
++                    in
++                      "${lib.getExe nvidia_x11.fabricmanager} -c ${nv-fab-conf}";
++                  LimitCORE="infinity";
++                };
++              };
++            })
++            (lib.mkIf cfg.nvidiaPersistenced {
++              "nvidia-persistenced" = {
++                description = "NVIDIA Persistence Daemon";
++                wantedBy = ["multi-user.target"];
++                serviceConfig = {
++                  Type = "forking";
++                  Restart = "always";
++                  PIDFile = "/var/run/nvidia-persistenced/nvidia-persistenced.pid";
++                  ExecStart = "${lib.getExe nvidia_x11.persistenced} --verbose";
++                  ExecStopPost = "${pkgs.coreutils}/bin/rm -rf /var/run/nvidia-persistenced";
++                };
++              };
++            })
++          ];
++      };
++
++      environment.systemPackages =
++        lib.optional cfg.datacenter.enable nvidia_x11.fabricmanager
++        ++ lib.optional cfg.nvidiaPersistenced nvidia_x11.persistenced;
++    })
++  ]);
+ }
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index 54df7cbc6271..9385b8687e58 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -81,6 +81,17 @@ rec {
+     useFabricmanager = true;
+   };
+ 
++  dc_535 = generic rec {
++    version = "535.129.03";
++    url = "https://us.download.nvidia.com/tesla/${version}/NVIDIA-Linux-x86_64-${version}.run";
++    sha256_64bit = "sha256-5tylYmomCMa7KgRs/LfBrzOLnpYafdkKwJu4oSb/AC4=";
++    persistencedSha256 = "sha256-FRMqY5uAJzq3o+YdM2Mdjj8Df6/cuUUAnh52Ne4koME=";
++    fabricmanagerSha256 = "sha256-5KRYS+JLVAhDkBn8Z7e0uJvULQy6dSpwnYsbBxw7Mxg=";
++    useSettings = false;
++    usePersistenced = true;
++    useFabricmanager = true;
++  };
++
+   # Update note:
+   # If you add a legacy driver here, also update `top-level/linux-kernels.nix`,
+   # adding to the `nvidia_x11_legacy*` entries.
+diff --git a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
+index 58cf8c0e3557..d9865f00d22c 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   pname = "fabricmanager";
+   version = fmver;
+   src = fetchurl {
+-    url = "https://developer.download.nvidia.com/compute/cuda/redist/fabricmanager/" +
++    url = "https://developer.download.nvidia.com/compute/nvidia-driver/redist/fabricmanager/" +
+           "${sys}/${pname}-${sys}-${fmver}-archive.tar.xz";
+     inherit sha256;
+   };
+diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+index c8957d6193a5..e05400aec276 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+@@ -63,7 +63,7 @@ assert versionOlder version "391" -> sha256_32bit != null;
+ assert useSettings -> settingsSha256 != null;
+ assert usePersistenced -> persistencedSha256 != null;
+ assert useFabricmanager -> fabricmanagerSha256 != null;
+-assert useFabricmanager -> !(useSettings || usePersistenced);
++assert useFabricmanager -> !useSettings;
+ 
+ let
+   nameSuffix = optionalString (!libsOnly) "-${kernel.version}";
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index efd25b37fa60..feb199e765bc 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -406,6 +406,7 @@ in {
+     nvidia_x11_vulkan_beta = nvidiaPackages.vulkan_beta;
+     nvidia_dc              = nvidiaPackages.dc;
+     nvidia_dc_520          = nvidiaPackages.dc_520;
++    nvidia_dc_535          = nvidiaPackages.dc_535;
+ 
+     # this is not a replacement for nvidia_x11*
+     # only the opensource kernel driver exposed for hydra to build

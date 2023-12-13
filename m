@@ -1,87 +1,49 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams-for-linux: 1.3.22 -> 1.4.1
-Date: Wed, 13 Dec 2023 08:57:58 +0000
-Message-ID: <273932.patch.7a9b7e9eec44@nixpkgs.nixlore.dev>
-In-Reply-To: <273932@nixpkgs.nixlore.dev>
-References: <273932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xmlcopyeditor: fix build with libxml2 2.12
+Date: Wed, 13 Dec 2023 08:59:49 +0000
+Message-ID: <273933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273932/commits/7a9b7e9eec44e725cb97a3d446f7a0bcb0ba7654
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273933
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/IsmaelMartinez/teams-for-linux/releases/tag/v1.3.23
-https://github.com/IsmaelMartinez/teams-for-linux/releases/tag/v1.3.24
-https://github.com/IsmaelMartinez/teams-for-linux/releases/tag/v1.3.25
-https://github.com/IsmaelMartinez/teams-for-linux/releases/tag/v1.3.26
-https://github.com/IsmaelMartinez/teams-for-linux/releases/tag/v1.3.27
-https://github.com/IsmaelMartinez/teams-for-linux/releases/tag/v1.4.0
-https://github.com/IsmaelMartinez/teams-for-linux/releases/tag/v1.4.1
+## Description of changes
 
-Co-Authored-By: Lily Foster <lily@lily.flowers>
+#269060
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../teams-for-linux/default.nix                 | 17 ++++++++++++++---
- pkgs/top-level/all-packages.nix                 |  2 +-
- 2 files changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-index ed8ed3032781..a859efd3fae7 100644
---- a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , makeWrapper
- , makeDesktopItem
- , copyDesktopItems
-@@ -19,20 +20,30 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "teams-for-linux";
--  version = "1.3.22";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = "teams-for-linux";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-nyhAq06k0nNrGSbD0N1RNwcplYf5vO1BvnvEfNYGG0A=";
-+    hash = "sha256-1URS9VPqV58p8RUA47j8sdqYqps1Ruo0aqdZXedvPX8=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-ydhJXAvz3k6GwpnSL6brl9xFpb+ooi8Am89TkcE00hc=";
-+    hash = "sha256-ef+JW5ud9LlRxaCJC2iOT5N7FgZO7IkAABJcMQPvIBA=";
-   };
- 
-+  patches = [
-+    # remove when IsmaelMartinez/teams-for-linux#1058 is merged
-+    (fetchpatch {
-+      name = "teams-for-linux-fix-version.patch";
-+      url = "https://github.com/IsmaelMartinez/teams-for-linux/commit/1d14947eef35c6a2e0cbdfcce405820f8dd36c68.diff";
-+      hash = "sha256-kj2jEAqgZ0frUw85hY23mFYFcXz95z/WQSDymsheDfg=";
-+    })
-+  ];
-+
-+
-   nativeBuildInputs = [ yarn prefetch-yarn-deps nodejs copyDesktopItems makeWrapper ];
- 
-   configurePhase = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6dc814930760..1e0345a0ac26 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35678,7 +35678,7 @@ with pkgs;
-   teams = callPackage ../applications/networking/instant-messengers/teams { };
- 
-   teams-for-linux = callPackage ../applications/networking/instant-messengers/teams-for-linux {
--    electron = electron_27;
-+    electron = electron_28;
-   };
- 
-   teamspeak_client = libsForQt5.callPackage ../applications/networking/instant-messengers/teamspeak/client.nix { };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/273933
+base-commit: df70ab86b3371fb55250f65eb10b8de3c55d6376

@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-tools: 1.0.52 -> 1.0.54
-Date: Wed, 13 Dec 2023 14:19:56 +0000
-Message-ID: <268932.c1854005098@nixpkgs.nixlore.dev>
-In-Reply-To: <268932@nixpkgs.nixlore.dev>
-References: <268932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zotero_7: init at 7.0.0-beta
+Date: Wed, 13 Dec 2023 19:28:16 +0000
+Message-ID: <268612.r1780342001@nixpkgs.nixlore.dev>
+In-Reply-To: <268612@nixpkgs.nixlore.dev>
+References: <268612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268932#issuecomment-1854005098
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268612#pullrequestreview-1780342001
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #273980
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/38] Backport 271078 to staging 23.11
-Date: Wed, 13 Dec 2023 22:06:55 +0000
-Message-ID: <273040.rc1425934980@nixpkgs.nixlore.dev>
+Date: Wed, 13 Dec 2023 22:17:48 +0000
+Message-ID: <273040.rc1425943184@nixpkgs.nixlore.dev>
 In-Reply-To: <273040.rc1425924798@nixpkgs.nixlore.dev>
 References: <273040@nixpkgs.nixlore.dev> <273040.rc1425924798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273040#discussion_r1425934980
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273040#discussion_r1425943184
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-Damn, this is exactly what `cudaPackages.markForCudatoolkitRootHook` does 🤦🏻 this already went into master though
+Would you mind submitting a fix for master and cherry-picking it here?

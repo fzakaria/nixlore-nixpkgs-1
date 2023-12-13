@@ -1,24 +1,21 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoxide: 0.9.2 -> unstable-2023-11-20
-Date: Wed, 13 Dec 2023 05:16:06 +0000
-Message-ID: <273882.rc1424857747@nixpkgs.nixlore.dev>
-In-Reply-To: <273882.rc1424812450@nixpkgs.nixlore.dev>
-References: <273882@nixpkgs.nixlore.dev> <273882.rc1424812450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nebula: wait for start notification to prevent startup race
+Date: Wed, 13 Dec 2023 05:22:42 +0000
+Message-ID: <273878.c1853287877@nixpkgs.nixlore.dev>
+In-Reply-To: <273878@nixpkgs.nixlore.dev>
+References: <273878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273882#discussion_r1424857747
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273878#issuecomment-1853287877
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/zoxide/default.nix b/pkgs/tools/misc/zoxide/default.nix
-> @@ -10,13 +10,13 @@
->  
->  rustPlatform.buildRustPackage rec {
->    pname = "zoxide";
-> -  version = "0.9.2";
-> +  version = "unstable-20-11-2023";
+> yes, it may be redundant, but I'm not sure if it's redundant with respect to systemctl restart
 
-I've also added a small explanation in the commit message as well.
-let me know if I've missed anything.
+It is indeed redundant.  `systemctl restart` is `systemctl stop` followed by `systemctl start` according to `man systemctl`.
+
+> I think https://github.com/NixOS/nixpkgs/pull/273273 is probably good to keep because it's defensive.
+
+I see #273273 as a workaround for an issue in the nebula service and this PR fixes that issue properly.

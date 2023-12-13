@@ -1,20 +1,49 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] nixos/nebula: fix possibly flaky tests
-Date: Wed, 13 Dec 2023 03:05:15 +0000
-Message-ID: <273877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nebula: fix possibly flaky tests
+Date: Wed, 13 Dec 2023 03:05:16 +0000
+Message-ID: <273877.patch.229d6571982a@nixpkgs.nixlore.dev>
+In-Reply-To: <273877@nixpkgs.nixlore.dev>
+References: <273877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273877/commits/229d6571982a37f11413ebb7488a5a2ac337f07c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #273273.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ce5124df923d09ca9db71768b831f17cf065b1a2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/273877
-base-commit: 867ebbdbebc107448d716fb1c514afa681d735a3
+ nixos/tests/nebula.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/tests/nebula.nix b/nixos/tests/nebula.nix
+index 89b91d89fcb3..1bece2200f23 100644
+--- a/nixos/tests/nebula.nix
++++ b/nixos/tests/nebula.nix
+@@ -144,6 +144,7 @@ in
+ 
+     restartAndCheckNebula = name: ip: ''
+       ${name}.systemctl("restart nebula@smoke.service")
++      ${name}.wait_for_unit("nebula@smoke.service")
+       ${name}.succeed("ping -c5 ${ip}")
+     '';
+ 
+@@ -179,6 +180,8 @@ in
+       ${nodeB}.succeed("iptables -I INPUT -s " + node_a + " -j DROP")
+       ${nodeA}.systemctl("restart nebula@smoke.service")
+       ${nodeB}.systemctl("restart nebula@smoke.service")
++      ${nodeA}.wait_for_unit("nebula@smoke.service")
++      ${nodeB}.wait_for_unit("nebula@smoke.service")
+     '';
+     allowTrafficBetween = nodeA: nodeB: ''
+       node_a = ${getPublicIp nodeA}
+@@ -187,6 +190,8 @@ in
+       ${nodeB}.succeed("iptables -D INPUT -s " + node_a + " -j DROP")
+       ${nodeA}.systemctl("restart nebula@smoke.service")
+       ${nodeB}.systemctl("restart nebula@smoke.service")
++      ${nodeA}.wait_for_unit("nebula@smoke.service")
++      ${nodeB}.wait_for_unit("nebula@smoke.service")
+     '';
+   in ''
+     # Create the certificate and sign the lighthouse's keys.

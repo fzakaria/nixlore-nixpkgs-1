@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotools: 0.7.0 -> 0.16.1
-Date: Wed, 13 Dec 2023 09:24:57 +0000
-Message-ID: <273865.rc1425075636@nixpkgs.nixlore.dev>
-In-Reply-To: <273865.rc1424746490@nixpkgs.nixlore.dev>
-References: <273865@nixpkgs.nixlore.dev> <273865.rc1424746490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.6.4-zen1 -> 6.6.6-zen1, linuxKernel.kernels.linux_lqx: 6.6.4-lqx1 -> 6.6.6-lqx1
+Date: Wed, 13 Dec 2023 09:28:19 +0000
+Message-ID: <273938.r1779202044@nixpkgs.nixlore.dev>
+In-Reply-To: <273938@nixpkgs.nixlore.dev>
+References: <273938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273865#discussion_r1425075636
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273938#pullrequestreview-1779202044
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godeadcode/default.nix b/pkgs/development/tools/godeadcode/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +, fetchgit
-> +}:
-> +
-> +buildGoModule rec {
-> +  pname = "deadcode";
-> +  version = "0.16.1";
-> +
-> +  src = fetchgit {
+Approved.
 
-Is this not part of pkgs/development/tools/gotools/default.nix ?
+Reviewed-by: JerrySM64 <JerrySM64@users.noreply.github.com>

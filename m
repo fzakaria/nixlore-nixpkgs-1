@@ -1,26 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wamr: fix darwin build
-Date: Wed, 13 Dec 2023 14:19:20 +0000
-Message-ID: <273421.rc1425423521@nixpkgs.nixlore.dev>
-In-Reply-To: <273421.patch.634efac01469@nixpkgs.nixlore.dev>
-References: <273421@nixpkgs.nixlore.dev> <273421.patch.634efac01469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuxclocker: init at 1.4.0
+Date: Wed, 13 Dec 2023 14:27:27 +0000
+Message-ID: <273219.c1854018124@nixpkgs.nixlore.dev>
+In-Reply-To: <273219@nixpkgs.nixlore.dev>
+References: <273219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273421#discussion_r1425423521
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273219#issuecomment-1854018124
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/wamr/default.nix b/pkgs/development/interpreters/wamr/default.nix
-> @@ -31,8 +31,5 @@ stdenv.mkDerivation (finalAttrs: {
->      license = licenses.asl20;
->      mainProgram = "iwasm";
->      maintainers = with maintainers; [ ereslibre ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    maintainers = with maintainers; [ ereslibre ];
-    platforms = platforms.unix;
-```
-
-No rebuild on darwin (`10.rebuild-darwin: 0` in labels) without platforms set.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3098

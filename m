@@ -1,50 +1,143 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "Alexandre Acebedo" <alexandre@acebedo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtube-music: 2.1.0 -> 3.1.0
-Date: Wed, 13 Dec 2023 22:29:26 +0000
-Message-ID: <274079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtube-music: 2.1.0 -> 3.1.0
+Date: Wed, 13 Dec 2023 22:29:27 +0000
+Message-ID: <274079.patch.c747c6236436@nixpkgs.nixlore.dev>
+In-Reply-To: <274079@nixpkgs.nixlore.dev>
+References: <274079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274079/commits/c747c62364360316242dc87309e04f7cacbd1ba6
 X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to 3.1.0.
-Had to change dependencies as upstream switched to pnpm.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../audio/youtube-music/default.nix           | 76 +++++++++++++++----
+ 1 file changed, 60 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274079
-base-commit: b0d1fe9a32113e0269fae0ea6dd00e5604ccf6a9
+diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
+index 18e6ba9e5c12..fc135c199bd1 100644
+--- a/pkgs/applications/audio/youtube-music/default.nix
++++ b/pkgs/applications/audio/youtube-music/default.nix
+@@ -2,45 +2,89 @@
+ , fetchFromGitHub
+ , buildNpmPackage
+ , makeWrapper
+-, electron_25
++, electron
+ , python3
+ , stdenv
++, stdenvNoCC
+ , copyDesktopItems
++, moreutils
++, cacert
++, jq
++, nodePackages
+ , makeDesktopItem
+ }:
+ 
+ let
+   pname = "youtube-music";
+-  version = "2.1.0";
++  version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "th-ch";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-aYEEUv+dybzcH0aNJlZ19XF++8cswFunrU0H+ZaKm4Y=";
++    hash = "sha256-6ZiftpdCwxCkJzcHryVrUKzM+mM1eQpdLNFl0Dja59Q=";
+   };
+ 
+-  electron = electron_25;
+-
+ in
+-buildNpmPackage {
++stdenv.mkDerivation (finalAttrs: {
+   inherit pname version src;
+ 
+-  nativeBuildInputs = [ makeWrapper python3 ]
+-    ++ lib.optionals (!stdenv.isDarwin) [ copyDesktopItems ];
++  pnpmDeps = stdenvNoCC.mkDerivation {
++    pname = "${finalAttrs.pname}-pnpm-deps";
++    inherit (finalAttrs) src version ELECTRON_SKIP_BINARY_DOWNLOAD;
++
++    nativeBuildInputs = [ jq moreutils nodePackages.pnpm cacert ];
++
++    installPhase = ''
++      export HOME=$(mktemp -d)
+ 
+-  npmDepsHash = "sha256-XGV0mTywYYxpMitojzIILB/Eu/8dfk/aCvUxIkx4SDQ=";
+-  makeCacheWritable = true;
++      pnpm config set store-dir $out
++      pnpm install --frozen-lockfile --ignore-script
+ 
+-  env = {
+-    ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
++      rm -rf $out/v3/tmp
++      for f in $(find $out -name "*.json"); do
++        sed -i -E -e 's/"checkedAt":[0-9]+,//g' $f
++        jq --sort-keys . $f | sponge $f
++      done
++    '';
++
++    dontBuild = true;
++    dontFixup = true;
++    outputHashMode = "recursive";
++    outputHashAlgo = "sha256";
++    outputHash = {
++      x86_64-linux = "sha256-Oy11V7FXfVhLUR9gX0sjQEFuVPFpbaVdT518oOSLcvA=";
++      aarch64-linux = "sha256-6nXemaGiQjp2stjjKItPJ62VcH5Q5pRf63qKtl2haXI=";
++      x86_64-darwin = "sha256-jSMAw+AMD63vqPckZjblw4EDngA4E8h0WlsZu3hUShY=";
++      aarch64-darwin = "sha256-zujXURpIcw7IOw63AW167h6cywYXydhHZMzA2apGZAs=";
++    }.${stdenv.system} or (throw "Unsupported platform");
+   };
+ 
++  nativeBuildInputs =
++    [ makeWrapper python3 nodePackages.pnpm nodePackages.nodejs ]
++    ++ lib.optionals (!stdenv.isDarwin) [ copyDesktopItems ];
++
++
++  ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
++
++  preBuild = ''
++    export HOME=$(mktemp -d)
++    export STORE_PATH=$(mktemp -d)
++
++    cp -Tr "$pnpmDeps" "$STORE_PATH"
++    chmod -R +w "$STORE_PATH"
++
++    pnpm config set store-dir "$STORE_PATH"
++    pnpm install --offline --frozen-lockfile --ignore-script
++    patchShebangs node_modules/{*,.*}
++  '';
++
+   postBuild = lib.optionalString stdenv.isDarwin ''
+     cp -R ${electron}/Applications/Electron.app Electron.app
+     chmod -R u+w Electron.app
+   '' + ''
+-    npm exec electron-builder -- \
++    pnpm build
++    ./node_modules/.bin/electron-builder \
+       --dir \
+       -c.electronDist=${if stdenv.isDarwin then "." else "${electron}/libexec/electron"} \
+       -c.electronVersion=${electron.version}
+@@ -83,7 +127,7 @@ buildNpmPackage {
+       icon = "youtube-music";
+       desktopName = "Youtube Music";
+       startupWMClass = "Youtube Music";
+-      categories = ["AudioVideo"];
++      categories = [ "AudioVideo" ];
+     })
+   ];
+ 
+@@ -93,6 +137,6 @@ buildNpmPackage {
+     license = licenses.mit;
+     maintainers = [ maintainers.aacebedo ];
+     mainProgram = "youtube-music";
+-    platforms = platforms.all;
++    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+   };
+-}
++})

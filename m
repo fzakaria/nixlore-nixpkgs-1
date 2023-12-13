@@ -1,55 +1,49 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vault-bin: 1.13.7 -> 1.13.12
-Date: Wed, 13 Dec 2023 21:13:25 +0000
-Message-ID: <274071.patch.c27f6069ff83@nixpkgs.nixlore.dev>
-In-Reply-To: <274071@nixpkgs.nixlore.dev>
-References: <274071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] wamr: 1.2.3 -> 1.3.0
+Date: Wed, 13 Dec 2023 21:25:35 +0000
+Message-ID: <274072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274071/commits/c27f6069ff83d7720cafb1f807ab8db9aff10783
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274072
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-6337, CVE-2023-5954, CVE-2023-5954 and CVE-2023-3775.
+## Description of changes
 
-https://github.com/hashicorp/vault/releases/tag/v1.13.12
-https://github.com/hashicorp/vault/releases/tag/v1.13.11
-https://github.com/hashicorp/vault/releases/tag/v1.13.10
-https://github.com/hashicorp/vault/releases/tag/v1.13.9
-https://github.com/hashicorp/vault/releases/tag/v1.13.8
+Manual backport of #273129
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/vault/vault-bin.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
-index c10f44469888..54387682ea26 100644
---- a/pkgs/tools/security/vault/vault-bin.nix
-+++ b/pkgs/tools/security/vault/vault-bin.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vault-bin";
--  version = "1.13.7";
-+  version = "1.13.12";
- 
-   src =
-     let
-@@ -16,11 +16,11 @@ stdenv.mkDerivation rec {
-         aarch64-darwin = "darwin_arm64";
-       };
-       sha256 = selectSystem {
--        x86_64-linux = "sha256-SdTcfUPTQYDJKe9V+ycKl0X/r3V2MgOev6zk6e4qDjw=";
--        aarch64-linux = "sha256-+f6shcorp1wEbUVqq3WHQRZN+GUAmWocmvjq3btFo30=";
--        i686-linux = "sha256-eJim5d+p3vXs0dUCABh6CVlrno+E2+j0RqPk4ozQm/g=";
--        x86_64-darwin = "sha256-QvdN7l2/ZCGtLAhoXNBcE6uCrXsx/7CAcIuvvyBaM0Q=";
--        aarch64-darwin = "sha256-s2A9EE5GO2aV/FRdDObRgBdwY+0YhacFxzPZs4FMwA8=";
-+        x86_64-linux = "sha256-lylEKenCnYKwyCxSExyr0PkxdOeSmrO05dVkWOI9uFI=";
-+        aarch64-linux = "sha256-RTgRR0lN8cb59qNIzNSWkl+ptw22WyHoS5XgjdytILA=";
-+        i686-linux = "sha256-cvnh7JJ7tVm48AZXSqojrhCosDDcq0d0eAP8rRktunE=";
-+        x86_64-darwin = "sha256-4Q9MuffL6PSBWAliIvPIn8XG1zUTm07WvEiRs1uXPZU=";
-+        aarch64-darwin = "sha256-6TLESi/Hu6gI/wroihneRLBoXYEF6c6VdUgMDS2R+R8=";
-       };
-     in
-     fetchzip {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274072
+base-commit: ca1841d8ab8d2184ae2fc262b9ad591e2dba0b9b

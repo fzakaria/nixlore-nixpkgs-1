@@ -1,15 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Linux hardened kernel updates for 2023-12-12
-Date: Wed, 13 Dec 2023 09:50:25 +0000
-Message-ID: <273841.c1853591698@nixpkgs.nixlore.dev>
-In-Reply-To: <273841@nixpkgs.nixlore.dev>
-References: <273841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] agdaPackages.standard-library: 1.7.3 -> 2.0
+Date: Wed, 13 Dec 2023 09:51:29 +0000
+Message-ID: <273765.c1853593463@nixpkgs.nixlore.dev>
+In-Reply-To: <273765@nixpkgs.nixlore.dev>
+References: <273765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273841#issuecomment-1853591698
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273765#issuecomment-1853593463
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building Hardened 6.6.6 on aarch64 with boot.zfs.removeLinuxDRM
+Upstream issue is https://github.com/agda/agda-categories/issues/405, if there is no progress in, say, a week or so, I'm happy to merge. But if there is some promising progress, I think we should bump both libraries jointly.

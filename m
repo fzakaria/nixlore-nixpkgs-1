@@ -1,17 +1,17 @@
-From: "KUD-00" <KUD-00@users.noreply.github.com>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] marcel: init at 0.22.2
-Date: Wed, 13 Dec 2023 01:54:15 +0000
-Message-ID: <267461.c1853144542@nixpkgs.nixlore.dev>
-In-Reply-To: <267461@nixpkgs.nixlore.dev>
-References: <267461@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: borgbackup-1.2.6 on x86_64-darwin
+Date: Wed, 13 Dec 2023 08:35:40 +0000
+Message-ID: <267536.c1853478122@nixpkgs.nixlore.dev>
+In-Reply-To: <267536@nixpkgs.nixlore.dev>
+References: <267536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267461#issuecomment-1853144542
-X-GitHub-Login: KUD-00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267536#issuecomment-1853478122
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-now using `pyproject = true`
+I updated to 23.11 recently, and this issue is still affecting me.
 
-I'm not sure why it seems I need to add setuptools into propagatedBuildInputs, according to this [comment](https://github.com/NixOS/nixpkgs/issues/253154#issuecomment-1712673789), `pyproject = true` should equals to `format = setuptools`.
+It seems that the build has been broken for x86_64-darwin since 2023-07: https://hydra.nixos.org/build/227859438

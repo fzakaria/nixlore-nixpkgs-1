@@ -1,13 +1,13 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdfcpu: 0.5.0 -> 0.6.0
-Date: Wed, 13 Dec 2023 21:29:00 +0000
-Message-ID: <273438.rc1425904167@nixpkgs.nixlore.dev>
+Date: Wed, 13 Dec 2023 21:31:13 +0000
+Message-ID: <273438.rc1425905933@nixpkgs.nixlore.dev>
 In-Reply-To: <273438.rc1425855888@nixpkgs.nixlore.dev>
 References: <273438@nixpkgs.nixlore.dev> <273438.rc1425855888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273438#discussion_r1425904167
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273438#discussion_r1425905933
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      git rev-parse HEAD > $out/COMMIT
 > +      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
 
-I copied the code from another nix package, but I do not remember which.
-`git log -1 --pretty=%ct` returns a unix timestamp, so that's probably why the file has the `_EPOCH` suffix.
+I thought "epoch" means 1970-01-01 in computer science context...

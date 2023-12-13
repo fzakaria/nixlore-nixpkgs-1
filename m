@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.waste_collection_schedule: init at 1.44.0
-Date: Wed, 13 Dec 2023 17:42:32 +0000
-Message-ID: <273717.r1780175076@nixpkgs.nixlore.dev>
-In-Reply-To: <273717@nixpkgs.nixlore.dev>
-References: <273717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nyxt: 3.9.0 -> 3.10.0
+Date: Wed, 13 Dec 2023 18:11:15 +0000
+Message-ID: <273750.merged.1702491075@nixpkgs.nixlore.dev>
+In-Reply-To: <273750@nixpkgs.nixlore.dev>
+References: <273750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273717#pullrequestreview-1780175076
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273750
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I don't like the style but if @mweinelt doesn't mind then it's fine with me.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Merged into master as 0dff3f46de08983fcd96b3a041e7b54277fce365.

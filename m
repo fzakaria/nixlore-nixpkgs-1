@@ -1,15 +1,21 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages.cuda_cuobjdump: $out is empty
-Date: Wed, 13 Dec 2023 14:29:38 +0000
-Message-ID: <273321.c1854022042@nixpkgs.nixlore.dev>
-In-Reply-To: <273321@nixpkgs.nixlore.dev>
-References: <273321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wamr: fix darwin build
+Date: Wed, 13 Dec 2023 14:40:11 +0000
+Message-ID: <273421.rc1425453234@nixpkgs.nixlore.dev>
+In-Reply-To: <273421.rc1425423521@nixpkgs.nixlore.dev>
+References: <273421@nixpkgs.nixlore.dev> <273421.rc1425423521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273321#issuecomment-1854022042
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273421#discussion_r1425453234
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose it wouldn't be unfair to say that this is an instance of the "we've stringified our data and failed to parse it again" issue?
+> diff --git a/pkgs/development/interpreters/wamr/default.nix b/pkgs/development/interpreters/wamr/default.nix
+> @@ -31,8 +31,5 @@ stdenv.mkDerivation (finalAttrs: {
+>      license = licenses.asl20;
+>      mainProgram = "iwasm";
+>      maintainers = with maintainers; [ ereslibre ];
+
+ofborg added the label though. Do you know why?

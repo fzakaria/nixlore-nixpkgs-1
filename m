@@ -1,17 +1,17 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "tcheronneau" <tcheronneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.chapterskip: Add missing metadata
-Date: Wed, 13 Dec 2023 11:33:33 +0000
-Message-ID: <273862.r1779437696@nixpkgs.nixlore.dev>
-In-Reply-To: <273862@nixpkgs.nixlore.dev>
-References: <273862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinyproxy: add meta.mainProgram
+Date: Wed, 13 Dec 2023 11:39:46 +0000
+Message-ID: <273952.r1779447786@nixpkgs.nixlore.dev>
+In-Reply-To: <273952@nixpkgs.nixlore.dev>
+References: <273952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273862#pullrequestreview-1779437696
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273952#pullrequestreview-1779447786
+X-GitHub-Login: tcheronneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: aqrln <aqrln@users.noreply.github.com>
+Reviewed-by: tcheronneau <tcheronneau@users.noreply.github.com>

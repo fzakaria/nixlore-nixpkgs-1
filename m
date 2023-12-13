@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/34]_libxml2:_2.11.5_=E2=86=92_2.12.3_+_compat_pat?= =?utf-8?q?ches?=
-Date: Wed, 13 Dec 2023 14:08:47 +0000
-Message-ID: <269060.c1853986593@nixpkgs.nixlore.dev>
-In-Reply-To: <269060@nixpkgs.nixlore.dev>
-References: <269060@nixpkgs.nixlore.dev>
+Subject: Re: `lib.fileset.gitTracked` should support out-of-tree builds
+Date: Wed, 13 Dec 2023 17:05:24 +0000
+Message-ID: <269283.c1854375562@nixpkgs.nixlore.dev>
+In-Reply-To: <269283@nixpkgs.nixlore.dev>
+References: <269283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269060#issuecomment-1853986593
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269283#issuecomment-1854375562
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Could you update this PR to jump to 2.12.3? I was fixing `obconf` and the fix for 2.12.2 is different than for 2.12.3 (more stuff gets moved around). Edit: also please update the PR title to reduce confusion.
+@ShamrockLee Yeah I think that would be too noisy. Warnings/traces should only be displayed if it's actually something potentially dangerous that the user should know. But in this case, with how the above PR is implemented, it should be reasonably safe to not need that.

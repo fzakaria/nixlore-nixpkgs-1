@@ -1,17 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jextract: 2023-04-14 -> 2023-11-27 (JDK 21)
-Date: Wed, 13 Dec 2023 12:12:31 +0000
-Message-ID: <271127.r1779503084@nixpkgs.nixlore.dev>
-In-Reply-To: <271127@nixpkgs.nixlore.dev>
-References: <271127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] beamPackages.mixRelease: deterministic erlang builds
+Date: Wed, 13 Dec 2023 15:07:03 +0000
+Message-ID: <271288.c1854090071@nixpkgs.nixlore.dev>
+In-Reply-To: <271288@nixpkgs.nixlore.dev>
+References: <271288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271127#pullrequestreview-1779503084
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271288#issuecomment-1854090071
+X-GitHub-Login: DianaOlympos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
+Make sense, thanks for the contribution!

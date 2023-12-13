@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] htmlq,restic: set meta.mainProgram
-Date: Wed, 13 Dec 2023 07:37:58 +0000
-Message-ID: <273867.merged.1702453078@nixpkgs.nixlore.dev>
-In-Reply-To: <273867@nixpkgs.nixlore.dev>
-References: <273867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyqt5_sip: 12.11.0 -> 12.13.0
+Date: Wed, 13 Dec 2023 07:38:21 +0000
+Message-ID: <273914.c1853407203@nixpkgs.nixlore.dev>
+In-Reply-To: <273914@nixpkgs.nixlore.dev>
+References: <273914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273867
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273914#issuecomment-1853407203
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 4f6906fb9ff5694fa8169a439ebf116ce3cbda42.
+This PR  should be re-target at the staging branch because it causes a mass rebuild

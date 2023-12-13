@@ -1,17 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mosh: add `programs.mosh.openFirewall`
-Date: Wed, 13 Dec 2023 06:34:49 +0000
-Message-ID: <273313.r1778915421@nixpkgs.nixlore.dev>
-In-Reply-To: <273313@nixpkgs.nixlore.dev>
-References: <273313@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_minetest_5.7.0_=E2=86=92_5.8.0?=
+Date: Wed, 13 Dec 2023 06:45:04 +0000
+Message-ID: <273207.closed.1702449904@nixpkgs.nixlore.dev>
+In-Reply-To: <273207@nixpkgs.nixlore.dev>
+References: <273207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273313#pullrequestreview-1778915421
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273207
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-What about factoring out changes unrelated to `openFirewall` into another commit?
+Closed.

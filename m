@@ -1,15 +1,21 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Kernel updates for 2023-12-13
-Date: Wed, 13 Dec 2023 22:16:30 +0000
-Message-ID: <274030.c1854784227@nixpkgs.nixlore.dev>
-In-Reply-To: <274030@nixpkgs.nixlore.dev>
-References: <274030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nextcloud28: init at 28.0.0, nextcloud27: 27.1.4 -> 27.1.5, nextcloud26: 26.0.9 -> 26.0.10
+Date: Wed, 13 Dec 2023 22:19:02 +0000
+Message-ID: <273858.r1780584858@nixpkgs.nixlore.dev>
+In-Reply-To: <273858@nixpkgs.nixlore.dev>
+References: <273858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274030#issuecomment-1854784227
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273858#pullrequestreview-1780584858
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, may I push some extra kernel updates to this branch? (hardened specifically)
+Changes requested.
+
+I've deployed this to my instance and next to a new optional index I've hit the following which we should fix
+
+```
+This instance is missing some recommended PHP modules. For improved performance and better compatibility it is highly recommended to install them: bz2. For more details see the [documentation ↗](https://docs.nextcloud.com/server/28/go.php?to=admin-php-modules).
+```

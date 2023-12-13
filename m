@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] scons: use github instead of sourceforge
-Date: Wed, 13 Dec 2023 20:38:13 +0000
-Message-ID: <270997.rc1425860234@nixpkgs.nixlore.dev>
-In-Reply-To: <270997.patch.5448caf9476e@nixpkgs.nixlore.dev>
-References: <270997@nixpkgs.nixlore.dev> <270997.patch.5448caf9476e@nixpkgs.nixlore.dev>
+Date: Wed, 13 Dec 2023 21:20:22 +0000
+Message-ID: <270997.rc1425896499@nixpkgs.nixlore.dev>
+In-Reply-To: <270997.rc1425860234@nixpkgs.nixlore.dev>
+References: <270997@nixpkgs.nixlore.dev> <270997.rc1425860234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270997#discussion_r1425860234
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270997#discussion_r1425896499
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,5 @@ Content-Transfer-Encoding: 8bit
 >  }
 > +# TODO: patch to get rid of distutils and other deprecations
 
-we should report that to upstream. There are thousands of packages having this problem.
+I don't believe they will care about an older release from December 2019.
+It would be easier to get rid of the softwares that require Scons 3.1.2 instead.

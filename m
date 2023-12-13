@@ -1,29 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sway*: move to pkgs/by-name && swayfx: wrap like sway
-Date: Wed, 13 Dec 2023 21:22:16 +0000
-Message-ID: <273762.rc1425898307@nixpkgs.nixlore.dev>
+Date: Wed, 13 Dec 2023 21:23:07 +0000
+Message-ID: <273762.rc1425898992@nixpkgs.nixlore.dev>
 In-Reply-To: <273762.patch.376998128e22@nixpkgs.nixlore.dev>
 References: <273762@nixpkgs.nixlore.dev> <273762.patch.376998128e22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273762#discussion_r1425898307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273762#discussion_r1425898992
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/swayfx-unwrapped/package.nix b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/pkgs/by-name/sw/swayfx/package.nix b/pkgs/by-name/sw/swayfx/package.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +  isNixOS ? false,
-> +  enableXWayland ? true,
-> +  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
-> +  trayEnabled ? systemdSupport,
-> +}:
-> +
-> +sway-unwrapped.overrideAttrs (
-> +  oldAttrs: rec {
+> +    isNixOS
+> +    enableXWayland
+> +    dbusSupport
+> +    ;
+> +  sway-unwrapped = swayfx-unwrapped;
+> +}).overrideAttrs
+> +  {
+> +    name = "swayfx-${swayfx-unwrapped.version}";
 
 ```suggestion
-sway-unwrapped.overrideAttrs (oldAttrs: rec {
+    name = "swayfx-${swayfx-unwrapped.version}";
+    inherit (swayfx-unwrapped) version;
 ```
+or is this already set?

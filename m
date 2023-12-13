@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.nvarner.typst-lsp: fix hash
-Date: Wed, 13 Dec 2023 10:02:47 +0000
-Message-ID: <273385.c1853611939@nixpkgs.nixlore.dev>
-In-Reply-To: <273385@nixpkgs.nixlore.dev>
-References: <273385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland-run: init at 0.0.2
+Date: Wed, 13 Dec 2023 10:08:49 +0000
+Message-ID: <273453.c1853622236@nixpkgs.nixlore.dev>
+In-Reply-To: <273453@nixpkgs.nixlore.dev>
+References: <273453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273385#issuecomment-1853611939
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273453#issuecomment-1853622236
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like there's another issue while building `typst-lsp` !
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Indeed... Is it because of the recent GCC update ? (I heard there has been one).
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1309

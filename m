@@ -1,58 +1,59 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] batman-adv: 2023.2 -> 2023.3
-Date: Wed, 13 Dec 2023 20:56:24 +0000
-Message-ID: <274067.patch.e69fccca1307@nixpkgs.nixlore.dev>
-In-Reply-To: <274067@nixpkgs.nixlore.dev>
-References: <274067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [23.11] vault: 1.14.7 -> 1.14.8, vault-bin: 1.15.0 -> 1.15.4
+Date: Wed, 13 Dec 2023 20:56:31 +0000
+Message-ID: <274068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274067/commits/e69fccca13079902bdc08d99a092f8f8ee7192bd
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274068
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.open-mesh.org/news/114
----
- pkgs/os-specific/linux/batman-adv/default.nix |  2 +-
- pkgs/os-specific/linux/batman-adv/version.nix | 15 +++++++++++----
- 2 files changed, 12 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/batman-adv/default.nix b/pkgs/os-specific/linux/batman-adv/default.nix
-index 3d22720b9625..4300d576b8d9 100644
---- a/pkgs/os-specific/linux/batman-adv/default.nix
-+++ b/pkgs/os-specific/linux/batman-adv/default.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.open-mesh.org/projects/batman-adv/wiki/Wiki";
-     description = "B.A.T.M.A.N. routing protocol in a linux kernel module for layer 2";
-     license = lib.licenses.gpl2;
--    maintainers = with lib.maintainers; [ fpletz hexa ];
-+    maintainers = with lib.maintainers; [ fpletz hexa philiptaron ];
-     platforms = with lib.platforms; linux;
-   };
- }
-diff --git a/pkgs/os-specific/linux/batman-adv/version.nix b/pkgs/os-specific/linux/batman-adv/version.nix
-index 53a255fc2157..f78191489d0f 100644
---- a/pkgs/os-specific/linux/batman-adv/version.nix
-+++ b/pkgs/os-specific/linux/batman-adv/version.nix
-@@ -1,9 +1,16 @@
- {
--  version = "2023.2";
-+  version = "2023.3";
- 
-+  # To get these, run:
-+  #
-+  # ```
-+  # for tool in alfred batctl batman-adv; do
-+  #   nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2023.3/$tool-2023.3.tar.gz --type sha256 | xargs nix hash to-sri --type sha256
-+  # done
-+  # ```
-   sha256 = {
--    batman-adv = "sha256-OQfc1X4sW/2dQHE5YLlAK/HaT4DFm1/wN3ifu7vY+iU=";
--    alfred = "sha256-qSBgKFZPieW/t3FK4piDoWEPYr4+YcCW4f6zYgBxjg4=";
--    batctl = "sha256-cLX5MfpjYyVpe9829tE0oDxJBvTBfLdlCjxxSQFDbsg=";
-+    alfred = "sha256-rVrUFJ+uz351MCpXeqpnOxz8lAXSAksrSpFjuscMjk8=";
-+    batctl = "sha256-mswxFwkwwXl8OHY7h73/iAVMNNHwEvu4EAaCc/7zEhI=";
-+    batman-adv = "sha256-98bFPlk0PBYmQsubRPEBZ2XUv1E+A5ACvmEremweo2w=";
-   };
- }
+Fixes CVE-2023-6337, CVE-2023-5954 and CVE-2023-5954.
+
+https://github.com/hashicorp/vault/blob/b5e9f3f32ca55a11b0722858f352a4e70d22be60/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review pr 274068` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- kubernetes-helmPlugins.helm-secrets
+- vault
+- vault-bin
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274068
+base-commit: 1bcbbec35d3de0b8657cf58740a5aaa891199354

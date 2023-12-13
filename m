@@ -1,27 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages.cudnn: hash correction and 8.9.6.50 -> 8.9.7.29
-Date: Wed, 13 Dec 2023 14:38:03 +0000
-Message-ID: <273604.rc1425450174@nixpkgs.nixlore.dev>
-In-Reply-To: <273604.rc1424511077@nixpkgs.nixlore.dev>
-References: <273604@nixpkgs.nixlore.dev> <273604.rc1424511077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.10.2 -> 3.11.0
+Date: Wed, 13 Dec 2023 14:46:33 +0000
+Message-ID: <273755.c1854052265@nixpkgs.nixlore.dev>
+In-Reply-To: <273755@nixpkgs.nixlore.dev>
+References: <273755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273604#discussion_r1425450174
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273755#issuecomment-1854052265
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/cudnn/releases.nix b/pkgs/development/cuda-modules/cudnn/releases.nix
-> @@ -244,18 +244,18 @@
-> [...]
-> -        version = "8.9.6.50";
-> +        version = "8.9.7.29";
->          minCudaVersion = "12.0";
->          maxCudaVersion = "12.2";
-> -        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-8.9.6.50_cuda12-archive.tar.xz";
-> -        hash = "sha256-FyIlnblSZbs4E0OKWhxuzZed6JrkU2YDkEBC4STTAtU=";
-> +        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-8.9.7.29_cuda12-archive.tar.xz";
-> +        hash = "sha256-R1MzYlx+QqevPKCy91BqEG4wyTsaoAgc2cE++24h47s=";
+> There is [nextcloud/desktop@`v3.11.0` (release)](https://github.com/nextcloud/desktop/releases/tag/v3.11.0).
 
-(now that's reassuring 😅 )
+That's just the auto generated one from GitHub which is basically just git log. I refrain from calling this changelog. Not even breaking or major changes are sorted to the top and unless you know, you don't know what's going on.

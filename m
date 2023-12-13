@@ -1,17 +1,15 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gradle: 8.4 -> 8.5
-Date: Wed, 13 Dec 2023 08:02:31 +0000
-Message-ID: <271141.c1853433977@nixpkgs.nixlore.dev>
-In-Reply-To: <271141@nixpkgs.nixlore.dev>
-References: <271141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] irrd: 4.3.0.post1 -> 4.4.2
+Date: Wed, 13 Dec 2023 09:36:40 +0000
+Message-ID: <271179.merged.1702460200@nixpkgs.nixlore.dev>
+In-Reply-To: <271179@nixpkgs.nixlore.dev>
+References: <271179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271141#issuecomment-1853433977
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271179
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There have been potential breaking changes in pretty much every single minor Gradle release, so I’m not sure how seriously breaking those actually are 😅 
-
-However, if a backport were to be made, we might want to keep the JDK at 17 in it?
+Merged into master as 77417f2c76586f6f6f43da8cf3b62f4e788bac09.

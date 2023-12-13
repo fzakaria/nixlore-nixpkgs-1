@@ -1,15 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "SystematicError" <SystematicError@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoxide: 0.9.2 -> unstable-2023-11-20
-Date: Wed, 13 Dec 2023 16:33:42 +0000
-Message-ID: <273882.merged.1702485222@nixpkgs.nixlore.dev>
-In-Reply-To: <273882@nixpkgs.nixlore.dev>
-References: <273882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] vinegar: add segrevert patch for wine
+Date: Wed, 13 Dec 2023 16:34:07 +0000
+Message-ID: <273810.c1854275700@nixpkgs.nixlore.dev>
+In-Reply-To: <273810@nixpkgs.nixlore.dev>
+References: <273810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273882
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273810#issuecomment-1854275700
+X-GitHub-Login: SystematicError
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd828ed1f921bad98ad5acebddd1319ff972215b.
+> You need to use `wine64Packages.stagingFull` since Roblox is 64 bit.
+
+Note that currently the derivation is using `wineWowPackages.staging`, which has both 32 bit and 64 bit support, whereas `wine64Packages.stagingFull` only supports 64 bit. The former should still work since it supports both architectures. Roblox's 64 bit migration was only relatively recent and maybe some of its older release channels, or certain components in it still depend on 32 bit stuff, so having a 64 bit only wine install might cause some issues.

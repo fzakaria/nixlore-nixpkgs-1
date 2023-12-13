@@ -1,109 +1,49 @@
-From: "Whovian9369" <Whovian9369@users.noreply.github.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `llvmPackages_17.clang`: `clang` 17 cannot locate C++ std headers
-Date: Wed, 13 Dec 2023 02:47:01 +0000
-Message-ID: <273875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia_x11.dc_535: 535.129.03
+Date: Wed, 13 Dec 2023 02:54:33 +0000
+Message-ID: <273876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273875
-X-GitHub-Login: Whovian9369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273876
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When trying to build some software, build is unable to complete due to missing headers.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use `clang_17` and `llvmPackages_17.stdenv.mkDerivation` on project that requires it.
-2. Run `nix build`.
-3. Build fails partway through due to missing header.
+https://docs.nvidia.com/datacenter/tesla/tesla-release-notes-535-129-03/index.html
 
-### Expected behavior
-`clang` to find the std headers.
+## Things done
 
-### Additional context
-I've been trying to build [Redumper](https://github.com/superg/redumper/) for my own testing, and have been unable to build it successfully.
-Here is a log of the build, with `NIX_CFLAGS_COMPILE="-v"`: [061glri5zp3s9rlis00vyj9pcbpcqd2x-redumper-build_297.drv.log](https://github.com/NixOS/nixpkgs/files/13655259/061glri5zp3s9rlis00vyj9pcbpcqd2x-redumper-build_297.drv.log)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  Click to open derivation used for testing:```nix
-{ lib
-, llvmPackages_17
-, fetchFromGitHub
-, cmake
-, ninja
-, clang_17
-, build_type ? "Release"
-  # Typical values include `Debug`, `Release`, `RelWithDebInfo` and `MinSizeRel`
-  # Usually set to "Release" for GitHub Actions use, so that's what it's set to by default here.
-}:
-
-llvmPackages_17.stdenv.mkDerivation rec {
-  pname = "redumper";
-  version = "build_297";
-
-  src = fetchFromGitHub {
-    owner = "superg";
-    repo = "redumper";
-    rev = version;
-    hash = "sha256-AOuWkdFT8e/aEvvORcAtLHPFgRUzFsZ86VIddEOyts4=";
-  };
-
-  nativeBuildInputs = [
-    cmake
-    ninja
-    clang_17 # Should alias to `llvmPackages_17.clang`
-  ];
-
-  env.NIX_CFLAGS_COMPILE = "-v";
-  env.gh_run_version = "297";
-
-  cmakeFlags = [
-    "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON"
-    "-DREDUMPER_CLANG_LINK_OPTIONS=-static"
-    "-DREDUMPER_VERSION_BUILD=$gh_run_version"
-  ];
-
-
-  meta = with lib; {
-    description = "Low level CD dumper utility";
-    homepage = "https://github.com/superg/redumper";
-    license = licenses.gpl3Only;
-    maintainers = with maintainers; [ whovian9369 ];
-    mainProgram = "redumper";
-    platforms = platforms.all;
-  };
-}
-  ```
-### Notify maintainers
-
-@dtzWill
-@Ericson2314
-@lovek323
-@primeos
-@alyssais
-@RaitoBezarius
-@rrbutani
-@sternenseemann
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.64, NixOS, 23.11 (Tapir), 23.11.928.50aa30a13c4a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/273875
+GitHub: https://github.com/NixOS/nixpkgs/pull/273876
+base-commit: c9e01dafc067d8c5a3580346c9142aa282ba3fb3

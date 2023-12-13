@@ -1,17 +1,17 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking package regressions with electron 25
-Date: Wed, 13 Dec 2023 11:39:52 +0000
-Message-ID: <265125.c1853759323@nixpkgs.nixlore.dev>
-In-Reply-To: <265125@nixpkgs.nixlore.dev>
-References: <265125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] noto-fonts: refactor and split up
+Date: Wed, 13 Dec 2023 20:12:26 +0000
+Message-ID: <265457.r1780411967@nixpkgs.nixlore.dev>
+In-Reply-To: <265457@nixpkgs.nixlore.dev>
+References: <265457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265125#issuecomment-1853759323
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265457#pullrequestreview-1780411967
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @woffs What is the last version that worked for you?
+Approved.
 
-that from nixos-23.05, that is jitsi-meet-electron-2022.10.1 with electron-26.3.0
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>

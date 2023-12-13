@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "este-rs" <este-rs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] authentik: init at 2023.10.7
-Date: Wed, 13 Dec 2023 21:30:48 +0000
-Message-ID: <271885.rc1425905574@nixpkgs.nixlore.dev>
-In-Reply-To: <271885.patch.8c335258bdb9@nixpkgs.nixlore.dev>
-References: <271885@nixpkgs.nixlore.dev> <271885.patch.8c335258bdb9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_renoise:_3.3.2_=E2=86=92_3.4.3?=
+Date: Wed, 13 Dec 2023 22:07:52 +0000
+Message-ID: <271772.c1854774937@nixpkgs.nixlore.dev>
+In-Reply-To: <271772@nixpkgs.nixlore.dev>
+References: <271772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271885#discussion_r1425905574
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271772#issuecomment-1854774937
+X-GitHub-Login: este-rs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3377,6 +3377,8 @@ with pkgs;
->  
->    authelia = callPackage ../servers/authelia { };
->  
-> +  authentik-outposts = recurseIntoAttrs (callPackage ../by-name/au/authentik/outposts.nix { });
-
-```suggestion
-  authentik-outposts = recurseIntoAttrs (callPackages ../by-name/au/authentik/outposts.nix { });
-```
-otherwise overrides don't work
+@kirillrdy Sorry for taking so much time – I’ve just added the necessary buildInputs as per your request. Please rereview now :)

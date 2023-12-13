@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuxclocker: init at 1.4.0
-Date: Wed, 13 Dec 2023 14:27:27 +0000
-Message-ID: <273219.c1854018124@nixpkgs.nixlore.dev>
-In-Reply-To: <273219@nixpkgs.nixlore.dev>
-References: <273219@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages.cuda_cuobjdump: $out is empty
+Date: Wed, 13 Dec 2023 14:29:38 +0000
+Message-ID: <273321.c1854022042@nixpkgs.nixlore.dev>
+In-Reply-To: <273321@nixpkgs.nixlore.dev>
+References: <273321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273219#issuecomment-1854018124
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273321#issuecomment-1854022042
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3098
+I suppose it wouldn't be unfair to say that this is an instance of the "we've stringified our data and failed to parse it again" issue?

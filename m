@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gngram" <gngram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] git-workspace: 1.3.0 -> 1.4.0
-Date: Wed, 13 Dec 2023 19:30:30 +0000
-Message-ID: <274041.patch.031a082069a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] Merge pull request #268368 from NixOS/backport-255397-to-release-23.05
+Date: Wed, 13 Dec 2023 19:30:31 +0000
+Message-ID: <274041.patch.0c5678df521e@nixpkgs.nixlore.dev>
 In-Reply-To: <274041@nixpkgs.nixlore.dev>
 References: <274041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/031a082069a957e38c7043fae8f55f0811e6c9c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/0c5678df521e1407884205fe3ce3cf1d7df297db
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8ef120fdaca4528f369b90912128b43e938088c7)
----
- .../version-management/git-workspace/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-workspace/default.nix b/pkgs/applications/version-management/git-workspace/default.nix
-index e56e57201e57..7ceb970737c3 100644
---- a/pkgs/applications/version-management/git-workspace/default.nix
-+++ b/pkgs/applications/version-management/git-workspace/default.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "git-workspace";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "orf";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-dtOYMZGBnFwas/k3yHSNnKlVwwLUOx7QseshJWY1X4o=";
-+    sha256 = "sha256-9/t2MDZ5bYTuzCYTodeATqk+xqST2aQMr7Z1x5fPIuw=";
-   };
- 
--  cargoSha256 = "sha256-4zqbNhR8A0yPD/qIJgP6049bUunAKRyGmlNmC3yPc5Q=";
-+  cargoSha256 = "sha256-/drXVkYgdkFqZJsz2fNx3Ms21xYKQmwLXRJEmKSaikQ=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+[nixlore: commit 0c5678df521e1407884205fe3ce3cf1d7df297db is a merge and has no patch of its own.]

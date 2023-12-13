@@ -1,79 +1,85 @@
 From: "Jennifer Graul" <jennifer.graul@wobcom.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] pythonPackages.imia: init at 0.5.3
-Date: Wed, 13 Dec 2023 09:37:14 +0000
-Message-ID: <273939.patch.078552cd70f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pythonPackages.starlette-wtf: init at 0.4.3
+Date: Wed, 13 Dec 2023 09:37:15 +0000
+Message-ID: <273939.patch.edd85080425d@nixpkgs.nixlore.dev>
 In-Reply-To: <273939@nixpkgs.nixlore.dev>
 References: <273939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273939/commits/078552cd70f0c39b247ffcaf42bfdde1c0a19668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273939/commits/edd85080425d465a42288355bad80efcd2a606f6
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 66b2bad64215f7232d6db041b4c1f2bf7fc0158f)
+(cherry picked from commit 163b88845df0af4a1a3d8dd95be5a460bb6469ca)
 ---
- .../python-modules/imia/default.nix           | 39 +++++++++++++++++++
+ .../python-modules/starlette-wtf/default.nix  | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/imia/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/starlette-wtf/default.nix
 
-diff --git a/pkgs/development/python-modules/imia/default.nix b/pkgs/development/python-modules/imia/default.nix
+diff --git a/pkgs/development/python-modules/starlette-wtf/default.nix b/pkgs/development/python-modules/starlette-wtf/default.nix
 new file mode 100644
-index 000000000000..b5b855c92d74
+index 000000000000..113c1442a99e
 --- /dev/null
-+++ b/pkgs/development/python-modules/imia/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/starlette-wtf/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, poetry-core
++, fetchFromGitHub
++, setuptools
++, itsdangerous
++, python-multipart
 +, starlette
-+, fastapi
++, wtforms
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "imia";
-+  version = "0.5.3";
++  pname = "starlette-wtf";
++  version = "0.4.3";
 +  format = "pyproject";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-4CzevO7xgo8Hb1JHe/eGEtq/KCrJM0hV/7SRV2wmux8=";
++  src = fetchFromGitHub {
++    owner = "muicss";
++    repo = "starlette-wtf";
++    rev = "v${version}";
++    hash = "sha256-TSxcIgINRjQwiyhpGOEEpXJKcPlhFCxMQh4/GY1g1lw=";
 +  };
 +
 +  nativeBuildInputs = [
-+    poetry-core
++    setuptools
 +  ];
-+
 +  propagatedBuildInputs = [
++    itsdangerous
++    python-multipart
 +    starlette
-+    fastapi
++    wtforms
 +  ];
 +
-+  # running the real tests would require sqlalchemy 1.4 and starsessions 1.x
-+  doCheck = false;
-+  pythonImportsCheck = [ "imia" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
 +
 +  meta = with lib; {
-+    description = "An authentication library for Starlette and FastAPI";
-+    changelog = "https://github.com/alex-oleshkevich/imia/releases/tag/v${version}";
-+    homepage = "https://github.com/alex-oleshkevich/imia";
++    description = "A simple tool for integrating Starlette and WTForms";
++    changelog = "https://github.com/muicss/starlette-wtf/blob/v${version}/CHANGELOG.md";
++    homepage = "https://github.com/muicss/starlette-wtf";
 +    license = licenses.mit;
 +    maintainers = teams.wdz.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3aa69d48e05a..61c8a809aeee 100644
+index 61c8a809aeee..72c926b8a711 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5338,6 +5338,8 @@ self: super: with self; {
+@@ -13471,6 +13471,8 @@ self: super: with self; {
+     inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices;
+   };
  
-   imgtool = callPackage ../development/python-modules/imgtool { };
- 
-+  imia = callPackage ../development/python-modules/imia { };
++  starlette-wtf = callPackage ../development/python-modules/starlette-wtf { };
 +
-   iminuit = callPackage ../development/python-modules/iminuit { };
+   starkbank-ecdsa = callPackage ../development/python-modules/starkbank-ecdsa { };
  
-   immutabledict = callPackage ../development/python-modules/immutabledict { };
+   starline = callPackage ../development/python-modules/starline { };

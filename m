@@ -1,44 +1,15 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slack: 4.35.126 -> 4.35.131
-Date: Wed, 13 Dec 2023 17:52:03 +0000
-Message-ID: <274027.patch.d9cc0f40434e@nixpkgs.nixlore.dev>
-In-Reply-To: <274027@nixpkgs.nixlore.dev>
-References: <274027@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_darwin/make-bootstrap-tools.nix:_set_-headerpad?= =?utf-8?q?=5Fmax=5Finstall=5Fnames_for=E2=80=A6?=
+Date: Wed, 13 Dec 2023 17:58:16 +0000
+Message-ID: <273843.c1854456152@nixpkgs.nixlore.dev>
+In-Reply-To: <273843@nixpkgs.nixlore.dev>
+References: <273843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274027/commits/d9cc0f40434e98385973e32a12784c81499ee058
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273843#issuecomment-1854456152
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://slack.com/intl/de-de/release-notes/linux
----
- .../networking/instant-messengers/slack/default.nix  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
-index 2e1cae4fb2a3..05417bd8d6c5 100644
---- a/pkgs/applications/networking/instant-messengers/slack/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
-@@ -45,14 +45,14 @@ let
- 
-   pname = "slack";
- 
--  x86_64-darwin-version = "4.35.126";
--  x86_64-darwin-sha256 = "1fmcvj4ryf9k82hbrkb4fl7iki6v80msgrwsc7l996wzkg5j771n";
-+  x86_64-darwin-version = "4.36.134";
-+  x86_64-darwin-sha256 = "13s7vcbi180y221qh5dpvp9s94511lqwih3k52k61p98xjarrcwv";
- 
--  x86_64-linux-version = "4.35.126";
--  x86_64-linux-sha256 = "0axwmhr8r8q3ih91zxwj3z64fnjy7w4mzmlyxcp2iws5gd541lcm";
-+  x86_64-linux-version = "4.35.131";
-+  x86_64-linux-sha256 = "0mb33vvb36aavn52yvk5fiyc8f7z56cqm1siknaap707iqqfpwpb";
- 
--  aarch64-darwin-version = "4.35.126";
--  aarch64-darwin-sha256 = "0g477a31sdyxmg66aklpw359k1kk7vrd96vgcy5lxsvwvihiinkz";
-+  aarch64-darwin-version = "4.36.134";
-+  aarch64-darwin-sha256 = "0yyqmyicf4rkpvp6al2kb7g188xhg3m8hyi24a23yhnil8hk2r3v";
- 
-   version = {
-     x86_64-darwin = x86_64-darwin-version;
+Rebased against `master`.

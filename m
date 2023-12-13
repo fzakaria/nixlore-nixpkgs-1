@@ -1,51 +1,48 @@
-From: "asmundo" <asmundo@users.noreply.github.com>
+From: =?utf-8?q?=C3=85smund_=C3=98stvold?= <aos@resoptima.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] service buildkite-agent: make it possible add groups to agent users
-Date: Wed, 13 Dec 2023 09:10:36 +0000
-Message-ID: <273937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] service buildkite-agent: make it possible add groups to agent users
+Date: Wed, 13 Dec 2023 09:10:37 +0000
+Message-ID: <273937.patch.aeeb655646bf@nixpkgs.nixlore.dev>
+In-Reply-To: <273937@nixpkgs.nixlore.dev>
+References: <273937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273937/commits/aeeb655646bf2561d6a8c1a801193ec1c10a174e
 X-GitHub-Login: asmundo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only one extra group was add. Some times you want the agents users to be member of other groups like 'docker'. This change make this possible.
+Only one extra group was add. Some times you want the agents users to
+be member of other groups like 'docker'. This change make this possible.
 
-## Description of changes
-
-First see commit body explanation. The inability to set multiple memberships to a buildkite agent user is unpractical.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Florian Klink <flokli@flokli.de>
 ---
+ .../services/continuous-integration/buildkite-agents.nix  | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/273937
-base-commit: 20a9e5cfe9c6237f3047e805b34a88254fff9da7
+diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
+index a35ca4168074..2e488f83d4c3 100644
+--- a/nixos/modules/services/continuous-integration/buildkite-agents.nix
++++ b/nixos/modules/services/continuous-integration/buildkite-agents.nix
+@@ -35,6 +35,12 @@ let
+         type = lib.types.str;
+       };
+ 
++      extraGroups = lib.mkOption {
++        default = [ "keys" ];
++        description = lib.mdDoc "Groups the user for this buildkite agent should belong to";
++        type = lib.types.listOf lib.types.str;
++      };
++
+       runtimePackages = lib.mkOption {
+         default = [ pkgs.bash pkgs.gnutar pkgs.gzip pkgs.git pkgs.nix ];
+         defaultText = lib.literalExpression "[ pkgs.bash pkgs.gnutar pkgs.gzip pkgs.git pkgs.nix ]";
+@@ -150,7 +156,7 @@ in
+       home = cfg.dataDir;
+       createHome = true;
+       description = "Buildkite agent user";
+-      extraGroups = [ "keys" ];
++      extraGroups = cfg.extraGroups;
+       isSystemUser = true;
+       group = "buildkite-agent-${name}";
+     };

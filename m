@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phunehehe" <phunehehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-run-bin: 1.5.0 -> 1.6.0
-Date: Wed, 13 Dec 2023 13:29:45 +0000
-Message-ID: <273974.patch.c0a56eb2e801@nixpkgs.nixlore.dev>
-In-Reply-To: <273974@nixpkgs.nixlore.dev>
-References: <273974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quinze: init at 2018-09-22
+Date: Wed, 13 Dec 2023 13:35:02 +0000
+Message-ID: <273789.rc1425364467@nixpkgs.nixlore.dev>
+In-Reply-To: <273789.rc1424982818@nixpkgs.nixlore.dev>
+References: <273789@nixpkgs.nixlore.dev> <273789.rc1424982818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273974/commits/c0a56eb2e801c3938a6e6c1dc70ec2e8a676adad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273789#discussion_r1425364467
+X-GitHub-Login: phunehehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-run-bin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -30026,6 +30026,8 @@ with pkgs;
+>  
+>    quattrocento-sans = callPackage ../data/fonts/quattrocento-sans { };
+>  
+> +  quinze = callPackage ../data/fonts/quinze { };
+> +
 
-diff --git a/pkgs/development/tools/rust/cargo-run-bin/default.nix b/pkgs/development/tools/rust/cargo-run-bin/default.nix
-index 91d914422277..facc1566a990 100644
---- a/pkgs/development/tools/rust/cargo-run-bin/default.nix
-+++ b/pkgs/development/tools/rust/cargo-run-bin/default.nix
-@@ -5,14 +5,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-run-bin";
--  version = "1.5.0";
-+  version = "1.6.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-FPkZk5qKHrRR3V8s04yLgOVOKj+Rln3Cu/VW2bnr2fE=";
-+    hash = "sha256-PB44m39TDH1z8N3DrxAlZ/FKOdZmpe+U84tbmBBP9VQ=";
-   };
- 
--  cargoHash = "sha256-aFHuIEDpGCel1FC7D0hTUmzHbEj7wVarsE0wNZ/3Khw=";
-+  cargoHash = "sha256-FMlirUr3c8QhnTmTHvfNPff7PYlWSl83vCGLOLbyaR4=";
- 
-   # multiple impurities in tests
-   doCheck = false;
+oh that's nice <3
+done

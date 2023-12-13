@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbig2dec: Fix cross-compilation
-Date: Wed, 13 Dec 2023 17:24:37 +0000
-Message-ID: <274011.c1854409101@nixpkgs.nixlore.dev>
-In-Reply-To: <274011@nixpkgs.nixlore.dev>
-References: <274011@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_darwin/make-bootstrap-tools.nix:_set_-headerpad?= =?utf-8?q?=5Fmax=5Finstall=5Fnames_for=E2=80=A6?=
+Date: Wed, 13 Dec 2023 17:30:23 +0000
+Message-ID: <273843.r1780156324@nixpkgs.nixlore.dev>
+In-Reply-To: <273843@nixpkgs.nixlore.dev>
+References: <273843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274011#issuecomment-1854409101
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273843#pullrequestreview-1780156324
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nah, rebasing and pushing caused the review requests. Next time mark as draft before the rebase, then ofborg/github doesn't start requesting reviews.
+Approved.
+
+Tested localy works fine aarch64
+
+Reviewed-by: shyim <shyim@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "fr33zing" <fr33zing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_minetest_5.7.0_=E2=86=92_5.8.0?=
-Date: Wed, 13 Dec 2023 06:45:04 +0000
-Message-ID: <273207.closed.1702449904@nixpkgs.nixlore.dev>
-In-Reply-To: <273207@nixpkgs.nixlore.dev>
-References: <273207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad-realthunder: init at 2023.01.31
+Date: Wed, 13 Dec 2023 06:54:45 +0000
+Message-ID: <273555.c1853361969@nixpkgs.nixlore.dev>
+In-Reply-To: <273555@nixpkgs.nixlore.dev>
+References: <273555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273207
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273555#issuecomment-1853361969
+X-GitHub-Login: fr33zing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Renamed package from freecad-linkbranch to freecad-realthunder as that is the name realthunder used when they published it here: https://snapcraft.io/freecad-realthunder

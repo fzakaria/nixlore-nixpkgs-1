@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: typst-lsp
-Date: Wed, 13 Dec 2023 15:06:23 +0000
-Message-ID: <273835.c1854088938@nixpkgs.nixlore.dev>
-In-Reply-To: <273835@nixpkgs.nixlore.dev>
-References: <273835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] wasm-tools: 1.0.52 -> 1.0.54
+Date: Wed, 13 Dec 2023 15:09:17 +0000
+Message-ID: <273980.c1854094226@nixpkgs.nixlore.dev>
+In-Reply-To: <273980@nixpkgs.nixlore.dev>
+References: <273980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273835#issuecomment-1854088938
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273980#issuecomment-1854094226
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fix might help: https://github.com/ipetkov/crane/pull/481
+Result of `nixpkgs-review pr 273980` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- wasm-tools

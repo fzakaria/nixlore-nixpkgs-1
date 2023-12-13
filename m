@@ -1,38 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] firefox-esr-115-unwrapped: 115.4.0esr -> 115.5.0esr
-Date: Wed, 13 Dec 2023 19:30:59 +0000
-Message-ID: <274041.patch.21f3e19708ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] standardnotes: 3.167.2 -> 3.181.23
+Date: Wed, 13 Dec 2023 19:31:00 +0000
+Message-ID: <274041.patch.3d10e2d3a8bb@nixpkgs.nixlore.dev>
 In-Reply-To: <274041@nixpkgs.nixlore.dev>
 References: <274041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/21f3e19708ae21ca921d9b2b8b01435b179e42cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/3d10e2d3a8bb5954cbded6ee51f98294e5b1b4cc
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/115.5.0/releasenotes/
-(cherry picked from commit f6169c3bf310a3f4d7f6b4809bd0e5c08871be84)
+(cherry picked from commit 3ed7bf9cdcd36602e7a38770610c96bbfe9b1b44)
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/standardnotes/src.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 484fbc1f9bb1..6d36a3c5be03 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -87,11 +87,11 @@
- 
-   firefox-esr-115 = buildMozillaMach rec {
-     pname = "firefox-esr-115";
--    version = "115.4.0esr";
-+    version = "115.5.0esr";
-     applicationName = "Mozilla Firefox ESR";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "3ee680c5c503df7e4913794b7029ccffc10889f8f259f16030b24c1c18c1528439123532374ccb3a7e7a0d5d64068949cb85638a29694a7d99b74dd403ddefdc";
-+      sha512 = "5ee722884cd545cf5146f414526b4547286625f4f5996a409d7f64f115633fb7eb74d202e82f175fd5b2d24cce88deee70020fcb284055fcdea3d39da182074e";
-     };
- 
-     meta = {
+diff --git a/pkgs/applications/editors/standardnotes/src.json b/pkgs/applications/editors/standardnotes/src.json
+index ab59232d859e..62e1ae0d9525 100644
+--- a/pkgs/applications/editors/standardnotes/src.json
++++ b/pkgs/applications/editors/standardnotes/src.json
+@@ -1,13 +1,13 @@
+ {
+-  "version": "3.167.2",
++  "version": "3.181.23",
+   "deb": {
+     "x86_64-linux": {
+-      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.167.2/standard-notes-3.167.2-linux-amd64.deb",
+-      "hash": "sha512-xW08R1oZm8lw8Iap/TT29WJCagmcQNWXzdSDY8pArG9Fjv8nm+DcV6paVL35Hj35Dk9CJdf1KxeTRB9JW6u3dg=="
++      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.181.23/standard-notes-3.181.23-linux-amd64.deb",
++      "hash": "sha512-zWjST3guI0qifvZIwSLJ0nIpU12Mu3+m25Xdoqv0BQC7tscChEdCGUAJRUKHEf0b8l4uvp8qBGHiBOfbrIi//w=="
+     },
+     "aarch64-linux": {
+-      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.167.2/standard-notes-3.167.2-linux-arm64.deb",
+-      "hash": "sha512-ua0lg6aK++RDi4WyCYygHoQasYD4+I21ip5To9ImMN072vJSyAoz9gxs8HBF+uEl4/uUBdlMCQHEioYMeJCwbw=="
++      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.181.23/standard-notes-3.181.23-linux-arm64.deb",
++      "hash": "sha512-7R5Ym44mrVgUiqdt6NL8F9uUUOroQRxwn30xKThyIQm2HGRUJivRfOws98El9zV8bKG1khk4DZaMiLQSMjrtaQ=="
+     }
+   }
+ }

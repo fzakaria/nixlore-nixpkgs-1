@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] agdaPackages.standard-library: 1.7.3 -> 2.0
-Date: Wed, 13 Dec 2023 09:46:28 +0000
-Message-ID: <273765.c1853585461@nixpkgs.nixlore.dev>
-In-Reply-To: <273765@nixpkgs.nixlore.dev>
-References: <273765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Linux hardened kernel updates for 2023-12-12
+Date: Wed, 13 Dec 2023 09:50:25 +0000
+Message-ID: <273841.c1853591698@nixpkgs.nixlore.dev>
+In-Reply-To: <273841@nixpkgs.nixlore.dev>
+References: <273841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273765#issuecomment-1853585461
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273841#issuecomment-1853591698
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that this would break `agda-categories`. Can we give them some time & warning to update their library before merging?
+Building Hardened 6.6.6 on aarch64 with boot.zfs.removeLinuxDRM

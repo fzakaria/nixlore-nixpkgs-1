@@ -1,19 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ostinato: 1.2.0 -> 1.3.0
-Date: Wed, 13 Dec 2023 00:11:47 +0000
-Message-ID: <273856.c1853061244@nixpkgs.nixlore.dev>
-In-Reply-To: <273856@nixpkgs.nixlore.dev>
-References: <273856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbil: fix soname of libgerbil on darwin
+Date: Wed, 13 Dec 2023 00:12:50 +0000
+Message-ID: <273803.merged.1702426370@nixpkgs.nixlore.dev>
+In-Reply-To: <273803@nixpkgs.nixlore.dev>
+References: <273803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273856#issuecomment-1853061244
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273803
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273856` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ostinato
+Merged into master as 972446d305970cd69e78746c06d2cd5fd1669b5c.

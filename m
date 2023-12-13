@@ -1,20 +1,19 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd functions changed or broken running networkd and NixOS 23.11
-Date: Wed, 13 Dec 2023 11:40:10 +0000
-Message-ID: <272426.c1853759747@nixpkgs.nixlore.dev>
-In-Reply-To: <272426@nixpkgs.nixlore.dev>
-References: <272426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprland: 0.32.3 -> 0.33.1
+Date: Wed, 13 Dec 2023 18:44:06 +0000
+Message-ID: <272333.r1780274464@nixpkgs.nixlore.dev>
+In-Reply-To: <272333@nixpkgs.nixlore.dev>
+References: <272333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272426#issuecomment-1853759747
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272333#pullrequestreview-1780274464
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nevermind, I fail at reading comprehension. Paring down the test to simply `getent hosts HOSTNAME` I can reproduce the failure to respond with the actual hostname (so networkd and legacy differed in more ways than one before 23.05, but that's another issue)
+Approved.
 
+It works as expected
 
-And it is sufficient to override `systemd.package` to fix the issue, reverting the upstream PR, so @arianvp is correct.
-
-https://github.com/srhb/repro-resolved-host/blob/9c8118265cefbac317472c1644e142973bf34b85/flake.nix#L52-L63
+Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>

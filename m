@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-cyclonedx: 0.3.8 -> 0.4.1
-Date: Wed, 13 Dec 2023 22:54:10 +0000
-Message-ID: <272894.merged.1702508050@nixpkgs.nixlore.dev>
-In-Reply-To: <272894@nixpkgs.nixlore.dev>
-References: <272894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] auto-patchelf: add support for __structuredAttrs
+Date: Wed, 13 Dec 2023 23:17:42 +0000
+Message-ID: <272752.c1854842742@nixpkgs.nixlore.dev>
+In-Reply-To: <272752@nixpkgs.nixlore.dev>
+References: <272752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272894
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272752#issuecomment-1854842742
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd04bea4cbf76f86f244b9e2549fca066db8ddff.
+> ran into this issue earlier... I'll try to find what package it was and get a minimal repo.
+
+Turns out I had a different issue with `autoPatchelfHook`...

@@ -1,36 +1,17 @@
-From: "nicoo" <nicoo@mur.at>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.chapterskip: Add missing metadata
-Date: Wed, 13 Dec 2023 00:59:19 +0000
-Message-ID: <273862.patch.86e2b649ab4f@nixpkgs.nixlore.dev>
-In-Reply-To: <273862@nixpkgs.nixlore.dev>
-References: <273862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supabase-cli: 1.112.0 -> 1.123.6
+Date: Wed, 13 Dec 2023 01:03:25 +0000
+Message-ID: <273836.c1853102423@nixpkgs.nixlore.dev>
+In-Reply-To: <273836@nixpkgs.nixlore.dev>
+References: <273836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273862/commits/86e2b649ab4f7394faf934d030173f6d0119776c
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273836#issuecomment-1853102423
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/chapterskip.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/applications/video/mpv/scripts/chapterskip.nix b/pkgs/applications/video/mpv/scripts/chapterskip.nix
-index bffc27bd1eac..20de5d88fd33 100644
---- a/pkgs/applications/video/mpv/scripts/chapterskip.nix
-+++ b/pkgs/applications/video/mpv/scripts/chapterskip.nix
-@@ -14,7 +14,13 @@ buildLua {
-   };
- 
-   meta = {
-+    description = "Automatically skips chapters based on title";
-+    longDescription = ''
-+    MPV script that skips chapters based on their title, categorized using regexes.
-+    The set of skipped categories can be configured globally, or by an auto-profile.
-+    '';
-     homepage = "https://github.com/po5/chapterskip";
-+    license = lib.licenses.unfree;  # https://github.com/po5/chapterskip/issues/10
-     maintainers = with lib.maintainers; [ nicoo ];
-   };
- }
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1304

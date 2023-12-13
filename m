@@ -1,27 +1,27 @@
-From: "lromor" <lromor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdicom: init at 1.0.5
-Date: Wed, 13 Dec 2023 09:41:33 +0000
-Message-ID: <263214.rc1425096522@nixpkgs.nixlore.dev>
-In-Reply-To: <263214.rc1423553787@nixpkgs.nixlore.dev>
-References: <263214@nixpkgs.nixlore.dev> <263214.rc1423553787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python311Packages.spacy: 3.6.1 -> 3.7.2
+Date: Wed, 13 Dec 2023 23:31:59 +0000
+Message-ID: <263210.rc1425991333@nixpkgs.nixlore.dev>
+In-Reply-To: <263210.patch.2e54e0c0caae@nixpkgs.nixlore.dev>
+References: <263210@nixpkgs.nixlore.dev> <263210.patch.2e54e0c0caae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263214#discussion_r1425096522
-X-GitHub-Login: lromor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263210#discussion_r1425991333
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libdicom/default.nix b/pkgs/development/libraries/libdicom/default.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/development/python-modules/weasel/default.nix b/pkgs/development/python-modules/weasel/default.nix
+> @@ -0,0 +1,83 @@
 > [...]
-> +    rev = "v${finalAttrs.version}";
-> +    sha256 = "sha256-9n0Gp9+fmTM/shgWC8zpwt1pic9BrvDubOt7f+ZDMeE=";
-> +  };
-> +
-> +  buildInputs = [ uthash ];
-> +
-> +  nativeBuildInputs = [ meson ninja pkg-config ]
-> +    ++ lib.optionals (!finalAttrs.finalPackage.doCheck) [ check ];
+> +    isort
+> +    mypy
+> +    packaging
+> +    pre-commit
+> +    pydantic
+> +    pytest
+> +    requests
+> +    ruff
 
-Thanks for catching that! :)
+The dev and lint dependencies should not be included here. Going to create a PR to fix that.

@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprland: 0.32.3 -> 0.33.1
-Date: Wed, 13 Dec 2023 20:16:16 +0000
-Message-ID: <272333.merged.1702498576@nixpkgs.nixlore.dev>
-In-Reply-To: <272333@nixpkgs.nixlore.dev>
-References: <272333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vault: 1.14.7 -> 1.14.8, vault-bin: 1.15.3 -> 1.15.4
+Date: Wed, 13 Dec 2023 20:36:14 +0000
+Message-ID: <272492.c1854665292@nixpkgs.nixlore.dev>
+In-Reply-To: <272492@nixpkgs.nixlore.dev>
+References: <272492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272333
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272492#issuecomment-1854665292
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79ddf33f84364fa3b857ac3d06ecce91d8429ba5.
+Fixes CVE-2023-6337
+
+https://discuss.hashicorp.com/t/hcsec-2023-34-vault-vulnerable-to-denial-of-service-through-memory-exhaustion-when-handling-large-http-requests/60741

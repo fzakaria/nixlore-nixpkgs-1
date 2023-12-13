@@ -1,17 +1,15 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.6.4-zen1 -> 6.6.6-zen1, linuxKernel.kernels.linux_lqx: 6.6.4-lqx1 -> 6.6.6-lqx1
-Date: Wed, 13 Dec 2023 20:13:44 +0000
-Message-ID: <273938.r1780413706@nixpkgs.nixlore.dev>
-In-Reply-To: <273938@nixpkgs.nixlore.dev>
-References: <273938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/attrsets: Document and link Nix language operators
+Date: Wed, 13 Dec 2023 20:14:01 +0000
+Message-ID: <274022.c1854637922@nixpkgs.nixlore.dev>
+In-Reply-To: <274022@nixpkgs.nixlore.dev>
+References: <274022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273938#pullrequestreview-1780413706
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274022#issuecomment-1854637922
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JerrySM64 <JerrySM64@users.noreply.github.com>
+Manual builds, no need to wait for CI.

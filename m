@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 3.10.2 -> 3.11.0
-Date: Wed, 13 Dec 2023 14:46:33 +0000
-Message-ID: <273755.c1854052265@nixpkgs.nixlore.dev>
-In-Reply-To: <273755@nixpkgs.nixlore.dev>
-References: <273755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tectonic, biber-for-tectonic: wrap tectonic with biber-2.17, fix #88067
+Date: Wed, 13 Dec 2023 14:51:49 +0000
+Message-ID: <273740.rc1425469461@nixpkgs.nixlore.dev>
+In-Reply-To: <273740.rc1425322047@nixpkgs.nixlore.dev>
+References: <273740@nixpkgs.nixlore.dev> <273740.rc1425322047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273755#issuecomment-1854052265
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273740#discussion_r1425469461
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is [nextcloud/desktop@`v3.11.0` (release)](https://github.com/nextcloud/desktop/releases/tag/v3.11.0).
+> diff --git a/pkgs/tools/typesetting/tectonic/wrapper.nix b/pkgs/tools/typesetting/tectonic/wrapper.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +      `biber-${version}`, to prevent conflict with the `biber` bundled with
+> +      texlive in nixpkgs. Example use:
+> +
+> +          let
+> +            pkgs = <...>; # import nixpkgs here
+> +          in pkgs.tectonic-with-biber.override {
+> +            biber = pkgs.biberVersions.biber-for-tectonic;
+> +          }
 
-That's just the auto generated one from GitHub which is basically just git log. I refrain from calling this changelog. Not even breaking or major changes are sorted to the top and unless you know, you don't know what's going on.
+The original design is to have multiple bibers that the user can easily hot swap. I think we don't really need this anymore! Removed.

@@ -1,17 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juce: 7.0.7 -> 7.0.9
-Date: Wed, 13 Dec 2023 22:30:52 +0000
-Message-ID: <274037.r1780597731@nixpkgs.nixlore.dev>
-In-Reply-To: <274037@nixpkgs.nixlore.dev>
-References: <274037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdal: 2.5.6 -> 2.6.2
+Date: Wed, 13 Dec 2023 22:31:44 +0000
+Message-ID: <273948.c1854800559@nixpkgs.nixlore.dev>
+In-Reply-To: <273948@nixpkgs.nixlore.dev>
+References: <273948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274037#pullrequestreview-1780597731
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273948#issuecomment-1854800559
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+QGIS LTR needs https://github.com/qgis/QGIS/pull/54940 to be backported .

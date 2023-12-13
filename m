@@ -1,41 +1,15 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "gngram" <gngram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] discord-canary: 0.0.329 -> 0.0.340
-Date: Wed, 13 Dec 2023 19:30:24 +0000
-Message-ID: <274041.patch.46c8f0b33cc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] Merge pull request #268361 from NixOS/backport-268195-to-release-23.05
+Date: Wed, 13 Dec 2023 19:30:25 +0000
+Message-ID: <274041.patch.8597d40b156b@nixpkgs.nixlore.dev>
 In-Reply-To: <274041@nixpkgs.nixlore.dev>
 References: <274041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/46c8f0b33cc52c966502809d3456430e77451b9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274041/commits/8597d40b156b9eee77f7a6da5d9da32e6982e575
 X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7cf849dad0381476f3c8f717b78ce4fc34da1011)
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 09f09909ca23..554314e36a5f 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -8,7 +8,7 @@ let
-   } else {
-     stable = "0.0.284";
-     ptb = "0.0.87";
--    canary = "0.0.329";
-+    canary = "0.0.340";
-     development = "0.0.2";
-   };
-   version = versions.${branch};
-@@ -42,7 +42,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
--        hash = "sha256-B4LPFts+sx8GpZp9iRbwapUYrK4c9unH+mAoODGqDgU=";
-+        hash = "sha256-LfixXyCoTnifw2GVAnCDnBla757JyGzbvUJwY4UhgGI=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
+[nixlore: commit 8597d40b156b9eee77f7a6da5d9da32e6982e575 is a merge and has no patch of its own.]

@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.anova-wifi: init at 0.10.3
-Date: Thu, 14 Dec 2023 13:24:34 +0000
-Message-ID: <274149.rc1426714966@nixpkgs.nixlore.dev>
-In-Reply-To: <274149.patch.7e6bc49753eb@nixpkgs.nixlore.dev>
-References: <274149@nixpkgs.nixlore.dev> <274149.patch.7e6bc49753eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-files: 6.5.2 -> 6.5.3
+Date: Thu, 14 Dec 2023 13:28:08 +0000
+Message-ID: <274107.merged.1702560488@nixpkgs.nixlore.dev>
+In-Reply-To: <274107@nixpkgs.nixlore.dev>
+References: <274107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274149#discussion_r1426714966
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274107
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/anova-wifi/default.nix b/pkgs/development/python-modules/anova-wifi/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  version = "0.10.3";
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.10";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Lash-L";
-> +    repo = lib.replaceStrings ["-"] ["_"] pname;
-
-A simple string would have done it, you know? :zany_face:
+Merged into master as bc120559075a89510e227a54c734d0065dc924ca.

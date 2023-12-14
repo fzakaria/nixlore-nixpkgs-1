@@ -1,57 +1,51 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.jax: 0.4.21 -> 0.4.23
-Date: Thu, 14 Dec 2023 09:20:49 +0000
-Message-ID: <274184.patch.d0b8914d4a10@nixpkgs.nixlore.dev>
-In-Reply-To: <274184@nixpkgs.nixlore.dev>
-References: <274184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] SDL2_image: 2.6.3 -> 2.8.2
+Date: Thu, 14 Dec 2023 09:21:55 +0000
+Message-ID: <274185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274184/commits/d0b8914d4a10c43c9e2041457c2928c5c9e3a90a
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274185
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://jax.readthedocs.io/en/latest/changelog.html#jax-0-4-23-dec-13-2023
----
- pkgs/development/python-modules/jax/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Changes:
+- https://github.com/libsdl-org/SDL_image/releases/tag/release-2.8.1
+- https://github.com/libsdl-org/SDL_image/releases/tag/release-2.8.0
 
-diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
-index d2052cccecb0..f60310bdef14 100644
---- a/pkgs/development/python-modules/jax/default.nix
-+++ b/pkgs/development/python-modules/jax/default.nix
-@@ -6,6 +6,7 @@
- , fetchFromGitHub
- , jaxlib
- , jaxlib-bin
-+, hypothesis
- , lapack
- , matplotlib
- , ml-dtypes
-@@ -27,7 +28,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "jax";
--  version = "0.4.21";
-+  version = "0.4.23";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -37,7 +38,7 @@ buildPythonPackage rec {
-     repo = "jax";
-     # google/jax contains tags for jax and jaxlib. Only use jax tags!
-     rev = "refs/tags/${pname}-v${version}";
--    hash = "sha256-CMsW/t4/itJxN4pST8EKkN0ooHWdjRnLs073FwbXRJM=";
-+    hash = "sha256-PDa3yVH/sszGbWkVkJ+19FdOr3oqdYk+OdbeUTMTDuU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -59,6 +60,7 @@ buildPythonPackage rec {
-   ] ++ lib.optional (pythonOlder "3.10") importlib-metadata;
- 
-   nativeCheckInputs = [
-+    hypothesis
-     jaxlib'
-     matplotlib
-     pytestCheckHook
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274185
+base-commit: 5298cf470c1ef9679a5d80725418a1ad98e8f8e5

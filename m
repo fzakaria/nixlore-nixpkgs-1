@@ -1,48 +1,51 @@
-From: "garaiza-93" <garaiza-93@users.noreply.github.com>
+From: "Gustavo Araiza" <57430880+garaiza-93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mupen64plus: Add patch to run larger ROMs
-Date: Thu, 14 Dec 2023 22:00:13 +0000
-Message-ID: <274312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mupen64plus: Add patch to run larger ROMs
+Date: Thu, 14 Dec 2023 22:00:14 +0000
+Message-ID: <274312.patch.cabcbb5a6d73@nixpkgs.nixlore.dev>
+In-Reply-To: <274312@nixpkgs.nixlore.dev>
+References: <274312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274312/commits/cabcbb5a6d73f02411b2c36c91814f7574bc8fc8
 X-GitHub-Login: garaiza-93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Lots of ROM hacks are larger than 64mb, which `mupen64plus` can't handle. This adds a patch to allow for larger ROMs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/emulators/mupen64plus/default.nix |  1 +
+ .../emulators/mupen64plus/larger_cart_rom.patch     | 13 +++++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/applications/emulators/mupen64plus/larger_cart_rom.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274312
-base-commit: 66dfb4f60f77de162c6fa785e5b1a0ca658d6a9b
+diff --git a/pkgs/applications/emulators/mupen64plus/default.nix b/pkgs/applications/emulators/mupen64plus/default.nix
+index ba8c69cfb3e0..fa97edb295ae 100644
+--- a/pkgs/applications/emulators/mupen64plus/default.nix
++++ b/pkgs/applications/emulators/mupen64plus/default.nix
+@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
+       stripLen = 1;
+       extraPrefix = "source/mupen64plus-core/";
+     })
++    ./larger_cart_rom.patch
+   ];
+ 
+   nativeBuildInputs = [ pkg-config nasm ];
+diff --git a/pkgs/applications/emulators/mupen64plus/larger_cart_rom.patch b/pkgs/applications/emulators/mupen64plus/larger_cart_rom.patch
+new file mode 100644
+index 000000000000..103e4466e9a2
+--- /dev/null
++++ b/pkgs/applications/emulators/mupen64plus/larger_cart_rom.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/device/cart/cart_rom.c b/src/device/cart/cart_rom.c
++index 86657df1..64233b75 100644
++--- a/src/device/cart/cart_rom.c
+++++ b/src/device/cart/cart_rom.c
++@@ -32,7 +32,7 @@
++ #define __STDC_FORMAT_MACROS
++ #include <inttypes.h>
++ 
++-#define CART_ROM_ADDR_MASK UINT32_C(0x03ffffff);
+++#define CART_ROM_ADDR_MASK UINT32_C(0x0fffffff);
++ 
++ 
++ void init_cart_rom(struct cart_rom* cart_rom,

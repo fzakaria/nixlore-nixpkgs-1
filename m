@@ -1,16 +1,16 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] esdm: update module after 1.0.1 changes
-Date: Thu, 14 Dec 2023 21:36:54 +0000
-Message-ID: <274307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/esdm: simplify module
+Date: Thu, 14 Dec 2023 21:36:55 +0000
+Message-ID: <274307.patch.36f1c0c2b3ab@nixpkgs.nixlore.dev>
+In-Reply-To: <274307@nixpkgs.nixlore.dev>
+References: <274307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274307/commits/36f1c0c2b3ab4d6e12a8888950cc636d2197b587
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-esdm: simplify module
 
 ESDM 1.0.1 fixed bugs related to Linux compatibility layer with CUSE.
 
@@ -21,38 +21,137 @@ them (services.esdm.linuxCompatServices).
 Furthermore, a small helper was added to ESDM 1.0.1 in order to deal
 with resume/suspend/hibernate (FUSE needs to be unblocked).
 
-## Description of changes
+Removed options are marked.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
+ nixos/modules/services/security/esdm.nix | 101 ++++++-----------------
+ 1 file changed, 26 insertions(+), 75 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274307
-base-commit: fc405ec2d865736e49f747699f21e0eacdf5ea7d
+diff --git a/nixos/modules/services/security/esdm.nix b/nixos/modules/services/security/esdm.nix
+index 134b4be1a94c..c34fba1b3c75 100644
+--- a/nixos/modules/services/security/esdm.nix
++++ b/nixos/modules/services/security/esdm.nix
+@@ -4,49 +4,33 @@ let
+   cfg = config.services.esdm;
+ in
+ {
++  imports = [
++    # removed option 'services.esdm.cuseRandomEnable'
++    (lib.mkRemovedOptionModule [ "services" "esdm" "cuseRandomEnable" ] ''
++      Use services.esdm.enableLinuxCompatServices instead.
++    '')
++    # removed option 'services.esdm.cuseUrandomEnable'
++    (lib.mkRemovedOptionModule [ "services" "esdm" "cuseUrandomEnable" ] ''
++      Use services.esdm.enableLinuxCompatServices instead.
++    '')
++    # removed option 'services.esdm.procEnable'
++    (lib.mkRemovedOptionModule [ "services" "esdm" "procEnable" ] ''
++      Use services.esdm.enableLinuxCompatServices instead.
++    '')
++    # removed option 'services.esdm.verbose'
++    (lib.mkRemovedOptionModule [ "services" "esdm" "verbose" ] ''
++      There is no replacement.
++    '')
++  ];
++
+   options.services.esdm = {
+     enable = lib.mkEnableOption (lib.mdDoc "ESDM service configuration");
+     package = lib.mkPackageOption pkgs "esdm" { };
+-    serverEnable = lib.mkOption {
+-      type = lib.types.bool;
+-      default = true;
+-      description = lib.mdDoc ''
+-        Enable option for ESDM server service. If serverEnable == false, then the esdm-server
+-        will not start. Also the subsequent services esdm-cuse-random, esdm-cuse-urandom
+-        and esdm-proc will not start as these have the entry Want=esdm-server.service.
+-      '';
+-    };
+-    cuseRandomEnable = lib.mkOption {
+-      type = lib.types.bool;
+-      default = true;
+-      description = lib.mdDoc ''
+-        Enable option for ESDM cuse-random service. Determines if the esdm-cuse-random.service
+-        is started.
+-      '';
+-    };
+-    cuseUrandomEnable = lib.mkOption {
+-      type = lib.types.bool;
+-      default = true;
+-      description = lib.mdDoc ''
+-        Enable option for ESDM cuse-urandom service. Determines if the esdm-cuse-urandom.service
+-        is started.
+-      '';
+-    };
+-    procEnable = lib.mkOption {
++    enableLinuxCompatServices = lib.mkOption {
+       type = lib.types.bool;
+       default = true;
+       description = lib.mdDoc ''
+-        Enable option for ESDM proc service. Determines if the esdm-proc.service
+-        is started.
+-      '';
+-    };
+-    verbose = lib.mkOption {
+-      type = lib.types.bool;
+-      default = false;
+-      description = lib.mdDoc ''
+-        Enable verbose ExecStart for ESDM. If verbose == true, then the corresponding "ExecStart"
+-        values of the 4 aforementioned services are overwritten with the option
+-        for the highest verbosity.
++        Enable /dev/random, /dev/urandom and /proc/sys/kernel/random/* userspace wrapper.
+       '';
+     };
+   };
+@@ -55,46 +39,13 @@ in
+     lib.mkMerge [
+       ({
+         systemd.packages = [ cfg.package ];
+-      })
+-      # It is necessary to set those options for these services to be started by systemd in NixOS
+-      (lib.mkIf cfg.serverEnable {
+         systemd.services."esdm-server".wantedBy = [ "basic.target" ];
+-        systemd.services."esdm-server".serviceConfig = lib.mkIf cfg.verbose {
+-          ExecStart = [
+-            " " # unset previous value defined in 'esdm-server.service'
+-            "${cfg.package}/bin/esdm-server -f -vvvvvv"
+-          ];
+-        };
+-      })
+-
+-      (lib.mkIf cfg.cuseRandomEnable {
+-        systemd.services."esdm-cuse-random".wantedBy = [ "basic.target" ];
+-        systemd.services."esdm-cuse-random".serviceConfig = lib.mkIf cfg.verbose {
+-          ExecStart = [
+-            " " # unset previous value defined in 'esdm-cuse-random.service'
+-            "${cfg.package}/bin/esdm-cuse-random -f -v 6"
+-          ];
+-        };
+       })
+-
+-      (lib.mkIf cfg.cuseUrandomEnable {
+-        systemd.services."esdm-cuse-urandom".wantedBy = [ "basic.target" ];
+-        systemd.services."esdm-cuse-urandom".serviceConfig = lib.mkIf cfg.verbose {
+-          ExecStart = [
+-            " " # unset previous value defined in 'esdm-cuse-urandom.service'
+-            "${config.services.esdm.package}/bin/esdm-cuse-urandom -f -v 6"
+-          ];
+-        };
+-      })
+-
+-      (lib.mkIf cfg.procEnable {
+-        systemd.services."esdm-proc".wantedBy = [ "basic.target" ];
+-        systemd.services."esdm-proc".serviceConfig = lib.mkIf cfg.verbose {
+-          ExecStart = [
+-            " " # unset previous value defined in 'esdm-proc.service'
+-            "${cfg.package}/bin/esdm-proc --relabel -f -o allow_other /proc/sys/kernel/random -v 6"
+-          ];
+-        };
++      # It is necessary to set those options for these services to be started by systemd in NixOS
++      (lib.mkIf cfg.enableLinuxCompatServices {
++        systemd.targets."esdm-linux-compat".wantedBy = [ "basic.target" ];
++        systemd.services."esdm-server-suspend".wantedBy = [ "sleep.target" "suspend.target" "hibernate.target" ];
++        systemd.services."esdm-server-resume".wantedBy = [ "sleep.target" "suspend.target" "hibernate.target" ];
+       })
+     ]);
+ 

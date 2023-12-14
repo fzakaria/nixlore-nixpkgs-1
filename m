@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway*: move to pkgs/by-name && swayfx: wrap like sway
-Date: Thu, 14 Dec 2023 20:42:13 +0000
-Message-ID: <273762.rc1427262995@nixpkgs.nixlore.dev>
-In-Reply-To: <273762.rc1425898307@nixpkgs.nixlore.dev>
-References: <273762@nixpkgs.nixlore.dev> <273762.rc1425898307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: Test for broken URLs in `manpage-urls.json`
+Date: Thu, 14 Dec 2023 20:43:02 +0000
+Message-ID: <273773.rc1427263718@nixpkgs.nixlore.dev>
+In-Reply-To: <273773.r1782696255@nixpkgs.nixlore.dev>
+References: <273773@nixpkgs.nixlore.dev> <273773.r1782696255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273762#discussion_r1427262995
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273773#discussion_r1427263718
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/swayfx-unwrapped/package.nix b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  isNixOS ? false,
-> +  enableXWayland ? true,
-> +  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
-> +  trayEnabled ? systemdSupport,
-> +}:
-> +
-> +sway-unwrapped.overrideAttrs (
-> +  oldAttrs: rec {
+> diff --git a/maintainers/scripts/doc/check-manpage-urls.py b/maintainers/scripts/doc/check-manpage-urls.py
 
-I hope that is not the intended outcome of the RFC because that looks indeed wonky
+Oh and if we run it in CI, I guess this doesn't need to be a maintainer script. Probably `pkgs/test/check-manpage-urls/run.py` would be a good place, you can put the docs in a `README.md` next to it. Though we probably don't want to add it to `pkgs/test/default.nix`, because then it would get built by Hydra (since it's impure).
+
+I'm not very sure though, Nixpkgs needs a better structure for this, I'll request some reviews by others.

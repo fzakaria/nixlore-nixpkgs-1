@@ -1,88 +1,152 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] callFunction: init
-Date: Thu, 14 Dec 2023 08:36:07 +0000
-Message-ID: <274179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib: refactor callPackage complexity into common let clause
+Date: Thu, 14 Dec 2023 08:36:08 +0000
+Message-ID: <274179.patch.86e75976bd73@nixpkgs.nixlore.dev>
+In-Reply-To: <274179@nixpkgs.nixlore.dev>
+References: <274179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274179/commits/86e75976bd7362ddf1e1386ee7b0d5fc9e5cbe08
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-There's a lot of use cases within nixpkgs where we use `callPackage` when we don't really want to add a `.override` or `.overrideDerivation` method (because mkOverride is universally called) to the resulting attr set. Some examples:
-- Package sets
-- non-derivation AttrSets in general
-
-However, `callPackage` is commonly used because it's so darn convenient. This just allows for an alternative.
-```
-[00:34:21] jon@jon-desktop /home/jon/projects/nixpkgs (callfunction)
-$ nix-instantiate --eval -E 'with import ./. {}; callFunction ({ python3 }: "python3 path: ${python3}") { }'
-"python3 path: /nix/store/5k91mg4qjylxbfvrv748smfh51ppjq0g-python3-3.11.6"
-[00:34:36] jon@jon-desktop /home/jon/projects/nixpkgs (callfunction)
-$ nix-instantiate --eval -E 'with import ./. {}; callFunction ({ python3 }: "python3 path: ${python3}") { python3 = python39; }'
-"python3 path: /nix/store/s8f7vcj0wc94vf12k6smlb7igbq9xmvl-python3-3.9.18"
-
-$ nix-instantiate --eval -E 'with import ./. {}; callFunction ({ python3 }: "python3 path: ${python3}") { python310 = python39; }'
-error:
-       … from call site
-
-         at «string»:1:21:
-
-            1| with import ./. {}; callFunction ({ python3 }: "python3 path: ${python3}") { python310 = python39; }
-             |                     ^
-
-       … while calling 'callFunctionWith'
-
-         at /home/jon/projects/nixpkgs/lib/customisation.nix:184:36:
-
-          183|   */
-          184|   callFunctionWith = autoArgs: fn: args:
-             |                                    ^
-          185|     let
-
-       error: function 'anonymous lambda' called with unexpected argument 'python310'
-
-       at «string»:1:35:
-
-            1| with import ./. {}; callFunction ({ python3 }: "python3 path: ${python3}") { python310 = python39; }
-             |                                   ^
-       Did you mean python3?
-```
-When working on #272830, I noticed that if I called `protobufVersion` with `callPackage`, that the packages in the package set inherited `override` from the package set scope... which was awkward. So I used `import + inherit`, but a `callFunction` call would have been nicer.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/customisation.nix | 116 ++++++++++++++++++++++--------------------
+ 1 file changed, 62 insertions(+), 54 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274179
-base-commit: d6afa889a37a21df93ab4d3e9f9e1c21bd3fc1e2
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index c233744e07ca..4a73f4c9a784 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -11,6 +11,67 @@ let
+     ;
+   inherit (lib.strings) levenshtein levenshteinAtMost;
+ 
++  # Get a list of suggested argument names for a given missing one
++  getSuggestionsForArgs = args: arg: pipe args [
++    attrNames
++    # Only use ones that are at most 2 edits away. While mork would work,
++    # levenshteinAtMost is only fast for 2 or less.
++    (filter (levenshteinAtMost 2 arg))
++    # Put strings with shorter distance first
++    (sortOn (levenshtein arg))
++    # Only take the first couple results
++    (take 3)
++    # Quote all entries
++    (map (x: "\"" + x + "\""))
++  ];
++
++  # Render possible suggestions as a helpful message
++  prettySuggestions = suggestions:
++    if suggestions == [] then ""
++    else if length suggestions == 1 then ", did you mean ${elemAt suggestions 0}?"
++    else ", did you mean ${concatStringsSep ", " (lib.init suggestions)} or ${lib.last suggestions}?";
++
++  # Render error for mis-called function
++  errorForFnArgs = fn: possibilities: fargs: arg: let
++    loc = builtins.unsafeGetAttrPos arg fargs;
++    # loc' can be removed once lib/minver.nix is >2.3.4, since that includes
++    # https://github.com/NixOS/nix/pull/3468 which makes loc be non-null
++    loc' = if loc != null then loc.file + ":" + toString loc.line
++      else if ! isFunction fn then
++      toString fn + optionalString (pathIsDirectory fn) "/default.nix"
++      else "<unknown location>";
++  in "Function called without required argument \"${arg}\" at "
++    + "${loc'}${prettySuggestions (getSuggestionsForArgs possibilities arg)}";
++
++  # Call a function and auto-supply the arguments from an AttrSet of
++  # values. Allow for the expression to be a continuation (e.g. mkOverridable)
++  callFunctionWithContinuation = name: cont: autoArgs: fn: args:
++    let
++      f = if isFunction fn then fn else import fn;
++      fargs = functionArgs f;
++
++      # All arguments that will be passed to the function
++      # This includes automatic ones and ones passed explicitly
++      allArgs = intersectAttrs fargs autoArgs // args;
++
++      # a list of argument names that the function requires, but
++      # wouldn't be passed to it
++      missingArgs =
++        # Filter out arguments that have a default value
++        (filterAttrs (name: value: ! value)
++        # Filter out arguments that would be passed
++        (removeAttrs fargs (attrNames allArgs)));
++
++      # Partially apply potential arguments
++      errorForArg = errorForFnArgs fn (autoArgs // args) fargs;
++
++      # Only show the error for the first missing argument
++      error = errorForArg (head (attrNames missingArgs));
++
++    in if missingArgs == {}
++       then cont f allArgs
++       else throw "lib.customisation.${name}: ${error}";
++
+ in
+ rec {
+ 
+@@ -150,60 +211,7 @@ rec {
+     Type:
+       callPackageWith :: AttrSet -> ((AttrSet -> a) | Path) -> AttrSet -> a
+   */
+-  callPackageWith = autoArgs: fn: args:
+-    let
+-      f = if isFunction fn then fn else import fn;
+-      fargs = functionArgs f;
+-
+-      # All arguments that will be passed to the function
+-      # This includes automatic ones and ones passed explicitly
+-      allArgs = intersectAttrs fargs autoArgs // args;
+-
+-      # a list of argument names that the function requires, but
+-      # wouldn't be passed to it
+-      missingArgs =
+-        # Filter out arguments that have a default value
+-        (filterAttrs (name: value: ! value)
+-        # Filter out arguments that would be passed
+-        (removeAttrs fargs (attrNames allArgs)));
+-
+-      # Get a list of suggested argument names for a given missing one
+-      getSuggestions = arg: pipe (autoArgs // args) [
+-        attrNames
+-        # Only use ones that are at most 2 edits away. While mork would work,
+-        # levenshteinAtMost is only fast for 2 or less.
+-        (filter (levenshteinAtMost 2 arg))
+-        # Put strings with shorter distance first
+-        (sortOn (levenshtein arg))
+-        # Only take the first couple results
+-        (take 3)
+-        # Quote all entries
+-        (map (x: "\"" + x + "\""))
+-      ];
+-
+-      prettySuggestions = suggestions:
+-        if suggestions == [] then ""
+-        else if length suggestions == 1 then ", did you mean ${elemAt suggestions 0}?"
+-        else ", did you mean ${concatStringsSep ", " (lib.init suggestions)} or ${lib.last suggestions}?";
+-
+-      errorForArg = arg:
+-        let
+-          loc = builtins.unsafeGetAttrPos arg fargs;
+-          # loc' can be removed once lib/minver.nix is >2.3.4, since that includes
+-          # https://github.com/NixOS/nix/pull/3468 which makes loc be non-null
+-          loc' = if loc != null then loc.file + ":" + toString loc.line
+-            else if ! isFunction fn then
+-              toString fn + optionalString (pathIsDirectory fn) "/default.nix"
+-            else "<unknown location>";
+-        in "Function called without required argument \"${arg}\" at "
+-        + "${loc'}${prettySuggestions (getSuggestions arg)}";
+-
+-      # Only show the error for the first missing argument
+-      error = errorForArg (head (attrNames missingArgs));
+-
+-    in if missingArgs == {}
+-       then makeOverridable f allArgs
+-       else throw "lib.customisation.callPackageWith: ${error}";
++  callPackageWith = callFunctionWithContinuation "callPackageWith" makeOverridable;
+ 
+ 
+   /* Like callPackage, but for a function that returns an attribute

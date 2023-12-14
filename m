@@ -1,27 +1,17 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "360ied" <360ied@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotools: 0.7.0 -> 0.16.1
-Date: Thu, 14 Dec 2023 03:59:48 +0000
-Message-ID: <273865.rc1426147218@nixpkgs.nixlore.dev>
-In-Reply-To: <273865.rc1424746490@nixpkgs.nixlore.dev>
-References: <273865@nixpkgs.nixlore.dev> <273865.rc1424746490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] endless-sky: 0.9.16.1 -> 0.10.4
+Date: Thu, 14 Dec 2023 04:24:16 +0000
+Message-ID: <273995.c1855107644@nixpkgs.nixlore.dev>
+In-Reply-To: <273995@nixpkgs.nixlore.dev>
+References: <273995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273865#discussion_r1426147218
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273995#issuecomment-1855107644
+X-GitHub-Login: 360ied
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godeadcode/default.nix b/pkgs/development/tools/godeadcode/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +, fetchgit
-> +}:
-> +
-> +buildGoModule rec {
-> +  pname = "deadcode";
-> +  version = "0.16.1";
-> +
-> +  src = fetchgit {
+just noticed that v0.10.4 released in the meantime, will update to target that version instead
 
-/cc @danderson @SuperSandro2000
+https://github.com/endless-sky/endless-sky/releases/tag/v0.10.4

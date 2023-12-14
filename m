@@ -1,19 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "kugland" <kugland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tektoncd-cli: 0.32.2 -> 0.33.0
-Date: Thu, 14 Dec 2023 12:07:41 +0000
-Message-ID: <273063.r1781675346@nixpkgs.nixlore.dev>
-In-Reply-To: <273063@nixpkgs.nixlore.dev>
-References: <273063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] subtitlecomposer: init at 0.8.0
+Date: Thu, 14 Dec 2023 12:21:17 +0000
+Message-ID: <273272.c1855752009@nixpkgs.nixlore.dev>
+In-Reply-To: <273272@nixpkgs.nixlore.dev>
+References: <273272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273063#pullrequestreview-1781675346
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273272#issuecomment-1855752009
+X-GitHub-Login: kugland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM 🐯
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+@eclairevoyant, is there stil something wrong with the PR?

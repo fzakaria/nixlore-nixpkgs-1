@@ -1,25 +1,17 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway*: move to pkgs/by-name && swayfx: wrap like sway
-Date: Thu, 14 Dec 2023 20:51:34 +0000
-Message-ID: <273762.rc1427270784@nixpkgs.nixlore.dev>
-In-Reply-To: <273762.rc1427263776@nixpkgs.nixlore.dev>
-References: <273762@nixpkgs.nixlore.dev> <273762.rc1427263776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: Test for broken URLs in `manpage-urls.json`
+Date: Thu, 14 Dec 2023 21:03:00 +0000
+Message-ID: <273773.rc1427281318@nixpkgs.nixlore.dev>
+In-Reply-To: <273773.rc1427263718@nixpkgs.nixlore.dev>
+References: <273773@nixpkgs.nixlore.dev> <273773.rc1427263718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273762#discussion_r1427270784
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273773#discussion_r1427281318
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/sway/package.nix b/pkgs/by-name/sw/sway/package.nix
-> @@ -31,8 +31,10 @@ let
->         exec ${lib.optionalString dbusSupport "${dbus}/bin/dbus-run-session"} ${lib.getExe sway} "$@"
->       fi
->     '';
-> -in symlinkJoin {
-> -  name = "${sway.meta.mainProgram}-${sway.version}";
-> +in symlinkJoin rec {
-> +  pname = lib.replaceStrings ["-unwrapped"] [""] sway.pname;
+> diff --git a/maintainers/scripts/doc/check-manpage-urls.py b/maintainers/scripts/doc/check-manpage-urls.py
 
-then i would have to do the same for swayfx
+Having a test under `pkgs/test` but not referenced by its `default.nix` sounds to me more confusing than anything else, TBH.  Would it not make sense to move it under `doc/` in that case?

@@ -1,39 +1,35 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] python3Packages.zarr: propagate msgpack
-Date: Thu, 14 Dec 2023 23:22:34 +0000
-Message-ID: <274322.patch.a062483ad7ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] fixup! python311Packages.pyarrow: relax setuptools_scm constraint
+Date: Thu, 14 Dec 2023 23:22:35 +0000
+Message-ID: <274322.patch.547e9e301369@nixpkgs.nixlore.dev>
 In-Reply-To: <274322@nixpkgs.nixlore.dev>
 References: <274322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274322/commits/a062483ad7ffe08f241ad9c17557dba7b62596f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274322/commits/547e9e301369d9ade7219e37cb636e0db348d9a4
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zarr/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pyarrow/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
-index 78610073af01..8be14e23e7d0 100644
---- a/pkgs/development/python-modules/zarr/default.nix
-+++ b/pkgs/development/python-modules/zarr/default.nix
-@@ -4,6 +4,7 @@
- , fasteners
- , fetchPypi
- , numcodecs
-+, msgpack
- , numpy
- , pytestCheckHook
- , pythonOlder
-@@ -31,7 +32,7 @@ buildPythonPackage rec {
-     numpy
-     fasteners
-     numcodecs
--  ];
-+  ] ++ numcodecs.optional-dependencies.msgpack;
+diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
+index 2ddf651d7fda..fc424376477e 100644
+--- a/pkgs/development/python-modules/pyarrow/default.nix
++++ b/pkgs/development/python-modules/pyarrow/default.nix
+@@ -36,10 +36,8 @@ buildPythonPackage rec {
+   sourceRoot = "apache-arrow-${version}/python";
  
-   nativeCheckInputs = [
-     pytestCheckHook
+   postPatch = ''
+-    for file in "pyproject.toml" "setup.py"; do
+-      substituteInPlace $file \
+-        --replace "setuptools_scm < 8.0.0" "setuptools_scm"
+-    done
++    substituteInPlace pyproject.toml setup.py \
++      --replace "setuptools_scm < 8.0.0" "setuptools_scm"
+   '';
+ 
+   nativeBuildInputs = [

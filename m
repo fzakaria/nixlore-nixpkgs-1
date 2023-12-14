@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc963Binary: init at 9.6.3
-Date: Thu, 14 Dec 2023 15:11:50 +0000
-Message-ID: <274245.c1856029903@nixpkgs.nixlore.dev>
-In-Reply-To: <274245@nixpkgs.nixlore.dev>
-References: <274245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-music: 2.1.0 -> 3.1.0
+Date: Thu, 14 Dec 2023 15:12:03 +0000
+Message-ID: <274079.r1782041484@nixpkgs.nixlore.dev>
+In-Reply-To: <274079@nixpkgs.nixlore.dev>
+References: <274079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274245#issuecomment-1856029903
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274079#pullrequestreview-1782041484
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsMusl.haskell.compiler.ghc963Binary pkgsi686Linux.haskell.compiler.ghc963Binary
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,15 +1,30 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-actions-runner: 3.0.1 -> 3.1.0
-Date: Wed, 13 Dec 2023 23:35:09 +0000
-Message-ID: <266500.r1780656746@nixpkgs.nixlore.dev>
-In-Reply-To: <266500@nixpkgs.nixlore.dev>
-References: <266500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dependabot-cli: init at 1.39.0
+Date: Thu, 14 Dec 2023 13:05:21 +0000
+Message-ID: <266171.rc1426694630@nixpkgs.nixlore.dev>
+In-Reply-To: <266171.patch.7381932087cb@nixpkgs.nixlore.dev>
+References: <266171@nixpkgs.nixlore.dev> <266171.patch.7381932087cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266500#pullrequestreview-1780656746
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266171#discussion_r1426694630
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good to go for me, just two nits.
+> diff --git a/pkgs/by-name/de/dependabot-cli/package.nix b/pkgs/by-name/de/dependabot-cli/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  '';
+> +
+> +  passthru.tests.version = testers.testVersion {
+> +    package = dependabot-cli;
+> +    command = "dependabot --version";
+> +  };
+> +
+> +  meta = with lib; {
+
+```suggestion
+  meta = with lib; {
+    changelog = "https://github.com/dependabot/cli/releases/tag/v${version";
+```

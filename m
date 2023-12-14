@@ -1,19 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "MarkRijckenberg" <MarkRijckenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemd: update oomd configuration
-Date: Thu, 14 Dec 2023 07:50:49 +0000
-Message-ID: <273921.r1781227420@nixpkgs.nixlore.dev>
-In-Reply-To: <273921@nixpkgs.nixlore.dev>
-References: <273921@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: aacgain: autoreconf: error: 'configure.ac' is required
+Date: Thu, 14 Dec 2023 08:03:59 +0000
+Message-ID: <273907.c1855361934@nixpkgs.nixlore.dev>
+In-Reply-To: <273907@nixpkgs.nixlore.dev>
+References: <273907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273921#pullrequestreview-1781227420
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273907#issuecomment-1855361934
+X-GitHub-Login: MarkRijckenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, but please add a small paragraph to the release notes explaining the changes in a bit more prose.
-
-Reviewed-by: flokli <flokli@users.noreply.github.com>
+Apparently this issue was mentioned 3 days ago:  https://github.com/NixOS/nixpkgs/pull/271377#issuecomment-1849963438

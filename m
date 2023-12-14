@@ -1,17 +1,19 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: Adds support for `aarch64-linux`
-Date: Wed, 13 Dec 2023 23:40:18 +0000
-Message-ID: <272432.c1854860879@nixpkgs.nixlore.dev>
-In-Reply-To: <272432@nixpkgs.nixlore.dev>
-References: <272432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.openai-triton: 2.0.0 -> 2.1.0
+Date: Thu, 14 Dec 2023 00:40:18 +0000
+Message-ID: <272364.r1780707769@nixpkgs.nixlore.dev>
+In-Reply-To: <272364@nixpkgs.nixlore.dev>
+References: <272364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272432#issuecomment-1854860879
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272364#pullrequestreview-1780707769
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh nice work @uninsane. I also have some local nix file, but this is clearly not as advanced as your nix file:D
+Approved.
 
-A source build would IMO be better as all platforms could use the same.
+Awesome! Thanks everyone!
+
+Reviewed-by: junjihashimoto <junjihashimoto@users.noreply.github.com>

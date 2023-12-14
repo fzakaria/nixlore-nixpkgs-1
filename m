@@ -1,27 +1,27 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway*: move to pkgs/by-name && swayfx: wrap like sway
-Date: Thu, 14 Dec 2023 03:23:38 +0000
-Message-ID: <273762.rc1426132358@nixpkgs.nixlore.dev>
-In-Reply-To: <273762.rc1425898992@nixpkgs.nixlore.dev>
-References: <273762@nixpkgs.nixlore.dev> <273762.rc1425898992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotools: 0.7.0 -> 0.16.1
+Date: Thu, 14 Dec 2023 03:47:26 +0000
+Message-ID: <273865.rc1426142101@nixpkgs.nixlore.dev>
+In-Reply-To: <273865.rc1424746490@nixpkgs.nixlore.dev>
+References: <273865@nixpkgs.nixlore.dev> <273865.rc1424746490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273762#discussion_r1426132358
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273865#discussion_r1426142101
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/swayfx/package.nix b/pkgs/by-name/sw/swayfx/package.nix
+> diff --git a/pkgs/development/tools/godeadcode/default.nix b/pkgs/development/tools/godeadcode/default.nix
 > @@ -0,0 +1,29 @@
 > [...]
-> +    isNixOS
-> +    enableXWayland
-> +    dbusSupport
-> +    ;
-> +  sway-unwrapped = swayfx-unwrapped;
-> +}).overrideAttrs
-> +  {
-> +    name = "swayfx-${swayfx-unwrapped.version}";
+> +, fetchgit
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "deadcode";
+> +  version = "0.16.1";
+> +
+> +  src = fetchgit {
 
-has `symlinkJoin` a version attribute?
+It was added in v0.16.1. Looks like `pkgs/development/tools/gotools/default.nix` is on v0.7.0, so maybe the better approach is to upgrade that to v0.16.1?

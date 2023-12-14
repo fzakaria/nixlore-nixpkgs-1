@@ -1,39 +1,30 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hardened kernel: remove obsolete 4.14 section
-Date: Thu, 14 Dec 2023 18:32:38 +0000
-Message-ID: <274275.patch.5f6dbf8d6fe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/kernel-generic: test hardened 6.6
+Date: Thu, 14 Dec 2023 18:32:39 +0000
+Message-ID: <274275.patch.aa19ae19c9ba@nixpkgs.nixlore.dev>
 In-Reply-To: <274275@nixpkgs.nixlore.dev>
 References: <274275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274275/commits/5f6dbf8d6fe8a6a6f81487869ae52540b63bdf34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274275/commits/aa19ae19c9ba88ab3255ca6556b33f602aa85433
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already removed from our tree and nowhere exposed, so no need to keep it
-here.
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 ----------
- 1 file changed, 10 deletions(-)
+ nixos/tests/kernel-generic.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 1c626f18bb50..c10c3e8286ff 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -1,14 +1,4 @@
- {
--    "4.14": {
--        "patch": {
--            "extra": "-hardened1",
--            "name": "linux-hardened-4.14.333-hardened1.patch",
--            "sha256": "18pz0g5k3iw6npsp6msyl33ci3jsnw6zv87pagz9scvzgxnsy68h",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.333-hardened1/linux-hardened-4.14.333-hardened1.patch"
--        },
--        "sha256": "0j5nrankrhi56qzmyjg1pznqx1zgk5f7cfa154smjbn3zlm7lcv6",
--        "version": "4.14.333"
--    },
-     "4.19": {
-         "patch": {
-             "extra": "-hardened1",
+diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
+index 352deb521a47..72d31246b75d 100644
+--- a/nixos/tests/kernel-generic.nix
++++ b/nixos/tests/kernel-generic.nix
+@@ -31,6 +31,7 @@ let
+       linux_5_15_hardened
+       linux_6_1_hardened
+       linux_6_5_hardened
++      linux_6_6_hardened
+       linux_rt_5_4
+       linux_rt_5_10
+       linux_rt_5_15

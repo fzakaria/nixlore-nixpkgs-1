@@ -1,96 +1,95 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.oras: init at 0.1.26
-Date: Thu, 14 Dec 2023 10:41:30 +0000
-Message-ID: <274193.patch.b45e6ec4283b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dep-scan: init at 5.0.2
+Date: Thu, 14 Dec 2023 10:41:31 +0000
+Message-ID: <274193.patch.9076c9b8ec7a@nixpkgs.nixlore.dev>
 In-Reply-To: <274193@nixpkgs.nixlore.dev>
 References: <274193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274193/commits/b45e6ec4283be8fd92a442fe2ddf85cc64c03343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274193/commits/9076c9b8ec7a98dfc74b925093616fa8a94bfd14
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ORAS Python SDK
+Security and risk audit tool based on known vulnerabilities,
+advisories, and license limitations for project dependencies
 
-https://github.com/oras-project/oras-py
+https://github.com/owasp-dep-scan/dep-scan
 ---
- .../python-modules/oras/default.nix           | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/oras/default.nix
+ pkgs/by-name/de/dep-scan/package.nix | 66 ++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/de/dep-scan/package.nix
 
-diff --git a/pkgs/development/python-modules/oras/default.nix b/pkgs/development/python-modules/oras/default.nix
+diff --git a/pkgs/by-name/de/dep-scan/package.nix b/pkgs/by-name/de/dep-scan/package.nix
 new file mode 100644
-index 000000000000..6dd42eeca3db
+index 000000000000..48ba5c4c51ae
 --- /dev/null
-+++ b/pkgs/development/python-modules/oras/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/by-name/de/dep-scan/package.nix
+@@ -0,0 +1,66 @@
 +{ lib
-+, buildPythonPackage
++, python3
 +, fetchFromGitHub
-+, jsonschema
-+, pytestCheckHook
-+, pythonOlder
-+, requests
-+, setuptools
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "oras";
-+  version = "0.1.26";
++python3.pkgs.buildPythonApplication rec {
++  pname = "dep-scan";
++  version = "5.0.2";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.7";
-+
 +  src = fetchFromGitHub {
-+    owner = "oras-project";
-+    repo = "oras-py";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-t3098ZeAkwLhinyrFwmi7KKrFgZZKPN6qvp3REQNwG8=";
++    owner = "owasp-dep-scan";
++    repo = "dep-scan";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-qiJyGBGxznNF4LNG9fbmjG7wX0odhrUO2LxOWABtLQA=";
 +  };
 +
-+  nativeBuildInputs = [
++  postPatch = ''
++    substituteInPlace pytest.ini \
++      --replace " --cov-append --cov-report term --cov depscan" ""
++  '';
++
++  nativeBuildInputs = with python3.pkgs; [
 +    setuptools
 +  ];
 +
-+  propagatedBuildInputs = [
-+    jsonschema
-+    requests
++  propagatedBuildInputs = with python3.pkgs; [
++    appthreat-vulnerability-db
++    defusedxml
++    jinja2
++    oras
++    pdfkit
++    pygithub
++    pyyaml
++    quart
++    rich
++    toml
 +  ];
 +
-+  nativeCheckInputs = [
++  nativeCheckInputs = with python3.pkgs; [
++    httpretty
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "oras"
++    "depscan"
 +  ];
 +
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
 +  disabledTests = [
-+    # Test requires network access
-+    "test_get_many_tags"
++    # Test is not present
++    "test_query_metadata2"
 +  ];
 +
 +  meta = with lib; {
-+    description = "ORAS Python SDK";
-+    homepage = "https://github.com/oras-project/oras-py";
-+    changelog = "https://github.com/oras-project/oras-py/blob/${version}/CHANGELOG.md";
-+    license = licenses.asl20;
++    description = "Security and risk audit tool based on known vulnerabilities, advisories, and license limitations for project dependencies";
++    homepage = "https://github.com/owasp-dep-scan/dep-scan";
++    changelog = "https://github.com/owasp-dep-scan/dep-scan/releases/tag/v${version}";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
++    mainProgram = "dep-scan";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 07f44dcf96fd..28f5b6f965b7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8653,6 +8653,8 @@ self: super: with self; {
- 
-   orange-widget-base = callPackage ../development/python-modules/orange-widget-base { };
- 
-+  oras = callPackage ../development/python-modules/oras { };
-+
-   orderedmultidict = callPackage ../development/python-modules/orderedmultidict { };
- 
-   ordered-set = callPackage ../development/python-modules/ordered-set { };

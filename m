@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu: 8.1.3 -> 8.2.0
-Date: Thu, 14 Dec 2023 13:59:21 +0000
-Message-ID: <267666.rc1426756433@nixpkgs.nixlore.dev>
-In-Reply-To: <267666.rc1426476086@nixpkgs.nixlore.dev>
-References: <267666@nixpkgs.nixlore.dev> <267666.rc1426476086@nixpkgs.nixlore.dev>
+Date: Thu, 14 Dec 2023 14:03:02 +0000
+Message-ID: <267666.rc1426760969@nixpkgs.nixlore.dev>
+In-Reply-To: <267666.rc1426478986@nixpkgs.nixlore.dev>
+References: <267666@nixpkgs.nixlore.dev> <267666.rc1426478986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267666#discussion_r1426756433
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267666#discussion_r1426760969
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,5 +19,7 @@ Content-Transfer-Encoding: 8bit
 >      + lib.optionalString toolsOnly "-utils";
 > -  version = "8.1.3";
 > +  version = "8.2.0-rc3";
+>  
+>    src = fetchurl {
 
-Indeed it is.  Updated.
+That makes sense, thank you for the additional info!

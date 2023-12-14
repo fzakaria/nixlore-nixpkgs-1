@@ -1,92 +1,73 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] cudaPackages: set badPlatforms when cudaSupport is false
-Date: Thu, 14 Dec 2023 22:36:56 +0000
-Message-ID: <274319.patch.5c260fa53211@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.torch: only build with NCCL when targeting CUDA on a supported platform
+Date: Thu, 14 Dec 2023 22:36:57 +0000
+Message-ID: <274319.patch.39cab2b768ef@nixpkgs.nixlore.dev>
 In-Reply-To: <274319@nixpkgs.nixlore.dev>
 References: <274319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274319/commits/5c260fa5321120f660578674c6d41f54b4290f21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274319/commits/39cab2b768ef7a4b692f2d1b1516a7d44957e1c5
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cuda-modules/cuda/overrides.nix           |  2 +-
- .../generic-builders/manifest.nix             | 26 ++++++++++++++-----
- 2 files changed, 21 insertions(+), 7 deletions(-)
+ .../development/python-modules/torch/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
-index d92e07bb1b0b..e40d58736e8b 100644
---- a/pkgs/development/cuda-modules/cuda/overrides.nix
-+++ b/pkgs/development/cuda-modules/cuda/overrides.nix
-@@ -72,7 +72,7 @@ attrsets.filterAttrs (attr: _: (builtins.hasAttr attr prev)) {
-       env.autoPatchelfIgnoreMissingDeps =
-         prevAttrs.env.autoPatchelfIgnoreMissingDeps + " libnvrm_gpu.so libnvrm_mem.so libnvdla_runtime.so";
-       # `cuda_compat` only works on aarch64-linux, and only when building for Jetson devices.
--      brokenConditions = prevAttrs.brokenConditions // {
-+      badPlatformsConditions = prevAttrs.badPlatformsConditions // {
-         "Trying to use cuda_compat on aarch64-linux targeting non-Jetson devices" =
-           !final.flags.isJetsonBuild;
-       };
-diff --git a/pkgs/development/cuda-modules/generic-builders/manifest.nix b/pkgs/development/cuda-modules/generic-builders/manifest.nix
-index f77a1a6385a9..dcc7c91d1e28 100644
---- a/pkgs/development/cuda-modules/generic-builders/manifest.nix
-+++ b/pkgs/development/cuda-modules/generic-builders/manifest.nix
-@@ -4,6 +4,7 @@
-   autoAddCudaCompatRunpathHook,
-   autoPatchelfHook,
-   backendStdenv,
-+  config,
-   fetchurl,
-   lib,
-   lndir,
-@@ -124,14 +125,22 @@ backendStdenv.mkDerivation (
-       python = ["**/*.whl"];
-     };
+diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+index 802d1a920141..8a499d763a4a 100644
+--- a/pkgs/development/python-modules/torch/default.nix
++++ b/pkgs/development/python-modules/torch/default.nix
+@@ -7,8 +7,8 @@
+   magma,
+   magma-hip,
+   magma-cuda-static,
+-  # Use the system NCCL as long as it is supported.
+-  useSystemNccl ? !cudaPackages.nccl.meta.unsupported,
++  # Use the system NCCL as long as we're targeting CUDA on a supported platform.
++  useSystemNccl ? (cudaSupport && !cudaPackages.nccl.meta.unsupported),
+   MPISupport ? false, mpi,
+   buildDocs ? false,
  
--    # Useful for introspecting why something went wrong.
--    # Maps descriptions of why the derivation would be marked broken to
--    # booleans indicating whether that description is true.
--    # NOTE: This should not include reasons relating to the architecture, as those are handled by
--    # the `badPlatforms` attribute.
-+    # Useful for introspecting why something went wrong. Maps descriptions of why the derivation would be marked as
-+    # broken on have badPlatforms include the current platform.
-+
-     # brokenConditions :: AttrSet Bool
-+    # Sets `meta.broken = true` if any of the conditions are true.
-+    # Example: Broken on a specific version of CUDA or when a dependency has a specific version.
-     brokenConditions = { };
+@@ -58,7 +58,6 @@
+ let
+   inherit (lib) attrsets lists strings trivial;
+   inherit (cudaPackages) cudaFlags cudnn nccl;
+-  ncclSupported = cudaSupport && !cudaPackages.nccl.meta.unsupported;
  
-+    # badPlatformsConditions :: AttrSet Bool
-+    # Sets `meta.badPlatforms = meta.platforms` if any of the conditions are true.
-+    # Example: Broken on a specific architecture or when cudaSupport is false (building with CUDA essentially targets)
-+    # a platform which NixOS doesn't have a notion of, otherwise we would specify the platform directly.
-+    badPlatformsConditions = {
-+      "CUDA support is disabled" = !config.cudaSupport;
-+    };
-+
-     # src :: Optional Derivation
-     src = trivial.pipe redistArch [
-       # If redistArch doesn't exist in redistribRelease, return null.
-@@ -303,13 +312,18 @@ backendStdenv.mkDerivation (
-     meta = {
-       description = "${redistribRelease.name}. By downloading and using the packages you accept the terms and conditions of the ${finalAttrs.meta.license.shortName}";
-       sourceProvenance = [sourceTypes.binaryNativeCode];
-+      broken = lists.any trivial.id (attrsets.attrValues finalAttrs.brokenConditions);
-       platforms = trivial.pipe supportedRedistArchs [
-         # Map each redist arch to the equivalent nix system or null if there is no equivalent.
-         (builtins.map flags.getNixSystem)
-         # Filter out unsupported systems
-         (builtins.filter (nixSystem: !(strings.hasPrefix "unsupported-" nixSystem)))
-       ];
--      broken = lists.any trivial.id (attrsets.attrValues finalAttrs.brokenConditions);
-+      badPlatforms =
-+        let
-+          isBadPlatform = lists.any trivial.id (attrsets.attrValues finalAttrs.badPlatformsConditions);
-+        in
-+        lists.optionals isBadPlatform finalAttrs.meta.platforms;
-       license = licenses.unfree;
-       maintainers = teams.cuda.members;
-       # Force the use of the default, fat output by default (even though `dev` exists, which
+   setBool = v: if v then "1" else "0";
+ 
+@@ -123,7 +122,6 @@ let
+     "Unsupported CUDA version" = cudaSupport && !(builtins.elem cudaPackages.cudaMajorVersion [ "11" "12" ]);
+     "MPI cudatoolkit does not match cudaPackages.cudatoolkit" = MPISupport && cudaSupport && (mpi.cudatoolkit != cudaPackages.cudatoolkit);
+     "Magma cudaPackages does not match cudaPackages" = cudaSupport && (effectiveMagma.cudaPackages != cudaPackages);
+-    "Requested system NCCL, but cudaPackages.nccl is not supported" = useSystemNccl && !ncclSupported;
+   };
+ in buildPythonPackage rec {
+   pname = "torch";
+@@ -276,9 +274,11 @@ in buildPythonPackage rec {
+   PYTORCH_BUILD_VERSION = version;
+   PYTORCH_BUILD_NUMBER = 0;
+ 
+-  USE_NCCL = setBool (cudaSupport && ncclSupported);
+-  USE_SYSTEM_NCCL = setBool (cudaSupport && useSystemNccl);                  # don't build pytorch's third_party NCCL
+-  USE_STATIC_NCCL = setBool (cudaSupport && useSystemNccl);
++  # In-tree builds of NCCL are not supported.
++  # Use NCCL when cudaSupport is enabled and nccl is available.
++  USE_NCCL = setBool useSystemNccl;
++  USE_SYSTEM_NCCL = USE_NCCL;
++  USE_STATIC_NCCL = USE_NCCL;
+ 
+   # Suppress a weird warning in mkl-dnn, part of ideep in pytorch
+   # (upstream seems to have fixed this in the wrong place?)
+@@ -366,7 +366,7 @@ in buildPythonPackage rec {
+     ] ++ lists.optionals (cudaPackages ? cudnn) [
+       cudnn.dev
+       cudnn.lib
+-    ] ++ lists.optionals (useSystemNccl && ncclSupported) [
++    ] ++ lists.optionals useSystemNccl [
+       # Some platforms do not support NCCL (i.e., Jetson)
+       nccl.dev # Provides nccl.h AND a static copy of NCCL!
+     ] ++ lists.optionals (strings.versionOlder cudaVersion "11.8") [

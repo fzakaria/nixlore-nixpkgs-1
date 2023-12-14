@@ -1,15 +1,16 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "ppenguin" <ppenguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxelands: remove override libpng
-Date: Thu, 14 Dec 2023 13:58:14 +0000
-Message-ID: <270210.closed.1702562294@nixpkgs.nixlore.dev>
-In-Reply-To: <270210@nixpkgs.nixlore.dev>
-References: <270210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: add freecad-wayland to fix native wayland
+Date: Thu, 14 Dec 2023 19:26:05 +0000
+Message-ID: <270176.c1856450972@nixpkgs.nixlore.dev>
+In-Reply-To: <270176@nixpkgs.nixlore.dev>
+References: <270176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270210
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270176#issuecomment-1856450972
+X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ah, now it seems green, so somebody with write access could merge this?
+Cheers!

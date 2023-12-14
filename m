@@ -1,26 +1,15 @@
-From: "judemille" <judemille@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Update tmuxPlugins, en masse.
-Date: Thu, 14 Dec 2023 01:33:28 +0000
-Message-ID: <272954.c1854961798@nixpkgs.nixlore.dev>
-In-Reply-To: <272954@nixpkgs.nixlore.dev>
-References: <272954@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lambda-term:_3.3.1_=E2=86=92_3.3.?= =?utf-8?q?2?=
+Date: Thu, 14 Dec 2023 05:56:28 +0000
+Message-ID: <272618.merged.1702533388@nixpkgs.nixlore.dev>
+In-Reply-To: <272618@nixpkgs.nixlore.dev>
+References: <272618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954#issuecomment-1854961798
-X-GitHub-Login: judemille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272618
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@h7x4 
-> Nothing important, but it would be nice if the updated packages could get an SRI hash.
-
-I'll see if I can do that in a way that doesn't require me to update by hand.
-
-> There's also a somewhat new convention that unstable packages that are part of an earlier version tag should be versioned so that it mentions the latest stable release. Have a look at https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming. I've gone through and marked the ones I found.
-
-I'll incorporate those changes.
-
-> Some of the commit messages are also a bit inconsistent, where most versions are labeled with `unstable-` prefixes, but others not.
-
-With the current version of the Git history (after my goofy rebasing), the versions mentioned in the commit messages should be accurate to the versions inside the Nix files.
+Merged into master as 309e6be7d43d4a8477bab57eb6d206fe29dcde7a.

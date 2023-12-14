@@ -1,13 +1,13 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] tectonic, biber-for-tectonic: wrap tectonic with biber-2.17, fix #88067
-Date: Thu, 14 Dec 2023 14:46:23 +0000
-Message-ID: <273740.rc1426816879@nixpkgs.nixlore.dev>
+Date: Thu, 14 Dec 2023 14:54:11 +0000
+Message-ID: <273740.rc1426829348@nixpkgs.nixlore.dev>
 In-Reply-To: <273740.rc1425317711@nixpkgs.nixlore.dev>
 References: <273740@nixpkgs.nixlore.dev> <273740.rc1425317711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273740#discussion_r1426816879
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273740#discussion_r1426829348
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ makeBinaryWrapper ];
 > +  passthru = { biber = biber; };
 
-Wait sorry, I am a bit confused: shouldn't the `passthru` be the actual biber used, i.e. `biber-for-tectonic`?
+I meant:
+
+```nix
+passthru = {
+  biber = biber-for-tectonic;
+};
+```

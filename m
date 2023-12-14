@@ -1,19 +1,19 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fx-cast-bridge: pin nodejs to version 18
-Date: Thu, 14 Dec 2023 21:58:35 +0000
-Message-ID: <273768.c1856732392@nixpkgs.nixlore.dev>
-In-Reply-To: <273768@nixpkgs.nixlore.dev>
-References: <273768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sway*: move to pkgs/by-name && swayfx: wrap like sway
+Date: Thu, 14 Dec 2023 21:59:54 +0000
+Message-ID: <273762.r1782832248@nixpkgs.nixlore.dev>
+In-Reply-To: <273762@nixpkgs.nixlore.dev>
+References: <273762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273768#issuecomment-1856732392
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273762#pullrequestreview-1782832248
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273768` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+change looks solid and it does in fact work
 
-- fx-cast-bridge
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

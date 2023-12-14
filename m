@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gr4phite" <gr4phite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esdm: 1.0.0 -> 1.0.1
-Date: Thu, 14 Dec 2023 19:34:29 +0000
-Message-ID: <274284.patch.7e1bac3bd5aa@nixpkgs.nixlore.dev>
-In-Reply-To: <274284@nixpkgs.nixlore.dev>
-References: <274284@nixpkgs.nixlore.dev>
+Subject: Build failure: kaidan
+Date: Thu, 14 Dec 2023 19:35:28 +0000
+Message-ID: <274285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274284/commits/7e1bac3bd5aa2505550d0058729fb3eb7e540e21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274285
+X-GitHub-Login: gr4phite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/esdm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/os-specific/linux/esdm/default.nix b/pkgs/os-specific/linux/esdm/default.nix
-index 150e3b95b4f1..8ef22101a828 100644
---- a/pkgs/os-specific/linux/esdm/default.nix
-+++ b/pkgs/os-specific/linux/esdm/default.nix
-@@ -60,13 +60,13 @@ assert cryptoBackend == "openssl" || cryptoBackend == "botan" || cryptoBackend =
- 
- stdenv.mkDerivation rec {
-   pname = "esdm";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "smuellerDD";
-     repo = "esdm";
-     rev = "v${version}";
--    sha256 = "sha256-q6TGL1agltV9CFfcA6hZszVwGIBBngs22ZqhQgc9FeM=";
-+    sha256 = "sha256-5TTTBGNcTuirrcTXDnxD+wIPcWZhY94yczmWx2foWeQ=";
-   };
- 
-   nativeBuildInputs = [ meson pkg-config ninja ];
+Steps to reproduce the behavior:
+1. build *kaidan*
+
+### Build log
+```
+error: builder for '/nix/store/b96r47bbiq0wiid1d97nhfd0pv9lhrj1-kaidan-0.8.0.drv' failed with exit code 2;
+       last 10 log lines:
+       > [ 71%] Building CXX object CMakeFiles/kaidan.dir/src/CredentialsGenerator.cpp.o
+       > make[2]: *** [CMakeFiles/kaidan.dir/build.make:629: CMakeFiles/kaidan.dir/src/QrCodeDecoder.cpp.o] Error 1
+       > make[2]: *** Waiting for unfinished jobs....
+       > /build/source/src/QrCodeGenerator.cpp: In static member function 'static QImage QrCodeGenerator::generateQrCode(int, const QString&)':
+       > /build/source/src/QrCodeGenerator.cpp:77:71: error: 'QR_CODE' is not a member of 'ZXing::BarcodeFormat'
+       >    77 |                 ZXing::MultiFormatWriter writer(ZXing::BarcodeFormat::QR_CODE);
+       >       |                                                                       ^~~~~~~
+       > make[2]: *** [CMakeFiles/kaidan.dir/build.make:643: CMakeFiles/kaidan.dir/src/QrCodeGenerator.cpp.o] Error 1
+       > make[1]: *** [CMakeFiles/Makefile2:138: CMakeFiles/kaidan.dir/all] Error 2
+       > make: *** [Makefile:136: all] Error 2
+       For full logs, run 'nix log /nix/store/b96r47bbiq0wiid1d97nhfd0pv9lhrj1-kaidan-0.8.0.drv'.
+```
+### Notify maintainers
+
+@astro
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[ultra@titan:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.4, NixOS, 24.05 (Uakari), 24.05.20231204.2c7f3c0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `""`
+ - channels(ultra): `""`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/274285

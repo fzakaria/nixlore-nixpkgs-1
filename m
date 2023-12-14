@@ -1,51 +1,21 @@
-From: "Gustavo Araiza" <57430880+garaiza-93@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mupen64plus: Add patch to run larger ROMs
-Date: Thu, 14 Dec 2023 22:00:14 +0000
-Message-ID: <274312.patch.cabcbb5a6d73@nixpkgs.nixlore.dev>
-In-Reply-To: <274312@nixpkgs.nixlore.dev>
-References: <274312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/udev: allow /bin/sh in udev rules
+Date: Thu, 14 Dec 2023 22:02:12 +0000
+Message-ID: <274264.c1856745461@nixpkgs.nixlore.dev>
+In-Reply-To: <274264@nixpkgs.nixlore.dev>
+References: <274264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274312/commits/cabcbb5a6d73f02411b2c36c91814f7574bc8fc8
-X-GitHub-Login: garaiza-93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274264#issuecomment-1856745461
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/mupen64plus/default.nix |  1 +
- .../emulators/mupen64plus/larger_cart_rom.patch     | 13 +++++++++++++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/applications/emulators/mupen64plus/larger_cart_rom.patch
+> According to [581226c](https://github.com/NixOS/nixpkgs/commit/581226cfb456b4c116594f1b79f45945703a4a4c), the `/bin/sh -> ${bash}/bin/sh` change in bcache-tools was needed to fix `services.udev.packages = [ bcache-tools ]`. Is that not true anymore?
 
-diff --git a/pkgs/applications/emulators/mupen64plus/default.nix b/pkgs/applications/emulators/mupen64plus/default.nix
-index ba8c69cfb3e0..fa97edb295ae 100644
---- a/pkgs/applications/emulators/mupen64plus/default.nix
-+++ b/pkgs/applications/emulators/mupen64plus/default.nix
-@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
-       stripLen = 1;
-       extraPrefix = "source/mupen64plus-core/";
-     })
-+    ./larger_cart_rom.patch
-   ];
- 
-   nativeBuildInputs = [ pkg-config nasm ];
-diff --git a/pkgs/applications/emulators/mupen64plus/larger_cart_rom.patch b/pkgs/applications/emulators/mupen64plus/larger_cart_rom.patch
-new file mode 100644
-index 000000000000..103e4466e9a2
---- /dev/null
-+++ b/pkgs/applications/emulators/mupen64plus/larger_cart_rom.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/device/cart/cart_rom.c b/src/device/cart/cart_rom.c
-+index 86657df1..64233b75 100644
-+--- a/src/device/cart/cart_rom.c
-++++ b/src/device/cart/cart_rom.c
-+@@ -32,7 +32,7 @@
-+ #define __STDC_FORMAT_MACROS
-+ #include <inttypes.h>
-+ 
-+-#define CART_ROM_ADDR_MASK UINT32_C(0x03ffffff);
-++#define CART_ROM_ADDR_MASK UINT32_C(0x0fffffff);
-+ 
-+ 
-+ void init_cart_rom(struct cart_rom* cart_rom,
+Yes, this was needed because the regex in the "udev checking phase" was too strict. One of the two commits in here is relaxing it to (also) allow (only) `/bin/sh`.
+
+> I don't have bandwith to look into this right now. Although I look forward to a systemd initramfs, just be careful not to break the non-systemd initrd in the meantime :-)
+
+We should have `/bin/sh` in the old initrd too, and the test I ran with the non-systemd initrd.

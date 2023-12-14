@@ -1,22 +1,32 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "bryce-hoehn" <bryce-hoehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.anova-wifi: init at 0.10.3
-Date: Thu, 14 Dec 2023 06:08:37 +0000
-Message-ID: <274149.c1855200471@nixpkgs.nixlore.dev>
-In-Reply-To: <274149@nixpkgs.nixlore.dev>
-References: <274149@nixpkgs.nixlore.dev>
+Subject: Package request: kodiPackages.pluto-tv
+Date: Thu, 14 Dec 2023 06:13:39 +0000
+Message-ID: <274152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274149#issuecomment-1855200471
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274152
+X-GitHub-Login: bryce-hoehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274149` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  4 packages built:
+Pluto TV addon for Kodi
 
-- python310Packages.anova-wifi
-- python310Packages.anova-wifi.dist
-- python311Packages.anova-wifi
-- python311Packages.anova-wifi.dist
+**Metadata**
+
+* homepage URL: https://kodi.tv/addons/nexus/plugin.video.plutotv/
+* source URL: https://github.com/Lunatixz/KODI_Addons/tree/master/plugin.video.plutotv
+* license: mit, bsd, gpl2+ , ... **N/A**
+* platforms: unix, linux, darwin, ... **All**
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/274152

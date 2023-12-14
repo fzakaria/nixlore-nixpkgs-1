@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PhotonQuantum" <PhotonQuantum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpp-utilities: 5.24.2 -> 5.24.4
-Date: Thu, 14 Dec 2023 02:05:12 +0000
-Message-ID: <274119.patch.0b7e4691c989@nixpkgs.nixlore.dev>
-In-Reply-To: <274119@nixpkgs.nixlore.dev>
-References: <274119@nixpkgs.nixlore.dev>
+Subject: Build failure: opam
+Date: Thu, 14 Dec 2023 02:10:39 +0000
+Message-ID: <274120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274119/commits/0b7e4691c98956403917264924746da30c5cfde8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274120
+X-GitHub-Login: PhotonQuantum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cpp-utilities/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
-index b15335a37ca4..b76153304dfa 100644
---- a/pkgs/development/libraries/cpp-utilities/default.nix
-+++ b/pkgs/development/libraries/cpp-utilities/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cpp-utilities";
--  version = "5.24.2";
-+  version = "5.24.4";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = "cpp-utilities";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-boV0OO8GzgH0HpNh00nYLM2+wCmvuDxwKHvCMCdmiJs=";
-+    sha256 = "sha256-YQNnf/DAtc58OwOWa2SBijIDpuhqWxFZHZCXLJ8PstI=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Steps to reproduce the behavior:
+1. build *opam*
+
+### Build log
+
+https://gist.github.com/PhotonQuantum/fff68439f60713e715f2cd41ec6443d8
+
+### Additional context
+
+Could be related to https://github.com/NixOS/nixpkgs/issues/268936?
+
+### Notify maintainers
+
+@marsam 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.1.0, macOS 14.1.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/274120

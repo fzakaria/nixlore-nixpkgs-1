@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/users-groups: fix confusing error message
-Date: Thu, 14 Dec 2023 01:08:49 +0000
-Message-ID: <272250.c1854940050@nixpkgs.nixlore.dev>
-In-Reply-To: <272250@nixpkgs.nixlore.dev>
-References: <272250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pipewire: add pipewire config
+Date: Thu, 14 Dec 2023 06:12:08 +0000
+Message-ID: <272534.c1855203372@nixpkgs.nixlore.dev>
+In-Reply-To: <272534@nixpkgs.nixlore.dev>
+References: <272534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272250#issuecomment-1854940050
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272534#issuecomment-1855203372
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #274113
+This is definitely not the way to do this. The default config should not be symlinked, and using it as default option values resurfaces all the issues that led to the previous version of this being removed.

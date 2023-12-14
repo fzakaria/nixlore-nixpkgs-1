@@ -1,17 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-23.11] nixos/nebula: 1.7.2 -> 1.8.0
-Date: Thu, 14 Dec 2023 01:20:45 +0000
-Message-ID: <274114.c1854952121@nixpkgs.nixlore.dev>
+Date: Thu, 14 Dec 2023 01:26:25 +0000
+Message-ID: <274114.c1854956361@nixpkgs.nixlore.dev>
 In-Reply-To: <274114@nixpkgs.nixlore.dev>
 References: <274114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274114#issuecomment-1854952121
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274114#issuecomment-1854956361
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marked as draft while we discuss: isn't this technically a breaking behavior change?
-
-I kind of wonder if we should keep this in unstable. I wonder how many people will get bit by Nebula only coming up after the tunnel is up because they depended on that behavior somehow (the previous behavior was the process coming up).
+Are there anything that can only be done after the process is up but not the tunnels? I would argue that the time windows might already be too small to be of any use (in normal situations).

@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 1.7.9 -> 1.7.11
-Date: Thu, 14 Dec 2023 22:25:02 +0000
-Message-ID: <273087.c1856801012@nixpkgs.nixlore.dev>
-In-Reply-To: <273087@nixpkgs.nixlore.dev>
-References: <273087@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fzf:_reduce_closure_size_by_just_quieten_perl_i?= =?utf-8?q?nstead_of_providing_gl=E2=80=A6?=
+Date: Thu, 14 Dec 2023 22:36:04 +0000
+Message-ID: <273188.r1782872615@nixpkgs.nixlore.dev>
+In-Reply-To: <273188@nixpkgs.nixlore.dev>
+References: <273188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273087#issuecomment-1856801012
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273188#pullrequestreview-1782872615
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flagging as security related, it contains a security fix: https://github.com/containerd/containerd/commit/40162a576232b7d95325f85334590ea295d2ed2e (GHSA-7ww5-4wqc-m92c)
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

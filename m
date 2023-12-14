@@ -1,19 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] livekit: init at 1.5.1
-Date: Wed, 13 Dec 2023 23:47:06 +0000
-Message-ID: <271503.r1780667277@nixpkgs.nixlore.dev>
-In-Reply-To: <271503@nixpkgs.nixlore.dev>
-References: <271503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-23.11] [staging] perl: 5.38.0 -> 5.38.2, 5.36.1 -> 5.36.3, perl-cross: 1.5 -> 84db4c71
+Date: Thu, 14 Dec 2023 04:27:37 +0000
+Message-ID: <271223.r1780923952@nixpkgs.nixlore.dev>
+In-Reply-To: <271223@nixpkgs.nixlore.dev>
+References: <271223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271503#pullrequestreview-1780667277
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271223#pullrequestreview-1780923952
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-still builds :-)
+LGTM 👍 local builds on x86_64 of `perl536` and `perl538` seem fine.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Reviewed-by: zakame <zakame@users.noreply.github.com>

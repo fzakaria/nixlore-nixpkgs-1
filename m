@@ -1,19 +1,21 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tree-wide: cudaPackages attributes should not cause default eval to fail
-Date: Thu, 14 Dec 2023 23:45:33 +0000
-Message-ID: <274319.r1782878215@nixpkgs.nixlore.dev>
-In-Reply-To: <274319@nixpkgs.nixlore.dev>
-References: <274319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [python-updates] python3Packages.gradio-client: 0.5.0 -> 0.7.3
+Date: Thu, 14 Dec 2023 23:53:18 +0000
+Message-ID: <274322.c1857007097@nixpkgs.nixlore.dev>
+In-Reply-To: <274322@nixpkgs.nixlore.dev>
+References: <274322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274319#pullrequestreview-1782878215
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274322#issuecomment-1857007097
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> google-cloud-cpp = disable-warnings-if-gcc13 (callPackage ../development/libraries/google-cloud-cpp { });
 
-I took a look. Really appreciate the aim of this issue. Will continue to look as it gets towards completion.
+This is due to `disable-warninigs-if-gcc13` settings `env.NIX_CFLAGS_COMPILE`, as well as the derivation itself. https://github.com/NixOS/nixpkgs/pull/268097#issuecomment-1848776664
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+> do you prefer PRs or is it more normal/preferred to push directly to python-updates?
+
+If you are confident about the change, you can push it there.

@@ -1,17 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QGIS PyQGIS bug/crash regression
-Date: Thu, 14 Dec 2023 22:17:46 +0000
-Message-ID: <273561.c1856783050@nixpkgs.nixlore.dev>
-In-Reply-To: <273561@nixpkgs.nixlore.dev>
-References: <273561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aws-gate: init at 0.11.3
+Date: Thu, 14 Dec 2023 22:25:52 +0000
+Message-ID: <273562.merged.1702592752@nixpkgs.nixlore.dev>
+In-Reply-To: <273562@nixpkgs.nixlore.dev>
+References: <273562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273561#issuecomment-1856783050
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273562
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Found some [sip tests](https://github.com/qgis/QGIS/tree/final-3_34_1/tests/code_layout/sipify) in QGIS.
-
-Unfortunately, all sip tests passed with both pyqt5_sip 12.13.0 and 12.11.0 .
+Merged into master as 801d8be71924099f489bfbd02343287d0ed049fb.

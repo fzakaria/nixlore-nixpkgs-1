@@ -1,32 +1,15 @@
-From: "bryce-hoehn" <bryce-hoehn@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: kodiPackages.pluto-tv
-Date: Thu, 14 Dec 2023 06:13:39 +0000
-Message-ID: <274152@nixpkgs.nixlore.dev>
+Subject: Re: Current linuxPackages_rt_6_1 kernel has ext4 corruption bug
+Date: Thu, 14 Dec 2023 06:14:12 +0000
+Message-ID: <274136.c1855205073@nixpkgs.nixlore.dev>
+In-Reply-To: <274136@nixpkgs.nixlore.dev>
+References: <274136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274152
-X-GitHub-Login: bryce-hoehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274136#issuecomment-1855205073
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Pluto TV addon for Kodi
-
-**Metadata**
-
-* homepage URL: https://kodi.tv/addons/nexus/plugin.video.plutotv/
-* source URL: https://github.com/Lunatixz/KODI_Addons/tree/master/plugin.video.plutotv
-* license: mit, bsd, gpl2+ , ... **N/A**
-* platforms: unix, linux, darwin, ... **All**
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/274152
+I am definitely not the maintainer for the -rt kernels.

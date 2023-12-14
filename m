@@ -1,86 +1,49 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "cottand" <cottand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pylatex: init at 1.4.2
-Date: Thu, 14 Dec 2023 14:20:28 +0000
-Message-ID: <274232.patch.342ffbe393c1@nixpkgs.nixlore.dev>
-In-Reply-To: <274232@nixpkgs.nixlore.dev>
-References: <274232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nomad: nomad_1_5 -> nomad_1_6
+Date: Thu, 14 Dec 2023 14:21:59 +0000
+Message-ID: <274233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274232/commits/342ffbe393c1590dcef2aca3df6b18f783cc70f3
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274233
+X-GitHub-Login: cottand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pylatex/default.nix        | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/pylatex/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pylatex/default.nix b/pkgs/development/python-modules/pylatex/default.nix
-new file mode 100644
-index 000000000000..4521245c4de3
---- /dev/null
-+++ b/pkgs/development/python-modules/pylatex/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, ordered-set
-+, quantities
-+, matplotlib
-+, texlive
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "PyLaTeX";
-+  version = "1.4.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "bb7b21bec57ecdba3f6f44c856ebebdf6549fd6e80661bd44fd5094236729242";
-+  };
-+
-+  propagatedBuildInputs = [
-+    ordered-set
-+    quantities
-+  ];
-+
-+  checkInputs = [
-+    matplotlib
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    texlive.combined.scheme-full
-+  ];
-+
-+  # One test doesn't work because a file is missing from the PyPI tarball. See:
-+  # https://github.com/JelteF/PyLaTeX/pull/379
-+  disabledTestPaths = [
-+    "tests/test_pictures.py"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python library for creating and compiling LaTeX files or snippets";
-+    homepage = "https://github.com/JelteF/PyLaTeX";
-+    downloadPage = "https://pypi.org/project/PyLaTeX/#files";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jluttine ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ebf97327f53f..d14f4cf184a0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10457,6 +10457,8 @@ self: super: with self; {
- 
-   pylast = callPackage ../development/python-modules/pylast { };
- 
-+  pylatex = callPackage ../development/python-modules/pylatex { };
-+
-   pylatexenc = callPackage ../development/python-modules/pylatexenc { };
- 
-   pylaunches = callPackage ../development/python-modules/pylaunches { };
+Updating only to 1.6 (not 1.7) because Hashicorp does not recommend updating 2 minor versions at a time [(see docs)](https://developer.hashicorp.com/nomad/docs/upgrade)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274233
+base-commit: 4bc266e1defd603b1330a81db3f4d441927158cb

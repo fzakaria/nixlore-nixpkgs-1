@@ -1,78 +1,48 @@
-From: "K900" <me@0upti.me>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mesa: use default llvmPackages
-Date: Thu, 14 Dec 2023 08:35:15 +0000
-Message-ID: <274177.patch.4f9b3a7ec30f@nixpkgs.nixlore.dev>
-In-Reply-To: <274177@nixpkgs.nixlore.dev>
-References: <274177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pex: 2.1.153 -> 2.1.155
+Date: Thu, 14 Dec 2023 08:35:42 +0000
+Message-ID: <274178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274177/commits/4f9b3a7ec30f0a00d904f57084978df84ac43587
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274178
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully we can bump this often enough now...
----
- pkgs/development/libraries/mesa/default.nix | 20 ++++----------------
- 1 file changed, 4 insertions(+), 16 deletions(-)
+## Description of changes
+https://github.com/pantsbuild/pex/releases/tag/v2.1.154
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 8e320f54ee8c..4d8df1d9f078 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -2,7 +2,7 @@
- , meson, pkg-config, ninja
- , intltool, bison, flex, file, python3Packages, wayland-scanner
- , expat, libdrm, xorg, wayland, wayland-protocols, openssl
--, llvmPackages_16, libffi, libomxil-bellagio, libva-minimal
-+, llvmPackages, libffi, libomxil-bellagio, libva-minimal
- , libelf, libvdpau
- , libglvnd, libunwind, lm_sensors
- , vulkan-loader, glslang
-@@ -65,6 +65,7 @@
- , enableOpenCL ? stdenv.isLinux && stdenv.isx86_64
- , enablePatentEncumberedCodecs ? true
- , jdupes
-+, rust-bindgen
- , rustc
- , spirv-llvm-translator
- , zstd
-@@ -93,19 +94,6 @@ let
- 
-   withLibdrm = lib.meta.availableOn stdenv.hostPlatform libdrm;
- 
--  llvmPackages = llvmPackages_16;
--  # Align all the Mesa versions used. Required to prevent explosions when
--  # two different LLVMs are loaded in the same process.
--  # FIXME: these should really go into some sort of versioned LLVM package set
--  rust-bindgen' = buildPackages.rust-bindgen.override {
--    rust-bindgen-unwrapped = buildPackages.rust-bindgen.unwrapped.override {
--      clang = buildPackages.llvmPackages_16.clang;
--    };
--  };
--  spirv-llvm-translator' = spirv-llvm-translator.override {
--    inherit (llvmPackages) llvm;
--  };
--
-   haveWayland = lib.elem "wayland" eglPlatforms;
-   haveZink = lib.elem "zink" galliumDrivers;
-   haveDozen = (lib.elem "d3d12" galliumDrivers) || (lib.elem "microsoft-experimental" vulkanDrivers);
-@@ -245,7 +233,7 @@ self = stdenv.mkDerivation {
-     python3Packages.python # for shebang
-   ] ++ lib.optionals haveWayland [ wayland wayland-protocols ]
-     ++ lib.optionals stdenv.isLinux [ libomxil-bellagio libva-minimal udev lm_sensors ]
--    ++ lib.optionals enableOpenCL [ llvmPackages.libclc llvmPackages.clang llvmPackages.clang-unwrapped spirv-llvm-translator' ]
-+    ++ lib.optionals enableOpenCL [ llvmPackages.libclc llvmPackages.clang llvmPackages.clang-unwrapped spirv-llvm-translator ]
-     ++ lib.optional withValgrind valgrind-light
-     ++ lib.optional haveZink vulkan-loader
-     ++ lib.optional haveDozen directx-headers;
-@@ -258,7 +246,7 @@ self = stdenv.mkDerivation {
-     intltool bison flex file
-     python3Packages.python python3Packages.mako python3Packages.ply
-     jdupes glslang
--  ] ++ lib.optionals enableOpenCL [ rust-bindgen' rustc ]
-+  ] ++ lib.optionals enableOpenCL [ rust-bindgen rustc ]
-     ++ lib.optional haveWayland wayland-scanner;
- 
-   propagatedBuildInputs = with xorg; [
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274178
+base-commit: db1b6cc5d60993c05a54b02433852ee024408c3a

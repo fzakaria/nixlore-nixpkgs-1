@@ -1,51 +1,98 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.anova-wifi: init at 0.10.3
-Date: Thu, 14 Dec 2023 06:03:32 +0000
-Message-ID: <274149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.anova-wifi: init at 0.10.3
+Date: Thu, 14 Dec 2023 06:03:33 +0000
+Message-ID: <274149.patch.7e6bc49753eb@nixpkgs.nixlore.dev>
+In-Reply-To: <274149@nixpkgs.nixlore.dev>
+References: <274149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274149/commits/7e6bc49753eb0d24f23796e5fae4a424f1aec0fa
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add package `anova-wifi` and update `home-assistant` component packages
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/anova-wifi/default.nix     | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/anova-wifi/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-![](https://jamie-desktop.tailnet-0b15.ts.net:10000/api/badge?pr=274149)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274149
-base-commit: aad343d87970365f9c5e6ea0128c65e281c9b973
+diff --git a/pkgs/development/python-modules/anova-wifi/default.nix b/pkgs/development/python-modules/anova-wifi/default.nix
+new file mode 100644
+index 000000000000..b6f885daf619
+--- /dev/null
++++ b/pkgs/development/python-modules/anova-wifi/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, poetry-core
++, aiohttp
++, sensor-state-data
++, pytestCheckHook
++, pytest-asyncio
++}:
++
++buildPythonPackage rec {
++  pname = "anova-wifi";
++  version = "0.10.3";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "Lash-L";
++    repo = "anova_wifi";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-tCmvp29KSCkc+g0w0odcB7vGjtDx6evac7XsHEF0syM=";
++  };
++
++  postPatch = ''
++      substituteInPlace pyproject.toml \
++        --replace "--cov=anova_wifi --cov-report=term-missing:skip-covered" ""
++    '';
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++    sensor-state-data
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-asyncio
++  ];
++
++  disabledTests = [
++    # Makes network calls
++    "test_async_data_1"
++  ];
++
++  pythonImportsCheck = [ "anova_wifi" ];
++
++  meta = with lib; {
++    description = "A Python package for reading anova sous vide api data";
++    homepage = "https://github.com/Lash-L/anova_wifi";
++    changelog = "https://github.com/Lash-L/anova_wifi/releases/tag/v${version}";
++    maintainers = with maintainers; [ jamiemagee ];
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 35ca0d3fd5fe..4bc7c58c1928 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -554,6 +554,8 @@ self: super: with self; {
+ 
+   anonip = callPackage ../development/python-modules/anonip { };
+ 
++  anova-wifi = callPackage ../development/python-modules/anova-wifi { };
++
+   ansi2html = callPackage ../development/python-modules/ansi2html { };
+ 
+   ansi2image = callPackage ../development/python-modules/ansi2image { };

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-anymail: fix package
-Date: Thu, 14 Dec 2023 15:13:49 +0000
-Message-ID: <272050.r1782045026@nixpkgs.nixlore.dev>
-In-Reply-To: <272050@nixpkgs.nixlore.dev>
-References: <272050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] 2023/12/02 major updates (python312Packages, pythonRuntimeDepsCheckHook)
+Date: Thu, 14 Dec 2023 15:40:08 +0000
+Message-ID: <271586.c1856079375@nixpkgs.nixlore.dev>
+In-Reply-To: <271586@nixpkgs.nixlore.dev>
+References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272050#pullrequestreview-1782045026
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586#issuecomment-1856079375
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@dotlambda I reverted pytest-asyncio for now, 0.22.0+ seems to have introduced quite some regressions.
+
+https://shells.darmstadt.ccc.de/~hexa/90.html

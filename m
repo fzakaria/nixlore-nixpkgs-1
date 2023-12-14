@@ -1,17 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainer-list: make `github`, `githubId` mandatory fields
-Date: Thu, 14 Dec 2023 22:54:29 +0000
-Message-ID: <273220.c1856872680@nixpkgs.nixlore.dev>
-In-Reply-To: <273220@nixpkgs.nixlore.dev>
-References: <273220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] r2modman: update electron version
+Date: Thu, 14 Dec 2023 22:54:42 +0000
+Message-ID: <273455.r1782890439@nixpkgs.nixlore.dev>
+In-Reply-To: <273455@nixpkgs.nixlore.dev>
+References: <273455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#issuecomment-1856872680
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273455#pullrequestreview-1782890439
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Mic92 requested a review from @infinisil
+Approved.
 
-I'm blocking this PR from being merged mainly because it's not ready from a technical perspective, see https://github.com/NixOS/nixpkgs/pull/273220#pullrequestreview-1774018996
+Reviewed-by: bddvlpr <bddvlpr@users.noreply.github.com>

@@ -1,19 +1,45 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] r2modman: update electron version
-Date: Thu, 14 Dec 2023 23:22:42 +0000
-Message-ID: <273455.c1856937461@nixpkgs.nixlore.dev>
-In-Reply-To: <273455@nixpkgs.nixlore.dev>
-References: <273455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jdk: fix docs
+Date: Thu, 14 Dec 2023 23:24:01 +0000
+Message-ID: <273377.r1782915627@nixpkgs.nixlore.dev>
+In-Reply-To: <273377@nixpkgs.nixlore.dev>
+References: <273377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273455#issuecomment-1856937461
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273377#pullrequestreview-1782915627
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Has the convention for mainProgram been changed to always set it?
-> 
-> Yes due to `lib.getExe` no longer making assumptions based on `pname`
+Approved.
 
-Makes sense, previously I was told to not set it if it was equal to pname, but with getExe that makes sense
+Looks good.
+
+Result of `nixpkgs-review pr 273377` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  21 packages built:
+
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea-community (jetbrains.idea-community-src)
+- jetbrains.idea-community-bin
+- jetbrains.idea-ultimate
+- jetbrains.jdk
+- jetbrains.jdk-no-jcef
+- jetbrains.jdk-no-jcef.debug
+- jetbrains.jdk.debug
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm-community (jetbrains.pycharm-community-src)
+- jetbrains.pycharm-community-bin
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

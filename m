@@ -1,30 +1,30 @@
 From: "SaltyKitkat" <56984513+SaltyKitkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] llvm_17: add zstd support
-Date: Thu, 14 Dec 2023 07:22:32 +0000
-Message-ID: <274166.patch.05d74558e81a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] llvm_git: add zstd support
+Date: Thu, 14 Dec 2023 07:22:33 +0000
+Message-ID: <274166.patch.43a3600af20f@nixpkgs.nixlore.dev>
 In-Reply-To: <274166@nixpkgs.nixlore.dev>
 References: <274166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274166/commits/05d74558e81ac65df1231afa11394a84c4a82b07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274166/commits/43a3600af20f0e35706fac8e74186f254751fa11
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/17/llvm/default.nix | 9 ++++++++-
+ pkgs/development/compilers/llvm/git/llvm/default.nix | 9 ++++++++-
  1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/17/llvm/default.nix b/pkgs/development/compilers/llvm/17/llvm/default.nix
-index 3d05837d45da..a545f1d6b095 100644
---- a/pkgs/development/compilers/llvm/17/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/17/llvm/default.nix
+diff --git a/pkgs/development/compilers/llvm/git/llvm/default.nix b/pkgs/development/compilers/llvm/git/llvm/default.nix
+index 3d05837d45da..c8a0350fc2d2 100644
+--- a/pkgs/development/compilers/llvm/git/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/git/llvm/default.nix
 @@ -17,6 +17,7 @@
  , version
  , release_version
  , zlib
-+, enableZstd? true, zstd
++, enableZstd ? true zstd
  , which
  , sysctl
  , buildLlvmTools
@@ -52,7 +52,7 @@ index 3d05837d45da..a545f1d6b095 100644
  
    # For the update script:
    passthru.monorepoSrc = monorepoSrc;
-+  # Fir the zstd feature tests:
++  # For the zstd feature tests:
 +  passthru.enableZstd = enableZstd;
  
    requiredSystemFeatures = [ "big-parallel" ];

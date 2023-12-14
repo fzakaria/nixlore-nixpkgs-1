@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Offpunk 2.1
-Date: Thu, 14 Dec 2023 13:59:26 +0000
-Message-ID: <273814.merged.1702562366@nixpkgs.nixlore.dev>
-In-Reply-To: <273814@nixpkgs.nixlore.dev>
-References: <273814@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: aacgain: autoreconf: error: 'configure.ac' is required
+Date: Thu, 14 Dec 2023 14:05:21 +0000
+Message-ID: <273907.c1855914519@nixpkgs.nixlore.dev>
+In-Reply-To: <273907@nixpkgs.nixlore.dev>
+References: <273907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273814
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273907#issuecomment-1855914519
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 784545bfd7532d64a7bfd421957106b1beaa05af.
+Is there even any more reason for beets to depend on aacgain (nor mp3gain for that matter) since AFAIK the default replaygain backend was changed to ffmpeg? @aszlig @doronbehar @lovesegfault @pjones

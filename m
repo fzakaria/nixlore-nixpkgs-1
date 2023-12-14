@@ -1,16 +1,17 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llm-ls: fix darwin build (in progress)
-Date: Thu, 14 Dec 2023 06:04:57 +0000
-Message-ID: <274012.c1855196939@nixpkgs.nixlore.dev>
-In-Reply-To: <274012@nixpkgs.nixlore.dev>
-References: <274012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11.dc_535: 535.129.03
+Date: Thu, 14 Dec 2023 06:08:25 +0000
+Message-ID: <273876.c1855200297@nixpkgs.nixlore.dev>
+In-Reply-To: <273876@nixpkgs.nixlore.dev>
+References: <273876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274012#issuecomment-1855196939
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273876#issuecomment-1855200297
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR!
-I'd defer to a nixpkgs-committer or someone with domain knowledge on the approval of this one 😅
+It appears there is a different repository of releases here: https://developer.download.nvidia.com/compute/nvidia-driver/redist/fabricmanager/linux-x86_64/
+
+I'm not sure where this is documented though.

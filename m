@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wagtail: 5.1.3 -> 5.2.2
-Date: Thu, 14 Dec 2023 08:41:50 +0000
-Message-ID: <273359.c1855414932@nixpkgs.nixlore.dev>
-In-Reply-To: <273359@nixpkgs.nixlore.dev>
-References: <273359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: build a pythonEnv out of extraPackages to include dependencies
+Date: Thu, 14 Dec 2023 08:54:44 +0000
+Message-ID: <273262.r1781331478@nixpkgs.nixlore.dev>
+In-Reply-To: <273262@nixpkgs.nixlore.dev>
+References: <273262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273359#issuecomment-1855414932
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273262#pullrequestreview-1781331478
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3100
+LGTM
+
+Reviewed-by: 999eagle <999eagle@users.noreply.github.com>

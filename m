@@ -1,15 +1,15 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "ardishko" <ardishko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codexctl: init at 1701639955
-Date: Thu, 14 Dec 2023 09:25:10 +0000
-Message-ID: <273996.r1781385304@nixpkgs.nixlore.dev>
-In-Reply-To: <273996@nixpkgs.nixlore.dev>
-References: <273996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] vinegar: add segrevert patch for wine
+Date: Thu, 14 Dec 2023 09:48:10 +0000
+Message-ID: <273810.c1855519324@nixpkgs.nixlore.dev>
+In-Reply-To: <273810@nixpkgs.nixlore.dev>
+References: <273810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273996#pullrequestreview-1781385304
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273810#issuecomment-1855519324
+X-GitHub-Login: ardishko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@nyabinary while testing your code snippet above, the package we were calling got updated which broke the patching process and now we might have to wait for the vinegar developers to update their patch for it to properly work with the new wine version that was pushed to nixpkgs (or for some reason, my system was only able to get it just now) but in the meantime we can call a previous version of wine from this commit in nixpkgs: https://github.com/NixOS/nixpkgs/archive/5a9c737c587d2c34d63c5b3cb53c6ab0705bdf4f.tar.gz however I'm not sure so how to do this so this PR might be on holdout until I or someone else figures out how to go about doing this.

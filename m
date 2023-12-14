@@ -1,15 +1,21 @@
-From: "MDM23" <MDM23@users.noreply.github.com>
+From: "nifoc" <nifoc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] surrealist: init at 1.11.5
-Date: Thu, 14 Dec 2023 15:09:06 +0000
-Message-ID: <271496.c1856025014@nixpkgs.nixlore.dev>
-In-Reply-To: <271496@nixpkgs.nixlore.dev>
-References: <271496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gradle: 8.4 -> 8.5
+Date: Thu, 14 Dec 2023 18:14:07 +0000
+Message-ID: <271141.c1856353075@nixpkgs.nixlore.dev>
+In-Reply-To: <271141@nixpkgs.nixlore.dev>
+References: <271141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271496#issuecomment-1856025014
-X-GitHub-Login: MDM23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271141#issuecomment-1856353075
+X-GitHub-Login: nifoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Version 1.11.1](https://github.com/StarlaneStudios/Surrealist/releases/tag/v1.11.1) has just been released. Updated the derivation accordingly.
+I think this PR broke `signald` for me. It builds fine, but running it crashes with:
+
+```
+Dec 14 18:00:51 tanker systemd[1]: Started A daemon for interacting with the Signal Private Messenger.
+Dec 14 18:00:51 tanker signald[3635302]: Error: LinkageError occurred while loading main class io.finn.signald.Main
+Dec 14 18:00:51 tanker signald[3635302]:         java.lang.UnsupportedClassVersionError: io/finn/signald/Main has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+```

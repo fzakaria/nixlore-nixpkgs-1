@@ -1,42 +1,17 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Atry" <Atry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slurm: 23.02.6.1 -> 23.02.7.1
-Date: Thu, 14 Dec 2023 21:00:06 +0000
-Message-ID: <274301.patch.9ec60b1f5ff6@nixpkgs.nixlore.dev>
-In-Reply-To: <274301@nixpkgs.nixlore.dev>
-References: <274301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] waagent: cleanups
+Date: Thu, 14 Dec 2023 21:01:35 +0000
+Message-ID: <274220.r1782736713@nixpkgs.nixlore.dev>
+In-Reply-To: <274220@nixpkgs.nixlore.dev>
+References: <274220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274301/commits/9ec60b1f5ff68dd15916b1f3f325aadadd8e57af
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274220#pullrequestreview-1782736713
+X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-49935, CVE-2023-49936, CVE-2023-49937, CVE-2023-49938,
-      CVE-2023-49933
----
- pkgs/servers/computing/slurm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-index fe8f95ecdf36..21fd28f29923 100644
---- a/pkgs/servers/computing/slurm/default.nix
-+++ b/pkgs/servers/computing/slurm/default.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "slurm";
--  version = "23.02.6.1";
-+  version = "23.02.7.1";
- 
-   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
-   # because the latter does not keep older releases.
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     repo = "slurm";
-     # The release tags use - instead of .
-     rev = "${pname}-${builtins.replaceStrings ["."] ["-"] version}";
--    sha256 = "sha256-azgGM4qfS0xtUaiGfXtu8MNYdgpZRUfx+zBgAAlmt6g=";
-+    sha256 = "sha256-0u96KnEahx7noA8vQEkC1f+hv4d3NGPmnof9G7bA7Oc=";
-   };
- 
-   outputs = [ "out" "dev" ];
+Reviewed-by: Atry <Atry@users.noreply.github.com>

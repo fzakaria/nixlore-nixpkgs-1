@@ -1,27 +1,19 @@
-From: "CarlosCraveiro" <CarlosCraveiro@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simulide: init at 0.4.15-SR10
-Date: Thu, 14 Dec 2023 18:57:29 +0000
-Message-ID: <273641.c1856413835@nixpkgs.nixlore.dev>
-In-Reply-To: <273641@nixpkgs.nixlore.dev>
-References: <273641@nixpkgs.nixlore.dev>
+Subject: Re: QGIS PyQGIS bug/crash regression
+Date: Thu, 14 Dec 2023 19:23:36 +0000
+Message-ID: <273561.c1856447745@nixpkgs.nixlore.dev>
+In-Reply-To: <273561@nixpkgs.nixlore.dev>
+References: <273561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273641#issuecomment-1856413835
-X-GitHub-Login: CarlosCraveiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273561#issuecomment-1856447745
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TomaSajt, I just finished testing the package and every thing works just fine! Also, I tested the package in my personal nix configuration and the flag is working properly!
+@dvdkon , update of `pyqt5_sip` was merged to `python-updates` branch and will hopefully appear in master soon.
 
-About versioning the package by name, would it be something like this? (I took a look in the examples @WolfangAukang cited)
-```bash
-└── simulide
-│       ├── generic.nix
-│       ├── simulide_0_4_15.nix
-│       ├── simulide_1_0_0.nix
-│       └── simulide_1_1_0.nix
-```
-Where it would be using the all_packages.nix to point to the correct version (So doing the packaging by the old method)? Just so I know if I understood the idea. But, if it is, I agree that we should finish this PR first, and then open another one.
+I am not sure what is the best approach to fix QGIS in stable `nixos-23.11` branch. Backporting of `pyqt5_sip` 12.13.0 can cause regressions for other packages (or maybe it will fix bunch of packages, we really don't know). 
 
-About any changes in the package code, I don't see any improvements to be made. Is there something to be fixed/improved for the PR to be approved?
+What I need before starting some changes in stable branch is to know what are the compatible options. I was trying to find some compatibility matrix between `python-sip` and `python-pyqt5_sip` but I haven't found any information (https://www.riverbankcomputing.com/ is was not very useful). How did you know which versions are compatible ?

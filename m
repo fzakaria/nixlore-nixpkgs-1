@@ -1,29 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.packagesFromDirectoryRecursive: init
-Date: Thu, 14 Dec 2023 03:24:16 +0000
-Message-ID: <270537.rc1426132656@nixpkgs.nixlore.dev>
-In-Reply-To: <270537.rc1421847207@nixpkgs.nixlore.dev>
-References: <270537@nixpkgs.nixlore.dev> <270537.rc1421847207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.jaxtyping: 0.2.23 -> 0.2.24
+Date: Thu, 14 Dec 2023 03:54:05 +0000
+Message-ID: <270504.rc1426144772@nixpkgs.nixlore.dev>
+In-Reply-To: <270504.rc1421676605@nixpkgs.nixlore.dev>
+References: <270504@nixpkgs.nixlore.dev> <270504.rc1421676605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#discussion_r1426132656
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270504#discussion_r1426144772
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-> @@ -148,10 +159,131 @@ in
+> diff --git a/pkgs/development/python-modules/jaxtyping/default.nix b/pkgs/development/python-modules/jaxtyping/default.nix
+> @@ -39,17 +49,23 @@ let
 > [...]
-> +  packagesFromDirectory =
-> +    # Options.
-> +    {
-> +      # `pkgs.callPackage`
-> +      #
-> +      # Type:
-> +      #   (Path | AttrSet -> a) -> AttrSet -> a
-> +      callPackage
+>      doCheck = false;
+>  
+>      # Enable tests via passthru to avoid cyclic dependency with equinox.
+>      passthru.tests = {
+> -      check = self.overridePythonAttrs { doCheck = true; };
+> +      check = self.overridePythonAttrs {
+> +        # We disable tests because they complain about the version of typeguard being too new.
+> +        doCheck = true;
 
-Having talked on Matrix a bit, I do agree that `callPackage` would be nice to have just because it's so well-known, even if it doesn't really make sense for the function as is. So I think having `callPackage` as an argument is fine.
-
-I don't really want to block on this, because this is a useful function, even if it's not perfect.
+My apologies. I had to explain it more.
+No need to remove it, just change `doCheck = false`.
+```suggestion
+        doCheck = false;
+```

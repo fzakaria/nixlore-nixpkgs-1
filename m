@@ -1,73 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ad-miner: init at 0.6.0
-Date: Thu, 14 Dec 2023 13:51:23 +0000
-Message-ID: <274224.patch.e2e9ebe806d4@nixpkgs.nixlore.dev>
-In-Reply-To: <274224@nixpkgs.nixlore.dev>
-References: <274224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] SDL2_image: 2.6.3 -> 2.8.2
+Date: Thu, 14 Dec 2023 13:53:45 +0000
+Message-ID: <274185.c1855894887@nixpkgs.nixlore.dev>
+In-Reply-To: <274185@nixpkgs.nixlore.dev>
+References: <274185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274224/commits/e2e9ebe806d4df3668757aa8deb7698893c680a1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274185#issuecomment-1855894887
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Active Directory audit tool that leverages cypher queries to crunch
-data from Bloodhound
+Check failures come from here: https://github.com/hedgewars/hw/blob/master/hedgewars/uTextures.pas#L235
 
-https://github.com/Mazars-Tech/AD_Miner
----
- pkgs/by-name/ad/ad-miner/package.nix | 44 ++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/ad/ad-miner/package.nix
-
-diff --git a/pkgs/by-name/ad/ad-miner/package.nix b/pkgs/by-name/ad/ad-miner/package.nix
-new file mode 100644
-index 000000000000..d8134263c5f7
---- /dev/null
-+++ b/pkgs/by-name/ad/ad-miner/package.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "ad-miner";
-+  version = "0.6.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Mazars-Tech";
-+    repo = "AD_Miner";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-Iwg00vAnCs9FbEAmB54vNDLmxyZeCtZMl/VEFoYeEcM=";
-+  };
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    neo4j
-+    numpy
-+    pytz
-+    tqdm
-+  ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "ad_miner"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Active Directory audit tool that leverages cypher queries to crunch data from Bloodhound";
-+    homepage = "https://github.com/Mazars-Tech/AD_Miner";
-+    changelog = "https://github.com/Mazars-Tech/AD_Miner/blob/${version}/CHANGELOG.md";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+    mainProgram = "AD-miner";
-+  };
-+}
+Worth checking if `SDL2_image` changes stopped advertising alpha channel for some `.png` files.

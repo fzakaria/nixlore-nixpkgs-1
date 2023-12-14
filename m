@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpp-utilities: 5.24.2 -> 5.24.4
-Date: Thu, 14 Dec 2023 09:28:01 +0000
-Message-ID: <274119.merged.1702546081@nixpkgs.nixlore.dev>
-In-Reply-To: <274119@nixpkgs.nixlore.dev>
-References: <274119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abracadabra: 2.3.1 -> 2.3.4
+Date: Thu, 14 Dec 2023 09:28:48 +0000
+Message-ID: <274097.merged.1702546128@nixpkgs.nixlore.dev>
+In-Reply-To: <274097@nixpkgs.nixlore.dev>
+References: <274097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274119
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274097
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 193ea635b7ee3d996f2205b5f3d70314eb44fd67.
+Merged into master as c8d47f1b66594de5a47a480725ef378f1eb15463.

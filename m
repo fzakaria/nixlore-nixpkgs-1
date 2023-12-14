@@ -1,35 +1,27 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "tirimia" <tirimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] aws-gate: init at 0.11.3
-Date: Thu, 14 Dec 2023 20:16:17 +0000
-Message-ID: <273562.rc1427227380@nixpkgs.nixlore.dev>
-In-Reply-To: <273562.patch.df7672c36c8e@nixpkgs.nixlore.dev>
-References: <273562@nixpkgs.nixlore.dev> <273562.patch.df7672c36c8e@nixpkgs.nixlore.dev>
+Date: Thu, 14 Dec 2023 20:27:30 +0000
+Message-ID: <273562.rc1427236589@nixpkgs.nixlore.dev>
+In-Reply-To: <273562.rc1426607755@nixpkgs.nixlore.dev>
+References: <273562@nixpkgs.nixlore.dev> <273562.rc1426607755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273562#discussion_r1427227380
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273562#discussion_r1427236589
+X-GitHub-Login: tirimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/aw/aws-gate/package.nix b/pkgs/by-name/aw/aws-gate/package.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/tools/admin/aws-gate/default.nix b/pkgs/tools/admin/aws-gate/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +    rev = version;
-> +    hash = "sha256-9w2jP4s1HXf1gYiXX05Dt2iXt0bR0U48yc8h9T5M+EQ=";
-> +  };
-> +
-> +  patches = [
-> +    ./disable-bootstrap.patch
-> +  ];
-> +
+> +    pkgs.ssm-session-manager-plugin
+> +    marshmallow
+> +    requests
+> +    boto3
+> +    pyyaml
+> +    wrapt
+> +    cryptography
+> +    # Should probably patch out the bootstrap command that requires this dependency as we bundle the session manager plugin anyway
 
-As mentioned in the above comment, the `postPatch` hook could look like this:
-
-```suggestion
-
-  postPatch = ''
-    rm aws_gate/bootstrap.py tests/unit/test_bootstrap.py
-  '';
-
-```
+Got that working and in the process also found that the `requests` dependency could also be removed if no bootstrapping is needed 🥳

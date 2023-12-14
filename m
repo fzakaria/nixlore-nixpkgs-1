@@ -1,15 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "dreisss" <dreisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-generate-config: correct search command
-Date: Thu, 14 Dec 2023 12:59:11 +0000
-Message-ID: <270703.c1855807411@nixpkgs.nixlore.dev>
-In-Reply-To: <270703@nixpkgs.nixlore.dev>
-References: <270703@nixpkgs.nixlore.dev>
+Subject: Re: Package request: astro-lsp
+Date: Thu, 14 Dec 2023 15:29:39 +0000
+Message-ID: <270992.c1856061141@nixpkgs.nixlore.dev>
+In-Reply-To: <270992@nixpkgs.nixlore.dev>
+References: <270992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270703#issuecomment-1855807411
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270992#issuecomment-1856061141
+X-GitHub-Login: dreisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should instead go back to the old `nix-env -qaP` command, and suggest search.nixos.org as an alternative; the biggest problem with the command you suggest is that (given the current global registry) it searches nixpkgs-unstable as opposed to the package set actually used to build the system, but it's also quite unwieldy...
+thank you, that worked, so i'll close this issue now
+
+but i created a new one in the [nixos-search](https://github.com/NixOS/nixos-search) repository: [packages with “@” do not appear in the search](https://github.com/NixOS/nixos-search/issues/711).

@@ -1,39 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruff: 0.1.7 -> 0.1.8, ruff-lsp: 0.0.45 -> 0.0.47
-Date: Thu, 14 Dec 2023 00:46:54 +0000
-Message-ID: <274092.c1854913573@nixpkgs.nixlore.dev>
-In-Reply-To: <274092@nixpkgs.nixlore.dev>
-References: <274092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.weasel: remove dev and lint depedencies
+Date: Thu, 14 Dec 2023 01:04:28 +0000
+Message-ID: <274096.c1854936095@nixpkgs.nixlore.dev>
+In-Reply-To: <274096@nixpkgs.nixlore.dev>
+References: <274096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274092#issuecomment-1854913573
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274096#issuecomment-1854936095
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274092` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 274096` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages marked as broken and skipped:
+  28 packages built:
 
-- python310Packages.pydantic-settings
-- python310Packages.pydantic-settings.dist
-- python311Packages.pydantic-settings
-- python311Packages.pydantic-settings.dist
-
-  46 packages built:
-
-- emacsPackages.lsp-bridge
-- nbqa
-- nbqa.dist
-- python310Packages.diffusers
-- python310Packages.diffusers.dist
 - python310Packages.fastai
 - python310Packages.fastai.dist
-- python310Packages.pytest-examples
-- python310Packages.pytest-examples.dist
-- python310Packages.python-lsp-ruff
-- python310Packages.python-lsp-ruff.dist
 - python310Packages.spacy
 - python310Packages.spacy-lookups-data
 - python310Packages.spacy-lookups-data.dist
@@ -46,14 +30,8 @@ Result of `nixpkgs-review pr 274092` run on x86_64-linux [1](https://github.com/
 - python310Packages.textnets.dist
 - python310Packages.weasel
 - python310Packages.weasel.dist
-- python311Packages.diffusers
-- python311Packages.diffusers.dist
 - python311Packages.fastai
 - python311Packages.fastai.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
 - python311Packages.spacy
 - python311Packages.spacy-lookups-data
 - python311Packages.spacy-lookups-data.dist
@@ -66,6 +44,5 @@ Result of `nixpkgs-review pr 274092` run on x86_64-linux [1](https://github.com/
 - python311Packages.textnets.dist
 - python311Packages.weasel
 - python311Packages.weasel.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
+
+</details

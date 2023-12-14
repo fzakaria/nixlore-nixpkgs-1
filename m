@@ -1,27 +1,27 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "Myaats" <Myaats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.packagesFromDirectoryRecursive: init
-Date: Thu, 14 Dec 2023 21:35:17 +0000
-Message-ID: <270537.rc1427319188@nixpkgs.nixlore.dev>
-In-Reply-To: <270537.rc1421847207@nixpkgs.nixlore.dev>
-References: <270537@nixpkgs.nixlore.dev> <270537.rc1421847207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.19.2 -> 4.19.3
+Date: Thu, 14 Dec 2023 22:03:08 +0000
+Message-ID: <270419.c1856747775@nixpkgs.nixlore.dev>
+In-Reply-To: <270419@nixpkgs.nixlore.dev>
+References: <270419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#discussion_r1427319188
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270419#issuecomment-1856747775
+X-GitHub-Login: Myaats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-> @@ -148,10 +159,131 @@ in
-> [...]
-> +  packagesFromDirectory =
-> +    # Options.
-> +    {
-> +      # `pkgs.callPackage`
-> +      #
-> +      # Type:
-> +      #   (Path | AttrSet -> a) -> AttrSet -> a
-> +      callPackage
+> A warning that is displayed when building the NixOS config if:
+>
+>     * `stateVersion`  is <= 23.11
+>
+>     * an additional option has not been enabled on the service to disable the warning
+>
+>     * `pkgs.samba.wafConfigureFlags` does not contain `--without-ad-dc`
+>       ?
+>
+>
+> It should cover most cases while not being too noisy for the majority of users.
 
-I'll mark this as resolved for now and work on adding `packageFromPath` once we get this merged.
+Feel free to implement it (separately?), I do not use the nixpkgs samba service in my own setup. I do not intend to change anything related to the service in this PR, however, feel free to supersede it with one that does.

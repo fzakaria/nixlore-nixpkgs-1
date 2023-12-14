@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scons: use github instead of sourceforge
-Date: Thu, 14 Dec 2023 20:09:57 +0000
-Message-ID: <270997.r1782640117@nixpkgs.nixlore.dev>
-In-Reply-To: <270997@nixpkgs.nixlore.dev>
-References: <270997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/vdirsyncer: init
+Date: Thu, 14 Dec 2023 20:31:12 +0000
+Message-ID: <271024.r1782669374@nixpkgs.nixlore.dev>
+In-Reply-To: <271024@nixpkgs.nixlore.dev>
+References: <271024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270997#pullrequestreview-1782640117
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271024#pullrequestreview-1782669374
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: Avaq <Avaq@users.noreply.github.com>

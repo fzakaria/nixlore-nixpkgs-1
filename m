@@ -1,25 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nextcloud28: init at 28.0.0, nextcloud27: 27.1.4 -> 27.1.5, nextcloud26: 26.0.9 -> 26.0.10
-Date: Thu, 14 Dec 2023 19:03:23 +0000
-Message-ID: <273858.r1782520803@nixpkgs.nixlore.dev>
-In-Reply-To: <273858@nixpkgs.nixlore.dev>
-References: <273858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyqt5_sip: 12.11.0 -> 12.13.0
+Date: Thu, 14 Dec 2023 19:37:06 +0000
+Message-ID: <273914.c1856465785@nixpkgs.nixlore.dev>
+In-Reply-To: <273914@nixpkgs.nixlore.dev>
+References: <273914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273858#pullrequestreview-1782520803
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273914#issuecomment-1856465785
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> If you make sure to handle all regressions that come up. Into `staging-23.11` then.
 
-Tested the new NC28 on a small-size production deployment (100G of data) on stable NixOS 23.11:
-
-- Onlyoffice.
-- Adding the classical missing indexes.
-- The new Vue.js Files application.
-
-Everything works, good to go for me.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Thank you. I'll try to explore other options before. How should I know which versions of `pyqt5_sip` and `sip` are compatible ?

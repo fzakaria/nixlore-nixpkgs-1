@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dependabot-cli: init at 1.39.0
-Date: Thu, 14 Dec 2023 21:12:33 +0000
-Message-ID: <266171.rc1427290335@nixpkgs.nixlore.dev>
+Date: Thu, 14 Dec 2023 21:32:21 +0000
+Message-ID: <266171.rc1427315681@nixpkgs.nixlore.dev>
 In-Reply-To: <266171.rc1427279357@nixpkgs.nixlore.dev>
 References: <266171@nixpkgs.nixlore.dev> <266171.rc1427279357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266171#discussion_r1427290335
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266171#discussion_r1427315681
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    changelog = "https://github.com/dependabot/cli/releases/tag/v${version}";
 > +    description = "A tool for testing and debugging Dependabot update jobs";
 
-Comments in the package definition will certainly get overlooked. A `programs.dependabot-cli` module might help.
+Cool. Might add that later, although I'd have to look into whether I could create a separate interface for the Dependabot CLI and trust only that, to keep the attack surface minimal.

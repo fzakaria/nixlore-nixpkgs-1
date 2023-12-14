@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyclonedx-gomod: 1.4.1 -> 1.5.0
-Date: Thu, 14 Dec 2023 14:38:17 +0000
-Message-ID: <274144.merged.1702564697@nixpkgs.nixlore.dev>
-In-Reply-To: <274144@nixpkgs.nixlore.dev>
-References: <274144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-about: 0.5.7 -> 0.6.0
+Date: Thu, 14 Dec 2023 14:41:29 +0000
+Message-ID: <274147.r1781967821@nixpkgs.nixlore.dev>
+In-Reply-To: <274147@nixpkgs.nixlore.dev>
+References: <274147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274147#pullrequestreview-1781967821
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0dbc9017dc9921da6669aa80e91eef1cdd6841d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

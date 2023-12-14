@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-cli: 1.32.0 -> 1.32.1
-Date: Thu, 14 Dec 2023 14:42:18 +0000
-Message-ID: <274159.merged.1702564938@nixpkgs.nixlore.dev>
-In-Reply-To: <274159@nixpkgs.nixlore.dev>
-References: <274159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.10.4 -> 1.11.0
+Date: Thu, 14 Dec 2023 14:43:31 +0000
+Message-ID: <274172.r1781972368@nixpkgs.nixlore.dev>
+In-Reply-To: <274172@nixpkgs.nixlore.dev>
+References: <274172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274172#pullrequestreview-1781972368
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f341eecc1d7abcfb784cd70530d2812a37919cf7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,49 +1,52 @@
-From: "Pyxels" <Pyxels@users.noreply.github.com>
+From: "Jonas Buse" <jonas.buse@mybits.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tilt: 0.33.6 -> 0.33.11
-Date: Thu, 14 Dec 2023 14:16:24 +0000
-Message-ID: <274231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tilt: 0.33.6 -> 0.33.11
+Date: Thu, 14 Dec 2023 14:16:25 +0000
+Message-ID: <274231.patch.0715b4597068@nixpkgs.nixlore.dev>
+In-Reply-To: <274231@nixpkgs.nixlore.dev>
+References: <274231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274231/commits/0715b45970687283441d972aab6aff808b62858c
 X-GitHub-Login: Pyxels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates [Tilt](https://tilt.dev) from version [0.33.6](https://github.com/tilt-dev/tilt/releases/tag/v0.33.6) to [0.33.11](https://github.com/tilt-dev/tilt/releases/tag/v0.33.11).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/tilt/assets.nix  | 2 +-
+ pkgs/applications/networking/cluster/tilt/default.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274231
-base-commit: a9134fc109fd2d31abd08315c41912980275cac9
+diff --git a/pkgs/applications/networking/cluster/tilt/assets.nix b/pkgs/applications/networking/cluster/tilt/assets.nix
+index 6bc70de3213f..d266959c8039 100644
+--- a/pkgs/applications/networking/cluster/tilt/assets.nix
++++ b/pkgs/applications/networking/cluster/tilt/assets.nix
+@@ -14,7 +14,7 @@ stdenvNoCC.mkDerivation rec {
+ 
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = "${src}/web/yarn.lock";
+-    hash = "sha256-0JpoAQKRmU7P1bzYNR/vqtPjOOSw8wSlNjXl2f6uBrw=";
++    hash = "sha256-3bCsvZy1dlnSYxhBWrPzCQMUkvpkWy7HGoYJS9uLrA4=";
+   };
+ 
+   configurePhase = ''
+diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
+index 819d3dbc5095..126d5a668b06 100644
+--- a/pkgs/applications/networking/cluster/tilt/default.nix
++++ b/pkgs/applications/networking/cluster/tilt/default.nix
+@@ -5,13 +5,13 @@ let args = rec {
+       /* Do not use "dev" as a version. If you do, Tilt will consider itself
+         running in development environment and try to serve assets from the
+         source tree, which is not there once build completes.  */
+-      version = "0.33.10";
++      version = "0.33.11";
+ 
+       src = fetchFromGitHub {
+         owner = "tilt-dev";
+         repo = "tilt";
+         rev = "v${version}";
+-        hash = "sha256-LPb2tC3xIGhjiLYkTU+NBIUoqiicO2ORM6Nt1eTnwQs=";
++        hash = "sha256-Am91OIBJ9PwkCWtI40kt5B2ua2qZ8NPCXTvHkprvcZM=";
+       };
+     };
+ 

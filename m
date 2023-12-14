@@ -1,29 +1,20 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnomeExtensions.system-monitor-next: Patch to fix runtime errors
-Date: Thu, 14 Dec 2023 05:15:19 +0000
-Message-ID: <274140.rc1426181597@nixpkgs.nixlore.dev>
-In-Reply-To: <274140.patch.dc58efc69cc4@nixpkgs.nixlore.dev>
-References: <274140@nixpkgs.nixlore.dev> <274140.patch.dc58efc69cc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] [Backport release-23.11] Kernel updates for 2023-12-13
+Date: Thu, 14 Dec 2023 05:22:00 +0000
+Message-ID: <274141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274140#discussion_r1426181597
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274141
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/system-monitor-next_at_paradoxxx.zero.gmail.com.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/system-monitor-next_at_paradoxxx.zero.gmail.com.patch
-> @@ -0,0 +1,50 @@
-> [...]
-> ++            return info.get_attribute_boolean(Gio.FILE_ATTRIBUTE_UNIX_IS_MOUNTPOINT);
-> ++        } catch (e) {
-> ++            if (e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND)) {
-> ++                return false;
-> ++            }
-> ++            throw e;
-> ++        }
-> +     }
+Bot-based backport to `release-23.11`, triggered by a label in #274030.
 
-Sent this part upstream:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- mgalgs/gnome-shell-system-monitor-applet#59
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274141
+base-commit: c15f414581b4eb4113eed52ed303a1e62771fb6f

@@ -1,49 +1,163 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] systemd: fix build for riscv32
-Date: Thu, 14 Dec 2023 13:57:01 +0000
-Message-ID: <274225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages.compiler-rt: mark broken for RISC-V GCC
+Date: Thu, 14 Dec 2023 13:57:02 +0000
+Message-ID: <274225.patch.ad9ab98084b2@nixpkgs.nixlore.dev>
+In-Reply-To: <274225@nixpkgs.nixlore.dev>
+References: <274225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274225/commits/ad9ab98084b2f3143be553cfc8d95f687ead3d3a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-@amjoseph-nixpkgs would it be possible to have platform patterns for compilers?  If that were possible, we could use availableOn here, rather than having to duplicate the check.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+c33c7c3d5fa9 ("clang_11: Fix RISC-V builds for compiler-rt. (#135718)")
+already marked tihs as broken for LLVM 11, but didn't apply the same
+change to other affected LLVM versions.
 ---
+ pkgs/development/compilers/llvm/10/compiler-rt/default.nix  | 5 ++++-
+ pkgs/development/compilers/llvm/11/compiler-rt/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/12/compiler-rt/default.nix  | 3 +++
+ pkgs/development/compilers/llvm/13/compiler-rt/default.nix  | 3 +++
+ pkgs/development/compilers/llvm/14/compiler-rt/default.nix  | 3 +++
+ pkgs/development/compilers/llvm/15/compiler-rt/default.nix  | 3 +++
+ pkgs/development/compilers/llvm/16/compiler-rt/default.nix  | 3 +++
+ pkgs/development/compilers/llvm/17/compiler-rt/default.nix  | 3 +++
+ pkgs/development/compilers/llvm/9/compiler-rt/default.nix   | 5 ++++-
+ pkgs/development/compilers/llvm/git/compiler-rt/default.nix | 3 +++
+ 10 files changed, 30 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274225
-base-commit: 92574976de5a256639268160dc9ade98d512fe67
+diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
+index 3702509d7756..f4f5c6b56437 100644
+--- a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
+@@ -126,6 +126,9 @@ stdenv.mkDerivation {
+     # "All of the code in the compiler-rt project is dual licensed under the MIT
+     # license and the UIUC License (a BSD-like license)":
+     license = with lib.licenses; [ mit ncsa ];
+-    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64;
++    broken = stdenv.hostPlatform.system == "aarch64-darwin"
++      # compiler-rt requires a Clang stdenv on 32-bit RISC-V:
++      # https://reviews.llvm.org/D43106#1019077
++      || (stdenv.hostPlatform.isRiscV32 && !stdenv.cc.isClang);
+   };
+ }
+diff --git a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+index 38dc7a0fbdc8..7fddc6e924b9 100644
+--- a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+@@ -135,6 +135,6 @@ stdenv.mkDerivation {
+     license = with lib.licenses; [ mit ncsa ];
+     # compiler-rt requires a Clang stdenv on 32-bit RISC-V:
+     # https://reviews.llvm.org/D43106#1019077
+-    broken = stdenv.hostPlatform.isRiscV && stdenv.hostPlatform.is32bit && !stdenv.cc.isClang;
++    broken = stdenv.hostPlatform.isRiscV32 && !stdenv.cc.isClang;
+   };
+ }
+diff --git a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
+index 9362ee8d1147..4b2bdad454ae 100644
+--- a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
+@@ -124,5 +124,8 @@ stdenv.mkDerivation {
+     # "All of the code in the compiler-rt project is dual licensed under the MIT
+     # license and the UIUC License (a BSD-like license)":
+     license = with lib.licenses; [ mit ncsa ];
++    # compiler-rt requires a Clang stdenv on 32-bit RISC-V:
++    # https://reviews.llvm.org/D43106#1019077
++    broken = stdenv.hostPlatform.isRiscV32 && !stdenv.cc.isClang;
+   };
+ }
+diff --git a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
+index e36aec42e905..b6a9c13ba943 100644
+--- a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
+@@ -131,5 +131,8 @@ stdenv.mkDerivation {
+     # "All of the code in the compiler-rt project is dual licensed under the MIT
+     # license and the UIUC License (a BSD-like license)":
+     license = with lib.licenses; [ mit ncsa ];
++    # compiler-rt requires a Clang stdenv on 32-bit RISC-V:
++    # https://reviews.llvm.org/D43106#1019077
++    broken = stdenv.hostPlatform.isRiscV32 && !stdenv.cc.isClang;
+   };
+ }
+diff --git a/pkgs/development/compilers/llvm/14/compiler-rt/default.nix b/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
+index 3aa91bc953b2..1652b3a7fac0 100644
+--- a/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
+@@ -139,5 +139,8 @@ stdenv.mkDerivation {
+     # "All of the code in the compiler-rt project is dual licensed under the MIT
+     # license and the UIUC License (a BSD-like license)":
+     license = with lib.licenses; [ mit ncsa ];
++    # compiler-rt requires a Clang stdenv on 32-bit RISC-V:
++    # https://reviews.llvm.org/D43106#1019077
++    broken = stdenv.hostPlatform.isRiscV32 && !stdenv.cc.isClang;
+   };
+ }
+diff --git a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
+index 9817899345a9..fbf25786efee 100644
+--- a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
+@@ -138,5 +138,8 @@ stdenv.mkDerivation {
+     # "All of the code in the compiler-rt project is dual licensed under the MIT
+     # license and the UIUC License (a BSD-like license)":
+     license = with lib.licenses; [ mit ncsa ];
++    # compiler-rt requires a Clang stdenv on 32-bit RISC-V:
++    # https://reviews.llvm.org/D43106#1019077
++    broken = stdenv.hostPlatform.isRiscV32 && !stdenv.cc.isClang;
+   };
+ }
+diff --git a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
+index 808df140e772..0f15a9e12cde 100644
+--- a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
+@@ -152,5 +152,8 @@ stdenv.mkDerivation {
+     # "All of the code in the compiler-rt project is dual licensed under the MIT
+     # license and the UIUC License (a BSD-like license)":
+     license = with lib.licenses; [ mit ncsa ];
++    # compiler-rt requires a Clang stdenv on 32-bit RISC-V:
++    # https://reviews.llvm.org/D43106#1019077
++    broken = stdenv.hostPlatform.isRiscV32 && !stdenv.cc.isClang;
+   };
+ }
+diff --git a/pkgs/development/compilers/llvm/17/compiler-rt/default.nix b/pkgs/development/compilers/llvm/17/compiler-rt/default.nix
+index 808df140e772..0f15a9e12cde 100644
+--- a/pkgs/development/compilers/llvm/17/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/17/compiler-rt/default.nix
+@@ -152,5 +152,8 @@ stdenv.mkDerivation {
+     # "All of the code in the compiler-rt project is dual licensed under the MIT
+     # license and the UIUC License (a BSD-like license)":
+     license = with lib.licenses; [ mit ncsa ];
++    # compiler-rt requires a Clang stdenv on 32-bit RISC-V:
++    # https://reviews.llvm.org/D43106#1019077
++    broken = stdenv.hostPlatform.isRiscV32 && !stdenv.cc.isClang;
+   };
+ }
+diff --git a/pkgs/development/compilers/llvm/9/compiler-rt/default.nix b/pkgs/development/compilers/llvm/9/compiler-rt/default.nix
+index d03fcbc7f708..4dddbc67d7cb 100644
+--- a/pkgs/development/compilers/llvm/9/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/9/compiler-rt/default.nix
+@@ -115,6 +115,9 @@ stdenv.mkDerivation {
+     # "All of the code in the compiler-rt project is dual licensed under the MIT
+     # license and the UIUC License (a BSD-like license)":
+     license = with lib.licenses; [ mit ncsa ];
+-    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64;
++    broken = stdenv.hostPlatform.system == "aarch64-darwin"
++      # compiler-rt requires a Clang stdenv on 32-bit RISC-V:
++      # https://reviews.llvm.org/D43106#1019077
++      || (stdenv.hostPlatform.isRiscV32 && !stdenv.cc.isClang);
+   };
+ }
+diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+index 808df140e772..0f15a9e12cde 100644
+--- a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+@@ -152,5 +152,8 @@ stdenv.mkDerivation {
+     # "All of the code in the compiler-rt project is dual licensed under the MIT
+     # license and the UIUC License (a BSD-like license)":
+     license = with lib.licenses; [ mit ncsa ];
++    # compiler-rt requires a Clang stdenv on 32-bit RISC-V:
++    # https://reviews.llvm.org/D43106#1019077
++    broken = stdenv.hostPlatform.isRiscV32 && !stdenv.cc.isClang;
+   };
+ }

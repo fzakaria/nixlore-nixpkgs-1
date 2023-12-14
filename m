@@ -1,21 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pipewire: add pipewire config
-Date: Thu, 14 Dec 2023 22:09:04 +0000
-Message-ID: <272534.c1856762296@nixpkgs.nixlore.dev>
-In-Reply-To: <272534@nixpkgs.nixlore.dev>
-References: <272534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] tests.nixpkgs-check-by-name: Implement gradual empty arg check migration
+Date: Thu, 14 Dec 2023 23:14:24 +0000
+Message-ID: <272395.rc1427396994@nixpkgs.nixlore.dev>
+In-Reply-To: <272395.rc1427002723@nixpkgs.nixlore.dev>
+References: <272395@nixpkgs.nixlore.dev> <272395.rc1427002723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272534#issuecomment-1856762296
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272395#discussion_r1427396994
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is definitely not the way to do this. The default config should not be symlinked
+> diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+> @@ -39,11 +39,10 @@ enum AttributeVariant {
+> [...]
+>  /// See the `eval.nix` file for how this is achieved on the Nix side
+>  pub fn check_values(
+> -    version: Version,
+>      nixpkgs_path: &Path,
+>      package_names: Vec<String>,
+> -    eval_accessible_paths: Vec<&Path>,
+> -) -> validation::Result<()> {
+> +    eval_accessible_paths: &Vec<&Path>,
 
-If we assume that pipewire merges the settings correct, then I think this is the way to go.
+`impl` feels a bit overkill. This doesn't expose any public interface, so it should be fine for it to not be polymorphic to make it easier to read.
 
-> and using it as default option values resurfaces all the issues that led to the previous version of this being removed.
-
-This was first done but later removed from this PR.
+The `&[&Path]` in this case sounds good to me!

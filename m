@@ -1,17 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gofumpt: 0.3.1 -> 0.5.0, refactor
-Date: Thu, 14 Dec 2023 18:29:29 +0000
-Message-ID: <274237.r1782451422@nixpkgs.nixlore.dev>
-In-Reply-To: <274237@nixpkgs.nixlore.dev>
-References: <274237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/udev: allow /bin/sh in udev rules
+Date: Thu, 14 Dec 2023 18:32:19 +0000
+Message-ID: <274264.c1856381192@nixpkgs.nixlore.dev>
+In-Reply-To: <274264@nixpkgs.nixlore.dev>
+References: <274264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274237#pullrequestreview-1782451422
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274264#issuecomment-1856381192
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+First commit says:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+> Using `/bin/sh` in udev rules is fine (as it's guaranteed to point to a
+(bash) shell on NixOS), and actually is better than hardcoding absolute
+paths, at least in cases where these rules are also added to the
+(systemd-based) initrd (via boot.initrd.services.udev.rules).
+
+Can you explain why `${bash}/bin/sh` is problematic for systemd-based initrd? (EDIT: mixed up ${bash}/bin/sh vs /bin/sh.)

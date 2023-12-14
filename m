@@ -1,124 +1,177 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] python3Packages.gradio-client: 0.5.0 -> 0.7.3
-Date: Thu, 14 Dec 2023 23:22:39 +0000
-Message-ID: <274322.patch.5dc260475b77@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] python3Packages.gradio-pdf: init at 0.0.3
+Date: Thu, 14 Dec 2023 23:22:40 +0000
+Message-ID: <274322.patch.44c123efd8a3@nixpkgs.nixlore.dev>
 In-Reply-To: <274322@nixpkgs.nixlore.dev>
 References: <274322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274322/commits/5dc260475b77f217e9dea17752a4f9a19e68e5a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274322/commits/44c123efd8a3279d3ea4ff3d1e86f8c0980c663d
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gradio/client.nix          | 27 ++++++++++++++-----
- .../gradio/conftest-skip-network-errors.py    |  2 ++
- 2 files changed, 22 insertions(+), 7 deletions(-)
+ .../python-modules/gradio-pdf/default.nix     | 50 +++++++++++++++++++
+ .../python-modules/gradio/client.nix          | 27 ++--------
+ .../python-modules/gradio/default.nix         | 17 +++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 4 files changed, 73 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/gradio-pdf/default.nix
 
+diff --git a/pkgs/development/python-modules/gradio-pdf/default.nix b/pkgs/development/python-modules/gradio-pdf/default.nix
+new file mode 100644
+index 000000000000..d2bbfecefdc3
+--- /dev/null
++++ b/pkgs/development/python-modules/gradio-pdf/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, hatch-fancy-pypi-readme
++, hatch-requirements-txt
++, hatchling
++, gradio
++, gradio-client
++}:
++
++buildPythonPackage rec {
++  pname = "gradio-pdf";
++  version = "0.0.3";
++  format = "pyproject";
++
++  src = fetchPypi {
++    pname = "gradio_pdf";
++    inherit version;
++    hash = "sha256-l9bcH/6paEdKk9Q7HM3ap9MI1Qi7rPZ/ucAibBUEPKI=";
++  };
++
++  nativeBuildInputs = [
++    hatch-fancy-pypi-readme
++    hatch-requirements-txt
++    hatchling
++  ];
++
++  propagatedBuildInputs = [
++    gradio-client
++  ];
++
++  buildInputs = [
++    gradio.sans-reverse-dependencies
++  ];
++  disallowedReferences = [
++    gradio.sans-reverse-dependencies
++  ];
++
++  pythonImportsCheck = [ "gradio_pdf" ];
++
++  # tested in `gradio`
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Python library for easily interacting with trained machine learning models";
++    homepage = "https://pypi.org/project/gradio-pdf/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ pbsds ];
++  };
++}
 diff --git a/pkgs/development/python-modules/gradio/client.nix b/pkgs/development/python-modules/gradio/client.nix
-index ce866a67b4cc..b2d88af22e6e 100644
+index b2d88af22e6e..e68f793f7301 100644
 --- a/pkgs/development/python-modules/gradio/client.nix
 +++ b/pkgs/development/python-modules/gradio/client.nix
-@@ -20,6 +20,8 @@
- , pytestCheckHook
- , pytest-asyncio
- , pydub
-+, rich
-+, tomlkit
+@@ -25,24 +25,6 @@
  , gradio
  }:
  
-@@ -30,18 +32,20 @@ let
-   gradio' = (gradio.override (old: {
-     gradio-client = null;
-   })).overridePythonAttrs (old: {
-+    pname = old.pname + "-sans-client";
-     nativeBuildInputs = (old.nativeBuildInputs or []) ++ [ pythonRelaxDepsHook ];
--    pythonRemoveDeps = (old.pythonRemoveDeps or []) ++ [ "gradio_client" ];
-+    pythonRemoveDeps = (old.pythonRemoveDeps or []) ++ [ "gradio-client" ];
-     doInstallCheck = false;
-     doCheck = false;
-     pythonImportsCheck = null;
-+    dontCheckRuntimeDeps = true;
-   });
- 
- in
- 
+-let
+-
+-  # Cyclic dependencies are fun!
+-  # This is gradio without gradio-client, only needed for checkPhase
+-  gradio' = (gradio.override (old: {
+-    gradio-client = null;
+-  })).overridePythonAttrs (old: {
+-    pname = old.pname + "-sans-client";
+-    nativeBuildInputs = (old.nativeBuildInputs or []) ++ [ pythonRelaxDepsHook ];
+-    pythonRemoveDeps = (old.pythonRemoveDeps or []) ++ [ "gradio-client" ];
+-    doInstallCheck = false;
+-    doCheck = false;
+-    pythonImportsCheck = null;
+-    dontCheckRuntimeDeps = true;
+-  });
+-
+-in
+-
  buildPythonPackage rec {
--  pname = "gradio_client";
--  version = "0.5.0";
-+  pname = "gradio-client";
-+  version = "0.7.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -51,18 +55,26 @@ buildPythonPackage rec {
-     owner = "gradio-app";
-     repo = "gradio";
-     #rev = "refs/tags/v${gradio.version}";
--    rev = "ba4c6d9e65138c97062d1757d2a588c4fc449daa"; # v3.43.1 is not tagged...
-+    rev = "dc131b64f05062447643217819ca630e483a11df"; # v4.9.1 is not tagged...
-     sparseCheckout = [ "client/python" ];
--    hash = "sha256-savka4opyZKSWPeBqc2LZqvwVXLYIZz5dS1OWJSwvHo=";
-+    hash = "sha256-Zp1Zl53Va0pyyZEHDUpnldi4dtH2uss7PZQD+Le8+cA=";
-   };
-   prePatch = ''
-     cd client/python
-   '';
- 
-+  # upstream adds upper constraints because they can, not because the need to
-+  # https://github.com/gradio-app/gradio/pull/4885
-+  pythonRelaxDeps = [
-+    # only backward incompat is dropping py3.7 support
-+    "websockets"
-+  ];
-+
-   nativeBuildInputs = [
-     hatchling
-     hatch-requirements-txt
-     hatch-fancy-pypi-readme
-+    pythonRelaxDepsHook
-   ];
- 
-   propagatedBuildInputs = [
-@@ -71,7 +83,6 @@ buildPythonPackage rec {
-     httpx
-     huggingface-hub
-     packaging
--    requests
-     typing-extensions
+   pname = "gradio-client";
+   version = "0.7.3";
+@@ -87,17 +69,16 @@ buildPythonPackage rec {
      websockets
    ];
-@@ -80,6 +91,8 @@ buildPythonPackage rec {
+ 
+-  nativeCheckInputs =[
++  nativeCheckInputs = [
      pytestCheckHook
      pytest-asyncio
      pydub
-+    rich
-+    tomlkit
-     gradio'
+     rich
+     tomlkit
+-    gradio'
+-  ];
+-  disallowedReferences = [
+-    gradio' # ensuring we don't propagate this intermediate build
++    gradio.sans-reverse-dependencies
    ];
-   disallowedReferences = [
-@@ -94,7 +107,7 @@ buildPythonPackage rec {
++  # ensuring we don't propagate this intermediate build
++  disallowedReferences = [ gradio.sans-reverse-dependencies ];
  
-   pytestFlagsArray = [
-     "test/"
--    #"-m" "not flaky" # doesn't work, even when advertised
-+    "-m 'not flaky'"
-     #"-x" "-W" "ignore" # uncomment for debugging help
-   ];
+   # Add a pytest hook skipping tests that access network, marking them as "Expected fail" (xfail).
+   preCheck = ''
+diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+index faaf6db0c527..9495d52cbec8 100644
+--- a/pkgs/development/python-modules/gradio/default.nix
++++ b/pkgs/development/python-modules/gradio/default.nix
+@@ -3,6 +3,7 @@
+ , fetchPypi
+ , pythonOlder
+ , pythonRelaxDepsHook
++, gradio
  
-diff --git a/pkgs/development/python-modules/gradio/conftest-skip-network-errors.py b/pkgs/development/python-modules/gradio/conftest-skip-network-errors.py
-index 4738de317552..eb2385bca8d6 100644
---- a/pkgs/development/python-modules/gradio/conftest-skip-network-errors.py
-+++ b/pkgs/development/python-modules/gradio/conftest-skip-network-errors.py
-@@ -28,6 +28,8 @@ def pytest_runtest_makereport(item, call):
-         for exc in iterate_exc_chain(call.excinfo.value):
-             if isinstance(exc, NixNetworkAccessDeniedError):
-                 tr.outcome, tr.wasxfail = 'skipped', "reason: Requires network access."
-+            if isinstance(exc, httpx.ConnectError):
-+                tr.outcome, tr.wasxfail = 'skipped', "reason: Requires network access."
-             if isinstance(exc, FileNotFoundError):  # gradio specific
-                 tr.outcome, tr.wasxfail = 'skipped', "reason: Pypi dist bad."
-     return tr
+ # pyproject
+ , hatchling
+@@ -165,6 +166,22 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "gradio" ];
+ 
++  # Cyclic dependencies are fun!
++  # This is gradio without gradio-client and gradio-pdf
++  passthru = {
++    sans-reverse-dependencies = (gradio.override (old: {
++      gradio-client = null;
++    })).overridePythonAttrs (old: {
++      pname = old.pname + "-sans-client";
++      nativeBuildInputs = (old.nativeBuildInputs or []) ++ [ pythonRelaxDepsHook ];
++      pythonRemoveDeps = (old.pythonRemoveDeps or []) ++ [ "gradio-client" ];
++      doInstallCheck = false;
++      doCheck = false;
++      pythonImportsCheck = null;
++      dontCheckRuntimeDeps = true;
++    });
++  };
++
+   meta = with lib; {
+     homepage = "https://www.gradio.app/";
+     description = "Python library for easily interacting with trained machine learning models";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9c006f5713e5..37ddd4a1bf14 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4813,6 +4813,8 @@ self: super: with self; {
+ 
+   gradio-client = callPackage ../development/python-modules/gradio/client.nix { };
+ 
++  gradio-pdf = callPackage ../development/python-modules/gradio-pdf { };
++
+   grammalecte = callPackage ../development/python-modules/grammalecte { };
+ 
+   grandalf = callPackage ../development/python-modules/grandalf { };

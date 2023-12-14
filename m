@@ -1,49 +1,143 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mission-center: 0.4.1 -> 0.4.3
-Date: Thu, 14 Dec 2023 08:00:38 +0000
-Message-ID: <274170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mission-center: 0.4.1 -> 0.4.3
+Date: Thu, 14 Dec 2023 08:00:39 +0000
+Message-ID: <274170.patch.75329e42695f@nixpkgs.nixlore.dev>
+In-Reply-To: <274170@nixpkgs.nixlore.dev>
+References: <274170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274170/commits/75329e42695fa27ed904f0367d4aff6075902663
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://gitlab.com/mission-center-devs/mission-center/-/releases/v0.4.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/mission-center/Cargo.lock            | 19 +------------------
+ .../misc/mission-center/default.nix           |  4 ++--
+ .../misc/mission-center/gatherer-Cargo.lock   | 19 +------------------
+ 3 files changed, 4 insertions(+), 38 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274170
-base-commit: 73b3a1450f4a4c0bec689348b51ac36037590c1c
+diff --git a/pkgs/applications/misc/mission-center/Cargo.lock b/pkgs/applications/misc/mission-center/Cargo.lock
+index 0de461f2eb23..93df955ddf1d 100644
+--- a/pkgs/applications/misc/mission-center/Cargo.lock
++++ b/pkgs/applications/misc/mission-center/Cargo.lock
+@@ -896,12 +896,6 @@ version = "0.4.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "95505c38b4572b2d910cecb0281560f54b440a19336cbbcb27bf6ce6adc6f5a8"
+ 
+-[[package]]
+-name = "hermit-abi"
+-version = "0.3.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d77f7ec81a6d05a3abb01ab6eb7590f6083d08449fe5a1c8b1e620283546ccb7"
+-
+ [[package]]
+ name = "image"
+ version = "0.23.14"
+@@ -1130,7 +1124,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "missioncenter"
+-version = "0.4.1"
++version = "0.4.3"
+ dependencies = [
+  "arrayvec 0.7.4",
+  "dbus",
+@@ -1144,7 +1138,6 @@ dependencies = [
+  "libadwaita",
+  "libc",
+  "libudev-sys",
+- "num_cpus",
+  "pathfinder_canvas",
+  "pathfinder_color",
+  "pathfinder_content",
+@@ -1227,16 +1220,6 @@ dependencies = [
+  "autocfg",
+ ]
+ 
+-[[package]]
+-name = "num_cpus"
+-version = "1.16.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4161fcb6d602d4d2081af7c3a45852d875a03dd337a6bfdd6e06407b61342a43"
+-dependencies = [
+- "hermit-abi",
+- "libc",
+-]
+-
+ [[package]]
+ name = "objc"
+ version = "0.2.7"
+diff --git a/pkgs/applications/misc/mission-center/default.nix b/pkgs/applications/misc/mission-center/default.nix
+index 5994cc151b07..cc8cae481129 100644
+--- a/pkgs/applications/misc/mission-center/default.nix
++++ b/pkgs/applications/misc/mission-center/default.nix
+@@ -45,13 +45,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "mission-center";
+-  version = "0.4.1";
++  version = "0.4.3";
+ 
+   src = fetchFromGitLab {
+     owner = "mission-center-devs";
+     repo = "mission-center";
+     rev = "v${version}";
+-    hash = "sha256-RENB5rD+DZrmE6awWRT9PGed2bJFDEAEqHh1tBjqWrY=";
++    hash = "sha256-Yc3oiiD0ernuewq32hk3pDn1vQJNZFgMPPb4lArKP9w=";
+   };
+ 
+   cargoDeps = symlinkJoin {
+diff --git a/pkgs/applications/misc/mission-center/gatherer-Cargo.lock b/pkgs/applications/misc/mission-center/gatherer-Cargo.lock
+index 41f888017e3e..99951e03a337 100644
+--- a/pkgs/applications/misc/mission-center/gatherer-Cargo.lock
++++ b/pkgs/applications/misc/mission-center/gatherer-Cargo.lock
+@@ -320,7 +320,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "gatherer"
+-version = "0.4.1"
++version = "0.4.3"
+ dependencies = [
+  "arrayvec",
+  "ash",
+@@ -334,7 +334,6 @@ dependencies = [
+  "gbm",
+  "lazy_static",
+  "libc 0.2.150",
+- "num_cpus",
+  "pkg-config",
+  "rust-ini",
+  "serde",
+@@ -393,12 +392,6 @@ version = "0.14.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "290f1a1d9242c78d09ce40a5e87e7554ee637af1351968159f4952f028f75604"
+ 
+-[[package]]
+-name = "hermit-abi"
+-version = "0.3.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d77f7ec81a6d05a3abb01ab6eb7590f6083d08449fe5a1c8b1e620283546ccb7"
+-
+ [[package]]
+ name = "hex"
+ version = "0.4.3"
+@@ -512,16 +505,6 @@ dependencies = [
+  "windows-sys",
+ ]
+ 
+-[[package]]
+-name = "num_cpus"
+-version = "1.16.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4161fcb6d602d4d2081af7c3a45852d875a03dd337a6bfdd6e06407b61342a43"
+-dependencies = [
+- "hermit-abi",
+- "libc 0.2.150",
+-]
+-
+ [[package]]
+ name = "once_cell"
+ version = "1.18.0"

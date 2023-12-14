@@ -1,54 +1,79 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] waagent: cleanups
-Date: Thu, 14 Dec 2023 13:13:02 +0000
-Message-ID: <274220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] waagent: nixpkgs-fmt
+Date: Thu, 14 Dec 2023 13:13:03 +0000
+Message-ID: <274220.patch.29d99b1a6eef@nixpkgs.nixlore.dev>
+In-Reply-To: <274220@nixpkgs.nixlore.dev>
+References: <274220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274220/commits/29d99b1a6eef724d32ece21d56cb4adf2924d326
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This cleans up the waagent package, fixes its shipped udev rules to work again (by moving them to `$out/etc/udev/rules.d`), and moves all necessary $PATH dependencies of the `waagent` binary to the NixOS module.
-
-This depends on https://github.com/NixOS/nixpkgs/pull/274264 (cherry-picked into here), so the udev rule works in initrd, too.
-
-See individual commits for details.
-
-Supersedes #269516.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The comments for the function args are redundant, we already have them in runtimeDeps.
 ---
+ .../networking/cluster/waagent/default.nix    | 45 ++++++++++---------
+ 1 file changed, 23 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274220
-base-commit: 6ae8bce49df89886d5eb0ef95199a0f120d78b62
+diff --git a/pkgs/applications/networking/cluster/waagent/default.nix b/pkgs/applications/networking/cluster/waagent/default.nix
+index d71e9fb7fb7d..38b7c8683e90 100644
+--- a/pkgs/applications/networking/cluster/waagent/default.nix
++++ b/pkgs/applications/networking/cluster/waagent/default.nix
+@@ -1,18 +1,19 @@
+-{ fetchFromGitHub,
+-  findutils,
+-  gnugrep,
+-  gnused,
+-  iproute2,
+-  iptables,
+-  lib,
+-  nettools, # for hostname
+-  openssh,
+-  openssl,
+-  parted,
+-  procps, # for pidof,
+-  python39, # the latest python version that waagent test against according to https://github.com/Azure/WALinuxAgent/blob/28345a55f9b21dae89472111635fd6e41809d958/.github/workflows/ci_pr.yml#L75
+-  shadow, # for useradd, usermod
+-  util-linux, # for (u)mount, fdisk, sfdisk, mkswap
++{ fetchFromGitHub
++, findutils
++, gnugrep
++, gnused
++, iproute2
++, iptables
++, lib
++, nettools
++, openssh
++, openssl
++, parted
++, procps
++  # the latest python version that waagent test against according to https://github.com/Azure/WALinuxAgent/blob/28345a55f9b21dae89472111635fd6e41809d958/.github/workflows/ci_pr.yml#L75
++, python39
++, shadow
++, util-linux
+ }:
+ 
+ let
+@@ -52,13 +53,13 @@ python39.pkgs.buildPythonPackage rec {
+   ];
+ 
+   fixupPhase = ''
+-     mkdir -p $out/bin/
+-     WAAGENT=$(find $out -name waagent | grep sbin)
+-     cp $WAAGENT $out/bin/waagent
+-     wrapProgram "$out/bin/waagent" \
+-         --prefix PYTHONPATH : $PYTHONPATH \
+-         --prefix PATH : "${makeBinPath runtimeDeps}"
+-     patchShebangs --build "$out/bin/"
++    mkdir -p $out/bin/
++    WAAGENT=$(find $out -name waagent | grep sbin)
++    cp $WAAGENT $out/bin/waagent
++    wrapProgram "$out/bin/waagent" \
++        --prefix PYTHONPATH : $PYTHONPATH \
++        --prefix PATH : "${makeBinPath runtimeDeps}"
++    patchShebangs --build "$out/bin/"
+   '';
+ 
+   meta = {

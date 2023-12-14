@@ -1,15 +1,15 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: ungoogled-chromium 120.0.6099.109-1
-Date: Thu, 14 Dec 2023 21:19:35 +0000
-Message-ID: <274302.closed.1702588775@nixpkgs.nixlore.dev>
-In-Reply-To: <274302@nixpkgs.nixlore.dev>
-References: <274302@nixpkgs.nixlore.dev>
+Subject: Re: nixos/frr: staticd does not accept -f anymore in frr-9
+Date: Thu, 14 Dec 2023 21:20:29 +0000
+Message-ID: <274286.c1856625016@nixpkgs.nixlore.dev>
+In-Reply-To: <274286@nixpkgs.nixlore.dev>
+References: <274286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274302
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274286#issuecomment-1856625016
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+https://github.com/FRRouting/frr/blob/master/doc/user/static.rst also mentions staticd.conf.

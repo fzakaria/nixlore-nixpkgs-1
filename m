@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "stelcodes" <stelcodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jupyterlab: 4.0.6 -> 4.0.9
-Date: Thu, 14 Dec 2023 03:36:36 +0000
-Message-ID: <273503.merged.1702524996@nixpkgs.nixlore.dev>
-In-Reply-To: <273503@nixpkgs.nixlore.dev>
-References: <273503@nixpkgs.nixlore.dev>
+Subject: Re: Tracking Linux stable ext4 data corruption bug in kernel < 6.1.66
+Date: Thu, 14 Dec 2023 03:39:56 +0000
+Message-ID: <273375.c1855076714@nixpkgs.nixlore.dev>
+In-Reply-To: <273375@nixpkgs.nixlore.dev>
+References: <273375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273503
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273375#issuecomment-1855076714
+X-GitHub-Login: stelcodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1fa2b763ee903ec78247ab5961c5d72195fdd85.
+I believe the realtime kernel from the `6.1` branch still contains this bug?
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
+
+Made an issue: #274136

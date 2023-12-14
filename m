@@ -1,19 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysqlBackup: Use the real package instead of only mariadb
-Date: Thu, 14 Dec 2023 16:07:10 +0000
-Message-ID: <273934.r1782161400@nixpkgs.nixlore.dev>
-In-Reply-To: <273934@nixpkgs.nixlore.dev>
-References: <273934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nextcloud28: init at 28.0.0, nextcloud27: 27.1.4 -> 27.1.5, nextcloud26: 26.0.9 -> 26.0.10
+Date: Thu, 14 Dec 2023 16:19:59 +0000
+Message-ID: <273858.c1856147690@nixpkgs.nixlore.dev>
+In-Reply-To: <273858@nixpkgs.nixlore.dev>
+References: <273858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273934#pullrequestreview-1782161400
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273858#issuecomment-1856147690
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM, but I don't use this module
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+Also pushed the updates of nc27/nc26 here.

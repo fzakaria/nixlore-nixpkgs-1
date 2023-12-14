@@ -1,46 +1,161 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] clasp-common-lisp: fix build and rehydrate dependencies
-Date: Thu, 14 Dec 2023 08:00:47 +0000
-Message-ID: <274171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] clasp-common-lisp: use callPackage style instead of `with pkgs;`
+Date: Thu, 14 Dec 2023 08:00:48 +0000
+Message-ID: <274171.patch.3023b2d0bafc@nixpkgs.nixlore.dev>
+In-Reply-To: <274171@nixpkgs.nixlore.dev>
+References: <274171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274171/commits/3023b2d0bafcb115e3794543fdf321af7a3f184a
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I was trying to update clasp to 2.4.0 and finding that the git repositories it depended on has been moved or deleted.
-
-This PR uses Nix to retrieve them, rather that making a tarball from the `koga` script.
-
-See the commit details for the blow-by-blow.      
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/274171
-base-commit: aa9d4729cbc99dabacb50e3994dcefb3ea0f7447
+ pkgs/development/compilers/clasp/default.nix | 79 +++++++++++++-------
+ 1 file changed, 51 insertions(+), 28 deletions(-)
+
+diff --git a/pkgs/development/compilers/clasp/default.nix b/pkgs/development/compilers/clasp/default.nix
+index c9fecafbd460..a80f7c58aed6 100644
+--- a/pkgs/development/compilers/clasp/default.nix
++++ b/pkgs/development/compilers/clasp/default.nix
+@@ -1,7 +1,20 @@
+-{ pkgs, lib, fetchFromGitHub, llvmPackages_15 }:
+-
++{ lib
++, llvmPackages_15
++, fetchFromGitHub
++, sbcl
++, git
++, pkg-config
++, fmt_9
++, gmpxx
++, libelf
++, boost
++, libunwind
++, ninja
++, cacert
++}:
+ 
+ let
++  inherit (llvmPackages_15) stdenv llvm libclang;
+ 
+   src = fetchFromGitHub {
+     owner = "clasp-developers";
+@@ -19,16 +32,20 @@ let
+     "src/libatomic_ops"
+   ];
+ 
+-  reposTarball = llvmPackages_15.stdenv.mkDerivation {
++  reposTarball = stdenv.mkDerivation {
+     pname = "clasp-repos";
+     version = "tarball";
++
+     inherit src;
++
+     patches = [ ./clasp-pin-repos-commits.patch ];
+-    nativeBuildInputs = with pkgs; [
++
++    nativeBuildInputs = [
+       sbcl
+       git
+       cacert
+     ];
++
+     buildPhase = ''
+       export SOURCE_DATE_EPOCH=1
+       export ASDF_OUTPUT_TRANSLATIONS=$(pwd):$(pwd)/__fasls
+@@ -37,21 +54,27 @@ let
+         find $x -type d -name .git -exec rm -rvf {} \; || true
+       done
+     '';
++
+     installPhase = ''
+       tar --owner=0 --group=0 --numeric-owner --format=gnu \
+         --sort=name --mtime="@$SOURCE_DATE_EPOCH" \
+         -czf $out ${lib.concatStringsSep " " reposDirs}
+     '';
++
+     outputHashMode = "flat";
+     outputHashAlgo = "sha256";
+     outputHash = "sha256-vgwThjn2h3nKnShtKoHgaPdH/FDHv28fLMQvKFEwG6o=";
+   };
+ 
+-in llvmPackages_15.stdenv.mkDerivation {
++in
++
++stdenv.mkDerivation {
+   pname = "clasp";
+   version = "2.2.0";
++
+   inherit src;
+-  nativeBuildInputs = (with pkgs; [
++
++  nativeBuildInputs = [
+     sbcl
+     git
+     pkg-config
+@@ -61,30 +84,32 @@ in llvmPackages_15.stdenv.mkDerivation {
+     boost
+     libunwind
+     ninja
+-  ]) ++ (with llvmPackages_15; [
+     llvm
+     libclang
+-  ]);
++  ];
++
+   configurePhase = ''
+-  export SOURCE_DATE_EPOCH=1
+-  export ASDF_OUTPUT_TRANSLATIONS=$(pwd):$(pwd)/__fasls
+-  tar xf ${reposTarball}
+-  sbcl --script koga \
+-    --skip-sync \
+-    --cc=$NIX_CC/bin/cc \
+-    --cxx=$NIX_CC/bin/c++ \
+-    --reproducible-build \
+-    --package-path=/ \
+-    --bin-path=$out/bin \
+-    --lib-path=$out/lib \
+-    --share-path=$out/share
+-'';
++    export SOURCE_DATE_EPOCH=1
++    export ASDF_OUTPUT_TRANSLATIONS=$(pwd):$(pwd)/__fasls
++    tar xf ${reposTarball}
++    sbcl --script koga \
++      --skip-sync \
++      --cc=$NIX_CC/bin/cc \
++      --cxx=$NIX_CC/bin/c++ \
++      --reproducible-build \
++      --package-path=/ \
++      --bin-path=$out/bin \
++      --lib-path=$out/lib \
++      --share-path=$out/share
++  '';
++
+   buildPhase = ''
+-  ninja -C build
+-'';
++    ninja -C build
++  '';
++
+   installPhase = ''
+-  ninja -C build install
+-'';
++    ninja -C build install
++  '';
+ 
+   meta = {
+     description = "A Common Lisp implementation based on LLVM with C++ integration";
+@@ -93,9 +118,7 @@ in llvmPackages_15.stdenv.mkDerivation {
+     platforms = ["x86_64-linux" "x86_64-darwin"];
+     # Upstream claims support, but breaks with:
+     # error: use of undeclared identifier 'aligned_alloc'
+-    broken = llvmPackages_15.stdenv.isDarwin;
++    broken = stdenv.isDarwin;
+     homepage = "https://github.com/clasp-developers/clasp";
+   };
+-
+ }
+-

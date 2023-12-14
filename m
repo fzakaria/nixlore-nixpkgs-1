@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] container2wasm: 0.5.1 -> 0.5.2
-Date: Thu, 14 Dec 2023 14:32:31 +0000
-Message-ID: <274109.merged.1702564351@nixpkgs.nixlore.dev>
-In-Reply-To: <274109@nixpkgs.nixlore.dev>
-References: <274109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-launchpad: 0.2.1 -> 0.3.0
+Date: Thu, 14 Dec 2023 14:33:45 +0000
+Message-ID: <274115.r1781949280@nixpkgs.nixlore.dev>
+In-Reply-To: <274115@nixpkgs.nixlore.dev>
+References: <274115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274115#pullrequestreview-1781949280
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69304083836029bcf44d634aaf0732348461cc4a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

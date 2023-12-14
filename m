@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden: use Electron 27 instead of 26 to fix bug
-Date: Thu, 14 Dec 2023 15:48:45 +0000
-Message-ID: <273861.c1856094146@nixpkgs.nixlore.dev>
-In-Reply-To: <273861@nixpkgs.nixlore.dev>
-References: <273861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysqlBackup: Use the real package instead of only mariadb
+Date: Thu, 14 Dec 2023 16:07:10 +0000
+Message-ID: <273934.r1782161400@nixpkgs.nixlore.dev>
+In-Reply-To: <273934@nixpkgs.nixlore.dev>
+References: <273934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273861#issuecomment-1856094146
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273934#pullrequestreview-1782161400
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #274254
+Approved.
+
+diff LGTM, but I don't use this module
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>

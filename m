@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfcpu: 0.5.0 -> 0.6.0
-Date: Thu, 14 Dec 2023 17:09:45 +0000
-Message-ID: <273438.c1856242212@nixpkgs.nixlore.dev>
-In-Reply-To: <273438@nixpkgs.nixlore.dev>
-References: <273438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dino: support cross compilation
+Date: Thu, 14 Dec 2023 17:12:11 +0000
+Message-ID: <273189.c1856248702@nixpkgs.nixlore.dev>
+In-Reply-To: <273189@nixpkgs.nixlore.dev>
+References: <273189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273438#issuecomment-1856242212
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273189#issuecomment-1856248702
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, @doronbehar. It was a pleasure to work on this together!! I've learned much from our conversations, very much appreciated 🙏
+@OfBorg build pkgsCross.riscv64.dino

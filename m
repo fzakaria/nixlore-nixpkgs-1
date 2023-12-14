@@ -1,13 +1,13 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu: 8.1.3 -> 8.2.0
-Date: Thu, 14 Dec 2023 09:44:48 +0000
-Message-ID: <267666.rc1426478986@nixpkgs.nixlore.dev>
-In-Reply-To: <267666.patch.8a40b7cb4b9a@nixpkgs.nixlore.dev>
-References: <267666@nixpkgs.nixlore.dev> <267666.patch.8a40b7cb4b9a@nixpkgs.nixlore.dev>
+Date: Thu, 14 Dec 2023 10:50:16 +0000
+Message-ID: <267666.rc1426556980@nixpkgs.nixlore.dev>
+In-Reply-To: <267666.rc1426478986@nixpkgs.nixlore.dev>
+References: <267666@nixpkgs.nixlore.dev> <267666.rc1426478986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267666#discussion_r1426478986
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267666#discussion_r1426556980
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,6 @@ Content-Transfer-Encoding: 8bit
 >  
 >    src = fetchurl {
 
-would there be a tangible advantage when using the GitHub mirror at https://github.com/qemu/qemu, and switching to `fetchFromGitHub` ?
+No.  First, building releases is what the release tarballs are for, and second, why would we use a mirror and not the actual upstream repository on GitLab?
+
+Edit: to expand, the tarball includes certain dependencies and other things that aren't stored in the git repository.  Building QEMU offline from the git repo is not easy.

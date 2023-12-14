@@ -1,38 +1,20 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bleachbit: 4.4.0 -> 4.6.0
-Date: Thu, 14 Dec 2023 05:25:15 +0000
-Message-ID: <274142.patch.129208c5f73d@nixpkgs.nixlore.dev>
-In-Reply-To: <274142@nixpkgs.nixlore.dev>
-References: <274142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] changelogger: 0.6.0 -> 0.6.1
+Date: Thu, 14 Dec 2023 05:26:06 +0000
+Message-ID: <274143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274142/commits/129208c5f73d79b4f65dbb13165e9112f726fed6
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274143
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/bleachbit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #274019.
 
-diff --git a/pkgs/applications/misc/bleachbit/default.nix b/pkgs/applications/misc/bleachbit/default.nix
-index c6e4adf8a560..a59b58383553 100644
---- a/pkgs/applications/misc/bleachbit/default.nix
-+++ b/pkgs/applications/misc/bleachbit/default.nix
-@@ -11,13 +11,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "bleachbit";
--  version = "4.4.0";
-+  version = "4.6.0";
- 
-   format = "other";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "0kqqfzq6bh03n7kxb9vd483bqi1cklfvj35a7h4iqk96sq1xv8z6";
-+    sha256 = "sha256-UwUphuUeXFy71I+tmKnRH858dPrA2+xDxnG9h26a+kE=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274143
+base-commit: c15f414581b4eb4113eed52ed303a1e62771fb6f

@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_prometheus-xmpp-alerts:_0.5.6_=E2=86=92_0.5.8?=
-Date: Wed, 13 Dec 2023 21:17:38 +0000
-Message-ID: <265054.merged.1702502258@nixpkgs.nixlore.dev>
-In-Reply-To: <265054@nixpkgs.nixlore.dev>
-References: <265054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lapce: 0.2.8 -> 0.3.1
+Date: Thu, 14 Dec 2023 15:13:23 +0000
+Message-ID: <264957.r1782045420@nixpkgs.nixlore.dev>
+In-Reply-To: <264957@nixpkgs.nixlore.dev>
+References: <264957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265054
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264957#pullrequestreview-1782045420
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29653f452eb7c6728d8c6600b7d27d6f483ca791.
+Approved.
+
+Tested with `nix run github:Eliot00/nixpkgs/update-lapce#lapce` and everything seems fine (Plasma6 on AMD/Wayland)
+
+Reviewed-by: jansol <jansol@users.noreply.github.com>

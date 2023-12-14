@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gotools: 0.7.0 -> 0.16.1
-Date: Thu, 14 Dec 2023 20:12:46 +0000
-Message-ID: <273865.r1782643904@nixpkgs.nixlore.dev>
-In-Reply-To: <273865@nixpkgs.nixlore.dev>
-References: <273865@nixpkgs.nixlore.dev>
+Date: Thu, 14 Dec 2023 20:13:04 +0000
+Message-ID: <273865.rc1427224520@nixpkgs.nixlore.dev>
+In-Reply-To: <273865.rc1424746490@nixpkgs.nixlore.dev>
+References: <273865@nixpkgs.nixlore.dev> <273865.rc1424746490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273865#pullrequestreview-1782643904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273865#discussion_r1427224520
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/godeadcode/default.nix b/pkgs/development/tools/godeadcode/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +, fetchgit
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "deadcode";
+> +  version = "0.16.1";
+> +
+> +  src = fetchgit {
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+we don't need to add a package for every go tool there is because there are just to many

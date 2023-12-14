@@ -1,19 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] krane: 3.3.0 -> 3.4.0
-Date: Thu, 14 Dec 2023 06:51:23 +0000
-Message-ID: <274157.c1855246583@nixpkgs.nixlore.dev>
-In-Reply-To: <274157@nixpkgs.nixlore.dev>
-References: <274157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ruff: 0.1.7 -> 0.1.8, ruff-lsp: 0.0.45 -> 0.0.47
+Date: Thu, 14 Dec 2023 06:51:48 +0000
+Message-ID: <274092.c1855247009@nixpkgs.nixlore.dev>
+In-Reply-To: <274092@nixpkgs.nixlore.dev>
+References: <274092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274157#issuecomment-1855246583
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274092#issuecomment-1855247009
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274157` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- krane
+I added a commit to remove the one in `diffusers`.

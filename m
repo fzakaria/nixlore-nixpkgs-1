@@ -1,32 +1,52 @@
-From: "dcarosone" <dcarosone@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix offline detection is masking errors, breaking system.autoUpgrade
-Date: Thu, 14 Dec 2023 05:44:12 +0000
-Message-ID: <274146.c1855179975@nixpkgs.nixlore.dev>
-In-Reply-To: <274146@nixpkgs.nixlore.dev>
-References: <274146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.jupyter-server: 2.10.1 -> 2.12.1
+Date: Thu, 14 Dec 2023 06:03:18 +0000
+Message-ID: <274148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274146#issuecomment-1855179975
-X-GitHub-Login: dcarosone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274148
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, not all errors are getting squashed.  From an earlier run, where I hadn't set the `?ref=branchname` argument in the flake config:
+## Description of changes
 
-```console
-Dec 12 17:02:02 rocinante systemd[1]: Starting NixOS Upgrade...
-Dec 12 17:02:02 rocinante nixos-upgrade-start[27669]: [12B blob data]
-Dec 12 17:02:02 rocinante nixos-upgrade-start[27683]: fatal: couldn't find remote ref refs/heads/0d0e27dfa3c393811ea9d2fc6f538e7f17b8772c
-Dec 12 17:02:02 rocinante nixos-upgrade-start[27669]: [10B blob data]
-Dec 12 17:02:02 rocinante nixos-upgrade-start[27669]:        … while fetching the input 'git+ssh://rocinante@soft-serve:23231/geek/nixos'
-Dec 12 17:02:02 rocinante nixos-upgrade-start[27669]:        error: program 'git' failed with exit code 128
-Dec 12 17:02:02 rocinante systemd[1]: nixos-upgrade.service: Main process exited, code=exited, status=1/FAILURE
-Dec 12 17:02:02 rocinante systemd[1]: nixos-upgrade.service: Failed with result 'exit-code'.
-Dec 12 17:02:02 rocinante systemd[1]: Failed to start NixOS Upgrade.
-Dec 12 17:02:02 rocinante systemd[1]: nixos-upgrade.service: Consumed 82ms CPU time, received 3.1K IP traffic, sent 4.2K IP traffic.
-```
+Changelog: https://github.com/jupyter-server/jupyter_server/blob/v2.12.1/CHANGELOG.md
+fix: [GHSA-h56g-gq9v-vc8r](https://github.com/jupyter-server/jupyter_server/security/advisories/GHSA-h56g-gq9v-vc8r)
 
-So.. uhh.. 
+775de9fe27c258188b38e747061890ec88c15e05 is cherry-picked from the python-updates branch to avoid conflicts.
 
-is the automatic offline detection causing errors to be ignored from network-using tasks? If so that's terribly counterproductive in at least this case, and should either be fixed or warrants the `--require-online` reverse option.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274148
+base-commit: 309e6be7d43d4a8477bab57eb6d206fe29dcde7a

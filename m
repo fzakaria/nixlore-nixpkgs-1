@@ -1,39 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] cinnamon.mint-l-icons: 1.6.6 -> 1.6.7
-Date: Thu, 14 Dec 2023 16:04:31 +0000
-Message-ID: <274256.patch.2df3423c57b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cinnamon.mint-artwork: 1.7.7 -> 1.7.9
+Date: Thu, 14 Dec 2023 16:04:32 +0000
+Message-ID: <274256.patch.be46e5c0f2d8@nixpkgs.nixlore.dev>
 In-Reply-To: <274256@nixpkgs.nixlore.dev>
 References: <274256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274256/commits/2df3423c57b00be9e0a90ba29cf171dd57736e2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274256/commits/be46e5c0f2d8194ffd71c91cfef5e52890a0bd27
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/mint-l-icons/compare/1.6.6...1.6.7
+See debian/changelog for what is changed.
 ---
- pkgs/desktops/cinnamon/mint-l-icons/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/cinnamon/mint-artwork/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/mint-l-icons/default.nix b/pkgs/desktops/cinnamon/mint-l-icons/default.nix
-index 7361ddb7fde4..d4ace1290ccf 100644
---- a/pkgs/desktops/cinnamon/mint-l-icons/default.nix
-+++ b/pkgs/desktops/cinnamon/mint-l-icons/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/desktops/cinnamon/mint-artwork/default.nix b/pkgs/desktops/cinnamon/mint-artwork/default.nix
+index 4025bb570fb8..d20be81f37a6 100644
+--- a/pkgs/desktops/cinnamon/mint-artwork/default.nix
++++ b/pkgs/desktops/cinnamon/mint-artwork/default.nix
+@@ -7,14 +7,14 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "mint-l-icons";
--  version = "1.6.6";
-+  version = "1.6.7";
+ stdenv.mkDerivation rec {
+   pname = "mint-artwork";
+-  version = "1.7.7";
++  version = "1.7.9";
  
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    hash = "sha256-3bLMuygijkDZ6sIqDzh6Ypwlmz+hpKgdITqrz7Jg3zY=";
-+    hash = "sha256-4fBqdJq/JG9SZOLRxv/wXYG9g4wWGkvGwkWzUTDDjXY=";
+   src = fetchurl {
+     urls = [
+       "http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
+-      "https://web.archive.org/web/20231123132622/http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
++      "https://web.archive.org/web/20231214142428/http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
+     ];
+-    hash = "sha256-FwhZmquT+tByqBIhsoLQOtqsbkp+v4eWIoFenVlgCGc=";
++    hash = "sha256-64S7NAQtJuhSeMiSTbW2bqosL4A9M/nzmPYJI/ZAi0U=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [

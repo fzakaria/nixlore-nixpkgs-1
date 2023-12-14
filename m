@@ -1,17 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crd2pulumi: 1.2.5 -> 1.3.0
-Date: Thu, 14 Dec 2023 14:36:38 +0000
-Message-ID: <274131.r1781956469@nixpkgs.nixlore.dev>
-In-Reply-To: <274131@nixpkgs.nixlore.dev>
-References: <274131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mayim: init at 1.1.0
+Date: Thu, 14 Dec 2023 14:36:39 +0000
+Message-ID: <274138.rc1426803337@nixpkgs.nixlore.dev>
+In-Reply-To: <274138.patch.245ec77ccf1b@nixpkgs.nixlore.dev>
+References: <274138@nixpkgs.nixlore.dev> <274138.patch.245ec77ccf1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274131#pullrequestreview-1781956469
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274138#discussion_r1426803337
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/mayim/default.nix b/pkgs/development/python-modules/mayim/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    ];
+> +  };
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    coverage
+> +    pytest
+> +    pytest-cov
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+```suggestion
+```

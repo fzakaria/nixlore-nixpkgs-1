@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "v-kat" <v-kat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] credhub-cli: 2.9.22 -> 2.9.24
-Date: Thu, 14 Dec 2023 03:19:28 +0000
-Message-ID: <274132.patch.14a5c9768102@nixpkgs.nixlore.dev>
-In-Reply-To: <274132@nixpkgs.nixlore.dev>
-References: <274132@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_trunk_0.17.2_=E2=86=92_0.18.0?=
+Date: Thu, 14 Dec 2023 03:27:27 +0000
+Message-ID: <274133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274132/commits/14a5c9768102581ae0ae9b0196031c68b70d9a79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274133
+X-GitHub-Login: v-kat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/credhub-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Package name: trunk
 
-diff --git a/pkgs/tools/admin/credhub-cli/default.nix b/pkgs/tools/admin/credhub-cli/default.nix
-index 5b7aed1f125f..7b1bd3cd24a7 100644
---- a/pkgs/tools/admin/credhub-cli/default.nix
-+++ b/pkgs/tools/admin/credhub-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "credhub-cli";
--  version = "2.9.22";
-+  version = "2.9.24";
- 
-   src = fetchFromGitHub {
-     owner = "cloudfoundry-incubator";
-     repo = "credhub-cli";
-     rev = version;
--    sha256 = "sha256-snQLZ/bHYDdC62Ti1E4zUmBHR8TtrKCx0BC2i6GAfdE=";
-+    sha256 = "sha256-9SEdMK9KECte9QEfosju0PHxlDWwbQkn4QKi/XgFVuY=";
-   };
- 
-   # these tests require network access that we're not going to give them
+Latest released version: 0.18.0
+
+Current version on the unstable channel: 0.17.2
+
+Current version on the stable/release channel: 0.17.2
+
+Checked the nixpkgs pull requests
+
+It's a big release since 0.17.2 and adds a lot of new features including an `--offline` flag which is helpful for nix
+
+@freezeboy
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/274133

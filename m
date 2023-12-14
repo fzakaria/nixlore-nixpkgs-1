@@ -1,68 +1,57 @@
-From: "Korny666" <phtde@web.de>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smartgithg: 22.1.5 -> 23.1.1
-Date: Thu, 14 Dec 2023 22:35:41 +0000
-Message-ID: <274318.patch.a9a09bd06916@nixpkgs.nixlore.dev>
-In-Reply-To: <274318@nixpkgs.nixlore.dev>
-References: <274318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] tree-wide: cudaPackages attributes should not cause default eval to fail
+Date: Thu, 14 Dec 2023 22:36:52 +0000
+Message-ID: <274319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274318/commits/a9a09bd06916f607311c2eb9c19052940bc56ac7
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274319
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 403e3dbcbd3186733d0db2a6485821fa5510c739)
----
- .../version-management/smartgithg/default.nix          | 10 ++++++----
- pkgs/top-level/all-packages.nix                        |  4 +---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/version-management/smartgithg/default.nix b/pkgs/applications/version-management/smartgithg/default.nix
-index ecef523a0ec8..693505b20305 100644
---- a/pkgs/applications/version-management/smartgithg/default.nix
-+++ b/pkgs/applications/version-management/smartgithg/default.nix
-@@ -2,7 +2,7 @@
- , stdenv
- , fetchurl
- , makeDesktopItem
--, jre
-+, openjdk19
- , gtk3
- , glib
- , gnome
-@@ -10,14 +10,16 @@
- , libXtst
- , which
- }:
--
-+let
-+  jre = openjdk19;
-+in
- stdenv.mkDerivation rec {
-   pname = "smartgithg";
--  version = "22.1.5";
-+  version = "23.1.1";
- 
-   src = fetchurl {
-     url = "https://www.syntevo.com/downloads/smartgit/smartgit-linux-${builtins.replaceStrings [ "." ] [ "_" ] version}.tar.gz";
--    sha256 = "sha256-s31sYEC1g7eLMhT9UkmjbBnHePY9wnQPmgGQXgVX4j4=";
-+    sha256 = "sha256-LXB+OymApJjL4bgOZ8Vfd193jZHVbQ6G2zmrHNE/OJk=";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5794735b0cf6..3db90ba73de9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35522,9 +35522,7 @@ with pkgs;
- 
-   skrooge = libsForQt5.callPackage ../applications/office/skrooge { };
- 
--  smartgithg = callPackage ../applications/version-management/smartgithg {
--    jre = openjdk11;
--  };
-+  smartgithg = callPackage ../applications/version-management/smartgithg { };
- 
-   smartdeblur = libsForQt5.callPackage ../applications/graphics/smartdeblur { };
- 
+Closes #273794.
+
+Most of the packages in `cudaPackages` are not source-available (examples include `cuda_nvcc`, `cudnn`, and `libcutensor`). However, some packages, like `nccl` and `nccl-tests` *are* source-available.
+
+Because `src` is evaluated as part of `OfBorg`'s `eval` check, we must make sure it is always able to evaluate. For packages which are not source-available, we set `src = null` when building for an unsupported platform or configuration (because NVIDIA does not provide such a package for download) and update `meta.platforms` and `meta.broken` appropriately. For packages which *are* source-available, we specify `meta.badPlatforms` and `meta.broken`.
+
+Previously, `source-available` packages were excluded from the package set when using an unsupported platform or configuration; this lead to downstream users of such packages using existence in the package set as an indication of whether such a package would be functional.
+
+With this change, downstream users should check the derivation's `meta.unsupported` attribute.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274319
+base-commit: 48c0afc5b37142f04f76927f46e37003f46bf71a

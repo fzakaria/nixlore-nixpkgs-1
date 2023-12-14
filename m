@@ -1,27 +1,19 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfcpu: 0.5.0 -> 0.6.0
-Date: Thu, 14 Dec 2023 11:57:37 +0000
-Message-ID: <273438.rc1426624394@nixpkgs.nixlore.dev>
-In-Reply-To: <273438.rc1426559371@nixpkgs.nixlore.dev>
-References: <273438@nixpkgs.nixlore.dev> <273438.rc1426559371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli: 0.32.2 -> 0.33.0
+Date: Thu, 14 Dec 2023 12:07:41 +0000
+Message-ID: <273063.r1781675346@nixpkgs.nixlore.dev>
+In-Reply-To: <273063@nixpkgs.nixlore.dev>
+References: <273063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273438#discussion_r1426624394
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273063#pullrequestreview-1781675346
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/pdfcpu/default.nix b/pkgs/applications/graphics/pdfcpu/default.nix
-> @@ -2,24 +2,58 @@
-> [...]
->    doCheck = false;
->    doInstallCheck = true;
->    installCheckPhase = ''
->      export HOME=$(mktemp -d)
->      echo checking the version print of pdfcpu
-> -    $out/bin/pdfcpu version | grep ${version}
-> +    $out/bin/pdfcpu version | grep -q 'pdfcpu: v${version}'
-> +    $out/bin/pdfcpu version | grep -q "commit: $(cat COMMIT | dd bs=1 count=8 2>/dev/null) ($(cat SOURCE_DATE))"
+Approved.
 
-Thanks! TIL cut -c 😉👍
+LGTM 🐯
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

@@ -1,32 +1,32 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "bryce-hoehn" <bryce-hoehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Thu, 14 Dec 2023 06:03:34 +0000
-Message-ID: <274149.patch.551d7c03299f@nixpkgs.nixlore.dev>
-In-Reply-To: <274149@nixpkgs.nixlore.dev>
-References: <274149@nixpkgs.nixlore.dev>
+Subject: Package request: Kodi skin.arctic.horizon.2
+Date: Thu, 14 Dec 2023 06:05:13 +0000
+Message-ID: <274150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274149/commits/551d7c03299f224e4cfe03babac2455b8dd9a95a
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274150
+X-GitHub-Login: bryce-hoehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 31a389b98200..e9d881978dbd 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -169,7 +169,8 @@
-       anel-pwrctrl-homeassistant
-     ];
-     "anova" = ps: with ps; [
--    ]; # missing inputs: anova-wifi
-+      anova-wifi
-+    ];
-     "anthemav" = ps: with ps; [
-       anthemav
-     ];
+A skin for Kodi
+
+**Metadata**
+
+* homepage URL: https://github.com/jurialmunkey/skin.arctic.horizon.2
+* source URL: https://github.com/jurialmunkey/skin.arctic.horizon.2
+* license: mit, bsd, gpl2+ , ... **GPLv3**
+* platforms: unix, linux, darwin, ... **All**
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/274150

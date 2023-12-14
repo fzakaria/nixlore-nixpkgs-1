@@ -1,23 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwayland-run: init at 0.0.2
-Date: Thu, 14 Dec 2023 23:33:58 +0000
-Message-ID: <273453.c1856963204@nixpkgs.nixlore.dev>
-In-Reply-To: <273453@nixpkgs.nixlore.dev>
-References: <273453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.urwidgets: init at v0.1.1
+Date: Thu, 14 Dec 2023 23:52:13 +0000
+Message-ID: <273552.rc1427415676@nixpkgs.nixlore.dev>
+In-Reply-To: <273552.patch.3cfe7c8a56c6@nixpkgs.nixlore.dev>
+References: <273552@nixpkgs.nixlore.dev> <273552.patch.3cfe7c8a56c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273453#issuecomment-1856963204
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273552#discussion_r1427415676
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the entrypoints need wrapping to properly enter the python environment
+> diff --git a/pkgs/development/python-modules/urwidgets/default.nix b/pkgs/development/python-modules/urwidgets/default.nix
+> @@ -0,0 +1,46 @@
+> +{ lib
+> +, buildPythonPackage
+
+```suggestion
+, buildPythonPackage
+, pythonOlder
 ```
-$ results/xwayland-run/bin/xwfb-run
-Traceback (most recent call last):
-  File "/dev/shm/nixpkgs-review/pr-273453/results/xwayland-run/bin/xwfb-run", line 30, in <module>
-    from wlheadless.wlheadless_common import WlheadlessCommon
-ModuleNotFoundError: No module named 'wlheadless'
-```
-Consider `buildPythonApplication` with `pyproject=false` instead of `stdenv.mkDerivation`

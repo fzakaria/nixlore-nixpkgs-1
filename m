@@ -1,23 +1,26 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mesa: 23.1.7 -> 23.3.1, bump patches
-Date: Thu, 14 Dec 2023 10:52:58 +0000
-Message-ID: <274177.rc1426559992@nixpkgs.nixlore.dev>
-In-Reply-To: <274177.patch.4f9b3a7ec30f@nixpkgs.nixlore.dev>
-References: <274177@nixpkgs.nixlore.dev> <274177.patch.4f9b3a7ec30f@nixpkgs.nixlore.dev>
+Date: Thu, 14 Dec 2023 10:55:08 +0000
+Message-ID: <274177.r1781557969@nixpkgs.nixlore.dev>
+In-Reply-To: <274177@nixpkgs.nixlore.dev>
+References: <274177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274177#discussion_r1426559992
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274177#pullrequestreview-1781557969
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -99,7 +99,7 @@ let
->    # FIXME: these should really go into some sort of versioned LLVM package set
->    rust-bindgen' = buildPackages.rust-bindgen.override {
->      rust-bindgen-unwrapped = buildPackages.rust-bindgen.unwrapped.override {
-> -      clang = buildPackages.llvmPackages_15.clang;
-> +      clang = buildPackages.llvmPackages_16.clang;
+Approved.
 
-Would it make sense to just use the defaults now, and assume we're going to keep LLVM at a reasonable version from now on?
+Cherry-picked this over `nixos-unstable`, it builds:
+```
+╰─λ nix build .#mesa .#pkgsi686Linux.mesa --print-out-paths
+/nix/store/9nnba589wbzw0bf81dksi53i88qvjhx4-mesa-23.3.1
+/nix/store/b42msnpay8amjlg7imqq120halkxzp2m-mesa-23.3.1
+```
+
+Diff LGTM (rebased patches + nix), very similar to what I use to build mesa from git right now and pretty much works.
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>

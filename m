@@ -1,17 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pipewire: add pipewire config
-Date: Thu, 14 Dec 2023 06:12:41 +0000
-Message-ID: <272534.r1781012752@nixpkgs.nixlore.dev>
-In-Reply-To: <272534@nixpkgs.nixlore.dev>
-References: <272534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qmk: ensure plugdev groups exists
+Date: Thu, 14 Dec 2023 09:01:12 +0000
+Message-ID: <272506.c1855443106@nixpkgs.nixlore.dev>
+In-Reply-To: <272506@nixpkgs.nixlore.dev>
+References: <272506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272534#pullrequestreview-1781012752
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272506#issuecomment-1855443106
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Needs to be reconsidered entirely.
+The general plugdev handling is a separate issue - let's merge this first

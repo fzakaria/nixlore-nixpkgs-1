@@ -1,64 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 1.38.5 -> 1.39.0
-Date: Thu, 14 Dec 2023 10:00:55 +0000
-Message-ID: <274189.patch.c2cf349ec4e6@nixpkgs.nixlore.dev>
-In-Reply-To: <274189@nixpkgs.nixlore.dev>
-References: <274189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] wavm: add missing platforms
+Date: Thu, 14 Dec 2023 10:02:02 +0000
+Message-ID: <274160.merged.1702548122@nixpkgs.nixlore.dev>
+In-Reply-To: <274160@nixpkgs.nixlore.dev>
+References: <274160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274189/commits/c2cf349ec4e6d5840421386c3a0aa50fe4b65384
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274160
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/deno/default.nix     |  6 +++---
- pkgs/development/web/deno/librusty_v8.nix | 10 +++++-----
- 2 files changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index abaf279e7269..5ab831adb2d9 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.38.5";
-+  version = "1.39.0";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-gNYyB6KUgi0/kGfyYPuDdPWU0B4Io2TxEBAf/oRSHxs=";
-+    hash = "sha256-TiMwbiMIbhbLzTGndl3BpvX63ojydlCeylR9o5E+ZRk=";
-   };
- 
--  cargoHash = "sha256-soHNk/EY6Db49NtdAHrky9DfEJDKfPcS2L/crkJI/9E=";
-+  cargoHash = "sha256-JXghF5lwpO898/BWC8srCN0B/ClF9VpW2C1l2nXcH50=";
- 
-   postPatch = ''
-     # upstream uses lld on aarch64-darwin for faster builds
-diff --git a/pkgs/development/web/deno/librusty_v8.nix b/pkgs/development/web/deno/librusty_v8.nix
-index e4d2a2fec707..726a04dea474 100644
---- a/pkgs/development/web/deno/librusty_v8.nix
-+++ b/pkgs/development/web/deno/librusty_v8.nix
-@@ -10,11 +10,11 @@ let
-   };
- in
- fetch_librusty_v8 {
--  version = "0.81.0";
-+  version = "0.82.0";
-   shas = {
--    x86_64-linux = "sha256-e77LYm/sus7EY4eiRuEp6G25djDaT4wSD4FBCxy4vcE=";
--    aarch64-linux = "sha256-wPfUcuT2Z2sy5nLf8xR3QjGQKk6OsM/45jnYv/Hw+Zs=";
--    x86_64-darwin = "sha256-UbnRiywM7b7q3rITZzNeWAuKU+HXXAqVapQ9j5ND6go=";
--    aarch64-darwin = "sha256-42d3VGBv5lW1InfzYfWr6Xj0GpyJ6GWswVNtUa8ID30=";
-+    x86_64-linux = "sha256-2nWOAUuzc7tr0KieeugIqI3zaRruvnLWBPn+ZdHTXsM=";
-+    aarch64-linux = "sha256-vlc60ZoFtT2Ugp0npT0dep6WWnEBAznR7dYFRaMNAKM=";
-+    x86_64-darwin = "sha256-CqyG/JOJe5kWzFJnnkU2Lz4VS/unWe1iucFxm+1HGsU=";
-+    aarch64-darwin = "sha256-ps19JZqCpO3pEAMQZOO+l/Iz7u0dIXLnpYIsnOyAxYk=";
-   };
- }
+Merged into release-23.11 as 0a7b3c727a888ac4d1409c46fa2bffb25cb0ee90.

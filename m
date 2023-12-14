@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Cinnamon updates 2023-12-15
-Date: Thu, 14 Dec 2023 16:04:49 +0000
-Message-ID: <274256.c1856122111@nixpkgs.nixlore.dev>
-In-Reply-To: <274256@nixpkgs.nixlore.dev>
-References: <274256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/udev: update defaultText for services.udev.path
+Date: Thu, 14 Dec 2023 16:10:26 +0000
+Message-ID: <274236.c1856131618@nixpkgs.nixlore.dev>
+In-Reply-To: <274236@nixpkgs.nixlore.dev>
+References: <274236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274256#issuecomment-1856122111
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274236#issuecomment-1856131618
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test cinnamon-wayland
+@r-vdp thanks for the feedback. I moved this to the description as you suggested. PTAL.

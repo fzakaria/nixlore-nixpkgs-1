@@ -1,29 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ups: fix shutting down the UPS from primary monitors
-Date: Thu, 14 Dec 2023 01:26:23 +0000
-Message-ID: <273397.r1780758220@nixpkgs.nixlore.dev>
-In-Reply-To: <273397@nixpkgs.nixlore.dev>
-References: <273397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jupyterlab: 4.0.6 -> 4.0.9
+Date: Thu, 14 Dec 2023 03:34:18 +0000
+Message-ID: <273503.r1780892439@nixpkgs.nixlore.dev>
+In-Reply-To: <273503@nixpkgs.nixlore.dev>
+References: <273503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273397#pullrequestreview-1780758220
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273503#pullrequestreview-1780892439
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me.
+LGTM, thanks.
 
-Result of `nixpkgs-review pr 273397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  1 package built:
-
-- nut
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

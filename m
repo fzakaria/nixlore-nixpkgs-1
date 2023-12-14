@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dcarosone" <dcarosone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-about: 0.5.7 -> 0.6.0
-Date: Thu, 14 Dec 2023 05:37:53 +0000
-Message-ID: <274147.patch.be7d6c2a7acd@nixpkgs.nixlore.dev>
-In-Reply-To: <274147@nixpkgs.nixlore.dev>
-References: <274147@nixpkgs.nixlore.dev>
+Subject: Re: nix offline detection is masking errors, breaking system.autoUpgrade
+Date: Thu, 14 Dec 2023 05:44:12 +0000
+Message-ID: <274146.c1855179975@nixpkgs.nixlore.dev>
+In-Reply-To: <274146@nixpkgs.nixlore.dev>
+References: <274146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274147/commits/be7d6c2a7acdf7942f1c8faf5bf69141f2ae307f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274146#issuecomment-1855179975
+X-GitHub-Login: dcarosone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-about/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hm, not all errors are getting squashed.  From an earlier run, where I hadn't set the `?ref=branchname` argument in the flake config:
 
-diff --git a/pkgs/development/tools/rust/cargo-about/default.nix b/pkgs/development/tools/rust/cargo-about/default.nix
-index 75a9fd030e83..65e429c220d7 100644
---- a/pkgs/development/tools/rust/cargo-about/default.nix
-+++ b/pkgs/development/tools/rust/cargo-about/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-about";
--  version = "0.5.7";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "EmbarkStudios";
-     repo = "cargo-about";
-     rev = version;
--    sha256 = "sha256-AROT/Q/C0lbkeoMYmY2Tzt0+yRVA8ESRo5mPM1h0HJs=";
-+    sha256 = "sha256-srJ5NyO+kySFCcqyF0i99Zvh2XsNAyFvTUcks/kt0qs=";
-   };
- 
--  cargoSha256 = "sha256-9HkaCUGo6jpzQn851ACM7kcBCkyMJJ/bb/qtV4Hp0lI=";
-+  cargoHash = "sha256-eO4dBXVBjuN68cTvw8LzzJEedu5+dizOMu4QFEOzKK8=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+```console
+Dec 12 17:02:02 rocinante systemd[1]: Starting NixOS Upgrade...
+Dec 12 17:02:02 rocinante nixos-upgrade-start[27669]: [12B blob data]
+Dec 12 17:02:02 rocinante nixos-upgrade-start[27683]: fatal: couldn't find remote ref refs/heads/0d0e27dfa3c393811ea9d2fc6f538e7f17b8772c
+Dec 12 17:02:02 rocinante nixos-upgrade-start[27669]: [10B blob data]
+Dec 12 17:02:02 rocinante nixos-upgrade-start[27669]:        … while fetching the input 'git+ssh://rocinante@soft-serve:23231/geek/nixos'
+Dec 12 17:02:02 rocinante nixos-upgrade-start[27669]:        error: program 'git' failed with exit code 128
+Dec 12 17:02:02 rocinante systemd[1]: nixos-upgrade.service: Main process exited, code=exited, status=1/FAILURE
+Dec 12 17:02:02 rocinante systemd[1]: nixos-upgrade.service: Failed with result 'exit-code'.
+Dec 12 17:02:02 rocinante systemd[1]: Failed to start NixOS Upgrade.
+Dec 12 17:02:02 rocinante systemd[1]: nixos-upgrade.service: Consumed 82ms CPU time, received 3.1K IP traffic, sent 4.2K IP traffic.
+```
+
+So.. uhh.. 
+
+is the automatic offline detection causing errors to be ignored from network-using tasks? If so that's terribly counterproductive in at least this case, and should either be fixed or warrants the `--require-online` reverse option.

@@ -1,59 +1,15 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-llvm-cov: 0.5.38 -> 0.5.39
-Date: Thu, 14 Dec 2023 07:01:04 +0000
-Message-ID: <274162.patch.c4da1f410c79@nixpkgs.nixlore.dev>
-In-Reply-To: <274162@nixpkgs.nixlore.dev>
-References: <274162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.dvc-data: 2.23.1 -> 2.24.0, python311Packages.dvc: 3.33.3 -> 3.33.4
+Date: Thu, 14 Dec 2023 07:08:11 +0000
+Message-ID: <274091.merged.1702537691@nixpkgs.nixlore.dev>
+In-Reply-To: <274091@nixpkgs.nixlore.dev>
+References: <274091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274162/commits/c4da1f410c7969b80a23195f2cba509fc847f961
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274091
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/development/tools/rust/cargo-llvm-cov/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-index f6198ec18c3c..cf8858271d2d 100644
---- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-+++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-@@ -26,7 +26,7 @@
- 
- let
-   pname = "cargo-llvm-cov";
--  version = "0.5.38";
-+  version = "0.5.39";
- 
-   owner = "taiki-e";
-   homepage = "https://github.com/${owner}/${pname}";
-@@ -37,7 +37,7 @@ let
-   cargoLock = fetchurl {
-     name = "Cargo.lock";
-     url = "https://crates.io/api/v1/crates/${pname}/${version}/download";
--    sha256 = "sha256-Q9r/2o5CAoMhldZWGL08BVHc93eESBjyQBG/8S8BQA8=";
-+    sha256 = "sha256-iaY4whQ/w6jpQ3utebtV87mCJiawI0G8ud45SVTb39o=";
-     downloadToTemp = true;
-     postFetch = ''
-       tar xzf $downloadedFile ${pname}-${version}/Cargo.lock
-@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage {
-     inherit owner;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-7sKoixjwfED1iwIeAgvmMDSy8kNNLBQtURBWdg3DM9U=";
-+    sha256 = "sha256-aKUVOaVv3tlWKwPbmGmK0wEAudg6tSnXh4Tty9aGctk=";
-     leaveDotGit = true;
-   };
- 
-@@ -64,7 +64,7 @@ rustPlatform.buildRustPackage {
-     cp ${cargoLock} source/Cargo.lock
-   '';
- 
--  cargoSha256 = "sha256-RbDNDxfs9GOWAHAIEjBFugZ7weVC05vD9JFJHCGeM2c=";
-+  cargoSha256 = "sha256-/x3ZjPJWCsuzyOPPeJ+ZulTTBrftoAkPRDrMqqUOq/8=";
- 
-   # `cargo-llvm-cov` reads these environment variables to find these binaries,
-   # which are needed to run the tests
+Merged into master as 7458c8a8df230ea575e04ca38d842fa889c95085.

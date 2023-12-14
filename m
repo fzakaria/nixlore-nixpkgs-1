@@ -1,16 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: jupyter doc & API discussion
-Date: Thu, 14 Dec 2023 14:11:53 +0000
-Message-ID: <269331.c1855925902@nixpkgs.nixlore.dev>
-In-Reply-To: <269331@nixpkgs.nixlore.dev>
-References: <269331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/amazon: drop
+Date: Thu, 14 Dec 2023 14:17:47 +0000
+Message-ID: <269240.c1855935282@nixpkgs.nixlore.dev>
+In-Reply-To: <269240@nixpkgs.nixlore.dev>
+References: <269240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269331#issuecomment-1855925902
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269240#issuecomment-1855935282
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I missed the notification. The proposed plan seems fine to me. Could you please proceed as such?
-`#jupyter room` sounds interesting.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/ami-for-nixos-23-11/36860/2

@@ -1,21 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdfcpu: 0.5.0 -> 0.6.0
-Date: Thu, 14 Dec 2023 09:36:44 +0000
-Message-ID: <273438.c1855498988@nixpkgs.nixlore.dev>
-In-Reply-To: <273438@nixpkgs.nixlore.dev>
-References: <273438@nixpkgs.nixlore.dev>
+Date: Thu, 14 Dec 2023 09:57:00 +0000
+Message-ID: <273438.rc1426493822@nixpkgs.nixlore.dev>
+In-Reply-To: <273438.rc1425855888@nixpkgs.nixlore.dev>
+References: <273438@nixpkgs.nixlore.dev> <273438.rc1425855888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273438#issuecomment-1855498988
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273438#discussion_r1426493822
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW note the [ofborg error](https://github.com/NixOS/nixpkgs/pull/273438/checks?check_run_id=19623185197) when building the source derivation:
+> diff --git a/pkgs/applications/graphics/pdfcpu/default.nix b/pkgs/applications/graphics/pdfcpu/default.nix
+> @@ -2,16 +2,36 @@
+> [...]
+>      rev = "v${version}";
+> -    sha256 = "sha256-dEAlOKjNXL7zqlll6lqGmbopjdplDR3ewMMNu9TMsmw=";
+> +    hash = "sha256-410DIdsPXKMxnBL+1KX/DIPktqoB/ZxgF5GXEiqLcbw=";
+> +    leaveDotGit = true;
+> +    postFetch = ''
+> +      cd "$out"
+> +      git rev-parse HEAD > $out/COMMIT
+> +      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/a3mpl2rwip7i6r0dikmw5y4xii4c85g5-source.drv':
-         specified: sha256-410DIdsPXKMxnBL+1KX/DIPktqoB/ZxgF5GXEiqLcbw=
-            got:    sha256-u6oHZViPLUqISQY+5RWZLu/9aRYPw8BCKRsBGMyIxPM=
-```
+I think that is the canonical definition, yet I've seen folks misuse epoch as seconds sind Jan 1st 1970, i.e. Unix time (and probably have done so myself 😅)

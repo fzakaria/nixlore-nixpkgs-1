@@ -1,15 +1,32 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bryce-hoehn" <bryce-hoehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Current linuxPackages_rt_6_1 kernel has ext4 corruption bug
-Date: Thu, 14 Dec 2023 06:14:12 +0000
-Message-ID: <274136.c1855205073@nixpkgs.nixlore.dev>
-In-Reply-To: <274136@nixpkgs.nixlore.dev>
-References: <274136@nixpkgs.nixlore.dev>
+Subject: Package request: kodiPackages.homeassistant
+Date: Thu, 14 Dec 2023 06:17:24 +0000
+Message-ID: <274153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274136#issuecomment-1855205073
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274153
+X-GitHub-Login: bryce-hoehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am definitely not the maintainer for the -rt kernels.
+**Project description**
+
+Home assistant addon for Kodi
+
+**Metadata**
+
+* homepage URL: https://kodi.tv/addons/nexus/script.program.homeassistant/
+* source URL: https://github.com/LaTrappe/HAKA
+* license: mit, bsd, gpl2+ , ... **GPL2+**
+* platforms: unix, linux, darwin, ... **All**
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/274153

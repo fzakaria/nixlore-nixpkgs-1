@@ -1,79 +1,72 @@
 From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] fundamentalanalysis: init at 0.3.1
-Date: Thu, 14 Dec 2023 04:30:23 +0000
-Message-ID: <274139.patch.96d0356e4e46@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] pandas-market-calendars: init at 4.3.1
+Date: Thu, 14 Dec 2023 04:30:24 +0000
+Message-ID: <274139.patch.cdbc7faae5c5@nixpkgs.nixlore.dev>
 In-Reply-To: <274139@nixpkgs.nixlore.dev>
 References: <274139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274139/commits/96d0356e4e4683521a663853fc7216503070457d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274139/commits/cdbc7faae5c5197701ecf72bfcdf5e3b9a3fffb1
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fundamentalanalysis/default.nix           | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/fundamentalanalysis/default.nix
+ .../pandas-market-calendars/default.nix       | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pandas-market-calendars/default.nix
 
-diff --git a/pkgs/development/python-modules/fundamentalanalysis/default.nix b/pkgs/development/python-modules/fundamentalanalysis/default.nix
+diff --git a/pkgs/development/python-modules/pandas-market-calendars/default.nix b/pkgs/development/python-modules/pandas-market-calendars/default.nix
 new file mode 100644
-index 000000000000..2951b874f7d4
+index 000000000000..9d0cbe5b7381
 --- /dev/null
-+++ b/pkgs/development/python-modules/fundamentalanalysis/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/pandas-market-calendars/default.nix
+@@ -0,0 +1,33 @@
 +{ lib, stdenv, buildPythonPackage, pythonOlder, fetchPypi, setuptools
-+, pytestCheckHook, poetry-core }:
++, pytestCheckHook, pandas, exchange-calendars }:
 +
 +buildPythonPackage rec {
-+  # note: this package is replaced by financetoolkit
-+  # this exists because openbb-terminal requires both
-+  pname = "fundamentalanalysis";
-+  version = "0.3.1";
++  pname = "pandas-market-calendars";
++  version = "4.3.1";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.10";
 +  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-azvg5FasVQuVfq2FzxXkE8DJ4GOHfGYx28qd0JxLjNM=";
++    inherit version;
++    pname = "pandas_market_calendars";
++    hash = "sha256-xdqYZVlcVZbF+rmZTXlv0LSHjU1895Dcf0wix001p+o=";
 +  };
 +
-+  prePatch = ''
-+    # allow later version of setuptools
-+    substituteInPlace pyproject.toml \
-+      --replace 'setuptools = "<65.5.0"' 'setuptools = "*"' \
-+      --replace 'requires = ["setuptools<65.5.0", "poetry-core>=1.0.0"]' 'requires = ["poetry-core>=1.0.0"]'
-+    # remove deprecation warning on import
-+    echo "" > fundamentalanalysis/__init__.py
-+  '';
++  nativeBuildInputs = [ setuptools ];
 +
-+  nativeBuildInputs = [ setuptools poetry-core ];
++  propagatedBuildInputs = [ pandas exchange-calendars ];
 +
 +  nativeCheckinputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "fundamentalanalysis" ];
++  pythonImportsCheck = [ "pandas_market_calendars" ];
 +
 +  meta = with lib; {
 +    changelog =
-+      "https://github.com/JerBouma/FinanceToolkit/releases/tag/${version}";
-+    description = "Transparent and Efficient Financial Analysis";
-+    homepage = "https://github.com/JerBouma/FinanceToolkit";
++      "https://github.com/rsheftel/pandas_market_calendars/releases/tag/${version}";
++    description =
++      "Exchange calendars to use with pandas for trading applications";
++    homepage = "https://github.com/rsheftel/pandas_market_calendars";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ techknowlogick ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 66eb3dfadd25..3918b241bd5f 100644
+index 3918b241bd5f..d43f18dfe5b4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8446,6 +8446,8 @@ self: super: with self; {
+@@ -8454,6 +8454,8 @@ self: super: with self; {
  
-   financetoolkit = callPackage ../development/python-modules/financetoolkit { };
+   detecta = callPackage ../development/python-modules/detecta { };
  
-+  fundamentalanalysis = callPackage ../development/python-modules/fundamentalanalysis { };
++  pandas-market-calendars = callPackage ../development/python-modules/pandas-market-calendars { };
 +
-   intrinio_sdk = callPackage ../development/python-modules/intrinio_sdk { };
+   exchange-calendars = callPackage ../development/python-modules/exchange-calendars { };
  
-   financedatabase = callPackage ../development/python-modules/financedatabase { };
+   pyluach = callPackage ../development/python-modules/pyluach { };

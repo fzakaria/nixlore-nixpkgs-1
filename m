@@ -1,53 +1,65 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] [python-updates] python3Packages.gradio-client: 0.5.0 -> 0.7.3
-Date: Thu, 14 Dec 2023 23:22:28 +0000
-Message-ID: <274322@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] google-cloud-cpp: fix build with patch from upstream
+Date: Thu, 14 Dec 2023 23:22:29 +0000
+Message-ID: <274322.patch.c004dddc99de@nixpkgs.nixlore.dev>
+In-Reply-To: <274322@nixpkgs.nixlore.dev>
+References: <274322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274322/commits/c004dddc99de4db00a0e773795d3dd823cec30a2
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-context: https://github.com/NixOS/nixpkgs/pull/273538#issuecomment-1856895396
-
-~~Can't test due to an [eval error](https://gist.github.com/pbsds/064ee4de502f16a3ddfb489e48cdbcea).~~
-
-@mweinelt: do you prefer PRs or is it more normal/preferred to push directly to `python-updates`?
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The patch is merged in 2.16.0, but bumping is not
+trivial and my machine takes 1h12m57s to build this.
 ---
+ .../libraries/google-cloud-cpp/default.nix          | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274322
-base-commit: d5a616941cf96256807a41a213479a7941524d35
+diff --git a/pkgs/development/libraries/google-cloud-cpp/default.nix b/pkgs/development/libraries/google-cloud-cpp/default.nix
+index 9aa1284bbee9..0a6be882120b 100644
+--- a/pkgs/development/libraries/google-cloud-cpp/default.nix
++++ b/pkgs/development/libraries/google-cloud-cpp/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , c-ares
+ , cmake
+ , crc32c
+@@ -18,6 +19,7 @@
+ , staticOnly ? stdenv.hostPlatform.isStatic
+ }:
+ let
++  # defined in cmake/GoogleapisConfig.cmake
+   googleapisRev = "85f8c758016c279fb7fa8f0d51ddc7ccc0dd5e05";
+   googleapis = fetchFromGitHub {
+     name = "googleapis-src";
+@@ -39,6 +41,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-0SoOaAqvk8cVC5W3ejTfe4O/guhrro3uAzkeIpAkCpg=";
+   };
+ 
++  patches = [
++    # https://github.com/googleapis/google-cloud-cpp/pull/12554, tagged in 2.16.0
++    (fetchpatch {
++      name = "prepare-for-GCC-13.patch";
++      url = "https://github.com/googleapis/google-cloud-cpp/commit/ae30135c86982c36e82bb0f45f99baa48c6a780b.patch";
++      hash = "sha256-L0qZfdhP8Zt/gYBWvJafteVgBHR8Kup49RoOrLDtj3k=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace external/googleapis/CMakeLists.txt \
+       --replace "https://github.com/googleapis/googleapis/archive/\''${_GOOGLE_CLOUD_CPP_GOOGLEAPIS_COMMIT_SHA}.tar.gz" "file://${googleapis}"
+@@ -69,7 +80,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   # https://hydra.nixos.org/build/222679737/nixlog/3/tail
+-  NIX_CFLAGS_COMPILE = if stdenv.isAarch64 then "-Wno-error=maybe-uninitialized" else null;
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isAarch64 "-Wno-error=maybe-uninitialized";
+ 
+   doInstallCheck = true;
+ 

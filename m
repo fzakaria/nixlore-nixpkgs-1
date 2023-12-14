@@ -1,15 +1,27 @@
-From: "svenihoney" <svenihoney@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 6.4.3160.42 -> 6.4.3160.47
-Date: Thu, 14 Dec 2023 15:29:03 +0000
-Message-ID: <272815.c1856060055@nixpkgs.nixlore.dev>
-In-Reply-To: <272815@nixpkgs.nixlore.dev>
-References: <272815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] auto-patchelf: add support for __structuredAttrs
+Date: Thu, 14 Dec 2023 16:38:30 +0000
+Message-ID: <272752.rc1426968022@nixpkgs.nixlore.dev>
+In-Reply-To: <272752.rc1421100097@nixpkgs.nixlore.dev>
+References: <272752@nixpkgs.nixlore.dev> <272752.rc1421100097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272815#issuecomment-1856060055
-X-GitHub-Login: svenihoney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272752#discussion_r1426968022
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already obsolete, 6.5.3206.39-2 is out.
+> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+> @@ -53,17 +53,25 @@ autoPatchelf() {
+> [...]
+> +    else
+> +        readarray -td' ' ignoreMissingDepsArray < <(echo -n "$autoPatchelfIgnoreMissingDeps")
+> +        local appendRunpathsArray=($appendRunpaths)
+> +        local runtimeDependenciesArray=($runtimeDependencies)
+> +        local patchelfFlagsArray=($patchelfFlags)
+> +    fi
+> +
+>      if [ "$autoPatchelfIgnoreMissingDeps" == "1" ]; then
+
+Woah! Sharp eyes @jtojnar! Let me see if I can come up with something a bit cleaner -- by this point `ignoreMissingDepsArray` is an array, so it should be enough to check for existence of `1`.

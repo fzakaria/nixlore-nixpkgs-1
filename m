@@ -1,25 +1,16 @@
-From: "nifoc" <nifoc@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gradle: 8.4 -> 8.5
-Date: Thu, 14 Dec 2023 19:50:23 +0000
-Message-ID: <271141.c1856485582@nixpkgs.nixlore.dev>
-In-Reply-To: <271141@nixpkgs.nixlore.dev>
-References: <271141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ledfx: add python-{mbedtls,osc} dependency
+Date: Thu, 14 Dec 2023 20:11:43 +0000
+Message-ID: <271323.c1856515041@nixpkgs.nixlore.dev>
+In-Reply-To: <271323@nixpkgs.nixlore.dev>
+References: <271323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271141#issuecomment-1856485582
-X-GitHub-Login: nifoc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271323#issuecomment-1856515041
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @nifoc for signald, would something like version test catch the issue ?
-
-Looks like it!
-
-```
-[root@tanker:~]# nix-shell -p signald
-
-[nix-shell:~]# signald --version
-Error: LinkageError occurred while loading main class io.finn.signald.Main
-        java.lang.UnsupportedClassVersionError: io/finn/signald/Main has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
-```
+Successfully created backport PR for `release-23.11`:
+- #274293

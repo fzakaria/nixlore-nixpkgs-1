@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/amazon: drop
-Date: Thu, 14 Dec 2023 14:17:47 +0000
-Message-ID: <269240.c1855935282@nixpkgs.nixlore.dev>
-In-Reply-To: <269240@nixpkgs.nixlore.dev>
-References: <269240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-hookshot: 4.5.1 -> 4.7.0
+Date: Thu, 14 Dec 2023 15:14:52 +0000
+Message-ID: <269407.r1782049070@nixpkgs.nixlore.dev>
+In-Reply-To: <269407@nixpkgs.nixlore.dev>
+References: <269407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269240#issuecomment-1855935282
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269407#pullrequestreview-1782049070
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/ami-for-nixos-23-11/36860/2
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

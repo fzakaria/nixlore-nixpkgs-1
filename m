@@ -1,15 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QGIS PyQGIS bug/crash regression
-Date: Thu, 14 Dec 2023 21:35:58 +0000
-Message-ID: <273561.c1856669158@nixpkgs.nixlore.dev>
-In-Reply-To: <273561@nixpkgs.nixlore.dev>
-References: <273561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: fix pkg-config files
+Date: Thu, 14 Dec 2023 22:00:48 +0000
+Message-ID: <273652.r1782833324@nixpkgs.nixlore.dev>
+In-Reply-To: <273652@nixpkgs.nixlore.dev>
+References: <273652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273561#issuecomment-1856669158
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273652#pullrequestreview-1782833324
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found some [sip tests](https://github.com/qgis/QGIS/tree/final-3_34_1/tests/code_layout/sipify) in QGIS.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

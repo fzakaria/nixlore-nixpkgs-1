@@ -1,41 +1,53 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] kubo: 0.24.0 -> 0.25.0
-Date: Thu, 14 Dec 2023 23:10:17 +0000
-Message-ID: <274321.patch.16a8b378b7e6@nixpkgs.nixlore.dev>
-In-Reply-To: <274321@nixpkgs.nixlore.dev>
-References: <274321@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] [python-updates] python3Packages.gradio-client: 0.5.0 -> 0.7.3
+Date: Thu, 14 Dec 2023 23:22:28 +0000
+Message-ID: <274322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274321/commits/16a8b378b7e69e44cac785116cef061463b7f070
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274322
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ipfs/kubo/releases/tag/v0.25.0
----
- pkgs/by-name/ku/kubo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ku/kubo/package.nix b/pkgs/by-name/ku/kubo/package.nix
-index 117fbc850d06..ae20f84e8170 100644
---- a/pkgs/by-name/ku/kubo/package.nix
-+++ b/pkgs/by-name/ku/kubo/package.nix
-@@ -7,7 +7,7 @@
- 
- buildGoModule rec {
-   pname = "kubo";
--  version = "0.24.0"; # When updating, also check if the repo version changed and adjust repoVersion below
-+  version = "0.25.0"; # When updating, also check if the repo version changed and adjust repoVersion below
-   rev = "v${version}";
- 
-   passthru.repoVersion = "15"; # Also update kubo-migrator when changing the repo version
-@@ -15,7 +15,7 @@ buildGoModule rec {
-   # Kubo makes changes to its source tarball that don't match the git source.
-   src = fetchurl {
-     url = "https://github.com/ipfs/kubo/releases/download/${rev}/kubo-source.tar.gz";
--    hash = "sha256-stSjLvg8G1EiXon3Qby4wLgbhX7Aaj9pnxcvE32/42k=";
-+    hash = "sha256-+Mk3rDdtjhETmdaOOSXEFdLTJ0nX9G3qUxctsu5vrSc=";
-   };
- 
-   # tarball contains multiple files/directories
+context: https://github.com/NixOS/nixpkgs/pull/273538#issuecomment-1856895396
+
+~~Can't test due to an [eval error](https://gist.github.com/pbsds/064ee4de502f16a3ddfb489e48cdbcea).~~
+
+@mweinelt: do you prefer PRs or is it more normal/preferred to push directly to `python-updates`?
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274322
+base-commit: d5a616941cf96256807a41a213479a7941524d35

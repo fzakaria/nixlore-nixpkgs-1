@@ -1,19 +1,29 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofimoji: 6.1.0 -> 6.2.0
-Date: Thu, 14 Dec 2023 01:23:49 +0000
-Message-ID: <270460.c1854954230@nixpkgs.nixlore.dev>
-In-Reply-To: <270460@nixpkgs.nixlore.dev>
-References: <270460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.packagesFromDirectoryRecursive: init
+Date: Thu, 14 Dec 2023 03:24:16 +0000
+Message-ID: <270537.rc1426132656@nixpkgs.nixlore.dev>
+In-Reply-To: <270537.rc1421847207@nixpkgs.nixlore.dev>
+References: <270537@nixpkgs.nixlore.dev> <270537.rc1421847207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270460#issuecomment-1854954230
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#discussion_r1426132656
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IMO `with` should only be used when doing stuff like `with lib.maintainers` because everything in the following array will be a part of `lib.maintainers`. Otherwise, I use the longer way to access it, so that it's exactly clear where names are used from.
->
-> I can change it back if it's not needed.
+> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+> @@ -148,10 +159,131 @@ in
+> [...]
+> +  packagesFromDirectory =
+> +    # Options.
+> +    {
+> +      # `pkgs.callPackage`
+> +      #
+> +      # Type:
+> +      #   (Path | AttrSet -> a) -> AttrSet -> a
+> +      callPackage
 
-Personally, I agree, but the Nixpkgs convention seems to be to use `with lib;` and the like more freely. I think we should avoid personal style-changes in pull-requests. The Nix formatting RFC may eventually provide a consistent style-guide, <https://github.com/NixOS/rfcs/pull/166>.
+Having talked on Matrix a bit, I do agree that `callPackage` would be nice to have just because it's so well-known, even if it doesn't really make sense for the function as is. So I think having `callPackage` as an argument is fine.
+
+I don't really want to block on this, because this is a useful function, even if it's not perfect.

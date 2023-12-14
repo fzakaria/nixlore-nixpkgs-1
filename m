@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: aacgain: autoreconf: error: 'configure.ac' is required
-Date: Thu, 14 Dec 2023 14:05:21 +0000
-Message-ID: <273907.c1855914519@nixpkgs.nixlore.dev>
-In-Reply-To: <273907@nixpkgs.nixlore.dev>
-References: <273907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] mpvScripts.chapterskip: Add missing metadata
+Date: Thu, 14 Dec 2023 14:20:33 +0000
+Message-ID: <273984.merged.1702563633@nixpkgs.nixlore.dev>
+In-Reply-To: <273984@nixpkgs.nixlore.dev>
+References: <273984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273907#issuecomment-1855914519
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273984
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there even any more reason for beets to depend on aacgain (nor mp3gain for that matter) since AFAIK the default replaygain backend was changed to ffmpeg? @aszlig @doronbehar @lovesegfault @pjones
+Merged into release-23.11 as cbf919709cd470976478440324a89b253c8abbe7.

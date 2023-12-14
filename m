@@ -1,17 +1,19 @@
-From: "360ied" <360ied@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] endless-sky: 0.9.16.1 -> 0.10.4
-Date: Thu, 14 Dec 2023 04:24:16 +0000
-Message-ID: <273995.c1855107644@nixpkgs.nixlore.dev>
-In-Reply-To: <273995@nixpkgs.nixlore.dev>
-References: <273995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmapshack: 1.17.0 -> 1.17.1
+Date: Thu, 14 Dec 2023 04:24:54 +0000
+Message-ID: <273852.c1855108090@nixpkgs.nixlore.dev>
+In-Reply-To: <273852@nixpkgs.nixlore.dev>
+References: <273852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273995#issuecomment-1855107644
-X-GitHub-Login: 360ied
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273852#issuecomment-1855108090
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just noticed that v0.10.4 released in the meantime, will update to target that version instead
+Result of `nixpkgs-review pr 273852` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/endless-sky/endless-sky/releases/tag/v0.10.4
+  1 package built:
+
+- qmapshack

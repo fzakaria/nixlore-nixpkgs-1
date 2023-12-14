@@ -1,69 +1,69 @@
 From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] pycoingecko: init at 3.1.0
-Date: Thu, 14 Dec 2023 04:30:16 +0000
-Message-ID: <274139.patch.e224da7f2d7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] pandas-ta: init at 0.3.14b
+Date: Thu, 14 Dec 2023 04:30:17 +0000
+Message-ID: <274139.patch.e59f61fd1b4e@nixpkgs.nixlore.dev>
 In-Reply-To: <274139@nixpkgs.nixlore.dev>
 References: <274139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274139/commits/e224da7f2d7efb09b5294d9faa93f91f181bb32d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274139/commits/e59f61fd1b4ebf616a4daaf13f0c8d0dddb89366
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycoingecko/default.nix    | 30 +++++++++++++++++++
+ .../python-modules/pandas-ta/default.nix      | 30 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/pycoingecko/default.nix
+ create mode 100644 pkgs/development/python-modules/pandas-ta/default.nix
 
-diff --git a/pkgs/development/python-modules/pycoingecko/default.nix b/pkgs/development/python-modules/pycoingecko/default.nix
+diff --git a/pkgs/development/python-modules/pandas-ta/default.nix b/pkgs/development/python-modules/pandas-ta/default.nix
 new file mode 100644
-index 000000000000..7c51df5311e3
+index 000000000000..ff7a85dda9d9
 --- /dev/null
-+++ b/pkgs/development/python-modules/pycoingecko/default.nix
++++ b/pkgs/development/python-modules/pandas-ta/default.nix
 @@ -0,0 +1,30 @@
-+{ lib, stdenv, buildPythonPackage, pythonOlder, fetchPypi, requests, setuptools
-+, pytestCheckHook }:
++{ lib, stdenv, buildPythonPackage, pythonOlder, fetchPypi, setuptools
++, pytestCheckHook, pandas }:
 +
 +buildPythonPackage rec {
-+  pname = "pycoingecko";
-+  version = "3.1.0";
++  pname = "pandas_ta";
++  version = "0.3.14b";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.10";
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-3MCFIsFg6IvR3rULurOQvjPc6Hq7EKkc5gE9Fb+FnBI=";
++    hash = "sha256-D6Na7IMdKBXqMLhxaIqNIKdrKIp74tJswAw1zYwJqZM=";
 +  };
 +
-+  nativeBuildInputs = [ setuptools ];
-+
-+  propagatedBuildInputs = [ requests ];
++  nativeBuildInputs = [ setuptools pandas ];
 +
 +  nativeCheckinputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "pycoingecko" ];
++  pythonImportsCheck = [ "pandas_ta" ];
 +
 +  meta = with lib; {
-+    changelog = "https://github.com/man-c/pycoingecko/releases/tag/${version}";
-+    description = "Python wrapper for the CoinGecko API";
-+    homepage = "https://github.com/man-c/pycoingecko";
++    changelog =
++      "https://github.com/twopirllc/pandas-ta/releases/tag/${version}";
++    description =
++      "Pandas TA is an easy to use Python 3 Pandas Extension with 130+ Indicators";
++    homepage = "https://github.com/twopirllc/pandas-ta";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ techknowlogick ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 27a7f2e576ad..c3477e2a7b38 100644
+index c3477e2a7b38..30af5dbe67b0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8440,6 +8440,8 @@ self: super: with self; {
+@@ -8438,6 +8438,8 @@ self: super: with self; {
+     inherit (pkgs.darwin.apple_sdk.frameworks) AppKit Carbon WebKit;
+   };
  
++  pandas-ta = callPackage ../development/python-modules/pandas-ta { };
++
    ccxt = callPackage ../development/python-modules/ccxt { };
  
-+  pycoingecko = callPackage ../development/python-modules/pycoingecko { };
-+
-   pyluach = callPackage ../development/python-modules/pyluach { };
- 
-   nwdiag = callPackage ../development/python-modules/nwdiag { };
+   pycoingecko = callPackage ../development/python-modules/pycoingecko { };

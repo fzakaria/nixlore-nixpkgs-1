@@ -1,36 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ergo: 5.0.15 -> 5.0.16
-Date: Thu, 14 Dec 2023 18:07:48 +0000
-Message-ID: <274270.patch.25de4e8aaa94@nixpkgs.nixlore.dev>
-In-Reply-To: <274270@nixpkgs.nixlore.dev>
-References: <274270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-23.11] treewide: replace references to matrix-org/synapse with element-hq/synapse
+Date: Thu, 14 Dec 2023 18:10:16 +0000
+Message-ID: <274255.c1856348127@nixpkgs.nixlore.dev>
+In-Reply-To: <274255@nixpkgs.nixlore.dev>
+References: <274255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274270/commits/25de4e8aaa94f2bacba72c985c1fa82de1af9758
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274255#issuecomment-1856348127
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/ergo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 274255` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/blockchains/ergo/default.nix b/pkgs/applications/blockchains/ergo/default.nix
-index d630ce55383c..1ff9817bfd15 100644
---- a/pkgs/applications/blockchains/ergo/default.nix
-+++ b/pkgs/applications/blockchains/ergo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ergo";
--  version = "5.0.15";
-+  version = "5.0.16";
- 
-   src = fetchurl {
-     url = "https://github.com/ergoplatform/ergo/releases/download/v${version}/ergo-${version}.jar";
--    sha256 = "sha256-/VMuye6uCQghjwotjmWEe55RADVwHCpH6PelZXVXSzM=";
-+    sha256 = "sha256-20k2/701CqNJS2nFDCCeCzr1s/Rh2VB2g5KcU5XmsFQ=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  11 packages built:
+
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-ldap3.dist
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
+- matrix-synapse-unwrapped
+- matrix-synapse-unwrapped.dist

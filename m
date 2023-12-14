@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotools: 0.7.0 -> 0.16.1
-Date: Thu, 14 Dec 2023 20:13:04 +0000
-Message-ID: <273865.rc1427224520@nixpkgs.nixlore.dev>
-In-Reply-To: <273865.rc1424746490@nixpkgs.nixlore.dev>
-References: <273865@nixpkgs.nixlore.dev> <273865.rc1424746490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyqt5_sip: 12.11.0 -> 12.13.0
+Date: Thu, 14 Dec 2023 20:16:53 +0000
+Message-ID: <273914.c1856521328@nixpkgs.nixlore.dev>
+In-Reply-To: <273914@nixpkgs.nixlore.dev>
+References: <273914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273865#discussion_r1427224520
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273914#issuecomment-1856521328
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godeadcode/default.nix b/pkgs/development/tools/godeadcode/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +, fetchgit
-> +}:
-> +
-> +buildGoModule rec {
-> +  pname = "deadcode";
-> +  version = "0.16.1";
-> +
-> +  src = fetchgit {
+> This PR seems to have an accidental mass-subscribe (normally we'd lock them right away), so I'd appreciate if you could move the discussion somewhere else, thanks!
 
-we don't need to add a package for every go tool there is because there are just to many
+Sorry for that, I removed all reviewers and will continue somewhere else.

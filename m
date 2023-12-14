@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/restic: append PATH in wrappers instead of overwriting
-Date: Thu, 14 Dec 2023 14:26:30 +0000
-Message-ID: <274075.merged.1702563990@nixpkgs.nixlore.dev>
-In-Reply-To: <274075@nixpkgs.nixlore.dev>
-References: <274075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeql: 2.15.1 -> 2.15.4
+Date: Thu, 14 Dec 2023 14:26:41 +0000
+Message-ID: <274076.r1781933863@nixpkgs.nixlore.dev>
+In-Reply-To: <274076@nixpkgs.nixlore.dev>
+References: <274076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274076#pullrequestreview-1781933863
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as c777f55188411a6e4fce91b4d59b476bc591cf8f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

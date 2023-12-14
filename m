@@ -1,12 +1,12 @@
 From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] authentik: init at 2023.10.7
-Date: Thu, 14 Dec 2023 12:31:30 +0000
-Message-ID: <271885.rc1426659783@nixpkgs.nixlore.dev>
-In-Reply-To: <271885.rc1425901650@nixpkgs.nixlore.dev>
-References: <271885@nixpkgs.nixlore.dev> <271885.rc1425901650@nixpkgs.nixlore.dev>
+Date: Thu, 14 Dec 2023 12:33:49 +0000
+Message-ID: <271885.rc1426662093@nixpkgs.nixlore.dev>
+In-Reply-To: <271885.rc1425903748@nixpkgs.nixlore.dev>
+References: <271885@nixpkgs.nixlore.dev> <271885.rc1425903748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271885#discussion_r1426659783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271885#discussion_r1426662093
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
 > @@ -0,0 +1,236 @@
 > [...]
+> +      mkdir -p $out/web/node_modules/@goauthentik/
+> +      cp -r ${src}/web $out/
+> +      cp -r ${src}/website $out/
+> +      cp -r ${clientapi} $out/web/node_modules/@goauthentik/api
+> +    '';
+> +    npmDepsHash = "sha256-5aCKlArtoEijGqeYiY3zoV0Qo7/Xt5hSXbmy2uYZpok=";
 > +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp -r lifecycle/* $out/bin/
-> +
-> +    wrapProgram $out/bin/ak --prefix PATH : ${
-> +      lib.makeBinPath [ (python3.withPackages (_: [authentik-django])) proxy ]
-> +    } --set TMPDIR /dev/shm \
+> +    postPatch = "cd web";
 
-Also the package is the one that is build earlier, it is not part of the python package set. And it cannot be out of sync because it is built from the same python as this
+Doesn't work, `buildNpmPackage` does not find the package-lock.json otherwise.

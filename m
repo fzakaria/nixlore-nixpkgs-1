@@ -1,28 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "star-szr" <star-szr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mayim: init at 1.1.0
+Subject: Re: [PATCH 0/1] ddev: 1.22.5 -> 1.22.6
 Date: Thu, 14 Dec 2023 14:36:39 +0000
-Message-ID: <274138.rc1426803337@nixpkgs.nixlore.dev>
-In-Reply-To: <274138.patch.245ec77ccf1b@nixpkgs.nixlore.dev>
-References: <274138@nixpkgs.nixlore.dev> <274138.patch.245ec77ccf1b@nixpkgs.nixlore.dev>
+Message-ID: <274174.c1855966884@nixpkgs.nixlore.dev>
+In-Reply-To: <274174@nixpkgs.nixlore.dev>
+References: <274174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274138#discussion_r1426803337
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274174#issuecomment-1855966884
+X-GitHub-Login: star-szr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mayim/default.nix b/pkgs/development/python-modules/mayim/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    ];
-> +  };
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    coverage
-> +    pytest
-> +    pytest-cov
-
-```suggestion
-```
+Tested on x86_64-darwin and working well. Thanks!

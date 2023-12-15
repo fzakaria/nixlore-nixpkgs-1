@@ -1,46 +1,64 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitlab: 16.5.4 -> 16.7.0
-Date: Fri, 15 Dec 2023 11:28:16 +0000
-Message-ID: <274432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ruby-modules/gem-config: add prometheus-client-mmap rust dependency
+Date: Fri, 15 Dec 2023 11:28:17 +0000
+Message-ID: <274432.patch.1c8993c85115@nixpkgs.nixlore.dev>
+In-Reply-To: <274432@nixpkgs.nixlore.dev>
+References: <274432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274432/commits/1c8993c85115e40d0cfb92bee229e558a4966c97
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ruby-modules/gem-config/default.nix       | 28 +++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274432
-base-commit: 51b86cad4ddda3e049807dad4a7676c9919ce3e9
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index 5a3ec1f68469..97715659be0d 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -27,6 +27,7 @@
+ , bison, flex, pango, python3, patchelf, binutils, freetds, wrapGAppsHook, atk
+ , bundler, libsass, dart-sass, libexif, libselinux, libsepol, shared-mime-info, libthai, libdatrie
+ , CoreServices, DarwinTools, cctools, libtool, discount, exiv2, libepoxy, libxkbcommon, libmaxminddb, libyaml
++, cargo, rustc, rustPlatform
+ , autoSignDarwinBinariesHook, fetchpatch
+ }@args:
+ 
+@@ -296,6 +297,33 @@ in
+     in ''
+       substituteInPlace lib/prometheus/client/page_size.rb --replace "getconf" "${lib.getBin getconf}/bin/getconf"
+     '';
++  } // lib.optionalAttrs (lib.versionAtLeast attrs.version "1.0") {
++    cargoRoot = "ext/fast_mmaped_file_rs";
++    cargoDeps = rustPlatform.fetchCargoTarball {
++      src = stdenv.mkDerivation {
++        inherit (buildRubyGem { inherit (attrs) gemName version source; })
++          name
++          src
++          unpackPhase
++          nativeBuildInputs
++        ;
++        dontBuilt = true;
++        installPhase = ''
++          cp -R ext/fast_mmaped_file_rs $out
++        '';
++      };
++      hash = "sha256-XuQZPbFWqPHlrJvllkvLl1FjKeoAUbi8oKDrS2rY1KM=";
++    };
++    nativeBuildInputs = [
++      cargo
++      rustc
++      rustPlatform.cargoSetupHook
++      rustPlatform.bindgenHook
++    ];
++    preBuild = ''
++      cat ../.cargo/config > ext/fast_mmaped_file_rs/.cargo/config.toml
++      sed -i "s|cargo-vendor-dir|$PWD/../cargo-vendor-dir|" ext/fast_mmaped_file_rs/.cargo/config.toml
++    '';
+   };
+ 
+   glib2 = attrs: {

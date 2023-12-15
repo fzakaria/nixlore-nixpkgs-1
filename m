@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruff: 0.1.7 -> 0.1.8, ruff-lsp: 0.0.45 -> 0.0.47
-Date: Fri, 15 Dec 2023 16:57:22 +0000
-Message-ID: <274092.c1858188450@nixpkgs.nixlore.dev>
-In-Reply-To: <274092@nixpkgs.nixlore.dev>
-References: <274092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [23.11] nextcloud26: 26.0.9 -> 26.0.10, nextcloud27: 27.1.4 -> 27.1.5, nextcloud28: init at 28.0.0
+Date: Fri, 15 Dec 2023 17:00:51 +0000
+Message-ID: <274438.merged.1702659651@nixpkgs.nixlore.dev>
+In-Reply-To: <274438@nixpkgs.nixlore.dev>
+References: <274438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274092#issuecomment-1858188450
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274438
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok, so it's not so much about the update as about tidying up?
-
-Yes
-
-> Anyway looks like we should disable `tests/others/test_check_copies.py::CopyCheckTester::test_is_copy_consistent` in diffusers too
-
-Oh yes. The tests before always timed out so I assumed they will just continue to work. Calling linters in tests is especially prone to errors when upgrades happen.
+Merged into release-23.11 as 144a02c01ce33a07870646116c59124159f71d03.

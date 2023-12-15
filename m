@@ -1,17 +1,17 @@
-From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jiten
-Date: Fri, 15 Dec 2023 02:13:55 +0000
-Message-ID: <271600.c1857163100@nixpkgs.nixlore.dev>
-In-Reply-To: <271600@nixpkgs.nixlore.dev>
-References: <271600@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rustc 1.73.0 (cross-compilation)
+Date: Fri, 15 Dec 2023 12:13:04 +0000
+Message-ID: <271736.c1857788803@nixpkgs.nixlore.dev>
+In-Reply-To: <271736@nixpkgs.nixlore.dev>
+References: <271736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271600#issuecomment-1857163100
-X-GitHub-Login: IreneKnapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271736#issuecomment-1857788803
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh hey, thanks so much for the investigation and the fix! I'm going to prepare a PR that cherry-picks the fix, so you don't have to worry about time pressure on an upstream release.
+It still fails, that's why I've kept it open. What no longer fails is building `pkgsCross.aarch64-multiplatform.buildPackages.rustc` (or at least a different variant of the package), that was keeping the NixOS system I'm cross-compiling from building.
 
-that's a good thought about the jiten-foss thing, and let me know if you'd like my help on the nix parts of it at any point.
+I thought it was unlikely people would actually want to cross compile rustc itself to some other architecture instead of directly cross-compiling the actual Rust program they'd want to compile there, that's why I said "I don't know if this is important actually". Maybe I'm wrong considering this has 2 thumbs up :P

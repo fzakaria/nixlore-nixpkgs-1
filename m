@@ -1,53 +1,65 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "Fugi" <me@fugi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus-sabnzbd-exporter: use LoadCredential for apiKeyFile
-Date: Fri, 15 Dec 2023 21:30:21 +0000
-Message-ID: <274543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus-sabnzbd-exporter: use LoadCredential for apiKeyFile
+Date: Fri, 15 Dec 2023 21:30:22 +0000
+Message-ID: <274543.patch.6430b7a181dd@nixpkgs.nixlore.dev>
+In-Reply-To: <274543@nixpkgs.nixlore.dev>
+References: <274543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274543/commits/6430b7a181ddbe4774da00b30df9cf35d37ada30
 X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds an abstraction for using systemd's `LoadCredential` to grant the service access to supplied credential files. Especially for users of nixops and/or those who want to specify multiple servers to monitor, using this module will be much more straight forward, as they won't have to deal with credential file permissions themselves. The improvements should be backwards compatible.
-
-See the discussion on my [previous PR](https://github.com/NixOS/nixpkgs/pull/271751) for more details.
-
-Maintainer ping: @WilliButz
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../prometheus/exporters/sabnzbd.nix          | 22 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274543
-base-commit: ab3bf474f83dbf40be1d091d8f95e29bf9df35d8
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/sabnzbd.nix b/nixos/modules/services/monitoring/prometheus/exporters/sabnzbd.nix
+index 411277494013..b9ab305f7c08 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/sabnzbd.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/sabnzbd.nix
+@@ -19,7 +19,11 @@ in
+           };
+           apiKeyFile = mkOption {
+             type = types.str;
+-            description = "File containing the API key.";
++            description = ''
++              The path to a file containing the API key.
++              The file is securely passed to the service by leveraging systemd credentials.
++              No special permissions need to be set on this file.
++            '';
+             example = "/run/secrets/sabnzbd_apikey";
+           };
+         };
+@@ -30,18 +34,24 @@ in
+   serviceOpts =
+     let
+       servers = lib.zipAttrs cfg.servers;
+-      apiKeys = lib.concatStringsSep "," (builtins.map (file: "$(cat ${file})") servers.apiKeyFile);
++      credentials = lib.imap0 (i: v: { name = "apikey-${toString i}"; path = v; }) servers.apiKeyFile;
+     in
+     {
++      serviceConfig.LoadCredential = builtins.map ({ name, path }: "${name}:${path}") credentials;
++
+       environment = {
+         METRICS_PORT = toString cfg.port;
+         METRICS_ADDR = cfg.listenAddress;
+         SABNZBD_BASEURLS = lib.concatStringsSep "," servers.baseUrl;
+       };
+ 
+-      script = ''
+-        export SABNZBD_APIKEYS="${apiKeys}"
+-        exec ${lib.getExe pkgs.prometheus-sabnzbd-exporter}
+-      '';
++      script =
++        let
++          apiKeys = lib.concatStringsSep "," (builtins.map (cred: "$(< $CREDENTIALS_DIRECTORY/${cred.name})") credentials);
++        in
++        ''
++          export SABNZBD_APIKEYS="${apiKeys}"
++          exec ${lib.getExe pkgs.prometheus-sabnzbd-exporter}
++        '';
+     };
+ }

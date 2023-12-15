@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kubo: 0.24.0 -> 0.25.0
-Date: Fri, 15 Dec 2023 19:16:17 +0000
-Message-ID: <274321.merged.1702667777@nixpkgs.nixlore.dev>
-In-Reply-To: <274321@nixpkgs.nixlore.dev>
-References: <274321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.21 -> 0.4.23
+Date: Fri, 15 Dec 2023 19:29:07 +0000
+Message-ID: <274184.c1858385217@nixpkgs.nixlore.dev>
+In-Reply-To: <274184@nixpkgs.nixlore.dev>
+References: <274184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274321
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274184#issuecomment-1858385217
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 203ecda835bcf69633df7183459283543dd4a874.
+Latest nixpkgs-review looks pretty good iiuc. Anything bad in those failure logs?

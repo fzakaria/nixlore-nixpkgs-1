@@ -1,82 +1,61 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pdoc-pyo3-sample-library: init at 1.0.11
-Date: Fri, 15 Dec 2023 19:28:42 +0000
-Message-ID: <274521.patch.44e54cf37cb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pdoc: 14.1.0 -> 14.2.0
+Date: Fri, 15 Dec 2023 19:28:43 +0000
+Message-ID: <274521.patch.43f1e317aaf8@nixpkgs.nixlore.dev>
 In-Reply-To: <274521@nixpkgs.nixlore.dev>
 References: <274521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274521/commits/44e54cf37cb4af643ba37bd146217647874383d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274521/commits/43f1e317aaf8ff4ea2b3cd3a7e1807d4ac765d42
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pdoc-pyo3-sample-library/default.nix      | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/pdoc-pyo3-sample-library/default.nix
+Diff: https://github.com/mitmproxy/pdoc/compare/v14.1.0...v14.2.0
 
-diff --git a/pkgs/development/python-modules/pdoc-pyo3-sample-library/default.nix b/pkgs/development/python-modules/pdoc-pyo3-sample-library/default.nix
-new file mode 100644
-index 000000000000..f02507574b9a
---- /dev/null
-+++ b/pkgs/development/python-modules/pdoc-pyo3-sample-library/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, rustPlatform
-+, cargo
-+, rustc
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pdoc-pyo3-sample-library";
-+  version = "1.0.11";
+Changelog: https://github.com/mitmproxy/pdoc/blob/v14.2.0/CHANGELOG.md
+---
+ pkgs/development/python-modules/pdoc/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pdoc/default.nix b/pkgs/development/python-modules/pdoc/default.nix
+index 621c2842e70c..0c570aa6165c 100644
+--- a/pkgs/development/python-modules/pdoc/default.nix
++++ b/pkgs/development/python-modules/pdoc/default.nix
+@@ -4,6 +4,7 @@
+ , fetchFromGitHub
+ , setuptools
+ , jinja2
++, pdoc-pyo3-sample-library
+ , pygments
+ , markupsafe
+ , astunparse
+@@ -13,16 +14,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "pdoc";
+-  version = "14.1.0";
++  version = "14.2.0";
+   disabled = pythonOlder "3.8";
+ 
+-  format = "pyproject";
 +  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "pdoc_pyo3_sample_library";
-+    inherit version;
-+    hash = "sha256-ZGMo7WgymkSDQu8tc4rTfWNsIWO0AlDPG0OzpKRq3oA=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit pname version src;
-+    hash = "sha256-KrEBr998AV/bKcIoq0tX72/QwPD9bQplrS0Zw+JiSMQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    cargo
-+    rustc
-+  ];
-+
-+  pythonImportsCheck = [ "pdoc_pyo3_sample_library" ];
-+
-+  # no tests
-+  doCheck = false;
-+
-+  meta = {
-+    description = "A sample PyO3 library used in pdoc tests";
-+    homepage = "https://github.com/mitmproxy/pdoc-pyo3-sample-library";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.pbsds ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3c40cdc0b7c9..39151046d10e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9028,6 +9028,8 @@ self: super: with self; {
  
-   pdoc = callPackage ../development/python-modules/pdoc { };
+   src = fetchFromGitHub {
+     owner = "mitmproxy";
+     repo = "pdoc";
+     rev = "v${version}";
+-    hash = "sha256-LQXhdzocw01URrmpDayK9rpsArvM/E44AE8Eok9DBwk=";
++    hash = "sha256-Mmmq4jqRQow+1jn5ZDVMtP1uxrYgHJK/IQrwFWNw8ag=";
+   };
  
-+  pdoc-pyo3-sample-library = callPackage ../development/python-modules/pdoc-pyo3-sample-library { };
-+
-   pdoc3 = callPackage ../development/python-modules/pdoc3 { };
- 
-   peaqevcore = callPackage ../development/python-modules/peaqevcore { };
+   nativeBuildInputs = [
+@@ -38,6 +39,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     pytestCheckHook
+     hypothesis
++    pdoc-pyo3-sample-library
+   ];
+   disabledTestPaths = [
+     # "test_snapshots" tries to match generated output against stored snapshots,

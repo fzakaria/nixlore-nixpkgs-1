@@ -1,15 +1,42 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "Valentin Gagarin" <valentin.gagarin@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CODEOWNERS: unsubscribe fricklerhandwerk
-Date: Fri, 15 Dec 2023 14:05:29 +0000
-Message-ID: <274469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CODEOWNERS: unsubscribe fricklerhandwerk
+Date: Fri, 15 Dec 2023 14:05:30 +0000
+Message-ID: <274469.patch.b98bbbd49ad4@nixpkgs.nixlore.dev>
+In-Reply-To: <274469@nixpkgs.nixlore.dev>
+References: <274469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274469/commits/b98bbbd49ad4ea3810d907828125368fe61597f5
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/274469
-base-commit: d4af6e420f92351da65e6726fe7246adc9e1d498
+ .github/CODEOWNERS | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 5ff1371fe7e9..effb31eb6163 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -25,7 +25,7 @@
+ /lib/cli.nix                @infinisil @Profpatsch
+ /lib/debug.nix              @infinisil @Profpatsch
+ /lib/asserts.nix            @infinisil @Profpatsch
+-/lib/path.*                 @infinisil @fricklerhandwerk
++/lib/path.*                 @infinisil
+ /lib/fileset                @infinisil
+ ## Libraries / Module system
+ /lib/modules.nix            @infinisil @roberth
+@@ -73,8 +73,8 @@
+ # Contributor documentation
+ /CONTRIBUTING.md @infinisil
+ /.github/PULL_REQUEST_TEMPLATE.md @infinisil
+-/doc/contributing/ @fricklerhandwerk @infinisil
+-/doc/contributing/contributing-to-documentation.chapter.md @jtojnar @fricklerhandwerk @infinisil
++/doc/contributing/ @infinisil
++/doc/contributing/contributing-to-documentation.chapter.md @jtojnar @infinisil
+ /lib/README.md @infinisil
+ /doc/README.md @infinisil
+ /nixos/README.md @infinisil

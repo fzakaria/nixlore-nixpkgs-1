@@ -1,17 +1,17 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaufkauflist: 3.0.0 -> 3.1.0
-Date: Fri, 15 Dec 2023 17:24:35 +0000
-Message-ID: <273716.r1784575935@nixpkgs.nixlore.dev>
-In-Reply-To: <273716@nixpkgs.nixlore.dev>
-References: <273716@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gnomeExtensions.flypie
+Date: Fri, 15 Dec 2023 17:37:47 +0000
+Message-ID: <273655.c1858243750@nixpkgs.nixlore.dev>
+In-Reply-To: <273655@nixpkgs.nixlore.dev>
+References: <273655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273716#pullrequestreview-1784575935
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273655#issuecomment-1858243750
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It needs some time to reach the channels, you can track its progress on https://nixpk.gs/pr-tracker.html?pr=274080
 
-Reviewed-by: auroraanna <auroraanna@users.noreply.github.com>
+Thanks. It will be available only for unstable or also for 23.11?

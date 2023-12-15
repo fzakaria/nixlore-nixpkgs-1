@@ -1,19 +1,19 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: 3.3.3 -> 3.6.0
-Date: Fri, 15 Dec 2023 21:59:38 +0000
-Message-ID: <273255.r1784984872@nixpkgs.nixlore.dev>
-In-Reply-To: <273255@nixpkgs.nixlore.dev>
-References: <273255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_5: 3.5.10 -> 3.5.11
+Date: Fri, 15 Dec 2023 22:09:16 +0000
+Message-ID: <273248.c1858548471@nixpkgs.nixlore.dev>
+In-Reply-To: <273248@nixpkgs.nixlore.dev>
+References: <273248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273255#pullrequestreview-1784984872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273248#issuecomment-1858548471
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 273248` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM!
+  1 package built:
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+- etcd (etcd_3_5)

@@ -1,38 +1,37 @@
 From: "Elias Probst" <mail@eliasprobst.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ruamel-yaml: 0.17.32 -> 0.18.5
-Date: Fri, 15 Dec 2023 14:26:05 +0000
-Message-ID: <274473.patch.b944ebafe66f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ansible-lint: 6.21.1 -> 6.22.1
+Date: Fri, 15 Dec 2023 14:26:06 +0000
+Message-ID: <274473.patch.dfc38a7eb3c7@nixpkgs.nixlore.dev>
 In-Reply-To: <274473@nixpkgs.nixlore.dev>
 References: <274473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274473/commits/b944ebafe66f288769b9b29e16242f04be33c707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274473/commits/dfc38a7eb3c7ef781dd006fcdfe5921c90e0cde8
 X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ruamel-yaml/default.nix | 4 ++--
+ pkgs/tools/admin/ansible/lint.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ruamel-yaml/default.nix b/pkgs/development/python-modules/ruamel-yaml/default.nix
-index 56df9d20c591..bc155e5e27e0 100644
---- a/pkgs/development/python-modules/ruamel-yaml/default.nix
-+++ b/pkgs/development/python-modules/ruamel-yaml/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/tools/admin/ansible/lint.nix b/pkgs/tools/admin/ansible/lint.nix
+index fbac95d019ba..236d7733b7ca 100644
+--- a/pkgs/tools/admin/ansible/lint.nix
++++ b/pkgs/tools/admin/ansible/lint.nix
+@@ -6,12 +6,12 @@
  
- buildPythonPackage rec {
-   pname = "ruamel-yaml";
--  version = "0.17.32";
-+  version = "0.18.5";
-   format = "setuptools";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "ansible-lint";
+-  version = "6.21.1";
++  version = "6.22.1";
+   format = "pyproject";
  
    src = fetchPypi {
-     pname = "ruamel.yaml";
-     inherit version;
--    hash = "sha256-7JOQY3YZFOFFQpcqXLptM8I7CFmrY0L2HPBwz8YA78I=";
-+    hash = "sha256-YZF+OjWlacETOo93LhImlhv1oRmL6n4j8GoIQd6hqw4=";
+     inherit pname version;
+-    hash = "sha256-Bf/G38jzy79W9/l3CzQ2/HkJutXB11Rw76BkUx8C324=";
++    hash = "sha256-1KMRbgcmuY/7wlPzXF7emL7lRtctnDY/ZebnlGd4TRU=";
    };
  
-   # Tests use relative paths
+   postPatch = ''

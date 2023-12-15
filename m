@@ -1,19 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/kea: return to merged runtime directory; preserve runtime directories
-Date: Fri, 15 Dec 2023 13:53:23 +0000
-Message-ID: <274460.c1857918454@nixpkgs.nixlore.dev>
-In-Reply-To: <274460@nixpkgs.nixlore.dev>
-References: <274460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 16.5.4 -> 16.7.0
+Date: Fri, 15 Dec 2023 13:53:29 +0000
+Message-ID: <274432.c1857918626@nixpkgs.nixlore.dev>
+In-Reply-To: <274432@nixpkgs.nixlore.dev>
+References: <274432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274460#issuecomment-1857918454
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274432#issuecomment-1857918626
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> kea # [    6.158301] kea-dhcp4[928]: 2023-12-15 13:43:46.991 INFO  [kea-dhcp4.commands/928.139836109307968] COMMAND_ACCEPTOR_START Starting to accept connections via unix domain socket bound to /run/kea/dhcp4.sock
+Result of `nixpkgs-review pr 274432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> kea # [    8.327937] kea-exporter[980]: Socket at /run/kea/dhcp4.sock does not exist. Is Kea running?
+  8 packages built:
 
-I think they're using the same path though?
+- gitaly
+- gitlab
+- gitlab-container-registry
+- gitlab-ee
+- gitlab-elasticsearch-indexer
+- gitlab-pages
+- gitlab-shell
+- gitlab-workhorse

@@ -1,15 +1,15 @@
-From: "ardishko" <ardishko@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] vinegar: add segrevert patch for wine
-Date: Fri, 15 Dec 2023 21:14:35 +0000
-Message-ID: <273810.closed.1702674875@nixpkgs.nixlore.dev>
-In-Reply-To: <273810@nixpkgs.nixlore.dev>
-References: <273810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trunk: add ctron as maintainer
+Date: Fri, 15 Dec 2023 21:47:43 +0000
+Message-ID: <273792.c1858527827@nixpkgs.nixlore.dev>
+In-Reply-To: <273792@nixpkgs.nixlore.dev>
+References: <273792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273810
-X-GitHub-Login: ardishko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273792#issuecomment-1858527827
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+build on x86_64-darwin failed

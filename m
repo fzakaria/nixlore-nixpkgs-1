@@ -1,27 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: suport "all" in galliumDrivers and vulkanDrivers; purge enableOpenCL
-Date: Fri, 15 Dec 2023 15:02:47 +0000
-Message-ID: <274479.rc1428074067@nixpkgs.nixlore.dev>
-In-Reply-To: <274479.patch.de2d9b678b4b@nixpkgs.nixlore.dev>
-References: <274479@nixpkgs.nixlore.dev> <274479.patch.de2d9b678b4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixos/river: add xdg.portal.config
+Date: Fri, 15 Dec 2023 15:02:49 +0000
+Message-ID: <274480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274479#discussion_r1428074067
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274480
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -233,20 +238,20 @@ self = stdenv.mkDerivation {
-> [...]
-> +    ++ lib.optionals needsRust [ llvmPackages.libclc llvmPackages.clang llvmPackages.clang-unwrapped spirv-llvm-translator ]
->      ++ lib.optional withValgrind valgrind-light
->      ++ lib.optional haveZink vulkan-loader
->      ++ lib.optional haveDozen directx-headers;
->  
->    depsBuildBuild = [ pkg-config ]
-> -    ++ lib.optional enableOpenCL buildPackages.stdenv.cc;
-> +    ++ lib.optional needsRust buildPackages.stdenv.cc;
+Bot-based backport to `release-23.11`, triggered by a label in #270523.
 
-Wrong conditional here too?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274480
+base-commit: a7d2dc0a3b333ee7c7408c60e90a214397ed1f68

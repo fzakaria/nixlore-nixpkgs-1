@@ -1,59 +1,44 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lsp-plugins: apply patch "Fix aarch64 msmatrix code"
-Date: Fri, 15 Dec 2023 17:32:19 +0000
-Message-ID: <274504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lsp-plugins: apply patch "Fix aarch64 msmatrix code"
+Date: Fri, 15 Dec 2023 17:32:20 +0000
+Message-ID: <274504.patch.dce16aef1dd2@nixpkgs.nixlore.dev>
+In-Reply-To: <274504@nixpkgs.nixlore.dev>
+References: <274504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274504/commits/dce16aef1dd2811b4bf5cecd437ab8e5aacea10e
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This fixes a critical issue in the dsp code path used on Apple Silicon machines
-
-See commit message of https://github.com/AsahiLinux/linux/commit/6a24102c06c95951ab992e2d41336cc6d4bfdf23:
-
-> *** WARNING FOR DISTRO PACKAGERS WANTING TO APPLY THIS: ***
-> *** YOU ABSOLUTELY NEED THIS PATCH IN YOUR LSP-PLUGINS PACKAGE ***
->
-> https://github.com/lsp-plugins/lsp-dsp-lib/pull/20
->
-> Do NOT enable speakers without that patch, on any model. It can/will
-result in nasty noise that could damage them.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/lsp-plugins/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274504
-base-commit: d17c5a31dc5bba829599ac044b5903f5e21f36fd
+diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
+index 43e5338cb9bb..e6db737c4016 100644
+--- a/pkgs/applications/audio/lsp-plugins/default.nix
++++ b/pkgs/applications/audio/lsp-plugins/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pkg-config, makeWrapper
++{ lib, stdenv, fetchurl, fetchpatch, pkg-config, makeWrapper
+ , libsndfile, jack2
+ , libGLU, libGL, lv2, cairo
+ , ladspaH, php, libXrandr }:
+@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
+     url = "https://github.com/sadko4u/${pname}/releases/download/${version}/${pname}-src-${version}.tar.gz";
+     sha256 = "sha256-eJO+1fCNzqjTdGrPlhIrHc3UimkJOydRqTq49IN+Iwo=";
+   };
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/lsp-plugins/lsp-dsp-lib/commit/58c3f985f009c84347fa91236f164a9e47aafa93.patch";
++      stripLen = 1;
++      extraPrefix = "modules/lsp-dsp-lib/";
++      hash = "sha256-pCLucLijXOgp69xNjSRCRxgVoQziT0YiHLnQGbkefqE=";
++    })
++  ];
+ 
+   outputs = [ "out" "dev" "doc" ];
+ 

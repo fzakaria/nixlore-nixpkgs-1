@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nextcloud28: init at 28.0.0, nextcloud27: 27.1.4 -> 27.1.5, nextcloud26: 26.0.9 -> 26.0.10
-Date: Fri, 15 Dec 2023 07:14:15 +0000
-Message-ID: <273858.merged.1702624455@nixpkgs.nixlore.dev>
-In-Reply-To: <273858@nixpkgs.nixlore.dev>
-References: <273858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11.dc_535: 535.129.03
+Date: Fri, 15 Dec 2023 07:20:51 +0000
+Message-ID: <273876.rc1427635944@nixpkgs.nixlore.dev>
+In-Reply-To: <273876.patch.6e4d90f0b035@nixpkgs.nixlore.dev>
+References: <273876@nixpkgs.nixlore.dev> <273876.patch.6e4d90f0b035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273858
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273876#discussion_r1427635944
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28089f8874ffdd06c52dc3b8e94dccf6ac8fffa8.
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -70,6 +71,7 @@ in {
+>            NVSWITCH_FAILURE_MODE=0;
+>            ABORT_CUDA_JOBS_ON_FM_EXIT=1;
+>            TOPOLOGY_FILE_PATH=nvidia_x11.fabricmanager + "/share/nvidia-fabricmanager/nvidia/nvswitch";
+> +          DATABASE_PATH=nvidia_x11.fabricmanager + "/share/nvidia-fabricmanager/nvidia/nvswitch";
+
+Example should be updated to match actual configuration

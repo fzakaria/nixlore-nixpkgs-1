@@ -1,49 +1,61 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mastodon: properly escape arguments to psql in init-db script
-Date: Fri, 15 Dec 2023 22:21:37 +0000
-Message-ID: <274556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mastodon: properly escape arguments to psql in init-db script
+Date: Fri, 15 Dec 2023 22:21:38 +0000
+Message-ID: <274556.patch.4dd61b6e68ad@nixpkgs.nixlore.dev>
+In-Reply-To: <274556@nixpkgs.nixlore.dev>
+References: <274556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274556/commits/4dd61b6e68ad858006afcad21558930f597cbc5c
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`PGPASSFILE` requires entries to escape `:` and `/`, which we were not doing previously. If for example the password contains a slash, the script would fail (silently). This pull request removes the use of `PGPASSFILE` and replaces it with `PGPASSWORD` and friends, which do not require escaping.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/mastodon.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274556
-base-commit: b0d1fe9a32113e0269fae0ea6dd00e5604ccf6a9
+diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+index 7b00ce35eb1a..40219edcd447 100644
+--- a/nixos/modules/services/web-apps/mastodon.nix
++++ b/nixos/modules/services/web-apps/mastodon.nix
+@@ -711,31 +711,28 @@ in {
+     systemd.services.mastodon-init-db = lib.mkIf cfg.automaticMigrations {
+       script = lib.optionalString (!databaseActuallyCreateLocally) ''
+         umask 077
+-
+-        export PGPASSFILE
+-        PGPASSFILE=$(mktemp)
+-        cat > $PGPASSFILE <<EOF
+-        ${cfg.database.host}:${toString cfg.database.port}:${cfg.database.name}:${cfg.database.user}:$(cat ${cfg.database.passwordFile})
+-        EOF
+-
++        export PGPASSWORD="$(cat '${cfg.database.passwordFile}')"
+       '' + ''
+-        if [ `psql ${cfg.database.name} -c \
++        if [ `psql -c \
+                 "select count(*) from pg_class c \
+                 join pg_namespace s on s.oid = c.relnamespace \
+                 where s.nspname not in ('pg_catalog', 'pg_toast', 'information_schema') \
+                 and s.nspname not like 'pg_temp%';" | sed -n 3p` -eq 0 ]; then
++          echo "Seeding database"
+           SAFETY_ASSURED=1 rails db:schema:load
+           rails db:seed
+         else
++          echo "Migrating database (this might be a noop)"
+           rails db:migrate
+         fi
+       '' +  lib.optionalString (!databaseActuallyCreateLocally) ''
+-        rm $PGPASSFILE
+-        unset PGPASSFILE
++        unset PGPASSWORD
+       '';
+       path = [ cfg.package pkgs.postgresql ];
+       environment = env // lib.optionalAttrs (!databaseActuallyCreateLocally) {
+         PGHOST = cfg.database.host;
++        PGPORT = toString cfg.database.port;
++        PGDATABASE = cfg.database.name;
+         PGUSER = cfg.database.user;
+       };
+       serviceConfig = {

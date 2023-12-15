@@ -1,15 +1,23 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/river: add xdg.portal.config
-Date: Fri, 15 Dec 2023 15:04:45 +0000
-Message-ID: <274480.merged.1702652685@nixpkgs.nixlore.dev>
-In-Reply-To: <274480@nixpkgs.nixlore.dev>
-References: <274480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: suport "all" in galliumDrivers and vulkanDrivers; purge enableOpenCL
+Date: Fri, 15 Dec 2023 15:05:38 +0000
+Message-ID: <274479.rc1428077157@nixpkgs.nixlore.dev>
+In-Reply-To: <274479.rc1428073751@nixpkgs.nixlore.dev>
+References: <274479@nixpkgs.nixlore.dev> <274479.rc1428073751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274480
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274479#discussion_r1428077157
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 837f66f4b7c5a714ae0a4421f0927ea1ec788ea6.
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -233,20 +238,20 @@ self = stdenv.mkDerivation {
+>      python3Packages.python # for shebang
+>    ] ++ lib.optionals haveWayland [ wayland wayland-protocols ]
+>      ++ lib.optionals stdenv.isLinux [ libomxil-bellagio libva-minimal udev lm_sensors ]
+> -    ++ lib.optionals enableOpenCL [ llvmPackages.libclc llvmPackages.clang llvmPackages.clang-unwrapped spirv-llvm-translator ]
+> +    ++ lib.optionals needsRust [ llvmPackages.libclc llvmPackages.clang llvmPackages.clang-unwrapped spirv-llvm-translator ]
+
+Isn't `rusticl` enabled with `enableOpenCL`?

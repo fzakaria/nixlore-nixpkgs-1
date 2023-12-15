@@ -1,17 +1,23 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages: all outPaths should be evaluate-able
-Date: Fri, 15 Dec 2023 00:44:28 +0000
-Message-ID: <273794.c1857092234@nixpkgs.nixlore.dev>
-In-Reply-To: <273794@nixpkgs.nixlore.dev>
-References: <273794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11.dc_535: 535.129.03
+Date: Fri, 15 Dec 2023 01:38:25 +0000
+Message-ID: <273876.rc1427463892@nixpkgs.nixlore.dev>
+In-Reply-To: <273876.rc1427078571@nixpkgs.nixlore.dev>
+References: <273876@nixpkgs.nixlore.dev> <273876.rc1427078571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273794#issuecomment-1857092234
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273876#discussion_r1427463892
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Our conditional platform logic exists only because we do not have a platform specific to Jetson and instead re-use aarch64-linux
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+> @@ -53,7 +53,7 @@
+>  , firmware ? openSha256 != null || useFabricmanager
+>    # Whether the user accepts the NVIDIA Software License
+>  , config
+> -, acceptLicense ? config.nvidia.acceptLicense or false
+> +, acceptLicense ? config.nvidia.acceptLicense or true
 
-H'm. On that note, `cudaSupport` and `cudaCapabilities` effectively are part of the "real" platform
+I forget to delete it after tests in repl.

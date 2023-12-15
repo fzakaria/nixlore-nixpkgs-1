@@ -1,22 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11.dc_535: 535.129.03
-Date: Fri, 15 Dec 2023 09:03:31 +0000
-Message-ID: <273876.rc1427726513@nixpkgs.nixlore.dev>
-In-Reply-To: <273876.rc1427635944@nixpkgs.nixlore.dev>
-References: <273876@nixpkgs.nixlore.dev> <273876.rc1427635944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotools: 0.7.0 -> 0.16.1
+Date: Fri, 15 Dec 2023 09:12:18 +0000
+Message-ID: <273865.merged.1702631538@nixpkgs.nixlore.dev>
+In-Reply-To: <273865@nixpkgs.nixlore.dev>
+References: <273865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273876#discussion_r1427726513
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273865
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -70,6 +71,7 @@ in {
->            NVSWITCH_FAILURE_MODE=0;
->            ABORT_CUDA_JOBS_ON_FM_EXIT=1;
->            TOPOLOGY_FILE_PATH=nvidia_x11.fabricmanager + "/share/nvidia-fabricmanager/nvidia/nvswitch";
-> +          DATABASE_PATH=nvidia_x11.fabricmanager + "/share/nvidia-fabricmanager/nvidia/nvswitch";
-
-I think you just need to escape the formatting symbol like `''$`
+Merged into master as 80b93fa3e8650079b6d3fb375fa18d751ae1e435.

@@ -1,15 +1,21 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install postgreSQL extension pgTAP 1.3.1
-Date: Fri, 15 Dec 2023 09:22:44 +0000
-Message-ID: <272232.c1857547188@nixpkgs.nixlore.dev>
-In-Reply-To: <272232@nixpkgs.nixlore.dev>
-References: <272232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hareThirdParty.hare-json: unstable-2023-09-21 -> unstable-2023-03-13
+Date: Fri, 15 Dec 2023 10:08:26 +0000
+Message-ID: <272136.c1857605916@nixpkgs.nixlore.dev>
+In-Reply-To: <272136@nixpkgs.nixlore.dev>
+References: <272136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272232#issuecomment-1857547188
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272136#issuecomment-1857605916
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-ryantm I see you contributed to this extension as well. Do you have any feedback to provide?
+Rebase against `master` after [#271476](https://github.com/NixOS/nixpkgs/pull/271476).
+
+I've left the file location change as a separate commit, based on what is done
+when changing a package from the [`Category Hierarchy`][category-hierarchy] to
+`pkgs/by-name`. Is this correct or should such commit be squashed?
+
+[category-hierarchy]: <https://github.com/NixOS/nixpkgs/tree/master/pkgs#category-hierarchy>

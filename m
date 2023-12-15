@@ -1,17 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] morgen: 3.0.1 -> 3.1.6
-Date: Fri, 15 Dec 2023 14:59:26 +0000
-Message-ID: <274212.r1784286553@nixpkgs.nixlore.dev>
-In-Reply-To: <274212@nixpkgs.nixlore.dev>
-References: <274212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drbd: fix path to drbdadm
+Date: Fri, 15 Dec 2023 14:59:27 +0000
+Message-ID: <274291.c1858017941@nixpkgs.nixlore.dev>
+In-Reply-To: <274291@nixpkgs.nixlore.dev>
+References: <274291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274212#pullrequestreview-1784286553
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274291#issuecomment-1858017941
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-These changes are more like an update the configuration. Can you please also add `meta.mainProgram = "morgen"`?
+Is this also broken on 23.11? We can do a backport.

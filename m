@@ -1,15 +1,22 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.jaxlib` build failure on x86_64-linux as of `3df29656`
-Date: Fri, 15 Dec 2023 05:04:49 +0000
-Message-ID: <273676.c1857283521@nixpkgs.nixlore.dev>
-In-Reply-To: <273676@nixpkgs.nixlore.dev>
-References: <273676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: fix pkg-config files
+Date: Fri, 15 Dec 2023 05:07:57 +0000
+Message-ID: <273652.rc1427553854@nixpkgs.nixlore.dev>
+In-Reply-To: <273652.rc1425160159@nixpkgs.nixlore.dev>
+References: <273652@nixpkgs.nixlore.dev> <273652.rc1425160159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273676#issuecomment-1857283521
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273652#discussion_r1427553854
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/274333
+> diff --git a/pkgs/servers/mqtt/mosquitto/default.nix b/pkgs/servers/mqtt/mosquitto/default.nix
+> @@ -12,6 +12,7 @@
+>  , openssl
+>  , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
+>  , systemd
+> +, uthash
+
+added

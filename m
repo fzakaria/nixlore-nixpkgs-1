@@ -1,23 +1,20 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible-lint: 6.21.1 -> 6.22.1
-Date: Fri, 15 Dec 2023 15:45:16 +0000
-Message-ID: <274473.c1858086750@nixpkgs.nixlore.dev>
-In-Reply-To: <274473@nixpkgs.nixlore.dev>
-References: <274473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-23.11] gofumpt: 0.3.1 -> 0.5.0, refactor
+Date: Fri, 15 Dec 2023 15:46:46 +0000
+Message-ID: <274492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274473#issuecomment-1858086750
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274492
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2 packages built:
-ansible-lint ansible-lint.dist
+Bot-based backport to `release-23.11`, triggered by a label in #274237.
 
-Result of `nixpkgs-review pr 274473` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-  2 packages built:
-
-- ansible-lint
-- ansible-lint.dist (ansible-lint.dist.dist)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274492
+base-commit: b40a39cc8ff69da3983f053e01ca97f0a609faea

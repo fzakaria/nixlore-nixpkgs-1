@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/node-red: fix `cfg.package` default value
-Date: Fri, 15 Dec 2023 01:13:01 +0000
-Message-ID: <274315.merged.1702602781@nixpkgs.nixlore.dev>
-In-Reply-To: <274315@nixpkgs.nixlore.dev>
-References: <274315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openvswitch: 3.1.1 -> 3.2.1, openvswitch-lts: 2.17.6 -> 2.17.8
+Date: Fri, 15 Dec 2023 01:13:25 +0000
+Message-ID: <274126.rc1427452900@nixpkgs.nixlore.dev>
+In-Reply-To: <274126@nixpkgs.nixlore.dev>
+References: <274126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274315
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274126#discussion_r1427452900
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e0d6f6d6db4f2c9d41a66bc7faba4581625346e.
+> diff --git a/pkgs/os-specific/linux/openvswitch/update.sh b/pkgs/os-specific/linux/openvswitch/update.sh
+> @@ -0,0 +1,23 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i nu -p common-updater-scripts
+
+```suggestion
+#!nix-shell -i nu -p nushell common-updater-scripts
+```
+
+Not everyone has nushell already installed!

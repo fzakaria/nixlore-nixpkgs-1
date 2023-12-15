@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: do not set snapshot toolchain for native builds
-Date: Tue, 12 Dec 2023 20:52:02 +0000
-Message-ID: <264326.closed.1702414322@nixpkgs.nixlore.dev>
-In-Reply-To: <264326@nixpkgs.nixlore.dev>
-References: <264326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lxd-container: add /run to squashfs
+Date: Fri, 15 Dec 2023 14:08:43 +0000
+Message-ID: <264276.c1857945874@nixpkgs.nixlore.dev>
+In-Reply-To: <264276@nixpkgs.nixlore.dev>
+References: <264276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264326
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264276#issuecomment-1857945874
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Do we want to revisit this?

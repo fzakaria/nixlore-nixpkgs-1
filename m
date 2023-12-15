@@ -1,40 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-core: 2.3.3 -> 2.4.1
-Date: Fri, 15 Dec 2023 11:57:49 +0000
-Message-ID: <274447.patch.d1bbe94b174d@nixpkgs.nixlore.dev>
-In-Reply-To: <274447@nixpkgs.nixlore.dev>
-References: <274447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-logging: 3.8.0 -> 3.9.0
+Date: Fri, 15 Dec 2023 11:58:07 +0000
+Message-ID: <274443.c1857770663@nixpkgs.nixlore.dev>
+In-Reply-To: <274443@nixpkgs.nixlore.dev>
+References: <274443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274447/commits/d1bbe94b174d15ee160561ff4b2ac01d6437cbbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274443#issuecomment-1857770663
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-cloud-core/blob/v2.4.1/CHANGELOG.md
----
- pkgs/development/python-modules/google-cloud-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 274443` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-core/default.nix b/pkgs/development/python-modules/google-cloud-core/default.nix
-index 091729e95f69..84168c911f28 100644
---- a/pkgs/development/python-modules/google-cloud-core/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-core/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-core";
--  version = "2.3.3";
-+  version = "2.4.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-N7gCc8jX7uGugWs6IK5DWF6lBQbLDmDzz1vl+H8Tc8s=";
-+    hash = "sha256-m3dJJyqBK95Y//KIaNDF4vWFuC834JofbtLU0Q8TQHM=";
-   };
- 
-   propagatedBuildInputs = [
+  8 packages built:
+
+- python310Packages.google-cloud-error-reporting
+- python310Packages.google-cloud-error-reporting.dist
+- python310Packages.google-cloud-logging
+- python310Packages.google-cloud-logging.dist
+- python311Packages.google-cloud-error-reporting
+- python311Packages.google-cloud-error-reporting.dist
+- python311Packages.google-cloud-logging
+- python311Packages.google-cloud-logging.dist

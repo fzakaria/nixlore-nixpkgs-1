@@ -1,36 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "adtya" <adtya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.fakeredis: 2.20.0 -> 2.20.1
-Date: Fri, 15 Dec 2023 10:47:57 +0000
-Message-ID: <274412.c1857670156@nixpkgs.nixlore.dev>
-In-Reply-To: <274412@nixpkgs.nixlore.dev>
-References: <274412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/frp: use toml configFile
+Date: Fri, 15 Dec 2023 10:48:00 +0000
+Message-ID: <274418.c1857670242@nixpkgs.nixlore.dev>
+In-Reply-To: <274418@nixpkgs.nixlore.dev>
+References: <274418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274412#issuecomment-1857670156
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274418#issuecomment-1857670242
+X-GitHub-Login: adtya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274412` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This will break existing frp configurations since all of the config options with underscores have been changed to use lower camel casing when using the new TOML/YAML/JSON config files.
+eg. `server_addr` -> `serverAddr`, `server_port` -> `serverPort`
 
-  18 packages built:
+should I mention that somewhere?
 
-- baserow
-- baserow.dist
-- python310Packages.celery-redbeat
-- python310Packages.celery-redbeat.dist
-- python310Packages.fakeredis
-- python310Packages.fakeredis.dist
-- python310Packages.fastapi-mail
-- python310Packages.fastapi-mail.dist
-- python310Packages.optuna
-- python310Packages.optuna.dist
-- python311Packages.celery-redbeat
-- python311Packages.celery-redbeat.dist
-- python311Packages.fakeredis
-- python311Packages.fakeredis.dist
-- python311Packages.fastapi-mail
-- python311Packages.fastapi-mail.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
+edit: the configuration structure has also been changed a bit.
+eg.: the config
+```nix
+services.frp.settings = {
+  common = {
+    server_addr = "x.x.x.x";
+    server_port = 7000;
+  };
+};
+```
+will now look like
+```nix
+services.frp.settings = {
+  serverAddr = "x.x.x.x";
+  serverPort = 7000;
+};
+```
+there are similar changes to how proxies are set up too (can be seen in nixos/tests/frp.nix)

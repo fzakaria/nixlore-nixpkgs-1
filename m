@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kiwitalk: init at 0.5.1
-Date: Fri, 15 Dec 2023 17:14:01 +0000
-Message-ID: <269182.c1858215832@nixpkgs.nixlore.dev>
+Date: Fri, 15 Dec 2023 17:14:22 +0000
+Message-ID: <269182.r1784560741@nixpkgs.nixlore.dev>
 In-Reply-To: <269182@nixpkgs.nixlore.dev>
 References: <269182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269182#issuecomment-1858215832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269182#pullrequestreview-1784560741
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then we just leave it as is :)
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

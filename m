@@ -1,47 +1,63 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boost184: init at 1.84.0
-Date: Fri, 15 Dec 2023 08:23:43 +0000
-Message-ID: <274393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boost184: init at 1.84.0
+Date: Fri, 15 Dec 2023 08:23:44 +0000
+Message-ID: <274393.patch.045d203df8d6@nixpkgs.nixlore.dev>
+In-Reply-To: <274393@nixpkgs.nixlore.dev>
+References: <274393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274393/commits/045d203df8d642490af20a6cac8c4219d021e195
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/boost/1.84.nix    | 14 ++++++++++++++
+ pkgs/development/libraries/boost/default.nix |  1 +
+ pkgs/top-level/all-packages.nix              |  1 +
+ 3 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/libraries/boost/1.84.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274393
-base-commit: 5e2375d73e583b16bd479a66bca4fbd9fe3b7c32
+diff --git a/pkgs/development/libraries/boost/1.84.nix b/pkgs/development/libraries/boost/1.84.nix
+new file mode 100644
+index 000000000000..a55f55afaae0
+--- /dev/null
++++ b/pkgs/development/libraries/boost/1.84.nix
+@@ -0,0 +1,14 @@
++{ callPackage, fetchurl, fetchpatch, ... } @ args:
++
++callPackage ./generic.nix (args // rec {
++  version = "1.84.0";
++
++  src = fetchurl {
++    urls = [
++      "mirror://sourceforge/boost/boost_${builtins.replaceStrings ["."] ["_"] version}.tar.bz2"
++      "https://boostorg.jfrog.io/artifactory/main/release/${version}/source/boost_${builtins.replaceStrings ["."] ["_"] version}.tar.bz2"
++    ];
++    # SHA256 from http://www.boost.org/users/history/version_1_84_0.html
++    sha256 = "cc4b893acf645c9d4b698e9a0f08ca8846aa5d6c68275c14c3e7949c24109454";
++  };
++})
+diff --git a/pkgs/development/libraries/boost/default.nix b/pkgs/development/libraries/boost/default.nix
+index 7f6422515ace..6434c6d19699 100644
+--- a/pkgs/development/libraries/boost/default.nix
++++ b/pkgs/development/libraries/boost/default.nix
+@@ -24,4 +24,5 @@ in {
+   boost181 = makeBoost ./1.81.nix;
+   boost182 = makeBoost ./1.82.nix;
+   boost183 = makeBoost ./1.83.nix;
++  boost184 = makeBoost ./1.84.nix;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 98b8e880a79c..50ac957c9f28 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20698,6 +20698,7 @@ with pkgs;
+     boost181
+     boost182
+     boost183
++    boost184
+   ;
+ 
+   boost = boost181;

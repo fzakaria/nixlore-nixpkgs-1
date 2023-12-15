@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Initrd verify stage 2
-Date: Fri, 15 Dec 2023 07:48:48 +0000
-Message-ID: <273593.rc1427655745@nixpkgs.nixlore.dev>
-In-Reply-To: <273593.patch.65045b1dbce7@nixpkgs.nixlore.dev>
-References: <273593@nixpkgs.nixlore.dev> <273593.patch.65045b1dbce7@nixpkgs.nixlore.dev>
+Subject: Re: QGIS PyQGIS bug/crash regression
+Date: Fri, 15 Dec 2023 08:07:34 +0000
+Message-ID: <273561.c1857450300@nixpkgs.nixlore.dev>
+In-Reply-To: <273561@nixpkgs.nixlore.dev>
+References: <273561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273593#discussion_r1427655745
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273561#issuecomment-1857450300
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/initrd-verify.secret b/nixos/tests/initrd-verify.secret
-> @@ -0,0 +1 @@
-> +not-secret:0f9ZmCOeRdEa5HitWkOOfQDJQcrif06V+apZpSSHJ/WZL9ZDI2Guw7qEw3/cjBtKgh1r8MJoqQPWUmkL4gjZ5g==
+> My guess is that the version of PyQt5-sip corresponds to a SIP ABI version. Right now, the latest is v12.14, but we only have PyQt5-sip v12.13.0. The latest compatible pair then seem to be SIP v6.7.12 and PyQt5-sip v12.13.0.
 
-To fix the editorconfig check we probably need to add a line sort of like https://github.com/NixOS/nixpkgs/blob/28089f8874ffdd06c52dc3b8e94dccf6ac8fffa8/.editorconfig#L82
+Yes, this makes a sense.

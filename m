@@ -1,15 +1,16 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] clasp-common-lisp: fix build and rehydrate dependencies
-Date: Fri, 15 Dec 2023 08:07:12 +0000
-Message-ID: <274171.merged.1702627632@nixpkgs.nixlore.dev>
-In-Reply-To: <274171@nixpkgs.nixlore.dev>
-References: <274171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jaxlib: use vendored grpc for XLA to fix build
+Date: Fri, 15 Dec 2023 08:09:50 +0000
+Message-ID: <274333.c1857453124@nixpkgs.nixlore.dev>
+In-Reply-To: <274333@nixpkgs.nixlore.dev>
+References: <274333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274171
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274333#issuecomment-1857453124
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 507f399d01cd244d196ddffe12efe166615395c1.
+Thanks @veprbl for this quick fix !
+I am currently running `nixpkgs-review`.

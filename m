@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustfmt+clippy: use unwrapped rustc when adding rpath for darwin
-Date: Fri, 15 Dec 2023 16:46:56 +0000
-Message-ID: <274482.merged.1702658816@nixpkgs.nixlore.dev>
-In-Reply-To: <274482@nixpkgs.nixlore.dev>
-References: <274482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] granted: 0.19.2 -> 0.20.3
+Date: Fri, 15 Dec 2023 16:49:33 +0000
+Message-ID: <274488.r1784518537@nixpkgs.nixlore.dev>
+In-Reply-To: <274488@nixpkgs.nixlore.dev>
+References: <274488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274482
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274488#pullrequestreview-1784518537
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e4f9ff6ec9e31a559d9a544b1e71b8f7ac973c4.
+Approved.
+
+Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>

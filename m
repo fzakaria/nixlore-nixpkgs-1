@@ -1,27 +1,21 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] tests.nixpkgs-check-by-name: Implement gradual empty arg check migration
-Date: Fri, 15 Dec 2023 00:07:53 +0000
-Message-ID: <272395.rc1427422958@nixpkgs.nixlore.dev>
-In-Reply-To: <272395.rc1427004809@nixpkgs.nixlore.dev>
-References: <272395@nixpkgs.nixlore.dev> <272395.rc1427004809@nixpkgs.nixlore.dev>
+Date: Fri, 15 Dec 2023 00:12:17 +0000
+Message-ID: <272395.c1857050220@nixpkgs.nixlore.dev>
+In-Reply-To: <272395@nixpkgs.nixlore.dev>
+References: <272395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272395#discussion_r1427422958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272395#issuecomment-1857050220
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
-> @@ -110,54 +109,67 @@ pub fn check_values(
-> [...]
->                          relative_package_file: relative_package_file.clone(),
->                          package_name: package_name.clone(),
->                      }
-> -                    .into()
-> -                } else {
-> -                    Success(())
-> -                }
-> +                    .into(),
+Thanks for the review! Greatly appreciated as I don't really consider myself a Rust expert :heart:
 
-Sounds like an interesting idea, though I'd like to defer that to a future PR, since it will touch a bunch more parts of the code.
+I addressed all the comments, let me know if it looks good to you!
+
+> I haven't had a chance to run the code or tests myself, which is the only reason I'm not signing off as-is.
+
+Can confirm that the tests pass, at least on `x86_64-linux` (CI will take care of the rest). Note that if you want to run them yourself you can either `nix-build -A tests.nixpkgs-check-by-name`, or see the [development section](https://github.com/NixOS/nixpkgs/tree/master/pkgs/test/nixpkgs-check-by-name#development).

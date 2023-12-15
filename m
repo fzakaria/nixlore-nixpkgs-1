@@ -1,56 +1,38 @@
-From: "allegedengineer" <allegedengineer@users.noreply.github.com>
+From: "Willow" <willow.ch@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] caper: init at 0.9
-Date: Fri, 15 Dec 2023 22:24:36 +0000
-Message-ID: <274558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add willow_ch
+Date: Fri, 15 Dec 2023 22:24:37 +0000
+Message-ID: <274558.patch.501faf79fac6@nixpkgs.nixlore.dev>
+In-Reply-To: <274558@nixpkgs.nixlore.dev>
+References: <274558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274558/commits/501faf79fac647947bcbca6d9b0ae55c232c70d8
 X-GitHub-Login: allegedengineer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Caper is a tool for understanding and processing "pcap expressions" (also known as *tcpdump filters*) which are used for network packet analysis.
-Caper can be used for:
-* Expanding out pcap expressions "in full" to understand their implicit features.
-* Reasoning about whether two expressions accept the same set of packets, or how their accepted packets differ.
-* Converting pcap expressions into BPF programs.
-* Converting between pcap expressions and English.
-
-More info can be found in the Caper paper (https://www.nik.network/caper/pcap_semantics.pdf).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274558
-base-commit: a0f3c68ab093ed4fc42c8d88257862160877c5fa
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d20aa7db61ad..fb9bcf8f0a3b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19719,6 +19719,15 @@
+     githubId = 20464732;
+     name = "Willi Butz";
+   };
++  willow_ch = {
++    email = "nix@w.wolo.dev";
++    github = "spaghetus";
++    githubId = 28763739;
++    name = "Willow Carlson-Huber";
++    keys = [{
++      fingerprint = "FE21E0981CDFD50ADD086423C21A693BA4693A60";
++    }];
++  };
+   willswats = {
+     email = "williamstuwatson@gmail.com";
+     github = "willswats";

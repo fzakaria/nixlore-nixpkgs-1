@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: 1639 -> 1651, yuzu-ea: 4003 -> 4019
-Date: Fri, 15 Dec 2023 17:15:26 +0000
-Message-ID: <274258.merged.1702660526@nixpkgs.nixlore.dev>
-In-Reply-To: <274258@nixpkgs.nixlore.dev>
-References: <274258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloudPackages.apps: update & init phonetrack
+Date: Fri, 15 Dec 2023 17:25:49 +0000
+Message-ID: <274433.rc1428240471@nixpkgs.nixlore.dev>
+In-Reply-To: <274433.rc1428226129@nixpkgs.nixlore.dev>
+References: <274433@nixpkgs.nixlore.dev> <274433.rc1428226129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274258
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274433#discussion_r1428240471
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d17c5a31dc5bba829599ac044b5903f5e21f36fd.
+> diff --git a/pkgs/servers/nextcloud/packages/26.json b/pkgs/servers/nextcloud/packages/26.json
+> @@ -180,9 +180,9 @@
+> [...]
+>    },
+>    "notify_push": {
+> -    "sha256": "0lwyy1pnyfw464vab1v5k8q0rgarrj5w12cf1nsywjaafb8y1ym0",
+> -    "url": "https://github.com/nextcloud-releases/notify_push/releases/download/v0.6.5/notify_push-v0.6.5.tar.gz",
+> -    "version": "0.6.5",
+> +    "sha256": "1by9qw9bsf48cyczhfxpz9ifrg2dayvcn26m309dicqgjqkz91hd",
+> +    "url": "https://github.com/nextcloud-releases/notify_push/releases/download/v0.6.6/notify_push-v0.6.6.tar.gz",
+> +    "version": "0.6.6",
+
+done in https://github.com/NixOS/nixpkgs/pull/274502

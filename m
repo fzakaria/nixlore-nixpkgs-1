@@ -1,27 +1,33 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] decent-sampler: init at 1.9.4
-Date: Fri, 15 Dec 2023 12:30:51 +0000
-Message-ID: <273059.rc1427924459@nixpkgs.nixlore.dev>
-In-Reply-To: <273059.r1783834502@nixpkgs.nixlore.dev>
-References: <273059@nixpkgs.nixlore.dev> <273059.r1783834502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.llama-index: init at 0.9.13
+Date: Fri, 15 Dec 2023 12:31:08 +0000
+Message-ID: <273251.rc1427924694@nixpkgs.nixlore.dev>
+In-Reply-To: <273251.patch.e201a3d5c380@nixpkgs.nixlore.dev>
+References: <273251@nixpkgs.nixlore.dev> <273251.patch.e201a3d5c380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273059#discussion_r1427924459
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273251#discussion_r1427924694
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/decent-sampler/package.nix b/pkgs/by-name/de/decent-sampler/package.nix
+> diff --git a/pkgs/development/python-modules/llama-index/default.nix b/pkgs/development/python-modules/llama-index/default.nix
 > @@ -0,0 +1,65 @@
 > [...]
-> +        (files with extensions: dspreset and dslibrary).
-> +        It claims to be free but we currently cannot find any license
-> +        that it is released under.
-> +    '';
-> +    homepage = "https://www.decentsamples.com/product/decent-sampler-plugin/";
-> +    license = licenses.unlicense;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ adam248 ];
+> +    transformers
+> +    torch
+> +    nltk
+> +    aiostream
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "LlamaIndex (formerly GPT Index) is a data framework for your LLM applications ";
 
-please set `meta.mainProgram` to the binary's name
+```suggestion
+    description = "Interface between LLMs and your data";
+```
+> https://github.com/run-llama/llama_index/blob/b4e7537eacceffa36c0931a15df3fad311997a3a/pyproject.toml#L27C16-L27C52
+
+> For brevity, don’t repeat the name of package — just describe what it does.
+https://nixos.org/manual/nixpkgs/unstable/#var-meta-description

@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] winhelpcgi: remove override libpng
-Date: Thu, 14 Dec 2023 22:33:37 +0000
-Message-ID: <270123.c1856822389@nixpkgs.nixlore.dev>
-In-Reply-To: <270123@nixpkgs.nixlore.dev>
-References: <270123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: add hmacKey support
+Date: Fri, 15 Dec 2023 00:13:19 +0000
+Message-ID: <270260.c1857052585@nixpkgs.nixlore.dev>
+In-Reply-To: <270260@nixpkgs.nixlore.dev>
+References: <270260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270123#issuecomment-1856822389
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270260#issuecomment-1857052585
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OfBorg seems quite unhappy for almost all platforms.
+@emilylange @Ma27 could you take a quick look, please?

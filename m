@@ -1,19 +1,15 @@
-From: "andar1an" <andar1an@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] update etcher version - will update to electron v25
-Date: Fri, 15 Dec 2023 15:03:48 +0000
-Message-ID: <274476.c1858024696@nixpkgs.nixlore.dev>
-In-Reply-To: <274476@nixpkgs.nixlore.dev>
-References: <274476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/river: add xdg.portal.config
+Date: Fri, 15 Dec 2023 15:04:45 +0000
+Message-ID: <274480.merged.1702652685@nixpkgs.nixlore.dev>
+In-Reply-To: <274480@nixpkgs.nixlore.dev>
+References: <274480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274476#issuecomment-1858024696
-X-GitHub-Login: andar1an
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274480
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you happen to know of any blog or easily digestible content related to building and testing packages for nikpgs?
-
-I found this in the docs <https://github.com/jtojnar/nixpkgs-hammering>, there is a lot to read though, and something more concise would be helpful if you know of anything.
-
-Update: this seems like viable candidate <https://elatov.github.io/2022/01/building-a-nix-package/>, leads to <https://nixos.wiki/wiki/Nixpkgs/Contributing>
+Merged into release-23.11 as 837f66f4b7c5a714ae0a4421f0927ea1ec788ea6.

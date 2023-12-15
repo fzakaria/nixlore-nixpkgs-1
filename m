@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fvwm3: 1.0.8 -> 1.0.9
-Date: Fri, 15 Dec 2023 04:12:04 +0000
-Message-ID: <274358.patch.318a5c604c1b@nixpkgs.nixlore.dev>
-In-Reply-To: <274358@nixpkgs.nixlore.dev>
-References: <274358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {ungoogled-,}chromium: 120.0.6099.71 -> 120.0.6099.109
+Date: Fri, 15 Dec 2023 04:12:43 +0000
+Message-ID: <274298.r1783094299@nixpkgs.nixlore.dev>
+In-Reply-To: <274298@nixpkgs.nixlore.dev>
+References: <274298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274358/commits/318a5c604c1bba8ee1cc7be86eac2b319c3ef0f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274298#pullrequestreview-1783094299
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/fvwm/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/window-managers/fvwm/3.nix b/pkgs/applications/window-managers/fvwm/3.nix
-index 611749c7e9b3..31d29af44d80 100644
---- a/pkgs/applications/window-managers/fvwm/3.nix
-+++ b/pkgs/applications/window-managers/fvwm/3.nix
-@@ -31,13 +31,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fvwm3";
--  version = "1.0.8";
-+  version = "1.0.9";
- 
-   src = fetchFromGitHub {
-     owner = "fvwmorg";
-     repo = "fvwm3";
-     rev = finalAttrs.version;
--    hash = "sha256-nIxFoKo2HTF2qCawxN0WySwfjaNqtfBg1BMo0P6ZY88=";
-+    hash = "sha256-SjAccEAQsrzfVCtesqULONmb9TLD5IF8uIwEX3UhrxU=";
-   };
- 
-   nativeBuildInputs = [
+Result of `nixpkgs-review pr 274298` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- sharedown
+- sitespeed-io
+
+  18 packages built:
+
+- chromium
+- chromium.sandbox
+- fast-cli
+- google-chrome
+- mermaid-cli
+- mermaid-filter
+- netflix
+- percollate
+- playwright-test
+- puppeteer-cli
+- python310Packages.pytest-playwright
+- python310Packages.pytest-playwright.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vhs
+- wayback
+
+---
+```
+$ git describe --abbrev=40
+24.05-pre-8364-g66dfb4f60f77de162c6fa785e5b1a0ca658d6a9b
+$ nix-build nixos/tests/chromium.nix -A ungoogled -A stable
+/nix/store/3bj4hkvbhmsliidr5sfix2b5k3rx9x91-vm-test-run-chromium-ungoogled
+/nix/store/vhlkgwxkcq5qsddrw2a9sz8cyzyhjyn1-vm-test-run-chromium-stable
+```
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>

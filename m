@@ -1,114 +1,50 @@
-From: "Willow" <willow.ch@protonmail.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] caper: init at 0.9
-Date: Fri, 15 Dec 2023 22:24:38 +0000
-Message-ID: <274558.patch.640ef7805e2a@nixpkgs.nixlore.dev>
-In-Reply-To: <274558@nixpkgs.nixlore.dev>
-References: <274558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terragrunt: 0.54.3 -> 0.54.5
+Date: Fri, 15 Dec 2023 22:28:38 +0000
+Message-ID: <274559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274558/commits/640ef7805e2a18bac4dce853860659a8120518c3
-X-GitHub-Login: allegedengineer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274559
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-caper: apply recommended changes
+## Description of changes
 
-Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
+https://github.com/gruntwork-io/terragrunt/releases/tag/v0.54.5
+https://github.com/gruntwork-io/terragrunt/compare/v0.54.3...v0.54.5
 
-caper: apply recommended changes
+## Things done
 
-caper: apply nixfmt
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-caper: apply nixfmt rfc style
 ---
- maintainers/maintainer-list.nix   |  4 +-
- pkgs/by-name/ca/caper/package.nix | 64 +++++++++++++++++++++++++++++++
- 2 files changed, 65 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/ca/caper/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fb9bcf8f0a3b..a3db4fff93a5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19724,9 +19724,7 @@
-     github = "spaghetus";
-     githubId = 28763739;
-     name = "Willow Carlson-Huber";
--    keys = [{
--      fingerprint = "FE21E0981CDFD50ADD086423C21A693BA4693A60";
--    }];
-+    keys = [ { fingerprint = "FE21E0981CDFD50ADD086423C21A693BA4693A60"; } ];
-   };
-   willswats = {
-     email = "williamstuwatson@gmail.com";
-diff --git a/pkgs/by-name/ca/caper/package.nix b/pkgs/by-name/ca/caper/package.nix
-new file mode 100644
-index 000000000000..f7dc73b829de
---- /dev/null
-+++ b/pkgs/by-name/ca/caper/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  stdenv,
-+  lib,
-+  ocaml,
-+  ocamlPackages,
-+  gnum4,
-+  fetchFromGitLab,
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "caper";
-+  version = "0.9";
-+
-+  src = fetchFromGitLab {
-+    owner = "niksu";
-+    repo = "caper";
-+    rev = "v${version}";
-+    hash = "sha256-TSryjz0NrGdkc+6vmfBqsuVpV3N9FvteTFsVqpUcm0w=";
-+  };
-+
-+  nativeBuildInputs = [
-+    ocaml
-+    ocamlPackages.ocamlbuild
-+    ocamlPackages.findlib
-+    ocamlPackages.menhir
-+    gnum4
-+  ];
-+
-+  buildInputs = [
-+    ocamlPackages.angstrom
-+  ];
-+
-+  strictDeps = true;
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    CAPER_WITH_ENGLISH=yes bash build.sh caper.native
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp caper.native $out/bin/caper
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Tool for understanding and processing pcap (packet capture) expressions";
-+    longDescription = ''
-+      Caper is a tool for understanding and processing "pcap expressions" (also known as *tcpdump filters*) which are used for network packet analysis.
-+      Caper can be used for:
-+      * Expanding out pcap expressions "in full" to understand their implicit features.
-+      * Reasoning about whether two expressions accept the same set of packets, or how their accepted packets differ.
-+      * Converting pcap expressions into BPF programs.
-+      * Converting between pcap expressions and English.
-+
-+      More info can be found in the Caper paper (https://www.nik.network/caper/pcap_semantics.pdf).
-+    '';
-+    homepage = "https://gitlab.com/niksu/caper";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ willow_ch ];
-+    mainProgram = "caper";
-+  };
-+}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274559
+base-commit: 271235e3891e6825fd7dbe94d45e229e41283b3a

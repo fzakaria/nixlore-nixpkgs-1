@@ -1,32 +1,19 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sigma-file-manager: init at 1.7.0
-Date: Fri, 15 Dec 2023 22:38:18 +0000
-Message-ID: <273954.rc1428556191@nixpkgs.nixlore.dev>
-In-Reply-To: <273954.patch.4b97f4964448@nixpkgs.nixlore.dev>
-References: <273954@nixpkgs.nixlore.dev> <273954.patch.4b97f4964448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juce: 7.0.7 -> 7.0.9
+Date: Fri, 15 Dec 2023 22:41:54 +0000
+Message-ID: <274037.c1858575288@nixpkgs.nixlore.dev>
+In-Reply-To: <274037@nixpkgs.nixlore.dev>
+References: <274037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273954#discussion_r1428556191
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274037#issuecomment-1858575288
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/sigma-file-manager/package.nix b/pkgs/by-name/si/sigma-file-manager/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  extraInstallCommands = ''
-> +
-> +      # Installs .desktop files
-> +      install -Dm444 ${appimageContents}/${pname}.desktop -t $out/share/applications
-> +      install -Dm444 ${appimageContents}/${pname}.png -t $out/share/pixmaps
-> +      substituteInPlace $out/share/applications/${pname}.desktop \
-> +        --replace 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}'
+Result of `nixpkgs-review pr 274037` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-      install -Dm444 ${appimageContents}/sigma-file-manager.desktop -t $out/share/applications
-      install -Dm444 ${appimageContents}/sigma-file-manager.png -t $out/share/pixmaps
-      substituteInPlace $out/share/applications/sigma-file-manager.desktop \
-        --replace 'Exec=AppRun --no-sandbox %U' 'Exec=sigma-file-manager'
-```
+  1 package built:
+
+- juce

@@ -1,29 +1,25 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] tests.nixpkgs-check-by-name: Implement gradual empty arg check migration
-Date: Thu, 14 Dec 2023 23:14:24 +0000
-Message-ID: <272395.rc1427396994@nixpkgs.nixlore.dev>
-In-Reply-To: <272395.rc1427002723@nixpkgs.nixlore.dev>
-References: <272395@nixpkgs.nixlore.dev> <272395.rc1427002723@nixpkgs.nixlore.dev>
+Date: Fri, 15 Dec 2023 00:05:06 +0000
+Message-ID: <272395.rc1427421656@nixpkgs.nixlore.dev>
+In-Reply-To: <272395.rc1426999305@nixpkgs.nixlore.dev>
+References: <272395@nixpkgs.nixlore.dev> <272395.rc1426999305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272395#discussion_r1427396994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272395#discussion_r1427421656
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
-> @@ -39,11 +39,10 @@ enum AttributeVariant {
-> [...]
->  /// See the `eval.nix` file for how this is achieved on the Nix side
->  pub fn check_values(
-> -    version: Version,
->      nixpkgs_path: &Path,
->      package_names: Vec<String>,
-> -    eval_accessible_paths: Vec<&Path>,
-> -) -> validation::Result<()> {
-> +    eval_accessible_paths: &Vec<&Path>,
+> diff --git a/pkgs/test/nixpkgs-check-by-name/README.md b/pkgs/test/nixpkgs-check-by-name/README.md
+> @@ -8,16 +8,10 @@ This is part of the implementation of [RFC 140](https://github.com/NixOS/rfcs/pu
+> 
+>  This API may be changed over time if the CI workflow making use of it is adjusted to deal with the change appropriately.
+> 
+> -- Command line: `nixpkgs-check-by-name <NIXPKGS>`
+> +- Command line: `nixpkgs-check-by-name [--base <BASE_NIXPKGS>] <NIXPKGS>`
+>  - Arguments:
+> +  - `<BASE_NIXPKGS>`: The path to the Nixpkgs to check against
 
-`impl` feels a bit overkill. This doesn't expose any public interface, so it should be fine for it to not be polymorphic to make it easier to read.
-
-The `&[&Path]` in this case sounds good to me!
+Good point! Also had to fix the behavior in that case (though it doesn't matter much): https://github.com/NixOS/nixpkgs/pull/272395/commits/53b43ce0e322eb4fc8daaad8a5a597155d42379a

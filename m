@@ -1,47 +1,61 @@
 From: "Stephen Andary" <stephen@jamminmusic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] remove version from all-packages.nix, to reference explicitly in etcher
-Date: Fri, 15 Dec 2023 14:44:53 +0000
-Message-ID: <274476.patch.98e8f36a37ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] undo formatting changes
+Date: Fri, 15 Dec 2023 14:44:54 +0000
+Message-ID: <274476.patch.3b7b9aa4f203@nixpkgs.nixlore.dev>
 In-Reply-To: <274476@nixpkgs.nixlore.dev>
 References: <274476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274476/commits/98e8f36a37ca2971d062a9a84fbc69ea7f2d30a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274476/commits/3b7b9aa4f203128cd45d8e2a7e7420cde6fe0faf
 X-GitHub-Login: andar1an
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/etcher/default.nix | 2 +-
- pkgs/top-level/all-packages.nix    | 4 +---
- 2 files changed, 2 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/etcher/default.nix | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/tools/misc/etcher/default.nix b/pkgs/tools/misc/etcher/default.nix
-index 623d8cc53b7b..1e0cb418e766 100644
+index 1e0cb418e766..e95d08163590 100644
 --- a/pkgs/tools/misc/etcher/default.nix
 +++ b/pkgs/tools/misc/etcher/default.nix
-@@ -12,7 +12,7 @@
+@@ -1,15 +1,15 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  bash,
+-  util-linux,
+-  autoPatchelfHook,
+-  dpkg,
+-  makeWrapper,
+-  udev,
+-  electron_25,
++{ lib
++, stdenv
++, fetchurl
++, bash
++, util-linux
++, autoPatchelfHook
++, dpkg
++, makeWrapper
++, udev
++, electron_25
  }:
++
  stdenv.mkDerivation rec {
    pname = "etcher";
--  version = "1.18.13";
-+  version = "1.18.13"; # 1.18.13 uses electron 25
- 
-   src = fetchurl {
-     url = "https://github.com/balena-io/etcher/releases/download/v${version}/balena-etcher_${version}_amd64.deb";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4c327af238bc..1effb1dc315c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8032,9 +8032,7 @@ with pkgs;
- 
-   esshader = callPackage ../tools/graphics/esshader { };
- 
--  etcher = callPackage ../tools/misc/etcher {
--    electron = electron_25;
--  };
-+  etcher = callPackage ../tools/misc/etcher { };
- 
-   ethercalc = callPackage ../servers/web-apps/ethercalc { };
- 
+   version = "1.18.13"; # 1.18.13 uses electron 25
+@@ -65,8 +65,8 @@ stdenv.mkDerivation rec {
+     homepage = "https://etcher.io/";
+     license = licenses.asl20;
+     mainProgram = pname;
+-    maintainers = with maintainers; [wegank];
+-    platforms = ["x86_64-linux"];
+-    sourceProvenance = with sourceTypes; [binaryNativeCode];
++    maintainers = with maintainers; [ wegank ];
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+   };
+ }

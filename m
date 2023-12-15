@@ -1,17 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11.dc_535: 535.129.03
-Date: Fri, 15 Dec 2023 07:21:12 +0000
-Message-ID: <273876.r1783254481@nixpkgs.nixlore.dev>
-In-Reply-To: <273876@nixpkgs.nixlore.dev>
-References: <273876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: Test for broken URLs in `manpage-urls.json`
+Date: Fri, 15 Dec 2023 07:41:48 +0000
+Message-ID: <273773.r1783276752@nixpkgs.nixlore.dev>
+In-Reply-To: <273773@nixpkgs.nixlore.dev>
+References: <273773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273876#pullrequestreview-1783254481
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273773#pullrequestreview-1783276752
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Kiskae <Kiskae@users.noreply.github.com>
+Reviewed-by: pennae <pennae@users.noreply.github.com>

@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] frr: 9.0.1 -> 9.0.2
-Date: Fri, 15 Dec 2023 00:51:53 +0000
-Message-ID: <274314.merged.1702601513@nixpkgs.nixlore.dev>
-In-Reply-To: <274314@nixpkgs.nixlore.dev>
-References: <274314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] tree-wide: cudaPackages attributes should not cause default eval to fail
+Date: Fri, 15 Dec 2023 00:52:25 +0000
+Message-ID: <274319.c1857098395@nixpkgs.nixlore.dev>
+In-Reply-To: <274319@nixpkgs.nixlore.dev>
+References: <274319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274314
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274319#issuecomment-1857098395
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 4283ccc704d198e82e621413da2811392ffa028e.
+My understanding is that `meta.platform` should list all of the platforms the package potentially could support, and that we prefer it to be static. It is also sufficient to set `badPlatforms` to affect `meta.unsupported`:
+
+```
+nix-repl> (runCommand "" { meta.badPlatforms = [builtins.currentSystem]; } "").meta.unsupported
+true
+```
+
+I don't think we need to specify `badPlatforms` for source-provisioned packages, given that their dependencies' `outPaths` do not throw (well, except for the broken/unsupported errors). I didn't validate this however

@@ -1,17 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kde/frameworks: 5.112 -> 5.113
-Date: Fri, 15 Dec 2023 19:29:28 +0000
-Message-ID: <274512.r1784801520@nixpkgs.nixlore.dev>
-In-Reply-To: <274512@nixpkgs.nixlore.dev>
-References: <274512@nixpkgs.nixlore.dev>
+Date: Fri, 15 Dec 2023 19:31:17 +0000
+Message-ID: <274512.rc1428399343@nixpkgs.nixlore.dev>
+In-Reply-To: <274512.rc1428397514@nixpkgs.nixlore.dev>
+References: <274512@nixpkgs.nixlore.dev> <274512.rc1428397514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274512#pullrequestreview-1784801520
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274512#discussion_r1428399343
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
+> @@ -120,7 +120,8 @@ let
+>        kwindowsystem = callPackage ./kwindowsystem {};
+>        modemmanager-qt = callPackage ./modemmanager-qt.nix {};
+>        networkmanager-qt = callPackage ./networkmanager-qt.nix {};
+> -      oxygen-icons5 = callPackage ./oxygen-icons5.nix {};
+> +      oxygen-icons = callPackage ./oxygen-icons.nix {};
+> +      oxygen-icons5 = oxygen-icons;
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+We don't really have a good way to do nested aliases, yes.

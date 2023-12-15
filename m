@@ -1,20 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "rdovgan" <rdovgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teeworlds: apply patch for CVE-2021-43518
-Date: Fri, 15 Dec 2023 11:09:48 +0000
-Message-ID: <274336.rc1427852911@nixpkgs.nixlore.dev>
-In-Reply-To: <274336.rc1427826147@nixpkgs.nixlore.dev>
-References: <274336@nixpkgs.nixlore.dev> <274336.rc1427826147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-resumable-media: 2.6.0 -> 2.7.0
+Date: Fri, 15 Dec 2023 11:10:11 +0000
+Message-ID: <274419.r1783613062@nixpkgs.nixlore.dev>
+In-Reply-To: <274419@nixpkgs.nixlore.dev>
+References: <274419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274336#discussion_r1427852911
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274419#pullrequestreview-1783613062
+X-GitHub-Login: rdovgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/teeworlds/default.nix b/pkgs/games/teeworlds/default.nix
-> @@ -1,4 +1,4 @@
-> -{ fetchFromGitHub, lib, stdenv, cmake, pkg-config, python3, alsa-lib
-> +{ fetchFromGitHub, fetchpatch, lib, stdenv, cmake, pkg-config, python3, alsa-lib
+Approved.
 
-I'm not against it but the vast majority of recent changes in nixpkgs still use `fetchpatch`, we do not need any of the features that comes with `fetchpatch2` (and it appears the initial motivation to introduce it were not resolved https://github.com/NixOS/nixpkgs/issues/32084) so I'm not really sure if it is really worth it at this point.
+Reviewed-by: rdovgan <rdovgan@users.noreply.github.com>

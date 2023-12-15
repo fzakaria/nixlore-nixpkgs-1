@@ -1,15 +1,19 @@
-From: "SystematicError" <SystematicError@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] vinegar: add segrevert patch for wine
-Date: Fri, 15 Dec 2023 06:33:51 +0000
-Message-ID: <273810.c1857352912@nixpkgs.nixlore.dev>
-In-Reply-To: <273810@nixpkgs.nixlore.dev>
-References: <273810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cilium-cli: 0.15.12 -> 0.15.17
+Date: Fri, 15 Dec 2023 07:09:15 +0000
+Message-ID: <274042.r1783238333@nixpkgs.nixlore.dev>
+In-Reply-To: <274042@nixpkgs.nixlore.dev>
+References: <274042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273810#issuecomment-1857352912
-X-GitHub-Login: SystematicError
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274042#pullrequestreview-1783238333
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also a small heads up, if anyone does want to run vinegar locally for the time being, `wine-ge` from the [nix-gaming flake](https://github.com/fufexan/nix-gaming) works well from personal testing, and don't forget to override the wine package in vinegar
+Approved.
+
+Diff LGTM, Thanks bot ;)
+
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>

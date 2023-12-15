@@ -1,15 +1,15 @@
-From: "obfusk" <obfusk@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jiten
-Date: Fri, 15 Dec 2023 20:01:02 +0000
-Message-ID: <271600.c1858421634@nixpkgs.nixlore.dev>
-In-Reply-To: <271600@nixpkgs.nixlore.dev>
-References: <271600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-sabnzbd-exporter: disable DynamicUser
+Date: Fri, 15 Dec 2023 21:31:12 +0000
+Message-ID: <271751.c1858513309@nixpkgs.nixlore.dev>
+In-Reply-To: <271751@nixpkgs.nixlore.dev>
+References: <271751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271600#issuecomment-1858421634
-X-GitHub-Login: obfusk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271751#issuecomment-1858513309
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR! I'm hoping to have the tests pass w/o the non-free submodule present by the next release (tracking in obfusk/jiten#161). I'll let you know when there's a new release and/or I can use help with the nix packaging then :)
+Superseded by https://github.com/NixOS/nixpkgs/pull/274543.

@@ -1,15 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-slack: use nodejs 18 to fix build
-Date: Fri, 15 Dec 2023 16:45:29 +0000
-Message-ID: <273924.merged.1702658729@nixpkgs.nixlore.dev>
-In-Reply-To: <273924@nixpkgs.nixlore.dev>
-References: <273924@nixpkgs.nixlore.dev>
+Subject: Re: rustfmt broken on macOS Darwin with Library not loaded: @rpath/librustc_driver-fd9e092a1dc273d5.dylib
+Date: Fri, 15 Dec 2023 16:46:57 +0000
+Message-ID: <273920.closed.1702658817@nixpkgs.nixlore.dev>
+In-Reply-To: <273920@nixpkgs.nixlore.dev>
+References: <273920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273924
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273920
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd6cf9cf1cb858d2aaadeb556c09a9f228139f0a.
+Closed.

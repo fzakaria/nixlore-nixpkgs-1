@@ -1,27 +1,29 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dependabot-cli: init at 1.39.0
-Date: Thu, 14 Dec 2023 21:32:21 +0000
-Message-ID: <266171.rc1427315681@nixpkgs.nixlore.dev>
-In-Reply-To: <266171.rc1427279357@nixpkgs.nixlore.dev>
-References: <266171@nixpkgs.nixlore.dev> <266171.rc1427279357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.anything: Add functionArgs
+Date: Fri, 15 Dec 2023 03:17:38 +0000
+Message-ID: <266105.rc1427507604@nixpkgs.nixlore.dev>
+In-Reply-To: <266105.patch.78d4dcf74826@nixpkgs.nixlore.dev>
+References: <266105@nixpkgs.nixlore.dev> <266105.patch.78d4dcf74826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266171#discussion_r1427315681
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266105#discussion_r1427507604
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/dependabot-cli/package.nix b/pkgs/by-name/de/dependabot-cli/package.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -250,12 +253,26 @@ rec {
 > [...]
-> +  passthru.tests.version = testers.testVersion {
-> +    package = dependabot-cli;
-> +    command = "dependabot --version";
-> +  };
-> +
-> +  meta = with lib; {
-> +    changelog = "https://github.com/dependabot/cli/releases/tag/v${version}";
-> +    description = "A tool for testing and debugging Dependabot update jobs";
+> -              }) defs);
+> +            lambda = loc: defs:
+> +              let
+> +                args = lib.attrsets.zipAttrsWith
+> +                  (name:
+> +                    # All params must have a default for the combination
+> +                    # to have one. AND on a list is `all id`.
+> +                    lib.all (b: b))
 
-Cool. Might add that later, although I'd have to look into whether I could create a separate interface for the Dependabot CLI and trust only that, to keep the attack surface minimal.
+```suggestion
+                    all (b: b))
+```

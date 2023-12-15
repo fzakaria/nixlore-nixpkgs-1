@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fission: 1.19.0 -> 1.20.0
-Date: Fri, 15 Dec 2023 00:16:16 +0000
-Message-ID: <274328.patch.3fd02dbe809e@nixpkgs.nixlore.dev>
-In-Reply-To: <274328@nixpkgs.nixlore.dev>
-References: <274328@nixpkgs.nixlore.dev>
+Subject: openlilypond-font-lilyjazz doesn't install supplementary fonts due to incorrect directory name
+Date: Fri, 15 Dec 2023 00:19:06 +0000
+Message-ID: <274329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274328/commits/3fd02dbe809e913e4b8e047b6c5dbed8db319255
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274329
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/fission/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+The installation script looks in `supplementary-fonts` subdirectory (https://github.com/NixOS/nixpkgs/blob/master/pkgs/misc/lilypond/fonts.nix#L20) but lilyjazz uses `supplementary-files` instead: https://github.com/OpenLilyPondFonts/lilyjazz/tree/master/supplementary-files. As a result the additional fonts are not installed. In addition, there are also stylesheets and examples which would be useful to have.
 
-diff --git a/pkgs/development/tools/fission/default.nix b/pkgs/development/tools/fission/default.nix
-index 7f515529fce4..7acd5007f722 100644
---- a/pkgs/development/tools/fission/default.nix
-+++ b/pkgs/development/tools/fission/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "fission";
--  version = "1.19.0";
-+  version = "1.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "fission";
-     repo = "fission";
-     rev = "v${version}";
--    hash = "sha256-Ui7HGiWjzbhEOLuxC3TkFqDwwi3YsLMuxhZsPrJzPN0=";
-+    hash = "sha256-6g0qJPH4NiA+8VhjvqamVfmb4LdofJ75GOMl/IFN5V4=";
-   };
- 
--  vendorHash = "sha256-XQd5jTZ37DhvQq7x1OyhIb1uoMv5Y7Ayv4CX33BCLBE=";
-+  vendorHash = "sha256-MzMLatTGEnCgTlj6WYBRLbi6D5eSbA4CvqIXVbcvLCM=";
- 
-   ldflags = [ "-s" "-w" "-X info.Version=${version}" ];
- 
+### Steps To Reproduce
+Install `lilypond-unstable-with-fonts`.
+
+### Expected behavior
+All fonts in lilyjazz directory are installed.
+
+### Notify maintainers
+@Stunkymonkey 
+@yurrriq 
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.133.1-microsoft-standard-WSL2, NixOS, 23.11 (Tapir), 23.11.20231205.a804fc8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/etc/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/274329

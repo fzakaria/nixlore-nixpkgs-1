@@ -1,19 +1,27 @@
-From: "walseb" <walseb@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox NixExtensions no longer works after upgrading to 23.11
-Date: Fri, 15 Dec 2023 20:03:17 +0000
-Message-ID: <273509.c1858424378@nixpkgs.nixlore.dev>
-In-Reply-To: <273509@nixpkgs.nixlore.dev>
-References: <273509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland-run: init at 0.0.2
+Date: Fri, 15 Dec 2023 20:07:45 +0000
+Message-ID: <273453.rc1428434542@nixpkgs.nixlore.dev>
+In-Reply-To: <273453.rc1427462087@nixpkgs.nixlore.dev>
+References: <273453@nixpkgs.nixlore.dev> <273453.rc1427462087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273509#issuecomment-1858424378
-X-GitHub-Login: walseb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273453#discussion_r1428434542
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! I'm having the same issue but with `firefox-unwrapped`.
+> diff --git a/pkgs/by-name/xw/xwayland-run/package.nix b/pkgs/by-name/xw/xwayland-run/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +, ninja
+> +, python3
+> +}:
+> +
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "xwayland-run";
+> +  version = "0.0.2";
+> +
 
-Where would I set `browser.requireSigning` and `browser.pipewireSupport` in my config? I tried feeding them as arguments to the wrapper as well as overriding them in `firefox-unwrapped`, but none of them worked.
-
-Thanks for any help!
+Oh, understood. Done.

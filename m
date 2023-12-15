@@ -1,15 +1,19 @@
-From: "andar1an" <andar1an@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] update etcher version - will update to electron v25
-Date: Fri, 15 Dec 2023 15:36:32 +0000
-Message-ID: <274476.c1858074002@nixpkgs.nixlore.dev>
-In-Reply-To: <274476@nixpkgs.nixlore.dev>
-References: <274476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 23.0.1 -> 23.0.3
+Date: Fri, 15 Dec 2023 15:38:03 +0000
+Message-ID: <274478.r1784400662@nixpkgs.nixlore.dev>
+In-Reply-To: <274478@nixpkgs.nixlore.dev>
+References: <274478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274476#issuecomment-1858074002
-X-GitHub-Login: andar1an
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274478#pullrequestreview-1784400662
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds, I will test package now with `sudo nixos-rebuild switch -I nixpkgs=/path/to/local/nixpkgs` and see what happens.
+Approved.
+
+Tested on my server.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

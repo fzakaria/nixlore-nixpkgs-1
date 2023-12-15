@@ -1,25 +1,148 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruff: 0.1.7 -> 0.1.8, ruff-lsp: 0.0.45 -> 0.0.47
-Date: Fri, 15 Dec 2023 16:35:14 +0000
-Message-ID: <274092.c1858157156@nixpkgs.nixlore.dev>
-In-Reply-To: <274092@nixpkgs.nixlore.dev>
-References: <274092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.21 -> 0.4.23
+Date: Fri, 15 Dec 2023 16:36:11 +0000
+Message-ID: <274184.c1858158366@nixpkgs.nixlore.dev>
+In-Reply-To: <274184@nixpkgs.nixlore.dev>
+References: <274184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274092#issuecomment-1858157156
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274184#issuecomment-1858158366
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is my understanding correct that the first nixpkgs-review had succeeded before the diffusers commit came in?
+Result of `nixpkgs-review pr 274184` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Both nixpkgs-review build all packages successful. 
+  24 packages marked as broken and skipped:
 
-> I.e. that there were no breakages after all and that it wasn't necessary to remove ruff from the check inputs?
+- python310Packages.aeppl
+- python310Packages.aeppl.dist
+- python310Packages.aesara
+- python310Packages.aesara.dist
+- python310Packages.bambi
+- python310Packages.bambi.dist
+- python310Packages.pymc
+- python310Packages.pymc.dist
+- python310Packages.pytensor
+- python310Packages.pytensor.dist
+- python310Packages.treeo
+- python310Packages.treeo.dist
+- python311Packages.aeppl
+- python311Packages.aeppl.dist
+- python311Packages.aesara
+- python311Packages.aesara.dist
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+- python311Packages.treeo
+- python311Packages.treeo.dist
 
-It reduces the amount of rebuilds triggered and by that potential breakages when bumping linters. It is nice that people want to keep high quality code but if we update e.g. black and a new rule breaks many things that is just plain annoying and unnecessary. Hence if the linters are not touching our code, the rule of thumb is to always remove them to keep maintenance required lower.
+  46 packages failed to build:
 
-> I'm also asking because I don't know why was ruff put there in the first place
+- python310Packages.arviz
+- python310Packages.arviz.dist
+- python310Packages.awkward
+- python310Packages.awkward.dist
+- python310Packages.blackjax
+- python310Packages.blackjax.dist
+- python310Packages.coffea
+- python310Packages.coffea.dist
+- python310Packages.correctionlib
+- python310Packages.correctionlib.dist
+- python310Packages.dask-awkward
+- python310Packages.dask-awkward.dist
+- python310Packages.equinox
+- python310Packages.equinox.dist
+- python310Packages.jaxopt
+- python310Packages.jaxopt.dist
+- python310Packages.mplhep
+- python310Packages.mplhep.dist
+- python310Packages.rlax
+- python310Packages.rlax.dist
+- python310Packages.uproot
+- python310Packages.uproot.dist
+- python310Packages.vector
+- python310Packages.vector.dist
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.awkward
+- python311Packages.awkward.dist
+- python311Packages.blackjax
+- python311Packages.blackjax.dist
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.correctionlib
+- python311Packages.correctionlib.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.jaxopt
+- python311Packages.jaxopt.dist
+- python311Packages.mplhep
+- python311Packages.mplhep.dist
+- python311Packages.rlax
+- python311Packages.rlax.dist
+- python311Packages.uproot
+- python311Packages.uproot.dist
+- python311Packages.vector
+- python311Packages.vector.dist
 
-It is listed in the projects requirements.txt as a dev input.
+  54 packages built:
+
+- python310Packages.augmax
+- python310Packages.augmax.dist
+- python310Packages.chex
+- python310Packages.chex.dist
+- python310Packages.distrax
+- python310Packages.distrax.dist
+- python310Packages.dm-haiku
+- python310Packages.dm-haiku.dist
+- python310Packages.dm-haiku.testsout
+- python310Packages.gymnasium
+- python310Packages.gymnasium.dist
+- python310Packages.jax
+- python310Packages.jax.dist
+- python310Packages.jaxlib (python310Packages.jaxlib-build ,python310Packages.jaxlibWithoutCuda)
+- python310Packages.jaxlib.dist (python310Packages.jaxlib-build.dist ,python310Packages.jaxlibWithoutCuda.dist)
+- python310Packages.jmp
+- python310Packages.jmp.dist
+- python310Packages.numpyro
+- python310Packages.numpyro.dist
+- python310Packages.objax
+- python310Packages.objax.dist
+- python310Packages.optax
+- python310Packages.optax.dist
+- python310Packages.optax.testsout
+- python310Packages.skrl
+- python310Packages.skrl.dist
+- python311Packages.augmax
+- python311Packages.augmax.dist
+- python311Packages.chex
+- python311Packages.chex.dist
+- python311Packages.distrax
+- python311Packages.distrax.dist
+- python311Packages.dm-haiku
+- python311Packages.dm-haiku.dist
+- python311Packages.dm-haiku.testsout
+- python311Packages.equinox
+- python311Packages.equinox.dist
+- python311Packages.gymnasium
+- python311Packages.gymnasium.dist
+- python311Packages.jax
+- python311Packages.jax.dist
+- python311Packages.jaxlib (python311Packages.jaxlib-build ,python311Packages.jaxlibWithoutCuda)
+- python311Packages.jaxlib.dist (python311Packages.jaxlib-build.dist ,python311Packages.jaxlibWithoutCuda.dist)
+- python311Packages.jmp
+- python311Packages.jmp.dist
+- python311Packages.numpyro
+- python311Packages.numpyro.dist
+- python311Packages.objax
+- python311Packages.objax.dist
+- python311Packages.optax
+- python311Packages.optax.dist
+- python311Packages.optax.testsout
+- python311Packages.skrl
+- python311Packages.skrl.dist

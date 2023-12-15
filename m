@@ -1,30 +1,37 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tests/containers-imperative: download more RAM
-Date: Fri, 15 Dec 2023 09:40:59 +0000
-Message-ID: <274409.patch.7e3d3351522e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/ldso: remove string context from linker soname
+Date: Fri, 15 Dec 2023 09:41:00 +0000
+Message-ID: <274409.patch.1950eec4aa7b@nixpkgs.nixlore.dev>
 In-Reply-To: <274409@nixpkgs.nixlore.dev>
 References: <274409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274409/commits/7e3d3351522e0510917e52dd3657d663bf5efe71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274409/commits/1950eec4aa7bbae7097b7da5b72a04268b9a596b
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Unbreaks installer tests that otherwise start depending on i686-glibc
 ---
- nixos/tests/containers-imperative.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/config/ldso.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/containers-imperative.nix b/nixos/tests/containers-imperative.nix
-index 18bec1db78e8..fff00e4f73a8 100644
---- a/nixos/tests/containers-imperative.nix
-+++ b/nixos/tests/containers-imperative.nix
-@@ -13,6 +13,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-       nix.settings.sandbox = false;
-       nix.settings.substituters = []; # don't try to access cache.nixos.org
+diff --git a/nixos/modules/config/ldso.nix b/nixos/modules/config/ldso.nix
+index e5ae13a21145..72ae3958d886 100644
+--- a/nixos/modules/config/ldso.nix
++++ b/nixos/modules/config/ldso.nix
+@@ -4,11 +4,11 @@ let
+   inherit (lib) last splitString mkOption types mdDoc optionals;
  
-+      virtualisation.memorySize = 2048;
-       virtualisation.writableStore = true;
-       # Make sure we always have all the required dependencies for creating a
-       # container available within the VM, because we don't have network access.
+   libDir = pkgs.stdenv.hostPlatform.libDir;
+-  ldsoBasename = last (splitString "/" pkgs.stdenv.cc.bintools.dynamicLinker);
++  ldsoBasename = builtins.unsafeDiscardStringContext (last (splitString "/" pkgs.stdenv.cc.bintools.dynamicLinker));
+ 
+   pkgs32 = pkgs.pkgsi686Linux;
+   libDir32 = pkgs32.stdenv.hostPlatform.libDir;
+-  ldsoBasename32 = last (splitString "/" pkgs32.stdenv.cc.bintools.dynamicLinker);
++  ldsoBasename32 = builtins.unsafeDiscardStringContext (last (splitString "/" pkgs32.stdenv.cc.bintools.dynamicLinker));
+ in {
+   options = {
+     environment.ldso = mkOption {

@@ -1,26 +1,33 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Fri, 15 Dec 2023 15:09:55 +0000
-Message-ID: <272380.r1784323056@nixpkgs.nixlore.dev>
+Date: Fri, 15 Dec 2023 15:24:46 +0000
+Message-ID: <272380.c1858057593@nixpkgs.nixlore.dev>
 In-Reply-To: <272380@nixpkgs.nixlore.dev>
 References: <272380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#pullrequestreview-1784323056
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#issuecomment-1858057593
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> To be sure, we'd have to find a way to check the lockfile (or notify reviewers) automatically.
 
-(Approval for the general approach and the change to the derivation I maintain - `jadx` - but I haven't reviewed in details the generic implementation.)
+@fgaz This would have to be part of GitHub CI - ofborg (for example) needs to run the `updateDeps` script and make sure the hash matches. I'll ask on Matrix.
 
-I'm sad that we're vendoring lockfiles and increasing the size of nixpkgs. On the other hand, from what I'm seeing in this PR and the documentation you've written, I trust that you've done enough research in the area to weigh the pros/cons, and it's hard to disagree with the massive simplification of the Nix derivations using Gradle with this PR.
+> I thought you can generate the metadata file if it's really needed. Looks like the only info in it is the snapshot version.
 
-Two things I'm noting - though I don't personally think they should be seen as blockers:
-- It would be nice to have a working example of a Gradle derivation with an `updateScript`. In fact: since the MITM deps update is basically common to all Gradle derivations, can we also have a default `updateScript` which works for most of them?
-- I would strongly prefer having the auto-generated file (`deps.json` ) contain some kind of comment which says it's auto-generated and documents the command to use to regenerate it. I understand JSON makes that annoying. I wonder how tied we are to JSON in this case. Right now, someone needs to go find the documentation in a completely separate place, which is suboptimal.
-  - EDIT: I see you mentioned something similar in https://github.com/NixOS/nixpkgs/pull/272380#issuecomment-1858014766 as I was writing this comment :)
+@linsui There are 9 snapshots in total in this PR. This adds a total of like 20kb. Compared to the total lockfile size, this is nothing. It's true that it can be generated, but I don't see much benefit in that, as it would have to be generated for every single dependency.
 
-Reviewed-by: delroth <delroth@users.noreply.github.com>
+> I'm sad that we're vendoring lockfiles and increasing the size of nixpkgs
+
+@delroth this is the general direction of nixpkgs - when the original build tool provides hashes, use it, when it doesn't, lock the dependencies by ourselves. I do think it's unfortunate that Gradle has such poor support for dependency locking, but it's just a product of the wider Java ecosystem.
+
+> can we also have a default updateScript which works for most of them?
+
+The update script has to essentially do the following - first, run `nix-update` (or any other updater), then if it changed anything, run `updateDeps`. It's better to allow using any updater in place of `nix-update`, what do you think would be a good interface for this? Off the top of my head, I can suggest `gradle.updateScript { inherit updateDeps; }` (with `updateDeps` falling back to a default value if it's not specified)
+
+> I understand JSON makes that annoying. I wonder how tied we are to JSON in this case
+
+We aren't tied to JSON at all, it's just relatively easy to make JSON decently compact. I will add this comment when I collect more feedback (and the wording needs to be decided beforehand, as it's not very easy to update deps.json in all ~20-30 commits).

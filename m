@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hpfr" <hpfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cf-terraforming: 0.16.1 -> 0.17.0
-Date: Fri, 15 Dec 2023 06:02:58 +0000
-Message-ID: <274375.patch.13c8dc5769f2@nixpkgs.nixlore.dev>
-In-Reply-To: <274375@nixpkgs.nixlore.dev>
-References: <274375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/guix: add Guix home support
+Date: Fri, 15 Dec 2023 06:05:12 +0000
+Message-ID: <274192.rc1427588645@nixpkgs.nixlore.dev>
+In-Reply-To: <274192.patch.b7ece537bb39@nixpkgs.nixlore.dev>
+References: <274192@nixpkgs.nixlore.dev> <274192.patch.b7ece537bb39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274375/commits/13c8dc5769f2f1979432a14ce9a74b7e4309ba8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274192#discussion_r1427588645
+X-GitHub-Login: hpfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/cf-terraforming/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/misc/guix/default.nix b/nixos/modules/services/misc/guix/default.nix
+> @@ -262,20 +270,31 @@ in
+>        # ephemeral setups where only certain part of the filesystem is
+>        # persistent (e.g., "Erase my darlings"-type of setup).
+>        system.userActivationScripts.guix-activate-user-profiles.text = let
+> +        guixProfile = profile: "${cfg.stateDir}/guix/profiles/per-user/\${USER}/${profile}";
+> +        linkProfile = profile: location: let
+> +          userProfile = guixProfile profile;
+> +        in ''
+> +          [ -d "${userProfile}" ] && [ -L "${location}" ] || ln -sf "${userProfile}" "${location}"
 
-diff --git a/pkgs/tools/misc/cf-terraforming/default.nix b/pkgs/tools/misc/cf-terraforming/default.nix
-index e6858863fc4e..d3c1490d528e 100644
---- a/pkgs/tools/misc/cf-terraforming/default.nix
-+++ b/pkgs/tools/misc/cf-terraforming/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "cf-terraforming";
--  version = "0.16.1";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "cf-terraforming";
-     rev = "v${version}";
--    sha256 = "sha256-C046oNN+tGvVIakCGJKKQBNHX+L1naaMDIk7tNGNjeQ=";
-+    sha256 = "sha256-XFL9BfTpZaIsNeJLT3wEPFBvyO/VxvFjpApjjxvaGKw=";
-   };
- 
--  vendorHash = "sha256-bfxF0qlEbZDczEuFhckqsG00/IzuM18ut/AQ9EMwdh0=";
-+  vendorHash = "sha256-j4J6VAXT+CdU4WkISBunJn6B25CDdaarhFnnLaC4cBE=";
-   ldflags = [ "-X github.com/cloudflare/cf-terraforming/internal/app/cf-terraforming/cmd.versionString=${version}" ];
- 
-   # The test suite insists on downloading a binary release of Terraform from
+```suggestion
+          [ -d "${userProfile}" ] && ln -sfn "${userProfile}" "${location}"
+```
+Testing that `${location}` is a symlink does ensure `ln` won’t fail, but it will silently allow a broken or changed symlink to keep existing. `-n` prevents `ln` from dereferencing `${location}` during creation and ensures that the symlink will always be correctly recreated during activation.

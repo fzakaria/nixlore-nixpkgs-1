@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fits-cloudctl: 0.12.6 -> 0.12.11
-Date: Fri, 15 Dec 2023 00:19:10 +0000
-Message-ID: <274330.patch.46212980d7e7@nixpkgs.nixlore.dev>
-In-Reply-To: <274330@nixpkgs.nixlore.dev>
-References: <274330@nixpkgs.nixlore.dev>
+Subject: FLATHUB/FLATPAK ISSUE: Chrome & Chromium unable to install APPS
+Date: Fri, 15 Dec 2023 00:20:52 +0000
+Message-ID: <274331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274330/commits/46212980d7e7ee695d3f9b02361ad8f5f9137392
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274331
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/fits-cloudctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I am using Gnome 45.2 on NixOS 23.11.
 
-diff --git a/pkgs/tools/admin/fits-cloudctl/default.nix b/pkgs/tools/admin/fits-cloudctl/default.nix
-index 0e4b61489173..ad661b97c68d 100644
---- a/pkgs/tools/admin/fits-cloudctl/default.nix
-+++ b/pkgs/tools/admin/fits-cloudctl/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "fits-cloudctl";
--  version = "0.12.6";
-+  version = "0.12.11";
- 
-   src = fetchFromGitHub {
-     owner = "fi-ts";
-     repo = "cloudctl";
-     rev = "v${version}";
--    sha256 = "sha256-WecKgLnfasqNp4G9e24EPjSeA9dqiEhl8KjVQ/KbmKk=";
-+    sha256 = "sha256-rp5iMp6Ah2JESpY8mdwez25D9GghoIMUqMNst72z2fM=";
-   };
- 
--  vendorHash = "sha256-f9KJyMu4WD96IPTWSuGfQDZvayEbZ+1KeQj/99Ck/I4=";
-+  vendorHash = "sha256-3RowPOLtEDxXFcb2KizuVP3O0uTwkuUQ8UB2AFPaVVE=";
- 
-   meta = with lib; {
-     description = "Command-line client for FI-TS Finance Cloud Native services";
+When installing Chrome & Chromium from **flathub**, I am unable to install websites as apps and getting them to integrate into the users menu. I get the following error:
+
+![Bildschirmfoto vom 2023-12-15 01-14-57](https://github.com/NixOS/nixpkgs/assets/4227548/75feb5b2-0d0e-43c8-afb2-950e50fd8737)
+
+
+However, **Microsoft Egde** (which is Chrome based) is able to install apps and integrate them to in the menu without any problems!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/274331

@@ -1,27 +1,48 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwayland-run: init at 0.0.2
-Date: Fri, 15 Dec 2023 20:07:45 +0000
-Message-ID: <273453.rc1428434542@nixpkgs.nixlore.dev>
-In-Reply-To: <273453.rc1427462087@nixpkgs.nixlore.dev>
-References: <273453@nixpkgs.nixlore.dev> <273453.rc1427462087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pre-commit: 3.3.3 -> 3.6.0
+Date: Fri, 15 Dec 2023 21:57:29 +0000
+Message-ID: <273255.c1858536585@nixpkgs.nixlore.dev>
+In-Reply-To: <273255@nixpkgs.nixlore.dev>
+References: <273255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273453#discussion_r1428434542
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273255#issuecomment-1858536585
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xw/xwayland-run/package.nix b/pkgs/by-name/xw/xwayland-run/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +, ninja
-> +, python3
-> +}:
-> +
-> +python3.pkgs.buildPythonApplication rec {
-> +  pname = "xwayland-run";
-> +  version = "0.0.2";
-> +
+Result of `nixpkgs-review pr 273255` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh, understood. Done.
+  30 packages built:
+
+- pre-commit
+- pre-commit.dist
+- python310Packages.fastai
+- python310Packages.fastai.dist
+- python310Packages.spacy
+- python310Packages.spacy-lookups-data
+- python310Packages.spacy-lookups-data.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.spacy.dist
+- python310Packages.textacy
+- python310Packages.textacy.dist
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python310Packages.weasel
+- python310Packages.weasel.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.spacy
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.weasel
+- python311Packages.weasel.dist

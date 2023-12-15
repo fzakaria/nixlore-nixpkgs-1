@@ -1,39 +1,30 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/24] pkgs/top-level/release-outpaths.nix: add attrNamesOnly option
-Date: Fri, 15 Dec 2023 13:40:01 +0000
-Message-ID: <274464.patch.f21ca8a2867a@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/24] pkgs/top-level/release-outpaths.nix: simplify invocation
+Date: Fri, 15 Dec 2023 13:40:02 +0000
+Message-ID: <274464.patch.903ee95e8c6e@nixpkgs.nixlore.dev>
 In-Reply-To: <274464@nixpkgs.nixlore.dev>
 References: <274464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274464/commits/f21ca8a2867ac232616ebe2441f2864fc96b2e2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274464/commits/903ee95e8c6e33fc8320b9a34627f8a433025431
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/release-outpaths.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/top-level/release-outpaths.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/release-outpaths.nix b/pkgs/top-level/release-outpaths.nix
-index 72af7ac764ab..5616c602a540 100644
+index 5616c602a540..dcf462a6b6a6 100644
 --- a/pkgs/top-level/release-outpaths.nix
 +++ b/pkgs/top-level/release-outpaths.nix
-@@ -6,12 +6,16 @@
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env nix-shell
+ # When using as a callable script, passing `--argstr path some/path` overrides $PWD.
+-#!nix-shell -p nix -i "nix-env -qaP --no-name --out-path --arg checkMeta true --argstr path $PWD -f"
++#!nix-shell -p nix -i "nix-env -qaP --no-name --out-path --arg checkMeta true -f pkgs/top-level/release-outpaths.nix"
+ 
+ # Vendored from:
  #   https://raw.githubusercontent.com/NixOS/ofborg/74f38efa7ef6f0e8e71ec3bfc675ae4fb57d7491/ofborg/src/outpaths.nix
- { checkMeta
- , path ? ./../..
-+
-+# used by pkgs/top-level/release-attrnames-superset.nix
-+, attrNamesOnly ? false
- }:
- let
-   lib = import (path + "/lib");
-   hydraJobs = import (path + "/pkgs/top-level/release.nix")
-     # Compromise: accuracy vs. resources needed for evaluation.
-     {
-+      inherit attrNamesOnly;
-       supportedSystems = [
-         "aarch64-linux"
-         "aarch64-darwin"

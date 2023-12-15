@@ -1,65 +1,15 @@
-From: "Fugi" <me@fugi.dev>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus-sabnzbd-exporter: use LoadCredential for apiKeyFile
-Date: Fri, 15 Dec 2023 21:30:22 +0000
-Message-ID: <274543.patch.6430b7a181dd@nixpkgs.nixlore.dev>
-In-Reply-To: <274543@nixpkgs.nixlore.dev>
-References: <274543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winbox: switch to wineWowPackages.stable
+Date: Fri, 15 Dec 2023 21:30:27 +0000
+Message-ID: <274516.merged.1702675827@nixpkgs.nixlore.dev>
+In-Reply-To: <274516@nixpkgs.nixlore.dev>
+References: <274516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274543/commits/6430b7a181ddbe4774da00b30df9cf35d37ada30
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274516
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../prometheus/exporters/sabnzbd.nix          | 22 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 6 deletions(-)
-
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/sabnzbd.nix b/nixos/modules/services/monitoring/prometheus/exporters/sabnzbd.nix
-index 411277494013..b9ab305f7c08 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/sabnzbd.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/sabnzbd.nix
-@@ -19,7 +19,11 @@ in
-           };
-           apiKeyFile = mkOption {
-             type = types.str;
--            description = "File containing the API key.";
-+            description = ''
-+              The path to a file containing the API key.
-+              The file is securely passed to the service by leveraging systemd credentials.
-+              No special permissions need to be set on this file.
-+            '';
-             example = "/run/secrets/sabnzbd_apikey";
-           };
-         };
-@@ -30,18 +34,24 @@ in
-   serviceOpts =
-     let
-       servers = lib.zipAttrs cfg.servers;
--      apiKeys = lib.concatStringsSep "," (builtins.map (file: "$(cat ${file})") servers.apiKeyFile);
-+      credentials = lib.imap0 (i: v: { name = "apikey-${toString i}"; path = v; }) servers.apiKeyFile;
-     in
-     {
-+      serviceConfig.LoadCredential = builtins.map ({ name, path }: "${name}:${path}") credentials;
-+
-       environment = {
-         METRICS_PORT = toString cfg.port;
-         METRICS_ADDR = cfg.listenAddress;
-         SABNZBD_BASEURLS = lib.concatStringsSep "," servers.baseUrl;
-       };
- 
--      script = ''
--        export SABNZBD_APIKEYS="${apiKeys}"
--        exec ${lib.getExe pkgs.prometheus-sabnzbd-exporter}
--      '';
-+      script =
-+        let
-+          apiKeys = lib.concatStringsSep "," (builtins.map (cred: "$(< $CREDENTIALS_DIRECTORY/${cred.name})") credentials);
-+        in
-+        ''
-+          export SABNZBD_APIKEYS="${apiKeys}"
-+          exec ${lib.getExe pkgs.prometheus-sabnzbd-exporter}
-+        '';
-     };
- }
+Merged into master as c03d04a1d3078aa75be0a32282fa6afabdfb28fd.

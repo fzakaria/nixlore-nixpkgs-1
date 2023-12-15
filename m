@@ -1,53 +1,34 @@
-From: "Samyak2" <Samyak2@users.noreply.github.com>
+From: "Samyak S Sarnayak" <samyak201@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rustfmt+clippy: use unwrapped rustc when adding rpath for darwin
-Date: Fri, 15 Dec 2023 15:15:35 +0000
-Message-ID: <274482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rustfmt: use unwrapped rustc when adding rpath for darwin
+Date: Fri, 15 Dec 2023 15:15:36 +0000
+Message-ID: <274482.patch.0d1be2d23006@nixpkgs.nixlore.dev>
+In-Reply-To: <274482@nixpkgs.nixlore.dev>
+References: <274482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274482/commits/0d1be2d23006592ec343959af89ac614cbb76f77
 X-GitHub-Login: Samyak2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #273920
-
-rustfmt and clippy were broken on MacOS since they could not find rustc libraries. The reason was that a rustc wrapper was added in 8b51cdd3bea18e806e3ed63add8e19292dfc84ec which meant rustc libs were not available in the `rustc` package anymore.
-
-The fix uses `rust.unwrapped` when adding rpaths so that they point to the correct libs.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fixes nixpkgs#273920
 ---
+ pkgs/development/compilers/rust/rustfmt.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274482
-base-commit: 7e4757f958e40b0b404d5f089c47df52f908648f
+diff --git a/pkgs/development/compilers/rust/rustfmt.nix b/pkgs/development/compilers/rust/rustfmt.nix
+index 40f6237dbe98..9cc8df5a9e90 100644
+--- a/pkgs/development/compilers/rust/rustfmt.nix
++++ b/pkgs/development/compilers/rust/rustfmt.nix
+@@ -22,8 +22,8 @@ rustPlatform.buildRustPackage rec {
+   # [0]: https://github.com/rust-lang/rust/blob/f77f4d55bdf9d8955d3292f709bd9830c2fdeca5/src/bootstrap/builder.rs#L1543
+   # [1]: https://github.com/rust-lang/rust/blob/f77f4d55bdf9d8955d3292f709bd9830c2fdeca5/compiler/rustc_codegen_ssa/src/back/linker.rs#L323-L331
+   preFixup = lib.optionalString stdenv.isDarwin ''
+-    install_name_tool -add_rpath "${rustc}/lib" "$out/bin/rustfmt"
+-    install_name_tool -add_rpath "${rustc}/lib" "$out/bin/git-rustfmt"
++    install_name_tool -add_rpath "${rustc.unwrapped}/lib" "$out/bin/rustfmt"
++    install_name_tool -add_rpath "${rustc.unwrapped}/lib" "$out/bin/git-rustfmt"
+   '';
+ 
+   # As of 1.0.0 and rustc 1.30 rustfmt requires a nightly compiler

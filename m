@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/check-meta: Use bespoke type checking
-Date: Fri, 15 Dec 2023 02:44:27 +0000
-Message-ID: <273935.c1857183179@nixpkgs.nixlore.dev>
-In-Reply-To: <273935@nixpkgs.nixlore.dev>
-References: <273935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11.dc_535: 535.129.03
+Date: Fri, 15 Dec 2023 02:53:30 +0000
+Message-ID: <273876.c1857188951@nixpkgs.nixlore.dev>
+In-Reply-To: <273876@nixpkgs.nixlore.dev>
+References: <273876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273935#issuecomment-1857183179
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273876#issuecomment-1857188951
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've generalized this into a reusable type system: https://github.com/adisbladis/korora.
+Can it be backported to 23.11?

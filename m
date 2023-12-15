@@ -1,22 +1,15 @@
-From: "ojeda" <ojeda@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] In-kernel Rust on Linux (Optional) (2nd Attempt)
-Date: Fri, 15 Dec 2023 14:02:43 +0000
-Message-ID: <272029.rc1428008865@nixpkgs.nixlore.dev>
-In-Reply-To: <272029.rc1426676052@nixpkgs.nixlore.dev>
-References: <272029@nixpkgs.nixlore.dev> <272029.rc1426676052@nixpkgs.nixlore.dev>
+Date: Fri, 15 Dec 2023 14:26:34 +0000
+Message-ID: <272029.c1857969916@nixpkgs.nixlore.dev>
+In-Reply-To: <272029@nixpkgs.nixlore.dev>
+References: <272029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272029#discussion_r1428008865
-X-GitHub-Login: ojeda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272029#issuecomment-1857969916
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-> @@ -182,6 +182,8 @@ in {
->        kernelPatches = [
->          kernelPatches.bridge_stp_helper
->          kernelPatches.request_key_helper
-> +        kernelPatches.rust-1-72-fix
-
-We want to eventually support a minimum version, but when that will actually happen is unknown -- discussions with upstream Rust are ongoing. There are some details at https://rust-for-linux.com/rust-version-policy and https://rust-for-linux.com/unstable-features (we also have a section about `alloc` there).
+I would like us to consider enabling this only from 6.7 onwards.  6.6 will be an LTS, and that means we'll keep it around for a long time, and we'd have to keep adding more and more Rust patches to it.  Whereas if we wait for one more kernel release, we get a whole year of not having to do that.  We already have 6.7 as linux_testing, so there's no need to actually delay this PR waiting for 6.7 to release.

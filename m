@@ -1,75 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "awarrenlove" <awarrenlove@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.google-cloud-asset: refactor
-Date: Fri, 15 Dec 2023 12:14:28 +0000
-Message-ID: <274453.patch.f44a638e223b@nixpkgs.nixlore.dev>
-In-Reply-To: <274453@nixpkgs.nixlore.dev>
-References: <274453@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_php83Extensions.swoole_5.0.3_=E2=86=92_5.1.1?=
+Date: Fri, 15 Dec 2023 12:14:54 +0000
+Message-ID: <274454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274453/commits/f44a638e223b2ffc7b445fcf062acddd409b4e33
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274454
+X-GitHub-Login: awarrenlove
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-asset/default.nix              | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+- Package name: php83Extensions.swoole
+- Latest released version: 5.1.1
 
-diff --git a/pkgs/development/python-modules/google-cloud-asset/default.nix b/pkgs/development/python-modules/google-cloud-asset/default.nix
-index e42d8e418fa3..ddc78dc7cc57 100644
---- a/pkgs/development/python-modules/google-cloud-asset/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-asset/default.nix
-@@ -1,25 +1,26 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, grpc-google-iam-v1
- , google-api-core
- , google-cloud-access-context-manager
- , google-cloud-org-policy
- , google-cloud-os-config
- , google-cloud-testutils
-+, grpc-google-iam-v1
- , libcst
--, protobuf
-+, mock
- , proto-plus
-+, protobuf
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
--, mock
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "google-cloud-asset";
-   version = "3.22.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -28,6 +29,10 @@ buildPythonPackage rec {
-     hash = "sha256-S+rJ80pkphkPlNFUn8e0bxpnkBILRS9Uvoa0vlfrK8M=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     grpc-google-iam-v1
-     google-api-core
-@@ -63,8 +68,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Python Client for Google Cloud Asset API";
--    homepage = "https://github.com/googleapis/python-asset";
--    changelog = "https://github.com/googleapis/python-asset/blob/v${version}/CHANGELOG.md";
-+    homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-asset";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-asset-v${version}/packages/google-cloud-asset/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ];
-   };
+- Current version on the unstable channel: 5.0.3
+- Current version on the stable/release channel: 5.0.3
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@aanderse
+@drupol
+@etu
+@Ma27
+@talyz
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/274454

@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hubble: 0.12.2 -> 0.12.3
-Date: Fri, 15 Dec 2023 19:51:45 +0000
-Message-ID: <274524.patch.13c72b69d0a4@nixpkgs.nixlore.dev>
-In-Reply-To: <274524@nixpkgs.nixlore.dev>
-References: <274524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pdoc: 14.1.0 -> 14.2.0
+Date: Fri, 15 Dec 2023 20:03:08 +0000
+Message-ID: <274521.c1858424204@nixpkgs.nixlore.dev>
+In-Reply-To: <274521@nixpkgs.nixlore.dev>
+References: <274521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274524/commits/13c72b69d0a46fdbbbb8bbc43ee0c86d37e87df7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274521#issuecomment-1858424204
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/hubble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 274521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/hubble/default.nix b/pkgs/applications/networking/cluster/hubble/default.nix
-index 54211aa5421a..7160da0f63e8 100644
---- a/pkgs/applications/networking/cluster/hubble/default.nix
-+++ b/pkgs/applications/networking/cluster/hubble/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "hubble";
--  version = "0.12.2";
-+  version = "0.12.3";
- 
-   src = fetchFromGitHub {
-     owner = "cilium";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-nnW0dLFPHex4fYJeBPFy8SP7Uc6cs5eN+dv0kIfCUYs=";
-+    sha256 = "sha256-GVfPrKPX/y/trtZjIftUW1bH5Z/O/oIUoIjjEET38Mk=";
-   };
- 
-   vendorHash = null;
+  16 packages built:
+
+- python310Packages.bx-py-utils
+- python310Packages.bx-py-utils.dist
+- python310Packages.jaraco-abode
+- python310Packages.jaraco-abode.dist
+- python310Packages.pdoc
+- python310Packages.pdoc-pyo3-sample-library
+- python310Packages.pdoc-pyo3-sample-library.dist
+- python310Packages.pdoc.dist
+- python311Packages.bx-py-utils
+- python311Packages.bx-py-utils.dist
+- python311Packages.jaraco-abode
+- python311Packages.jaraco-abode.dist
+- python311Packages.pdoc
+- python311Packages.pdoc-pyo3-sample-library
+- python311Packages.pdoc-pyo3-sample-library.dist
+- python311Packages.pdoc.dist

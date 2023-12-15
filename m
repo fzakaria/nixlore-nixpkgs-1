@@ -1,27 +1,31 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xwayland-run: init at 0.0.2
-Date: Fri, 15 Dec 2023 00:45:00 +0000
-Message-ID: <273453.c1857092645@nixpkgs.nixlore.dev>
-In-Reply-To: <273453@nixpkgs.nixlore.dev>
-References: <273453@nixpkgs.nixlore.dev>
+Date: Fri, 15 Dec 2023 01:34:03 +0000
+Message-ID: <273453.rc1427462087@nixpkgs.nixlore.dev>
+In-Reply-To: <273453.patch.15a643171de0@nixpkgs.nixlore.dev>
+References: <273453@nixpkgs.nixlore.dev> <273453.patch.15a643171de0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273453#issuecomment-1857092645
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273453#discussion_r1427462087
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems the entrypoints need wrapping to properly enter the python environment
->
-> ```
-> $ results/xwayland-run/bin/xwfb-run
-> Traceback (most recent call last):
->   File "/dev/shm/nixpkgs-review/pr-273453/results/xwayland-run/bin/xwfb-run", line 30, in <module>
->     from wlheadless.wlheadless_common import WlheadlessCommon
-> ModuleNotFoundError: No module named 'wlheadless'
-> ```
->
-> Consider `buildPythonApplication` with `pyproject=false` instead of `stdenv.mkDerivation`
+> diff --git a/pkgs/by-name/xw/xwayland-run/package.nix b/pkgs/by-name/xw/xwayland-run/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +, ninja
+> +, python3
+> +}:
+> +
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "xwayland-run";
+> +  version = "0.0.2";
+> +
 
-Sorry! Done.
+```suggestion
+
+  outputs = [ "out" "man" ];
+
+```

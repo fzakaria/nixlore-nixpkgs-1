@@ -1,26 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-logging: 3.8.0 -> 3.9.0
-Date: Fri, 15 Dec 2023 11:58:07 +0000
-Message-ID: <274443.c1857770663@nixpkgs.nixlore.dev>
-In-Reply-To: <274443@nixpkgs.nixlore.dev>
-References: <274443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-make: 0.9.0 -> 0.11.0
+Date: Fri, 15 Dec 2023 12:07:37 +0000
+Message-ID: <274362.c1857782348@nixpkgs.nixlore.dev>
+In-Reply-To: <274362@nixpkgs.nixlore.dev>
+References: <274362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274443#issuecomment-1857770663
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274362#issuecomment-1857782348
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274443` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> panic: Any { .. } when running :<
 
-  8 packages built:
+Just played around with it as well. Do older versions work fine with Makefiles that are now causing issues?
 
-- python310Packages.google-cloud-error-reporting
-- python310Packages.google-cloud-error-reporting.dist
-- python310Packages.google-cloud-logging
-- python310Packages.google-cloud-logging.dist
-- python311Packages.google-cloud-error-reporting
-- python311Packages.google-cloud-error-reporting.dist
-- python311Packages.google-cloud-logging
-- python311Packages.google-cloud-logging.dist
+Because I quickly realized that this doesn't work well with advanced makefiles.

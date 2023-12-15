@@ -1,30 +1,51 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nixpkgs-check-by-name` should have a test for multiple simultaneous failures
-Date: Fri, 15 Dec 2023 02:15:51 +0000
-Message-ID: <274345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkvtoolnix: use utf8cpp from nixpkgs
+Date: Fri, 15 Dec 2023 02:16:11 +0000
+Message-ID: <274346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274345
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274346
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nixpkgs-check-by-name` tool that checks the [`pkgs/by-name`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name) directory uses [various checks](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test/nixpkgs-check-by-name/README.md#validity-checks).
+## Description of changes
 
-A notable feature is that it can report multiple failures at once:
-```
-$ cd ~/src/nixpkgs
-$ mkdir -p pkgs/by-name/fo/bar
-$ $(nix-build -A tests.nixpkgs-check-by-name)/bin/nixpkgs-check-by-name .
-pkgs/by-name/fo/bar: Incorrect directory location, should be pkgs/by-name/ba/bar instead.
-pkgs/by-name/fo/bar: Missing required "package.nix" file.
-Validation failed, see above errors
-```
+We carry utf8cpp in nixpkgs so just use that.
 
-The tool currently only has tests for single errors. There should be a test to test multiple failures together, ideally as many of them as possible.
+Also build against qt6 as the next version of mkvtoolnix will drop qt5 support.
 
-See [here](https://github.com/NixOS/nixpkgs/tree/master/pkgs/test/nixpkgs-check-by-name#tests) for how tests can be declared.
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/274345
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274346
+base-commit: 43edc0969821403465e12b2a2712a4b45e53fde4

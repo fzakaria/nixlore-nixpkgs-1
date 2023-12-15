@@ -1,15 +1,15 @@
-From: "liclac" <liclac@users.noreply.github.com>
+From: "obfusk" <obfusk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmake: 20230909 -> 20231210
-Date: Fri, 15 Dec 2023 17:08:24 +0000
-Message-ID: <271621.c1858208707@nixpkgs.nixlore.dev>
-In-Reply-To: <271621@nixpkgs.nixlore.dev>
-References: <271621@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jiten
+Date: Fri, 15 Dec 2023 20:01:02 +0000
+Message-ID: <271600.c1858421634@nixpkgs.nixlore.dev>
+In-Reply-To: <271600@nixpkgs.nixlore.dev>
+References: <271600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271621#issuecomment-1858208707
-X-GitHub-Login: liclac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271600#issuecomment-1858421634
+X-GitHub-Login: obfusk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#274500
+Thanks for the PR! I'm hoping to have the tests pass w/o the non-free submodule present by the next release (tracking in obfusk/jiten#161). I'll let you know when there's a new release and/or I can use help with the nix packaging then :)

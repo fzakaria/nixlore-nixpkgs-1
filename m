@@ -1,23 +1,23 @@
 From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Fri, 15 Dec 2023 15:35:53 +0000
-Message-ID: <272380.c1858073168@nixpkgs.nixlore.dev>
-In-Reply-To: <272380@nixpkgs.nixlore.dev>
-References: <272380@nixpkgs.nixlore.dev>
+Date: Fri, 15 Dec 2023 15:39:50 +0000
+Message-ID: <272380.rc1428117719@nixpkgs.nixlore.dev>
+In-Reply-To: <272380.patch.83d8edbedeb4@nixpkgs.nixlore.dev>
+References: <272380@nixpkgs.nixlore.dev> <272380.patch.83d8edbedeb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#issuecomment-1858073168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1428117719
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are 9 snapshots in total in this PR. This adds a total of like 20kb. Compared to the total lockfile size, this is nothing. It's true that it can be generated, but I don't see much benefit in that, as it would have to be generated for every single dependency.
+> diff --git a/pkgs/applications/networking/instant-messengers/signald/default.nix b/pkgs/applications/networking/instant-messengers/signald/default.nix
+> @@ -138,6 +84,6 @@ in stdenv.mkDerivation {
+>      ];
+>      license = licenses.gpl3Plus;
+>      maintainers = with maintainers; [ expipiplus1 ma27 ];
+> -    platforms = [ "x86_64-linux" "aarch64-linux" ];
+> +    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
 
-Yep, but I see no reason to vendor it.
-
-I saw lots of waiting for lock message when downloading the deps. Can they be avoided?
-
-Does the mitm-cache fetcher works with (mitm-)proxy? It seems that's not considered.
-
-mitm-cache print the certificate information which seems not needed.
+This change seems unrelated.

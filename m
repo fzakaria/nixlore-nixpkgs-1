@@ -1,59 +1,91 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qgis: fix sip and pyqt5-sip compatibility
-Date: Fri, 15 Dec 2023 09:35:57 +0000
-Message-ID: <274408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qgis: fix sip and pyqt5-sip compatibility
+Date: Fri, 15 Dec 2023 09:35:58 +0000
+Message-ID: <274408.patch.86a1ba7ba1c5@nixpkgs.nixlore.dev>
+In-Reply-To: <274408@nixpkgs.nixlore.dev>
+References: <274408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274408/commits/86a1ba7ba1c5bb2c4c3efcf02debfc00424cb652
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is stable branch fix for `sip` and `pyqt5_sip` compatibility issue discovered
-in https://github.com/NixOS/nixpkgs/issues/273561 .
-
-I decided to backport newer version of `pyqt5_sip` to avoid regression in other
-packages. This fix should be removed in NixOS 24.05.
-
-In master branch, this issue was resolved in https://github.com/NixOS/nixpkgs/pull/273914 .
-
-Closes #273561.
-
-Cc @dvdkon
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/gis/qgis/pyqt5-sip.nix     | 31 ++++++++++++++++++++
+ pkgs/applications/gis/qgis/unwrapped-ltr.nix |  4 ++-
+ pkgs/applications/gis/qgis/unwrapped.nix     |  3 ++
+ 3 files changed, 37 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/gis/qgis/pyqt5-sip.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274408
-base-commit: 9de4582e66797e748798e5c61ce968e3b6519945
+diff --git a/pkgs/applications/gis/qgis/pyqt5-sip.nix b/pkgs/applications/gis/qgis/pyqt5-sip.nix
+new file mode 100644
+index 000000000000..899ef4954445
+--- /dev/null
++++ b/pkgs/applications/gis/qgis/pyqt5-sip.nix
+@@ -0,0 +1,31 @@
++# FIX sip and pyqt5_sip compatibility. See: https://github.com/NixOS/nixpkgs/issues/273561
++# Remove this fix in NixOS 24.05.
++
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "pyqt5-sip";
++  version = "12.12.1";
++
++  src = fetchPypi {
++    pname = "PyQt5_sip";
++    inherit version;
++    hash = "sha256-j9xuAUir0S2Xeh04KOe3mq6VjoPGy1ra5hSRbYiKaxA=";
++  };
++
++  # There is no test code and the check phase fails with:
++  # > error: could not create 'PyQt5/sip.cpython-38-x86_64-linux-gnu.so': No such file or directory
++  doCheck = false;
++  pythonImportsCheck = ["PyQt5.sip"];
++
++  meta = with lib; {
++    description = "Python bindings for Qt5";
++    homepage    = "https://www.riverbankcomputing.com/software/sip/";
++    license     = licenses.gpl3Only;
++    platforms   = platforms.mesaPlatforms;
++    maintainers = with maintainers; [ sander ];
++  };
++}
+diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+index ba587bb76365..a7341be2bffd 100644
+--- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
++++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+@@ -46,11 +46,13 @@
+ }:
+ 
+ let
+-
+   py = python3.override {
+     packageOverrides = self: super: {
+       pyqt5 = super.pyqt5.override {
+         withLocation = true;
++        # FIX sip and pyqt5_sip compatibility. See: https://github.com/NixOS/nixpkgs/issues/273561
++        # Remove this fix in NixOS 24.05.
++        pyqt5_sip = python3.pkgs.callPackage ./pyqt5-sip.nix { };
+       };
+     };
+   };
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index 8bc888bca918..33b0aa7e20a8 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -52,6 +52,9 @@ let
+     packageOverrides = self: super: {
+       pyqt5 = super.pyqt5.override {
+         withLocation = true;
++        # FIX sip and pyqt5_sip compatibility. See: https://github.com/NixOS/nixpkgs/issues/273561
++        # Remove this fix in NixOS 24.05.
++        pyqt5_sip = python3.pkgs.callPackage ./pyqt5-sip.nix { };
+       };
+     };
+   };

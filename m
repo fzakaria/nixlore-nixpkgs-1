@@ -1,24 +1,45 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: FireDBG
-Date: Fri, 15 Dec 2023 08:43:54 +0000
-Message-ID: <274401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] openbb-terminal: init at 3.2.4
+Date: Fri, 15 Dec 2023 08:52:02 +0000
+Message-ID: <274139.c1857506037@nixpkgs.nixlore.dev>
+In-Reply-To: <274139@nixpkgs.nixlore.dev>
+References: <274139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274401
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274139#issuecomment-1857506037
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Time Travel Visual Debugger for Rust.
-
-**Metadata**
-
-* homepage URL: https://github.com/SeaQL/FireDBG.for.Rust
-* source URL: https://github.com/SeaQL/FireDBG.for.Rust
-* license: mit
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/274401
+Hey, cool that you're working on this. I am getting an error when running it though:
+```
+This package has been depreciated and greatly upgraded in the Finance Toolkit package. This package can be installed with: pip install financetoolkit -U                                                                                                                                                                       
+For more information (including usage and examples) see: https://github.com/JerBouma/FinanceToolkit                                                                                                                                                                                                                            
+                                                                                                                                                                                                                                                                                                                               
+Welcome to OpenBB Terminal v3.2.4                                                                                                                                                                                                                                                                                              
+Traceback (most recent call last):                                                                                                                                                                                                                                                                                             
+  File "/nix/store/nvdzhsmjlff50w7zkrn5p0qb8aw1lc4r-python3.11-openbb-terminal-3.2.4/bin/.openbb-wrapped", line 9, in <module>                                                                                                                                                                                                 
+    sys.exit(main())                                                                                                                                                                                                                                                                                                           
+             ^^^^^^                                                                                                                                                                                                                                                                                                            
+  File "/nix/store/nvdzhsmjlff50w7zkrn5p0qb8aw1lc4r-python3.11-openbb-terminal-3.2.4/lib/python3.11/site-packages/terminal.py", line 39, in main                                                                                                                                                                               
+    session_controller.main(prompt=prompt_login, dev=dev)                                                                                                                                                                                                                                                                      
+  File "/nix/store/nvdzhsmjlff50w7zkrn5p0qb8aw1lc4r-python3.11-openbb-terminal-3.2.4/lib/python3.11/site-packages/openbb_terminal/core/session/session_controller.py", line 190, in main                                                                                                                                       
+    launch_terminal(queue=queue)                                                                                                                                                                                                                                                                                               
+  File "/nix/store/nvdzhsmjlff50w7zkrn5p0qb8aw1lc4r-python3.11-openbb-terminal-3.2.4/lib/python3.11/site-packages/openbb_terminal/core/session/session_controller.py", line 152, in launch_terminal                                                                                                                            
+    terminal_controller.parse_args_and_run()                                                                                                                                                                                                                                                                                   
+  File "/nix/store/nvdzhsmjlff50w7zkrn5p0qb8aw1lc4r-python3.11-openbb-terminal-3.2.4/lib/python3.11/site-packages/openbb_terminal/terminal_controller.py", line 1248, in parse_args_and_run                                                                                                                                    
+    main(                                                                                                                                                                                                                                                                                                                      
+  File "/nix/store/nvdzhsmjlff50w7zkrn5p0qb8aw1lc4r-python3.11-openbb-terminal-3.2.4/lib/python3.11/site-packages/openbb_terminal/terminal_controller.py", line 1154, in main                                                                                                                                                  
+    terminal()                                                                                                                                                                                                                                                                                                                 
+  File "/nix/store/nvdzhsmjlff50w7zkrn5p0qb8aw1lc4r-python3.11-openbb-terminal-3.2.4/lib/python3.11/site-packages/openbb_terminal/terminal_controller.py", line 833, in terminal                                                                                                                                               
+    if first_time_user():                                                                                                                                                                                                                                                                                                      
+       ^^^^^^^^^^^^^^^^^                                                                                                                                                                                                                                                                                                       
+  File "/nix/store/nvdzhsmjlff50w7zkrn5p0qb8aw1lc4r-python3.11-openbb-terminal-3.2.4/lib/python3.11/site-packages/openbb_terminal/terminal_helper.py", line 440, in first_time_user                                                                                                                                            
+    if SETTINGS_ENV_FILE.stat().st_size == 0:                                                                                                                                                                                                                                                                                  
+       ^^^^^^^^^^^^^^^^^^^^^^^^                                                                                                                                                                                                                                                                                                
+  File "/nix/store/5k91mg4qjylxbfvrv748smfh51ppjq0g-python3-3.11.6/lib/python3.11/pathlib.py", line 1013, in stat                                                                                                                                                                                                              
+    return os.stat(self, follow_symlinks=follow_symlinks)                                                                                                                                                                                                                                                                      
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                                                                                                                                                                                                                                      
+FileNotFoundError: [Errno 2] No such file or directory: '$HOME/.openbb_terminal/.env' 
+```

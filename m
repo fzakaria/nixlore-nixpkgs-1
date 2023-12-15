@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustfmt broken on macOS Darwin with Library not loaded: @rpath/librustc_driver-fd9e092a1dc273d5.dylib
-Date: Fri, 15 Dec 2023 16:46:57 +0000
-Message-ID: <273920.closed.1702658817@nixpkgs.nixlore.dev>
-In-Reply-To: <273920@nixpkgs.nixlore.dev>
-References: <273920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dendrite: 0.13.4 -> 0.13.5
+Date: Fri, 15 Dec 2023 16:49:37 +0000
+Message-ID: <273787.r1784518635@nixpkgs.nixlore.dev>
+In-Reply-To: <273787@nixpkgs.nixlore.dev>
+References: <273787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273920
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273787#pullrequestreview-1784518635
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

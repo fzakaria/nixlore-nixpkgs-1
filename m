@@ -1,23 +1,23 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Fri, 15 Dec 2023 15:39:50 +0000
-Message-ID: <272380.rc1428117719@nixpkgs.nixlore.dev>
-In-Reply-To: <272380.patch.83d8edbedeb4@nixpkgs.nixlore.dev>
-References: <272380@nixpkgs.nixlore.dev> <272380.patch.83d8edbedeb4@nixpkgs.nixlore.dev>
+Date: Fri, 15 Dec 2023 15:40:08 +0000
+Message-ID: <272380.c1858079149@nixpkgs.nixlore.dev>
+In-Reply-To: <272380@nixpkgs.nixlore.dev>
+References: <272380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1428117719
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#issuecomment-1858079149
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/signald/default.nix b/pkgs/applications/networking/instant-messengers/signald/default.nix
-> @@ -138,6 +84,6 @@ in stdenv.mkDerivation {
->      ];
->      license = licenses.gpl3Plus;
->      maintainers = with maintainers; [ expipiplus1 ma27 ];
-> -    platforms = [ "x86_64-linux" "aarch64-linux" ];
-> +    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+> Yep, but I see no reason to vendor it.
 
-This change seems unrelated.
+@linsui The reason is so the file doesn't have to be generated. Generating it is much harder than just saving it. In this case, not saving it reduces *a lot* of convenience, as either maven-metadata would have to be generated in Nix for *each* dependency, or the snapshot/latest.integration pins would have to be brought back to derivations' code, which is bad.
+
+> I saw lots of waiting for lock message when downloading the deps. Can they be avoided?
+>
+> Does the mitm-cache fetcher works with (mitm-)proxy? It seems that's not considered.
+
+The deps fetcher simply uses `fetchurl` (for downloading files) and `writeFile` (for maven-metadata) and merges it using `runCommand`. It doesn't use mitm-cache in any way. mitm-cache is only used for generating deps.json, and for feeding the *fetched* deps to Gradle.

@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jaxlib: use vendored grpc for XLA to fix build
-Date: Fri, 15 Dec 2023 15:05:04 +0000
-Message-ID: <274333.c1858026757@nixpkgs.nixlore.dev>
-In-Reply-To: <274333@nixpkgs.nixlore.dev>
-References: <274333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faas-cli: 0.16.18 -> 0.16.21
+Date: Fri, 15 Dec 2023 15:05:16 +0000
+Message-ID: <274289.merged.1702652716@nixpkgs.nixlore.dev>
+In-Reply-To: <274289@nixpkgs.nixlore.dev>
+References: <274289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274333#issuecomment-1858026757
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274289
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the contribution @veprbl!
+Merged into master as 022cfc68845e1d875bcf5082b437fd59751c9c3e.

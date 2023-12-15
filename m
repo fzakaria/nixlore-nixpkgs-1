@@ -1,49 +1,142 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] root: 6.28.10 -> 6.30.02
-Date: Fri, 15 Dec 2023 02:25:03 +0000
-Message-ID: <274348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] root: 6.28.10 -> 6.30.02
+Date: Fri, 15 Dec 2023 02:25:04 +0000
+Message-ID: <274348.patch.c19a2dab01bd@nixpkgs.nixlore.dev>
+In-Reply-To: <274348@nixpkgs.nixlore.dev>
+References: <274348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274348/commits/c19a2dab01bddca38dcd1a4a786f2bbdc246dd2e
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @ShamrockLee
-
 ---
+ .../applications/science/misc/root/default.nix | 18 +++++++++++++-----
+ .../science/misc/root/sw_vers.patch            | 13 ++++++-------
+ 2 files changed, 19 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274348
-base-commit: bc799672810c25dd41ca69531d455ed856815c72
+diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+index 24844eb621ec..373f7bc8b001 100644
+--- a/pkgs/applications/science/misc/root/default.nix
++++ b/pkgs/applications/science/misc/root/default.nix
+@@ -58,7 +58,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "root";
+-  version = "6.28.10";
++  version = "6.30.02";
+ 
+   passthru = {
+     tests = import ./tests { inherit callPackage; };
+@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://root.cern.ch/download/root_v${version}.source.tar.gz";
+-    hash = "sha256-adb962B+ayC9AsdX+mIXAkwLYTLB6bHf9Nhdmiu35R4=";
++    hash = "sha256-eWWkVtGtHuDV/kdpv1qP7Cka9oTtk9sPMICpw2JDUYM=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper cmake pkg-config git ];
+@@ -110,6 +110,13 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./sw_vers.patch
++
++    # Fix for builtin_llvm=OFF
++    # https://github.com/root-project/root/pull/14238
++    (fetchpatch {
++      url = "https://github.com/root-project/root/commit/1477d3adebf27a19f3a8b85f21c27a0a5649c7ff.diff";
++      hash = "sha256-g+FqXBTWXA7t7F/rMarnmOK2014oCNnNJbHhjH+Tvjw=";
++    })
+   ];
+ 
+   preConfigure = ''
+@@ -117,7 +124,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace cmake/modules/SearchInstalledSoftware.cmake \
+       --replace 'set(lcgpackages ' '#set(lcgpackages '
+ 
+-    substituteInPlace interpreter/llvm/src/tools/clang/tools/driver/CMakeLists.txt \
++    substituteInPlace interpreter/llvm-project/clang/tools/driver/CMakeLists.txt \
+       --replace 'add_clang_symlink(''${link} clang)' ""
+ 
+     # Don't require textutil on macOS
+@@ -132,8 +139,8 @@ stdenv.mkDerivation rec {
+     substituteInPlace rootx/src/rootx.cxx --replace "gNoLogo = false" "gNoLogo = true"
+   '' + lib.optionalString stdenv.isDarwin ''
+     # Eliminate impure reference to /System/Library/PrivateFrameworks
+-    substituteInPlace core/CMakeLists.txt \
+-      --replace "-F/System/Library/PrivateFrameworks" ""
++    substituteInPlace core/macosx/CMakeLists.txt \
++      --replace "-F/System/Library/PrivateFrameworks " ""
+   '' + lib.optionalString (stdenv.isDarwin && lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11") ''
+     MACOSX_DEPLOYMENT_TARGET=10.16
+   '';
+@@ -180,6 +187,7 @@ stdenv.mkDerivation rec {
+     "-Dsqlite=OFF"
+     "-Dssl=ON"
+     "-Dtmva=ON"
++    "-Dtmva-pymva=OFF"
+     "-Dvdt=OFF"
+     "-Dwebgui=OFF"
+     "-Dxml=ON"
+diff --git a/pkgs/applications/science/misc/root/sw_vers.patch b/pkgs/applications/science/misc/root/sw_vers.patch
+index 836bbb5b17a4..54ad1091392e 100644
+--- a/pkgs/applications/science/misc/root/sw_vers.patch
++++ b/pkgs/applications/science/misc/root/sw_vers.patch
+@@ -1,8 +1,8 @@
+ diff a/cmake/modules/SetUpMacOS.cmake b/cmake/modules/SetUpMacOS.cmake
+ --- a/cmake/modules/SetUpMacOS.cmake
+ +++ b/cmake/modules/SetUpMacOS.cmake
+-@@ -28,17 +28,10 @@ if(CMAKE_VERSION VERSION_LESS 3.14.4)
+- endif()
++@@ -8,17 +8,10 @@
++ set(ROOT_PLATFORM macosx)
+  
+  if (CMAKE_SYSTEM_NAME MATCHES Darwin)
+ -  EXECUTE_PROCESS(COMMAND sw_vers "-productVersion"
+@@ -19,7 +19,7 @@ diff a/cmake/modules/SetUpMacOS.cmake b/cmake/modules/SetUpMacOS.cmake
+      #TODO: check haveconfig and rpath -> set rpath true
+      #TODO: check Thread, define link command
+      #TODO: more stuff check configure script
+-@@ -57,22 +50,7 @@ if (CMAKE_SYSTEM_NAME MATCHES Darwin)
++@@ -37,22 +30,7 @@
+         SET(CMAKE_SHARED_LIBRARY_CREATE_CXX_FLAGS "${CMAKE_SHARED_LIBRARY_CREATE_CXX_FLAGS} -m64")
+         SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -m64")
+         SET(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -m64")
+@@ -42,7 +42,7 @@ diff a/cmake/modules/SetUpMacOS.cmake b/cmake/modules/SetUpMacOS.cmake
+  
+    if (CMAKE_COMPILER_IS_GNUCXX)
+       SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pipe -W -Wshadow -Wall -Woverloaded-virtual -fsigned-char -fno-common")
+-@@ -130,7 +108,6 @@ if (CMAKE_SYSTEM_NAME MATCHES Darwin)
++@@ -96,7 +74,6 @@
+    endif()
+  
+    #---Set Linker flags----------------------------------------------------------------------
+@@ -53,7 +53,7 @@ diff a/cmake/modules/SetUpMacOS.cmake b/cmake/modules/SetUpMacOS.cmake
+ diff a/config/root-config.in b/config/root-config.in
+ --- a/config/root-config.in
+ +++ b/config/root-config.in
+-@@ -312,12 +312,6 @@ macosxicc)
++@@ -307,12 +307,6 @@
+     ;;
+  macosx64|macosxarm64)
+     # MacOS X with gcc (GNU cc v4.x) in 64 bit mode
+@@ -66,7 +66,7 @@ diff a/config/root-config.in b/config/root-config.in
+     auxcflags="${cxxversionflag} -m64"
+     auxldflags="-m64"
+     auxlibs="-lm -ldl"
+-@@ -378,18 +372,11 @@ freebsd* | openbsd* | linux*)
++@@ -387,17 +381,11 @@
+     done
+     ;;
+  macosx*)
+@@ -74,7 +74,6 @@ diff a/config/root-config.in b/config/root-config.in
+        auxcflags="-pthread $auxcflags"
+        auxlibs="-lpthread $auxlibs"
+ -   else
+--      auxcflags="-D_REENTRANT $auxcflags"
+ -      auxlibs="-lpthread $auxlibs"
+ -   fi
+     for f in $features ; do

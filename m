@@ -1,17 +1,18 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.urwidgets: init at v0.1.1
-Date: Fri, 15 Dec 2023 18:01:39 +0000
-Message-ID: <273552.r1784673163@nixpkgs.nixlore.dev>
-In-Reply-To: <273552@nixpkgs.nixlore.dev>
-References: <273552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatext: 1.202.1 -> 1.223.6.0
+Date: Fri, 15 Dec 2023 18:46:52 +0000
+Message-ID: <273518.c1858339650@nixpkgs.nixlore.dev>
+In-Reply-To: <273518@nixpkgs.nixlore.dev>
+References: <273518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273552#pullrequestreview-1784673163
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273518#issuecomment-1858339650
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zeuner <zeuner@users.noreply.github.com>
+```
+       > /build/source/ATSynEdit/atsynedit/atsynedit_adapter_gtk2ime.pas(129,5) Error: (5000) Identifier not found "IM_Context_Set_Cursor_Pos"
+       > /build/source/ATSynEdit/atsynedit/atsynedit_adapter_gtk2ime.pas(167,9) Error: (5000) Identifier not found "IM_Context_Set_Cursor_Pos"
+```

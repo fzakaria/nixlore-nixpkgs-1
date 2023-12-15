@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: 2023-06-26 -> 2023-11-29
-Date: Thu, 14 Dec 2023 22:42:23 +0000
-Message-ID: <270933.merged.1702593743@nixpkgs.nixlore.dev>
-In-Reply-To: <270933@nixpkgs.nixlore.dev>
-References: <270933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma5: Dont add samba a second time to `environment.systemPackages`
+Date: Fri, 15 Dec 2023 08:27:54 +0000
+Message-ID: <270958.c1857475127@nixpkgs.nixlore.dev>
+In-Reply-To: <270958@nixpkgs.nixlore.dev>
+References: <270958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270933
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270958#issuecomment-1857475127
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 139442e7ba1662e7a5dadca714af9970f429f9e9.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3105

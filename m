@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kea logging fails due to ignored environment variable in systemd service and inability to find lockfile.
-Date: Fri, 15 Dec 2023 12:54:15 +0000
-Message-ID: <265826.c1857839696@nixpkgs.nixlore.dev>
-In-Reply-To: <265826@nixpkgs.nixlore.dev>
-References: <265826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 23.1.7 -> 23.3.0, bump patches
+Date: Fri, 15 Dec 2023 17:02:29 +0000
+Message-ID: <265740.c1858200380@nixpkgs.nixlore.dev>
+In-Reply-To: <265740@nixpkgs.nixlore.dev>
+References: <265740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265826#issuecomment-1857839696
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265740#issuecomment-1858200380
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jcollie That sounds like a better approach. Will send a PR in a minute.
+https://github.com/NixOS/nixpkgs/pull/274177

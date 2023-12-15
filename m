@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "tensor5" <tensor5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.64 -> 0.9.66
-Date: Fri, 15 Dec 2023 08:29:44 +0000
-Message-ID: <274373.r1783348324@nixpkgs.nixlore.dev>
-In-Reply-To: <274373@nixpkgs.nixlore.dev>
-References: <274373@nixpkgs.nixlore.dev>
+Subject: Re: Inkscape segmentation fault when exporting to PNG
+Date: Fri, 15 Dec 2023 08:30:03 +0000
+Message-ID: <274240.c1857477828@nixpkgs.nixlore.dev>
+In-Reply-To: <274240@nixpkgs.nixlore.dev>
+References: <274240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274373#pullrequestreview-1783348324
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274240#issuecomment-1857477828
+X-GitHub-Login: tensor5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+It works in Arch Linux. Tried both `nixos-23.11` and  `nixos-unstable`.

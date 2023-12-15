@@ -1,27 +1,15 @@
-From: "Huy-Ngo" <Huy-Ngo@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mayim: init at 1.1.0
-Date: Fri, 15 Dec 2023 08:01:18 +0000
-Message-ID: <274138.rc1427667339@nixpkgs.nixlore.dev>
-In-Reply-To: <274138.rc1426803157@nixpkgs.nixlore.dev>
-References: <274138@nixpkgs.nixlore.dev> <274138.rc1426803157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] clasp-common-lisp: fix build and rehydrate dependencies
+Date: Fri, 15 Dec 2023 08:07:12 +0000
+Message-ID: <274171.merged.1702627632@nixpkgs.nixlore.dev>
+In-Reply-To: <274171@nixpkgs.nixlore.dev>
+References: <274171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274138#discussion_r1427667339
-X-GitHub-Login: Huy-Ngo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274171
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mayim/default.nix b/pkgs/development/python-modules/mayim/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    sqlite = [
-> +      aiosqlite
-> +    ];
-> +  };
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    coverage
-
-Their pyproject.toml defines arguments for coverage for pytest. Is there a way to overwrite this?
+Merged into master as 507f399d01cd244d196ddffe12efe166615395c1.

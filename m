@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_5: 3.5.10 -> 3.5.11
+Subject: Re: [PATCH 0/1] pre-commit: 3.3.3 -> 3.6.0
 Date: Fri, 15 Dec 2023 15:33:39 +0000
-Message-ID: <273248.c1858070053@nixpkgs.nixlore.dev>
-In-Reply-To: <273248@nixpkgs.nixlore.dev>
-References: <273248@nixpkgs.nixlore.dev>
+Message-ID: <273255.c1858070079@nixpkgs.nixlore.dev>
+In-Reply-To: <273255@nixpkgs.nixlore.dev>
+References: <273255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273248#issuecomment-1858070053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273255#issuecomment-1858070079
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

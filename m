@@ -1,61 +1,19 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/winbox: init
-Date: Fri, 15 Dec 2023 18:49:09 +0000
-Message-ID: <274519.patch.700959c8eea7@nixpkgs.nixlore.dev>
-In-Reply-To: <274519@nixpkgs.nixlore.dev>
-References: <274519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-plugins: apply patch "Fix aarch64 msmatrix code"
+Date: Fri, 15 Dec 2023 19:14:29 +0000
+Message-ID: <274504.rc1428384633@nixpkgs.nixlore.dev>
+In-Reply-To: <274504.rc1428329663@nixpkgs.nixlore.dev>
+References: <274504@nixpkgs.nixlore.dev> <274504.rc1428329663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274519/commits/700959c8eea7f2c18a3adee5c40cfba81b69ea7c
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274504#discussion_r1428384633
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix     |  1 +
- nixos/modules/programs/winbox.nix | 23 +++++++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 nixos/modules/programs/winbox.nix
+> diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
+> @@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
+>      url = "https://github.com/sadko4u/${pname}/releases/download/${version}/${pname}-src-${version}.tar.gz";
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index c0bd0b1600b9..11c344f99903 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -278,6 +278,7 @@
-   ./programs/wayland/waybar.nix
-   ./programs/wayland/wayfire.nix
-   ./programs/weylus.nix
-+  ./programs/winbox.nix
-   ./programs/wireshark.nix
-   ./programs/xastir.nix
-   ./programs/wshowkeys.nix
-diff --git a/nixos/modules/programs/winbox.nix b/nixos/modules/programs/winbox.nix
-new file mode 100644
-index 000000000000..6af299d52009
---- /dev/null
-+++ b/nixos/modules/programs/winbox.nix
-@@ -0,0 +1,23 @@
-+{ config, lib, pkgs, ... }:
-+
-+let
-+  cfg  = config.programs.winbox;
-+in
-+{
-+  options.programs.winbox = {
-+    enable = lib.mkEnableOption ("MikroTik Winbox");
-+    package = lib.mkPackageOption pkgs "winbox" { };
-+
-+    openFirewall = lib.mkOption {
-+      description = ''
-+        Whether to open ports for the MikroTik Neighbor Discovery protocol. Required for Winbox neighbor discovery.
-+      '';
-+      default = false;
-+      type = lib.types.bool;
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    networking.firewall.allowedUDPPorts = lib.optionals cfg.openFirewall [ 5678 ];
-+  };
-+}
+No, that confused me at first too, but it's just that the project was split up into these smaller modules starting from 1.2.x (which we already have), and these are now bundled together in the release tarball. Patches are submitted to the respective module repository, and then pulled in in the next lsp-plugins release (this one is scheduled for December 24th).

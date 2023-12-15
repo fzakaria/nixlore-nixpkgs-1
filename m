@@ -1,49 +1,124 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] photoqt: 3.4 -> 4.0.1
-Date: Fri, 15 Dec 2023 22:16:25 +0000
-Message-ID: <274555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] photoqt: 3.4 -> 4.0.1
+Date: Fri, 15 Dec 2023 22:16:26 +0000
+Message-ID: <274555.patch.eaaa899658df@nixpkgs.nixlore.dev>
+In-Reply-To: <274555@nixpkgs.nixlore.dev>
+References: <274555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274555/commits/eaaa899658df154c3970b04a72aad2ff3a8cca1d
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://photoqt.org/news/photoqt-4.0.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/graphics/photoqt/default.nix | 42 +++++++++----------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 22 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274555
-base-commit: 98757ab55100cbb65bdd0894509891e4703c5048
+diff --git a/pkgs/applications/graphics/photoqt/default.nix b/pkgs/applications/graphics/photoqt/default.nix
+index 9513b92f60ac..0135e692888d 100644
+--- a/pkgs/applications/graphics/photoqt/default.nix
++++ b/pkgs/applications/graphics/photoqt/default.nix
+@@ -7,40 +7,31 @@
+ , wrapQtAppsHook
+ , exiv2
+ , graphicsmagick
+-, kimageformats
+ , libarchive
+ , libraw
+ , mpv
+ , poppler
+ , pugixml
+ , qtbase
++, qtcharts
+ , qtdeclarative
+-, qtgraphicaleffects
++, qtimageformats
++, qtlocation
+ , qtmultimedia
+-, qtquickcontrols
+-, qtquickcontrols2
++, qtpositioning
++, qtsvg
++, qtwayland
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "photoqt";
+-  version = "3.4";
++  version = "4.0.1";
+ 
+   src = fetchurl {
+     url = "https://photoqt.org/pkgs/photoqt-${version}.tar.gz";
+-    hash = "sha256-kVf9+zI9rtEMmS0N4qrN673T/1fnqfcV3hQPnMXMLas=";
++    hash = "sha256-nmEipzatselwtBR//ayajqgmhaUnAMKW7JBLKdzutHg=";
+   };
+ 
+-  postPatch = ''
+-    # exiv2 0.28.1
+-    substituteInPlace CMakeLists.txt \
+-      --replace "exiv2lib" "exiv2"
+-  ''
+-  # error: no member named 'setlocale' in namespace 'std'; did you mean simply 'setlocale'?
+-  + lib.optionalString stdenv.isDarwin ''
+-    substituteInPlace cplusplus/main.cpp \
+-      --replace "std::setlocale" "setlocale"
+-  '';
+-
+   nativeBuildInputs = [
+     cmake
+     extra-cmake-modules
+@@ -51,18 +42,21 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     exiv2
+     graphicsmagick
+-    kimageformats
+     libarchive
+     libraw
+     mpv
+     poppler
+     pugixml
+     qtbase
++    qtcharts
+     qtdeclarative
+-    qtgraphicaleffects
++    qtimageformats
++    qtlocation
+     qtmultimedia
+-    qtquickcontrols
+-    qtquickcontrols2
++    qtpositioning
++    qtsvg
++  ] ++ lib.optionals stdenv.isLinux [
++    qtwayland
+   ];
+ 
+   cmakeFlags = [
+@@ -76,6 +70,12 @@ stdenv.mkDerivation rec {
+     export MAGICK_LOCATION="${graphicsmagick}/include/GraphicsMagick"
+   '';
+ 
++  postInstall = lib.optionalString stdenv.isDarwin ''
++    mkdir -p $out/Applications
++    mv $out/bin/photoqt.app $out/Applications
++    makeWrapper $out/{Applications/photoqt.app/Contents/MacOS,bin}/photoqt
++  '';
++
+   meta = {
+     description = "Simple, yet powerful and good looking image viewer";
+     homepage = "https://photoqt.org/";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a838e1e9d2d8..95399bb4de94 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34667,7 +34667,7 @@ with pkgs;
+ 
+   phantomsocks = callPackage ../tools/networking/phantomsocks { };
+ 
+-  photoqt = libsForQt5.callPackage ../applications/graphics/photoqt { };
++  photoqt = qt6Packages.callPackage ../applications/graphics/photoqt { };
+ 
+   photoflare = libsForQt5.callPackage ../applications/graphics/photoflare { };
+ 

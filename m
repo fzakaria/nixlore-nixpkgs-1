@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwts: 23.07.00 -> 23.11.00
-Date: Fri, 15 Dec 2023 08:27:38 +0000
-Message-ID: <274396.patch.0c909de8e6ab@nixpkgs.nixlore.dev>
-In-Reply-To: <274396@nixpkgs.nixlore.dev>
-References: <274396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.64 -> 0.9.66
+Date: Fri, 15 Dec 2023 08:29:44 +0000
+Message-ID: <274373.r1783348324@nixpkgs.nixlore.dev>
+In-Reply-To: <274373@nixpkgs.nixlore.dev>
+References: <274373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274396/commits/0c909de8e6aba87755f39f919b4f8edad18e5a5d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274373#pullrequestreview-1783348324
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/fwts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/fwts/default.nix b/pkgs/os-specific/linux/fwts/default.nix
-index 43f7ed5cb3a1..bb4a1a1bd37c 100644
---- a/pkgs/os-specific/linux/fwts/default.nix
-+++ b/pkgs/os-specific/linux/fwts/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fwts";
--  version = "23.07.00";
-+  version = "23.11.00";
- 
-   src = fetchzip {
-     url = "https://fwts.ubuntu.com/release/${pname}-V${version}.tar.gz";
--    sha256 = "sha256-Fo5qdb0eT8taYfPAf5LQu0toNXcoVjNoDgeeAlUfbs4=";
-+    sha256 = "sha256-3cusxMFIYGKJ+ocQPc77bzHkyQhikLo1szSgE59aK9s=";
-     stripRoot = false;
-   };
- 
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

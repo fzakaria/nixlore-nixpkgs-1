@@ -1,13 +1,13 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mesa: suport "all" in galliumDrivers and vulkanDrivers; purge enableOpenCL
-Date: Fri, 15 Dec 2023 15:13:26 +0000
-Message-ID: <274479.rc1428086348@nixpkgs.nixlore.dev>
+Date: Fri, 15 Dec 2023 15:14:17 +0000
+Message-ID: <274479.rc1428087496@nixpkgs.nixlore.dev>
 In-Reply-To: <274479.rc1428073751@nixpkgs.nixlore.dev>
 References: <274479@nixpkgs.nixlore.dev> <274479.rc1428073751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274479#discussion_r1428086348
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274479#discussion_r1428087496
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    ++ lib.optionals enableOpenCL [ llvmPackages.libclc llvmPackages.clang llvmPackages.clang-unwrapped spirv-llvm-translator ]
 > +    ++ lib.optionals needsRust [ llvmPackages.libclc llvmPackages.clang llvmPackages.clang-unwrapped spirv-llvm-translator ]
 
-We will want these deps for the 32-bits NVK, but (at least right now) we don't build Clover or Rusticl in our 32-bits mesa.
+Maybe we should do that too.

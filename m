@@ -1,49 +1,30 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Unblock channels
-Date: Fri, 15 Dec 2023 09:40:58 +0000
-Message-ID: <274409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/containers-imperative: download more RAM
+Date: Fri, 15 Dec 2023 09:40:59 +0000
+Message-ID: <274409.patch.7e3d3351522e@nixpkgs.nixlore.dev>
+In-Reply-To: <274409@nixpkgs.nixlore.dev>
+References: <274409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274409/commits/7e3d3351522e0510917e52dd3657d663bf5efe71
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Two fixes to get unstable moving again.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/containers-imperative.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274409
-base-commit: cb37959f992f27388f16c8aae30d573446ab57d4
+diff --git a/nixos/tests/containers-imperative.nix b/nixos/tests/containers-imperative.nix
+index 18bec1db78e8..fff00e4f73a8 100644
+--- a/nixos/tests/containers-imperative.nix
++++ b/nixos/tests/containers-imperative.nix
+@@ -13,6 +13,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+       nix.settings.sandbox = false;
+       nix.settings.substituters = []; # don't try to access cache.nixos.org
+ 
++      virtualisation.memorySize = 2048;
+       virtualisation.writableStore = true;
+       # Make sure we always have all the required dependencies for creating a
+       # container available within the VM, because we don't have network access.

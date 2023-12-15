@@ -1,15 +1,15 @@
-From: "andar1an" <andar1an@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] update etcher version - will update to electron v25
-Date: Fri, 15 Dec 2023 22:21:54 +0000
-Message-ID: <274476.c1858561275@nixpkgs.nixlore.dev>
-In-Reply-To: <274476@nixpkgs.nixlore.dev>
-References: <274476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway-audio-idle-inhibit: init at 0.1.1
+Date: Fri, 15 Dec 2023 22:36:07 +0000
+Message-ID: <274495.c1858571197@nixpkgs.nixlore.dev>
+In-Reply-To: <274495@nixpkgs.nixlore.dev>
+References: <274495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274476#issuecomment-1858561275
-X-GitHub-Login: andar1an
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274495#issuecomment-1858571197
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds have been taking a long time since removing etcher, clearing garbage, and restarting. I am going to put a pin in this for today.
+Thanks, don't know how I missed that. I pulled the latest master and searched for it. Must have been tired or something :sweat_smile:

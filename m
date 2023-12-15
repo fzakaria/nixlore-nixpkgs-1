@@ -1,19 +1,34 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dnf-plugins-core: init at 4.4.3
-Date: Fri, 15 Dec 2023 00:23:50 +0000
-Message-ID: <272997.c1857075108@nixpkgs.nixlore.dev>
-In-Reply-To: <272997@nixpkgs.nixlore.dev>
-References: <272997@nixpkgs.nixlore.dev>
+Date: Fri, 15 Dec 2023 00:25:53 +0000
+Message-ID: <272997.rc1427431174@nixpkgs.nixlore.dev>
+In-Reply-To: <272997.patch.64365bbfced4@nixpkgs.nixlore.dev>
+References: <272997@nixpkgs.nixlore.dev> <272997.patch.64365bbfced4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272997#issuecomment-1857075108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272997#discussion_r1427431174
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm sorry, I don't get what's wrong with the name of my commit, could you please give me a hint?
+> diff --git a/pkgs/development/python-modules/dnf-plugins-core/default.nix b/pkgs/development/python-modules/dnf-plugins-core/default.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +    ln $out/bin/dnf-utils $out/bin/reposync
+> +    ln $out/bin/dnf-utils $out/bin/repotrack
+> +    ln $out/bin/dnf-utils $out/bin/yum-builddep
+> +    ln $out/bin/dnf-utils $out/bin/yum-config-manager
+> +    ln $out/bin/dnf-utils $out/bin/yum-debug-dump
+> +    ln $out/bin/dnf-utils $out/bin/yum-debug-restore
+> +    ln $out/bin/dnf-utils $out/bin/yum-groups-manager
+> +    ln $out/bin/dnf-utils $out/bin/yumdownloader
 
-First of all, I should revisit my reply template and add the link to the headline directly. 😅
+nit: we could use a construct like the following to make this less repetitive. 
 
-Also I've just noticed that it kinda turned into a linktree and I also couldn't find what I was searching for on the fast but essentially each package should get it's own commit and that is written somewhere there 😂
+```
+for bin in debuginfo-install needs-restarting find-repos-of-install repo-graph; do
+  ln $out/bin/dnf-utils $out/bin/$bin
+done
+```
+since we can't just copy the commands anyway, I think this could be a good idea

@@ -1,17 +1,15 @@
-From: "GoldsteinE" <GoldsteinE@users.noreply.github.com>
+From: "ardishko" <ardishko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 1573 -> 1671
-Date: Fri, 15 Dec 2023 21:08:44 +0000
-Message-ID: <273967.r1784927478@nixpkgs.nixlore.dev>
-In-Reply-To: <273967@nixpkgs.nixlore.dev>
-References: <273967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] vinegar: add segrevert patch for wine
+Date: Fri, 15 Dec 2023 21:14:35 +0000
+Message-ID: <273810.closed.1702674875@nixpkgs.nixlore.dev>
+In-Reply-To: <273810@nixpkgs.nixlore.dev>
+References: <273810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273967#pullrequestreview-1784927478
-X-GitHub-Login: GoldsteinE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273810
+X-GitHub-Login: ardishko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GoldsteinE <GoldsteinE@users.noreply.github.com>
+Closed without merging.

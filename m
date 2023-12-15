@@ -1,15 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] signald: build with jdk17
-Date: Fri, 15 Dec 2023 23:26:44 +0000
-Message-ID: <274493.merged.1702682804@nixpkgs.nixlore.dev>
-In-Reply-To: <274493@nixpkgs.nixlore.dev>
-References: <274493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipcat: 0.14.0 -> 0.15.0
+Date: Fri, 15 Dec 2023 23:38:28 +0000
+Message-ID: <274552.c1858610866@nixpkgs.nixlore.dev>
+In-Reply-To: <274552@nixpkgs.nixlore.dev>
+References: <274552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274493
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274552#issuecomment-1858610866
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 6ddf6a21fb3d30a6cc808c5c4e68318bfaa2cbc8.
+Builds fine for me
+
+Result of `nixpkgs-review pr 274552` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- clipcat

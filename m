@@ -1,32 +1,21 @@
-From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
+From: "andar1an" <andar1an@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] gofumpt: add katexochen as maintainer
-Date: Fri, 15 Dec 2023 15:46:51 +0000
-Message-ID: <274492.patch.dc5c21ddd6a8@nixpkgs.nixlore.dev>
-In-Reply-To: <274492@nixpkgs.nixlore.dev>
-References: <274492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] update etcher version - will update to electron v25
+Date: Fri, 15 Dec 2023 15:48:42 +0000
+Message-ID: <274476.c1858092194@nixpkgs.nixlore.dev>
+In-Reply-To: <274476@nixpkgs.nixlore.dev>
+References: <274476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274492/commits/dc5c21ddd6a82a1cead669b339f9c1d108973b8f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274476#issuecomment-1858092194
+X-GitHub-Login: andar1an
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e68297b1ff9387751e78a2502516eada67515110)
----
- pkgs/development/tools/gofumpt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Seems when I comment out the permittedInsecurePackages config, that it is still referencing electron-19.1.9 when the subsequent error occurs. 
 
-diff --git a/pkgs/development/tools/gofumpt/default.nix b/pkgs/development/tools/gofumpt/default.nix
-index 5682796bafaf..0949c1ff9dd6 100644
---- a/pkgs/development/tools/gofumpt/default.nix
-+++ b/pkgs/development/tools/gofumpt/default.nix
-@@ -41,7 +41,7 @@ buildGoModule rec {
-     homepage = "https://github.com/mvdan/gofumpt";
-     changelog = "https://github.com/mvdan/gofumpt/releases/tag/v${version}";
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ rvolosatovs ];
-+    maintainers = with maintainers; [ rvolosatovs katexochen ];
-     mainProgram = "gofumpt";
-   };
- }
+I ran this command: `sudo nixos-rebuild switch -I nixpkgs=/home/stephen/Repos/github/nixpkgs --flake /home/stephen/Repos/gitlab/flakes/machines#tor-dev-01`
+
+I imagine that a flake inputs override the -I flag, so I can try updating input to a local path.
+
+Update: I think I need to update the electron dependency version somehow in the PR. Local path works in flake, but still reverences v19.1.9. Looking into now, but I don't see how the dependency version  is determined yet in etcher default.nix. I do see electron passed in as input though, so will trace.

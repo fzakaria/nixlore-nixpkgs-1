@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/34]_libxml2:_2.11.5_=E2=86=92_2.12.3_+_compat_pat?= =?utf-8?q?ches?=
-Date: Fri, 15 Dec 2023 22:02:39 +0000
-Message-ID: <269060.closed.1702677759@nixpkgs.nixlore.dev>
-In-Reply-To: <269060@nixpkgs.nixlore.dev>
-References: <269060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-hookshot: 4.5.1 -> 4.7.0
+Date: Fri, 15 Dec 2023 22:12:47 +0000
+Message-ID: <269407.r1785005948@nixpkgs.nixlore.dev>
+In-Reply-To: <269407@nixpkgs.nixlore.dev>
+References: <269407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269060
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269407#pullrequestreview-1785005948
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

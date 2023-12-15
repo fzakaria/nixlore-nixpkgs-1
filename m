@@ -1,35 +1,42 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "Valentin Gagarin" <valentin.gagarin@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/24] pkgs/top-level/release-outpaths.nix: omit attrnames which fail with "unsupported"
-Date: Fri, 15 Dec 2023 13:40:11 +0000
-Message-ID: <274464.patch.56dc72aa2876@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/24] CODEOWNERS: unsubscribe fricklerhandwerk
+Date: Fri, 15 Dec 2023 13:40:12 +0000
+Message-ID: <274464.patch.875f6fc3e84b@nixpkgs.nixlore.dev>
 In-Reply-To: <274464@nixpkgs.nixlore.dev>
 References: <274464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274464/commits/56dc72aa287624c6f8fa242cc88e3224ef2465a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274464/commits/875f6fc3e84badc2749ee82fb820b2e9617a2c76
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have packages that use `meta.platforms = []` as a sort of synonym
-for `broken = true`.  Without this commit, the attrnames for those
-jobs will end up in the list of attrnames which are expected to
-build, even though they are not expected to build.
 ---
- pkgs/top-level/release-outpaths.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .github/CODEOWNERS | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/release-outpaths.nix b/pkgs/top-level/release-outpaths.nix
-index 3521056f87e7..5c433fa542e0 100644
---- a/pkgs/top-level/release-outpaths.nix
-+++ b/pkgs/top-level/release-outpaths.nix
-@@ -50,6 +50,8 @@ let
-             # hydra does not build unfree packages, so tons of them are broken yet not marked meta.broken.
-             else if !includeBroken && builtins.elem reason [ "broken" "unfree" ]
-             then throw "broken"
-+            else if builtins.elem reason [ "unsupported" ]
-+            then throw "unsupported"
-             else true;
- 
-           inHydra = true;
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 5ff1371fe7e9..effb31eb6163 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -25,7 +25,7 @@
+ /lib/cli.nix                @infinisil @Profpatsch
+ /lib/debug.nix              @infinisil @Profpatsch
+ /lib/asserts.nix            @infinisil @Profpatsch
+-/lib/path.*                 @infinisil @fricklerhandwerk
++/lib/path.*                 @infinisil
+ /lib/fileset                @infinisil
+ ## Libraries / Module system
+ /lib/modules.nix            @infinisil @roberth
+@@ -73,8 +73,8 @@
+ # Contributor documentation
+ /CONTRIBUTING.md @infinisil
+ /.github/PULL_REQUEST_TEMPLATE.md @infinisil
+-/doc/contributing/ @fricklerhandwerk @infinisil
+-/doc/contributing/contributing-to-documentation.chapter.md @jtojnar @fricklerhandwerk @infinisil
++/doc/contributing/ @infinisil
++/doc/contributing/contributing-to-documentation.chapter.md @jtojnar @infinisil
+ /lib/README.md @infinisil
+ /doc/README.md @infinisil
+ /nixos/README.md @infinisil

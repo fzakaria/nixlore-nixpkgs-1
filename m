@@ -1,20 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "imad.nyc" <me@imad.nyc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] gnomeExtensions: Update
-Date: Fri, 15 Dec 2023 11:56:37 +0000
-Message-ID: <274446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions: update
+Date: Fri, 15 Dec 2023 11:56:38 +0000
+Message-ID: <274446.patch.7933f7d87518@nixpkgs.nixlore.dev>
+In-Reply-To: <274446@nixpkgs.nixlore.dev>
+References: <274446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274446/commits/7933f7d87518e453899405fefb48e3e61c0dbaf0
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #273412.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 9692c0f88a7b68f9a7631d0e88c51a5866f4f0b6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/274446
-base-commit: d80c496f90790789e40b4e5c9ac440d7b5f35a8b
+ .../desktops/gnome/extensions/extensions.json | 177 ++++++++++--------
+ 1 file changed, 102 insertions(+), 75 deletions(-)
+
+[nixlore: this patch is 328735 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/7933f7d87518e453899405fefb48e3e61c0dbaf0.patch

@@ -1,27 +1,15 @@
-From: "gruve-p" <gruve-p@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groestlcoin: 25.0 -> 26.0
-Date: Fri, 15 Dec 2023 17:06:53 +0000
-Message-ID: <273976.rc1428220094@nixpkgs.nixlore.dev>
-In-Reply-To: <273976.rc1428200796@nixpkgs.nixlore.dev>
-References: <273976@nixpkgs.nixlore.dev> <273976.rc1428200796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lesspipe: 2.10 -> 2.11
+Date: Fri, 15 Dec 2023 18:07:23 +0000
+Message-ID: <274032.merged.1702663643@nixpkgs.nixlore.dev>
+In-Reply-To: <274032@nixpkgs.nixlore.dev>
+References: <274032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273976#discussion_r1428220094
-X-GitHub-Login: gruve-p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274032
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/groestlcoin/default.nix b/pkgs/applications/blockchains/groestlcoin/default.nix
-> @@ -51,12 +52,28 @@ stdenv.mkDerivation rec {
-> [...]
-> +    installShellCompletion --bash contrib/completions/bash/groestlcoind.bash
-> +    installShellCompletion --bash contrib/completions/bash/groestlcoin-tx.bash
-> +
-> +    installShellCompletion --fish contrib/completions/fish/groestlcoin-cli.fish
-> +    installShellCompletion --fish contrib/completions/fish/groestlcoind.fish
-> +    installShellCompletion --fish contrib/completions/fish/groestlcoin-tx.fish
-> +    installShellCompletion --fish contrib/completions/fish/groestlcoin-util.fish
-> +    installShellCompletion --fish contrib/completions/fish/groestlcoin-wallet.fish
-
-Done
+Merged into master as 842346cbd2f770d29f002086fae3ead8c1afdf7a.

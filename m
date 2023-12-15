@@ -1,15 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] Backport 271078 to staging 23.11
-Date: Fri, 15 Dec 2023 04:45:15 +0000
-Message-ID: <273040.merged.1702615515@nixpkgs.nixlore.dev>
-In-Reply-To: <273040@nixpkgs.nixlore.dev>
-References: <273040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.84.2 -> 1.85.0
+Date: Fri, 15 Dec 2023 06:45:01 +0000
+Message-ID: <272799.c1857361761@nixpkgs.nixlore.dev>
+In-Reply-To: <272799@nixpkgs.nixlore.dev>
+References: <272799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273040
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272799#issuecomment-1857361761
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.11 as 9e1666354d9ca335575daa4b75f4ee904b30fdc1.
+> Is this still using electron 25? Should we mark it as knownVulnerabilities?
+
+Please don't. I don't think we should train people to routinely ignore this especially if it just a precaution because a software very recently got/gets EOL.

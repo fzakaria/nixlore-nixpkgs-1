@@ -1,27 +1,19 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: civicrm extensions
-Date: Fri, 15 Dec 2023 19:19:52 +0000
-Message-ID: <274520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-notify_push: 0.6.5 -> 0.6.6
+Date: Fri, 15 Dec 2023 19:25:25 +0000
+Message-ID: <274502.r1784792655@nixpkgs.nixlore.dev>
+In-Reply-To: <274502@nixpkgs.nixlore.dev>
+References: <274502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274520
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274502#pullrequestreview-1784792655
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-CiviCRM is an open-source CRM that has been [packaged for Nix before](https://github.com/NixOS/nixpkgs/commit/b2266ed09bad9c8688615be3f580b991629f7400).
-However, it offers [extensions](https://civicrm.org/extensions) as well, which as of yet seem not yet reproduced using Nix.
-It would be nice to see any of those packaged as well, such as to show how people might package other such extensions for Nix as well.
+already did that on my fork yesterday but didn't upstream it yet
 
-**Metadata**
-
-* homepage URL: https://civicrm.org/extensions
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/274520
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

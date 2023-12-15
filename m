@@ -1,52 +1,73 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clipcat: 0.14.0 -> 0.15.0
-Date: Fri, 15 Dec 2023 22:05:31 +0000
-Message-ID: <274552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clipcat: 0.14.0 -> 0.15.0
+Date: Fri, 15 Dec 2023 22:05:32 +0000
+Message-ID: <274552.patch.dbf93cb933e9@nixpkgs.nixlore.dev>
+In-Reply-To: <274552@nixpkgs.nixlore.dev>
+References: <274552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274552/commits/dbf93cb933e92949f584bd967a38a8b5be0f1a3a
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-Update `clipcat` to the latest release.
-
-- https://github.com/xrelkd/clipcat/releases/tag/v0.15.0
 Diff: https://github.com/xrelkd/clipcat/compare/v0.14.0...v0.15.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/clipcat/default.nix | 23 +++++++---------------
+ 1 file changed, 7 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274552
-base-commit: 08d6cec730e825d240ddf1df12808f502caf3b87
+diff --git a/pkgs/applications/misc/clipcat/default.nix b/pkgs/applications/misc/clipcat/default.nix
+index 7ba97bc7a9b4..64a3c4f3f893 100644
+--- a/pkgs/applications/misc/clipcat/default.nix
++++ b/pkgs/applications/misc/clipcat/default.nix
+@@ -2,42 +2,33 @@
+ , fetchFromGitHub
+ , rustPlatform
+ , protobuf
+-, xvfb-run
+ , installShellFiles
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "clipcat";
+-  version = "0.14.0";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "xrelkd";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-Q9uGufIfqRLk3YJjaEEyu29JP8vSwUCe4ch9tf6Vz9g=";
++    hash = "sha256-NuljH6cqgdtTJDkNv4w44s1UM4/R1gmpVyWpCzCJ3DU=";
+   };
+ 
+-  cargoHash = "sha256-9TPj4W+BSpHlOWkbiV7jNgjiYJjjw9j2c3o8vesrJeI=";
++  cargoHash = "sha256-5+qa9/QGZyZBaO2kbvpP7Ybs1EXIO1MlPFm0PDTNqCQ=";
+ 
+   nativeBuildInputs = [
+     protobuf
+     installShellFiles
+   ];
+ 
+-  nativeCheckInputs = [
+-    xvfb-run
++  checkFlags = [
++    # Some test cases interact with X11, skip them
++    "--skip=test_x11_clipboard"
++    "--skip=test_x11_primary"
+   ];
+ 
+-  useNextest = true;
+-
+-  # cargo-nextest help us retry the failed test cases
+-  NEXTEST_RETRIES = 5;
+-
+-  # Some test cases interact with X11, we use xvfb-run here
+-  checkPhase = ''
+-    xvfb-run --auto-servernum cargo nextest run --release --workspace --no-fail-fast --no-capture
+-  '';
+-
+   postInstall = ''
+     for cmd in clipcatd clipcatctl clipcat-menu clipcat-notify; do
+       installShellCompletion --cmd $cmd \

@@ -1,15 +1,27 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainer-list: make `github`, `githubId` mandatory fields
-Date: Fri, 15 Dec 2023 13:01:07 +0000
-Message-ID: <273220.c1857848207@nixpkgs.nixlore.dev>
-In-Reply-To: <273220@nixpkgs.nixlore.dev>
-References: <273220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] decent-sampler: init at 1.9.4
+Date: Fri, 15 Dec 2023 13:45:47 +0000
+Message-ID: <273059.rc1427992633@nixpkgs.nixlore.dev>
+In-Reply-To: <273059.rc1427922315@nixpkgs.nixlore.dev>
+References: <273059@nixpkgs.nixlore.dev> <273059.rc1427922315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#issuecomment-1857848207
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273059#discussion_r1427992633
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has it already been discussed to only enforce this for new maintainers?
+> diff --git a/pkgs/by-name/de/decent-sampler/package.nix b/pkgs/by-name/de/decent-sampler/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  decent-sampler = stdenv.mkDerivation {
+> +    inherit pname version;
+> +
+> +    src = fetchzip {
+> +      # dropbox link: https://www.dropbox.com/sh/dwyry6xpy5uut07/AABBJ84bjTTSQWzXGG5TOQpfa\
+> +
+> +      url = "https://archive.org/download/decent-sampler-linux-static-download-mirror/Decent_Sampler-${version}-Linux-Static-x86_64.tar.gz";
+> +      sha256 = "sha256-O/0R70tZOmSGgth6nzt4zPiJr1P8890uzk8PiQGnC6M=";
+
+I encountered this too.

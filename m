@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] janus-gateway: 1.2.0 -> 1.2.1
-Date: Fri, 15 Dec 2023 19:13:11 +0000
-Message-ID: <273077.merged.1702667591@nixpkgs.nixlore.dev>
-In-Reply-To: <273077@nixpkgs.nixlore.dev>
-References: <273077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 3.118.27 -> 3.119.3
+Date: Fri, 15 Dec 2023 19:54:11 +0000
+Message-ID: <273231.c1858414621@nixpkgs.nixlore.dev>
+In-Reply-To: <273231@nixpkgs.nixlore.dev>
+References: <273231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273077
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273231#issuecomment-1858414621
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10ae76b1d81c156f7100514bc346915dbf10411c.
+Result of `nixpkgs-review pr 273231` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tutanota-desktop

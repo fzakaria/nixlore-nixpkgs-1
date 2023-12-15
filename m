@@ -1,15 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfce4-docklike-plugin: init at 0.4.1
-Date: Thu, 14 Dec 2023 23:57:54 +0000
-Message-ID: <273319.merged.1702598274@nixpkgs.nixlore.dev>
-In-Reply-To: <273319@nixpkgs.nixlore.dev>
-References: <273319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sonobuoy: update metadata, add update script and version test
+Date: Fri, 15 Dec 2023 00:08:58 +0000
+Message-ID: <273307.r1782946768@nixpkgs.nixlore.dev>
+In-Reply-To: <273307@nixpkgs.nixlore.dev>
+References: <273307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273319
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273307#pullrequestreview-1782946768
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5c41d4d50fbdfafe78d1b257fadbe29be64839a.
+Approved.
+
+Didn't try it myself but looks good to me
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

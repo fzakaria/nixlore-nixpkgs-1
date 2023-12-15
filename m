@@ -1,22 +1,24 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tree-wide: cudaPackages attributes should not cause default eval to fail
-Date: Fri, 15 Dec 2023 00:52:25 +0000
-Message-ID: <274319.c1857098395@nixpkgs.nixlore.dev>
-In-Reply-To: <274319@nixpkgs.nixlore.dev>
-References: <274319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/{sysctl,caddy}: improvements for `net.core.wmem_max`
+Date: Fri, 15 Dec 2023 00:53:52 +0000
+Message-ID: <274110.rc1427443762@nixpkgs.nixlore.dev>
+In-Reply-To: <274110.patch.439350753ed2@nixpkgs.nixlore.dev>
+References: <274110@nixpkgs.nixlore.dev> <274110.patch.439350753ed2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274319#issuecomment-1857098395
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274110#discussion_r1427443762
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My understanding is that `meta.platform` should list all of the platforms the package potentially could support, and that we prefer it to be static. It is also sufficient to set `badPlatforms` to affect `meta.unsupported`:
+> diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
+> @@ -21,19 +21,27 @@ in
+>    options = {
+>  
+>      boot.kernel.sysctl = mkOption {
+> -      type = types.submodule {
+> +      type = let
+> +        highestValueType = types.nullOr types.ints.unsigned // {
 
-```
-nix-repl> (runCommand "" { meta.badPlatforms = [builtins.currentSystem]; } "").meta.unsupported
-true
-```
-
-I don't think we need to specify `badPlatforms` for source-provisioned packages, given that their dependencies' `outPaths` do not throw (well, except for the broken/unsupported errors). I didn't validate this however
+It would be good to put highestValueType to lib/types.nix.  Not a blocker for this PR though.

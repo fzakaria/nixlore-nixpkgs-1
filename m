@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] {wlroots_0_17, tinywl, dwl, waybox, wio}: update
-Date: Fri, 15 Dec 2023 03:20:48 +0000
-Message-ID: <269359.c1857208924@nixpkgs.nixlore.dev>
-In-Reply-To: <269359@nixpkgs.nixlore.dev>
-References: <269359@nixpkgs.nixlore.dev>
+Subject: Re: bcachefs: can't mount multi-device FS by UUID
+Date: Fri, 15 Dec 2023 06:44:23 +0000
+Message-ID: <269401.c1857361246@nixpkgs.nixlore.dev>
+In-Reply-To: <269401@nixpkgs.nixlore.dev>
+References: <269401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269359#issuecomment-1857208924
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269401#issuecomment-1857361246
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3104
+@chayleaf Sorry late reply, Could you report this to util-linux guys? they might need a dump of your superblock to figure out why it can't read it.

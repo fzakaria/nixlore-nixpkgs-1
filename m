@@ -1,50 +1,51 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/check-by-name: Cancel on merge conflicts
-Date: Fri, 15 Dec 2023 17:58:15 +0000
-Message-ID: <274507.patch.dbb599f2e433@nixpkgs.nixlore.dev>
-In-Reply-To: <274507@nixpkgs.nixlore.dev>
-References: <274507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [23.11] Backport Nextcloud app updates
+Date: Fri, 15 Dec 2023 18:01:12 +0000
+Message-ID: <274508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274507/commits/dbb599f2e4337aa80cf71462f04bd32216d8bb90
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274508
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/check-by-name.yml | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/.github/workflows/check-by-name.yml b/.github/workflows/check-by-name.yml
-index 294775fa1c8e..5e3e65641f82 100644
---- a/.github/workflows/check-by-name.yml
-+++ b/.github/workflows/check-by-name.yml
-@@ -8,8 +8,9 @@ on:
-   # Using pull_request_target instead of pull_request avoids having to approve first time contributors
-   pull_request_target
- 
--# The tool doesn't need any permissions, it only outputs success or not based on the checkout
--permissions: {}
-+permissions:
-+  # We need this permission to cancel the workflow run if there's a merge conflict
-+  actions: write
- 
- jobs:
-   check:
-@@ -62,7 +63,14 @@ jobs:
-           if [[ "$mergeable" == "true" ]]; then
-             echo "The PR can be merged, checking the merge commit $mergedSha"
-           else
--            echo "The PR cannot be merged, it has a merge conflict"
-+            echo "The PR cannot be merged, it has a merge conflict, cancelling the workflow.."
-+            gh api \
-+              --method POST \
-+              -H "Accept: application/vnd.github+json" \
-+              -H "X-GitHub-Api-Version: 2022-11-28" \
-+              /repos/"$GITHUB_REPOSITORY"/actions/runs/"$GITHUB_RUN_ID"/cancel
-+            sleep 60
-+            # If it's still not canceled after a minute, something probably went wrong, just exit
-             exit 1
-           fi
-           echo "mergedSha=$mergedSha" >> "$GITHUB_ENV"
+* Missed https://github.com/NixOS/nixpkgs/commit/ee2865e5ed2817707f80c32fd5d9a0e1c828d88c on the last backport
+* https://github.com/NixOS/nixpkgs/pull/274433
+* #274502
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274508
+base-commit: 144a02c01ce33a07870646116c59124159f71d03

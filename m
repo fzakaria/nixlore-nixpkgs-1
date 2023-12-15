@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: add hmacKey support
-Date: Fri, 15 Dec 2023 12:18:09 +0000
-Message-ID: <270260.r1783810318@nixpkgs.nixlore.dev>
-In-Reply-To: <270260@nixpkgs.nixlore.dev>
-References: <270260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.19.2 -> 4.19.3
+Date: Fri, 15 Dec 2023 13:00:11 +0000
+Message-ID: <270419.c1857847041@nixpkgs.nixlore.dev>
+In-Reply-To: <270419@nixpkgs.nixlore.dev>
+References: <270419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270260#pullrequestreview-1783810318
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270419#issuecomment-1857847041
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Alright, I think AD DC functionality is obscure enough that we don't need to make a big deal of this; hopefully better tooling (security tracker in development as part of the STF security work) will help address this kind of thing better in the future.

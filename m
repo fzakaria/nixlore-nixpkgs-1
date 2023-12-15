@@ -1,17 +1,27 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogui: 1.5.3 -> 1.5.4a
-Date: Fri, 15 Dec 2023 17:07:09 +0000
-Message-ID: <274467.r1784550726@nixpkgs.nixlore.dev>
-In-Reply-To: <274467@nixpkgs.nixlore.dev>
-References: <274467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloudPackages.apps: update & init phonetrack
+Date: Fri, 15 Dec 2023 17:12:51 +0000
+Message-ID: <274433.rc1428226129@nixpkgs.nixlore.dev>
+In-Reply-To: <274433.patch.6e2493e7f8f8@nixpkgs.nixlore.dev>
+References: <274433@nixpkgs.nixlore.dev> <274433.patch.6e2493e7f8f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274467#pullrequestreview-1784550726
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274433#discussion_r1428226129
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/nextcloud/packages/26.json b/pkgs/servers/nextcloud/packages/26.json
+> @@ -180,9 +180,9 @@
+> [...]
+>    },
+>    "notify_push": {
+> -    "sha256": "0lwyy1pnyfw464vab1v5k8q0rgarrj5w12cf1nsywjaafb8y1ym0",
+> -    "url": "https://github.com/nextcloud-releases/notify_push/releases/download/v0.6.5/notify_push-v0.6.5.tar.gz",
+> -    "version": "0.6.5",
+> +    "sha256": "1by9qw9bsf48cyczhfxpz9ifrg2dayvcn26m309dicqgjqkz91hd",
+> +    "url": "https://github.com/nextcloud-releases/notify_push/releases/download/v0.6.6/notify_push-v0.6.6.tar.gz",
+> +    "version": "0.6.6",
 
-Reviewed-by: OmnipotentEntity <OmnipotentEntity@users.noreply.github.com>
+`pkgs.nextcloud-notify_push` should be updated at the same time

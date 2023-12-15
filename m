@@ -1,75 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.google-auth-oauthlib: refactor
-Date: Fri, 15 Dec 2023 12:09:26 +0000
-Message-ID: <274449.patch.a496f31a713f@nixpkgs.nixlore.dev>
-In-Reply-To: <274449@nixpkgs.nixlore.dev>
-References: <274449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.google-auth-httplib2: 0.1.1 -> 0.2.0
+Date: Fri, 15 Dec 2023 12:09:47 +0000
+Message-ID: <274450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274449/commits/a496f31a713f1a8b0ec0a7ff2c289c879ba1ae50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274450
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-auth-oauthlib/default.nix          | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+Changelog: https://github.com/googleapis/google-auth-library-python-httplib2/blob/v0.2.0/CHANGELOG.md
 
-diff --git a/pkgs/development/python-modules/google-auth-oauthlib/default.nix b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
-index ff6dc124819b..da68b5abf2a1 100644
---- a/pkgs/development/python-modules/google-auth-oauthlib/default.nix
-+++ b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
-@@ -8,12 +8,13 @@
- , google-auth
- , requests-oauthlib
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "google-auth-oauthlib";
-   version = "1.2.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -22,16 +23,25 @@ buildPythonPackage rec {
-     hash = "sha256-KS0tN4M0nysHNKCgIHseHjIqwZPCwJ2PfGE/t8xQHqg=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     google-auth
-     requests-oauthlib
-   ];
- 
-+  passthru.optional-dependencies = {
-+    tool = [
-+      click
-+    ];
-+  };
-+
-   nativeCheckInputs = [
--    click
-     mock
-     pytestCheckHook
--  ];
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
- 
-   disabledTests = lib.optionals stdenv.isDarwin [
-     # This test fails if the hostname is not associated with an IP (e.g., in `/etc/hosts`).
-@@ -44,7 +54,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Google Authentication Library: oauthlib integration";
--    homepage = "https://github.com/GoogleCloudPlatform/google-auth-library-python-oauthlib";
-+    homepage = "https://github.com/googleapis/google-auth-library-python-oauthlib";
-+    changelog = "https://github.com/googleapis/google-auth-library-python-oauthlib/blob/v${version}/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ terlar ];
-   };
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274450
+base-commit: f4de47d49e16bca128c593aff7f83a40950795c7

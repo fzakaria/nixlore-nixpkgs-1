@@ -1,15 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway-audio-idle-inhibit: init at 0.1.1
-Date: Fri, 15 Dec 2023 22:36:07 +0000
-Message-ID: <274495.c1858571197@nixpkgs.nixlore.dev>
-In-Reply-To: <274495@nixpkgs.nixlore.dev>
-References: <274495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-gateway: 2.18.0 -> 2.18.1
+Date: Fri, 15 Dec 2023 22:40:04 +0000
+Message-ID: <274494.merged.1702680004@nixpkgs.nixlore.dev>
+In-Reply-To: <274494@nixpkgs.nixlore.dev>
+References: <274494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274495#issuecomment-1858571197
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274494
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, don't know how I missed that. I pulled the latest master and searched for it. Must have been tired or something :sweat_smile:
+Merged into master as 01b9636a7698cddc2a3135514b9ca104249e69c6.

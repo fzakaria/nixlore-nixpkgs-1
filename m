@@ -1,28 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.llama-index: init at 0.9.13
-Date: Fri, 15 Dec 2023 12:28:54 +0000
-Message-ID: <273251.rc1427922728@nixpkgs.nixlore.dev>
-In-Reply-To: <273251.patch.e201a3d5c380@nixpkgs.nixlore.dev>
-References: <273251@nixpkgs.nixlore.dev> <273251.patch.e201a3d5c380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] decent-sampler: init at 1.9.4
+Date: Fri, 15 Dec 2023 12:29:26 +0000
+Message-ID: <273059.rc1427923242@nixpkgs.nixlore.dev>
+In-Reply-To: <273059.r1783834502@nixpkgs.nixlore.dev>
+References: <273059@nixpkgs.nixlore.dev> <273059.r1783834502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273251#discussion_r1427922728
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273059#discussion_r1427923242
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/llama-index/default.nix b/pkgs/development/python-modules/llama-index/default.nix
+> diff --git a/pkgs/by-name/de/decent-sampler/package.nix b/pkgs/by-name/de/decent-sampler/package.nix
 > @@ -0,0 +1,65 @@
 > [...]
-> +    nest-asyncio
-> +    sqlalchemy
-> +    transformers
-> +    torch
-> +    nltk
-> +    aiostream
-> +  ];
 > +
+> +  meta = with lib; {
+> +    description = "An audio sample player";
+> +    longDescription = ''
+> +        Decent Sampler is an audio sample player.
+> +        Allowing you to play sample libraries in the DecentSampler format
+> +        (files with extensions: dspreset and dslibrary).
+> +        It claims to be free but we currently cannot find any license
 
-Please enable tests with `pytestCheckHook` and `pythonImportsCheck`.
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#testing-python-packages-testing-python-packages
+This should be a code comment above `meta.licenses`, not in the desc

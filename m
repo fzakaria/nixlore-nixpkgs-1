@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simulide: init at 0.4.15-SR10
-Date: Fri, 15 Dec 2023 14:47:21 +0000
-Message-ID: <273641.r1784251878@nixpkgs.nixlore.dev>
-In-Reply-To: <273641@nixpkgs.nixlore.dev>
-References: <273641@nixpkgs.nixlore.dev>
+Subject: Re: Constant Moonraker warnings
+Date: Fri, 15 Dec 2023 16:12:14 +0000
+Message-ID: <273678.c1858125741@nixpkgs.nixlore.dev>
+In-Reply-To: <273678@nixpkgs.nixlore.dev>
+References: <273678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273641#pullrequestreview-1784251878
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273678#issuecomment-1858125741
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Annoys me a great deal as well. Trying to figure out, why it even matters.

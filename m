@@ -1,26 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebot: 5.1.1 -> 5.1.2
-Date: Fri, 15 Dec 2023 22:53:26 +0000
-Message-ID: <273640.rc1428564849@nixpkgs.nixlore.dev>
-In-Reply-To: <273640.patch.3145307809f8@nixpkgs.nixlore.dev>
-References: <273640@nixpkgs.nixlore.dev> <273640.patch.3145307809f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve{,-studio}: 18.6.3 -> 18.6.4
+Date: Fri, 15 Dec 2023 22:58:50 +0000
+Message-ID: <273598.merged.1702681130@nixpkgs.nixlore.dev>
+In-Reply-To: <273598@nixpkgs.nixlore.dev>
+References: <273598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273640#discussion_r1428564849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273598
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/filebot/default.nix b/pkgs/applications/video/filebot/default.nix
-> @@ -10,11 +10,11 @@ let
->    };
->  in stdenv.mkDerivation (finalAttrs: {
->    pname = "filebot";
-> -  version = "5.1.1";
-> +  version = "5.1.2";
->  
->    src = fetchurl {
->      url = "https://web.archive.org/web/20230917142929/https://get.filebot.net/filebot/FileBot_${finalAttrs.version}/FileBot_${finalAttrs.version}-portable.tar.xz";
-
-I guess the URL needs to be updated?
+Merged into master as 5a836e74a440248a5d9e8f4ca6222def12b0b6d8.

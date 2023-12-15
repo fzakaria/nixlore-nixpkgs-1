@@ -1,51 +1,144 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/kea: return to merged runtime directory; preserve runtime directories
-Date: Fri, 15 Dec 2023 12:57:36 +0000
-Message-ID: <274460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Revert "kea: use separate runtime directories for each service"
+Date: Fri, 15 Dec 2023 12:57:37 +0000
+Message-ID: <274460.patch.cd6ccb17370d@nixpkgs.nixlore.dev>
+In-Reply-To: <274460@nixpkgs.nixlore.dev>
+References: <274460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274460/commits/cd6ccb17370dcc227f773050c765dff7f219e7f1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This reverts commit 413011ddf46265756c0ba417c8722952eab853c6.
 
-Separate runtime directories cause different problems, as seen in #265826 and an alternate solution was proposed.
+Using separate lockfile directories prevents the different kea daemons
+from using the interprocess sync lockfile.
 
-@chayleaf WDYT?
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Keeping the runtime directory around might be the better approach.
 ---
+ .../monitoring/prometheus/exporters/kea.nix   |  4 ++--
+ nixos/modules/services/networking/kea.nix     | 21 ++++++++-----------
+ nixos/tests/prometheus-exporters.nix          |  4 ++--
+ 3 files changed, 13 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274460
-base-commit: 2960f5366bba81a9a00e3b5892c1956639c9207d
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/kea.nix b/nixos/modules/services/monitoring/prometheus/exporters/kea.nix
+index 8b1cd47d0a40..ed33c72f644f 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/kea.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/kea.nix
+@@ -15,8 +15,8 @@ in {
+       type = types.listOf types.str;
+       example = literalExpression ''
+         [
+-          "/run/kea-dhcp4/kea-dhcp4.socket"
+-          "/run/kea-dhcp6/kea-dhcp6.socket"
++          "/run/kea/kea-dhcp4.socket"
++          "/run/kea/kea-dhcp6.socket"
+         ]
+       '';
+       description = lib.mdDoc ''
+diff --git a/nixos/modules/services/networking/kea.nix b/nixos/modules/services/networking/kea.nix
+index 2f922a026a3a..945f4113bd47 100644
+--- a/nixos/modules/services/networking/kea.nix
++++ b/nixos/modules/services/networking/kea.nix
+@@ -254,6 +254,7 @@ in
+       DynamicUser = true;
+       User = "kea";
+       ConfigurationDirectory = "kea";
++      RuntimeDirectory = "kea";
+       StateDirectory = "kea";
+       UMask = "0077";
+     };
+@@ -288,8 +289,8 @@ in
+       ];
+ 
+       environment = {
+-        KEA_PIDFILE_DIR = "/run/kea-ctrl-agent";
+-        KEA_LOCKFILE_DIR = "/run/kea-ctrl-agent";
++        KEA_PIDFILE_DIR = "/run/kea";
++        KEA_LOCKFILE_DIR = "/run/kea";
+       };
+ 
+       restartTriggers = [
+@@ -300,7 +301,6 @@ in
+         ExecStart = "${package}/bin/kea-ctrl-agent -c /etc/kea/ctrl-agent.conf ${lib.escapeShellArgs cfg.ctrl-agent.extraArgs}";
+         KillMode = "process";
+         Restart = "on-failure";
+-        RuntimeDirectory = "kea-ctrl-agent";
+       } // commonServiceConfig;
+     };
+   })
+@@ -329,8 +329,8 @@ in
+       ];
+ 
+       environment = {
+-        KEA_PIDFILE_DIR = "/run/kea-dhcp4";
+-        KEA_LOCKFILE_DIR = "/run/kea-dhcp4";
++        KEA_PIDFILE_DIR = "/run/kea";
++        KEA_LOCKFILE_DIR = "/run/kea";
+       };
+ 
+       restartTriggers = [
+@@ -348,7 +348,6 @@ in
+           "CAP_NET_BIND_SERVICE"
+           "CAP_NET_RAW"
+         ];
+-        RuntimeDirectory = "kea-dhcp4";
+       } // commonServiceConfig;
+     };
+   })
+@@ -377,8 +376,8 @@ in
+       ];
+ 
+       environment = {
+-        KEA_PIDFILE_DIR = "/run/kea-dhcp6";
+-        KEA_LOCKFILE_DIR = "/run/kea-dhcp6";
++        KEA_PIDFILE_DIR = "/run/kea";
++        KEA_LOCKFILE_DIR = "/run/kea";
+       };
+ 
+       restartTriggers = [
+@@ -394,7 +393,6 @@ in
+         CapabilityBoundingSet = [
+           "CAP_NET_BIND_SERVICE"
+         ];
+-        RuntimeDirectory = "kea-dhcp6";
+       } // commonServiceConfig;
+     };
+   })
+@@ -423,8 +421,8 @@ in
+       ];
+ 
+       environment = {
+-        KEA_PIDFILE_DIR = "/run/kea-dhcp-ddns";
+-        KEA_LOCKFILE_DIR = "/run/kea-dhcp-ddns";
++        KEA_PIDFILE_DIR = "/run/kea";
++        KEA_LOCKFILE_DIR = "/run/kea";
+       };
+ 
+       restartTriggers = [
+@@ -439,7 +437,6 @@ in
+         CapabilityBoundingSet = [
+           "CAP_NET_BIND_SERVICE"
+         ];
+-        RuntimeDirectory = "kea-dhcp-ddns";
+       } // commonServiceConfig;
+     };
+   })
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 7840130d4a36..e9f54208e95f 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -431,8 +431,8 @@ let
+     };
+ 
+     kea = let
+-      controlSocketPathV4 = "/run/kea-dhcp4/dhcp4.sock";
+-      controlSocketPathV6 = "/run/kea-dhcp6/dhcp6.sock";
++      controlSocketPathV4 = "/run/kea/dhcp4.sock";
++      controlSocketPathV6 = "/run/kea/dhcp6.sock";
+     in
+     {
+       exporterConfig = {

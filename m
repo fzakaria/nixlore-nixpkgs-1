@@ -1,15 +1,20 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-laptop-kmod: init at unstable-2023-12-03
-Date: Fri, 15 Dec 2023 01:38:53 +0000
-Message-ID: <272121.merged.1702604333@nixpkgs.nixlore.dev>
-In-Reply-To: <272121@nixpkgs.nixlore.dev>
-References: <272121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeNugetSource: do not substitute and build local, fix meta.description being overwritten, misc cleanup
+Date: Fri, 15 Dec 2023 01:44:42 +0000
+Message-ID: <272505.c1857138158@nixpkgs.nixlore.dev>
+In-Reply-To: <272505@nixpkgs.nixlore.dev>
+References: <272505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272121
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272505#issuecomment-1857138158
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28dab0255c2ab83e1aa9331c7c0dbd1c55770c33.
+@happysalada is there a particular reason why you didn't use a merge-commit (looks like rebase and merge to me)?
+This unnecessarily broke @SuperSandro2000 commit signature on those commits.
+
+And our contributing guidelines state, we should keep those signatures intact, whenever possible.
+
+(It also has some other downsides, like making cherry-picking slightly more difficult when copying the commit hash from the original PR.)

@@ -1,13 +1,13 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mesa: suport "all" in galliumDrivers and vulkanDrivers; purge enableOpenCL
-Date: Fri, 15 Dec 2023 15:05:38 +0000
-Message-ID: <274479.rc1428077157@nixpkgs.nixlore.dev>
+Date: Fri, 15 Dec 2023 15:06:56 +0000
+Message-ID: <274479.rc1428078499@nixpkgs.nixlore.dev>
 In-Reply-To: <274479.rc1428073751@nixpkgs.nixlore.dev>
 References: <274479@nixpkgs.nixlore.dev> <274479.rc1428073751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274479#discussion_r1428077157
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274479#discussion_r1428078499
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    ++ lib.optionals enableOpenCL [ llvmPackages.libclc llvmPackages.clang llvmPackages.clang-unwrapped spirv-llvm-translator ]
 > +    ++ lib.optionals needsRust [ llvmPackages.libclc llvmPackages.clang llvmPackages.clang-unwrapped spirv-llvm-translator ]
 
-Isn't `rusticl` enabled with `enableOpenCL`?
+It's not the only thing enabled with enableOpenCL. There's also the older Clover frontend.

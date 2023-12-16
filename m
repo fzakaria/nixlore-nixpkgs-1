@@ -1,32 +1,31 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] glslang: drop libatomic workaround for riscv
-Date: Sat, 16 Dec 2023 21:28:47 +0000
-Message-ID: <274827.patch.9eaa23ac72bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] aws-sdk-cpp: drop libatomic workaround for riscv
+Date: Sat, 16 Dec 2023 21:28:48 +0000
+Message-ID: <274827.patch.dbb7b67b569c@nixpkgs.nixlore.dev>
 In-Reply-To: <274827@nixpkgs.nixlore.dev>
 References: <274827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274827/commits/9eaa23ac72bc10ef21f0a0a86b335cf6d990ac13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274827/commits/dbb7b67b569cf5149ca38347b6457806cfdb7c76
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/glslang/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/libraries/aws-sdk-cpp/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
-index 0f75d09098be..ff55201ebd03 100644
---- a/pkgs/development/compilers/glslang/default.nix
-+++ b/pkgs/development/compilers/glslang/default.nix
-@@ -26,9 +26,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+index a22cd04b5efd..448139358e65 100644
+--- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
++++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+@@ -78,8 +78,6 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [ cmake python3 bison jq ];
+   # propagation is needed for Security.framework to be available when linking
+   propagatedBuildInputs = [ aws-crt-cpp ];
+-  # Ensure the linker is using atomic when compiling for RISC-V, otherwise fails
+-  LDFLAGS = lib.optionalString stdenv.hostPlatform.isRiscV "-latomic";
  
--  # Workaround missing atomic ops with gcc <13
--  env.LDFLAGS = lib.optionalString stdenv.hostPlatform.isRiscV "-latomic";
--
-   postPatch = ''
-     cp --no-preserve=mode -r "${spirv-tools.src}" External/spirv-tools
-     ln -s "${spirv-headers.src}" External/spirv-tools/external/spirv-headers
+   cmakeFlags = [
+     "-DBUILD_DEPS=OFF"

@@ -1,42 +1,53 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/netdata: add docker and podman support
-Date: Sat, 16 Dec 2023 01:12:31 +0000
-Message-ID: <274577.patch.218715f2ab92@nixpkgs.nixlore.dev>
-In-Reply-To: <274577@nixpkgs.nixlore.dev>
-References: <274577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.slurm: run an example from mpich
+Date: Sat, 16 Dec 2023 01:20:55 +0000
+Message-ID: <274578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274577/commits/218715f2ab9251b604be09ee063e54ca4adfb873
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274578
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/netdata.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-index ec6aa5615039..5aa58b876151 100644
---- a/nixos/modules/services/monitoring/netdata.nix
-+++ b/nixos/modules/services/monitoring/netdata.nix
-@@ -208,7 +208,9 @@ in {
-       wantedBy = [ "multi-user.target" ];
-       path = (with pkgs; [ curl gawk iproute2 which procps bash ])
-         ++ lib.optional cfg.python.enable (pkgs.python3.withPackages cfg.python.extraPackages)
--        ++ lib.optional config.virtualisation.libvirtd.enable (config.virtualisation.libvirtd.package);
-+        ++ lib.optional config.virtualisation.libvirtd.enable config.virtualisation.libvirtd.package
-+        ++ lib.optional config.virtualisation.docker.enable config.virtualisation.docker.package
-+        ++ lib.optionals config.virtualisation.podman.enable [ pkgs.jq config.virtualisation.podman.package ];
-       environment = {
-         PYTHONPATH = "${cfg.package}/libexec/netdata/python.d/python_modules";
-         NETDATA_PIPENAME = "/run/netdata/ipc";
-@@ -351,6 +353,8 @@ in {
-       ${defaultUser} = {
-         group = defaultUser;
-         isSystemUser = true;
-+        extraGroups = lib.optional config.virtualisation.docker.enable "docker"
-+          ++ lib.optional config.virtualisation.podman.enable "podman";
-       };
-     };
- 
+Superseded by https://github.com/NixOS/nixpkgs/pull/277349
+
+Tests a random snippet shipped with mpich, ensuring that if we observe errors they're not caused by the code written in Nixpkgs (referring to the `mpitestC` in `nixosTests.slurm`).
+
+I'll rearrange this in a bit
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274578
+base-commit: 0f10e1681d87c273a5c4a6d1b51d0b419c363793

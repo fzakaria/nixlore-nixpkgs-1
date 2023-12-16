@@ -1,23 +1,15 @@
-From: "KodyVB" <KodyVB@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: betterbird graphic bug
-Date: Sat, 16 Dec 2023 01:14:09 +0000
-Message-ID: <273848.c1858657049@nixpkgs.nixlore.dev>
-In-Reply-To: <273848@nixpkgs.nixlore.dev>
-References: <273848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-run-bin: 1.5.0 -> 1.6.0
+Date: Sat, 16 Dec 2023 01:27:34 +0000
+Message-ID: <273974.c1858665854@nixpkgs.nixlore.dev>
+In-Reply-To: <273974@nixpkgs.nixlore.dev>
+References: <273974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273848#issuecomment-1858657049
-X-GitHub-Login: KodyVB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273974#issuecomment-1858665854
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been experiencing the same problem, and when I open Betterbird I get the following in the terminal:
-
-```sh
-Crash Annotation GraphicsCriticalError: |[0][GFX1-]: vaapitest: ERROR (t=0.770403) [GFX1-]: vaapitest: ERROR
-Crash Annotation GraphicsCriticalError: |[0][GFX1-]: vaapitest: ERROR (t=0.770403) |[1][GFX1-]: vaapitest: VA-API test failed: failed to initialise VAAPI connection.
- (t=0.770436) [GFX1-]: vaapitest: VA-API test failed: failed to initialise VAAPI connection.
-```
-
-I'm using version 115.4.2-bb17 from 23.11
+Thank you.

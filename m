@@ -1,41 +1,79 @@
-From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
+From: "Rebecca Kelly" <bk@ancilla.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sigal: 2.3 -> 2.4
-Date: Sat, 16 Dec 2023 02:21:03 +0000
-Message-ID: <274590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sigal: 2.3 -> 2.4
+Date: Sat, 16 Dec 2023 02:21:04 +0000
+Message-ID: <274590.patch.b28ae18dd01e@nixpkgs.nixlore.dev>
+In-Reply-To: <274590@nixpkgs.nixlore.dev>
+References: <274590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274590/commits/b28ae18dd01e1284b8485811dea603bd39781441
 X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the broken build on nixpkgs 23.11/unstable, and we can drop the permissions patch because it's included upstream.
-
-## Description of changes
-
-Full changelog [here](http://sigal.saimon.org/en/latest/changelog.html). Mostly bugfixes, shouldn't break anything. Requires Pillow ≥ 8, which shouldn't be a problem here.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This fixes the broken build on nixpkgs 23.11/unstable, and we can drop the
+permissions patch because it's included upstream.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/274590
-base-commit: 4af71d195d62389bbd82470f8fcda6617bd9aac2
+ .../misc/sigal/copytree-permissions.patch        | 16 ----------------
+ pkgs/applications/misc/sigal/default.nix         | 12 ++++++------
+ 2 files changed, 6 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/applications/misc/sigal/copytree-permissions.patch
+
+diff --git a/pkgs/applications/misc/sigal/copytree-permissions.patch b/pkgs/applications/misc/sigal/copytree-permissions.patch
+deleted file mode 100644
+index 352e1f0d2dcc..000000000000
+--- a/pkgs/applications/misc/sigal/copytree-permissions.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+-diff -Nurp sigal-2.3.orig/sigal/writer.py sigal-2.3/sigal/writer.py
+---- sigal-2.3.orig/sigal/writer.py	2022-08-08 19:43:10.934707194 +0200
+-+++ sigal-2.3/sigal/writer.py	2022-08-08 19:44:57.542382532 +0200
+-@@ -103,7 +103,11 @@ class AbstractWriter:
+-             os.path.join(THEMES_PATH, 'default', 'static'),
+-             os.path.join(self.theme, 'static'),
+-         ):
+--            shutil.copytree(static_path, self.theme_path, dirs_exist_ok=True)
+-+            # https://stackoverflow.com/a/17022146/4935114
+-+            orig_copystat = shutil.copystat
+-+            shutil.copystat = lambda x, y: x
+-+            shutil.copytree(static_path, self.theme_path, dirs_exist_ok=True, copy_function=shutil.copy)
+-+            shutil.copystat = orig_copystat
+- 
+-         if self.settings["user_css"]:
+-             if not os.path.exists(self.settings["user_css"]):
+diff --git a/pkgs/applications/misc/sigal/default.nix b/pkgs/applications/misc/sigal/default.nix
+index 7a3988a4cda3..145c34b7f8c0 100644
+--- a/pkgs/applications/misc/sigal/default.nix
++++ b/pkgs/applications/misc/sigal/default.nix
+@@ -7,15 +7,17 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "sigal";
+-  version = "2.3";
+-  format = "setuptools";
++  version = "2.4";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit version pname;
+-    hash = "sha256-4Zsb/OBtU/jV0gThEYe8bcrb+6hW+hnzQS19q1H409Q=";
++    hash = "sha256-pDTaqtqfuk7tACkyaKClTJotuVcTKli5yx1wbEM93TM=";
+   };
+ 
+-  patches = [ ./copytree-permissions.patch ];
++  nativeBuildInputs = with python3.pkgs; [
++    setuptools-scm
++  ];
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+     # install_requires
+@@ -31,8 +33,6 @@ python3.pkgs.buildPythonApplication rec {
+     feedgenerator
+     zopfli
+     cryptography
+-
+-    setuptools # needs pkg_resources
+   ];
+ 
+   nativeCheckInputs = [

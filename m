@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iwd: revert test that's broken on aarch64-linux
-Date: Sat, 16 Dec 2023 21:23:56 +0000
-Message-ID: <273644.c1858933146@nixpkgs.nixlore.dev>
-In-Reply-To: <273644@nixpkgs.nixlore.dev>
-References: <273644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 13.11 -> 13.12
+Date: Sat, 16 Dec 2023 21:49:10 +0000
+Message-ID: <273681.r1785312071@nixpkgs.nixlore.dev>
+In-Reply-To: <273681@nixpkgs.nixlore.dev>
+References: <273681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273644#issuecomment-1858933146
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273681#pullrequestreview-1785312071
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed `iwd` fix as https://github.com/NixOS/nixpkgs/pull/274824
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

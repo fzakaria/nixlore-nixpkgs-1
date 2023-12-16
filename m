@@ -1,17 +1,27 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qrtool: 0.8.5 -> 0.10.0
-Date: Sat, 16 Dec 2023 20:36:52 +0000
-Message-ID: <274806.r1785303382@nixpkgs.nixlore.dev>
-In-Reply-To: <274806@nixpkgs.nixlore.dev>
-References: <274806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ssh3: init at 0.1.7, nixos/ssh3: init
+Date: Sat, 16 Dec 2023 20:39:32 +0000
+Message-ID: <274704.rc1428910431@nixpkgs.nixlore.dev>
+In-Reply-To: <274704.rc1428904802@nixpkgs.nixlore.dev>
+References: <274704@nixpkgs.nixlore.dev> <274704.rc1428904802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274806#pullrequestreview-1785303382
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274704#discussion_r1428910431
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ss/ssh3/package.nix b/pkgs/by-name/ss/ssh3/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  ];
+> +
+> +  vendorHash = "sha256-ZtKxAKNyMnZ8v96GUUm4EukdIJD+ITDW9kHOez7nYmg=";
+> +
+> +  ldflags = [ "-s" "-w" ];
+> +
+> +  meta = with lib; {
+> +    description = "Revisit of the SSH protocol using QUIC + TLS 1.3 and HTTP authorization";
 
-Reviewed-by: artemist <artemist@users.noreply.github.com>
+Fair enough!

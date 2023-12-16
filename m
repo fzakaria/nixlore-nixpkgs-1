@@ -1,98 +1,56 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] SDL_image: 1.2.12 -> 1.2.12-unstable-2025-02-13
-Date: Sat, 16 Dec 2023 22:14:49 +0000
-Message-ID: <274836.patch.2e4f81754e92@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] SDL_net: 1.2.8 -> 1.2.8-unstable-2024-04-23
+Date: Sat, 16 Dec 2023 22:14:50 +0000
+Message-ID: <274836.patch.c4fdb21efd84@nixpkgs.nixlore.dev>
 In-Reply-To: <274836@nixpkgs.nixlore.dev>
 References: <274836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274836/commits/2e4f81754e928ed25032677900f415b93b65045e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274836/commits/c4fdb21efd847fb4b2e13938329d274d7c12aab4
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libsdl-org/SDL_image/compare/release-1.2.12...74e8d577216e3c3a969e67b68b2e4769fcbf8fdd
+Diff: https://github.com/libsdl-org/SDL_net/compare/release-1.2.8...0043be2e559f8d562d04bf62d6e3f4162ed8edad
 ---
- .../sd/SDL_image/clang16-webp-errors.patch    | 16 ----------
- pkgs/by-name/sd/SDL_image/package.nix         | 32 ++++++++-----------
- 2 files changed, 14 insertions(+), 34 deletions(-)
- delete mode 100644 pkgs/by-name/sd/SDL_image/clang16-webp-errors.patch
+ pkgs/by-name/sd/SDL_net/package.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/sd/SDL_image/clang16-webp-errors.patch b/pkgs/by-name/sd/SDL_image/clang16-webp-errors.patch
-deleted file mode 100644
-index b696dcc9904c..000000000000
---- a/pkgs/by-name/sd/SDL_image/clang16-webp-errors.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--diff -ur a/IMG_webp.c b/IMG_webp.c
----- a/IMG_webp.c	2012-01-20 20:51:33.000000000 -0500
--+++ b/IMG_webp.c	2024-07-24 20:48:58.697398200 -0400
--@@ -47,9 +47,9 @@
-- static struct {
-- 	int loaded;
-- 	void *handle;
---	int/*VP8StatuCode*/ (*webp_get_features_internal) (const uint8_t *data, uint32_t data_size, WebPBitstreamFeatures* const features, int decoder_abi_version);
---	uint8_t*	(*webp_decode_rgb_into) (const uint8_t* data, uint32_t data_size, uint8_t* output_buffer, int output_buffer_size, int output_stride);
---	uint8_t*	(*webp_decode_rgba_into) (const uint8_t* data, uint32_t data_size, uint8_t* output_buffer, int output_buffer_size, int output_stride);
--+	VP8StatusCode	(*webp_get_features_internal) (const uint8_t *data, size_t data_size, WebPBitstreamFeatures* const features, int decoder_abi_version);
--+	uint8_t*	(*webp_decode_rgb_into) (const uint8_t* data, size_t data_size, uint8_t* output_buffer, size_t output_buffer_size, int output_stride);
--+	uint8_t*	(*webp_decode_rgba_into) (const uint8_t* data, size_t data_size, uint8_t* output_buffer, size_t output_buffer_size, int output_stride);
-- } lib;
-- 
-- #ifdef LOAD_WEBP_DYNAMIC
-diff --git a/pkgs/by-name/sd/SDL_image/package.nix b/pkgs/by-name/sd/SDL_image/package.nix
-index 61943b2896be..361d33641b6f 100644
---- a/pkgs/by-name/sd/SDL_image/package.nix
-+++ b/pkgs/by-name/sd/SDL_image/package.nix
-@@ -1,8 +1,7 @@
+diff --git a/pkgs/by-name/sd/SDL_net/package.nix b/pkgs/by-name/sd/SDL_net/package.nix
+index 125f68558f91..49d16a72c5ad 100644
+--- a/pkgs/by-name/sd/SDL_net/package.nix
++++ b/pkgs/by-name/sd/SDL_net/package.nix
+@@ -1,20 +1,23 @@
  {
    lib,
    SDL,
--  fetchpatch,
 -  fetchurl,
 +  fetchFromGitHub,
-   giflib,
-   libXpm,
-   libjpeg,
-@@ -11,29 +10,20 @@
-   libwebp,
    pkg-config,
    stdenv,
 +  unstableGitUpdater,
+   # Boolean flags
+   enableSdltest ? (!stdenv.hostPlatform.isDarwin),
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "SDL_image";
--  version = "1.2.12";
-+  version = "1.2.12-unstable-2025-02-13";
+   pname = "SDL_net";
+-  version = "1.2.8";
++  version = "1.2.8-unstable-2024-04-23";
  
 -  src = fetchurl {
--    url = "https://www.libsdl.org/projects/SDL_image/release/SDL_image-${finalAttrs.version}.tar.gz";
--    hash = "sha256-C5ByKYRWEATehIR3RNVmgJ27na9zKp5QO5GhtahOVpk=";
+-    url = "http://www.libsdl.org/projects/SDL_net/release/SDL_net-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-X0p6i7iE95PCeKw/NxO+QZgMXu3M7P8CYEETR3FPrLQ=";
 +  src = fetchFromGitHub {
 +    owner = "libsdl-org";
-+    repo = "SDL_image";
-+    rev = "74e8d577216e3c3a969e67b68b2e4769fcbf8fdd";
-+    hash = "sha256-WSNH7Pw/tL5rgPQtOjxRGp2UlYSJJmXS2YQS+fAkXSc=";
++    repo = "SDL_net";
++    rev = "0043be2e559f8d562d04bf62d6e3f4162ed8edad";
++    hash = "sha256-/W1Mq6hzJNNwpcx+VUT4DRGP3bE06GGMbYDGHBc4XlQ=";
    };
  
--  patches = [
--    # Fixed security vulnerability in XCF image loader
--    (fetchpatch {
--      name = "CVE-2017-2887";
--      url = "https://github.com/libsdl-org/SDL_image/commit/e7723676825cd2b2ffef3316ec1879d7726618f2.patch";
--      includes = [ "IMG_xcf.c" ];
--      hash = "sha256-Z0nyEtE1LNGsGsN9SFG8ZyPDdunmvg81tUnEkrJQk5w=";
--    })
--    # Fixes incompatible function pointer type errors with clang 16
--    ./clang16-webp-errors.patch
--  ];
--
-   configureFlags = [
-     # Disable dynamic loading or else dlopen will fail because of no proper
-     # rpath
-@@ -70,6 +60,12 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+@@ -32,6 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
  
    strictDeps = true;
  
@@ -103,5 +61,5 @@ index 61943b2896be..361d33641b6f 100644
 +  };
 +
    meta = {
-     homepage = "http://www.libsdl.org/projects/SDL_image/";
-     description = "SDL image library";
+     homepage = "https://github.com/libsdl-org/SDL_net";
+     description = "SDL networking library";

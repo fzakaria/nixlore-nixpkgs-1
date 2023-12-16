@@ -1,17 +1,17 @@
-From: "theory" <theory@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install postgreSQL extension pgTAP 1.3.1
-Date: Sat, 16 Dec 2023 23:26:22 +0000
-Message-ID: <272232.c1858984960@nixpkgs.nixlore.dev>
-In-Reply-To: <272232@nixpkgs.nixlore.dev>
-References: <272232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnscontrol: 4.6.2 -> 4.7.3
+Date: Sat, 16 Dec 2023 23:41:01 +0000
+Message-ID: <272138.r1785318918@nixpkgs.nixlore.dev>
+In-Reply-To: <272138@nixpkgs.nixlore.dev>
+References: <272138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272232#issuecomment-1858984960
-X-GitHub-Login: theory
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272138#pullrequestreview-1785318918
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect your packaging stuff will need to be updated to add installation of the shared library added to v1.3.1. Just copy `pgtap.so` (I assume the extension is `.so`) from the `lib` directory to the lib directory in your packaging build destination after building pgTAP.
+Approved.
 
-See theory/pgtap#315 for discussion about adding the shared library.
+Reviewed-by: marsam <marsam@users.noreply.github.com>

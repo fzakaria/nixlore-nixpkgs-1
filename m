@@ -1,62 +1,38 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "hpfr" <hpfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.24.3 -> 0.24.4
-Date: Sat, 16 Dec 2023 18:19:02 +0000
-Message-ID: <274778.patch.86b7a778d99f@nixpkgs.nixlore.dev>
-In-Reply-To: <274778@nixpkgs.nixlore.dev>
-References: <274778@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_vte_0.74.1_=E2=86=92_0.74.2?=
+Date: Sat, 16 Dec 2023 18:28:45 +0000
+Message-ID: <274779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274778/commits/86b7a778d99f08c664de145c454fe7772cc4f2a5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274779
+X-GitHub-Login: hpfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/netbirdio/netbird/compare/v0.24.3...v0.24.4
+They apparently fixed the issue where the cursor wouldn’t show up in new tabs. Needs backport to 23.11. Thanks!
+- https://gitlab.gnome.org/GNOME/gnome-terminal/-/issues/8021#note_1941648
+- https://gitlab.gnome.org/GNOME/vte/-/compare/0.74.1...0.74.2?from_project_id=1893&straight=false
+- Package name: vte
+- Latest released version: 0.74.2
+- Current version on the unstable channel: 0.74.1
+- Current version on the stable/release channel: 0.74.1
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-Changelog: https://github.com/netbirdio/netbird/releases/tag/v0.24.4
-(cherry picked from commit 7bd442f236ae60b2eef0d4b79c7251834e004ff5)
+**Notify maintainers**
+
+@bobby285271 @jtojnar
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
 ---
- pkgs/tools/networking/netbird/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index c74d08029986..28bda2203ffc 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -17,6 +17,7 @@
- , UserNotifications
- , WebKit
- , ui ? false
-+, netbird-ui
- }:
- let
-   modules =
-@@ -30,16 +31,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.24.3";
-+  version = "0.24.4";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-r/2P0QeILO0t5GIXD6yrqdUdOpPzNfBIniPhKdlJ+0g=";
-+    hash = "sha256-m3LGxRUo1ModiSS1O1e5B513hRe42WuBo7GWYf/oaHA=";
-   };
- 
--  vendorHash = "sha256-FTr36gndWTrpEKo7KXdZJIR7aM0jrEOTFm1JlxokRaw=";
-+  vendorHash = "sha256-lto71mayUJGDiKPSoKJD2DmIJikhv6sjEGsW4Ls1UUM=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
-@@ -100,6 +101,7 @@ buildGoModule rec {
- 
-   passthru = {
-     tests.netbird = nixosTests.netbird;
-+    tests.netbird-ui = netbird-ui;
-     updateScript = nix-update-script { };
-   };
- 
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/274779

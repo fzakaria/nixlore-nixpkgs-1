@@ -1,47 +1,65 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] luaPlugins.nlua-nvim: deprecate in favor of neodev.nvim
-Date: Sat, 16 Dec 2023 16:27:32 +0000
-Message-ID: <274757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luaPlugins.nlua-nvim: deprecate in favor of neodev.nvim
+Date: Sat, 16 Dec 2023 16:27:33 +0000
+Message-ID: <274757.patch.675f9dc034c2@nixpkgs.nixlore.dev>
+In-Reply-To: <274757@nixpkgs.nixlore.dev>
+References: <274757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274757/commits/675f9dc034c22703052916fd38139bb0c02dfc15
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ------------
+ .../editors/vim/plugins/vim-plugin-names             |  1 -
+ pkgs/development/lua-modules/aliases.nix             |  1 +
+ 3 files changed, 1 insertion(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274757
-base-commit: bb6cf10a57b762ca24e4a1b791b49e2216816cf2
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index d416b48f8930..40f2e163d0d5 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6599,18 +6599,6 @@ final: prev:
+     meta.homepage = "https://github.com/tamago324/nlsp-settings.nvim/";
+   };
+ 
+-  nlua-nvim = buildVimPlugin {
+-    pname = "nlua.nvim";
+-    version = "2022-12-20";
+-    src = fetchFromGitHub {
+-      owner = "tjdevries";
+-      repo = "nlua.nvim";
+-      rev = "01aa428ff00605d52d0c0ece560f6a6d7971726b";
+-      sha256 = "1v80qmhhqc1frpvnz42wa84qaz6xkasyrz59aisifp1vqcn01lgk";
+-    };
+-    meta.homepage = "https://github.com/tjdevries/nlua.nvim/";
+-  };
+-
+   nnn-vim = buildVimPlugin {
+     pname = "nnn.vim";
+     version = "2023-05-23";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 13fe9fdbc27b..8f46539cbbe8 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -554,7 +554,6 @@ https://github.com/EdenEast/nightfox.nvim/,,
+ https://github.com/zah/nim.vim/,,
+ https://github.com/figsoda/nix-develop.nvim/,HEAD,
+ https://github.com/tamago324/nlsp-settings.nvim/,main,
+-https://github.com/tjdevries/nlua.nvim/,,
+ https://github.com/mcchrish/nnn.vim/,,
+ https://github.com/shortcuts/no-neck-pain.nvim/,HEAD,
+ https://github.com/folke/noice.nvim/,HEAD,
+diff --git a/pkgs/development/lua-modules/aliases.nix b/pkgs/development/lua-modules/aliases.nix
+index 8f4ed9799c2c..d5d67c237d6a 100644
+--- a/pkgs/development/lua-modules/aliases.nix
++++ b/pkgs/development/lua-modules/aliases.nix
+@@ -41,4 +41,5 @@ in
+ mapAliases {
+   lpty = throw "lpy was removed because broken and unmaintained "; # added 2023-10-14
+   cyrussasl = throw "cyrussasl was removed because broken and unmaintained "; # added 2023-10-18
++  nlua-nvim = throw "nlua-nvim is deprecated, use neodev-nvim instead"; # added 2023-12-16
+ }

@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] step-ca: 0.25.0 -> 0.25.2
-Date: Sat, 16 Dec 2023 17:19:33 +0000
-Message-ID: <274770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] step-ca: 0.25.0 -> 0.25.2
+Date: Sat, 16 Dec 2023 17:19:34 +0000
+Message-ID: <274770.patch.5f33404b9501@nixpkgs.nixlore.dev>
+In-Reply-To: <274770@nixpkgs.nixlore.dev>
+References: <274770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274770/commits/5f33404b95017bf1f01bee885ca86ed1464a5da2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,56 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/smallstep/certificates/compare/refs/tags/v0.25.0...v0.25.2
 
 Changelog: https://github.com/smallstep/certificates/releases/tag/v0.25.2
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/step-ca/default.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274770
-base-commit: 5b7cb40cfb4f9e7fa26003ead05e0d516cfcb721
+diff --git a/pkgs/tools/security/step-ca/default.nix b/pkgs/tools/security/step-ca/default.nix
+index 7e149ad143bf..5c1463ec117b 100644
+--- a/pkgs/tools/security/step-ca/default.nix
++++ b/pkgs/tools/security/step-ca/default.nix
+@@ -12,20 +12,24 @@
+ 
+ buildGoModule rec {
+   pname = "step-ca";
+-  version = "0.25.0";
++  version = "0.25.2";
+ 
+   src = fetchFromGitHub {
+     owner = "smallstep";
+     repo = "certificates";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-CO9Qjx4D6qNGjOdva88KRCJOQq85r5U5nwmXC1G94dY=";
++    hash = "sha256-cP3QypBNWGbr7R7lJLfaoBh6C37ubGuaxnxWlZ1Z000=";
+   };
+ 
+-  vendorHash = "sha256-Weq8sS+8gsfdoVSBDm8E2DCrngfNsolqQR2/yd9etPo=";
++  vendorHash = "sha256-AXMMpzXEhdKSGeVg/KK2NEgalxIXP6DUTcoxOQVqow4=";
+ 
+-  ldflags = [ "-buildid=" ];
++  ldflags = [
++    "-buildid="
++  ];
+ 
+-  nativeBuildInputs = lib.optionals hsmSupport [ pkg-config ];
++  nativeBuildInputs = lib.optionals hsmSupport [
++    pkg-config
++  ];
+ 
+   buildInputs =
+     lib.optionals (hsmSupport && stdenv.isLinux) [ pcsclite ]
+@@ -43,9 +47,14 @@ buildGoModule rec {
+     install -Dm444 -t $out/lib/systemd/system systemd/step-ca.service
+   '';
+ 
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
+   # Tests start http servers which need to bind to local addresses:
+   # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+   __darwinAllowLocalNetworking = true;
++
+   # Tests need to run in a reproducible order, otherwise they run unreliably on
+   # (at least) x86_64-linux.
+   checkFlags = [ "-p 1" ];

@@ -1,35 +1,27 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Fri, 15 Dec 2023 23:25:14 +0000
-Message-ID: <272380.c1858603455@nixpkgs.nixlore.dev>
-In-Reply-To: <272380@nixpkgs.nixlore.dev>
-References: <272380@nixpkgs.nixlore.dev>
+Date: Sat, 16 Dec 2023 00:21:39 +0000
+Message-ID: <272380.rc1428605894@nixpkgs.nixlore.dev>
+In-Reply-To: <272380.patch.c12b2a0b196a@nixpkgs.nixlore.dev>
+References: <272380@nixpkgs.nixlore.dev> <272380.patch.c12b2a0b196a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#issuecomment-1858603455
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1428605894
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to run `fastddsgen.updateDeps`. On a NixOS system, I get:
+> diff --git a/doc/languages-frameworks/gradle.section.md b/doc/languages-frameworks/gradle.section.md
+> @@ -0,0 +1,137 @@
+> [...]
+> +    mkdir -p $out/opt/
+> +    cp -r ./build/jextract $out/opt/jextract
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  postFixup = ''
+> +    makeWrapper "$out/opt/jextract/bin/jextract" "$out/bin/jextract"
 
-    error: creating directory '/tmp/nix-shell-1-0': Read-only file system
-
-Full log [here](https://gist.github.com/wentasah/fa72d19371e012a0c5f6a419ca0f449e).
-
-When I do the same on non-NixOS distro, the error is different:
-
-```
-...
-[I][2023-12-16T00:19:23+0100] Executing '/nix/store/x0xwspxbsysw7vkf2947yl4bzf7hlhr7-gradle-commands.sh' for '[STANDALONE MODE]'
-/usr/bin/env: 'nix-shell': No such file or directory
-[I][2023-12-16T00:19:23+0100] pid=2584153 ([STANDALONE MODE]) exited with status: 127, (PIDs left: 0)
-```
-
-Of course, `nix-shell` is in my $PATH:
-```
-$ which nix-shell                                                   
-/nix/var/nix/profiles/default/bin/nix-shell
-```
-As far as I understand,  this nix-shell is called from `nsjail`, where the environment might be different.
+If people would ask if opt if prefered over share, what would we tell them?

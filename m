@@ -1,49 +1,73 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geant4: 11.1.3 -> 11.2.0
-Date: Sat, 16 Dec 2023 08:10:31 +0000
-Message-ID: <274661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geant4: 11.1.3 -> 11.2.0
+Date: Sat, 16 Dec 2023 08:10:32 +0000
+Message-ID: <274661.patch.9c1a7ff6f708@nixpkgs.nixlore.dev>
+In-Reply-To: <274661@nixpkgs.nixlore.dev>
+References: <274661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274661/commits/9c1a7ff6f70830f446467d13c7dcbb4efb897101
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes: #274623
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/physics/geant4/datasets.nix            | 12 ++++++------
+ .../development/libraries/physics/geant4/default.nix |  4 ++--
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274661
-base-commit: 3dda6d5ed56af34534dd4cdcdd85627df25aec55
+diff --git a/pkgs/development/libraries/physics/geant4/datasets.nix b/pkgs/development/libraries/physics/geant4/datasets.nix
+index 149f541ee42f..bfe1cf1139ae 100644
+--- a/pkgs/development/libraries/physics/geant4/datasets.nix
++++ b/pkgs/development/libraries/physics/geant4/datasets.nix
+@@ -42,8 +42,8 @@ in
+ 
+     {
+       pname = "G4EMLOW";
+-      version = "8.2";
+-      sha256 = "sha256-PXdoJk/1pTvLlgh2BLvhHGC3/qkKqsj30SUhg+Go5Cc=";
++      version = "8.5";
++      sha256 = "sha256-ZrrKSaxdReKsEMEltPsmYiXlEYA+ZpgZCc6c0+m873M=";
+       envvar = "LE";
+     }
+ 
+@@ -77,15 +77,15 @@ in
+ 
+     {
+       pname = "G4ABLA";
+-      version = "3.1";
+-      sha256 = "sha256-dpiwUrWL8bmIa+rNvWr2B63B4Jn8cwq2shz38JDAJ+0=";
++      version = "3.3";
++      sha256 = "sha256-HgQbMlLunO+IbWJPdT5pMwOqMtfl7zu6h7NPNtkuorE=";
+       envvar = "ABLA";
+     }
+ 
+     {
+       pname = "G4INCL";
+-      version = "1.0";
+-      sha256 = "sha256-cWFhghrp89BWX788LPNPTgLj5RnrQZqCI27vIsLENn0=";
++      version = "1.2";
++      sha256 = "sha256-+ICxYHPuCpLXSU8ydqbVLU3h02d6DUx8WHADlu0OGn4=";
+       envvar = "INCL";
+     }
+ 
+diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
+index b2b368f0349e..516d42aa577d 100644
+--- a/pkgs/development/libraries/physics/geant4/default.nix
++++ b/pkgs/development/libraries/physics/geant4/default.nix
+@@ -48,12 +48,12 @@ in
+ lib.warnIf (enableQT != false) "geant4: enableQT is deprecated, please use enableQt"
+ 
+ stdenv.mkDerivation rec {
+-  version = "11.1.3";
++  version = "11.2.0";
+   pname = "geant4";
+ 
+   src = fetchurl {
+     url = "https://cern.ch/geant4-data/releases/geant4-v${version}.tar.gz";
+-    hash = "sha256-TF++pnidjWGe2sygYx1rUhGmDhv5l0w9P6ue+eImkvU=";
++    hash = "sha256-Rq1/qzxctL0L3XfdbT4igxhIGSNby8AbLRF9gbNVlqY=";
+   };
+ 
+   # Fix broken paths in a .pc

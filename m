@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] peertube: 5.2.1 -> 6.0.3
-Date: Sat, 16 Dec 2023 18:41:33 +0000
-Message-ID: <273769.r1785254294@nixpkgs.nixlore.dev>
-In-Reply-To: <273769@nixpkgs.nixlore.dev>
-References: <273769@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: typst-lsp
+Date: Sat, 16 Dec 2023 18:45:02 +0000
+Message-ID: <273835.closed.1702752302@nixpkgs.nixlore.dev>
+In-Reply-To: <273835@nixpkgs.nixlore.dev>
+References: <273835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273769#pullrequestreview-1785254294
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273835
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-didn't try it but looks overhaul pretty good already
+Closed.

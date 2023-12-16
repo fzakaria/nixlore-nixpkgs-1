@@ -1,15 +1,22 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conmon: 2.1.8 -> 2.1.9
-Date: Sat, 16 Dec 2023 09:13:54 +0000
-Message-ID: <274381.c1858769966@nixpkgs.nixlore.dev>
-In-Reply-To: <274381@nixpkgs.nixlore.dev>
-References: <274381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.anova-wifi: init at 0.10.3
+Date: Sat, 16 Dec 2023 09:41:50 +0000
+Message-ID: <274149.c1858775330@nixpkgs.nixlore.dev>
+In-Reply-To: <274149@nixpkgs.nixlore.dev>
+References: <274149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274381#issuecomment-1858769966
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274149#issuecomment-1858775330
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this broke `nixosTests.podman` https://github.com/NixOS/nixpkgs/issues/274655
+Result of `nixpkgs-review pr 274149` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.anova-wifi
+- python310Packages.anova-wifi.dist
+- python311Packages.anova-wifi
+- python311Packages.anova-wifi.dist

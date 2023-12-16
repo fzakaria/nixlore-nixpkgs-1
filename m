@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Sat, 16 Dec 2023 00:56:48 +0000
-Message-ID: <272380.rc1428621357@nixpkgs.nixlore.dev>
-In-Reply-To: <272380.patch.ac7944dab491@nixpkgs.nixlore.dev>
-References: <272380@nixpkgs.nixlore.dev> <272380.patch.ac7944dab491@nixpkgs.nixlore.dev>
+Date: Sat, 16 Dec 2023 00:58:07 +0000
+Message-ID: <272380.rc1428621896@nixpkgs.nixlore.dev>
+In-Reply-To: <272380.patch.d895bc0049f0@nixpkgs.nixlore.dev>
+References: <272380@nixpkgs.nixlore.dev> <272380.patch.d895bc0049f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1428621357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1428621896
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/shattered-pixel-dungeon/shorter-pixel-dungeon.nix b/pkgs/games/shattered-pixel-dungeon/shorter-pixel-dungeon.nix
-> @@ -13,12 +13,7 @@ callPackage ./generic.nix rec {
-> [...]
+> diff --git a/pkgs/tools/security/jadx/default.nix b/pkgs/tools/security/jadx/default.nix
+> @@ -16,97 +15,30 @@ let
+>    pname = "jadx";
+>    version = "1.4.7";
 >  
-> -  postPatch = ''
-> -    substituteInPlace build.gradle \
-> -      --replace "gdxControllersVersion = '2.2.4-SNAPSHOT'" "gdxControllersVersion = '2.2.3'"
-> -  '';
-> -
-> -  depsHash = "sha256-MUUeWZUCVPakK1MJwn0lPnjAlLpPWB/J17Ad68XRcHg=";
-> +  depsPath = "deps-shorter.json";
+> +in stdenv.mkDerivation (finalAttrs: {
+> +  inherit pname version;
 
-Maybe it would be a bit cleaner, to put each variant into its own subdirectory with its deps.json file.
+```suggestion
+in stdenv.mkDerivation (finalAttrs: {
+  pname = "jadx";
+  version = "1.4.7";
+```
+
+nit

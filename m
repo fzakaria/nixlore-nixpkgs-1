@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "higebu" <higebu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeium: 1.4.26 -> 1.6.10
-Date: Sat, 16 Dec 2023 05:45:12 +0000
-Message-ID: <274116.merged.1702705512@nixpkgs.nixlore.dev>
-In-Reply-To: <274116@nixpkgs.nixlore.dev>
-References: <274116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobgp: 3.20.0 -> 3.21.0
+Date: Sat, 16 Dec 2023 05:54:49 +0000
+Message-ID: <274458.r1785134656@nixpkgs.nixlore.dev>
+In-Reply-To: <274458@nixpkgs.nixlore.dev>
+References: <274458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274116
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274458#pullrequestreview-1785134656
+X-GitHub-Login: higebu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e407ebeed0aca83a61dd9ad29f200da4d992cf43.
+Approved.
+
+Reviewed-by: higebu <higebu@users.noreply.github.com>

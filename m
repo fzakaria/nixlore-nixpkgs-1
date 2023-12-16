@@ -1,15 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libre: 3.6.2 -> 3.7.0
-Date: Sat, 16 Dec 2023 19:32:57 +0000
-Message-ID: <274684.merged.1702755177@nixpkgs.nixlore.dev>
-In-Reply-To: <274684@nixpkgs.nixlore.dev>
-References: <274684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] presenterm: 0.3.0 -> 0.4.0
+Date: Sat, 16 Dec 2023 19:38:23 +0000
+Message-ID: <274748.r1785259485@nixpkgs.nixlore.dev>
+In-Reply-To: <274748@nixpkgs.nixlore.dev>
+References: <274748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274684
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274748#pullrequestreview-1785259485
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8fd23629b3910e8bdbd313e29532d3e33dd73d5.
+Approved.
+
+LGTM,
+
+I have done some testing on the Latex and typst features using pandoc and typst, and they work like a charm.
+
+Thank you @GaetanLepage!
+
+Reviewed-by: MikaelFangel <MikaelFangel@users.noreply.github.com>

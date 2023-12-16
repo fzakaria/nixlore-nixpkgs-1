@@ -1,78 +1,53 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] aiohttp-middlewares: init at 2.2.1
-Date: Sat, 16 Dec 2023 23:55:28 +0000
-Message-ID: <274848.patch.f7757f3ab462@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] opsdroid: 0.25.0 -> 0.28.0
+Date: Sat, 16 Dec 2023 23:55:29 +0000
+Message-ID: <274848.patch.928e14c32425@nixpkgs.nixlore.dev>
 In-Reply-To: <274848@nixpkgs.nixlore.dev>
 References: <274848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274848/commits/f7757f3ab4629b78c15015b010478ee0b5c329a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274848/commits/928e14c3242563ca98008b8c0ea94621bbd49881
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../aiohttp-middlewares/default.nix           | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiohttp-middlewares/default.nix
+https://github.com/opsdroid/opsdroid/releases/tag/v0.28.0
+https://github.com/opsdroid/opsdroid/releases/tag/v0.27.0
+https://github.com/opsdroid/opsdroid/releases/tag/v0.26.0
 
-diff --git a/pkgs/development/python-modules/aiohttp-middlewares/default.nix b/pkgs/development/python-modules/aiohttp-middlewares/default.nix
-new file mode 100644
-index 000000000000..0ae58f707033
---- /dev/null
-+++ b/pkgs/development/python-modules/aiohttp-middlewares/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, poetry-core
-+, aiohttp
-+, async-timeout
-+, yarl
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aiohttp-middlewares";
-+  version = "2.2.1";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "aiohttp_middlewares";
-+    inherit version;
-+    hash = "sha256-CGdkAYWKbIdT4CBc049RAaTDXsHCROu2BhYgU74bNXI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    async-timeout
-+    yarl
-+  ];
-+
-+  pythonImportsCheck = [ "aiohttp_middlewares" ];
-+
-+  meta = with lib; {
-+    description = "Collection of useful middlewares for aiohttp applications";
-+    homepage = "https://pypi.org/project/aiohttp-middlewares/";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ raitobezarius ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0935850e0540..43727c5bd68d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -253,6 +253,8 @@ self: super: with self; {
+Added wrapt for database matrix support by default as a dependency.
+---
+ pkgs/applications/networking/opsdroid/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/opsdroid/default.nix b/pkgs/applications/networking/opsdroid/default.nix
+index 45569fefb28f..d932e4faf411 100644
+--- a/pkgs/applications/networking/opsdroid/default.nix
++++ b/pkgs/applications/networking/opsdroid/default.nix
+@@ -2,13 +2,13 @@
  
-   aiohttp-jinja2 = callPackage ../development/python-modules/aiohttp-jinja2 { };
+ python3Packages.buildPythonPackage rec {
+   pname = "opsdroid";
+-  version = "0.25.0";
++  version = "0.28.0";
  
-+  aiohttp-middlewares = callPackage ../development/python-modules/aiohttp-middlewares { };
-+
-   aiohttp-oauthlib = callPackage ../development/python-modules/aiohttp-oauthlib { };
+   src = fetchFromGitHub {
+     owner = "opsdroid";
+     repo = "opsdroid";
+     rev = "v${version}";
+-    sha256 = "0f32jf2rds9543akysxinf3hsgzr0w880xwcrcm1r2r0nhp8b8s5";
++    hash = "sha256-PG//UOSPNTAW6Xs8rSWWmnoBAODHmh6Js/iOes/XSAs=";
+   };
  
-   aiohttp-openmetrics = callPackage ../development/python-modules/aiohttp-openmetrics { };
+   disabled = !python3Packages.isPy3k;
+@@ -21,7 +21,8 @@ python3Packages.buildPythonPackage rec {
+     parse emoji puremagic yamale nbformat websockets pycron nbconvert
+     aiohttp matrix-api-async aioredis aiosqlite arrow pyyaml motor regex
+     mattermostdriver setuptools voluptuous ibm-watson tailer multidict
+-    watchgod get-video-properties appdirs bitstring matrix-nio
++    watchgod get-video-properties appdirs bitstring matrix-nio wrapt
++    aiohttp-middlewares rich
+   ] ++ matrix-nio.optional-dependencies.e2e;
+ 
+   passthru.python = python3Packages.python;

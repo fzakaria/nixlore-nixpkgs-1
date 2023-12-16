@@ -1,33 +1,49 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "Avimitin" <Avimitin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnomeExtensions are built questionably
-Date: Sat, 16 Dec 2023 16:13:01 +0000
-Message-ID: <274579.c1858857779@nixpkgs.nixlore.dev>
-In-Reply-To: <274579@nixpkgs.nixlore.dev>
-References: <274579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] circt: link circt-llvm headers and libs to circt install dir
+Date: Sat, 16 Dec 2023 16:17:12 +0000
+Message-ID: <274755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274579#issuecomment-1858857779
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274755
+X-GitHub-Login: Avimitin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Appreciate you taking the time, very informative!
+## Description of changes
 
-> This specific scenario you describe might indeed fail, however it is not supported in the first place. `gnomeExtensions` is about the Gnome extensions for the currently packaged Gnome version in Nixpkgs. Older Gnome versions are not supported, this is what we have the `gnomeXYExtensions` attributes for as fallback.
+This PR link the libraries and headers from circt-llvm to circt install path, so that Chisel project can directly get binding from the circt package.
 
-This makes perfect sense, and perhaps should be stated explicitly somewhere.
+## Things done
 
-> > I.e. the raw version-specific attsets (gnome43Extensions, etc.) contain many extensions that don't, in fact, actually work.
-> 
-> Many extensions in `gnomeExtensions` don't work either.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-:smile: 
+---
 
-> > Why are those raw attrsets exposed at all?
-> 
-> Many do work though. They are a reasonable escape hatch when things go wrong (for example some very old extensions which miraculously still keep working), but they are also a good starting point for applying patches. The extensions packaged there already have 95% of the work done, and fixing them if necessary is quite easy in a lot of times. Yes this is a sub-optimal user experience, but also not having them would probably be worse.
-> 
-> Unfortunately we cannot patch the old extensions, because the maintenance burden would be too high for that. It is preferable to focus our limited development resources towards fixing more extensions to run on current Gnome. Keep in mind, that Gnome 42 is oldoldoldstable and end of life since March, so expect to having to use the fallbacks and escape hatches.
+Add a :+1: [reaction] to [pull requests you find important].
 
-This also makes total sense when explained.  I guess what would help me (as in, save me from having to carry another private change in my private Nixpkgs fork) is if the process used to obtain `gnomeExtensions` from the raw set were refactored out as a function and exposed also, so I'd be able to apply it to any of the older raw extension sets.  Still something to be done at one's own risk, obviously, but at least without having to patch Nixpkgs first.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274755
+base-commit: 8a034b122750f8a3ea986dd97e8898b0bd805d5e

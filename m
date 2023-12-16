@@ -1,15 +1,15 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox NixExtensions no longer works after upgrading to 23.11
-Date: Sat, 16 Dec 2023 21:43:38 +0000
-Message-ID: <273509.c1858936266@nixpkgs.nixlore.dev>
-In-Reply-To: <273509@nixpkgs.nixlore.dev>
-References: <273509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] decent-sampler: init at 1.9.4
+Date: Sat, 16 Dec 2023 23:12:39 +0000
+Message-ID: <273059.c1858983198@nixpkgs.nixlore.dev>
+In-Reply-To: <273059@nixpkgs.nixlore.dev>
+References: <273059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273509#issuecomment-1858936266
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273059#issuecomment-1858983198
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The former is fixed in the linked PR, which still needs to be merged. The latter, not sure why that wouldn't be set. Will take a look at that when I get a chance. If you can, try using the version in the linked PR and see if that fixes it.
+Squash all the commits and remoive the merge commit from the history

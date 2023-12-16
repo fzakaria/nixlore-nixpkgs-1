@@ -1,17 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_latest: 16.0.6 -> 17.0.6
-Date: Sat, 16 Dec 2023 23:04:13 +0000
-Message-ID: <274826.r1785317035@nixpkgs.nixlore.dev>
-In-Reply-To: <274826@nixpkgs.nixlore.dev>
-References: <274826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.mpv-cheatsheet: init at 0.30.0.2
+Date: Sat, 16 Dec 2023 23:07:00 +0000
+Message-ID: <274831.c1858982359@nixpkgs.nixlore.dev>
+In-Reply-To: <274831@nixpkgs.nixlore.dev>
+References: <274831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274826#pullrequestreview-1785317035
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274831#issuecomment-1858982359
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 274831` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+  1 package built:
+
+- mpvScripts.mpv-cheatsheet

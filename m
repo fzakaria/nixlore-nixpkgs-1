@@ -1,79 +1,54 @@
-From: "Rebecca Kelly" <bk@ancilla.ca>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sigal: 2.3 -> 2.4
-Date: Sat, 16 Dec 2023 02:21:04 +0000
-Message-ID: <274590.patch.b28ae18dd01e@nixpkgs.nixlore.dev>
-In-Reply-To: <274590@nixpkgs.nixlore.dev>
-References: <274590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] `pkgs/by-name`: Enable gradual migration checks and add `run-local.sh`
+Date: Sat, 16 Dec 2023 02:21:56 +0000
+Message-ID: <274591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274590/commits/b28ae18dd01e1284b8485811dea603bd39781441
-X-GitHub-Login: ToxicFrog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274591
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the broken build on nixpkgs 23.11/unstable, and we can drop the
-permissions patch because it's included upstream.
----
- .../misc/sigal/copytree-permissions.patch        | 16 ----------------
- pkgs/applications/misc/sigal/default.nix         | 12 ++++++------
- 2 files changed, 6 insertions(+), 22 deletions(-)
- delete mode 100644 pkgs/applications/misc/sigal/copytree-permissions.patch
+## Description of changes
 
-diff --git a/pkgs/applications/misc/sigal/copytree-permissions.patch b/pkgs/applications/misc/sigal/copytree-permissions.patch
-deleted file mode 100644
-index 352e1f0d2dcc..000000000000
---- a/pkgs/applications/misc/sigal/copytree-permissions.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--diff -Nurp sigal-2.3.orig/sigal/writer.py sigal-2.3/sigal/writer.py
----- sigal-2.3.orig/sigal/writer.py	2022-08-08 19:43:10.934707194 +0200
--+++ sigal-2.3/sigal/writer.py	2022-08-08 19:44:57.542382532 +0200
--@@ -103,7 +103,11 @@ class AbstractWriter:
--             os.path.join(THEMES_PATH, 'default', 'static'),
--             os.path.join(self.theme, 'static'),
--         ):
---            shutil.copytree(static_path, self.theme_path, dirs_exist_ok=True)
--+            # https://stackoverflow.com/a/17022146/4935114
--+            orig_copystat = shutil.copystat
--+            shutil.copystat = lambda x, y: x
--+            shutil.copytree(static_path, self.theme_path, dirs_exist_ok=True, copy_function=shutil.copy)
--+            shutil.copystat = orig_copystat
-- 
--         if self.settings["user_css"]:
--             if not os.path.exists(self.settings["user_css"]):
-diff --git a/pkgs/applications/misc/sigal/default.nix b/pkgs/applications/misc/sigal/default.nix
-index 7a3988a4cda3..145c34b7f8c0 100644
---- a/pkgs/applications/misc/sigal/default.nix
-+++ b/pkgs/applications/misc/sigal/default.nix
-@@ -7,15 +7,17 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "sigal";
--  version = "2.3";
--  format = "setuptools";
-+  version = "2.4";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit version pname;
--    hash = "sha256-4Zsb/OBtU/jV0gThEYe8bcrb+6hW+hnzQS19q1H409Q=";
-+    hash = "sha256-pDTaqtqfuk7tACkyaKClTJotuVcTKli5yx1wbEM93TM=";
-   };
- 
--  patches = [ ./copytree-permissions.patch ];
-+  nativeBuildInputs = with python3.pkgs; [
-+    setuptools-scm
-+  ];
- 
-   propagatedBuildInputs = with python3.pkgs; [
-     # install_requires
-@@ -31,8 +33,6 @@ python3.pkgs.buildPythonApplication rec {
-     feedgenerator
-     zopfli
-     cryptography
--
--    setuptools # needs pkg_resources
-   ];
- 
-   nativeCheckInputs = [
+After https://github.com/NixOS/nixpkgs/pull/272395 extended the `nixpkgs-check-by-name` tool to have gradual migration checking, aka [ratchet checks](https://github.com/NixOS/nixpkgs/tree/master/pkgs/test/nixpkgs-check-by-name#ratchet-checks), this PR now enables them by passing the `--base` flag to the tool.
+
+Furthermore, this is a really good opportunity to make the CI check runnable locally, solving https://github.com/NixOS/nixpkgs/issues/266931 as well as possible, replacing https://github.com/NixOS/nixpkgs/pull/266937.
+Fundamentally it's impossible to make it fully reproducible because the base branch fetching/merging can't happen in the same way, but this PR makes everything be shared that can be shared between CI and the local run.
+
+It's not perfect, but better than nothing.
+
+## Things done
+
+- [x] Tested in CI: https://github.com/tweag/nixpkgs/pull/81
+- [x] Tested locally:
+  ```
+  $ ./pkgs/test/nixpkgs-check-by-name/scripts/run-local.sh by-name-reproducible https://github.com/tweag/nixpkgs.git
+  Using HEAD commit cf06cb1cd4cf0f0e92fa3bd3ce894c1255fae8a1
+  Creating Git worktree for the HEAD commit in /tmp/tmp.osLpsrjqvl/merged.. Done
+  Fetching base branch by-name-reproducible to compare against.. cc0fe3b4b9f268e53fd0c1ce706f91a8d6af1373
+  Creating Git worktree for the base branch in /tmp/tmp.osLpsrjqvl/base.. Done
+  Merging base branch into the HEAD commit in /tmp/tmp.osLpsrjqvl/merged.. cf06cb1cd4cf0f0e92fa3bd3ce894c1255fae8a1
+  Determining the channel to use for PR base branch by-name-reproducible.. nixos-unstable
+  Fetching latest version of channel nixos-unstable.. /nix/store/k87dn8r5rr9nsa297my0h3z02hx62mnq-source
+  Git revision of channel nixos-unstable is 91a00709aebb3602f172a0bf47ba1ef013e34835
+  Fetching the prebuilt version of nixpkgs-check-by-name.. /nix/store/381kv4kh7sx2a43w8vcbqcy67msvyfzq-nixpkgs-check-by-name
+  Running nixpkgs-check-by-name..
+  pkgs.vcpkg-tool: This attribute is manually defined (most likely in pkgs/top-level/all-packages.nix), which is only allowed if the definition is of the form `pkgs.callPackage pkgs/by-name/vc/vcpkg-tool/package.nix { ... }` with a non-empty second argument.
+  Validation failed, see above errors
+  Cleaning up.. Done
+  ```
+- [x] Updated contributor docs and code comments
+- [x] Clean commit history
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274591
+base-commit: 56dea89a3688452ce9eaddd36b9a8b1250f749e4

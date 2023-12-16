@@ -1,62 +1,20 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.24.3 -> 0.24.4
-Date: Sat, 16 Dec 2023 18:18:47 +0000
-Message-ID: <274777.patch.ef9813e7c137@nixpkgs.nixlore.dev>
-In-Reply-To: <274777@nixpkgs.nixlore.dev>
-References: <274777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] netbird: 0.24.3 -> 0.24.4
+Date: Sat, 16 Dec 2023 18:19:01 +0000
+Message-ID: <274778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274777/commits/ef9813e7c137d45beaaefa0da32a415be81dad8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274778
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/netbirdio/netbird/compare/v0.24.3...v0.24.4
+Bot-based backport to `release-23.11`, triggered by a label in #274683.
 
-Changelog: https://github.com/netbirdio/netbird/releases/tag/v0.24.4
-(cherry picked from commit 7bd442f236ae60b2eef0d4b79c7251834e004ff5)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/tools/networking/netbird/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index c74d08029986..28bda2203ffc 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -17,6 +17,7 @@
- , UserNotifications
- , WebKit
- , ui ? false
-+, netbird-ui
- }:
- let
-   modules =
-@@ -30,16 +31,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.24.3";
-+  version = "0.24.4";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-r/2P0QeILO0t5GIXD6yrqdUdOpPzNfBIniPhKdlJ+0g=";
-+    hash = "sha256-m3LGxRUo1ModiSS1O1e5B513hRe42WuBo7GWYf/oaHA=";
-   };
- 
--  vendorHash = "sha256-FTr36gndWTrpEKo7KXdZJIR7aM0jrEOTFm1JlxokRaw=";
-+  vendorHash = "sha256-lto71mayUJGDiKPSoKJD2DmIJikhv6sjEGsW4Ls1UUM=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
-@@ -100,6 +101,7 @@ buildGoModule rec {
- 
-   passthru = {
-     tests.netbird = nixosTests.netbird;
-+    tests.netbird-ui = netbird-ui;
-     updateScript = nix-update-script { };
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/274778
+base-commit: 9dbf3bf443345d3dd7a2311e7cd6b4ec42ce59cc

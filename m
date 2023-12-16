@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcotp: 2.1.0 -> 3.0.0
-Date: Sat, 16 Dec 2023 08:20:17 +0000
-Message-ID: <274663.patch.6a2b52b53a7f@nixpkgs.nixlore.dev>
-In-Reply-To: <274663@nixpkgs.nixlore.dev>
-References: <274663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.importCargoLock: copy lints from workspace
+Date: Sat, 16 Dec 2023 08:23:41 +0000
+Message-ID: <274631.rc1428739013@nixpkgs.nixlore.dev>
+In-Reply-To: <274631.patch.285216aceb0f@nixpkgs.nixlore.dev>
+References: <274631@nixpkgs.nixlore.dev> <274631.patch.285216aceb0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274663/commits/6a2b52b53a7f75c4bd66abe6c5906fe64199110e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274631#discussion_r1428739013
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libcotp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/rust/replace-workspace-values.py b/pkgs/build-support/rust/replace-workspace-values.py
+> @@ -96,6 +96,13 @@ def main() -> None:
+>                  workspace_manifest, crate_manifest["target"][key]
+>              )
+>  
+> +    if (
+> +        "lints" in crate_manifest
 
-diff --git a/pkgs/development/libraries/libcotp/default.nix b/pkgs/development/libraries/libcotp/default.nix
-index 829ab2b9aedf..80b418e3065d 100644
---- a/pkgs/development/libraries/libcotp/default.nix
-+++ b/pkgs/development/libraries/libcotp/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libcotp";
--  version = "2.1.0";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "paolostivanin";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-5zyQSoz5d/HYrIaj0ChtZYK79bBNlYDsFMSDuzcVhY0=";
-+    sha256 = "sha256-/IIzUMms4aS63psyxwL+Ynj78c38R3WwbD2HIpdHF88=";
-   };
- 
-   postPatch = lib.optionalString stdenv.cc.isClang ''
+Shouldn't it be `workspace_manifest` here?

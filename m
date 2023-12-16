@@ -1,20 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Kylie McClain" <kylie@somas.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] signal-desktop: add meta.mainProgram
-Date: Sat, 16 Dec 2023 10:23:50 +0000
-Message-ID: <274690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: add meta.mainProgram
+Date: Sat, 16 Dec 2023 10:23:51 +0000
+Message-ID: <274690.patch.6852874eca2b@nixpkgs.nixlore.dev>
+In-Reply-To: <274690@nixpkgs.nixlore.dev>
+References: <274690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274690/commits/6852874eca2ba0d371dfac0688d406b5f07b97d0
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #270971.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 46b5d3380eb91f27fc3cdd0dfad9413d8969b174)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/274690
-base-commit: 7731b6ad96d589e8033066f924ad9940008a3676
+ .../networking/instant-messengers/signal-desktop/generic.nix     | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
+index aec46a8c0f6b..1d75bd542d6c 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
+@@ -179,6 +179,7 @@ stdenv.mkDerivation rec {
+     changelog = "https://github.com/signalapp/Signal-Desktop/releases/tag/v${version}";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [ mic92 equirosa urandom ];
++    mainProgram = pname;
+     platforms = [ "x86_64-linux" ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };

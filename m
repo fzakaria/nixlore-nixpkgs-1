@@ -1,27 +1,49 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.jaxtyping: 0.2.23 -> 0.2.24
-Date: Sat, 16 Dec 2023 21:37:44 +0000
-Message-ID: <270504.rc1428935604@nixpkgs.nixlore.dev>
-In-Reply-To: <270504.rc1421676605@nixpkgs.nixlore.dev>
-References: <270504@nixpkgs.nixlore.dev> <270504.rc1421676605@nixpkgs.nixlore.dev>
+Date: Sat, 16 Dec 2023 23:26:08 +0000
+Message-ID: <270504.c1858984930@nixpkgs.nixlore.dev>
+In-Reply-To: <270504@nixpkgs.nixlore.dev>
+References: <270504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270504#discussion_r1428935604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270504#issuecomment-1858984930
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxtyping/default.nix b/pkgs/development/python-modules/jaxtyping/default.nix
-> @@ -39,17 +49,23 @@ let
-> [...]
->      doCheck = false;
->  
->      # Enable tests via passthru to avoid cyclic dependency with equinox.
->      passthru.tests = {
-> -      check = self.overridePythonAttrs { doCheck = true; };
-> +      check = self.overridePythonAttrs {
-> +        # We disable tests because they complain about the version of typeguard being too new.
-> +        doCheck = true;
+Result of `nixpkgs-review pr 270504` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ok done !
+  4 packages failed to build:
+
+- python310Packages.ax
+- python310Packages.ax.dist
+- python311Packages.ax
+- python311Packages.ax.dist
+
+  24 packages built:
+
+- python310Packages.botorch
+- python310Packages.botorch.dist
+- python310Packages.equinox
+- python310Packages.equinox.dist
+- python310Packages.gpytorch
+- python310Packages.gpytorch.dist
+- python310Packages.jaxtyping
+- python310Packages.jaxtyping.dist
+- python310Packages.linear_operator
+- python310Packages.linear_operator.dist
+- python310Packages.optuna
+- python310Packages.optuna.dist
+- python311Packages.botorch
+- python311Packages.botorch.dist
+- python311Packages.equinox
+- python311Packages.equinox.dist
+- python311Packages.gpytorch
+- python311Packages.gpytorch.dist
+- python311Packages.jaxtyping
+- python311Packages.jaxtyping.dist
+- python311Packages.linear_operator
+- python311Packages.linear_operator.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist

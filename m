@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] discord updates
-Date: Sat, 16 Dec 2023 14:02:24 +0000
-Message-ID: <274546.c1858826106@nixpkgs.nixlore.dev>
-In-Reply-To: <274546@nixpkgs.nixlore.dev>
-References: <274546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-notify_push: 0.6.5 -> 0.6.6
+Date: Sat, 16 Dec 2023 15:03:29 +0000
+Message-ID: <274502.c1858838689@nixpkgs.nixlore.dev>
+In-Reply-To: <274502@nixpkgs.nixlore.dev>
+References: <274502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274546#issuecomment-1858826106
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274502#issuecomment-1858838689
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #274733
+Backport already scheduled with #274508

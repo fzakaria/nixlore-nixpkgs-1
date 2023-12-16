@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-23.05]_webkitgtk:_2.42.3_?= =?utf-8?q?=E2=86=92_2.42.4?=
-Date: Sat, 16 Dec 2023 18:57:59 +0000
-Message-ID: <274790@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk:_2.42.3_=E2=86=92_2.42.4?=
+Date: Sat, 16 Dec 2023 18:58:00 +0000
+Message-ID: <274790.patch.3aa351a06244@nixpkgs.nixlore.dev>
+In-Reply-To: <274790@nixpkgs.nixlore.dev>
+References: <274790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274790/commits/3aa351a062446dfe2a7c7f5331a5c6102442362f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #274589.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+https://github.com/WebKit/WebKit/compare/webkitgtk-2.42.3...webkitgtk-2.42.4
+https://webkitgtk.org/2023/12/15/webkitgtk2.42.4-released.html
+(cherry picked from commit 0438d62639bc1fdc3d043def87c4c3ec288f3aa9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/274790
-base-commit: 0bab2480e1929eb0a0feb761ec4d3d9ed0a3601b
+ pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index c5bf837b3dac..7104f6c3c851 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -70,7 +70,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "webkitgtk";
+-  version = "2.42.3";
++  version = "2.42.4";
+   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${if lib.versionAtLeast gtk3.version "4.0" then "6.0" else "4.${if lib.versions.major libsoup.version == "2" then "0" else "1"}"}";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-ChpGMARWKLOm/pXactxHhSz/INZr4axv0NZpyIwT2OI=";
++    hash = "sha256-UiiLML2iI3NELOy4b5yaVprY1HaaH5ezUikO2Spn7YY=";
+   };
+ 
+   patches = lib.optionals stdenv.isLinux [

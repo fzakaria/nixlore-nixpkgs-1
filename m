@@ -1,65 +1,86 @@
-From: "markusscherer" <markusscherer@users.noreply.github.com>
+From: "Markus Scherer" <markus.f.scherer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] souffle: fix souffle-compile.py
-Date: Sat, 16 Dec 2023 21:05:04 +0000
-Message-ID: <274819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] souffle: fix souffle-compile.py
+Date: Sat, 16 Dec 2023 21:05:05 +0000
+Message-ID: <274819.patch.f7302cc846fd@nixpkgs.nixlore.dev>
+In-Reply-To: <274819@nixpkgs.nixlore.dev>
+References: <274819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274819/commits/f7302cc846fd200e010f4c0183c8bdd75badcc18
 X-GitHub-Login: markusscherer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`souffle` currently does not work (especially if executed in an environment where `python3` is not in the `$PATH`).
-```bash
-$ echo -e '.decl A(X: number)\n.output A\nA(1).' > A.dl
-$ souffle -o A A.dl
-unable to execute tool <python3 /nix/store/a2ziimpqrichy14h8x6sjd3ld6nvrqrc-souffle-2.4.1/bin/souffle-compile.py>
-```
-Similarily, manually generating the `.cpp` file and compiling it does not work
-```bash
-$ souffle -g A.cpp A.dl
-$ souffle-compile.py A.cpp -o A
-zsh: /nix/store/a2ziimpqrichy14h8x6sjd3ld6nvrqrc-souffle-2.4.1/bin/souffle-compile.py: bad interpreter: /var/empty/bin/env: no such file or directory
-```
-Both of these problems are caused by `python3` not being in `buildInputs` (and `toolsPath`, respectively).
-
-Unfortunately, there is a second problem: when `souffle-compile.py` is generated, paths from the derivation's environment are saved as include paths.
-These paths, however, are not available at runtime.
-I wrote a patch for the `cmake` configuration, which works but maybe is not the most elegant way to do it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/souffle/default.nix    | 13 ++++++++++---
+ pkgs/development/compilers/souffle/includes.patch | 13 +++++++++++++
+ 2 files changed, 23 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/compilers/souffle/includes.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274819
-base-commit: 5dd0b7ee38d8dd8612e2ce0bc3816b7818d5c7b0
+diff --git a/pkgs/development/compilers/souffle/default.nix b/pkgs/development/compilers/souffle/default.nix
+index 68ceb1a7d7f6..70df3a5cbc43 100644
+--- a/pkgs/development/compilers/souffle/default.nix
++++ b/pkgs/development/compilers/souffle/default.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchFromGitHub, fetchpatch
+ , bash-completion, perl, ncurses, zlib, sqlite, libffi
+ , mcpp, cmake, bison, flex, doxygen, graphviz
+-, makeWrapper
++, makeWrapper, python3
+ }:
+ 
+ 
+ let
+-  toolsPath = lib.makeBinPath [ mcpp ];
++  toolsPath = lib.makeBinPath [ mcpp python3 ];
+ in
+ stdenv.mkDerivation rec {
+   pname = "souffle";
+@@ -21,12 +21,13 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./threads.patch
++    ./includes.patch
+   ];
+ 
+   hardeningDisable = lib.optionals stdenv.isDarwin [ "strictoverflow" ];
+ 
+   nativeBuildInputs = [ bison cmake flex mcpp doxygen graphviz makeWrapper perl ];
+-  buildInputs = [ bash-completion ncurses zlib sqlite libffi ];
++  buildInputs = [ bash-completion ncurses zlib sqlite libffi python3 ];
+   # these propagated inputs are needed for the compiled Souffle mode to work,
+   # since generated compiler code uses them. TODO: maybe write a g++ wrapper
+   # that adds these so we can keep the propagated inputs clean?
+@@ -42,6 +43,12 @@ stdenv.mkDerivation rec {
+     wrapProgram "$out/bin/souffle" --prefix PATH : "${toolsPath}"
+   '';
+ 
++  postFixup = ''
++    substituteInPlace "$out/bin/souffle-compile.py" \
++        --replace "-IPLACEHOLDER_FOR_INCLUDES_THAT_ARE_SET_BY_NIXPKGS" \
++                  "-I${ncurses.dev}/include -I${zlib.dev}/include -I${sqlite.dev}/include -I${libffi.dev}/include -I$out/include"
++  '';
++
+   outputs = [ "out" ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/compilers/souffle/includes.patch b/pkgs/development/compilers/souffle/includes.patch
+new file mode 100644
+index 000000000000..3e37641a6cab
+--- /dev/null
++++ b/pkgs/development/compilers/souffle/includes.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
++index 946a1f8..bc60339 100644
++--- a/src/CMakeLists.txt
+++++ b/src/CMakeLists.txt
++@@ -428,7 +428,7 @@ set(SOUFFLE_COMPILED_RELEASE_CXX_FLAGS ${CMAKE_CXX_FLAGS_RELEASE})
++ set(SOUFFLE_COMPILED_DEBUG_CXX_FLAGS ${CMAKE_CXX_FLAGS_DEBUG})
++ get_target_property(SOUFFLE_COMPILED_DEFS compiled COMPILE_DEFINITIONS)
++ get_target_property(SOUFFLE_COMPILED_OPTS compiled COMPILE_OPTIONS)
++-get_target_property(SOUFFLE_COMPILED_INCS compiled INCLUDE_DIRECTORIES)
+++set(SOUFFLE_COMPILED_INCS PLACEHOLDER_FOR_INCLUDES_THAT_ARE_SET_BY_NIXPKGS)
++ 
++ set(SOUFFLE_COMPILED_LIBS "")
++ set(SOUFFLE_COMPILED_RPATHS "")

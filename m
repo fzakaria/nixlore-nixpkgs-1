@@ -1,19 +1,28 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-lambda-rie: 1.12 -> 1.15
-Date: Fri, 15 Dec 2023 23:00:12 +0000
-Message-ID: <273908.c1858587417@nixpkgs.nixlore.dev>
-In-Reply-To: <273908@nixpkgs.nixlore.dev>
-References: <273908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthingtray: add xdg-utils to PATH
+Date: Sat, 16 Dec 2023 00:37:47 +0000
+Message-ID: <273829.rc1428612175@nixpkgs.nixlore.dev>
+In-Reply-To: <273829.rc1425010368@nixpkgs.nixlore.dev>
+References: <273829@nixpkgs.nixlore.dev> <273829.rc1425010368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273908#issuecomment-1858587417
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273829#discussion_r1428612175
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 273908` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
+> @@ -95,6 +96,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      ++ lib.optionals (!webviewSupport) ["-DWEBVIEW_PROVIDER:STRING=none"]
+>    ;
+>  
+> +  qtWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ xdg-utils ]}" ];
 
-  1 package built:
+Could do, but IMO this makes it less readable for no real gain given there's only one package being added to the path. How about the following instead:
 
-- aws-lambda-rie
+```nix
+  qtWrapperArgs = [
+    "--prefix PATH : ${lib.makeBinPath [ xdg-utils ]}"
+  ];
+```

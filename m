@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] hut: 0.3.0 -> 0.4.0
-Date: Sat, 16 Dec 2023 17:10:15 +0000
-Message-ID: <274768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hut: 0.3.0 -> 0.4.0
+Date: Sat, 16 Dec 2023 17:10:16 +0000
+Message-ID: <274768.patch.a571741738c8@nixpkgs.nixlore.dev>
+In-Reply-To: <274768@nixpkgs.nixlore.dev>
+References: <274768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274768/commits/a571741738c84745472d18ee86ee3fe82857acf8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #274523.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e37a3c3b506a5c4bc2e83f4a896dffa1360f86e0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/274768
-base-commit: b5a91d41d9336f66ea595dc98aab015ae9254f00
+ pkgs/applications/version-management/hut/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/hut/default.nix b/pkgs/applications/version-management/hut/default.nix
+index 931f85fd45f0..0a22f17fbf13 100644
+--- a/pkgs/applications/version-management/hut/default.nix
++++ b/pkgs/applications/version-management/hut/default.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "hut";
+-  version = "0.3.0";
++  version = "0.4.0";
+ 
+   src = fetchFromSourcehut {
+     owner = "~emersion";
+     repo = "hut";
+     rev = "v${version}";
+-    sha256 = "sha256-kr5EWQ3zHUp/oNPZV2d3j9AyoEmHEX8/rETiMKTBi3s=";
++    sha256 = "sha256-9RSJ+SRXYBjdiuHScgFm5i0/Xi81pJfURPKAGCk+l04=";
+   };
+ 
+-  vendorHash = "sha256-aoqGb7g8UEC/ydmL3GbWGy3HDD1kfDJOMeUP4nO9waA=";
++  vendorHash = "sha256-OxnplvBx2sFctdNSVd0S0tgiRt5Yah3ga4mORT2Kz6U=";
+ 
+   nativeBuildInputs = [
+     scdoc

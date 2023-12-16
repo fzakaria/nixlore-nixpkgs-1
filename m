@@ -1,49 +1,103 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "Viktor Sonesten" <v@tmplt.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mujoco: 3.0.1 -> 3.1.0
-Date: Sat, 16 Dec 2023 11:26:47 +0000
-Message-ID: <274699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mujoco: 3.0.1 -> 3.1.0
+Date: Sat, 16 Dec 2023 11:26:48 +0000
+Message-ID: <274699.patch.b5aa9eaa9cb1@nixpkgs.nixlore.dev>
+In-Reply-To: <274699@nixpkgs.nixlore.dev>
+References: <274699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274699/commits/b5aa9eaa9cb11dd0ff6452e51009df6f547275bc
 X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bumps mujoco and its Python bindings to 3.1.0. `bin/simulate` and some trivial rendering examples tested.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/robotics/mujoco/default.nix            | 14 ++++++++------
+ pkgs/development/python-modules/mujoco/default.nix | 13 ++++++-------
+ 2 files changed, 14 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274699
-base-commit: 05fdbaa60295296790cddef6c2fe80e5329e06f7
+diff --git a/pkgs/applications/science/robotics/mujoco/default.nix b/pkgs/applications/science/robotics/mujoco/default.nix
+index 139e1140e7c9..95d3e1269350 100644
+--- a/pkgs/applications/science/robotics/mujoco/default.nix
++++ b/pkgs/applications/science/robotics/mujoco/default.nix
+@@ -22,8 +22,8 @@ let
+     benchmark = fetchFromGitHub {
+       owner = "google";
+       repo = "benchmark";
+-      rev = "344117638c8ff7e239044fd0fa7085839fc03021";
+-      hash = "sha256-gztnxui9Fe/FTieMjdvfJjWHjkImtlsHn6fM1FruyME=";
++      rev = "e45585a4b8e75c28479fa4107182c28172799640";
++      hash = "sha256-pgHvmRpPd99ePUVRsi7WXLVSZngZ5q6r1vWW4mdGvxY=";
+     };
+     ccd = fetchFromGitHub {
+       owner = "danfis";
+@@ -34,8 +34,8 @@ let
+     eigen3 = fetchFromGitLab {
+       owner = "libeigen";
+       repo = "eigen";
+-      rev = "e8515f78ac098329ab9f8cab21c87caede090a3f";
+-      hash = "sha256-HXKtFJsKGpug+wNPjYynTuyaG0igo3oG4rFQktveh1g=";
++      rev = "454f89af9d6f3525b1df5f9ef9c86df58bf2d4d3";
++      hash = "sha256-a9QAnv6vIM8a9Bn8ZmfeMT0+kbtb0QGxM0+m5xwIqm8=";
+     };
+     googletest = fetchFromGitHub {
+       owner = "google";
+@@ -129,13 +129,15 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "mujoco";
+-  version = "3.0.1";
++  version = "3.1.0";
+ 
++  # Bumping version? Make sure to look though the MuJoCo's commit
++  # history for bumped dependency pins!
+   src = fetchFromGitHub {
+     owner = "google-deepmind";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-UXE+7KDti8RarpoJoo9Ei3TgW/Qdnj3ASRo8uTWhGrU=";
++    hash = "sha256-a8h30psoAlj9dI4j8IfY3WzWjY4MrRosGbvgt79s1BQ=";
+   };
+ 
+   patches = [ ./mujoco-system-deps-dont-fetch.patch ];
+diff --git a/pkgs/development/python-modules/mujoco/default.nix b/pkgs/development/python-modules/mujoco/default.nix
+index 2392de3847bd..881253845ed6 100644
+--- a/pkgs/development/python-modules/mujoco/default.nix
++++ b/pkgs/development/python-modules/mujoco/default.nix
+@@ -14,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "mujoco";
+-  version = "3.0.1";
++  version = "3.1.0";
+ 
+   pyproject = true;
+ 
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+   # in the project's CI.
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-pftecOk4q19qKBHs9hBBVenI+SgJg9VT7vc6NKuiY0s=";
++    hash = "sha256-rZNVihIuvNJnQWqA5tV9DG5r3/LttWNW6fN2js+fDb8=";
+   };
+ 
+   nativeBuildInputs = [ cmake setuptools ];
+@@ -36,13 +36,12 @@ buildPythonPackage rec {
+ 
+   env.MUJOCO_PATH = "${mujoco}";
+   env.MUJOCO_PLUGIN_PATH = "${mujoco}/lib";
+-  env.MUJOCO_CMAKE_ARGS = "-DMUJOCO_SIMULATE_USE_SYSTEM_GLFW=ON";
++  env.MUJOCO_CMAKE_ARGS = lib.concatStringsSep " " [
++    "-DMUJOCO_SIMULATE_USE_SYSTEM_GLFW=ON"
++    "-DMUJOCO_PYTHON_USE_SYSTEM_PYBIND11=ON"
++  ];
+ 
+   preConfigure =
+-    # Use system packages for pybind
+-    ''
+-      ${perl}/bin/perl -0777 -i -pe "s/(findorfetch\(.{3}USE_SYSTEM_PACKAGE.{3})(OFF)(.{3}PACKAGE_NAME.{3}pybind11.*\))/\1ON\3/gms" mujoco/CMakeLists.txt
+-    '' +
+     # Use non-system eigen3, lodepng, abseil: Remove mirror info and prefill
+     # dependency directory. $build from setuptools.
+     (let

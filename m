@@ -1,15 +1,27 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbig2dec: Fix cross-compilation
-Date: Sat, 16 Dec 2023 13:16:16 +0000
-Message-ID: <274011.c1858816510@nixpkgs.nixlore.dev>
-In-Reply-To: <274011@nixpkgs.nixlore.dev>
-References: <274011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] heimdal: 7.8.0 -> 7.8.0-unstable-2023-11-29, large cleanup
+Date: Sat, 16 Dec 2023 13:46:40 +0000
+Message-ID: <273807.rc1428814298@nixpkgs.nixlore.dev>
+In-Reply-To: <273807.patch.fe2a639aa74b@nixpkgs.nixlore.dev>
+References: <273807@nixpkgs.nixlore.dev> <273807.patch.fe2a639aa74b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274011#issuecomment-1858816510
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273807#discussion_r1428814298
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it fixed independently in f4c51495b73809304062bac1ee487297a707a4c0 (by setting `$configureScript`)
+> diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
+> @@ -1,65 +1,119 @@
+> [...]
+> +    unzip
+> +    which
+> +  ];
+>  
+> -  ## ugly, X should be made an option
+>    configureFlags = [
+>      "--sysconfdir=/etc"
+>      "--localstatedir=/var"
+
+I feel like these two also shouldn't be needed since they are the standard directories. Not sure though.

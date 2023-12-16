@@ -1,33 +1,33 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] nixos/tests/common/resolver: fix BIND DNS zones
-Date: Sat, 16 Dec 2023 11:33:23 +0000
-Message-ID: <274704.patch.c3bff93e6dc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] nixos/tests/common/resolver: Aliases should be accumulated in a flat list
+Date: Sat, 16 Dec 2023 11:33:24 +0000
+Message-ID: <274704.patch.adb29d3954d1@nixpkgs.nixlore.dev>
 In-Reply-To: <274704@nixpkgs.nixlore.dev>
 References: <274704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274704/commits/c3bff93e6dc48e5503e6030d456809a5e66c8ae6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274704/commits/adb29d3954d149f24052054f9f2ea43ed63474be
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, zones supposedly were list, now they are attributes.
-We do the missed (?) migration.
+Previously, they were accumulated in a nested list, which is arguably a bug
+and a typo between `optional` and `optionals`.
 ---
  nixos/tests/common/resolver.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/tests/common/resolver.nix b/nixos/tests/common/resolver.nix
-index 4c3789d0abfa..af1c0352d4cc 100644
+index af1c0352d4cc..2304ce1e9e04 100644
 --- a/nixos/tests/common/resolver.nix
 +++ b/nixos/tests/common/resolver.nix
-@@ -34,7 +34,7 @@
-       file = let
-         addDot = zone: zone + lib.optionalString (!lib.hasSuffix "." zone) ".";
-         mkNsdZoneNames = zones: map addDot (lib.attrNames zones);
--        mkBindZoneNames = zones: map (zone: addDot zone.name) zones;
-+        mkBindZoneNames = zones: map addDot (lib.attrNames zones);
-         getZones = cfg: mkNsdZoneNames cfg.services.nsd.zones
-                      ++ mkBindZoneNames cfg.services.bind.zones;
+@@ -63,7 +63,7 @@
+             matched = builtins.match "[ \t]+(${reHost})(.*)" str;
+             continue = lib.singleton (lib.head matched)
+                     ++ matchAliases (lib.last matched);
+-          in lib.optional (matched != null) continue;
++          in lib.optionals (matched != null) continue;
  
+           matchLine = str: let
+             result = builtins.match "[ \t]*(${reIp})[ \t]+(${reHost})(.*)" str;

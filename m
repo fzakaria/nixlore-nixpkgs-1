@@ -1,15 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] CI Testing - Simulide
-Date: Fri, 15 Dec 2023 23:55:17 +0000
-Message-ID: <274313.c1858619197@nixpkgs.nixlore.dev>
-In-Reply-To: <274313@nixpkgs.nixlore.dev>
-References: <274313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.21 -> 0.4.23
+Date: Sat, 16 Dec 2023 00:06:09 +0000
+Message-ID: <274184.r1785068165@nixpkgs.nixlore.dev>
+In-Reply-To: <274184@nixpkgs.nixlore.dev>
+References: <274184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274313#issuecomment-1858619197
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274184#pullrequestreview-1785068165
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build simulide
+Approved.
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>

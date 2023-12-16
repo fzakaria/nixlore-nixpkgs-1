@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-notify_push: 0.6.5 -> 0.6.6
-Date: Sat, 16 Dec 2023 15:03:34 +0000
-Message-ID: <274502.merged.1702739014@nixpkgs.nixlore.dev>
-In-Reply-To: <274502@nixpkgs.nixlore.dev>
-References: <274502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.88.0 -> 0.88.1
+Date: Sat, 16 Dec 2023 15:11:38 +0000
+Message-ID: <274547.c1858840371@nixpkgs.nixlore.dev>
+In-Reply-To: <274547@nixpkgs.nixlore.dev>
+References: <274547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274502
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274547#issuecomment-1858840371
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34b46f83e3ca997b10b1c2224a79f920c62bdcf1.
+No, that looks good, i was a bit tired when i did the review and missed the env var set.

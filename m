@@ -1,24 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anime4k: init at 4.0.1
-Date: Sat, 16 Dec 2023 12:14:48 +0000
-Message-ID: <273830.rc1428793029@nixpkgs.nixlore.dev>
-In-Reply-To: <273830.rc1425164971@nixpkgs.nixlore.dev>
-References: <273830@nixpkgs.nixlore.dev> <273830.rc1425164971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbig2dec: Fix cross-compilation
+Date: Sat, 16 Dec 2023 12:47:47 +0000
+Message-ID: <274011.c1858810675@nixpkgs.nixlore.dev>
+In-Reply-To: <274011@nixpkgs.nixlore.dev>
+References: <274011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273830#discussion_r1428793029
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274011#issuecomment-1858810675
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anime4k/package.nix b/pkgs/by-name/an/anime4k/package.nix
-> @@ -0,0 +1,26 @@
-> +{ lib
-> +, runCommandLocal
-> +, fetchFromGitHub
-> +}:
-> +
-> +runCommandLocal "anime4k"
-
-Remade with `stdenvNoCC.mkDerivation`
+@Mindavi well, I found that it not correctly works on staging (but works on master, and as overlay on 23.11, investigating, marked PR as draft)

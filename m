@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] intel-gmmlib: 22.3.14 -> 22.3.15
-Date: Sat, 16 Dec 2023 04:28:36 +0000
-Message-ID: <274539.r1785126609@nixpkgs.nixlore.dev>
+Date: Sat, 16 Dec 2023 05:06:35 +0000
+Message-ID: <274539.merged.1702703195@nixpkgs.nixlore.dev>
 In-Reply-To: <274539@nixpkgs.nixlore.dev>
 References: <274539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274539#pullrequestreview-1785126609
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274539
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as b80e536da3d70b3eb0b13fd89cc018265ceca401.

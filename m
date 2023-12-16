@@ -1,40 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lidarr: 1.4.5.3639 -> 2.0.7.3849
-Date: Sat, 16 Dec 2023 12:04:01 +0000
-Message-ID: <274708.patch.ae8175d70222@nixpkgs.nixlore.dev>
-In-Reply-To: <274708@nixpkgs.nixlore.dev>
-References: <274708@nixpkgs.nixlore.dev>
+Subject: linux/jitterentropy_rng: module doesn't load in stage 1(?)
+Date: Sat, 16 Dec 2023 12:04:49 +0000
+Message-ID: <274709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274708/commits/ae8175d702227ef0c8cdc73467ece2690f1d42f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274709
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/lidarr/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/servers/lidarr/default.nix b/pkgs/servers/lidarr/default.nix
-index daad39ee1cfb..aba1c766ce50 100644
---- a/pkgs/servers/lidarr/default.nix
-+++ b/pkgs/servers/lidarr/default.nix
-@@ -8,13 +8,13 @@ let
-     x86_64-darwin = "x64";
-   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   hash = {
--    x64-linux_hash = "sha256-qiI6+uiDBwY+UkqWyYqySfdOilJ87GyAojY6a5NrHNY=";
--    arm64-linux_hash = "sha256-CXbZjVIF8JL+bOzUvnaDzpDn+DK9D1g6HnmdvEDR/S8=";
--    x64-osx_hash = "sha256-t58xYrootKjavdyZp37KByyQa0CwSkl+DLxZuGYV9qs=";
-+    x64-linux_hash = "sha256-TqwVWV3kfBTqGYf6PT9H0E9YiG/AfLWEViKocVrhZuU=";
-+    arm64-linux_hash = "sha256-aCaUZgnk4rnhEV3hDVZx1Bfz+PteefGeGvEdoKXGxxg=";
-+    x64-osx_hash = "sha256-4O3H2gsH2Q3V9xY1fIMzkaU0qSEg3CF89chnrMdCmdk=";
-   }."${arch}-${os}_hash";
- in stdenv.mkDerivation rec {
-   pname = "lidarr";
--  version = "1.4.5.3639";
-+  version = "2.0.7.3849";
- 
-   src = fetchurl {
-     url = "https://github.com/lidarr/Lidarr/releases/download/v${version}/Lidarr.master.${version}.${os}-core-${arch}.tar.gz";
+`jitterentropy_rng` module doesn't load or at least shows that it doesn't.
+
+Was happening for quite a long time now but once I saw that it persists between multiple 6.1 LTS bumps and also now, after I updated to 6.6 - I'm reporting this.
+
+What's weird is that after booting I can without problems modprobe/insmod it.
+
+### Steps To Reproduce
+
+```
+# jitterentropy
+boot.initrd.kernelModules = [ "jitterentropy_rng" ];
+services.jitterentropy-rngd.enable = true;
+```
+
+### Additional context
+
+```
+[    2.194802] stage-1-init: [Thu Dec 14 11:37:11 UTC 2023] loading module jitterentropy_rng...
+[    2.216668] stage-1-init: [Thu Dec 14 11:37:11 UTC 2023] modprobe: ERROR: could not insert 'jitterentropy_rng': Unknown symbol in module, or unknown parameter (see dmesg)
+```
+
+Nothing else related is in dmesg, just this thing from stage-1-init.
+
+### Notify maintainers
+
+idk, @K900?
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.7, NixOS, 24.05 (Uakari), 24.05.20231214.bf53c2b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/31mhqv64siz398zxcg4mjnnqh2rw0rf6-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/274709

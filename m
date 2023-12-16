@@ -1,53 +1,50 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] opsdroid: 0.25.0 -> 0.28.0
-Date: Sat, 16 Dec 2023 23:55:29 +0000
-Message-ID: <274848.patch.928e14c32425@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] opsdroid: support static dependencies environments
+Date: Sat, 16 Dec 2023 23:55:30 +0000
+Message-ID: <274848.patch.b16bbf713b62@nixpkgs.nixlore.dev>
 In-Reply-To: <274848@nixpkgs.nixlore.dev>
 References: <274848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274848/commits/928e14c3242563ca98008b8c0ea94621bbd49881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274848/commits/b16bbf713b623338fd91fa1aca0456e230df6884
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/opsdroid/opsdroid/releases/tag/v0.28.0
-https://github.com/opsdroid/opsdroid/releases/tag/v0.27.0
-https://github.com/opsdroid/opsdroid/releases/tag/v0.26.0
+`opsdroid` has a concept of skills and they are Python scripts
+which can have dependencies, usually, `opsdroid` will do it for you
+by `pip install` the environment.
 
-Added wrapt for database matrix support by default as a dependency.
+On NixOS, this is very much undesired sometimes.
 ---
- pkgs/applications/networking/opsdroid/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/opsdroid/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/opsdroid/default.nix b/pkgs/applications/networking/opsdroid/default.nix
-index 45569fefb28f..d932e4faf411 100644
+index d932e4faf411..617a02a7ad77 100644
 --- a/pkgs/applications/networking/opsdroid/default.nix
 +++ b/pkgs/applications/networking/opsdroid/default.nix
-@@ -2,13 +2,13 @@
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, python3Packages }:
++{ lib, fetchpatch, fetchFromGitHub, python3Packages }:
  
  python3Packages.buildPythonPackage rec {
    pname = "opsdroid";
--  version = "0.25.0";
-+  version = "0.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "opsdroid";
-     repo = "opsdroid";
-     rev = "v${version}";
--    sha256 = "0f32jf2rds9543akysxinf3hsgzr0w880xwcrcm1r2r0nhp8b8s5";
-+    hash = "sha256-PG//UOSPNTAW6Xs8rSWWmnoBAODHmh6Js/iOes/XSAs=";
+@@ -11,6 +11,16 @@ python3Packages.buildPythonPackage rec {
+     hash = "sha256-PG//UOSPNTAW6Xs8rSWWmnoBAODHmh6Js/iOes/XSAs=";
    };
  
++  patches = [
++    # https://github.com/opsdroid/opsdroid/pull/2018
++    # This patch makes opsdroid much more usable on NixOS.
++    (fetchpatch {
++      name = "support-static-dependency-environment.patch";
++      url = "https://github.com/opsdroid/opsdroid/pull/2018/commits/802e7f3500b935bae21ee915c17efa6f512ad4f0.patch";
++      hash = "sha256-ahE0FVgwxIM3HmF2WFChmBeyuPbhUyYyD/YPfcMmu9k=";
++    })
++  ];
++
    disabled = !python3Packages.isPy3k;
-@@ -21,7 +21,8 @@ python3Packages.buildPythonPackage rec {
-     parse emoji puremagic yamale nbformat websockets pycron nbconvert
-     aiohttp matrix-api-async aioredis aiosqlite arrow pyyaml motor regex
-     mattermostdriver setuptools voluptuous ibm-watson tailer multidict
--    watchgod get-video-properties appdirs bitstring matrix-nio
-+    watchgod get-video-properties appdirs bitstring matrix-nio wrapt
-+    aiohttp-middlewares rich
-   ] ++ matrix-nio.optional-dependencies.e2e;
  
-   passthru.python = python3Packages.python;
+   # tests folder is not included in release

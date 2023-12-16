@@ -1,49 +1,153 @@
-From: "ryanccn" <ryanccn@users.noreply.github.com>
+From: "Ryan Cao" <70191398+ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iosevka: 27.3.5 -> 28.1.0
-Date: Sat, 16 Dec 2023 10:30:18 +0000
-Message-ID: <274692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iosevka: 27.3.5 -> 28.1.0
+Date: Sat, 16 Dec 2023 10:30:19 +0000
+Message-ID: <274692.patch.68dced8dc74e@nixpkgs.nixlore.dev>
+In-Reply-To: <274692@nixpkgs.nixlore.dev>
+References: <274692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274692/commits/68dced8dc74e918deffe15a1b431be9fec8d3270
 X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/be5invis/Iosevka/releases/tag/v28.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/iosevka/comfy.nix   | 31 ++++++++++++++--------
+ pkgs/data/fonts/iosevka/default.nix | 40 ++++++++++++++---------------
+ 2 files changed, 40 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274692
-base-commit: b7f3957dd23e14086352db3fbdf35f34854b5625
+diff --git a/pkgs/data/fonts/iosevka/comfy.nix b/pkgs/data/fonts/iosevka/comfy.nix
+index fb788b287635..63dfca58d544 100644
+--- a/pkgs/data/fonts/iosevka/comfy.nix
++++ b/pkgs/data/fonts/iosevka/comfy.nix
+@@ -4,21 +4,21 @@ let
+   sets = [
+     # Family                  | Shapes | Spacing | Style      | Ligatures |
+     # ------------------------+--------+---------+------------+-----------|
+-    "comfy"                   # Sans   | Compact | Monospaced | Yes       |
+-    "comfy-fixed"             # Sans   | Compact | Monospaced | No        |
+-    "comfy-duo"               # Sans   | Compact | Duospaced  | Yes       |
++    "comfy" #                 | Sans   | Compact | Monospaced | Yes       |
++    "comfy-fixed" #           | Sans   | Compact | Monospaced | No        |
++    "comfy-duo" #             | Sans   | Compact | Duospaced  | Yes       |
+     # ------------------------+--------+---------+------------+-----------|
+-    "comfy-motion"            # Slab   | Compact | Monospaced | Yes       |
+-    "comfy-motion-fixed"      # Slab   | Compact | Monospaced | No        |
+-    "comfy-motion-duo"        # Slab   | Compact | Duospaced  | Yes       |
++    "comfy-motion" #          | Slab   | Compact | Monospaced | Yes       |
++    "comfy-motion-fixed" #    | Slab   | Compact | Monospaced | No        |
++    "comfy-motion-duo" #      | Slab   | Compact | Duospaced  | Yes       |
+     # ------------------------+--------+---------+------------+-----------|
+-    "comfy-wide"              # Sans   | Wide    | Monospaced | Yes       |
+-    "comfy-wide-fixed"        # Sans   | Wide    | Monospaced | No        |
+-    "comfy-wide-duo"          # Sans   | Wide    | Duospaced  | Yes       |
++    "comfy-wide" #            | Sans   | Wide    | Monospaced | Yes       |
++    "comfy-wide-fixed" #      | Sans   | Wide    | Monospaced | No        |
++    "comfy-wide-duo" #        | Sans   | Wide    | Duospaced  | Yes       |
+     # ------------------------+--------+---------+------------+-----------|
+-    "comfy-wide-motion"       # Slab   | Wide    | Monospaced | Yes       |
++    "comfy-wide-motion" #     | Slab   | Wide    | Monospaced | Yes       |
+     "comfy-wide-motion-fixed" # Slab   | Wide    | Monospaced | No        |
+-    "comfy-wide-motion-duo"   # Slab   | Wide    | Duospaced  | Yes       |
++    "comfy-wide-motion-duo" # | Slab   | Wide    | Duospaced  | Yes       |
+   ];
+   version = "1.4.0";
+   src = fetchFromGitHub {
+@@ -34,6 +34,7 @@ let
+       inherit set privateBuildPlan;
+       buildNpmPackage = args: superBuildNpmPackage
+         (args // {
++          pname = "iosevka-${set}";
+           inherit version;
+ 
+           src = fetchFromGitHub {
+@@ -45,6 +46,14 @@ let
+ 
+           npmDepsHash = "sha256-c+ltdh5e3+idclYfqp0Xh9IUwoj7XYP1uzJG6+a5gFU=";
+ 
++          installPhase = ''
++            runHook preInstall
++            fontdir="$out/share/fonts/truetype"
++            install -d "$fontdir"
++            install "dist/$pname/ttf"/* "$fontdir"
++            runHook postInstall
++          '';
++
+           meta = with lib; {
+             inherit (src.meta) homepage;
+             description = ''
+diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
+index 6993a1641de5..c379fe7ebb3b 100644
+--- a/pkgs/data/fonts/iosevka/default.nix
++++ b/pkgs/data/fonts/iosevka/default.nix
+@@ -54,17 +54,17 @@ assert (privateBuildPlan != null) -> set != null;
+ assert (extraParameters != null) -> set != null;
+ 
+ buildNpmPackage rec {
+-  pname = if set != null then "iosevka-${set}" else "iosevka";
+-  version = "27.3.5";
++  pname = "Iosevka${toString set}";
++  version = "28.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "be5invis";
+     repo = "iosevka";
+     rev = "v${version}";
+-    hash = "sha256-dqXr/MVOuEmAMueaRWsnzY9MabhnyBRtLR9IDVLN79I=";
++    hash = "sha256-cYnGJ7Z0PDRZtC/vz8hX/+mqk7iVkajFTfNGgRW+edQ=";
+   };
+ 
+-  npmDepsHash = "sha256-bux8aFBP1Pi5pAQY1jkNTqD2Ny2j+QQs+QRaXWJj6xg=";
++  npmDepsHash = "sha256-bzQ7dc7UiC++0DxnQHusu6Ym7rd7GgeA6bGSnnla1nk=";
+ 
+   nativeBuildInputs = [
+     remarshal
+@@ -88,23 +88,23 @@ buildNpmPackage rec {
+     ) [ "buildPlan" ];
+ 
+   configurePhase = ''
+-    runHook preConfigure
+-    ${lib.optionalString (builtins.isAttrs privateBuildPlan) ''
+-      remarshal -i "$buildPlanPath" -o private-build-plans.toml -if json -of toml
+-    ''}
+-    ${lib.optionalString (builtins.isString privateBuildPlan
+-      && (!lib.hasPrefix builtins.storeDir privateBuildPlan)) ''
+-        cp "$buildPlanPath" private-build-plans.toml
++      runHook preConfigure
++      ${lib.optionalString (builtins.isAttrs privateBuildPlan) ''
++        remarshal -i "$buildPlanPath" -o private-build-plans.toml -if json -of toml
+       ''}
+-    ${lib.optionalString (builtins.isString privateBuildPlan
+-      && (lib.hasPrefix builtins.storeDir privateBuildPlan)) ''
+-        cp "$buildPlan" private-build-plans.toml
++      ${lib.optionalString (builtins.isString privateBuildPlan
++    && (!lib.hasPrefix builtins.storeDir privateBuildPlan)) ''
++          cp "$buildPlanPath" private-build-plans.toml
++        ''}
++      ${lib.optionalString (builtins.isString privateBuildPlan
++    && (lib.hasPrefix builtins.storeDir privateBuildPlan)) ''
++          cp "$buildPlan" private-build-plans.toml
++        ''}
++      ${lib.optionalString (extraParameters != null) ''
++        echo -e "\n" >> params/parameters.toml
++        cat "$extraParametersPath" >> params/parameters.toml
+       ''}
+-    ${lib.optionalString (extraParameters != null) ''
+-      echo -e "\n" >> params/parameters.toml
+-      cat "$extraParametersPath" >> params/parameters.toml
+-    ''}
+-    runHook postConfigure
++      runHook postConfigure
+   '';
+ 
+   buildPhase = ''
+@@ -118,7 +118,7 @@ buildNpmPackage rec {
+     runHook preInstall
+     fontdir="$out/share/fonts/truetype"
+     install -d "$fontdir"
+-    install "dist/$pname/ttf"/* "$fontdir"
++    install "dist/$pname/TTF"/* "$fontdir"
+     runHook postInstall
+   '';
+ 

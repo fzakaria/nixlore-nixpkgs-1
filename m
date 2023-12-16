@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mosh: add `programs.mosh.openFirewall`
-Date: Sat, 16 Dec 2023 18:24:42 +0000
-Message-ID: <273313.merged.1702751082@nixpkgs.nixlore.dev>
-In-Reply-To: <273313@nixpkgs.nixlore.dev>
-References: <273313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GNOME staging updates 2023-12-09
+Date: Sat, 16 Dec 2023 19:10:10 +0000
+Message-ID: <273161.merged.1702753810@nixpkgs.nixlore.dev>
+In-Reply-To: <273161@nixpkgs.nixlore.dev>
+References: <273161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273313
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273161
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 174fc675c8ffb0e46bed80729782cfe0355ff681.
+Merged into staging as 95d453d59cd6726b6324b65be31f622cbe126f3b.

@@ -1,15 +1,15 @@
-From: "axgfn" <axgfn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `gnomeExtensions.gtk4-desktop-icons-ng-ding` broken on NixOS 23.11
-Date: Sat, 16 Dec 2023 15:42:49 +0000
-Message-ID: <274129.c1858846969@nixpkgs.nixlore.dev>
-In-Reply-To: <274129@nixpkgs.nixlore.dev>
-References: <274129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-music: 2.1.0 -> 3.1.0
+Date: Sat, 16 Dec 2023 15:51:29 +0000
+Message-ID: <274079.c1858848994@nixpkgs.nixlore.dev>
+In-Reply-To: <274079@nixpkgs.nixlore.dev>
+References: <274079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274129#issuecomment-1858846969
-X-GitHub-Login: axgfn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274079#issuecomment-1858848994
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for looking into this, @4JX. Did you manage to get the extension working, or is the shebang problem you mentioned still unsolved? Would you mind pushing your changes to GitHub (even if they're not ready for a PR)?
+Currently not, sorry

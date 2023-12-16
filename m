@@ -1,19 +1,15 @@
-From: "zopieux" <zopieux@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llama-cpp
-Date: Sat, 16 Dec 2023 15:48:07 +0000
-Message-ID: <272569.c1858848036@nixpkgs.nixlore.dev>
-In-Reply-To: <272569@nixpkgs.nixlore.dev>
-References: <272569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-mutants: 23.11.2 -> 23.12.0
+Date: Sat, 16 Dec 2023 17:40:25 +0000
+Message-ID: <273029.merged.1702748425@nixpkgs.nixlore.dev>
+In-Reply-To: <273029@nixpkgs.nixlore.dev>
+References: <273029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272569#issuecomment-1858848036
-X-GitHub-Login: zopieux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273029
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or alternatively to patching nixpkgs itself, which is annoying, here as a dependency of ollama:
-
-```nix
-with pkgs; (ollama.override { llama-cpp = (llama-cpp.override { stdenv = gcc11Stdenv; }); }
-```
+Merged into master as 8089ea3755b4b72decbe9c8ba505499d65f1b36a.

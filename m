@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] netbird: 0.24.3 -> 0.24.4
-Date: Sat, 16 Dec 2023 18:19:01 +0000
-Message-ID: <274778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.24.3 -> 0.24.4
+Date: Sat, 16 Dec 2023 18:19:02 +0000
+Message-ID: <274683.c1858896654@nixpkgs.nixlore.dev>
+In-Reply-To: <274683@nixpkgs.nixlore.dev>
+References: <274683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274683#issuecomment-1858896654
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #274683.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274778
-base-commit: 9dbf3bf443345d3dd7a2311e7cd6b4ec42ce59cc
+Successfully created backport PR for `release-23.11`:
+- #274778

@@ -1,41 +1,37 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] discord-development: 0.0.10 -> 0.0.15
-Date: Sat, 16 Dec 2023 14:02:30 +0000
-Message-ID: <274733.patch.39875e7ea8d9@nixpkgs.nixlore.dev>
-In-Reply-To: <274733@nixpkgs.nixlore.dev>
-References: <274733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.environs: 9.5.0 -> 10.0.0
+Date: Sat, 16 Dec 2023 14:16:19 +0000
+Message-ID: <274725.c1858829232@nixpkgs.nixlore.dev>
+In-Reply-To: <274725@nixpkgs.nixlore.dev>
+References: <274725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274733/commits/39875e7ea8d91a7c08872a2b2f61d4ffa5b15b03
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274725#issuecomment-1858829232
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 40dfb15d154419bc6785a0551ae2240b67a63eac)
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 274725` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 11d0dfc64d97..4eb13cb3b943 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -10,7 +10,7 @@ let
-       stable = "0.0.289";
-       ptb = "0.0.91";
-       canary = "0.0.374";
--      development = "0.0.10";
-+      development = "0.0.15";
-     };
-   version = versions.${branch};
-   srcs = rec {
-@@ -47,7 +47,7 @@ let
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
--        hash = "sha256-FoYRW5SaR/53yKs/T2XKVKQevA3MxMWAJFjixtwsEF4=";
-+        hash = "sha256-Fxxrjkj3W1MagT4rCxVEtip1W9MImsdQOuHXKPKsEtM=";
-       };
-     };
-     aarch64-darwin = x86_64-darwin;
+  2 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  14 packages built:
+
+- ansible-doctor
+- ansible-doctor.dist
+- python310Packages.deezer-python
+- python310Packages.deezer-python.dist
+- python310Packages.environs
+- python310Packages.environs.dist
+- python310Packages.pymilvus
+- python310Packages.pymilvus.dist
+- python311Packages.deezer-python
+- python311Packages.deezer-python.dist
+- python311Packages.environs
+- python311Packages.environs.dist
+- python311Packages.pymilvus
+- python311Packages.pymilvus.dist

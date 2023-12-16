@@ -1,15 +1,16 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/quicktun: clean up module, add tests
-Date: Fri, 15 Dec 2023 19:14:39 +0000
-Message-ID: <264869.merged.1702667679@nixpkgs.nixlore.dev>
-In-Reply-To: <264869@nixpkgs.nixlore.dev>
-References: <264869@nixpkgs.nixlore.dev>
+Subject: Re: services.kubo: state-related "cannot connect to the api" error
+Date: Sat, 16 Dec 2023 00:19:22 +0000
+Message-ID: <265048.c1858632752@nixpkgs.nixlore.dev>
+In-Reply-To: <265048@nixpkgs.nixlore.dev>
+References: <265048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264869
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265048#issuecomment-1858632752
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbb38bf7b73800d1d316e6f621039d4f13c8aa25.
+#272041 was merged so that issue should be fixed.
+As for your original issue, as I said I think it might be an issue in Kubo itself. If it ever happens again, please ping me and we can try to debug it together. Until then, I feel like there is no value in keeping this issue open but if you disagree, please reopen it or create a new one.

@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: srb2: refactor: change where assets are downloaded from
-Date: Sat, 16 Dec 2023 19:50:01 +0000
-Message-ID: <274797.c1858917017@nixpkgs.nixlore.dev>
-In-Reply-To: <274797@nixpkgs.nixlore.dev>
-References: <274797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qrtool: 0.8.5 -> 0.10.0
+Date: Sat, 16 Dec 2023 19:50:43 +0000
+Message-ID: <274806.c1858917169@nixpkgs.nixlore.dev>
+In-Reply-To: <274806@nixpkgs.nixlore.dev>
+References: <274806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274797#issuecomment-1858917017
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274806#issuecomment-1858917169
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can review if you want to PR this
+Thanks for the ping that you'd updated this, @sorairolake.

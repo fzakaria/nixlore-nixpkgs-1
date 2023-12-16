@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize-sops: 4.2.5 -> 4.3.0
-Date: Sat, 16 Dec 2023 20:44:28 +0000
-Message-ID: <274645.merged.1702759468@nixpkgs.nixlore.dev>
-In-Reply-To: <274645@nixpkgs.nixlore.dev>
-References: <274645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latex2mathml: 3.76.0 -> 3.77.0
+Date: Sat, 16 Dec 2023 20:45:07 +0000
+Message-ID: <274647.r1785303952@nixpkgs.nixlore.dev>
+In-Reply-To: <274647@nixpkgs.nixlore.dev>
+References: <274647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274647#pullrequestreview-1785303952
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a13a73d60fb8141c440afcfbaf1f24298f642b53.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

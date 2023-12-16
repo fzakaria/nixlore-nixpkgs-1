@@ -1,15 +1,20 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: properly escape arguments to psql in init-db script
-Date: Sat, 16 Dec 2023 13:57:14 +0000
-Message-ID: <274556.r1785181574@nixpkgs.nixlore.dev>
-In-Reply-To: <274556@nixpkgs.nixlore.dev>
-References: <274556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-23.05] discord updates
+Date: Sat, 16 Dec 2023 14:02:11 +0000
+Message-ID: <274732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274556#pullrequestreview-1785181574
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274732
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On second thought: Couldn't we just put then all env vars except for `PGPASSWORD` into `systemd.services.mastodon-init-db.environment` conditionally? I'd prefer this over setting it in the script.
+Bot-based backport to `release-23.05`, triggered by a label in #274546.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274732
+base-commit: 8353130285bfc83c1d65fd1ce3c66ed1d080d939

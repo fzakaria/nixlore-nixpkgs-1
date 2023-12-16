@@ -1,15 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-screenrec: unstable-2023-09-17 -> 0.1.3
-Date: Sat, 16 Dec 2023 20:10:08 +0000
-Message-ID: <273965.c1858920951@nixpkgs.nixlore.dev>
-In-Reply-To: <273965@nixpkgs.nixlore.dev>
-References: <273965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anime4k: init at 4.0.1
+Date: Sat, 16 Dec 2023 20:40:46 +0000
+Message-ID: <273830.rc1428911000@nixpkgs.nixlore.dev>
+In-Reply-To: <273830.rc1428890672@nixpkgs.nixlore.dev>
+References: <273830@nixpkgs.nixlore.dev> <273830.rc1428890672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273965#issuecomment-1858920951
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273830#discussion_r1428911000
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if this is a problem with my sway install or if it is more widespread, since I'm and at least one other person have a similar problem when trying to run pineflash from #243312
+> diff --git a/pkgs/by-name/an/anime4k/package.nix b/pkgs/by-name/an/anime4k/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-OQWJWcDpwmnJJ/kc4uEReaO74dYFlxNQwf33E5Oagb0=";
+> +  };
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm644 $src/glsl/*/*.glsl -t $out
+
+It's not needed, thanks

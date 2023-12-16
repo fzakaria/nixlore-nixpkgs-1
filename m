@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dairyisscary" <dairyisscary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/winbox: init
-Date: Sat, 16 Dec 2023 09:10:44 +0000
-Message-ID: <274519.rc1428749522@nixpkgs.nixlore.dev>
-In-Reply-To: <274519.rc1428624437@nixpkgs.nixlore.dev>
-References: <274519@nixpkgs.nixlore.dev> <274519.rc1428624437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.88.0 -> 0.88.1
+Date: Sat, 16 Dec 2023 09:36:32 +0000
+Message-ID: <274547.c1858774245@nixpkgs.nixlore.dev>
+In-Reply-To: <274547@nixpkgs.nixlore.dev>
+References: <274547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274519#discussion_r1428749522
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274547#issuecomment-1858774245
+X-GitHub-Login: dairyisscary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/winbox.nix b/nixos/modules/programs/winbox.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +
-> +let
-> +  cfg  = config.programs.winbox;
-> +in
-> +{
-> +  options.programs.winbox = {
-> +    enable = lib.mkEnableOption ("MikroTik Winbox");
-> +    package = lib.mkPackageOption pkgs "winbox" { };
+> Thank you! I dont use aarch64 darwin but would be happy to review a PR with a fix.
 
-Fixed in https://github.com/NixOS/nixpkgs/pull/274670
+oh i hope this _does_ fix it :) -- the addition of the `libclang` env var that is (unless you had a different idea in mind)

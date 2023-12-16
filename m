@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xen-guest-agent: init at 0.3.0
-Date: Sat, 16 Dec 2023 19:25:23 +0000
-Message-ID: <272966.r1785258421@nixpkgs.nixlore.dev>
-In-Reply-To: <272966@nixpkgs.nixlore.dev>
-References: <272966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Release 23.05] vaultwarden: Add VW_VERSION env to fix version detection
+Date: Sat, 16 Dec 2023 21:13:41 +0000
+Message-ID: <272572.r1785308833@nixpkgs.nixlore.dev>
+In-Reply-To: <272572@nixpkgs.nixlore.dev>
+References: <272572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272966#pullrequestreview-1785258421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272572#pullrequestreview-1785308833
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

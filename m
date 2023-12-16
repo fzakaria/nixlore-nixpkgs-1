@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hut: 0.3.0 -> 0.4.0
-Date: Sat, 16 Dec 2023 17:10:16 +0000
-Message-ID: <274523.c1858873605@nixpkgs.nixlore.dev>
-In-Reply-To: <274523@nixpkgs.nixlore.dev>
-References: <274523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [23.11] Backport Nextcloud app updates
+Date: Sat, 16 Dec 2023 17:12:34 +0000
+Message-ID: <274508.merged.1702746754@nixpkgs.nixlore.dev>
+In-Reply-To: <274508@nixpkgs.nixlore.dev>
+References: <274508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274523#issuecomment-1858873605
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274508
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #274768
+Merged into release-23.11 as d7893119d9b249a67cfc864d28b5e880d08c780d.

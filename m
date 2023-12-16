@@ -1,28 +1,23 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "KodyVB" <KodyVB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthingtray: add xdg-utils to PATH
-Date: Sat, 16 Dec 2023 00:37:47 +0000
-Message-ID: <273829.rc1428612175@nixpkgs.nixlore.dev>
-In-Reply-To: <273829.rc1425010368@nixpkgs.nixlore.dev>
-References: <273829@nixpkgs.nixlore.dev> <273829.rc1425010368@nixpkgs.nixlore.dev>
+Subject: Re: betterbird graphic bug
+Date: Sat, 16 Dec 2023 01:14:09 +0000
+Message-ID: <273848.c1858657049@nixpkgs.nixlore.dev>
+In-Reply-To: <273848@nixpkgs.nixlore.dev>
+References: <273848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273829#discussion_r1428612175
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273848#issuecomment-1858657049
+X-GitHub-Login: KodyVB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
-> @@ -95,6 +96,8 @@ stdenv.mkDerivation (finalAttrs: {
->      ++ lib.optionals (!webviewSupport) ["-DWEBVIEW_PROVIDER:STRING=none"]
->    ;
->  
-> +  qtWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ xdg-utils ]}" ];
+I have been experiencing the same problem, and when I open Betterbird I get the following in the terminal:
 
-Could do, but IMO this makes it less readable for no real gain given there's only one package being added to the path. How about the following instead:
-
-```nix
-  qtWrapperArgs = [
-    "--prefix PATH : ${lib.makeBinPath [ xdg-utils ]}"
-  ];
+```sh
+Crash Annotation GraphicsCriticalError: |[0][GFX1-]: vaapitest: ERROR (t=0.770403) [GFX1-]: vaapitest: ERROR
+Crash Annotation GraphicsCriticalError: |[0][GFX1-]: vaapitest: ERROR (t=0.770403) |[1][GFX1-]: vaapitest: VA-API test failed: failed to initialise VAAPI connection.
+ (t=0.770436) [GFX1-]: vaapitest: VA-API test failed: failed to initialise VAAPI connection.
 ```
+
+I'm using version 115.4.2-bb17 from 23.11

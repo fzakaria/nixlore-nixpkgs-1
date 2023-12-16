@@ -1,17 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gnomeExtensions.flypie
-Date: Sat, 16 Dec 2023 03:33:17 +0000
-Message-ID: <273655.c1858700756@nixpkgs.nixlore.dev>
-In-Reply-To: <273655@nixpkgs.nixlore.dev>
-References: <273655@nixpkgs.nixlore.dev>
+Subject: Re: Obsidian requires Electron 25 now EOL
+Date: Sat, 16 Dec 2023 08:04:00 +0000
+Message-ID: <273611.c1858755633@nixpkgs.nixlore.dev>
+In-Reply-To: <273611@nixpkgs.nixlore.dev>
+References: <273611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273655#issuecomment-1858700756
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273611#issuecomment-1858755633
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks. It will be available only for unstable or also for 23.11?
+Given that Obsidian are saying they are aware of the issue and that they will but the Electron version in the "next public release" (whenever that is), I'm adding this to my configuration.nix for now:
 
-Backported in https://nixpk.gs/pr-tracker.html?pr=274517
+```
+{
+  nixpkgs.config.permittedInsecurePackages =
+    lib.optional (pkgs.obsidian.version == "1.4.16") "electron-25.9.0";
+}
+```
+
+Whenever a new version of obsidian lands, the exception won't hold anymore, automatically. If it needs to be extended I'll know.

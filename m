@@ -1,17 +1,15 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-cnpg: 1.21.0 -> 1.21.1
-Date: Sat, 16 Dec 2023 11:52:32 +0000
-Message-ID: <274622.r1785168483@nixpkgs.nixlore.dev>
-In-Reply-To: <274622@nixpkgs.nixlore.dev>
-References: <274622@nixpkgs.nixlore.dev>
+Subject: Re: gnomeExtensions.tophat reports GTop not found on nixos-unstable channel
+Date: Sat, 16 Dec 2023 11:55:10 +0000
+Message-ID: <274659.c1858799915@nixpkgs.nixlore.dev>
+In-Reply-To: <274659@nixpkgs.nixlore.dev>
+References: <274659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274622#pullrequestreview-1785168483
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274659#issuecomment-1858799915
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: devusb <devusb@users.noreply.github.com>
+There is a PR to fix it properly but it will require rebase onto GNOMR 45: https://github.com/NixOS/nixpkgs/pull/267160

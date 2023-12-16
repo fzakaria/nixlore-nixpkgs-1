@@ -1,43 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruff: 0.1.7 -> 0.1.8, ruff-lsp: 0.0.45 -> 0.0.47
-Date: Sat, 16 Dec 2023 11:59:59 +0000
-Message-ID: <274092.c1858800776@nixpkgs.nixlore.dev>
-In-Reply-To: <274092@nixpkgs.nixlore.dev>
-References: <274092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] molecule: 6.0.2 -> 6.0.3
+Date: Sat, 16 Dec 2023 12:05:47 +0000
+Message-ID: <274181.c1858802412@nixpkgs.nixlore.dev>
+In-Reply-To: <274181@nixpkgs.nixlore.dev>
+References: <274181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274092#issuecomment-1858800776
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274181#issuecomment-1858802412
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274092` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 274181` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages marked as broken and skipped:
+  4 packages built:
 
-- python310Packages.pydantic-settings
-- python310Packages.pydantic-settings.dist
-- python311Packages.pydantic-settings
-- python311Packages.pydantic-settings.dist
-
-  18 packages built:
-
-- emacsPackages.lsp-bridge
-- nbqa
-- nbqa.dist
-- python310Packages.diffusers
-- python310Packages.diffusers.dist
-- python310Packages.pytest-examples
-- python310Packages.pytest-examples.dist
-- python310Packages.python-lsp-ruff
-- python310Packages.python-lsp-ruff.dist
-- python311Packages.diffusers
-- python311Packages.diffusers.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
+- molecule (python311Packages.molecule)
+- molecule.dist (python311Packages.molecule.dist)
+- python310Packages.molecule
+- python310Packages.molecule.dist

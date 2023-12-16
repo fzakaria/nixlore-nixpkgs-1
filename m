@@ -1,15 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailspring: 1.12.0 -> 1.13.1
-Date: Sat, 16 Dec 2023 01:40:41 +0000
-Message-ID: <270136.c1858670276@nixpkgs.nixlore.dev>
-In-Reply-To: <270136@nixpkgs.nixlore.dev>
-References: <270136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.jaxtyping: 0.2.23 -> 0.2.24
+Date: Sat, 16 Dec 2023 21:37:44 +0000
+Message-ID: <270504.rc1428935604@nixpkgs.nixlore.dev>
+In-Reply-To: <270504.rc1421676605@nixpkgs.nixlore.dev>
+References: <270504@nixpkgs.nixlore.dev> <270504.rc1421676605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270136#issuecomment-1858670276
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270504#discussion_r1428935604
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should backport this since it is a email client update for a client capable of rendering html malis and thus it has similar attack surfaces to a web browsers, also it is somewhat less likely to be attacked.
+> diff --git a/pkgs/development/python-modules/jaxtyping/default.nix b/pkgs/development/python-modules/jaxtyping/default.nix
+> @@ -39,17 +49,23 @@ let
+> [...]
+>      doCheck = false;
+>  
+>      # Enable tests via passthru to avoid cyclic dependency with equinox.
+>      passthru.tests = {
+> -      check = self.overridePythonAttrs { doCheck = true; };
+> +      check = self.overridePythonAttrs {
+> +        # We disable tests because they complain about the version of typeguard being too new.
+> +        doCheck = true;
+
+Ok done !

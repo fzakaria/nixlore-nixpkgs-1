@@ -1,73 +1,51 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: espanso (aarch64-darwin)
-Date: Sat, 16 Dec 2023 17:10:53 +0000
-Message-ID: <274769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] step-ca: 0.25.0 -> 0.25.2
+Date: Sat, 16 Dec 2023 17:19:33 +0000
+Message-ID: <274770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274769
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274770
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-```console
-$ nix build \
-    github:nixos/nixpkgs/231716639e43f219bceff7faed169c832d88add2#legacyPackages.aarch64-darwin.espanso
-error: builder for '/nix/store/j3j35y09r9icqwv9g71nzdh5yf00fcq0-espanso-2.1.8.drv' failed with exit code 101;
-       last 10 log lines:
-       >                 FormFrame::FormFrame(wxString const&, wxPoint const&, wxSize const&) in libespanso_modulo-85904d1567e56237.rlib(form.o)
-       >                 FormFrame::AddComponent(wxPanel*, wxBoxSizer*, FieldMetadata) in libespanso_modulo-85904d1567e56237.rlib(form.o)
-       >                 wxButton::wxButton(wxWindow*, int, wxString const&, wxPoint const&, wxSize const&, long, wxValidator const&, wxString const&) in libespanso_modulo-85904d1567e56237.rlib(form.o)
-       >                 FormFrame::UpdateHelpText() in libespanso_modulo-85904d1567e56237.rlib(form.o)
-       >                 ...
-       >           ld: symbol(s) not found for architecture arm64
-       >           clang-16: error: linker command failed with exit code 1 (use -v to see invocation)
-       >
-       >
-       > error: could not compile `espanso` (bin "espanso") due to previous error
-       For full logs, run 'nix log /nix/store/j3j35y09r9icqwv9g71nzdh5yf00fcq0-espanso-2.1.8.drv'.
-$ nix log /nix/store/j3j35y09r9icqwv9g71nzdh5yf00fcq0-espanso-2.1.8.drv |
-    gh gist create -f espanso-aarch64-darwin-build-failure.log
-- Creating gist espanso-aarch64-darwin-build-failure.log
-✓ Created secret gist espanso-aarch64-darwin-build-failure.log
-https://gist.github.com/n8henrie/80f791891d3f7d8108517398b8b9c297
-```
-### Build log
+Diff: https://github.com/smallstep/certificates/compare/refs/tags/v0.25.0...v0.25.2
 
-<https://gist.github.com/n8henrie/80f791891d3f7d8108517398b8b9c297>
+Changelog: https://github.com/smallstep/certificates/releases/tag/v0.25.2
 
-### Additional context
+## Description of changes
 
-I was looking to resume my work on espanso's [runtime crash on aarch64-darwin](https://github.com/NixOS/nixpkgs/issues/247162) (which has been somewhat impeded by [rust debug symbols not working](https://github.com/NixOS/nixpkgs/issues/262131)), and now I find that espanso no longer builds at all.
+## Things done
 
-As those issues haven't gotten much attention thought I'd reach out to @NixOS/darwin-maintainers to see if anyone can at least confirm (as my understanding is that the reproducibility on darwin can't be quite as good as NixOS -- especially when one [has to disable the sandbox](https://github.com/NixOS/nix/issues/4119)).
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-
-@kimat
-@thehedgeh0g
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.2.0, macOS 14.2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(n8henrie): `""`
- - channels(root): `""`
- - nixpkgs: `/nix/store/8vnaa1py1c4d972kbb9xc2zkhabmdaks-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/274769
+GitHub: https://github.com/NixOS/nixpkgs/pull/274770
+base-commit: 5b7cb40cfb4f9e7fa26003ead05e0d516cfcb721

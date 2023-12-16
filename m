@@ -1,15 +1,30 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Obsidian requires Electron 25 now EOL
-Date: Sat, 16 Dec 2023 12:27:57 +0000
-Message-ID: <273611.c1858806926@nixpkgs.nixlore.dev>
-In-Reply-To: <273611@nixpkgs.nixlore.dev>
-References: <273611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pytensor: 2.18.2 -> 2.18.4, python311Packages.pymc: 5.10.1 -> 5.10.2
+Date: Sat, 16 Dec 2023 14:40:22 +0000
+Message-ID: <273654.c1858834079@nixpkgs.nixlore.dev>
+In-Reply-To: <273654@nixpkgs.nixlore.dev>
+References: <273654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273611#issuecomment-1858806926
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273654#issuecomment-1858834079
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gerardbosch there is `--show-trace` which often gives you *some* hint, but this is unfortunately a thing where nix currently could do a lot better.
+Result of `nixpkgs-review pr 273654` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- python310Packages.bambi
+- python310Packages.bambi.dist
+- python310Packages.pymc
+- python310Packages.pymc.dist
+- python310Packages.pytensor
+- python310Packages.pytensor.dist
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist

@@ -1,27 +1,20 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plumber: init at 2.5.2
-Date: Sat, 16 Dec 2023 17:10:11 +0000
-Message-ID: <274767.rc1428863856@nixpkgs.nixlore.dev>
-In-Reply-To: <274767.patch.a7a2a75f279f@nixpkgs.nixlore.dev>
-References: <274767@nixpkgs.nixlore.dev> <274767.patch.a7a2a75f279f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] hut: 0.3.0 -> 0.4.0
+Date: Sat, 16 Dec 2023 17:10:15 +0000
+Message-ID: <274768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274767#discussion_r1428863856
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274768
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plumber/package.nix b/pkgs/by-name/pl/plumber/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    owner = "streamdal";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-ftXLipJQjRdOSNO56rIRfAKKU0kHtAK85hgcT3nYOKA=";
-> +  };
-> +
-> +  vendorHash = null;
-> +  doCheck = false; # connection tests create a config file in user home directory which fails in the sandbox
+Bot-based backport to `release-23.11`, triggered by a label in #274523.
 
-DIdn't see a way to skip just a directory of tests.. not sure how frowned upon this is.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274768
+base-commit: b5a91d41d9336f66ea595dc98aab015ae9254f00

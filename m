@@ -1,43 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruff: 0.1.7 -> 0.1.8, ruff-lsp: 0.0.45 -> 0.0.47
-Date: Sat, 16 Dec 2023 13:06:02 +0000
-Message-ID: <274092.c1858814535@nixpkgs.nixlore.dev>
-In-Reply-To: <274092@nixpkgs.nixlore.dev>
-References: <274092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeium: 1.4.26 -> 1.6.9
+Date: Sat, 16 Dec 2023 13:16:12 +0000
+Message-ID: <274074.r1785177604@nixpkgs.nixlore.dev>
+In-Reply-To: <274074@nixpkgs.nixlore.dev>
+References: <274074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274092#issuecomment-1858814535
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274074#pullrequestreview-1785177604
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274092` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages marked as broken and skipped:
+LGTM
 
-- python310Packages.pydantic-settings
-- python310Packages.pydantic-settings.dist
-- python311Packages.pydantic-settings
-- python311Packages.pydantic-settings.dist
-
-  18 packages failed to build:
-
-- emacsPackages.lsp-bridge
-- nbqa
-- nbqa.dist
-- python310Packages.diffusers
-- python310Packages.diffusers.dist
-- python310Packages.pytest-examples
-- python310Packages.pytest-examples.dist
-- python310Packages.python-lsp-ruff
-- python310Packages.python-lsp-ruff.dist
-- python311Packages.diffusers
-- python311Packages.diffusers.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
+Reviewed-by: anpin <anpin@users.noreply.github.com>

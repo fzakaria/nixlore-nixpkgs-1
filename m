@@ -1,49 +1,45 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildFHSEnv: propagate host /etc if nested
-Date: Sat, 16 Dec 2023 07:05:20 +0000
-Message-ID: <274651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildFHSEnv: propagate host /etc if nested
+Date: Sat, 16 Dec 2023 07:05:21 +0000
+Message-ID: <274651.patch.5eb4128d60a4@nixpkgs.nixlore.dev>
+In-Reply-To: <274651@nixpkgs.nixlore.dev>
+References: <274651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274651/commits/5eb4128d60a43b12f4daeabb645666b48fdab817
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This fixes use cases like launching Lutris/Heroic from Steam.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/build-fhsenv-bubblewrap/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274651
-base-commit: be1866d6989ca0cb7a203499f34912c958d06c78
+diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+index b6b5f13bba97..7d0138a4d85a 100644
+--- a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
++++ b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+@@ -149,6 +149,13 @@ let
+       done
+     fi
+ 
++    # propagate /etc from the actual host if nested
++    if [[ -e /.host-etc ]]; then
++      ro_mounts+=(--ro-bind /.host-etc /.host-etc)
++    else
++      ro_mounts+=(--ro-bind /etc /.host-etc)
++    fi
++
+     for i in ${lib.escapeShellArgs etcBindEntries}; do
+       if [[ "''${etc_ignored[@]}" =~ "$i" ]]; then
+         continue
+@@ -193,7 +200,6 @@ let
+       ${lib.optionalString unshareCgroup "--unshare-cgroup"}
+       ${lib.optionalString dieWithParent "--die-with-parent"}
+       --ro-bind /nix /nix
+-      --ro-bind /etc /.host-etc
+       ${lib.optionalString privateTmp "--tmpfs /tmp"}
+       # Our glibc will look for the cache in its own path in `/nix/store`.
+       # As such, we need a cache to exist there, because pressure-vessel

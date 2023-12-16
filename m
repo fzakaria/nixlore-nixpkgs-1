@@ -1,50 +1,75 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] opsdroid: support static dependencies environments
-Date: Sat, 16 Dec 2023 23:55:30 +0000
-Message-ID: <274848.patch.b16bbf713b62@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] matrix-nio: fix compatibility with alternative homeservers
+Date: Sat, 16 Dec 2023 23:55:31 +0000
+Message-ID: <274848.patch.82714e45ed65@nixpkgs.nixlore.dev>
 In-Reply-To: <274848@nixpkgs.nixlore.dev>
 References: <274848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274848/commits/b16bbf713b623338fd91fa1aca0456e230df6884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274848/commits/82714e45ed6510ff552bc1475c948647dbf98995
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`opsdroid` has a concept of skills and they are Python scripts
-which can have dependencies, usually, `opsdroid` will do it for you
-by `pip install` the environment.
+Notably, conduit.rs.
 
-On NixOS, this is very much undesired sometimes.
+Those patches are sent to upstream, waiting for inclusion and a release.
+In the meantime…
+
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- pkgs/applications/networking/opsdroid/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ .../python-modules/matrix-nio/default.nix     | 33 ++++++++++++++++++-
+ 1 file changed, 32 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/opsdroid/default.nix b/pkgs/applications/networking/opsdroid/default.nix
-index d932e4faf411..617a02a7ad77 100644
---- a/pkgs/applications/networking/opsdroid/default.nix
-+++ b/pkgs/applications/networking/opsdroid/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, python3Packages }:
-+{ lib, fetchpatch, fetchFromGitHub, python3Packages }:
+diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
+index 9a284a7f3478..1b531367309a 100644
+--- a/pkgs/development/python-modules/matrix-nio/default.nix
++++ b/pkgs/development/python-modules/matrix-nio/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
  
- python3Packages.buildPythonPackage rec {
-   pname = "opsdroid";
-@@ -11,6 +11,16 @@ python3Packages.buildPythonPackage rec {
-     hash = "sha256-PG//UOSPNTAW6Xs8rSWWmnoBAODHmh6Js/iOes/XSAs=";
+   # build-system
+   poetry-core,
+@@ -52,7 +53,37 @@ buildPythonPackage rec {
+     hash = "sha256-XlswVHLvKOi1qr+I7Mbm4IBjn1DG7glgDsNY48NA5Ew=";
    };
  
+-  nativeBuildInputs = [ poetry-core ];
 +  patches = [
-+    # https://github.com/opsdroid/opsdroid/pull/2018
-+    # This patch makes opsdroid much more usable on NixOS.
++    # Those two patches makes `matrix-nio` more compatible with alternative
++    # Matrix homeservers like conduit.rs. They are critical for… well using this library…
++    # https://github.com/matrix-nio/matrix-nio/pull/483
 +    (fetchpatch {
-+      name = "support-static-dependency-environment.patch";
-+      url = "https://github.com/opsdroid/opsdroid/pull/2018/commits/802e7f3500b935bae21ee915c17efa6f512ad4f0.patch";
-+      hash = "sha256-ahE0FVgwxIM3HmF2WFChmBeyuPbhUyYyD/YPfcMmu9k=";
++      url = "https://github.com/matrix-nio/matrix-nio/commit/5c1a393fa16d5310e458539d64c25e0c2034a025.patch";
++      hash = "sha256-C39eufMI/HITnElEBpj0jBUIn3m0/XxXdxRdz1fhXhs=";
++    })
++    # https://github.com/matrix-nio/matrix-nio/pull/482
++    (fetchpatch {
++      url = "https://github.com/matrix-nio/matrix-nio/pull/482/commits/64c646edb918fe7ef57a6f9d76d95c24d3c41c07.patch";
++      hash = "sha256-SllZV+gBMjqfX9BUD1OrmZpy617c2FO110As9hw5mS0=;";
++    })
++    # https://github.com/matrix-nio/matrix-nio/pull/486
++    (fetchpatch {
++      url = "https://github.com/matrix-nio/matrix-nio/pull/486/commits/7826f7a1fa2bf55fd4ae32292550237a3dd65ef7.patch";
++      hash = "sha256-vT12I+DOyNLZrkG7LzlgWFminEfKfrQDZ6Fokz1gUsE=";
 +    })
 +  ];
 +
-   disabled = !python3Packages.isPy3k;
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'aiofiles = "^0.6.0"' 'aiofiles = "*"' \
++      --replace 'h11 = "^0.12.0"' 'h11 = "*"' \
++      --replace 'cachetools = { version = "^4.2.1", optional = true }' 'cachetools = { version = "*", optional = true }' \
++      --replace 'aiohttp-socks = "^0.7.0"' 'aiohttp-socks = "*"'
++  '';
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
  
-   # tests folder is not included in release
+   propagatedBuildInputs = [
+     aiofiles

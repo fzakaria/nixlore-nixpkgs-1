@@ -1,54 +1,61 @@
 From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libomemo-c: init at 0.5.0
-Date: Sat, 16 Dec 2023 21:21:55 +0000
-Message-ID: <274823.patch.dbacc08f0a70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] qxmpp: add withOmemo
+Date: Sat, 16 Dec 2023 21:21:56 +0000
+Message-ID: <274823.patch.795f9216ce47@nixpkgs.nixlore.dev>
 In-Reply-To: <274823@nixpkgs.nixlore.dev>
 References: <274823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274823/commits/dbacc08f0a704c75b5440af295ebb8a7b9ccce96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274823/commits/795f9216ce47f4f24ca532ede7f33002a2763661
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Default to true as its only user `kaidan` will need it.
 ---
- pkgs/by-name/li/libomemo-c/package.nix | 29 ++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/li/libomemo-c/package.nix
+ pkgs/development/libraries/qxmpp/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libomemo-c/package.nix b/pkgs/by-name/li/libomemo-c/package.nix
-new file mode 100644
-index 000000000000..4b7524c59d0c
---- /dev/null
-+++ b/pkgs/by-name/li/libomemo-c/package.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, openssl
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libomemo-c";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "dino";
-+    repo = "libomemo-c";
-+    rev = "v${version}";
-+    hash = "sha256-GvHMp0FWoApbYLMhKfNxSBel1xxWWF3TZ4lnkLvu2s4=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildsInputs = [ openssl ];
-+  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
-+
-+  meta = with lib; {
-+    description = "Fork of libsignal-protocol-c adding support for OMEMO XEP-0384 0.5.0+";
-+    homepage = "https://github.com/dino/libomemo-c";
-+    license = licenses.gpl3Only;
-+    maintainers = [ maintainers.astro ];
-+  };
-+}
+diff --git a/pkgs/development/libraries/qxmpp/default.nix b/pkgs/development/libraries/qxmpp/default.nix
+index e8b1b5eef3a6..cf29b084f940 100644
+--- a/pkgs/development/libraries/qxmpp/default.nix
++++ b/pkgs/development/libraries/qxmpp/default.nix
+@@ -5,6 +5,9 @@
+ , pkg-config
+ , withGstreamer ? true
+ , gst_all_1
++, withOmemo ? true
++, qca-qt5
++, libomemo-c
+ }:
+ 
+ mkDerivation rec {
+@@ -20,7 +23,7 @@ mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     cmake
+-  ] ++ lib.optionals withGstreamer [
++  ] ++ lib.optionals (withGstreamer || withOmemo) [
+     pkg-config
+   ];
+   buildInputs = lib.optionals withGstreamer (with gst_all_1; [
+@@ -28,12 +31,17 @@ mkDerivation rec {
+     gst-plugins-bad
+     gst-plugins-base
+     gst-plugins-good
+-  ]);
++  ]) ++ lib.optionals withOmemo [
++    qca-qt5
++    libomemo-c
++  ];
+   cmakeFlags = [
+     "-DBUILD_EXAMPLES=false"
+     "-DBUILD_TESTS=false"
+   ] ++ lib.optionals withGstreamer [
+     "-DWITH_GSTREAMER=ON"
++  ] ++ lib.optionals withOmemo [
++    "-DBUILD_OMEMO=ON"
+   ];
+ 
+   meta = with lib; {

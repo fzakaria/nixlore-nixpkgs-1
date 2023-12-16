@@ -1,24 +1,54 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ivan-timokhin" <ivan-timokhin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python311Packages.pytensor
-Date: Sat, 16 Dec 2023 20:11:01 +0000
-Message-ID: <274566.c1858921096@nixpkgs.nixlore.dev>
-In-Reply-To: <274566@nixpkgs.nixlore.dev>
-References: <274566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] junicode: 2.203 -> 2.206
+Date: Sat, 16 Dec 2023 20:15:27 +0000
+Message-ID: <274809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274566#issuecomment-1858921096
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274809
+X-GitHub-Login: ivan-timokhin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on lastest master 3b5083b83662210ef84325b879f5ec9189933822
+Supersedes #274586
 
-```
-nix-build -A python311Packages.jaxlib
-/nix/store/nyrkwc6fvb5k9dx00d78qj0ihp8cc1kf-python3.11-jaxlib-0.4.23
+## Description of changes
 
-nix-build -A python311Packages.pytensor
-/nix/store/3c322953lmldvc7kcdcqi93c6plqw0q2-python3.11-pytensor-2.18.4
+Changelog:
+https://github.com/psb1558/Junicode-font/releases/tag/v2.204
 
-```
+In addition to the updated font itself, new version includes a TeX package for use with LuaLaTeX or XeLaTeX. Accordingly, the derivation is updated to expose it under the 'tex' output, and tests are added to ensure it works properly with texlive infrastructure.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274809
+base-commit: da285ab5e55aae81370b6d92edc37d42dcea79e9

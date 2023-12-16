@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcft: 3.1.6 -> 3.1.7
-Date: Sat, 16 Dec 2023 12:26:52 +0000
-Message-ID: <274619.merged.1702729612@nixpkgs.nixlore.dev>
-In-Reply-To: <274619@nixpkgs.nixlore.dev>
-References: <274619@nixpkgs.nixlore.dev>
+Subject: Re: SDDM Theme does not seem to work
+Date: Sat, 16 Dec 2023 12:27:42 +0000
+Message-ID: <274710.c1858806877@nixpkgs.nixlore.dev>
+In-Reply-To: <274710@nixpkgs.nixlore.dev>
+References: <274710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274619
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274710#issuecomment-1858806877
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bed2bfeb5b0b024b2636c7a63f8105b9288f112.
+It's **theme = "where_is_my_sddm_theme";**, my bad!

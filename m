@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql12JitPackages.plpgsql_check: 2.6.2 -> 2.7.0
-Date: Sat, 16 Dec 2023 17:49:00 +0000
-Message-ID: <273304.merged.1702748940@nixpkgs.nixlore.dev>
-In-Reply-To: <273304@nixpkgs.nixlore.dev>
-References: <273304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mosh: add `programs.mosh.openFirewall`
+Date: Sat, 16 Dec 2023 18:24:13 +0000
+Message-ID: <273313.r1785253015@nixpkgs.nixlore.dev>
+In-Reply-To: <273313@nixpkgs.nixlore.dev>
+References: <273313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273304
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273313#pullrequestreview-1785253015
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccc22d33c3a3ce94ff85555153b8ca69e8a0ace1.
+Approved.
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>

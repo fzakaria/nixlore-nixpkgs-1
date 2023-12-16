@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuma-experimental: 2.4.3 -> 2.5.1
+Subject: [PATCH 1/1] kuma-cp: 2.4.3 -> 2.5.1
 Date: Sat, 16 Dec 2023 06:21:10 +0000
-Message-ID: <274640.patch.8811697f6917@nixpkgs.nixlore.dev>
-In-Reply-To: <274640@nixpkgs.nixlore.dev>
-References: <274640@nixpkgs.nixlore.dev>
+Message-ID: <274641.patch.07cfe9c5de4a@nixpkgs.nixlore.dev>
+In-Reply-To: <274641@nixpkgs.nixlore.dev>
+References: <274641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274640/commits/8811697f6917323369e27ddc8d3c481de88e4d41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274641/commits/07cfe9c5de4a7776e76043f9e2f0734c0d179b16
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

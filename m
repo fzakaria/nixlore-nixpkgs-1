@@ -1,63 +1,51 @@
-From: "Astro" <astro@spaceboyz.net>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kaidan: 0.8.0 -> 0.9.1
-Date: Sat, 16 Dec 2023 21:21:57 +0000
-Message-ID: <274823.patch.cc6798be1520@nixpkgs.nixlore.dev>
-In-Reply-To: <274823@nixpkgs.nixlore.dev>
-References: <274823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iwd: fix unit/test-dpp for aarch64-linux
+Date: Sat, 16 Dec 2023 21:22:52 +0000
+Message-ID: <274824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274823/commits/cc6798be1520082ae0526f5469681287510f1b6e
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274824
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/kaidan/default.nix   | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Applied upstream patch.
 
-diff --git a/pkgs/applications/networking/instant-messengers/kaidan/default.nix b/pkgs/applications/networking/instant-messengers/kaidan/default.nix
-index c296118eff9e..5a242e9cd517 100644
---- a/pkgs/applications/networking/instant-messengers/kaidan/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/kaidan/default.nix
-@@ -8,8 +8,11 @@
- , qtmultimedia
- , qtlocation
- , qqc2-desktop-style
-+, kirigami-addons
- , kirigami2
-+, kio
- , knotifications
-+, kquickimageedit
- , zxing-cpp
- , qxmpp
- , sonnet
-@@ -18,14 +21,14 @@
- 
- mkDerivation rec {
-   pname = "kaidan";
--  version = "0.8.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "network";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "070njci5zyzahmz3nqyp660chxnqx1mxp31w17syfllvrw403qmg";
-+    hash = "sha256-F5GhN9hAF2e8b0T3peUnLk8CVd+nq4YR8k52x6ZOoLM=";
-   };
- 
-   nativeBuildInputs = [ cmake extra-cmake-modules pkg-config ];
-@@ -35,8 +38,11 @@ mkDerivation rec {
-     qtmultimedia
-     qtlocation
-     qqc2-desktop-style
-+    kirigami-addons
-     kirigami2
-+    kio
-     knotifications
-+    kquickimageedit
-     zxing-cpp
-     qxmpp
-     sonnet
+Without the change `iwd` sometimes sends more bytes to encrypt than expected.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274824
+base-commit: 4649bbe47c6642b042961f47c68ebda48b245d8e

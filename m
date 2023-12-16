@@ -1,24 +1,15 @@
-From: "Lukas-Heiligenbrunner" <Lukas-Heiligenbrunner@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {gnome-,}resources: merge, fix up
-Date: Sat, 16 Dec 2023 10:02:07 +0000
-Message-ID: <273374.rc1428761604@nixpkgs.nixlore.dev>
-In-Reply-To: <273374.rc1421800013@nixpkgs.nixlore.dev>
-References: <273374@nixpkgs.nixlore.dev> <273374.rc1421800013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcmi: 1.3.2 -> 1.4.0
+Date: Sat, 16 Dec 2023 10:20:36 +0000
+Message-ID: <273111.merged.1702722036@nixpkgs.nixlore.dev>
+In-Reply-To: <273111@nixpkgs.nixlore.dev>
+References: <273111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273374#discussion_r1428761604
-X-GitHub-Login: Lukas-Heiligenbrunner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273111
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/resources/package.nix b/pkgs/by-name/re/resources/package.nix
-> @@ -48,8 +50,19 @@ stdenv.mkDerivation (finalAttrs: {
->      glib
->      gtk4
->      libadwaita
-> +    dmidecode
-> +    util-linux
->    ];
-
-@amaxine I guess you forgot about this one. Could you please remove the two lines and then I think this one can be merged. :)
+Merged into master as a1e53c048427ecae0af786eaa273ce60dfc130df.

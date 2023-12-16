@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "zopieux" <zopieux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbig2dec: Fix cross-compilation
-Date: Sat, 16 Dec 2023 15:40:07 +0000
-Message-ID: <274011.c1858846247@nixpkgs.nixlore.dev>
-In-Reply-To: <274011@nixpkgs.nixlore.dev>
-References: <274011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpvScripts: Fix remaining issues with `.lua` suffixes and `scriptName`
+Date: Sat, 16 Dec 2023 16:44:11 +0000
+Message-ID: <273799.c1858864687@nixpkgs.nixlore.dev>
+In-Reply-To: <273799@nixpkgs.nixlore.dev>
+References: <273799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274011#issuecomment-1858846247
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273799#issuecomment-1858864687
+X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, sounds good to me.
+Result of `nixpkgs-review pr 273799` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+11 packages built:
+mpvScripts.acompressor mpvScripts.chapterskip mpvScripts.convert mpvScripts.cutter mpvScripts.mpv-playlistmanager mpvScripts.mpv-webm mpvScripts.quality-menu mpvScripts.sponsorblock-minimal mpvScripts.thumbfast mpvScripts.thumbnail mpvScripts.visuali

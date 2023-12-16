@@ -1,27 +1,22 @@
-From: "Xyz00777" <Xyz00777@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: betterbird graphic bug
-Date: Sat, 16 Dec 2023 21:10:39 +0000
-Message-ID: <273848.c1858931012@nixpkgs.nixlore.dev>
-In-Reply-To: <273848@nixpkgs.nixlore.dev>
-References: <273848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] peertube: 5.2.1 -> 6.0.3
+Date: Sat, 16 Dec 2023 21:12:14 +0000
+Message-ID: <273769.rc1428925449@nixpkgs.nixlore.dev>
+In-Reply-To: <273769.rc1428884061@nixpkgs.nixlore.dev>
+References: <273769@nixpkgs.nixlore.dev> <273769.rc1428884061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273848#issuecomment-1858931012
-X-GitHub-Login: Xyz00777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273769#discussion_r1428925449
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting is, that its look like it is even not open the mail, when i click on it it shows not seen, if i open it in a new windows (thats when a mail is getting showend) than its get marked as seen. its also not getting showed as seen when opening in a new tab (when i also see no mail)
-I get the following terminal output:
-```
-Crash Annotation GraphicsCriticalError: |[0][GFX1-]: vaapitest: ERROR (t=1.00171) [GFX1-]: vaapitest: ERROR
-Crash Annotation GraphicsCriticalError: |[0][GFX1-]: vaapitest: ERROR (t=1.00171) |[1][GFX1-]: vaapitest: VA-API test failed: failed to initialise VAAPI connection.
- (t=1.00176) [GFX1-]: vaapitest: VA-API test failed: failed to initialise VAAPI connection.
+> diff --git a/nixos/tests/web-apps/peertube.nix b/nixos/tests/web-apps/peertube.nix
+> @@ -24,6 +24,7 @@ import ../make-test-python.nix ({pkgs, ...}:
+>            CREATE ROLE peertube_test LOGIN PASSWORD '0gUN0C1mgST6czvjZ8T9';
+>            CREATE DATABASE peertube_local TEMPLATE template0 ENCODING UTF8;
+>            GRANT ALL PRIVILEGES ON DATABASE peertube_local TO peertube_test;
+> +          ALTER DATABASE peertube_local OWNER TO peertube_test;
 
-ATTENTION: default value of option mesa_glthread overridden by environment.
-ATTENTION: default value of option mesa_glthread overridden by environment.
-ATTENTION: default value of option mesa_glthread overridden by environment.
-```
-
-Hope you can help, and sorry for the delay
+The `ensureDBOwnership` instruction is converted to a similar sql command.

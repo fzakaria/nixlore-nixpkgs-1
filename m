@@ -1,43 +1,53 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk:_2.42.3_=E2=86=92_2.42.4?=
-Date: Sat, 16 Dec 2023 18:58:14 +0000
-Message-ID: <274791.patch.12fd10ea6af2@nixpkgs.nixlore.dev>
-In-Reply-To: <274791@nixpkgs.nixlore.dev>
-References: <274791@nixpkgs.nixlore.dev>
+Subject: "option does not have any effect anymore" warning does not show file name
+Date: Sat, 16 Dec 2023 18:59:16 +0000
+Message-ID: <274792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274791/commits/12fd10ea6af2af0861ee200a47efbe3010c25b51
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274792
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/WebKit/WebKit/compare/webkitgtk-2.42.3...webkitgtk-2.42.4
-https://webkitgtk.org/2023/12/15/webkitgtk2.42.4-released.html
-(cherry picked from commit 0438d62639bc1fdc3d043def87c4c3ec288f3aa9)
----
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index c5bf837b3dac..7104f6c3c851 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -70,7 +70,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.42.3";
-+  version = "2.42.4";
-   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${if lib.versionAtLeast gtk3.version "4.0" then "6.0" else "4.${if lib.versions.major libsoup.version == "2" then "0" else "1"}"}";
- 
-   outputs = [ "out" "dev" "devdoc" ];
-@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ChpGMARWKLOm/pXactxHhSz/INZr4axv0NZpyIwT2OI=";
-+    hash = "sha256-UiiLML2iI3NELOy4b5yaVprY1HaaH5ezUikO2Spn7YY=";
-   };
- 
-   patches = lib.optionals stdenv.isLinux [
+I'm doing a nixos-rebuild to upgrade my system to 23.11 and get this warning:
+
+> trace: warning: The boot.loader.grub.version option does not have any effect anymore, please remove it from your configuration.
+
+This does not show the file name and path like the other:
+
+> trace: warning: The option `boot.tmpOnTmpfsSize' defined in `/etc/nixos/configuration.nix' has been renamed to `boot.tmp.tmpfsSize'.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nixos-rebuild switch`
+
+### Expected behavior
+Warnings and Errors should be straight forward to resolve.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.6, NixOS, 23.05 (Stoat), 23.05.5184.946310306972`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.6`
+ - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/274792

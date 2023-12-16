@@ -1,48 +1,39 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glabels: add support for QR codes
-Date: Sat, 16 Dec 2023 16:53:07 +0000
-Message-ID: <274764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glabels: add support for QR codes
+Date: Sat, 16 Dec 2023 16:53:08 +0000
+Message-ID: <274764.patch.f9b3fe566ef3@nixpkgs.nixlore.dev>
+In-Reply-To: <274764@nixpkgs.nixlore.dev>
+References: <274764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274764/commits/f9b3fe566ef3ff0a5ce6b0364b9b0492e934e024
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add support for QR codes.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/glabels/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274764
-base-commit: 1e4701f8366cebd7a85aa9edc85a5fbcb61ef2e1
+diff --git a/pkgs/applications/graphics/glabels/default.nix b/pkgs/applications/graphics/glabels/default.nix
+index 97fc3d1f8ff9..461e1882d378 100644
+--- a/pkgs/applications/graphics/glabels/default.nix
++++ b/pkgs/applications/graphics/glabels/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, fetchpatch, barcode, gnome, autoreconfHook
+ , gtk3, gtk-doc, libxml2, librsvg , libtool, libe-book, gsettings-desktop-schemas
+-, intltool, itstool, makeWrapper, pkg-config, yelp-tools
++, intltool, itstool, makeWrapper, pkg-config, yelp-tools, qrencode
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     barcode gtk3 gtk-doc yelp-tools
+     gnome.gnome-common gsettings-desktop-schemas
+-    itstool libxml2 librsvg libe-book libtool
++    itstool libxml2 librsvg libe-book libtool qrencode
+   ];
+ 
+   preFixup = ''

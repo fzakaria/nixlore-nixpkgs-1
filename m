@@ -1,50 +1,51 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] consul: 1.17.0 -> 1.17.1
-Date: Sat, 16 Dec 2023 21:20:46 +0000
-Message-ID: <274822.patch.ded76684a244@nixpkgs.nixlore.dev>
-In-Reply-To: <274822@nixpkgs.nixlore.dev>
-References: <274822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kaidan: 0.8.0 -> 0.9.1
+Date: Sat, 16 Dec 2023 21:21:54 +0000
+Message-ID: <274823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274822/commits/ded76684a244936594a3ca80df4e6683f59d2818
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274823
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hashicorp/consul/compare/v1.17.0...v1.17.1
----
- pkgs/servers/consul/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
-index 8fe720c6f06c..bb90a3a26f89 100644
---- a/pkgs/servers/consul/default.nix
-+++ b/pkgs/servers/consul/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "consul";
--  version = "1.17.0";
-+  version = "1.17.1";
-   rev = "v${version}";
- 
-   # Note: Currently only release tags are supported, because they have the Consul UI
-@@ -17,7 +17,7 @@ buildGoModule rec {
-     owner = "hashicorp";
-     repo = pname;
-     inherit rev;
--    hash = "sha256-fAcgO7r0GrL2GrsX7flezhbQMcg+YBH6Lrn7BW2XMwM=";
-+    hash = "sha256-z6pO9+fQ+0jeYM3wCG8T/1C5aSeSZITj+f8TmGxR+Gw=";
-   };
- 
-   passthru.tests.consul = nixosTests.consul;
-@@ -26,7 +26,7 @@ buildGoModule rec {
-   # has a split module structure in one repo
-   subPackages = ["." "connect/certgen"];
- 
--  vendorHash = "sha256-xxREyw7xgx9Zp7nua1yq39TioWvRQXOhWqYaK6eJaOc=";
-+  vendorHash = "sha256-Xt7azJS65B53jYPWLytNaGQv3Poy+3j4ak1Jq68vZRI=";
- 
-   doCheck = false;
- 
+Fixes #274285
+
+Kaidan supports OMEMO now!
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274823
+base-commit: 08b15dd557506426ac5c82279581d94ee6c25050

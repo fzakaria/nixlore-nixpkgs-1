@@ -1,32 +1,19 @@
-From: "dunxen" <dunxen@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: openrocket
-Date: Sat, 16 Dec 2023 19:32:45 +0000
-Message-ID: <274805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libre: 3.6.2 -> 3.7.0
+Date: Sat, 16 Dec 2023 19:32:47 +0000
+Message-ID: <274684.r1785259041@nixpkgs.nixlore.dev>
+In-Reply-To: <274684@nixpkgs.nixlore.dev>
+References: <274684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274805
-X-GitHub-Login: dunxen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274684#pullrequestreview-1785259041
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Model-rocketry aerodynamics and trajectory simulation software.
+`nixpkgs-review` happy, nixos x86_64. `pkgsi686Linux`, `pkgsCross.aarch64-multiplatform`, `pkgsMusl` variants build.
 
-**Metadata**
-
-* homepage URL: https://openrocket.info/
-* source URL: https://github.com/openrocket/openrocket
-* license: gpl3
-* platforms: linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/274805
+Reviewed-by: risicle <risicle@users.noreply.github.com>

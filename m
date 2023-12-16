@@ -1,57 +1,74 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: linux/jitterentropy_rng: module doesn't load in stage 1(?)
-Date: Sat, 16 Dec 2023 12:04:49 +0000
-Message-ID: <274709@nixpkgs.nixlore.dev>
+Subject: SDDM Theme does not seem to work
+Date: Sat, 16 Dec 2023 12:11:19 +0000
+Message-ID: <274710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274709
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274710
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-
-`jitterentropy_rng` module doesn't load or at least shows that it doesn't.
-
-Was happening for quite a long time now but once I saw that it persists between multiple 6.1 LTS bumps and also now, after I updated to 6.6 - I'm reporting this.
-
-What's weird is that after booting I can without problems modprobe/insmod it.
+After enabling sddm, I've tried to change its theme with **where-is-my-sddm-theme**, but to no avail. It still boots up with the default sddm theme. The thing is that there are no errors.
 
 ### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable SDDM
+2. Add theme = "where-is-my-sddm-theme";
+3. Reboot
 
-```
-# jitterentropy
-boot.initrd.kernelModules = [ "jitterentropy_rng" ];
-services.jitterentropy-rngd.enable = true;
-```
+### Expected behavior
+The theme should change without any issues.
 
 ### Additional context
-
 ```
-[    2.194802] stage-1-init: [Thu Dec 14 11:37:11 UTC 2023] loading module jitterentropy_rng...
-[    2.216668] stage-1-init: [Thu Dec 14 11:37:11 UTC 2023] modprobe: ERROR: could not insert 'jitterentropy_rng': Unknown symbol in module, or unknown parameter (see dmesg)
+    services.xserver = {
+        enable = true;
+        videoDrivers = [ "amdgpu" ];
+        displayManager.sddm = {
+            enable = true;
+            wayland.enable = true;
+            #theme = "${pkgs.where-is-my-sddm-theme}";
+            theme = "where-is-my-sddm-theme";
+        };
+    };
+
+    environment.systemPackages = with pkgs; [
+        where-is-my-sddm-theme
+    ];
+```
+Also, typing sddm in the terminal returns:
+```
+[15:09:49.047] (II) DAEMON: Initializing...
+[15:09:49.052] (II) DAEMON: Starting...
+[15:09:49.053] (II) DAEMON: Logind interface found
+[15:09:49.054] (II) DAEMON: Adding new display...
+[15:09:49.055] (II) DAEMON: Loaded empty theme configuration
+[15:09:49.056] (II) DAEMON: Using VT 7
+[15:09:49.056] (II) DAEMON: Display server started.
+[15:09:49.056] (II) DAEMON: Socket server starting...
+[15:09:49.057] (II) DAEMON: Socket server started.
+[15:09:49.057] (WW) DAEMON: Failed to change owner of the socket
 ```
 
-Nothing else related is in dmesg, just this thing from stage-1-init.
+### Maintainers
 
-### Notify maintainers
-
-idk, @K900?
+@name-snrl 
 
 ### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
 ```console
 [user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 6.6.7, NixOS, 24.05 (Uakari), 24.05.20231214.bf53c2b`
+ - host os: `Linux 6.6.4-zen1, NixOS, 24.05 (Uakari), 24.05.20231209.666fc80`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/31mhqv64siz398zxcg4mjnnqh2rw0rf6-source`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
+
 ---
 
 Add a :+1: [reaction] to [issues you find important].
@@ -60,4 +77,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/274709
+GitHub: https://github.com/NixOS/nixpkgs/issues/274710

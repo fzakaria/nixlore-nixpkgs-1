@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2023/12/02 major updates (python312Packages, pythonRuntimeDepsCheckHook)
-Date: Sat, 16 Dec 2023 21:09:32 +0000
-Message-ID: <271586.c1858930848@nixpkgs.nixlore.dev>
-In-Reply-To: <271586@nixpkgs.nixlore.dev>
-References: <271586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.bamboo: 0.7.8 -> 0.8.2-rc18
+Date: Sat, 16 Dec 2023 21:16:32 +0000
+Message-ID: <271978.c1858931921@nixpkgs.nixlore.dev>
+In-Reply-To: <271978@nixpkgs.nixlore.dev>
+References: <271978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586#issuecomment-1858930848
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271978#issuecomment-1858931921
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://shells.darmstadt.ccc.de/~hexa/93.html
+Result of `nixpkgs-review pr 271978` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ibus-engines.bamboo
+
+LGTM, thanks!

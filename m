@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GNOME staging updates 2023-12-09
-Date: Sat, 16 Dec 2023 19:10:45 +0000
-Message-ID: <273161.c1858909758@nixpkgs.nixlore.dev>
-In-Reply-To: <273161@nixpkgs.nixlore.dev>
-References: <273161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft-server: 1.20.2 -> 1.20.4
+Date: Sat, 16 Dec 2023 19:45:05 +0000
+Message-ID: <273139.merged.1702755905@nixpkgs.nixlore.dev>
+In-Reply-To: <273139@nixpkgs.nixlore.dev>
+References: <273139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273161#issuecomment-1858909758
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273139
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.11`:
-- #274799
+Merged into master as bd029011bb222bed9d86ec972e04d22474384fc5.

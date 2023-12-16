@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "anoadragon453" <anoadragon453@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [23.11] Backport Nextcloud app updates
-Date: Sat, 16 Dec 2023 17:12:34 +0000
-Message-ID: <274508.merged.1702746754@nixpkgs.nixlore.dev>
-In-Reply-To: <274508@nixpkgs.nixlore.dev>
-References: <274508@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pgvecto.rs
+Date: Sat, 16 Dec 2023 18:11:15 +0000
+Message-ID: <274509.c1858893944@nixpkgs.nixlore.dev>
+In-Reply-To: <274509@nixpkgs.nixlore.dev>
+References: <274509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274508
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274509#issuecomment-1858893944
+X-GitHub-Login: anoadragon453
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as d7893119d9b249a67cfc864d28b5e880d08c780d.
+While it doesn't build from source, I've come across this derivation of `pgvecto.rs` which packages the appropriate binary release: https://github.com/diogotcorreia/dotfiles/blob/7676201683a3785ef17eff9f4ad3295375c670bd/packages/pgvecto-rs.nix

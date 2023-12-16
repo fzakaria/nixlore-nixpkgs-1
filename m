@@ -1,26 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Sat, 16 Dec 2023 00:55:50 +0000
-Message-ID: <272380.rc1428621035@nixpkgs.nixlore.dev>
-In-Reply-To: <272380.r1785073864@nixpkgs.nixlore.dev>
-References: <272380@nixpkgs.nixlore.dev> <272380.r1785073864@nixpkgs.nixlore.dev>
+Date: Sat, 16 Dec 2023 00:56:48 +0000
+Message-ID: <272380.rc1428621357@nixpkgs.nixlore.dev>
+In-Reply-To: <272380.patch.ac7944dab491@nixpkgs.nixlore.dev>
+References: <272380@nixpkgs.nixlore.dev> <272380.patch.ac7944dab491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1428621035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1428621357
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/shattered-pixel-dungeon/deps-experienced.json b/pkgs/games/shattered-pixel-dungeon/deps-experienced.json
-> @@ -0,0 +1,244 @@
-> +{
-> + "https://oss.sonatype.org/content/repositories/snapshots/com/badlogicgames/gdx-controllers": {
-> +  "gdx-controllers-core/2.2.3-SNAPSHOT/gdx-controllers-core-2.2.3-20230427.074808-4": {
-> +   "jar": "P8AKoxjxVAX4AbiZsF8Z3NRqazNYdvapBBpVbhJT+2A=",
-> +   "pom": "YrAdNWtXy0wlFltJzoTkCTMQNggFCXK/j0YsSASmh1o="
-> +  },
-> +  "gdx-controllers-core/2.2.3-SNAPSHOT/maven-metadata": {
-> +   "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<metadata modelVersion=\"1.1.0\">\n  <groupId>com.badlogicgames.gdx-controllers</groupId>\n  <artifactId>gdx-controllers-core</artifactId>\n  <version>2.2.3-SNAPSHOT</version>\n  <versioning>\n    <snapshot>\n      <timestamp>20230427.074808</timestamp>\n      <buildNumber>4</buildNumber>\n    </snapshot>\n    <lastUpdated>20230427074808</lastUpdated>\n    <snapshotVersions>\n      <snapshotVersion>\n        <extension>jar</extension>\n        <value>2.2.3-20230427.074808-4</value>\n        <updated>20230427074808</updated>\n      </snapshotVersion>\n      <snapshotVersion>\n        <extension>pom</extension>\n        <value>2.2.3-20230427.074808-4</value>\n        <updated>20230427074808</updated>\n      </snapshotVersion>\n      <snapshotVersion>\n        <classifier>library</classifier>\n        <extension>jar</extension>\n        <value>2.2.3-20230427.074808-4</value>\n        <updated>20230427074808</updated>\n      </snapshotVersion>\n      <snapshotVersion>\n        <classifier>javadoc</classifier>\n        <extension>jar</extension>\n        <value>2.2.3-20230427.074808-4</value>\n        <updated>20230427074808</updated>\n      </snapshotVersion>\n      <snapshotVersion>\n        <classifier>sources</classifier>\n        <extension>jar</extension>\n        <value>2.2.3-20230427.074808-4</value>\n        <updated>20230427074808</updated>\n      </snapshotVersion>\n    </snapshotVersions>\n  </versioning>\n</metadata>\n"
+> diff --git a/pkgs/games/shattered-pixel-dungeon/shorter-pixel-dungeon.nix b/pkgs/games/shattered-pixel-dungeon/shorter-pixel-dungeon.nix
+> @@ -13,12 +13,7 @@ callPackage ./generic.nix rec {
+> [...]
+>  
+> -  postPatch = ''
+> -    substituteInPlace build.gradle \
+> -      --replace "gdxControllersVersion = '2.2.4-SNAPSHOT'" "gdxControllersVersion = '2.2.3'"
+> -  '';
+> -
+> -  depsHash = "sha256-MUUeWZUCVPakK1MJwn0lPnjAlLpPWB/J17Ad68XRcHg=";
+> +  depsPath = "deps-shorter.json";
 
-Is this supposed to look like this?
+Maybe it would be a bit cleaner, to put each variant into its own subdirectory with its deps.json file.

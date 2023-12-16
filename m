@@ -1,23 +1,19 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] presenterm: 0.3.0 -> 0.4.0
-Date: Sat, 16 Dec 2023 19:38:23 +0000
-Message-ID: <274748.r1785259485@nixpkgs.nixlore.dev>
-In-Reply-To: <274748@nixpkgs.nixlore.dev>
-References: <274748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcotp: 2.1.0 -> 3.0.0
+Date: Sat, 16 Dec 2023 19:46:59 +0000
+Message-ID: <274663.r1785260225@nixpkgs.nixlore.dev>
+In-Reply-To: <274663@nixpkgs.nixlore.dev>
+References: <274663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274748#pullrequestreview-1785259485
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274663#pullrequestreview-1785260225
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM,
+`nixpkgs-review` happy, macos 12 x86_64, nixos x86_64, `pkgsStatic`, `pkgsMusl`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux` variants build.
 
-I have done some testing on the Latex and typst features using pandoc and typst, and they work like a charm.
-
-Thank you @GaetanLepage!
-
-Reviewed-by: MikaelFangel <MikaelFangel@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>

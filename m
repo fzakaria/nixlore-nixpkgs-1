@@ -1,38 +1,36 @@
-From: "Dee Anzorge" <d.anzorge@gmail.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] streamlink: 6.4.2 -> 6.5.0
-Date: Sun, 17 Dec 2023 04:28:11 +0000
-Message-ID: <274886.patch.8d80e51b6ead@nixpkgs.nixlore.dev>
-In-Reply-To: <274886@nixpkgs.nixlore.dev>
-References: <274886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ssh3: init at 0.1.7, nixos/ssh3: init
+Date: Sun, 17 Dec 2023 04:38:41 +0000
+Message-ID: <274704.rc1429013653@nixpkgs.nixlore.dev>
+In-Reply-To: <274704.patch.fb47bb5cfe80@nixpkgs.nixlore.dev>
+References: <274704@nixpkgs.nixlore.dev> <274704.patch.fb47bb5cfe80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274886/commits/8d80e51b6ead790234283a1dacb3e1dfe11cfa5a
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274704#discussion_r1429013653
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/streamlink/streamlink/releases/tag/6.5.0
----
- pkgs/applications/video/streamlink/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ss/ssh3/package.nix b/pkgs/by-name/ss/ssh3/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  vendorHash = "sha256-ZtKxAKNyMnZ8v96GUUm4EukdIJD+ITDW9kHOez7nYmg=";
+> +
+> +  ldflags = [ "-s" "-w" ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/client $out/bin/ssh3
+> +    mv $out/bin/server $out/bin/ssh3-server
 
-diff --git a/pkgs/applications/video/streamlink/default.nix b/pkgs/applications/video/streamlink/default.nix
-index f6eef2ea9a24..83b734519d03 100644
---- a/pkgs/applications/video/streamlink/default.nix
-+++ b/pkgs/applications/video/streamlink/default.nix
-@@ -6,12 +6,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "streamlink";
--  version = "6.4.2";
-+  version = "6.5.0";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-tftxn0JRppLIh4ih1G4s0PoiMZYMUrKBy4IQhxxyLnY=";
-+    hash = "sha256-j01hWTvM4Q+NXoTKlWqsT6Y5wKNJ5983mDQ3Oog5Zu0=";
-   };
- 
-   nativeCheckInputs = with python3Packages; [
+On darwin, only the client is supported so far and the build currently fails with:
+```
+Building subPackage ./cli/server
+# ssh3/util/linux_util
+util/linux_util/linux_user.go:32:10: fatal error: 'shadow.h' file not found
+#include <shadow.h>
+```
+Could you disable the server subpackage on `isDarwin`?
+
+(do two binaries warrant a .out and .server?)

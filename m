@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msmtp: add meta.mainProgram
-Date: Sun, 17 Dec 2023 17:45:36 +0000
-Message-ID: <275029.merged.1702835136@nixpkgs.nixlore.dev>
-In-Reply-To: <275029@nixpkgs.nixlore.dev>
-References: <275029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrapRustcWith: allow --sysroot to be overridden
+Date: Sun, 17 Dec 2023 17:45:38 +0000
+Message-ID: <274853.r1785480745@nixpkgs.nixlore.dev>
+In-Reply-To: <274853@nixpkgs.nixlore.dev>
+References: <274853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275029
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274853#pullrequestreview-1785480745
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f1147402b4ad5846afb0ae0b4fadd4921562e7a.
+Approved.
+
+Reviewed-by: dblsaiko <dblsaiko@users.noreply.github.com>

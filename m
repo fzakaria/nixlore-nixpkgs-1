@@ -1,19 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dual-function-keys: 1.4.0 -> 1.5.0
-Date: Sun, 17 Dec 2023 17:16:36 +0000
-Message-ID: <275026.c1859228012@nixpkgs.nixlore.dev>
-In-Reply-To: <275026@nixpkgs.nixlore.dev>
-References: <275026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 0.73.1 -> 0.74.0
+Date: Sun, 17 Dec 2023 17:16:45 +0000
+Message-ID: <275007.r1785477219@nixpkgs.nixlore.dev>
+In-Reply-To: <275007@nixpkgs.nixlore.dev>
+References: <275007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275026#issuecomment-1859228012
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275007#pullrequestreview-1785477219
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- interception-tools-plugins.dual-function-keys
+Changes requested.

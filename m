@@ -1,31 +1,27 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hare: embed paths for cross-compilation toolchains
-Date: Sun, 17 Dec 2023 22:00:39 +0000
-Message-ID: <274565.rc1429285182@nixpkgs.nixlore.dev>
-In-Reply-To: <274565@nixpkgs.nixlore.dev>
-References: <274565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qrtool: 0.8.5 -> 0.10.0
+Date: Sun, 17 Dec 2023 22:09:20 +0000
+Message-ID: <274806.rc1429287135@nixpkgs.nixlore.dev>
+In-Reply-To: <274806.rc1428909197@nixpkgs.nixlore.dev>
+References: <274806@nixpkgs.nixlore.dev> <274806.rc1428909197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274565#discussion_r1429285182
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274806#discussion_r1429287135
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hare/setup-hook.sh b/pkgs/by-name/ha/hare/setup-hook.sh
-> @@ -1,9 +1,10 @@
+> diff --git a/pkgs/by-name/qr/qrtool/package.nix b/pkgs/by-name/qr/qrtool/package.nix
+> @@ -6,18 +6,18 @@
 > [...]
->              addToSearchPath HAREPATH "$1/src/hare/$haredir"
->          fi
->      done
->  }
+> +  version = "0.9.0";
 >  
-> -addEnvHooks "$hostOffset" addHarepath
-> +addEnvHooks "${hostOffset:?}" addHarepath
-> +addEnvHooks "${targetOffset:?}" addHarepath
+>    src = fetchFromGitHub {
+>      owner = "sorairolake";
+>      repo = "qrtool";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-jrvNZGO1VIDo6Mz3NKda1C7qZUtF9T00CAFK8yoGWjc=";
+> +    rev = "v0.9.0";
 
-this seems suspicious to me: why should hare dependencies be drawn from more than just one offset?
-
-looking at other setup-hooks which do dependency detection seems to confirm this (use `targetOffset`):
-- pkgs/build-support/pkg-config-wrapper/setup-hook.sh
-- pkgs/by-name/cm/cmake/setup-hook.sh
+I undid this.

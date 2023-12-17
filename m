@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msolve: 0.6.1 -> 0.6.3
-Date: Sun, 17 Dec 2023 19:36:04 +0000
-Message-ID: <274548.merged.1702841764@nixpkgs.nixlore.dev>
-In-Reply-To: <274548@nixpkgs.nixlore.dev>
-References: <274548@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pgvecto.rs
+Date: Sun, 17 Dec 2023 19:51:18 +0000
+Message-ID: <274509.c1859264170@nixpkgs.nixlore.dev>
+In-Reply-To: <274509@nixpkgs.nixlore.dev>
+References: <274509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274548
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274509#issuecomment-1859264170
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad30ccba5f06292beb453b275e19ba818d4f8bd8.
+@diogotcorreia [cargo-pgrx](pkgs/development/tools/rust/cargo-pgrx/default.nix) is already packaged. One problem that I ran into is that cargo-pgrx is built with rust-stable while pgvecto.rs seems to need to be built with rust-nightly.
+
+@alexmoras you can see how I got pgvecto.rs working in my [flake](https://git.ocjtech.us/jeff/nixos-postgresql).

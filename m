@@ -1,17 +1,16 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "sengaya" <sengaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pgvecto.rs
-Date: Sun, 17 Dec 2023 19:51:18 +0000
-Message-ID: <274509.c1859264170@nixpkgs.nixlore.dev>
-In-Reply-To: <274509@nixpkgs.nixlore.dev>
-References: <274509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ansible-lint: 6.21.1 -> 6.22.1
+Date: Sun, 17 Dec 2023 20:11:53 +0000
+Message-ID: <274473.c1859271254@nixpkgs.nixlore.dev>
+In-Reply-To: <274473@nixpkgs.nixlore.dev>
+References: <274473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274509#issuecomment-1859264170
-X-GitHub-Login: jcollie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274473#issuecomment-1859271254
+X-GitHub-Login: sengaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@diogotcorreia [cargo-pgrx](pkgs/development/tools/rust/cargo-pgrx/default.nix) is already packaged. One problem that I ran into is that cargo-pgrx is built with rust-stable while pgvecto.rs seems to need to be built with rust-nightly.
-
-@alexmoras you can see how I got pgvecto.rs working in my [flake](https://git.ocjtech.us/jeff/nixos-postgresql).
+Thanks for the PR, tested successfully on macos.
+I'm not sure if `ruamel-yaml` should go into a dedicated PR.

@@ -1,24 +1,28 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.34.121 -> 4.35.126
-Date: Sun, 17 Dec 2023 14:24:33 +0000
-Message-ID: <270440.c1859187153@nixpkgs.nixlore.dev>
-In-Reply-To: <270440@nixpkgs.nixlore.dev>
-References: <270440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: add freecad-wayland to fix native wayland
+Date: Sun, 17 Dec 2023 22:33:04 +0000
+Message-ID: <270176.rc1429293694@nixpkgs.nixlore.dev>
+In-Reply-To: <270176@nixpkgs.nixlore.dev>
+References: <270176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270440#issuecomment-1859187153
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270176#discussion_r1429293694
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+> @@ -140,7 +143,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    qtWrapperArgs = [
+>      "--set COIN_GL_NO_CURRENT_CONTEXT_CHECK 1"
+>      "--prefix PATH : ${libredwg}/bin"
+> -    "--set QT_QPA_PLATFORM xcb"
+> +    (lib.optional (!withWayland) "--set QT_QPA_PLATFORM xcb")
+>    ];
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-270440-to-release-23.11 origin/release-23.11
-cd .worktree/backport-270440-to-release-23.11
-git switch --create backport-270440-to-release-23.11
-git cherry-pick -x 5075c3f6ec5c40d10ca3c4b5e2ca0353d1ee7fd4
+Nitty:
+
+```suggestion
+  ] ++ lib.optionals (!withWayland) [ "--set QT_QPA_PLATFORM xcb" ];
 ```

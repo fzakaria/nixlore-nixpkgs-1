@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "sorairolake" <sorairolake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop-{aarch64,beta}: bump versions
-Date: Sun, 17 Dec 2023 14:34:36 +0000
-Message-ID: <274996.closed.1702823676@nixpkgs.nixlore.dev>
-In-Reply-To: <274996@nixpkgs.nixlore.dev>
-References: <274996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qrtool: 0.8.5 -> 0.10.0
+Date: Sun, 17 Dec 2023 14:36:36 +0000
+Message-ID: <274806.c1859190040@nixpkgs.nixlore.dev>
+In-Reply-To: <274806@nixpkgs.nixlore.dev>
+References: <274806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274996
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274806#issuecomment-1859190040
+X-GitHub-Login: sorairolake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+[v0.10.0](https://github.com/sorairolake/qrtool/releases/tag/v0.10.0) has been released.

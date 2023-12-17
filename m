@@ -1,19 +1,21 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] trufflehog: 3.63.1 -> 3.63.4
-Date: Sun, 17 Dec 2023 09:48:46 +0000
-Message-ID: <272567.c1859089747@nixpkgs.nixlore.dev>
+Date: Sun, 17 Dec 2023 10:05:22 +0000
+Message-ID: <272567.c1859104455@nixpkgs.nixlore.dev>
 In-Reply-To: <272567@nixpkgs.nixlore.dev>
 References: <272567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272567#issuecomment-1859089747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272567#issuecomment-1859104455
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272567` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> It seems to work with the --no-update flag, but I would consider this a broken package.
 
-  1 package built:
+The TUI part is broken for now. The CLI works fine with `--no-update`:
 
-- trufflehog
+```bash
+trufflehog git https://github.com/trufflesecurity/test_keys --only-verified --no-update
+```

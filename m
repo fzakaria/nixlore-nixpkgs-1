@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rye: 0.15.2 -> 0.16.0
-Date: Sun, 17 Dec 2023 20:19:30 +0000
-Message-ID: <274846.c1859272954@nixpkgs.nixlore.dev>
-In-Reply-To: <274846@nixpkgs.nixlore.dev>
-References: <274846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] slack: 4.34.121 -> 4.35.126
+Date: Sun, 17 Dec 2023 20:20:56 +0000
+Message-ID: <274995.merged.1702844456@nixpkgs.nixlore.dev>
+In-Reply-To: <274995@nixpkgs.nixlore.dev>
+References: <274995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274846#issuecomment-1859272954
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274995
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build rye
+Merged into release-23.05 as 2c2a596843c1712ac1cab0411867724431654d96.

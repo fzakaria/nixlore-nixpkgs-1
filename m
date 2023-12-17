@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php81Packages.phpmd: 2.14.1 -> 2.15.0
-Date: Sun, 17 Dec 2023 19:14:59 +0000
-Message-ID: <275050.patch.6fce82a10eaa@nixpkgs.nixlore.dev>
-In-Reply-To: <275050@nixpkgs.nixlore.dev>
-References: <275050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] b2sum: Fix build on darwin
+Date: Sun, 17 Dec 2023 19:15:33 +0000
+Message-ID: <275051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275050/commits/6fce82a10eaaeee9fd32209eed30d2463131854b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275051
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/phpmd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #273767.
 
-diff --git a/pkgs/development/php-packages/phpmd/default.nix b/pkgs/development/php-packages/phpmd/default.nix
-index c524b3f2b807..bd50a614411a 100644
---- a/pkgs/development/php-packages/phpmd/default.nix
-+++ b/pkgs/development/php-packages/phpmd/default.nix
-@@ -2,14 +2,14 @@
- 
- let
-   pname = "phpmd";
--  version = "2.14.1";
-+  version = "2.15.0";
- in
- mkDerivation {
-   inherit pname version;
- 
-   src = fetchurl {
-     url = "https://github.com/phpmd/phpmd/releases/download/${version}/phpmd.phar";
--    sha256 = "sha256-C5VDs0G21EyUVlldg05cbrSYG4/fk01VKE7Eq/zODu8=";
-+    sha256 = "sha256-aijvVd4MdTsHDR0VgLsIoNFGAW+J8O3c72CsT8EINUQ=";
-   };
- 
-   dontUnpack = true;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275051
+base-commit: 197e6413884756afa0ea19b7601376304ec9a2ab

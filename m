@@ -1,38 +1,20 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] navidrome: fix cross-compilation
-Date: Sun, 17 Dec 2023 16:14:57 +0000
-Message-ID: <275013.patch.d26e0d0f12fd@nixpkgs.nixlore.dev>
-In-Reply-To: <275013@nixpkgs.nixlore.dev>
-References: <275013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] navidrome: fix cross-compilation
+Date: Sun, 17 Dec 2023 16:15:08 +0000
+Message-ID: <275014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275013/commits/d26e0d0f12fd7cffefef368d0615e23ed62b1a2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275014
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a38e092e21bca27cd24f1c17aab5198e9322f3e6)
----
- pkgs/servers/misc/navidrome/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #261215.
 
-diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
-index 6acfe0dc9f23..aafe6272d8e7 100644
---- a/pkgs/servers/misc/navidrome/default.nix
-+++ b/pkgs/servers/misc/navidrome/default.nix
-@@ -1,4 +1,5 @@
- { buildGoModule
-+, buildPackages
- , fetchFromGitHub
- , fetchNpmDeps
- , lib
-@@ -37,7 +38,7 @@ buildGoModule rec {
-   };
- 
-   nativeBuildInputs = [
--    makeWrapper
-+    buildPackages.makeWrapper
-     nodejs
-     npmHooks.npmConfigHook
-     pkg-config
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275014
+base-commit: e0ce25a077df4248453479efc10305cf403a2a10

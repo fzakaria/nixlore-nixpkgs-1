@@ -1,34 +1,34 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/munge: ask for the optional time-sync.target
-Date: Sun, 17 Dec 2023 22:24:21 +0000
-Message-ID: <275080.patch.b29d689e3ad8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/munge: run in foreground instead of using pidfile
+Date: Sun, 17 Dec 2023 22:24:22 +0000
+Message-ID: <275080.patch.515a26d99724@nixpkgs.nixlore.dev>
 In-Reply-To: <275080@nixpkgs.nixlore.dev>
 References: <275080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275080/commits/b29d689e3ad8f69703fb48ff68b5d0a7366ffb5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275080/commits/515a26d9972435834e2d8eaf1746b3a0bfc6c716
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Confuse systemd less
 ---
- nixos/modules/services/security/munge.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/services/security/munge.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/security/munge.nix b/nixos/modules/services/security/munge.nix
-index be7af31607c1..c3c77489cba4 100644
+index c3c77489cba4..521f847802f6 100644
 --- a/nixos/modules/services/security/munge.nix
 +++ b/nixos/modules/services/security/munge.nix
-@@ -47,9 +47,11 @@ in
-       wantedBy = [ "multi-user.target" ];
-       wants = [
-         "network-online.target"
-+        "time-sync.target"
-       ];
-       after = [
-         "network-online.target"
-+        "time-sync.target"
-       ];
+@@ -58,9 +58,7 @@ in
  
-       path = [ pkgs.munge pkgs.coreutils ];
+       serviceConfig = {
+         ExecStartPre = "+${pkgs.coreutils}/bin/chmod 0400 ${cfg.password}";
+-        ExecStart = "${pkgs.munge}/bin/munged --syslog --key-file ${cfg.password}";
+-        PIDFile = "/run/munge/munged.pid";
+-        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
++        ExecStart = "${pkgs.munge}/bin/munged --foreground --key-file ${cfg.password}";
+         User = "munge";
+         Group = "munge";
+         StateDirectory = "munge";

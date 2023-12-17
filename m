@@ -1,15 +1,37 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asn1editor: init at 0.8.0
-Date: Sun, 17 Dec 2023 11:03:42 +0000
-Message-ID: <271622.merged.1702811022@nixpkgs.nixlore.dev>
-In-Reply-To: <271622@nixpkgs.nixlore.dev>
-References: <271622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] authentik: init at 2023.10.7
+Date: Sun, 17 Dec 2023 12:05:49 +0000
+Message-ID: <271885.rc1429140129@nixpkgs.nixlore.dev>
+In-Reply-To: <271885.patch.3d9a9b12aba3@nixpkgs.nixlore.dev>
+References: <271885@nixpkgs.nixlore.dev> <271885.patch.3d9a9b12aba3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271622
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271885#discussion_r1429140129
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c501306af1ab6c19491fdafebb30fd097eb42c5.
+> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+> @@ -0,0 +1,248 @@
+> [...]
+> +    nativeBuildInputs = [ openapi-generator-cli ];
+> +    buildPhase = ''
+> +      openapi-generator-cli generate -i ./schema.yml \
+> +      -g typescript-fetch -o $out \
+> +      -c ./scripts/api-ts-config.yaml \
+> +        --additional-properties=npmVersion=${nodejs.pkgs.npm.version} \
+> +      --git-repo-id authentik --git-user-id goauthentik
+> +    '';
+
+```suggestion
+    buildPhase = ''
+      runHook preBuild
+      openapi-generator-cli generate -i ./schema.yml \
+      -g typescript-fetch -o $out \
+      -c ./scripts/api-ts-config.yaml \
+        --additional-properties=npmVersion=${nodejs.pkgs.npm.version} \
+      --git-repo-id authentik --git-user-id goauthentik
+      runHook postBuild
+    '';
+```

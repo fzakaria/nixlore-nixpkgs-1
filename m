@@ -1,22 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rye: 0.15.2 -> 0.16.0
-Date: Sun, 17 Dec 2023 08:12:39 +0000
-Message-ID: <274846.rc1429058958@nixpkgs.nixlore.dev>
-In-Reply-To: <274846.rc1429058524@nixpkgs.nixlore.dev>
-References: <274846@nixpkgs.nixlore.dev> <274846.rc1429058524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neosay: 1.0.0 -> 1.0.1
+Date: Sun, 17 Dec 2023 08:14:13 +0000
+Message-ID: <274899.r1785397004@nixpkgs.nixlore.dev>
+In-Reply-To: <274899@nixpkgs.nixlore.dev>
+References: <274899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274846#discussion_r1429058958
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274899#pullrequestreview-1785397004
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rye/default.nix b/pkgs/development/tools/rye/default.nix
-> @@ -56,6 +56,7 @@ rustPlatform.buildRustPackage rec {
->    meta = with lib; {
->      description = "A tool to easily manage python dependencies and environments";
->      homepage = "https://github.com/mitsuhiko/rye";
-> +    changelog = "https://github.com/mitsuhiko/rye/releases/tag/${version}";
+Approved.
 
-I'll leave it upto you to decide which URL is better, this is just a suggestion
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>

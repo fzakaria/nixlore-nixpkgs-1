@@ -1,19 +1,17 @@
-From: "EdoardoSnodato" <EdoardoSnodato@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update request: mullvad-vpn, old version 2023.5 doesn't work
-Date: Sun, 17 Dec 2023 08:22:05 +0000
-Message-ID: <274927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noto-fonts: 23.11.1 -> 23.12.1
+Date: Sun, 17 Dec 2023 08:22:49 +0000
+Message-ID: <274915.r1785398173@nixpkgs.nixlore.dev>
+In-Reply-To: <274915@nixpkgs.nixlore.dev>
+References: <274915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274927
-X-GitHub-Login: EdoardoSnodato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274915#pullrequestreview-1785398173
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: mullvad-vpn
-- Latest released version: 2023.9
+Approved.
 
-![image](https://github.com/NixOS/nixpkgs/assets/154048594/96d88e72-4e1c-452e-8c84-a2752855046f)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/274927
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

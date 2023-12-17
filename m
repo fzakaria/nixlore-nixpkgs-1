@@ -1,31 +1,15 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zpaq: enable darwin build
-Date: Sun, 17 Dec 2023 03:45:19 +0000
-Message-ID: <274881.patch.835c1ca50ac6@nixpkgs.nixlore.dev>
-In-Reply-To: <274881@nixpkgs.nixlore.dev>
-References: <274881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimir: 2.10.4 -> 2.10.5
+Date: Sun, 17 Dec 2023 03:47:32 +0000
+Message-ID: <274832.merged.1702784852@nixpkgs.nixlore.dev>
+In-Reply-To: <274832@nixpkgs.nixlore.dev>
+References: <274832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274881/commits/835c1ca50ac6e979079bc90dc449cdada4cb4a74
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274832
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/archivers/zpaq/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/archivers/zpaq/default.nix b/pkgs/tools/archivers/zpaq/default.nix
-index 7c394e27d178..6a03b825e902 100644
---- a/pkgs/tools/archivers/zpaq/default.nix
-+++ b/pkgs/tools/archivers/zpaq/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-     homepage = "http://mattmahoney.net/dc/zpaq.html";
-     license = licenses.gpl3Plus ;
-     maintainers = with maintainers; [ raskin ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     mainProgram = "zpaq";
-   };
- }
+Merged into master as f88c003dce3390d55c56f6f6ea07233ef7eb1795.

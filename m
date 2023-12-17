@@ -1,17 +1,26 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "SharzyL" <SharzyL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: 0.73.1 -> 0.74.0
-Date: Sun, 17 Dec 2023 18:12:46 +0000
-Message-ID: <275007.c1859240510@nixpkgs.nixlore.dev>
-In-Reply-To: <275007@nixpkgs.nixlore.dev>
-References: <275007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: link circt-llvm headers and libs to circt install dir
+Date: Sun, 17 Dec 2023 18:13:00 +0000
+Message-ID: <274755.rc1429229416@nixpkgs.nixlore.dev>
+In-Reply-To: <274755.patch.45c9efed5454@nixpkgs.nixlore.dev>
+References: <274755@nixpkgs.nixlore.dev> <274755.patch.45c9efed5454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275007#issuecomment-1859240510
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274755#discussion_r1429229416
+X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xanderio Thanks for the feedback! I'm having problems building it locally so maybe my local build hasn't errored about the yarn.lock file yet.
+> diff --git a/pkgs/development/compilers/circt/default.nix b/pkgs/development/compilers/circt/default.nix
+> @@ -67,6 +67,11 @@ stdenv.mkDerivation rec {
+>    outputs = [ "out" "lib" "dev" ];
+>  
+>    postInstall = ''
+> +    ln -s ${circt-llvm.dev}/include/* $out/include/
+> +
+> +    find ${circt-llvm.lib}/lib -type f -exec ln -s '{}' $out/lib/ \;
 
-As for the postgres backport error, this is a solid point. I'm pretty new to contributing to nixpkgs, do you know of any examples where we've emitted these sorts of warnings directly? I know nix build can emit warnings (I've seen it) so that might be 1/2 of the strategy (the other half being updating the docs).
+Should we use `-maxdepth 1` to avoid involving .o stuff?
+
+Besides, only files (not symlinks) are linked, will it cause problems?

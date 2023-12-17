@@ -1,18 +1,17 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "ianmjones" <ianmjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking Issue] bcachefs in NixOS
-Date: Sun, 17 Dec 2023 16:32:24 +0000
-Message-ID: <269580.c1859217656@nixpkgs.nixlore.dev>
-In-Reply-To: <269580@nixpkgs.nixlore.dev>
-References: <269580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snippetexpander: init at 1.0.1
+Date: Sun, 17 Dec 2023 22:41:51 +0000
+Message-ID: <269750.c1859308975@nixpkgs.nixlore.dev>
+In-Reply-To: <269750@nixpkgs.nixlore.dev>
+References: <269750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269580#issuecomment-1859217656
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269750#issuecomment-1859308975
+X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I think Kent can say when he's too busy or deem something as not a priority. :)
+> just [a final nit](https://github.com/NixOS/nixpkgs/pull/269750#discussion_r1429191390)
 
-Cheers to the brave then. :rofl:
-Thank you for doing so much leg work, it'll be a while for me since I am currently recompiling most of the ROCm stack.
+Nit picked! :smile:

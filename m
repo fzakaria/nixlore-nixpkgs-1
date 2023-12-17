@@ -1,22 +1,17 @@
-From: "tsheinen" <tsheinen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sassc: set meta.mainProgram
-Date: Sun, 17 Dec 2023 17:03:24 +0000
-Message-ID: <275017.rc1429213143@nixpkgs.nixlore.dev>
-In-Reply-To: <275017.rc1429210489@nixpkgs.nixlore.dev>
-References: <275017@nixpkgs.nixlore.dev> <275017.rc1429210489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-documentserver: 7.5.0 -> 7.5.1
+Date: Sun, 17 Dec 2023 17:07:45 +0000
+Message-ID: <274951.r1785476087@nixpkgs.nixlore.dev>
+In-Reply-To: <274951@nixpkgs.nixlore.dev>
+References: <274951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275017#discussion_r1429213143
-X-GitHub-Login: tsheinen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274951#pullrequestreview-1785476087
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sassc/default.nix b/pkgs/development/tools/sassc/default.nix
-> @@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
->      description = "A front-end for libsass";
->      homepage = "https://github.com/sass/sassc/";
->      license = licenses.mit;
-> +    mainProgram = pname;
+Approved.
 
-yeah thats true -- looks like something like 20 packages use pname including the one i picked at random xd.  I think it's equivalent, just a matter of convention?  I can change it if it would be better
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

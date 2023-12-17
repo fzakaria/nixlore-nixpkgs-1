@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcli: 2.0.0 -> 2.1.0
-Date: Sun, 17 Dec 2023 18:21:07 +0000
-Message-ID: <273482.merged.1702837267@nixpkgs.nixlore.dev>
-In-Reply-To: <273482@nixpkgs.nixlore.dev>
-References: <273482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-channel: do not set empty nix-path when disabling channels
+Date: Sun, 17 Dec 2023 19:54:38 +0000
+Message-ID: <273170.c1859264917@nixpkgs.nixlore.dev>
+In-Reply-To: <273170@nixpkgs.nixlore.dev>
+References: <273170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273482
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273170#issuecomment-1859264917
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88a74cafe21a13af8e66fb587ec218c55886c0a3.
+> IIUC this change will Nix to set its hardcoded default value.
+> See [github.com/search?q=repo%3ANixOS%2Fnix%20getDefaultNixPath&type=code](https://github.com/search?q=repo%3ANixOS%2Fnix%20getDefaultNixPath&type=code)
+
+From my testing, NIX_PATH takes precedence over that hardcoded default. If I unset `NIX_PATH`, then indeed channels from the default config are picked up, but if I set `NIX_PATH` to empty then no channels can be used.
+
+IIUC when `channels.enable = false`, `NIX_PATH` is set to empty, and therefore I'd say it's the expected behaviour.

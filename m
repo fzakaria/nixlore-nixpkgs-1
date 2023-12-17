@@ -1,15 +1,20 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 1.6.5 -> 1.6.6
-Date: Sun, 17 Dec 2023 08:52:53 +0000
-Message-ID: <274877.merged.1702803173@nixpkgs.nixlore.dev>
-In-Reply-To: <274877@nixpkgs.nixlore.dev>
-References: <274877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] Update pythonPackages.qdarkstyle: 3.1 -> 3.2.3
+Date: Sun, 17 Dec 2023 08:55:15 +0000
+Message-ID: <274935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274877
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274935
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a96dfb45810f41a6e0f6db5a6bae8039a5927093.
+Bot-based backport to `release-23.11`, triggered by a label in #271230.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274935
+base-commit: 1e2e384c5b7c50dbf8e9c441a9e58d85f408b01f

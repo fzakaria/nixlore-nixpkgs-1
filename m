@@ -1,17 +1,20 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] netbird: 0.24.3 -> 0.24.4
-Date: Sun, 17 Dec 2023 08:23:36 +0000
-Message-ID: <274777.r1785398288@nixpkgs.nixlore.dev>
-In-Reply-To: <274777@nixpkgs.nixlore.dev>
-References: <274777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ruff-lsp: 0.0.47 -> 0.0.48
+Date: Sun, 17 Dec 2023 08:26:59 +0000
+Message-ID: <274926.c1859071906@nixpkgs.nixlore.dev>
+In-Reply-To: <274926@nixpkgs.nixlore.dev>
+References: <274926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274777#pullrequestreview-1785398288
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274926#issuecomment-1859071906
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 274926` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+  2 packages built:
+
+- ruff-lsp
+- ruff-lsp.dist

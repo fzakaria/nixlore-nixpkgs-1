@@ -1,84 +1,50 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cinnamon.nemo-extensions: 6.0.0 -> 6.0.1
-Date: Sun, 17 Dec 2023 14:15:49 +0000
-Message-ID: <274993.patch.8d578326dbe9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cinnamon.folder-color-switcher: 1.6.0 -> 1.6.1
+Date: Sun, 17 Dec 2023 14:15:50 +0000
+Message-ID: <274993.patch.3b322aed7a7f@nixpkgs.nixlore.dev>
 In-Reply-To: <274993@nixpkgs.nixlore.dev>
 References: <274993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274993/commits/8d578326dbe94709d7801a750a6c57abc3eaaee7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274993/commits/3b322aed7a7f2b29103160f92d5bafb25afbcd74
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/nemo-extensions/compare/6.0.0...6.0.1
+https://github.com/linuxmint/folder-color-switcher/compare/826df0b71c7c3b686421437eac86883945dc595...ebab2114649cc688a05e30857f6706f16fe82307
 ---
- .../cinnamon/nemo-extensions/nemo-emblems/default.nix         | 4 ++++
- .../cinnamon/nemo-extensions/nemo-fileroller/default.nix      | 4 +++-
- pkgs/desktops/cinnamon/nemo-extensions/srcs.nix               | 4 ++--
- 3 files changed, 9 insertions(+), 3 deletions(-)
+ pkgs/desktops/cinnamon/folder-color-switcher/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/nemo-extensions/nemo-emblems/default.nix b/pkgs/desktops/cinnamon/nemo-extensions/nemo-emblems/default.nix
-index d298827487e9..bd9f808638f2 100644
---- a/pkgs/desktops/cinnamon/nemo-extensions/nemo-emblems/default.nix
-+++ b/pkgs/desktops/cinnamon/nemo-extensions/nemo-emblems/default.nix
-@@ -1,6 +1,7 @@
- { python3
- , lib
- , fetchFromGitHub
-+, cinnamon-translations
- }:
+diff --git a/pkgs/desktops/cinnamon/folder-color-switcher/default.nix b/pkgs/desktops/cinnamon/folder-color-switcher/default.nix
+index c9dd7759cb0c..69a3aade31d7 100644
+--- a/pkgs/desktops/cinnamon/folder-color-switcher/default.nix
++++ b/pkgs/desktops/cinnamon/folder-color-switcher/default.nix
+@@ -7,14 +7,14 @@
  
- let
-@@ -17,6 +18,9 @@ python3.pkgs.buildPythonApplication rec {
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace "/usr/share" "share"
-+
-+    substituteInPlace nemo-extension/nemo-emblems.py \
-+      --replace "/usr/share/locale" "${cinnamon-translations}/share/locale"
-   '';
- 
-   meta = with lib; {
-diff --git a/pkgs/desktops/cinnamon/nemo-extensions/nemo-fileroller/default.nix b/pkgs/desktops/cinnamon/nemo-extensions/nemo-fileroller/default.nix
-index 71c61db992a8..7bf706f83b5f 100644
---- a/pkgs/desktops/cinnamon/nemo-extensions/nemo-fileroller/default.nix
-+++ b/pkgs/desktops/cinnamon/nemo-extensions/nemo-fileroller/default.nix
-@@ -8,6 +8,7 @@
- , gtk3
- , nemo
- , gnome
-+, cinnamon-translations
- }:
- 
- let
-@@ -33,7 +34,8 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     substituteInPlace src/nemo-fileroller.c \
--      --replace "file-roller" "${lib.getExe gnome.file-roller}"
-+      --replace "file-roller" "${lib.getExe gnome.file-roller}" \
-+      --replace "GNOMELOCALEDIR" "${cinnamon-translations}/share/locale"
-   '';
- 
-   PKG_CONFIG_LIBNEMO_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/${nemo.extensiondir}";
-diff --git a/pkgs/desktops/cinnamon/nemo-extensions/srcs.nix b/pkgs/desktops/cinnamon/nemo-extensions/srcs.nix
-index c59538a40a44..a5ab9dfe9b3e 100644
---- a/pkgs/desktops/cinnamon/nemo-extensions/srcs.nix
-+++ b/pkgs/desktops/cinnamon/nemo-extensions/srcs.nix
-@@ -4,12 +4,12 @@ rec {
-   # When you bump this, you should make sure all nemo-extensions
-   # are actually using this file since we try to deal with tags
-   # like nemo-fileroller-5.6.1 according to upstream's wishes.
--  version = "6.0.0";
-+  version = "6.0.1";
+ stdenvNoCC.mkDerivation rec {
+   pname = "folder-color-switcher";
+-  version = "1.6.0";
++  version = "1.6.1";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "nemo-extensions";
-     rev = version;
--    sha256 = "sha256-M8ImntyfFfSL591UpqZosE7F8ydbpfrBhcLOBtW/sGQ=";
-+    sha256 = "sha256-zuE0SO5VJ2kKjK7JgsSf+wJgfyffTHhfICslEoPKK8Q=";
+     repo = pname;
+     # They don't really do tags, this is just a named commit.
+-    rev = "826df0b71c7c3b686421437eac86883945dc5956";
+-    sha256 = "sha256-WdOTyladZ0U39wbhqsXzg9l3mJ5UGV99yVg1PWscP2w=";
++    rev = "ebab2114649cc688a05e30857f6706f16fe82307";
++    sha256 = "sha256-/VbgFuSoeDIiJG4owXbn7yT0ILrAdKkkhSkScnnJa+8=";
    };
- }
+ 
+   nativeBuildInputs = [
+@@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation rec {
+ 
+   postPatch = ''
+     substituteInPlace usr/share/nemo-python/extensions/nemo-folder-color-switcher.py \
+-      --replace "/usr/share/locale" "$out/share" \
++      --replace "/usr/share/locale" "$out/share/locale" \
+       --replace "/usr/share/folder-color-switcher/colors.d" "/run/current-system/sw/share/folder-color-switcher/colors.d" \
+       --replace "/usr/share/folder-color-switcher/color.svg" "$out/share/folder-color-switcher/color.svg"
+ 

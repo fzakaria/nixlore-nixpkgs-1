@@ -1,45 +1,20 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slack: 4.35.126 -> 4.35.131
-Date: Sun, 17 Dec 2023 14:23:37 +0000
-Message-ID: <274994.patch.dc090bce1bc1@nixpkgs.nixlore.dev>
-In-Reply-To: <274994@nixpkgs.nixlore.dev>
-References: <274994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] slack: 4.34.121 -> 4.35.126
+Date: Sun, 17 Dec 2023 14:24:22 +0000
+Message-ID: <274995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274994/commits/dc090bce1bc1b2d4fe4cfcf0af33371ace742dc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274995
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://slack.com/intl/de-de/release-notes/linux
-(cherry picked from commit d9cc0f40434e98385973e32a12784c81499ee058)
----
- .../networking/instant-messengers/slack/default.nix  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #270440.
 
-diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
-index 2e1cae4fb2a3..05417bd8d6c5 100644
---- a/pkgs/applications/networking/instant-messengers/slack/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
-@@ -45,14 +45,14 @@ let
- 
-   pname = "slack";
- 
--  x86_64-darwin-version = "4.35.126";
--  x86_64-darwin-sha256 = "1fmcvj4ryf9k82hbrkb4fl7iki6v80msgrwsc7l996wzkg5j771n";
-+  x86_64-darwin-version = "4.36.134";
-+  x86_64-darwin-sha256 = "13s7vcbi180y221qh5dpvp9s94511lqwih3k52k61p98xjarrcwv";
- 
--  x86_64-linux-version = "4.35.126";
--  x86_64-linux-sha256 = "0axwmhr8r8q3ih91zxwj3z64fnjy7w4mzmlyxcp2iws5gd541lcm";
-+  x86_64-linux-version = "4.35.131";
-+  x86_64-linux-sha256 = "0mb33vvb36aavn52yvk5fiyc8f7z56cqm1siknaap707iqqfpwpb";
- 
--  aarch64-darwin-version = "4.35.126";
--  aarch64-darwin-sha256 = "0g477a31sdyxmg66aklpw359k1kk7vrd96vgcy5lxsvwvihiinkz";
-+  aarch64-darwin-version = "4.36.134";
-+  aarch64-darwin-sha256 = "0yyqmyicf4rkpvp6al2kb7g188xhg3m8hyi24a23yhnil8hk2r3v";
- 
-   version = {
-     x86_64-darwin = x86_64-darwin-version;
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274995
+base-commit: a19a71d1ee93226fd71984359552affbc1cd3dc3

@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] rapidcheck: Simplify installation, update, pkg-config
-Date: Sun, 17 Dec 2023 19:18:12 +0000
-Message-ID: <274925.merged.1702840692@nixpkgs.nixlore.dev>
-In-Reply-To: <274925@nixpkgs.nixlore.dev>
-References: <274925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] liquidsoap: 2.2.2 -> 2.2.3
+Date: Sun, 17 Dec 2023 19:19:33 +0000
+Message-ID: <275047.c1859256385@nixpkgs.nixlore.dev>
+In-Reply-To: <275047@nixpkgs.nixlore.dev>
+References: <275047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274925
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275047#issuecomment-1859256385
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 1bd781aeb6e92e222c52cb17653705e380211b97.
+Bugfix.

@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox no WebGL and no audio (both firefox-esr and firefox)
-Date: Sun, 17 Dec 2023 19:51:38 +0000
-Message-ID: <272269.c1859264236@nixpkgs.nixlore.dev>
-In-Reply-To: <272269@nixpkgs.nixlore.dev>
-References: <272269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala-cli: 1.0.5 -> 1.1.0
+Date: Sun, 17 Dec 2023 20:19:57 +0000
+Message-ID: <272308.c1859273042@nixpkgs.nixlore.dev>
+In-Reply-To: <272308@nixpkgs.nixlore.dev>
+References: <272308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272269#issuecomment-1859264236
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272308#issuecomment-1859273042
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this issue is generally https://github.com/NixOS/nixpkgs/issues/9415 and may be considered as a duplicate. If you don't have further problems, you can close this issue.
+Result of `nixpkgs-review pr 272308` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- scala-cli

@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php81Extensions.mongodb: 1.16.2 -> 1.17.1
-Date: Sun, 17 Dec 2023 18:41:10 +0000
-Message-ID: <275042.patch.ca56a0908f5b@nixpkgs.nixlore.dev>
-In-Reply-To: <275042@nixpkgs.nixlore.dev>
-References: <275042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aacgain: Use vendored version of `faad2`
+Date: Sun, 17 Dec 2023 18:41:26 +0000
+Message-ID: <274745.rc1429239829@nixpkgs.nixlore.dev>
+In-Reply-To: <274745.rc1428975955@nixpkgs.nixlore.dev>
+References: <274745@nixpkgs.nixlore.dev> <274745.rc1428975955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275042/commits/ca56a0908f5b19ff925e387506ec301edd343264
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274745#discussion_r1429239829
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/mongodb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/aacgain/default.nix b/pkgs/applications/audio/aacgain/default.nix
+> @@ -1,27 +1,26 @@
+> [...]
+>      rev = version;
+> -    sha256 = "sha256-9Y23Zh7q3oB4ha17Fpm1Hu2+wtQOA1llj6WDUAO2ARU=";
+> +    hash = "sha256-842+ueBSrTRs/e14d2LUd+uFi2qgJOYv+dswpC0lgIo=";
+>    };
+>  
+>    postPatch = ''
+> -    cp -R ${faad2.src}/* 3rdparty/faad2
+> +    rm -rf 3rdparty/mp4v2/*
 
-diff --git a/pkgs/development/php-packages/mongodb/default.nix b/pkgs/development/php-packages/mongodb/default.nix
-index 7adfc3378887..12fde57711c6 100644
---- a/pkgs/development/php-packages/mongodb/default.nix
-+++ b/pkgs/development/php-packages/mongodb/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPecl rec {
-   pname = "mongodb";
--  version = "1.16.2";
-+  version = "1.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongo-php-driver";
-     rev = version;
--    hash = "sha256-gI1Hd/i3S+lNcXaGG/hBR/cdn3S1fQ6xJ0xtRXo48rI=";
-+    hash = "sha256-QAMDzI9f/I7hNlafYoEJrCpsbEMFvKR+JnR1G+ZnPpU=";
-     fetchSubmodules = true;
-   };
- 
+I'd prefer to switch entirely to the vendored 3rd party libs. Who knows if a future `mp4v2` update won't break it again...

@@ -1,15 +1,22 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xen-guest-agent: init at 0.3.0
-Date: Sun, 17 Dec 2023 20:30:26 +0000
-Message-ID: <272966.merged.1702845026@nixpkgs.nixlore.dev>
-In-Reply-To: <272966@nixpkgs.nixlore.dev>
-References: <272966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xyce: 7.6.0 -> 7.7.0
+Date: Sun, 17 Dec 2023 20:55:07 +0000
+Message-ID: <272697.c1859281761@nixpkgs.nixlore.dev>
+In-Reply-To: <272697@nixpkgs.nixlore.dev>
+References: <272697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272697#issuecomment-1859281761
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d49fd518982487819c2b3b656e85259fcdf8514.
+Result of `nixpkgs-review pr 272697` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- xyce
+- xyce-parallel
+- xyce-parallel.doc
+- xyce.doc

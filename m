@@ -1,8 +1,8 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [Backport release-23.11] rapidcheck: Simplify installation, update, pkg-config
-Date: Sun, 17 Dec 2023 08:15:02 +0000
-Message-ID: <274925.closed.1702800902@nixpkgs.nixlore.dev>
+Date: Sun, 17 Dec 2023 08:15:04 +0000
+Message-ID: <274925.reopened.1702800904@nixpkgs.nixlore.dev>
 In-Reply-To: <274925@nixpkgs.nixlore.dev>
 References: <274925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

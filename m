@@ -1,24 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "NeverBehave" <NeverBehave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python39Full on nixos-23.11 channel (caused by Sphinx)
-Date: Sun, 17 Dec 2023 01:43:38 +0000
-Message-ID: <274427.c1859009078@nixpkgs.nixlore.dev>
-In-Reply-To: <274427@nixpkgs.nixlore.dev>
-References: <274427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fission: 1.19.0 -> 1.20.0
+Date: Sun, 17 Dec 2023 07:39:07 +0000
+Message-ID: <274328.r1785353863@nixpkgs.nixlore.dev>
+In-Reply-To: <274328@nixpkgs.nixlore.dev>
+References: <274328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274427#issuecomment-1859009078
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274328#pullrequestreview-1785353863
+X-GitHub-Login: NeverBehave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chekoopa I've tried cf28ee258fd5f9a52de6b9865cdb93a1f96d09b7
+Approved.
 
-```
-nix-build -A python39Full
-/nix/store/6x7ig69vjjm1fziicgy37crgmqm01y1m-python3-3.9.18
-```
+Basic x86 binary check passed.
 
-I see from your build logs derivation hash is different, is it possible you have something in your overlays?
-
-also where did you get python maintainers list? hexa's github username is @mweinelt ( it's possible that just needs to be updated )
+Reviewed-by: NeverBehave <NeverBehave@users.noreply.github.com>

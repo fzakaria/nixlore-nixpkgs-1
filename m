@@ -1,27 +1,19 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: 0.73.1 -> 0.74.0
-Date: Sun, 17 Dec 2023 17:16:34 +0000
-Message-ID: <275007.rc1429215964@nixpkgs.nixlore.dev>
-In-Reply-To: <275007.patch.ac345ff39069@nixpkgs.nixlore.dev>
-References: <275007@nixpkgs.nixlore.dev> <275007.patch.ac345ff39069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dual-function-keys: 1.4.0 -> 1.5.0
+Date: Sun, 17 Dec 2023 17:16:36 +0000
+Message-ID: <275026.c1859228012@nixpkgs.nixlore.dev>
+In-Reply-To: <275026@nixpkgs.nixlore.dev>
+References: <275026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275007#discussion_r1429215964
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275026#issuecomment-1859228012
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
-> @@ -11,21 +11,21 @@
-> [...]
->  
->    nativeBuildInputs = [ makeWrapper prefetch-yarn-deps ];
->    buildInputs = [ yarn nodejs ];
->  
->    yarnOfflineCache = fetchYarnDeps {
->      yarnLock = "${src}/yarn.lock";
-> -    hash = "sha256-TRZlkDe7ARLGmfw5a0Dw9hSBRhqWvOfuBfPZ5/Bt/TI=";
-> +    hash = "sha256-yrCohOgZdqrzuuaTx+exs/aPABN6Ng2Ok763L0KTWIc=";
+Result of `nixpkgs-review pr 275026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This hash seems incorrect as ofborg fails do to getting a different hash. https://logs.ofborg.org/?key=nixos/nixpkgs.275007&attempt_id=8f85beb2-b1df-4a5e-9945-109964c44d6c
+  1 package built:
+
+- interception-tools-plugins.dual-function-keys

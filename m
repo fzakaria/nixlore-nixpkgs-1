@@ -1,15 +1,23 @@
-From: "syedmoizurrehman" <syedmoizurrehman@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.simple-term-menu: init at 1.6.4
-Date: Sun, 17 Dec 2023 11:07:58 +0000
-Message-ID: <274960.c1859139885@nixpkgs.nixlore.dev>
-In-Reply-To: <274960@nixpkgs.nixlore.dev>
-References: <274960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libzim: 9.0.0 -> 9.1.0
+Date: Sun, 17 Dec 2023 11:08:22 +0000
+Message-ID: <274950.c1859139993@nixpkgs.nixlore.dev>
+In-Reply-To: <274950@nixpkgs.nixlore.dev>
+References: <274950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274960#issuecomment-1859139885
-X-GitHub-Login: syedmoizurrehman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274950#issuecomment-1859139993
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tested this change by importing my local nixpkgs and using the `simple-term-menu` package. I don't see any unit tests in the upstream so, I have left `nativeCheckInputs` empty. Please let me know if this needs to be populated.
+Result of `nixpkgs-review pr 274950` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- goldendict-ng
+- kiwix
+- kiwix-tools
+- libkiwix
+- libzim

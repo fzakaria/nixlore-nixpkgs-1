@@ -1,47 +1,144 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: use llvm 17
-Date: Sun, 17 Dec 2023 01:08:55 +0000
-Message-ID: <274863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: use llvm 17
+Date: Sun, 17 Dec 2023 01:08:56 +0000
+Message-ID: <274863.patch.930e3e5be6ee@nixpkgs.nixlore.dev>
+In-Reply-To: <274863@nixpkgs.nixlore.dev>
+References: <274863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274863/commits/930e3e5be6ee955ba77bc77409644696208888ab
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/chromium/common.nix   | 12 +-----
+ .../networking/browsers/chromium/default.nix  |  2 +-
+ .../patches/chromium-120-llvm-16.patch        | 43 -------------------
+ .../patches/chromium-120-llvm-17.patch        | 29 +++++++++++++
+ 4 files changed, 32 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/chromium/patches/chromium-120-llvm-16.patch
+ create mode 100644 pkgs/applications/networking/browsers/chromium/patches/chromium-120-llvm-17.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274863
-base-commit: c4be56b2fe0435c70956aa67a3449f9191a65c82
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 50d11ff39d84..ba2539c38332 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -246,17 +246,9 @@ let
+       # (we currently package 1.26 in Nixpkgs while Chromium bundles 1.21):
+       # Source: https://bugs.chromium.org/p/angleproject/issues/detail?id=7582#c1
+       ./patches/angle-wayland-include-protocol.patch
+-    ] ++ lib.optionals (!chromiumVersionAtLeast "120") [
+-      # We need to revert this patch to build M114+ with LLVM 16:
+-      (githubPatch {
+-        # Reland [clang] Disable autoupgrading debug info in ThinLTO builds
+-        commit = "54969766fd2029c506befc46e9ce14d67c7ed02a";
+-        hash = "sha256-Vryjg8kyn3cxWg3PmSwYRG6zrHOqYWBMSdEMGiaPg6M=";
+-        revert = true;
+-      })
+     ] ++ lib.optionals (chromiumVersionAtLeast "120") [
+-      # We need to revert this patch to build M120+ with LLVM 16:
+-      ./patches/chromium-120-llvm-16.patch
++      # We need to revert this patch to build M120+ with LLVM 17:
++      ./patches/chromium-120-llvm-17.patch
+     ] ++ lib.optionals (!chromiumVersionAtLeast "119.0.6024.0") [
+       # Fix build with at-spi2-core ≥ 2.49
+       # This version is still needed for electron.
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index c1ac2dee602c..f592344bdf65 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -26,7 +26,7 @@ let
+   # Sometimes we access `llvmPackages` via `pkgs`, and other times
+   # via `pkgsFooBar`, so a string (attrname) is the only way to have
+   # a single point of control over the LLVM version used.
+-  llvmPackages_attrName = "llvmPackages_16";
++  llvmPackages_attrName = "llvmPackages_17";
+   stdenv = pkgs.${llvmPackages_attrName}.stdenv;
+ 
+   # Helper functions for changes that depend on specific versions:
+diff --git a/pkgs/applications/networking/browsers/chromium/patches/chromium-120-llvm-16.patch b/pkgs/applications/networking/browsers/chromium/patches/chromium-120-llvm-16.patch
+deleted file mode 100644
+index 99a8c521a08a..000000000000
+--- a/pkgs/applications/networking/browsers/chromium/patches/chromium-120-llvm-16.patch
++++ /dev/null
+@@ -1,43 +0,0 @@
+-diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
+-index de1cd6e..bb5700b 100644
+---- a/build/config/compiler/BUILD.gn
+-+++ b/build/config/compiler/BUILD.gn
+-@@ -616,24 +616,6 @@ config("compiler") {
+-       }
+-     }
+- 
+--    # TODO(crbug.com/1488374): This causes binary size growth and potentially
+--    # other problems.
+--    # TODO(crbug.com/1491036): This isn't supported by Cronet's mainline llvm version.
+--    if (default_toolchain != "//build/toolchain/cros:target" &&
+--        !llvm_android_mainline) {
+--      cflags += [
+--        "-mllvm",
+--        "-split-threshold-for-reg-with-hint=0",
+--      ]
+--      if (use_thin_lto && is_a_target_toolchain) {
+--        if (is_win) {
+--          ldflags += [ "-mllvm:-split-threshold-for-reg-with-hint=0" ]
+--        } else {
+--          ldflags += [ "-Wl,-mllvm,-split-threshold-for-reg-with-hint=0" ]
+--        }
+--      }
+--    }
+--
+-     # TODO(crbug.com/1235145): Investigate why/if this should be needed.
+-     if (is_win) {
+-       cflags += [ "/clang:-ffp-contract=off" ]
+-@@ -800,13 +782,6 @@ config("compiler") {
+-       if (is_apple) {
+-         ldflags += [ "-Wcrl,object_path_lto" ]
+-       }
+--      if (!is_chromeos) {
+--        # TODO(https://crbug.com/972449): turn on for ChromeOS when that
+--        # toolchain has this flag.
+--        # We only use one version of LLVM within a build so there's no need to
+--        # upgrade debug info, which can be expensive since it runs the verifier.
+--        ldflags += [ "-Wl,-mllvm,-disable-auto-upgrade-debug-info" ]
+--      }
+-     }
+- 
+-     # TODO(https://crbug.com/1211155): investigate why this isn't effective on
+diff --git a/pkgs/applications/networking/browsers/chromium/patches/chromium-120-llvm-17.patch b/pkgs/applications/networking/browsers/chromium/patches/chromium-120-llvm-17.patch
+new file mode 100644
+index 000000000000..921ffe451139
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/chromium/patches/chromium-120-llvm-17.patch
+@@ -0,0 +1,29 @@
++diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
++index de1cd6e..bb5700b 100644
++--- a/build/config/compiler/BUILD.gn
+++++ b/build/config/compiler/BUILD.gn
++@@ -616,24 +616,6 @@ config("compiler") {
++       }
++     }
++ 
++-    # TODO(crbug.com/1488374): This causes binary size growth and potentially
++-    # other problems.
++-    # TODO(crbug.com/1491036): This isn't supported by Cronet's mainline llvm version.
++-    if (default_toolchain != "//build/toolchain/cros:target" &&
++-        !llvm_android_mainline) {
++-      cflags += [
++-        "-mllvm",
++-        "-split-threshold-for-reg-with-hint=0",
++-      ]
++-      if (use_thin_lto && is_a_target_toolchain) {
++-        if (is_win) {
++-          ldflags += [ "-mllvm:-split-threshold-for-reg-with-hint=0" ]
++-        } else {
++-          ldflags += [ "-Wl,-mllvm,-split-threshold-for-reg-with-hint=0" ]
++-        }
++-      }
++-    }
++-
++     # TODO(crbug.com/1235145): Investigate why/if this should be needed.
++     if (is_win) {
++       cflags += [ "/clang:-ffp-contract=off" ]

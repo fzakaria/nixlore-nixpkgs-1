@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: use utf8cpp from nixpkgs
-Date: Sun, 17 Dec 2023 09:23:10 +0000
-Message-ID: <274346.r1785406802@nixpkgs.nixlore.dev>
-In-Reply-To: <274346@nixpkgs.nixlore.dev>
-References: <274346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: 6.28.10 -> 6.30.02
+Date: Sun, 17 Dec 2023 10:20:41 +0000
+Message-ID: <274348.merged.1702808441@nixpkgs.nixlore.dev>
+In-Reply-To: <274348@nixpkgs.nixlore.dev>
+References: <274348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274346#pullrequestreview-1785406802
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274348
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good, but why the `optional` -> `optionals` change?
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Merged into master as d2458900870aae0f7df6cace865ba9ca4fb9aad2.

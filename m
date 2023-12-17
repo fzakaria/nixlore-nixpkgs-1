@@ -1,15 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] distrobox: 1.5.0.2 -> 1.6.0.1
-Date: Sun, 17 Dec 2023 08:51:40 +0000
-Message-ID: <268800.c1859076874@nixpkgs.nixlore.dev>
-In-Reply-To: <268800@nixpkgs.nixlore.dev>
-References: <268800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] angie: init at 1.4.0
+Date: Sun, 17 Dec 2023 12:55:57 +0000
+Message-ID: <268806.rc1429151983@nixpkgs.nixlore.dev>
+In-Reply-To: <268806.patch.b79f1854093a@nixpkgs.nixlore.dev>
+References: <268806@nixpkgs.nixlore.dev> <268806.patch.b79f1854093a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268800#issuecomment-1859076874
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268806#discussion_r1429151983
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also change `meta.homepage` from https://distrobox.privatedns.org/ to https://distrobox.it/ . Currently the former is a redirect page.
+> diff --git a/nixos/tests/nginx-http3.nix b/nixos/tests/nginx-http3.nix
+> @@ -1,97 +1,113 @@
+> [...]
+> +
+> +            server.shutdown()
+> +            client.shutdown()
+> +          '';
+> +        };
+> +      }
+> +    )
+> +    [ "angieQuic" "nginxQuic" ]
+
+```suggestion
+    [ pkgs.angieQuic pkgs.nginxQuic ]
+```

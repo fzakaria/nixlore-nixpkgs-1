@@ -1,23 +1,19 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_argos:_unstable-20230404_=E2=86=92_unstable-202?= =?utf-8?q?3-09-26?=
-Date: Sun, 17 Dec 2023 19:36:45 +0000
-Message-ID: <274134.rc1429250442@nixpkgs.nixlore.dev>
-In-Reply-To: <274134.rc1427281034@nixpkgs.nixlore.dev>
-References: <274134@nixpkgs.nixlore.dev> <274134.rc1427281034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatk: 4.4.0.0 -> 4.5.0.0
+Date: Sun, 17 Dec 2023 21:02:37 +0000
+Message-ID: <274363.r1785518484@nixpkgs.nixlore.dev>
+In-Reply-To: <274363@nixpkgs.nixlore.dev>
+References: <274363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274134#discussion_r1429250442
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274363#pullrequestreview-1785518484
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/argos/default.nix b/pkgs/desktops/gnome/extensions/argos/default.nix
-> @@ -2,13 +2,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "argos-unstable";
-> -  version = "20230404";
-> +  version = "20230926";
+Approved.
 
-It was following an older format (before #149667). Adjusted.
+Builds fine (tested with nixpkgs-review) and the CLI uses the new option of 4.5.0. Untested on real data due to internet issues.
+
+Reviewed-by: apraga <apraga@users.noreply.github.com>

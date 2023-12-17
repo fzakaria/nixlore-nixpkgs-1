@@ -1,31 +1,26 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipam: init at 0.3.0-1
-Date: Sun, 17 Dec 2023 10:27:07 +0000
-Message-ID: <274943.rc1429116660@nixpkgs.nixlore.dev>
-In-Reply-To: <274943.patch.8d7184f6ae4f@nixpkgs.nixlore.dev>
-References: <274943@nixpkgs.nixlore.dev> <274943.patch.8d7184f6ae4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrapRustcWith: allow --sysroot to be overridden
+Date: Sun, 17 Dec 2023 10:28:16 +0000
+Message-ID: <274853.rc1429117053@nixpkgs.nixlore.dev>
+In-Reply-To: <274853.rc1428983137@nixpkgs.nixlore.dev>
+References: <274853@nixpkgs.nixlore.dev> <274853.rc1428983137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274943#discussion_r1429116660
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274853#discussion_r1429117053
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ip/ipam/package.nix b/pkgs/by-name/ip/ipam/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +      --bash <($out/bin/ipam completion bash) \
-> +      --fish <($out/bin/ipam completion fish) \
-> +      --zsh <($out/bin/ipam completion zsh)
-> +  '';
+> diff --git a/pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh b/pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh
+> @@ -1,6 +1,14 @@
+>  #!@shell@
+>  
+> -extraBefore=(@sysroot@)
+> +defaultSysroot=(@sysroot@)
 > +
-> +  meta = with lib; {
-> +    description = "A cli based IPAM written in Go with PowerDNS support";
-> +    homepage = "https://ipam.lauka.net/";
+> +for arg; do
+> +    if [ "$arg" = --sysroot ]; then
+> +        defaultSysroot=()
 
-```suggestion
-    homepage = "https://ipam.lauka.net/";
-    changelog = "https://codeberg.org/lauralani/ipam/releases/tag/v${version}";
-```
-nit
+I'd rather not break, because we'll probably want to add other flags here in the future.  Given that, it should probably be a `case` rather than an `if` though.  I'll change that.

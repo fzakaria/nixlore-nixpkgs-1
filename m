@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ooniprobe-cli: 3.19.1 -> 3.20.0
-Date: Sun, 17 Dec 2023 10:23:15 +0000
-Message-ID: <274952.patch.cfc1c6e7a940@nixpkgs.nixlore.dev>
-In-Reply-To: <274952@nixpkgs.nixlore.dev>
-References: <274952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteta: 0.26.13 -> 0.26.14
+Date: Sun, 17 Dec 2023 10:26:53 +0000
+Message-ID: <274947.merged.1702808813@nixpkgs.nixlore.dev>
+In-Reply-To: <274947@nixpkgs.nixlore.dev>
+References: <274947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274952/commits/cfc1c6e7a940fe42598c3de343acab1e78793586
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274947
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ooniprobe-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/ooniprobe-cli/default.nix b/pkgs/tools/networking/ooniprobe-cli/default.nix
-index b677b1d1ca01..a3c4c64a1097 100644
---- a/pkgs/tools/networking/ooniprobe-cli/default.nix
-+++ b/pkgs/tools/networking/ooniprobe-cli/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "ooniprobe-cli";
--  version = "3.19.1";
-+  version = "3.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "ooni";
-     repo = "probe-cli";
-     rev = "v${version}";
--    hash = "sha256-sYIp5zl49waERfTYPfNjbyzep7p4sRlweDVcuTtWB28=";
-+    hash = "sha256-kOARV3tnRyOAScc3Vn96TFQFgqvTgi6NFHWM7ZbpciU=";
-   };
- 
--  vendorHash = "sha256-6RyK0oy9Lcuh2TXpQqAqmrA+bS9hug6+il7L1z+kYvs=";
-+  vendorHash = "sha256-c922VpxtpNfua3Sx3vXKz4x1FsLMwbaSvRH4dyFrr9s=";
- 
-   subPackages = [ "cmd/ooniprobe" ];
- 
+Merged into master as 5f921710253736f42e463d74b64d789ac31b6ead.

@@ -1,15 +1,15 @@
 From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone-oss: 2.20.0 -> 2.21.0
-Date: Sun, 17 Dec 2023 18:01:37 +0000
-Message-ID: <274213.merged.1702836097@nixpkgs.nixlore.dev>
-In-Reply-To: <274213@nixpkgs.nixlore.dev>
-References: <274213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeium: 1.4.26 -> 1.6.9
+Date: Sun, 17 Dec 2023 18:20:11 +0000
+Message-ID: <274074.c1859242370@nixpkgs.nixlore.dev>
+In-Reply-To: <274074@nixpkgs.nixlore.dev>
+References: <274074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274074#issuecomment-1859242370
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94dbd82f1932dea59ed30b5f28373f837ab53c90.
+Made obsolete by #274116

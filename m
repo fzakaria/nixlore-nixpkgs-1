@@ -1,19 +1,21 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapRustcWith: allow --sysroot to be overridden
-Date: Sun, 17 Dec 2023 19:07:50 +0000
-Message-ID: <274853.r1785497362@nixpkgs.nixlore.dev>
-In-Reply-To: <274853@nixpkgs.nixlore.dev>
-References: <274853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qrtool: 0.8.5 -> 0.10.0
+Date: Sun, 17 Dec 2023 19:10:12 +0000
+Message-ID: <274806.c1859254164@nixpkgs.nixlore.dev>
+In-Reply-To: <274806@nixpkgs.nixlore.dev>
+References: <274806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274853#pullrequestreview-1785497362
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274806#issuecomment-1859254164
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Frankly I have a bit of whiplash. Either constants like this ought to be extracted or they shouldn’t. One rule shouldn’t apply to name and another to version.
 
-I have done only end to end tests
+`version` will be changed during next version update, and it will always be changed everywhere that's why it makes sense for it to be a variable.
 
-Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
+`pname`  and other references are coincidental. eg if repo gets forked, all build instructions will need to be pointing again.
+
+as per previous comment, `There's no strict need to remove rec`, original version of master doesn't have those issues

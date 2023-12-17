@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update http3 libraries
-Date: Sun, 17 Dec 2023 16:27:31 +0000
-Message-ID: <270591.merged.1702830451@nixpkgs.nixlore.dev>
-In-Reply-To: <270591@nixpkgs.nixlore.dev>
-References: <270591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pgadmin: add passwordLength setting and check
+Date: Sun, 17 Dec 2023 19:56:29 +0000
+Message-ID: <270876.c1859265941@nixpkgs.nixlore.dev>
+In-Reply-To: <270876@nixpkgs.nixlore.dev>
+References: <270876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270591
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270876#issuecomment-1859265941
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b3d245e7ebec4a28a89c82bda9068f59ae947c9.
+@mkg20001 could you have a look?

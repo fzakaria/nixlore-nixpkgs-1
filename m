@@ -1,17 +1,28 @@
-From: "ctron" <ctron@users.noreply.github.com>
+From: "melchips" <melchips@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trunk: add ctron as maintainer
-Date: Sun, 17 Dec 2023 16:01:58 +0000
-Message-ID: <273792.c1859210284@nixpkgs.nixlore.dev>
-In-Reply-To: <273792@nixpkgs.nixlore.dev>
-References: <273792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parlatype: 3.1 -> 4.0
+Date: Sun, 17 Dec 2023 16:40:48 +0000
+Message-ID: <273795.r1785472691@nixpkgs.nixlore.dev>
+In-Reply-To: <273795@nixpkgs.nixlore.dev>
+References: <273795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273792#issuecomment-1859210284
-X-GitHub-Login: ctron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273795#pullrequestreview-1785472691
+X-GitHub-Login: melchips
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> build on x86_64-darwin failed
+Approved.
 
-And I have no idea "why". I had the issue the last time too, with a different architecture. Changing the hash back and forth made it work.
+LGTM, successfully tested on x86_64, thanks for the package update !
+
+1 package built:
+parlatype
+
+Result of `nixpkgs-review pr 273795` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- parlatype
+
+Reviewed-by: melchips <melchips@users.noreply.github.com>

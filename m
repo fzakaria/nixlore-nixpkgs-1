@@ -1,15 +1,24 @@
-From: "miallo" <miallo@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git: re-enable some tests and fix update script path
-Date: Sun, 17 Dec 2023 01:33:44 +0000
-Message-ID: <274461.c1859007773@nixpkgs.nixlore.dev>
-In-Reply-To: <274461@nixpkgs.nixlore.dev>
-References: <274461@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python39Full on nixos-23.11 channel (caused by Sphinx)
+Date: Sun, 17 Dec 2023 01:43:38 +0000
+Message-ID: <274427.c1859009078@nixpkgs.nixlore.dev>
+In-Reply-To: <274427@nixpkgs.nixlore.dev>
+References: <274427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274461#issuecomment-1859007773
-X-GitHub-Login: miallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274427#issuecomment-1859009078
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW: am I right in targeting the staging branch with this PR? I think that changing the tests lead to bigger package rebuilds as well, so I figured that this might be the right one? But maybe I am totally wrong about that...
+@chekoopa I've tried cf28ee258fd5f9a52de6b9865cdb93a1f96d09b7
+
+```
+nix-build -A python39Full
+/nix/store/6x7ig69vjjm1fziicgy37crgmqm01y1m-python3-3.9.18
+```
+
+I see from your build logs derivation hash is different, is it possible you have something in your overlays?
+
+also where did you get python maintainers list? hexa's github username is @mweinelt ( it's possible that just needs to be updated )

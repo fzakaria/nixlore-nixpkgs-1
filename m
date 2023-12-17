@@ -1,41 +1,44 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.click-aliases: 1.0.3 -> 1.0.4
-Date: Sun, 17 Dec 2023 21:05:14 +0000
-Message-ID: <275070.patch.1d100d5c30b9@nixpkgs.nixlore.dev>
-In-Reply-To: <275070@nixpkgs.nixlore.dev>
-References: <275070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-cli: 0.12.2 -> 0.12.8
+Date: Sun, 17 Dec 2023 21:16:52 +0000
+Message-ID: <275071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275070/commits/1d100d5c30b9d475b37f4b417f5c96308b9ef7dc
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275071
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1cd7dcdbd0dbec9e9978c00c64a587e7bffd0495)
----
- pkgs/development/python-modules/click-aliases/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/click-aliases/default.nix b/pkgs/development/python-modules/click-aliases/default.nix
-index 18a97769b3d8..f216d1290996 100644
---- a/pkgs/development/python-modules/click-aliases/default.nix
-+++ b/pkgs/development/python-modules/click-aliases/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "click-aliases";
--  version = "1.0.3";
-+  version = "1.0.4";
- 
-   pyproject = true;
- 
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "click-contrib";
-     repo = "click-aliases";
-     rev = "v${version}";
--    hash = "sha256-HTjo6ID27W7D4MZjeAJMSy5yVd6oKg0Ed9/kDtQZ7Vw=";
-+    hash = "sha256-3/O5odibSjo5inlLCvUlotphhMVLBdaND/M2f40pMyM=";
-   };
- 
-   nativeBuildInputs = [
+- changes: https://github.com/AsamK/signal-cli/compare/v0.12.2...v0.12.7
+  - fixes e.g. https://github.com/AsamK/signal-cli/issues/1399, also an issue for package `scli`
+- cc: @ivan
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275071
+base-commit: 7a5137325885b4991e75eb9eb8dc6365d29ced3e

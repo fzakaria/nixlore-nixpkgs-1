@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redocly-cli: fix build-docs command
-Date: Sun, 17 Dec 2023 23:04:12 +0000
-Message-ID: <273796.c1859315235@nixpkgs.nixlore.dev>
-In-Reply-To: <273796@nixpkgs.nixlore.dev>
-References: <273796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc8107Binary: add missing #! patch
+Date: Sun, 17 Dec 2023 23:29:14 +0000
+Message-ID: <273879.c1859322397@nixpkgs.nixlore.dev>
+In-Reply-To: <273879@nixpkgs.nixlore.dev>
+References: <273879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273796#issuecomment-1859315235
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273879#issuecomment-1859322397
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'd expect this problem also affects `ghc8102Binary` and `ghc924Binary` (some of the time). If you like feel free to add those changes.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3117
+Due to the high amount of rebuilds, [please rebase on `staging`](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).

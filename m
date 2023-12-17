@@ -1,13 +1,13 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tuxclocker: init at 1.4.0
-Date: Sun, 17 Dec 2023 15:54:12 +0000
-Message-ID: <273219.rc1429197102@nixpkgs.nixlore.dev>
-In-Reply-To: <273219.patch.60cb6ee94f9a@nixpkgs.nixlore.dev>
-References: <273219@nixpkgs.nixlore.dev> <273219.patch.60cb6ee94f9a@nixpkgs.nixlore.dev>
+Date: Sun, 17 Dec 2023 16:09:34 +0000
+Message-ID: <273219.rc1429200706@nixpkgs.nixlore.dev>
+In-Reply-To: <273219.rc1429197102@nixpkgs.nixlore.dev>
+References: <273219@nixpkgs.nixlore.dev> <273219.rc1429197102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273219#discussion_r1429197102
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273219#discussion_r1429200706
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # Enable everything modifiable in TuxClocker
 > +        boot.kernelParams = mkIf cfg.enableAMD [ "0xfffd7fff" ];
 
-Shouldn't this be amdgpu.ppfeaturemask=...?
+Indeed, good catch

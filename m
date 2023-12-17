@@ -1,33 +1,30 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vscode-extensions.pkief.material-product-icons: fix meta
-Date: Sun, 17 Dec 2023 00:22:32 +0000
-Message-ID: <274852.patch.3407cc90c384@nixpkgs.nixlore.dev>
-In-Reply-To: <274852@nixpkgs.nixlore.dev>
-References: <274852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added postgres user password option
+Date: Sun, 17 Dec 2023 00:24:34 +0000
+Message-ID: <274837.rc1428976209@nixpkgs.nixlore.dev>
+In-Reply-To: <274837.patch.70b5a8725cc5@nixpkgs.nixlore.dev>
+References: <274837@nixpkgs.nixlore.dev> <274837.patch.70b5a8725cc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274852/commits/3407cc90c384a42d0fca1dbd27680dfc0cc2746a
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274837#discussion_r1428976209
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -597,12 +603,26 @@ in
+>                    clauseSqlStatements = attrValues (mapAttrs (n: v: if v then n else "no${n}") filteredClauses);
+> 
+>                    userClauses = ''$PSQL -tAc 'ALTER ROLE "${user.name}" ${concatStringsSep " " clauseSqlStatements}' '';
+> +
+> +                  ensureUserPasswords = lib.optionalString
+> +                    (user.ensurePasswordFile != null)
+> +                    ''
+> +                      $PSQL -tA <<'EOF'
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 02d614f5aeee..1ac866e90cff 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3346,7 +3346,10 @@ let
-           sha256 = "sha256-F6sukBQ61pHoKTxx88aa8QMLDOm9ozPF9nonIH34C7Q=";
-         };
-         meta = {
-+          description = "Material Design product icon theme for VSCode";
-+          homepage = "https://github.com/PKief/vscode-material-product-icons/blob/main/README.md";
-           license = lib.licenses.mit;
-+          maintainers = [ ];
-         };
-       };
- 
+```suggestion
+                  ensureUserPasswords = lib.optionalString (user.ensurePasswordFile != null) ''
+                    $PSQL -tA <<'EOF'
+```
+we can keep the indentation a bit lower here

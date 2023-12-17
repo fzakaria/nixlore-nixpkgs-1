@@ -1,53 +1,49 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wrapRustcWith: allow --sysroot to be overridden
-Date: Sun, 17 Dec 2023 00:26:05 +0000
-Message-ID: <274853.patch.1200bc20418e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "rust-hypervisor-firmware: fix build (#257345)"
+Date: Sun, 17 Dec 2023 00:26:06 +0000
+Message-ID: <274853.patch.f0b116efac12@nixpkgs.nixlore.dev>
 In-Reply-To: <274853@nixpkgs.nixlore.dev>
 References: <274853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274853/commits/1200bc20418e2e0c0ccd71f8f20bcc3f4cd6fec9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274853/commits/f0b116efac12ec343938a2177e8c6199d4c0b821
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It turns out that unlike a normal Unix program, if the --sysroot
-option is given more than once, rustc will error rather than using the
-last value given.  Therefore, we need to ensure we only add our
-default --sysroot argument if one hasn't been given explicitly on the
-wrapper's command line.
+This reverts commit e97f8fecfa10ad04448f9cf54a1f0277f668cf4e.
 
-This fixes cross compilation of rustc.
-
-Closes: https://github.com/NixOS/nixpkgs/issues/271736
-Fixes: 8b51cdd3bea1 ("rustc: add a compiler wrapper")
+No longer necessary since the rustc wrapper now handles --sysroot
+correctly.
 ---
- .../rust/rustc-wrapper/rustc-wrapper.sh           | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ .../virtualization/rust-hypervisor-firmware/default.nix  | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh b/pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh
-index a62e35b8736f..2082f3126a53 100644
---- a/pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh
-+++ b/pkgs/build-support/rust/rustc-wrapper/rustc-wrapper.sh
-@@ -1,6 +1,19 @@
- #!@shell@
+diff --git a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
+index 286a521be054..1a36aa8fd6c0 100644
+--- a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
++++ b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
+@@ -1,8 +1,6 @@
+ { lib
+ , fetchFromGitHub
+ , hostPlatform
+-, cargo
+-, rustc
+ , lld
+ }:
  
--extraBefore=(@sysroot@)
-+defaultSysroot=(@sysroot@)
-+
-+for arg; do
-+    case "$arg" in
-+        --sysroot)
-+            defaultSysroot=()
-+            ;;
-+        --)
-+            break
-+            ;;
-+    esac
-+done
-+
-+extraBefore=("${defaultSysroot[@]}")
- extraAfter=($NIX_RUSTFLAGS)
+@@ -24,12 +22,7 @@ let
+     };
+   };
  
- # Optionally print debug info.
+-  # inherit (cross) rustPlatform;
+-  # ^ breaks because we are doing a no_std embedded build with a custom sysroot,
+-  # but the fast_cross rustc wrapper already passes a sysroot argument
+-  rustPlatform = cross.makeRustPlatform {
+-    inherit rustc cargo;
+-  };
++  inherit (cross) rustPlatform;
+ 
+ in
+ 

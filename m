@@ -1,27 +1,21 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hare: embed paths for cross-compilation toolchains
-Date: Sun, 17 Dec 2023 21:46:57 +0000
-Message-ID: <274565.rc1429282193@nixpkgs.nixlore.dev>
-In-Reply-To: <274565.patch.3ff0cd726331@nixpkgs.nixlore.dev>
-References: <274565@nixpkgs.nixlore.dev> <274565.patch.3ff0cd726331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qrtool: 0.8.5 -> 0.10.0
+Date: Sun, 17 Dec 2023 21:48:13 +0000
+Message-ID: <274806.c1859294206@nixpkgs.nixlore.dev>
+In-Reply-To: <274806@nixpkgs.nixlore.dev>
+References: <274806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274565#discussion_r1429282193
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274806#issuecomment-1859294206
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hare/cross-compilation-tests.nix b/pkgs/by-name/ha/hare/cross-compilation-tests.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +      case "$a" in
-> +        "x86_64") printf -- 'x86-64' ;;
-> +        "riscv64") printf -- 'UCB RISC-V' ;;
-> +        "aarch64") printf -- 'ARM aarch64' ;;
-> +        *) ;;
-> +      esac
-> +    )"
-> +    ${fileBin} "$outbin" | grep "^$outbin:.*,[[:space:]]*$filearch,"
+> version will be changed during next version update, and it will always be changed everywhere that's why it makes sense for it to be a variable.
 
-it may be more reliable to run the file in an emulator (`${stdenv.hostPlatform.emulator buildPackages} "$outbin" | grep ...`) and compare the output. that would guard against failure modes like hare using the correct standard library but the wrong assembler. this assumes all these platforms have emulators though (i haven't confirmed).
+`version` will always be changed, but it's also coincidental -- and more likely to change -- in its use in the `rev` parameter. @sorairolake happens to tag releases in this pattern. If they switched to `release-<version>` next release, or skip the `v` prefix -- just as in the case with the fork! -- the pattern would need to be changed.  And they're well within their rights to make such a change!
+
+It seems fair to me to encode the current name and structure.
+
+As the "maintainer" of this module, this back-and-forth (which happened on the last one!) makes me regret not taking a harder line that I'm going to just copy the tag that's on GitHub and be done, rather than "reverting" to either the `rec` version or making a `let` version that unites the `rev` argument and the `version` argument.

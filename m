@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Sun, 17 Dec 2023 11:31:08 +0000
-Message-ID: <272380.c1859145025@nixpkgs.nixlore.dev>
-In-Reply-To: <272380@nixpkgs.nixlore.dev>
-References: <272380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libavif: 1.0.2 -> 1.0.3
+Date: Sun, 17 Dec 2023 13:01:24 +0000
+Message-ID: <272453.merged.1702818084@nixpkgs.nixlore.dev>
+In-Reply-To: <272453@nixpkgs.nixlore.dev>
+References: <272453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#issuecomment-1859145025
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272453
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand that the fixed output derivation won't work if upstream didn't do its job properly, but I still don't like this trend of adding huge generated lock files to Nixpkgs.
-Anyway cie-middleware-linux looks good and appears to be reproducible.
+Merged into staging as c59b69d2b967ac275da87b6e7a3b44d15856bc93.

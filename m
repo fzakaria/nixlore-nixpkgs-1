@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opera: 105.0.4970.21 -> 106.0.4998.19
-Date: Sun, 17 Dec 2023 12:15:31 +0000
-Message-ID: <274967.patch.0e4794c53335@nixpkgs.nixlore.dev>
-In-Reply-To: <274967@nixpkgs.nixlore.dev>
-References: <274967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] zpaq: enable darwin build
+Date: Sun, 17 Dec 2023 12:21:12 +0000
+Message-ID: <274928.merged.1702815672@nixpkgs.nixlore.dev>
+In-Reply-To: <274928@nixpkgs.nixlore.dev>
+References: <274928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274967/commits/0e4794c53335b96d6816d55ee9382d83a6ebdc53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274928
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/opera/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
-index 785c03755c13..2c6753d07093 100644
---- a/pkgs/applications/networking/browsers/opera/default.nix
-+++ b/pkgs/applications/networking/browsers/opera/default.nix
-@@ -51,11 +51,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "opera";
--  version = "105.0.4970.21";
-+  version = "106.0.4998.19";
- 
-   src = fetchurl {
-     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
--    hash = "sha256-fgbR7qAWKaZgxMeMo1/le8g1/zSoTl+5iIJeKl1Rc3Y=";
-+    hash = "sha256-deZhuxmFP87wEUjbLtsucSvlGTT4KOwhQYbAkpIAQeM=";
-   };
- 
-   unpackPhase = "dpkg-deb -x $src .";
+Merged into release-23.11 as 2c6593bce30f59e89389c7cd3a0c2f6115c0ff37.

@@ -1,17 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "arcayr" <arcayr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustc 1.73 breaks crate2nix cross compilation #313
-Date: Mon, 11 Dec 2023 09:31:51 +0000
-Message-ID: <267003.c1849649382@nixpkgs.nixlore.dev>
-In-Reply-To: <267003@nixpkgs.nixlore.dev>
-References: <267003@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Caido
+Date: Sun, 17 Dec 2023 23:38:10 +0000
+Message-ID: <267005.c1859324818@nixpkgs.nixlore.dev>
+In-Reply-To: <267005@nixpkgs.nixlore.dev>
+References: <267005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267003#issuecomment-1849649382
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267005#issuecomment-1859324818
+X-GitHub-Login: arcayr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This got fixed in https://github.com/nix-community/crate2nix/pull/309 IIRC.
+i'll package this this week if nobody else gets to it. i have a small nixpkgs to-do list.
 
-I poked in https://github.com/nix-community/crate2nix/pull/309#issuecomment-1849648325 if there can be a new crate2nix release, so we can bump it in nixpkgs.
+notes for myself:
+- current x86_64-linux: https://storage.googleapis.com/caido-releases/v0.30.0/caido-desktop-linux-v0.30.0-c60f15f7.AppImage
+- current aarch64-linux: https://storage.googleapis.com/caido-releases/v0.30.0/caido-linux-aarch64-v0.30.0-41d0bab0.tar.gz
+- current aarch64-darwin: https://storage.googleapis.com/caido-releases/v0.30.0/caido-desktop-macos-v0.30.0-80e2c66d.dmg

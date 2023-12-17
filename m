@@ -1,47 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use `mkPackageOption`
-Date: Sat, 16 Dec 2023 14:12:16 +0000
-Message-ID: <261702.rc1428820571@nixpkgs.nixlore.dev>
-In-Reply-To: <261702.rc1421482054@nixpkgs.nixlore.dev>
-References: <261702@nixpkgs.nixlore.dev> <261702.rc1421482054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.mediascanner2: init at 0.115
+Date: Sun, 17 Dec 2023 17:27:35 +0000
+Message-ID: <261933.r1785478507@nixpkgs.nixlore.dev>
+In-Reply-To: <261933@nixpkgs.nixlore.dev>
+References: <261933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261702#discussion_r1428820571
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261933#pullrequestreview-1785478507
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -190,13 +190,8 @@ in {
-> [...]
-> -      type = types.package;
-> -      relatedPackages = [ "php81" "php82" ];
-> -      defaultText = "pkgs.php";
-> -      description = lib.mdDoc ''
-> -        PHP package to use for Nextcloud.
-> -      '';
-> +    phpPackage = mkPackageOption pkgs "php" {
-> +      example = "php82";
+Approved.
 
-> But most of the common boilerplate will still be gone
+Result of `nixpkgs-review pr 261933` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I disagree here, I don't consider duplication/boilerplate necessarily bad.
+  2 packages built:
 
-`package` options don't have much that I'd expect to change soonish, but on the other hand you can configure your editor to implement a small snippet.
+- lomiri.mediascanner2
+- lomiri.mediascanner2.dev
 
-Here you need to remember the order of the arguments (and snippets won't help as much since you'd need to write special snippets for e.g. `extraDescription` etc.) where you have a single interface for `mkOption` itself. Also, I'm wondering how prone to misuse this is, a lot of people write e.g. `mkEnableOption "Whether to allow foo"` which results in `Whether to enable Whether to allow foo.` in the description.
+LGTM!
 
-But anyways, the decision was made already (even before this PR) and that's not a hill I'd like to die on.
-
-> I wouldn't jump to the conclusion that there is a version restriction. It sounds like it's better suited for a ::: {.warning} comment inside extraDescription.
-
-Fair point.
-
-> that this option is not that useful as things are right now.
-
-Correct. Upon reflecting here I also came to the conclusion that I'm probably a vast minority here, so I'll resolve this now and leave things as they are.
-
-I'll probably resume writing `package = mkOption`, others will fix it up later and that's fine for me.
-
-Anyways, thanks a lot for replying :)
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

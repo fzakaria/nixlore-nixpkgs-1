@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul: 1.16.3 -> 1.17.0
-Date: Sun, 17 Dec 2023 08:56:36 +0000
-Message-ID: <274111.c1859077733@nixpkgs.nixlore.dev>
-In-Reply-To: <274111@nixpkgs.nixlore.dev>
-References: <274111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: use utf8cpp from nixpkgs
+Date: Sun, 17 Dec 2023 09:23:10 +0000
+Message-ID: <274346.r1785406802@nixpkgs.nixlore.dev>
+In-Reply-To: <274346@nixpkgs.nixlore.dev>
+References: <274346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274111#issuecomment-1859077733
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274346#pullrequestreview-1785406802
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I even read that, but thought that the releases changing the license were out already. But anyways, thanks for spotting and fixing!
+Approved.
+
+Looks good, but why the `optional` -> `optionals` change?
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>

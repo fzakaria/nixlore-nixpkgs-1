@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maptool: 1.13.2 -> 1.14.3
-Date: Sun, 17 Dec 2023 00:18:05 +0000
-Message-ID: <274378.c1858995086@nixpkgs.nixlore.dev>
-In-Reply-To: <274378@nixpkgs.nixlore.dev>
-References: <274378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 1.16.3 -> 1.17.0
+Date: Sun, 17 Dec 2023 00:30:18 +0000
+Message-ID: <274111.c1858998010@nixpkgs.nixlore.dev>
+In-Reply-To: <274111@nixpkgs.nixlore.dev>
+References: <274111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274378#issuecomment-1858995086
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274111#issuecomment-1858998010
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why the backport?
+Yeah, i'm surprised it's not in the release notes. The latest release of all the Hashicorp products were relicensed.

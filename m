@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] trufflehog: 3.63.1 -> 3.63.4
-Date: Sun, 17 Dec 2023 09:28:30 +0000
-Message-ID: <272567.c1859085237@nixpkgs.nixlore.dev>
+Date: Sun, 17 Dec 2023 09:48:46 +0000
+Message-ID: <272567.c1859089747@nixpkgs.nixlore.dev>
 In-Reply-To: <272567@nixpkgs.nixlore.dev>
 References: <272567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272567#issuecomment-1859085237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272567#issuecomment-1859089747
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue about the update feature: https://github.com/trufflesecurity/trufflehog/issues/2239
+Result of `nixpkgs-review pr 272567` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- trufflehog

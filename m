@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quisk: 4.2.24 -> 4.2.27
-Date: Sun, 17 Dec 2023 22:48:35 +0000
-Message-ID: <273839.merged.1702853315@nixpkgs.nixlore.dev>
-In-Reply-To: <273839@nixpkgs.nixlore.dev>
-References: <273839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feather: 2.5.2 -> 2.6.1; bc-ur: init at 0.3.0
+Date: Sun, 17 Dec 2023 23:00:48 +0000
+Message-ID: <273854.r1785545361@nixpkgs.nixlore.dev>
+In-Reply-To: <273854@nixpkgs.nixlore.dev>
+References: <273854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273839
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273854#pullrequestreview-1785545361
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a8b72fae95998edbc65d06d3717ce6ef66b4fab.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

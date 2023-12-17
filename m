@@ -1,21 +1,19 @@
-From: "Arjun31415" <arjunp0710@gmail.com>
+From: "Arjun31415" <Arjun31415@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lidarr: 1.4.5 -> 2.0.7
-Date: Sun, 17 Dec 2023 13:56:41 +0000
-Message-ID: <274987.patch.18a232220a39@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lidarr: fix bug in update script
+Date: Sun, 17 Dec 2023 13:57:24 +0000
+Message-ID: <274987.c1859180295@nixpkgs.nixlore.dev>
 In-Reply-To: <274987@nixpkgs.nixlore.dev>
 References: <274987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274987/commits/18a232220a39a045779f3ee5a2cfb9f0b604a72a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274987#issuecomment-1859180295
 X-GitHub-Login: Arjun31415
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/lidarr/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
+after fixing update patch - 
+```patch
 diff --git a/pkgs/servers/lidarr/default.nix b/pkgs/servers/lidarr/default.nix
 index daad39ee1cfb..aba1c766ce50 100644
 --- a/pkgs/servers/lidarr/default.nix
@@ -38,3 +36,4 @@ index daad39ee1cfb..aba1c766ce50 100644
  
    src = fetchurl {
      url = "https://github.com/lidarr/Lidarr/releases/download/v${version}/Lidarr.master.${version}.${os}-core-${arch}.tar.gz";
+```

@@ -1,49 +1,56 @@
-From: "yonghan" <yonghan@users.noreply.github.com>
+From: =?utf-8?q?Yonghan_Ching_=E5=BA=84=E5=8B=87=E7=BF=B0?= <yonghan@y525.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] nixos/zerotierone: Update Zerotier's Nix module to include to ability to define local.conf in Nix
-Date: Sun, 17 Dec 2023 23:47:56 +0000
-Message-ID: <275095@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] Update zerotierone.nix
+Date: Sun, 17 Dec 2023 23:47:57 +0000
+Message-ID: <275095.patch.cf5fb2fef206@nixpkgs.nixlore.dev>
+In-Reply-To: <275095@nixpkgs.nixlore.dev>
+References: <275095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275095/commits/cf5fb2fef20695b992119dd28e55f2e0dfc5cea1
 X-GitHub-Login: yonghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Added option to write zerotier's local.conf in nix.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/networking/zerotierone.nix       | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275095
-base-commit: 9d500595950c81e102e6444e2eb2f21bcaeb8823
+diff --git a/nixos/modules/services/networking/zerotierone.nix b/nixos/modules/services/networking/zerotierone.nix
+index 994e01d4980e..e4e17cb1ded8 100644
+--- a/nixos/modules/services/networking/zerotierone.nix
++++ b/nixos/modules/services/networking/zerotierone.nix
+@@ -28,7 +28,20 @@ in
+   };
+ 
+   options.services.zerotierone.package = mkPackageOption pkgs "zerotierone" { };
+-
++	
++  options.services.zerotierone.localConf = mkOption {
++			default = { };
++			description = mdDoc ''
++				Configuration to be written to the zerotier JSON-based local.conf.
++				The configuration will be symlinked to /var/lib/zerotier-one/local.conf at build time.
++				To understand the configuration format, refer to https://docs.zerotier.com/config/#local-configuration-options.
++			'';
++			example = {
++				settings.allowTcpFallbackRelay = false;
++			};
++			type = types.attrs;
++	};
++  
+   config = mkIf cfg.enable {
+     systemd.services.zerotierone = {
+       description = "ZeroTierOne";
+@@ -45,7 +58,9 @@ in
+         chown -R root:root /var/lib/zerotier-one
+       '' + (concatMapStrings (netId: ''
+         touch "/var/lib/zerotier-one/networks.d/${netId}.conf"
+-      '') cfg.joinNetworks);
++      '') cfg.joinNetworks) + ''
++				ln -s ${conf} /var/lib/zerotier-one/local.conf
++			'';
+       serviceConfig = {
+         ExecStart = "${cfg.package}/bin/zerotier-one -p${toString cfg.port}";
+         Restart = "always";

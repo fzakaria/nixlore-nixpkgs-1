@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php81Packages.phpmd: 2.14.1 -> 2.15.0
-Date: Sun, 17 Dec 2023 19:24:16 +0000
-Message-ID: <275050.c1859257569@nixpkgs.nixlore.dev>
-In-Reply-To: <275050@nixpkgs.nixlore.dev>
-References: <275050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] zbar: use better patches for CVE-2023-40889 & CVE-2023-40890
+Date: Sun, 17 Dec 2023 19:25:39 +0000
+Message-ID: <274930.r1785499366@nixpkgs.nixlore.dev>
+In-Reply-To: <274930@nixpkgs.nixlore.dev>
+References: <274930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275050#issuecomment-1859257569
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274930#pullrequestreview-1785499366
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build php81Packages.phpmd
+Approved.
+
+`nixpkgs-review` of  `.*zbar.*` successful macos 12 x86_64 & nixos x86_64. `zbar` builds, aarch64-linux.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

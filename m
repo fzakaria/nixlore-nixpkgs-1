@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: init at 0.32.0
-Date: Sun, 17 Dec 2023 17:14:42 +0000
-Message-ID: <265288.rc1429215612@nixpkgs.nixlore.dev>
-In-Reply-To: <265288.patch.8222fa33b338@nixpkgs.nixlore.dev>
-References: <265288@nixpkgs.nixlore.dev> <265288.patch.8222fa33b338@nixpkgs.nixlore.dev>
+Date: Sun, 17 Dec 2023 17:31:17 +0000
+Message-ID: <265288.rc1429218854@nixpkgs.nixlore.dev>
+In-Reply-To: <265288.rc1429215612@nixpkgs.nixlore.dev>
+References: <265288@nixpkgs.nixlore.dev> <265288.rc1429215612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265288#discussion_r1429215612
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265288#discussion_r1429218854
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hy3 = { fetchFromGitHub, cmake, hyprland }:
 > +      mkHyprlandPlugin {
 
-```suggestion
-      mkHyprlandPlugin rec {
-```
-
-to fix ofborg
+Thanks

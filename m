@@ -1,15 +1,16 @@
-From: "Arjun31415" <Arjun31415@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailspring: 1.12.0 -> 1.13.1
-Date: Sun, 17 Dec 2023 13:46:07 +0000
-Message-ID: <270136.closed.1702820767@nixpkgs.nixlore.dev>
-In-Reply-To: <270136@nixpkgs.nixlore.dev>
-References: <270136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 4.34.121 -> 4.35.126
+Date: Sun, 17 Dec 2023 14:24:23 +0000
+Message-ID: <270440.c1859187107@nixpkgs.nixlore.dev>
+In-Reply-To: <270440@nixpkgs.nixlore.dev>
+References: <270440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270136
-X-GitHub-Login: Arjun31415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270440#issuecomment-1859187107
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-23.05`:
+- #274995

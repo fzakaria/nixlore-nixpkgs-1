@@ -1,21 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trunk: add ctron as maintainer
-Date: Sun, 17 Dec 2023 18:48:35 +0000
-Message-ID: <273792.c1859249402@nixpkgs.nixlore.dev>
-In-Reply-To: <273792@nixpkgs.nixlore.dev>
-References: <273792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] b2sum: Fix build on darwin
+Date: Sun, 17 Dec 2023 19:15:05 +0000
+Message-ID: <273767.merged.1702840505@nixpkgs.nixlore.dev>
+In-Reply-To: <273767@nixpkgs.nixlore.dev>
+References: <273767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273792#issuecomment-1859249402
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273767
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > build on x86_64-darwin failed
-> 
-> And I have no idea "why". I had the issue the last time too, with a different architecture. Changing the hash back and forth made it work.
-
-here is fix for at least one of issues with darwin 
-
-https://github.com/NixOS/nixpkgs/pull/274304#discussion_r1428740160
+Merged into master as f2b10b396d17b4fcb3bf91ecd3b5ef3d98ba3393.

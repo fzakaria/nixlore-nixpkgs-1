@@ -1,12 +1,12 @@
 From: "SharzyL" <SharzyL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] circt: link circt-llvm headers and libs to circt install dir
-Date: Sun, 17 Dec 2023 18:13:00 +0000
-Message-ID: <274755.rc1429229416@nixpkgs.nixlore.dev>
+Date: Sun, 17 Dec 2023 18:13:21 +0000
+Message-ID: <274755.rc1429229593@nixpkgs.nixlore.dev>
 In-Reply-To: <274755.patch.45c9efed5454@nixpkgs.nixlore.dev>
 References: <274755@nixpkgs.nixlore.dev> <274755.patch.45c9efed5454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274755#discussion_r1429229416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274755#discussion_r1429229593
 X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,10 @@ Content-Transfer-Encoding: 8bit
 > +    ln -s ${circt-llvm.dev}/include/* $out/include/
 > +
 > +    find ${circt-llvm.lib}/lib -type f -exec ln -s '{}' $out/lib/ \;
+> +    ln -s ${circt-llvm.lib}/lib/object-Release $out/lib/llvm-object-Release
 
-Should we use `-maxdepth 1` to avoid involving .o stuff?
+```suggestion
+    ln -s ${circt-llvm.lib}/lib/objects-Release $out/lib/llvm-objects-Release
+```
 
-Besides, only files (not symlinks) are linked, will it cause problems?
+Maybe a typo

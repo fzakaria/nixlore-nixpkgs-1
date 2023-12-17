@@ -1,48 +1,31 @@
-From: "Arjun31415" <Arjun31415@users.noreply.github.com>
+From: "Arjun31415" <arjunp0710@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lidarr: fix bug in update script
-Date: Sun, 17 Dec 2023 13:56:39 +0000
-Message-ID: <274987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lidarr: fix bug in update script
+Date: Sun, 17 Dec 2023 13:56:40 +0000
+Message-ID: <274987.patch.724e6e4c9b72@nixpkgs.nixlore.dev>
+In-Reply-To: <274987@nixpkgs.nixlore.dev>
+References: <274987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274987/commits/724e6e4c9b727084a82114965ad64bb143473450
 X-GitHub-Login: Arjun31415
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-lidarr update script had a bug, which could be the reason why it has not been automatically updated from `1.xx` to `2. xx`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/lidarr/update.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274987
-base-commit: 73479c8bf617b6327e45f23a2677e46888cb12c9
+diff --git a/pkgs/servers/lidarr/update.sh b/pkgs/servers/lidarr/update.sh
+index cff608e7ebf0..0da098f89bed 100755
+--- a/pkgs/servers/lidarr/update.sh
++++ b/pkgs/servers/lidarr/update.sh
+@@ -25,7 +25,7 @@ updateVersion()
+     sed -i "s/version = \"[0-9.]*\";/version = \"$1\";/g" "$dirname/default.nix"
+ }
+ 
+-currentVersion=$(cd $dirname && nix eval --raw -f ../../.. radarr.version)
++currentVersion=$(cd $dirname && nix eval --raw -f ../../.. lidarr.version)
+ 
+ latestTag=$(curl https://api.github.com/repos/Lidarr/Lidarr/releases/latest | jq -r ".tag_name")
+ latestVersion="$(expr $latestTag : 'v\(.*\)')"

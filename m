@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xyce: 7.6.0 -> 7.7.0
-Date: Sun, 17 Dec 2023 20:56:03 +0000
-Message-ID: <272697.c1859282001@nixpkgs.nixlore.dev>
-In-Reply-To: <272697@nixpkgs.nixlore.dev>
-References: <272697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k6: 0.47.0 -> 0.48.0
+Date: Sun, 17 Dec 2023 22:47:55 +0000
+Message-ID: <272699.merged.1702853275@nixpkgs.nixlore.dev>
+In-Reply-To: <272699@nixpkgs.nixlore.dev>
+References: <272699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272697#issuecomment-1859282001
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272699
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #275069
+Merged into master as cc1c6cdac81e0facd2d9fff50901abd78fdf697f.

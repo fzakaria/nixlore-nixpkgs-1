@@ -1,47 +1,131 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] soco-cli: 0.4.55 -> 0.4.73
-Date: Sun, 17 Dec 2023 10:56:17 +0000
-Message-ID: <274959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] soco-cli: 0.4.55 -> 0.4.73
+Date: Sun, 17 Dec 2023 10:56:18 +0000
+Message-ID: <274959.patch.819924bbf8ee@nixpkgs.nixlore.dev>
+In-Reply-To: <274959@nixpkgs.nixlore.dev>
+References: <274959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274959/commits/819924bbf8ee07f1e709d1d6486ff365f774dcfc
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/so/soco-cli/package.nix  | 42 +++++++++++++++++++++++++++
+ pkgs/tools/audio/soco-cli/default.nix | 42 ---------------------------
+ pkgs/top-level/all-packages.nix       |  2 --
+ 3 files changed, 42 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/by-name/so/soco-cli/package.nix
+ delete mode 100644 pkgs/tools/audio/soco-cli/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/274959
-base-commit: 0009d02d743d24318fececedcaedfac269c0ead1
+diff --git a/pkgs/by-name/so/soco-cli/package.nix b/pkgs/by-name/so/soco-cli/package.nix
+new file mode 100644
+index 000000000000..b2b415414c79
+--- /dev/null
++++ b/pkgs/by-name/so/soco-cli/package.nix
+@@ -0,0 +1,42 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "soco-cli";
++  version = "0.4.73";
++  format = "setuptools";
++
++  disabled = python3.pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "avantrec";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-WxBwHjh5tCXclQXqrHrpvZdcQU93RObteAfZyyVvKf0=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    fastapi
++    rangehttpserver
++    soco
++    tabulate
++    uvicorn
++  ];
++
++  # Tests wants to communicate with hardware
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "soco_cli"
++  ];
++
++  meta = {
++    description = "Command-line interface to control Sonos sound systems";
++    homepage = "https://github.com/avantrec/soco-cli";
++    license = with lib.licenses; [ asl20 ];
++    mainProgram = "sonos";
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/tools/audio/soco-cli/default.nix b/pkgs/tools/audio/soco-cli/default.nix
+deleted file mode 100644
+index 068f916e4ef0..000000000000
+--- a/pkgs/tools/audio/soco-cli/default.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, python3
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "soco-cli";
+-  version = "0.4.55";
+-  format = "setuptools";
+-
+-  disabled = python3.pythonOlder "3.6";
+-
+-  src = fetchFromGitHub rec {
+-    owner = "avantrec";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-zdu1eVtVBTYa47KjGc5fqKN6olxp98RoLGT2sNCfG9E=";
+-  };
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    fastapi
+-    rangehttpserver
+-    soco
+-    tabulate
+-    uvicorn
+-  ];
+-
+-  # Tests wants to communicate with hardware
+-  doCheck = false;
+-
+-  pythonImportsCheck = [
+-    "soco_cli"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Command-line interface to control Sonos sound systems";
+-    homepage = "https://github.com/avantrec/soco-cli";
+-    license = with licenses; [ asl20 ];
+-    maintainers = with maintainers; [ fab ];
+-    mainProgram = "sonos";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4736778d84b..4d89535ffc89 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25117,8 +25117,6 @@ with pkgs;
+ 
+   socket_wrapper = callPackage ../development/libraries/socket_wrapper { };
+ 
+-  soco-cli = callPackage ../tools/audio/soco-cli { };
+-
+   sofia_sip = callPackage ../development/libraries/sofia-sip {
+     inherit (darwin.apple_sdk.frameworks) SystemConfiguration;
+   };

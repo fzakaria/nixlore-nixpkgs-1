@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vale: 2.29.7 -> 2.30.0
-Date: Sat, 16 Dec 2023 23:49:27 +0000
-Message-ID: <273469.merged.1702770567@nixpkgs.nixlore.dev>
-In-Reply-To: <273469@nixpkgs.nixlore.dev>
-References: <273469@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/oauth2-proxy{,-nginx}:_renamed_from_oauth?= =?utf-8?q?2=5Fproxy,_also_renamed_the_servi=E2=80=A6?=
+Date: Sun, 17 Dec 2023 00:33:16 +0000
+Message-ID: <273233.rc1428976935@nixpkgs.nixlore.dev>
+In-Reply-To: <273233.rc1422518544@nixpkgs.nixlore.dev>
+References: <273233@nixpkgs.nixlore.dev> <273233.rc1422518544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273469
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273233#discussion_r1428976935
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a74ef9ba1732270bedae53c505865c23337a57a.
+> diff --git a/nixos/modules/services/security/oauth2-proxy-nginx.nix b/nixos/modules/services/security/oauth2-proxy-nginx.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +in
+> +{
+> +  options.services.oauth2-proxy.nginx = {
+> +    proxy = mkOption {
+> +      type = types.str;
+> +      default = config.services.oauth2-proxy.httpAddress;
+> +      defaultText = literalExpression "config.services.oauth2-proxy.httpAddress";
+> +      description = lib.mdDoc ''
+
+That's from a treewide change. I don't think it really matters tbh.

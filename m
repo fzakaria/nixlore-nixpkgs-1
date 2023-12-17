@@ -1,17 +1,20 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] git-machete: 3.17.9 -> 3.22.0
-Date: Sun, 17 Dec 2023 12:50:00 +0000
-Message-ID: <274789.r1785435907@nixpkgs.nixlore.dev>
-In-Reply-To: <274789@nixpkgs.nixlore.dev>
-References: <274789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] signal-desktop: Added update script
+Date: Sun, 17 Dec 2023 12:50:52 +0000
+Message-ID: <274972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274789#pullrequestreview-1785435907
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274972
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #272645.
 
-Reviewed-by: blitz <blitz@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/274972
+base-commit: b2559dfa2d0bfba140d3033210213b231963ac39

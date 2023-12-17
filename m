@@ -1,97 +1,20 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libvmaf: 2.3.1 -> 3.0.0
-Date: Sun, 17 Dec 2023 12:51:46 +0000
-Message-ID: <274973.patch.98b66ac6c7ac@nixpkgs.nixlore.dev>
-In-Reply-To: <274973@nixpkgs.nixlore.dev>
-References: <274973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] zigbee2mqtt: pin to nodejs_18 for now
+Date: Sun, 17 Dec 2023 12:51:55 +0000
+Message-ID: <274974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274973/commits/98b66ac6c7ac1a48d3efaafde663befaae82d15b
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274974
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/netflix/vmaf/compare/v2.3.1...v3.0.0
+Bot-based backport to `release-23.11`, triggered by a label in #274063.
 
-Changelog: https://github.com/Netflix/vmaf/blob/v3.0.0/CHANGELOG.md
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- .../development/libraries/libvmaf/default.nix | 49 ++++++++++++-------
- 1 file changed, 30 insertions(+), 19 deletions(-)
-
-diff --git a/pkgs/development/libraries/libvmaf/default.nix b/pkgs/development/libraries/libvmaf/default.nix
-index 79b2e2ec2951..0c71611e4772 100644
---- a/pkgs/development/libraries/libvmaf/default.nix
-+++ b/pkgs/development/libraries/libvmaf/default.nix
-@@ -1,26 +1,27 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, meson, ninja, nasm, xxd }:
--
--stdenv.mkDerivation rec {
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, ffmpeg-full
-+, libaom
-+, meson
-+, nasm
-+, ninja
-+, testers
-+, xxd
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libvmaf";
--  version = "2.3.1";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "netflix";
-     repo = "vmaf";
--    rev = "v${version}";
--    sha256 = "sha256-TkMy2tEdG1FPPWfH/wPnVbs5kocqe4Y0jU4yvbiRZ9k=";
-+    rev = "v${finalAttrs.version}";
-+    sha256 = "sha256-6mwU2so1YM2pyWkJbDHVl443GgWtQazbBv3gTMBq5NA=";
-   };
- 
--  sourceRoot = "${src.name}/libvmaf";
--
--  patches = [
--    # Backport fix for non-Linux, non-Darwin platforms.
--    (fetchpatch {
--      url = "https://github.com/Netflix/vmaf/commit/f47640f9ffee9494571bd7c9622e353660c93fc4.patch";
--      stripLen = 1;
--      sha256 = "rsTKuqp8VJG5DBDpixPke3LrdfjKzUO945i+iL0n7CY=";
--    })
--  ];
-+  sourceRoot = "${finalAttrs.src.name}/libvmaf";
- 
-   nativeBuildInputs = [ meson ninja nasm xxd ];
- 
-@@ -29,14 +30,24 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" ];
-   doCheck = false;
- 
-+  passthru.tests = {
-+    inherit libaom ffmpeg-full;
-+    version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+    };
-+    pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+      moduleNames = [ "libvmaf" ];
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "Perceptual video quality assessment based on multi-method fusion (VMAF)";
-     homepage = "https://github.com/Netflix/vmaf";
--    changelog = "https://github.com/Netflix/vmaf/raw/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/Netflix/vmaf/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = licenses.bsd2Patent;
-     maintainers = [ maintainers.cfsmp3 maintainers.marsam ];
-     mainProgram = "vmaf";
-     platforms = platforms.unix;
-   };
--
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/274974
+base-commit: b2559dfa2d0bfba140d3033210213b231963ac39

@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] remove jammerful
-Date: Sat, 16 Dec 2023 21:11:28 +0000
-Message-ID: <269662.merged.1702761088@nixpkgs.nixlore.dev>
-In-Reply-To: <269662@nixpkgs.nixlore.dev>
-References: <269662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snippetexpander: init at 1.0.1
+Date: Sun, 17 Dec 2023 02:00:43 +0000
+Message-ID: <269750.rc1428986099@nixpkgs.nixlore.dev>
+In-Reply-To: <269750.patch.e476dfaab356@nixpkgs.nixlore.dev>
+References: <269750@nixpkgs.nixlore.dev> <269750.patch.e476dfaab356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269662
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269750#discussion_r1428986099
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 460515843c2d98ebaa87aaac0654111f23bef51d.
+> diff --git a/pkgs/by-name/sn/snippetexpandergui/package.nix b/pkgs/by-name/sn/snippetexpandergui/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +  '';
+> +
+> +  postFixup = ''
+> +    wrapProgram $out/bin/snippetexpandergui \
+> +      --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}
+> +  '';
+> +
+> +  doCheck = false;
+
+Please comment why the checks are disabled.

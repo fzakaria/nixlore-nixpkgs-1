@@ -1,30 +1,49 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] angie: init at 1.4.0
-Date: Sun, 17 Dec 2023 12:57:31 +0000
-Message-ID: <268806.rc1429152388@nixpkgs.nixlore.dev>
-In-Reply-To: <268806.patch.c580ebee409e@nixpkgs.nixlore.dev>
-References: <268806@nixpkgs.nixlore.dev> <268806.patch.c580ebee409e@nixpkgs.nixlore.dev>
+Date: Sun, 17 Dec 2023 13:11:39 +0000
+Message-ID: <268806.r1785436828@nixpkgs.nixlore.dev>
+In-Reply-To: <268806@nixpkgs.nixlore.dev>
+References: <268806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268806#discussion_r1429152388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268806#pullrequestreview-1785436828
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/angie/console-light.nix b/pkgs/servers/http/angie/console-light.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    mkdir -p $doc/share/doc/angie-console-light
-> +    mv ./LICENSE $doc/share/doc/angie-console-light
-> +
-> +    # Create static gzip and brotli files
-> +    find -L $out -type f -regextype posix-extended -iregex '.*\.(html|js|txt)' \
-> +      -exec gzip --best --keep --force {} ';' \
-> +      -exec brotli --best --keep --no-copy-stat {} ';'
-> +   '';
+Result of `nixpkgs-review pr 268806` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-     runHook postInstall
-   '';
-```
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  20 packages built:
+
+- angie
+- angie-console-light
+- angie-console-light.doc
+- angie.doc
+- angieQuic
+- angieQuic.doc
+- devpi-client
+- devpi-client.dist
+- devpi-server
+- devpi-server.dist
+- nginx (nginxStable)
+- nginx.doc (nginxStable.doc)
+- nginxMainline
+- nginxMainline.doc
+- nginxQuic
+- nginxQuic.doc
+- nginxShibboleth
+- nginxShibboleth.doc
+- openresty
+- openresty.doc
+
+All tests pass and diff LGTM.
+
+Would it make sense to advertise `angie` and the Quic variants in the description of `services.nginx.package`?
+
+The proposed changes where i change the test parametrization from strings to derivations are not _required_, just a suggestion. If you do chose to adopt them, please also do so in `nixos/tests/nginx-variants.nix`.

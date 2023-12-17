@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkvtoolnix: 80.0 -> 81.0
-Date: Sun, 17 Dec 2023 00:27:10 +0000
-Message-ID: <274854.patch.c3e74ffd28f2@nixpkgs.nixlore.dev>
-In-Reply-To: <274854@nixpkgs.nixlore.dev>
-References: <274854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pcscd: Add extraArgs option
+Date: Sun, 17 Dec 2023 00:28:49 +0000
+Message-ID: <274662.rc1428976625@nixpkgs.nixlore.dev>
+In-Reply-To: <274662.patch.6c5bcf43f1c8@nixpkgs.nixlore.dev>
+References: <274662@nixpkgs.nixlore.dev> <274662.patch.6c5bcf43f1c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274854/commits/c3e74ffd28f2568baf3ec2053a0b727891963931
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274662#discussion_r1428976625
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/hardware/pcscd.nix b/nixos/modules/services/hardware/pcscd.nix
+> @@ -71,7 +77,7 @@ in
+>        # around it, we force the path to the cfgFile.
+>        #
+>        # https://github.com/NixOS/nixpkgs/issues/121088
+> -      serviceConfig.ExecStart = [ "" "${getBin package}/bin/pcscd -f -x -c ${cfgFile}" ];
+> +      serviceConfig.ExecStart = [ "" "${getBin package}/bin/pcscd ${config.services.pcscd.extraArgs} -f -x -c ${cfgFile}" ];
 
-diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-index 96c4113f4bfc..a131a5a20980 100644
---- a/pkgs/applications/video/mkvtoolnix/default.nix
-+++ b/pkgs/applications/video/mkvtoolnix/default.nix
-@@ -46,13 +46,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "mkvtoolnix";
--  version = "80.0";
-+  version = "81.0";
- 
-   src = fetchFromGitLab {
-     owner = "mbunkus";
-     repo = "mkvtoolnix";
-     rev = "release-${version}";
--    hash = "sha256-/RqTfnxivghViFryCvj5RXSBziztb1Drb7tT89cGZ3o=";
-+    hash = "sha256-Dh1XbC3uATTkc23m9rcehXs2/2zekwI6IzE04L/cXS0=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+      serviceConfig.ExecStart = [ "" "${lib.getExe package} -f -x -c ${cfgFile} ${lib.concatStringsSep " " cfg.extraArgs}" ];
+```

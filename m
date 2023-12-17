@@ -1,26 +1,15 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: 23.11.29 -> 23.12.15
-Date: Sun, 17 Dec 2023 18:43:02 +0000
-Message-ID: <275040.r1785494609@nixpkgs.nixlore.dev>
-In-Reply-To: <275040@nixpkgs.nixlore.dev>
-References: <275040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqbit: 4.0.1 -> 5.3.0
+Date: Sun, 17 Dec 2023 18:43:06 +0000
+Message-ID: <274963.merged.1702838586@nixpkgs.nixlore.dev>
+In-Reply-To: <274963@nixpkgs.nixlore.dev>
+References: <274963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275040#pullrequestreview-1785494609
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274963
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-1 package built:
-shotcut
-
-Result of `nixpkgs-review pr 275040` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- shotcut
-
-Reviewed-by: dblsaiko <dblsaiko@users.noreply.github.com>
+Merged into master as d3c3db27696ea81ba35d74103f9a152f12cbcfe2.

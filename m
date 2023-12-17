@@ -1,45 +1,27 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-whatsapp: 0.10.4 -> 0.10.5
-Date: Sun, 17 Dec 2023 10:10:05 +0000
-Message-ID: <274949.patch.8907d942b511@nixpkgs.nixlore.dev>
-In-Reply-To: <274949@nixpkgs.nixlore.dev>
-References: <274949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zbus-xmlgen: init at 3.1.1
+Date: Sun, 17 Dec 2023 10:10:10 +0000
+Message-ID: <274821.rc1429112983@nixpkgs.nixlore.dev>
+In-Reply-To: <274821.patch.6582c473f190@nixpkgs.nixlore.dev>
+References: <274821@nixpkgs.nixlore.dev> <274821.patch.6582c473f190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274949/commits/8907d942b5119339ba27631eb5ca26535c67d23c
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274821#discussion_r1429112983
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mautrix/whatsapp/releases/tag/v0.10.5
----
- pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/zb/zbus-xmlgen/package.nix b/pkgs/by-name/zb/zbus-xmlgen/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  version = "3.1.1";
+> +
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    hash = "sha256-vaefyfasOLFFYWPjSJFgjIFkvnRiJVe/GLYUQxUYlt0=";
+> +  };
+> +
+> +  cargoSha256 = "WXJ49X4B2aNy1zPbTllIzRhZJvF+RwfQ0Hhm/D+LQfk=";
 
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-index f8e94264858b..3423985f6584 100644
---- a/pkgs/servers/mautrix-whatsapp/default.nix
-+++ b/pkgs/servers/mautrix-whatsapp/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "0.10.4";
-+  version = "0.10.5";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     rev = "v${version}";
--    hash = "sha256-uouxOXvVbUNRHM83JearPhMTZQtMPEBfWvsVb7QJSO8=";
-+    hash = "sha256-bn9nUTtpaEkzF2SEdCcKG27WQDL7xsgfgA/72wElQqA=";
-   };
- 
-   buildInputs = [ olm ];
- 
--  vendorHash = "sha256-dgaI/gpngCcVRVK8SK6ac1hmc7/aYLJCnW2CCYRDXy0=";
-+  vendorHash = "sha256-PDUSjza+0SDanQwKYQRuLzsiA/sHjRnG0xpzlzhkm+U=";
- 
-   doCheck = false;
- 
+Use `cargoHash` instead as described in https://github.com/NixOS/nixpkgs/blob/965120bec609e6d5508a378028e04f35f3edcdc9/doc/languages-frameworks/rust.section.md?plain=1#L50

@@ -1,19 +1,15 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatk: 4.4.0.0 -> 4.5.0.0
-Date: Sun, 17 Dec 2023 21:02:37 +0000
-Message-ID: <274363.r1785518484@nixpkgs.nixlore.dev>
-In-Reply-To: <274363@nixpkgs.nixlore.dev>
-References: <274363@nixpkgs.nixlore.dev>
+Subject: Re: build failure: zathura
+Date: Sun, 17 Dec 2023 21:51:23 +0000
+Message-ID: <274276.c1859294974@nixpkgs.nixlore.dev>
+In-Reply-To: <274276@nixpkgs.nixlore.dev>
+References: <274276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274363#pullrequestreview-1785518484
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274276#issuecomment-1859294974
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds fine (tested with nixpkgs-review) and the CLI uses the new option of 4.5.0. Untested on real data due to internet issues.
-
-Reviewed-by: apraga <apraga@users.noreply.github.com>
+It is due to xvfb-run only supporting linux, so it won't be built on darwin. The strange thing is why it is being required if girara has `doCheck = !stdenv.isDarwin`? It should just skip it.

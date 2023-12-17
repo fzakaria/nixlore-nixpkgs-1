@@ -1,19 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotosocial: 0.12.2 -> 0.13.0
-Date: Sun, 17 Dec 2023 20:46:53 +0000
-Message-ID: <274989.c1859279695@nixpkgs.nixlore.dev>
-In-Reply-To: <274989@nixpkgs.nixlore.dev>
-References: <274989@nixpkgs.nixlore.dev>
+Subject: Re: `markdown-it-py` provide wrong binary name
+Date: Sun, 17 Dec 2023 20:55:00 +0000
+Message-ID: <274734.closed.1702846500@nixpkgs.nixlore.dev>
+In-Reply-To: <274734@nixpkgs.nixlore.dev>
+References: <274734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274989#issuecomment-1859279695
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274734
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274989` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gotosocial
+Closed.

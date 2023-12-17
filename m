@@ -1,27 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] heimdal: 7.8.0 -> 7.8.0-unstable-2023-11-29, large cleanup
-Date: Sun, 17 Dec 2023 14:34:36 +0000
-Message-ID: <273807.rc1429177488@nixpkgs.nixlore.dev>
-In-Reply-To: <273807.patch.fe2a639aa74b@nixpkgs.nixlore.dev>
-References: <273807@nixpkgs.nixlore.dev> <273807.patch.fe2a639aa74b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] peertube: 5.2.1 -> 6.0.3
+Date: Sun, 17 Dec 2023 14:48:50 +0000
+Message-ID: <273769.rc1429180960@nixpkgs.nixlore.dev>
+In-Reply-To: <273769.rc1428884462@nixpkgs.nixlore.dev>
+References: <273769@nixpkgs.nixlore.dev> <273769.rc1428884462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273807#discussion_r1429177488
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273769#discussion_r1429180960
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
-> @@ -12,52 +53,67 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
+> @@ -17,78 +18,92 @@ let
 > [...]
-> -    "--infodir=$info/share/info"
-> -    "--enable-hdb-openldap-module"
-> -    "--with-sqlite3=${sqlite.dev}"
->  
-> -  # ugly, --with-libedit is not enought, it fall back to bundled libedit
->      "--with-libedit-include=${libedit.dev}/include"
->      "--with-libedit-lib=${libedit}/lib"
-> -    "--with-openssl=${openssl.dev}"
+>      yarn config --offline set yarn-offline-mirror $yarnOfflineCacheClient
+>      yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress
+> +    cd ~/apps/peertube-cli
+> +    yarn config --offline set yarn-offline-mirror $yarnOfflineCacheAppsCli
+> +    yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress
+> +    cd ~/apps/peertube-runner
+> +    yarn config --offline set yarn-offline-mirror $yarnOfflineCacheAppsRunner
+> +    yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress
 
-is `--with-openssl` not needed anymore?
+Fixed.

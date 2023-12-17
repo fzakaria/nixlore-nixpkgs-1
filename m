@@ -1,39 +1,27 @@
-From: "Arjun31415" <Arjun31415@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lidarr: fix bug in update script
-Date: Sun, 17 Dec 2023 13:57:24 +0000
-Message-ID: <274987.c1859180295@nixpkgs.nixlore.dev>
-In-Reply-To: <274987@nixpkgs.nixlore.dev>
-References: <274987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ssh3: init at 0.1.7, nixos/ssh3: init
+Date: Sun, 17 Dec 2023 13:57:29 +0000
+Message-ID: <274704.rc1429168304@nixpkgs.nixlore.dev>
+In-Reply-To: <274704.rc1429013653@nixpkgs.nixlore.dev>
+References: <274704@nixpkgs.nixlore.dev> <274704.rc1429013653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274987#issuecomment-1859180295
-X-GitHub-Login: Arjun31415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274704#discussion_r1429168304
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-after fixing update patch - 
-```patch
-diff --git a/pkgs/servers/lidarr/default.nix b/pkgs/servers/lidarr/default.nix
-index daad39ee1cfb..aba1c766ce50 100644
---- a/pkgs/servers/lidarr/default.nix
-+++ b/pkgs/servers/lidarr/default.nix
-@@ -8,13 +8,13 @@ let
-     x86_64-darwin = "x64";
-   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   hash = {
--    x64-linux_hash = "sha256-qiI6+uiDBwY+UkqWyYqySfdOilJ87GyAojY6a5NrHNY=";
--    arm64-linux_hash = "sha256-CXbZjVIF8JL+bOzUvnaDzpDn+DK9D1g6HnmdvEDR/S8=";
--    x64-osx_hash = "sha256-t58xYrootKjavdyZp37KByyQa0CwSkl+DLxZuGYV9qs=";
-+    x64-linux_hash = "sha256-TqwVWV3kfBTqGYf6PT9H0E9YiG/AfLWEViKocVrhZuU=";
-+    arm64-linux_hash = "sha256-aCaUZgnk4rnhEV3hDVZx1Bfz+PteefGeGvEdoKXGxxg=";
-+    x64-osx_hash = "sha256-4O3H2gsH2Q3V9xY1fIMzkaU0qSEg3CF89chnrMdCmdk=";
-   }."${arch}-${os}_hash";
- in stdenv.mkDerivation rec {
-   pname = "lidarr";
--  version = "1.4.5.3639";
-+  version = "2.0.7.3849";
- 
-   src = fetchurl {
-     url = "https://github.com/lidarr/Lidarr/releases/download/v${version}/Lidarr.master.${version}.${os}-core-${arch}.tar.gz";
-```
+> diff --git a/pkgs/by-name/ss/ssh3/package.nix b/pkgs/by-name/ss/ssh3/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  vendorHash = "sha256-ZtKxAKNyMnZ8v96GUUm4EukdIJD+ITDW9kHOez7nYmg=";
+> +
+> +  ldflags = [ "-s" "-w" ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/client $out/bin/ssh3
+> +    mv $out/bin/server $out/bin/ssh3-server
+
+If you can provide me with a patch to do so, yes.

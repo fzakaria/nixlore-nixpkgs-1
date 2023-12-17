@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/oauth2-proxy{,-nginx}:_renamed_from_oauth?= =?utf-8?q?2=5Fproxy,_also_renamed_the_servi=E2=80=A6?=
-Date: Sun, 17 Dec 2023 00:33:16 +0000
-Message-ID: <273233.rc1428976935@nixpkgs.nixlore.dev>
-In-Reply-To: <273233.rc1422518544@nixpkgs.nixlore.dev>
-References: <273233@nixpkgs.nixlore.dev> <273233.rc1422518544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland-run: init at 0.0.2
+Date: Sun, 17 Dec 2023 00:40:02 +0000
+Message-ID: <273453.c1858999521@nixpkgs.nixlore.dev>
+In-Reply-To: <273453@nixpkgs.nixlore.dev>
+References: <273453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273233#discussion_r1428976935
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273453#issuecomment-1858999521
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/oauth2-proxy-nginx.nix b/nixos/modules/services/security/oauth2-proxy-nginx.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +in
-> +{
-> +  options.services.oauth2-proxy.nginx = {
-> +    proxy = mkOption {
-> +      type = types.str;
-> +      default = config.services.oauth2-proxy.httpAddress;
-> +      defaultText = literalExpression "config.services.oauth2-proxy.httpAddress";
-> +      description = lib.mdDoc ''
+Seems to work, but putting both weston, cage and mutter in the closure is quite excessive.
+In `share/wlheadless/wlheadless.conf` it seems weston is the default compositor, and cage and mutter are simply configurable options. Lets remove those
 
-That's from a treewide change. I don't think it really matters tbh.
+Up for discussion is, should we set cage as the default compositor?
+
+Instead of propagating the runtime dependencies, please wrap the `bin/` entrypoints instead.

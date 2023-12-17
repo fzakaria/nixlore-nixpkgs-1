@@ -1,19 +1,27 @@
-From: "alciono" <alciono@users.noreply.github.com>
+From: "ianmjones" <ianmjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sweet Home 3D not starting
-Date: Sun, 17 Dec 2023 12:39:14 +0000
-Message-ID: <270010.c1859160529@nixpkgs.nixlore.dev>
-In-Reply-To: <270010@nixpkgs.nixlore.dev>
-References: <270010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snippetexpander: init at 1.0.1
+Date: Sun, 17 Dec 2023 12:45:31 +0000
+Message-ID: <269750.rc1429149360@nixpkgs.nixlore.dev>
+In-Reply-To: <269750.rc1428986099@nixpkgs.nixlore.dev>
+References: <269750@nixpkgs.nixlore.dev> <269750.rc1428986099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270010#issuecomment-1859160529
-X-GitHub-Login: alciono
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269750#discussion_r1429149360
+X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problem here, on NIXOS unstable.
-Stuck on the starting blue window.
-Had to install it with flatpak in the mean time...
+> diff --git a/pkgs/by-name/sn/snippetexpandergui/package.nix b/pkgs/by-name/sn/snippetexpandergui/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +  '';
+> +
+> +  postFixup = ''
+> +    wrapProgram $out/bin/snippetexpandergui \
+> +      --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}
+> +  '';
+> +
+> +  doCheck = false;
 
-Any idea?
+This is probably a mistake as it does have tests that can be run, I'll remove this line.

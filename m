@@ -1,29 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qrtool: 0.8.5 -> 0.10.0
-Date: Sun, 17 Dec 2023 18:46:47 +0000
-Message-ID: <274806.rc1429240878@nixpkgs.nixlore.dev>
-In-Reply-To: <274806.patch.b94c806d9380@nixpkgs.nixlore.dev>
-References: <274806@nixpkgs.nixlore.dev> <274806.patch.b94c806d9380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] vimix-cursors: init at 2021-09-18
+Date: Sun, 17 Dec 2023 18:47:30 +0000
+Message-ID: <275022.merged.1702838850@nixpkgs.nixlore.dev>
+In-Reply-To: <275022@nixpkgs.nixlore.dev>
+References: <275022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274806#discussion_r1429240878
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275022
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qr/qrtool/package.nix b/pkgs/by-name/qr/qrtool/package.nix
-> @@ -6,37 +6,42 @@
-> [...]
-> +  cargoHash = "sha256-0Vwx80XxrJX8C293+4qgRr0pTMV6Jy3IBNQISzFxyr0=";
->  
->    nativeBuildInputs = [ asciidoctor installShellFiles ];
->  
->    postInstall = ''
->      # Built by ./build.rs using `asciidoctor`
-> -    installManPage ./target/*/release/build/qrtool*/out/*.?
-> +    installManPage ./target/*/release/build/${name}*/out/*.?
-
-using `pname` in here and other places is an anti pattern.
-
-eg if repo gets renamed tomorrow ( eg fork ) unlikely that all other references will also be renamed
+Merged into release-23.11 as 197e6413884756afa0ea19b7601376304ec9a2ab.

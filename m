@@ -1,47 +1,60 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] miniflux: 2.0.50 -> 2.0.51, add emilylange as maintainer, remove `buildGoModule` pin, replace `let in` with `rec`
-Date: Sun, 17 Dec 2023 18:54:38 +0000
-Message-ID: <275044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] miniflux: 2.0.50 -> 2.0.51
+Date: Sun, 17 Dec 2023 18:54:39 +0000
+Message-ID: <275044.patch.07e34cfddbdc@nixpkgs.nixlore.dev>
+In-Reply-To: <275044@nixpkgs.nixlore.dev>
+References: <275044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275044/commits/07e34cfddbdc6804654c26a2493f4e7e13ea6b5d
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/miniflux/v2/releases/tag/2.0.51
 diff: https://github.com/miniflux/v2/compare/2.0.50...2.0.51
 
-This also removes the user-agent-regression patch, as it is no longer needed (the PR has been merged upstream and is part of this release) and adds me as maintainer.
-
-`buildGoModule` in `nixos-unstable` and `nixos-23.11` now default to `go` `1.21`, rendering the pin (`buildGo121Module`) redundant.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This also removes the user-agent-regression patch, as it is no longer
+needed (the PR has been merged upstream and is part of this release).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/275044
-base-commit: 98757ab55100cbb65bdd0894509891e4703c5048
+ pkgs/servers/miniflux/default.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/servers/miniflux/default.nix b/pkgs/servers/miniflux/default.nix
+index e71a8fa4c577..c1cc8e7318b9 100644
+--- a/pkgs/servers/miniflux/default.nix
++++ b/pkgs/servers/miniflux/default.nix
+@@ -1,8 +1,8 @@
+-{ lib, buildGo121Module, fetchFromGitHub, fetchpatch, installShellFiles, nixosTests }:
++{ lib, buildGo121Module, fetchFromGitHub, installShellFiles, nixosTests }:
+ 
+ let
+   pname = "miniflux";
+-  version = "2.0.50";
++  version = "2.0.51";
+ 
+ in buildGo121Module {
+   inherit pname version;
+@@ -11,19 +11,10 @@ in buildGo121Module {
+     owner = pname;
+     repo = "v2";
+     rev = version;
+-    sha256 = "sha256-+oNF/Zwc1Z/cu3SQC/ZTekAW5Qef9RKrdszunLomGII=";
++    hash = "sha256-gffiZOsHUYTDEjIdKUPyKbsdRKX890aG6GY72LYESkA=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # https://github.com/miniflux/v2/pull/2193, remove after 2.0.50
+-      name = "miniflux-user-agent-regression.patch";
+-      url = "https://github.com/miniflux/v2/commit/7a03291442a4e35572c73a2fcfe809fa8e03063e.patch";
+-      hash = "sha256-tJ1l5rqD0x0xtQs+tDwpFHOY+7k6X02bkwVJo6RAdb8=";
+-    })
+-  ];
+-
+-  vendorHash = "sha256-jLyjQ+w/QS9uA0pGWF2X6dEfOifcI2gC2sgi1STEzpU=";
++  vendorHash = "sha256-yO4sNOkEDnM9eETE68C++dPnAfcoSMXznf5Nq4/iQmA=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

@@ -1,41 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthingtray: add xdg-utils to PATH
-Date: Sun, 17 Dec 2023 07:36:16 +0000
-Message-ID: <273829.c1859062307@nixpkgs.nixlore.dev>
-In-Reply-To: <273829@nixpkgs.nixlore.dev>
-References: <273829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] heimdal: 7.8.0 -> 7.8.0-unstable-2023-11-29, large cleanup
+Date: Sun, 17 Dec 2023 08:49:42 +0000
+Message-ID: <273807.rc1429077966@nixpkgs.nixlore.dev>
+In-Reply-To: <273807.rc1428814298@nixpkgs.nixlore.dev>
+References: <273807@nixpkgs.nixlore.dev> <273807.rc1428814298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273829#issuecomment-1859062307
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273807#discussion_r1429077966
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes that's also better.
-
-On Fri, Dec 15, 2023 at 04:37:59PM -0800, V wrote:
-> @deviant commented on this pull request.
-> 
-> 
-> 
-> > @@ -95,6 +96,8 @@ stdenv.mkDerivation (finalAttrs: {
->      ++ lib.optionals (!webviewSupport) ["-DWEBVIEW_PROVIDER:STRING=none"]
->    ;
+> diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
+> @@ -1,65 +1,119 @@
+> [...]
+> +    unzip
+> +    which
+> +  ];
 >  
-> +  qtWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ xdg-utils ]}" ];
-> 
-> Could do, but IMO this makes it less readable for no real gain given there's only one package being added to the path. How about the following instead:
-> 
-> ```nix
->   qtWrapperArgs = [
->     "--prefix PATH : ${lib.makeBinPath [ xdg-utils ]}"
->   ];
-> ```
-> 
-> -- 
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/273829#discussion_r1428612175
-> You are receiving this because your review was requested.
-> 
-> Message ID: ***@***.***>
+> -  ## ugly, X should be made an option
+>    configureFlags = [
+>      "--sysconfdir=/etc"
+>      "--localstatedir=/var"
+
+`configure.ac` seems to not specify defaults but remove the `/usr/heimdal` prefix, if it is set? Not confident I'm reading this correctly
+
+https://github.com/heimdal/heimdal/blob/3253c49544eacb33d5ad2f6f919b0696e5aab794/configure.ac#L27-L30

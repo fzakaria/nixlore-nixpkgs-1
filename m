@@ -1,19 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcxr: 0.16.0 -> 0.17.0
-Date: Sun, 17 Dec 2023 09:21:57 +0000
-Message-ID: <274940.r1785406613@nixpkgs.nixlore.dev>
-In-Reply-To: <274940@nixpkgs.nixlore.dev>
-References: <274940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] Update pythonPackages.qdarkstyle: 3.1 -> 3.2.3
+Date: Sun, 17 Dec 2023 09:26:50 +0000
+Message-ID: <274935.r1785407286@nixpkgs.nixlore.dev>
+In-Reply-To: <274935@nixpkgs.nixlore.dev>
+References: <274935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274940#pullrequestreview-1785406613
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274935#pullrequestreview-1785407286
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Have the exact same change locally, just wasn't fast enough pushing it :D
+Changelog seem good: https://github.com/ColinDuquesnoy/QDarkStyleSheet/blob/master/CHANGES.rst
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+I tested starting the affected apps:
+* electron-cash
+* electrum
+* spyder    # gets fixed by this PR
+* smb3-foundry
+* vorta
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

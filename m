@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] liquidsoap: 2.2.2 -> 2.2.3
-Date: Sun, 17 Dec 2023 19:04:34 +0000
-Message-ID: <275047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquidsoap: 2.2.2 -> 2.2.3
+Date: Sun, 17 Dec 2023 19:04:35 +0000
+Message-ID: <274729.c1859252837@nixpkgs.nixlore.dev>
+In-Reply-To: <274729@nixpkgs.nixlore.dev>
+References: <274729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274729#issuecomment-1859252837
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #274729.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275047
-base-commit: 197e6413884756afa0ea19b7601376304ec9a2ab
+Successfully created backport PR for `release-23.11`:
+- #275047

@@ -1,40 +1,67 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rapidcheck: unstable-2023-04-16 -> unstable-2023-12-14
-Date: Sun, 17 Dec 2023 08:11:49 +0000
-Message-ID: <274925.patch.bf66898be068@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rapidcheck: Add `meta.pkgConfigModules` and test
+Date: Sun, 17 Dec 2023 08:11:50 +0000
+Message-ID: <274925.patch.96d3c843d3f8@nixpkgs.nixlore.dev>
 In-Reply-To: <274925@nixpkgs.nixlore.dev>
 References: <274925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274925/commits/bf66898be06827ba1a403b9efaf296b8b62ec12c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274925/commits/96d3c843d3f859b5d26f1102843ca2a4ef1aa4cf
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 789df4b46d8c43e30999f8d41f52ab9149427b5b)
+The last update added pkg-config support.
+
+Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
+(cherry picked from commit a7447f9e338fbaa12aeda5849041a39e04dd4b11)
 ---
- pkgs/development/libraries/rapidcheck/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../libraries/rapidcheck/default.nix          | 21 +++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/rapidcheck/default.nix b/pkgs/development/libraries/rapidcheck/default.nix
-index e4acb5dfef89..77799cc598b2 100644
+index 77799cc598b2..68f2e5e096a8 100644
 --- a/pkgs/development/libraries/rapidcheck/default.nix
 +++ b/pkgs/development/libraries/rapidcheck/default.nix
-@@ -7,13 +7,13 @@
+@@ -3,9 +3,10 @@
+ , fetchFromGitHub
+ , cmake
+ , unstableGitUpdater
++, testers
+ }:
  
- stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
    pname = "rapidcheck";
--  version = "unstable-2023-04-16";
-+  version = "unstable-2023-12-14";
+   version = "unstable-2023-12-14";
  
-   src = fetchFromGitHub {
-     owner = "emil-e";
-     repo  = "rapidcheck";
--    rev   = "a5724ea5b0b00147109b0605c377f1e54c353ba2";
--    hash = "sha256-nq2VBDREkAOnvtdYr3m0TYNXx7mv9hbV5HZFVL2uTTg=";
-+    rev   = "ff6af6fc683159deb51c543b065eba14dfcf329b";
-+    hash = "sha256-Ixz5RpY0n8Un/Pv4XoTfbs40+70iyMbkQUjDqoLaWOg=";
+@@ -25,13 +26,25 @@ stdenv.mkDerivation rec {
+     (lib.cmakeBool "RC_INSTALL_ALL_EXTRAS" true)
+   ];
+ 
+-  passthru.updateScript = unstableGitUpdater { };
++  passthru = {
++    updateScript = unstableGitUpdater { };
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  };
+ 
+   meta = with lib; {
+     description = "A C++ framework for property based testing inspired by QuickCheck";
+-    inherit (src.meta) homepage;
++    inherit (finalAttrs.src.meta) homepage;
+     maintainers = with maintainers; [ ];
+     license = licenses.bsd2;
++    pkgConfigModules = [
++      "rapidcheck"
++      # Extras
++      "rapidcheck_boost"
++      "rapidcheck_boost_test"
++      "rapidcheck_catch"
++      "rapidcheck_doctest"
++      "rapidcheck_gtest"
++    ];
+     platforms = platforms.all;
    };
- 
-   outputs = [ "out" "dev" ];
+-}
++})

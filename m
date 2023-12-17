@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncspot: 0.13.4 -> 1.0.0
-Date: Sun, 17 Dec 2023 11:28:49 +0000
-Message-ID: <274941.merged.1702812529@nixpkgs.nixlore.dev>
-In-Reply-To: <274941@nixpkgs.nixlore.dev>
-References: <274941@nixpkgs.nixlore.dev>
+Subject: Re: Update request: mullvad-vpn, old version 2023.5 doesn't work
+Date: Sun, 17 Dec 2023 11:31:05 +0000
+Message-ID: <274927.c1859145008@nixpkgs.nixlore.dev>
+In-Reply-To: <274927@nixpkgs.nixlore.dev>
+References: <274927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274941
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274927#issuecomment-1859145008
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19d4a8fd2c848912701b80efef77922eeb8fd798.
+#274875

@@ -1,19 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rye: 0.15.2 -> 0.16.0
-Date: Sun, 17 Dec 2023 21:33:38 +0000
-Message-ID: <274846.c1859290835@nixpkgs.nixlore.dev>
-In-Reply-To: <274846@nixpkgs.nixlore.dev>
-References: <274846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luarocks-packages-updater: silence some warnings
+Date: Sun, 17 Dec 2023 21:44:22 +0000
+Message-ID: <275041.rc1429281663@nixpkgs.nixlore.dev>
+In-Reply-To: <275041.rc1429244829@nixpkgs.nixlore.dev>
+References: <275041@nixpkgs.nixlore.dev> <275041.rc1429244829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274846#issuecomment-1859290835
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275041#discussion_r1429281663
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274846` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/lua-modules/updater/updater.py b/pkgs/development/lua-modules/updater/updater.py
+> @@ -168,10 +168,12 @@ def generate_pkg_nix(plug: LuaPlugin):
+>  
+>      cmd = ["luarocks", "nix"]
+>  
+> +    # test = subprocess.check_output("luarocks", text=True)
+> +    # print(test)
 
-  1 package built:
-
-- rye
+silly me

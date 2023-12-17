@@ -1,27 +1,29 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonobus: 1.7.0 -> 1.7.2
-Date: Sun, 17 Dec 2023 07:50:47 +0000
-Message-ID: <274919.rc1429051925@nixpkgs.nixlore.dev>
-In-Reply-To: <274919.rc1429050958@nixpkgs.nixlore.dev>
-References: <274919@nixpkgs.nixlore.dev> <274919.rc1429050958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qrtool: 0.8.5 -> 0.10.0
+Date: Sun, 17 Dec 2023 08:00:07 +0000
+Message-ID: <274806.rc1429054190@nixpkgs.nixlore.dev>
+In-Reply-To: <274806.patch.b94c806d9380@nixpkgs.nixlore.dev>
+References: <274806@nixpkgs.nixlore.dev> <274806.patch.b94c806d9380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274919#discussion_r1429051925
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274806#discussion_r1429054190
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/sonobus/default.nix b/pkgs/applications/audio/sonobus/default.nix
-> @@ -19,14 +19,14 @@
+> diff --git a/pkgs/by-name/qr/qrtool/package.nix b/pkgs/by-name/qr/qrtool/package.nix
+> @@ -6,18 +6,18 @@
 > [...]
-> +  version = "1.7.2";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-jrvNZGO1VIDo6Mz3NKda1C7qZUtF9T00CAFK8yoGWjc=";
+> +    rev = "v0.9.0";
+> +    hash = "sha256-LDVYSVI7hYR9eVpq5xb1rUnT9DG4b97qHl3oy+hZu3Q=";
+>    };
 >  
->    src = fetchFromGitHub {
->      owner = "sonosaurus";
->      repo = "sonobus";
-> -    rev = version;
-> +    rev = finalAttrs.version;
->      sha256 = "sha256-zOPQK5X1E6t53DOjV7qSelyep4+m9aL4tRHqwyeuFQA=";
+> -  cargoSha256 = "sha256-JOnvlabCr3fZsIIRc2qTjf50Ga83zL8Aoo2sqzMBs7g=";
+> +  cargoSha256 = "sha256-bB07rZ4QZ8ALIQudbJAqudxUFe68LSX6AKxNFy5xg+8=";
 
-weird, on my machine it does say finalAttrs (and it's pushed). Not sure what happened there. I'll see if I can have git update it somehow.
+```suggestion
+  cargoHash = "sha256-bB07rZ4QZ8ALIQudbJAqudxUFe68LSX6AKxNFy5xg+8=";
+```

@@ -1,15 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.nlua: init at 0.1
-Date: Sun, 17 Dec 2023 21:59:29 +0000
-Message-ID: <275043.merged.1702850369@nixpkgs.nixlore.dev>
-In-Reply-To: <275043@nixpkgs.nixlore.dev>
-References: <275043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hare: embed paths for cross-compilation toolchains
+Date: Sun, 17 Dec 2023 22:00:39 +0000
+Message-ID: <274565.rc1429285182@nixpkgs.nixlore.dev>
+In-Reply-To: <274565@nixpkgs.nixlore.dev>
+References: <274565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275043
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274565#discussion_r1429285182
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6946f33a2e0666ad09aaf8eb51c31c2028c3664a.
+> diff --git a/pkgs/by-name/ha/hare/setup-hook.sh b/pkgs/by-name/ha/hare/setup-hook.sh
+> @@ -1,9 +1,10 @@
+> [...]
+>              addToSearchPath HAREPATH "$1/src/hare/$haredir"
+>          fi
+>      done
+>  }
+>  
+> -addEnvHooks "$hostOffset" addHarepath
+> +addEnvHooks "${hostOffset:?}" addHarepath
+> +addEnvHooks "${targetOffset:?}" addHarepath
+
+this seems suspicious to me: why should hare dependencies be drawn from more than just one offset?
+
+looking at other setup-hooks which do dependency detection seems to confirm this (use `targetOffset`):
+- pkgs/build-support/pkg-config-wrapper/setup-hook.sh
+- pkgs/by-name/cm/cmake/setup-hook.sh

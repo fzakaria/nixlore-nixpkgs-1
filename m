@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwdata: 0.376 -> 0.377-2
-Date: Sun, 17 Dec 2023 12:53:31 +0000
-Message-ID: <273405.merged.1702817611@nixpkgs.nixlore.dev>
-In-Reply-To: <273405@nixpkgs.nixlore.dev>
-References: <273405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wails: 2.6.0 -> 2.7.1
+Date: Sun, 17 Dec 2023 12:59:21 +0000
+Message-ID: <273229.c1859165207@nixpkgs.nixlore.dev>
+In-Reply-To: <273229@nixpkgs.nixlore.dev>
+References: <273229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273405
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273229#issuecomment-1859165207
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 11ec3c3114f8a98234675fa8654dbba60a647e50.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1317

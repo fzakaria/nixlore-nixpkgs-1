@@ -1,49 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvitop: 1.3.1 -> 1.3.2
-Date: Sun, 17 Dec 2023 19:49:06 +0000
-Message-ID: <275055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvitop: 1.3.1 -> 1.3.2
+Date: Sun, 17 Dec 2023 19:49:07 +0000
+Message-ID: <275055.patch.be58446c794c@nixpkgs.nixlore.dev>
+In-Reply-To: <275055@nixpkgs.nixlore.dev>
+References: <275055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275055/commits/be58446c794c7baec615387c7324404af4a0a9dc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/XuehaiPan/nvitop/compare/refs/tags/v1.3.1...v1.3.2
 
 Changelog: https://github.com/XuehaiPan/nvitop/releases/tag/v1.3.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/nvitop/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275055
-base-commit: 08b15dd557506426ac5c82279581d94ee6c25050
+diff --git a/pkgs/tools/system/nvitop/default.nix b/pkgs/tools/system/nvitop/default.nix
+index 9cfe26de3732..af53911c8862 100644
+--- a/pkgs/tools/system/nvitop/default.nix
++++ b/pkgs/tools/system/nvitop/default.nix
+@@ -5,13 +5,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "nvitop";
+-  version = "1.3.1";
++  version = "1.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "XuehaiPan";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-DPdKdIqFUozTt5Go3+c7oSv9tZSio486QeSlSfIrBZ4=";
++    hash = "sha256-TunGtNe+lgx/hk8kNtB8yaCdbkiJ3d4JJ8NKB+6urJA=";
+   };
+ 
+   pythonRelaxDeps = [ "nvidia-ml-py" ];
+@@ -32,6 +32,7 @@ python3Packages.buildPythonApplication rec {
+   meta = with lib; {
+     description = "An interactive NVIDIA-GPU process viewer, the one-stop solution for GPU process management";
+     homepage = "https://github.com/XuehaiPan/nvitop";
++    changelog = "https://github.com/XuehaiPan/nvitop/releases/tag/v${version}";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ GaetanLepage ];
+     platforms = with platforms; linux;

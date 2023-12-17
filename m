@@ -1,20 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] msmtp: add meta.mainProgram
-Date: Sun, 17 Dec 2023 17:46:07 +0000
-Message-ID: <275033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] msmtp: add meta.mainProgram
+Date: Sun, 17 Dec 2023 17:46:08 +0000
+Message-ID: <275033.patch.e461c61338e5@nixpkgs.nixlore.dev>
+In-Reply-To: <275033@nixpkgs.nixlore.dev>
+References: <275033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275033/commits/e461c61338e54396bf8fba808e410b02687a00b3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #275029.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1593b2344f69309768cc0b2fdbb46b96e65537bd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/275033
-base-commit: b99b8fa5d9484c9518880d40f459a226a54afc4e
+ pkgs/applications/networking/msmtp/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
+index 174fa5e9d9f5..e68e8f8fe96b 100644
+--- a/pkgs/applications/networking/msmtp/default.nix
++++ b/pkgs/applications/networking/msmtp/default.nix
+@@ -40,6 +40,7 @@ let
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ peterhoeg ];
+     platforms = platforms.unix;
++    mainProgram = "msmtp";
+   };
+ 
+   binaries = stdenv.mkDerivation {

@@ -1,29 +1,27 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aacgain: Use vendored version of `faad2`
-Date: Sun, 17 Dec 2023 02:02:00 +0000
-Message-ID: <274745.rc1428986326@nixpkgs.nixlore.dev>
-In-Reply-To: <274745.rc1428975868@nixpkgs.nixlore.dev>
-References: <274745@nixpkgs.nixlore.dev> <274745.rc1428975868@nixpkgs.nixlore.dev>
+Subject: mpi: generate implementation-agnostic pkg-config files
+Date: Sun, 17 Dec 2023 02:02:30 +0000
+Message-ID: <274868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274745#discussion_r1428986326
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274868
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/aacgain/default.nix b/pkgs/applications/audio/aacgain/default.nix
-> @@ -1,27 +1,26 @@
-> [...]
->  stdenv.mkDerivation rec {
->    pname = "aacgain";
->    version = "2.0.0";
->  
-> -  src = fetchFromGitHub {
-> -    owner = "dgilman";
-> -    repo = pname;
-> +  src = fetchgit {
+## Issue description
 
-I didn't, thanks for the hint! I assumed the invocation with `fetchSubmodules = true;` would have to result in an entirely new derivation anyway (as `fetchFromGitHub` should then switch to `fetchgit` internally), but that seems to indeed have been the issue. I guess there's some optimization that relies entirely on the specified hash? TIL.
+`FindMPI.cmake` seems to assume implementation-agnostic pkg-config targets to be declared via `mpi-{c,cxx,fort}.pc` files: https://gitlab.kitware.com/cmake/cmake/-/blob/2744f14db1e87f4b7f6eb6f30f7c84ea52ce4a7a/Modules/FindMPI.cmake#L1584-1592
 
-I force pushed a smaller change accordingly, c.f. a2ce9baea0797604fd6e0a5fa23540aacb76306f
+- [ ] Consider making the `mpi` attribute a shim derivation, similar to `blas` (cf. the [code](https://github.com/NixOS/nixpkgs/blob/5c1d2b0d06241279e6a70e276397a5e40e867499/pkgs/build-support/alternatives/blas/default.nix)), that'd come with these generic `.pc` files. This would make `nativeBuildInputs = [ cmake ]; buildInputs = [ mpi ]` work regardless of the presence of `mpiexec`/`mpirun` for derivations that rely on `FindMPI.cmake`
+- [ ] Consider also generating these generic files in the implementations as well (e.g. that openmpi would ship both `mpi-c.pc` and `ompi-c.pc`, one symlinking the other). This would make `nativeBuildInputs = [ cmake ]; buildInputs = [ mpich]` work as well
+
+Note that depending on the overrides e.g. the `mpich` derivations may not produce a `bin/mpiexec`: https://gist.github.com/SomeoneSerge/d503276732f12980c5626cfecb56e3a2#file-badmpichasan-log-L1682 (logs from [`nix build https://gist.github.com/SomeoneSerge/1a801e06006ba4ca286ce649760e4120/archive/b28d189ffca3fa2d2212731eeaae027c295bb031.zip#badMpichAsan`](https://gist.github.com/SomeoneSerge/1a801e06006ba4ca286ce649760e4120#file-flake-nix-L52-L59))
+
+Cf. also https://gitlab.kitware.com/cmake/cmake/-/issues/25529
+
+CC @markuskowa, @posch, @ShamrockLee, @luzpaz. Thoughts?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/274868

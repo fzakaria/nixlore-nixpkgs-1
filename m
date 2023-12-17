@@ -1,32 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] authentik: init at 2023.10.7
-Date: Sun, 17 Dec 2023 22:19:29 +0000
-Message-ID: <271885.rc1429289532@nixpkgs.nixlore.dev>
-In-Reply-To: <271885.patch.3d9a9b12aba3@nixpkgs.nixlore.dev>
-References: <271885@nixpkgs.nixlore.dev> <271885.patch.3d9a9b12aba3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] slurm: 23.02.6.1 -> 23.11.0.1
+Date: Sun, 17 Dec 2023 22:33:47 +0000
+Message-ID: <271865.c1859306591@nixpkgs.nixlore.dev>
+In-Reply-To: <271865@nixpkgs.nixlore.dev>
+References: <271865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271885#discussion_r1429289532
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271865#issuecomment-1859306591
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-> @@ -0,0 +1,248 @@
-> [...]
-> +    installPhase = ''
-> +      mkdir $out
-> +      cp -r dist $out/dist
-> +      cp -r authentik $out/authentik
-> +    '';
-> +
-> +    NODE_ENV = "production";
-> +    NODE_OPTIONS = "--openssl-legacy-provider";
-
-```suggestion
-    env = {
-      NODE_ENV = "production";
-      NODE_OPTIONS = "--openssl-legacy-provider";
-    };
-```
+With `23.11.0` we can update the systemd services to `Type = "notify"`

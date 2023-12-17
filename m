@@ -1,17 +1,35 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-fhs-userenv-bubblewrap: Bind symlinks as symlinks in `/etc`
-Date: Sun, 17 Dec 2023 10:04:02 +0000
-Message-ID: <267504.c1859102131@nixpkgs.nixlore.dev>
-In-Reply-To: <267504@nixpkgs.nixlore.dev>
-References: <267504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marcel: init at 0.22.2
+Date: Sun, 17 Dec 2023 22:13:58 +0000
+Message-ID: <267461.rc1429288244@nixpkgs.nixlore.dev>
+In-Reply-To: <267461.patch.1b3b571e5327@nixpkgs.nixlore.dev>
+References: <267461@nixpkgs.nixlore.dev> <267461.patch.1b3b571e5327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267504#issuecomment-1859102131
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267461#discussion_r1429288244
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ma/marcel/package.nix b/pkgs/by-name/ma/marcel/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = with python3.pkgs; [
+> +    dill
+> +    psutil
+> +    bash
+> +    setuptools
+> +  ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3113
+```suggestion
+  propagatedBuildInputs = [
+    bash
+  ] ++ (with python3.pkgs; [
+    dill
+    psutil
+    setuptools
+  ]);
+```

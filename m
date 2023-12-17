@@ -1,24 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rye: 0.15.2 -> 0.16.0
-Date: Sun, 17 Dec 2023 20:05:26 +0000
-Message-ID: <274846.rc1429261484@nixpkgs.nixlore.dev>
-In-Reply-To: <274846.rc1429059838@nixpkgs.nixlore.dev>
-References: <274846@nixpkgs.nixlore.dev> <274846.rc1429059838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvitop: 1.3.1 -> 1.3.2
+Date: Sun, 17 Dec 2023 20:06:25 +0000
+Message-ID: <275055.c1859269926@nixpkgs.nixlore.dev>
+In-Reply-To: <275055@nixpkgs.nixlore.dev>
+References: <275055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274846#discussion_r1429261484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275055#issuecomment-1859269926
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rye/default.nix b/pkgs/development/tools/rye/default.nix
-> @@ -56,6 +56,7 @@ rustPlatform.buildRustPackage rec {
->    meta = with lib; {
->      description = "A tool to easily manage python dependencies and environments";
->      homepage = "https://github.com/mitsuhiko/rye";
-> +    changelog = "https://github.com/mitsuhiko/rye/releases/tag/${version}";
->      license = licenses.mit;
->      maintainers = with maintainers; [ GaetanLepage ];
-
-Done !
+Tested successfully on an NVIDIA system.

@@ -1,17 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 23.05: EC2 Instance Status Check failure when using gp3 volumes and enabling cloud-init
-Date: Mon, 18 Dec 2023 18:38:28 +0000
-Message-ID: <268986.c1861295924@nixpkgs.nixlore.dev>
-In-Reply-To: <268986@nixpkgs.nixlore.dev>
-References: <268986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] angie: init at 1.4.0
+Date: Mon, 18 Dec 2023 20:05:14 +0000
+Message-ID: <268806.c1861505214@nixpkgs.nixlore.dev>
+In-Reply-To: <268806@nixpkgs.nixlore.dev>
+References: <268806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268986#issuecomment-1861295924
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268806#issuecomment-1861505214
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure there is no firewall or security group rule messing with DHCP traffic?
-
-I have a feeling the GP3/GP2 thing is a red herring and instead cloud-init is doing something that breaks your network setup
+@pbsds as i noticed, the ёnginx-etagё test is unstable, sometimes you have to restart it.

@@ -1,15 +1,15 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.combinadics: init at 0.0.3
-Date: Sun, 17 Dec 2023 20:45:54 +0000
-Message-ID: <263140.r1785516385@nixpkgs.nixlore.dev>
-In-Reply-To: <263140@nixpkgs.nixlore.dev>
-References: <263140@nixpkgs.nixlore.dev>
+Subject: Re: wrapProgram --set PERL5LIB is incompatible with perl -T
+Date: Mon, 18 Dec 2023 15:59:34 +0000
+Message-ID: <263396.c1860895254@nixpkgs.nixlore.dev>
+In-Reply-To: <263396@nixpkgs.nixlore.dev>
+References: <263396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263140#pullrequestreview-1785516385
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263396#issuecomment-1860895254
+X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apart from that, LGTM.
+Yep, that's the same issue -- Nix wiggles some environment variables so that Perl knows where to find its libraries, and `-T` tells it to (among other things) ignore those environment variables and use the compiled-in `@INC`, so this manifests as perl scripts being unable to find perl libraries that are ostensibly in their dependency closure.

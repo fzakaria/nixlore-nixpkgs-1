@@ -1,15 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FLATHUB/FLATPAK ISSUE: Chrome & Chromium unable to install APPS
-Date: Mon, 18 Dec 2023 23:23:00 +0000
-Message-ID: <274331.closed.1702941780@nixpkgs.nixlore.dev>
-In-Reply-To: <274331@nixpkgs.nixlore.dev>
-References: <274331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: 1.1.0 -> 1.2.0
+Date: Mon, 18 Dec 2023 23:25:07 +0000
+Message-ID: <274243.c1861848388@nixpkgs.nixlore.dev>
+In-Reply-To: <274243@nixpkgs.nixlore.dev>
+References: <274243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274331
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274243#issuecomment-1861848388
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Didn't have time to test, diff lgtm

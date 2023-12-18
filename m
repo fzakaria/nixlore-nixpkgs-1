@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] avogadro2: 1.97.0 -> 1.98.1
-Date: Mon, 18 Dec 2023 16:16:27 +0000
-Message-ID: <275193.merged.1702916187@nixpkgs.nixlore.dev>
-In-Reply-To: <275193@nixpkgs.nixlore.dev>
-References: <275193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcl: fix configurePhase with withCuda=true
+Date: Mon, 18 Dec 2023 16:17:19 +0000
+Message-ID: <275092.merged.1702916239@nixpkgs.nixlore.dev>
+In-Reply-To: <275092@nixpkgs.nixlore.dev>
+References: <275092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275193
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275092
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9478d01e1f6b067f4a18092b3c6eafcbe839cd1c.
+Merged into master as 15bbf88b15f9367fbffab28efb9318b5193e8f51.

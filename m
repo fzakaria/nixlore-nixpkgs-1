@@ -1,15 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapRustcWith: allow --sysroot to be overridden
-Date: Mon, 18 Dec 2023 11:09:33 +0000
-Message-ID: <274853.c1860177304@nixpkgs.nixlore.dev>
-In-Reply-To: <274853@nixpkgs.nixlore.dev>
-References: <274853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ssh3: init at 0.1.7, nixos/ssh3: init
+Date: Mon, 18 Dec 2023 11:29:03 +0000
+Message-ID: <274704.rc1429969862@nixpkgs.nixlore.dev>
+In-Reply-To: <274704.rc1429013653@nixpkgs.nixlore.dev>
+References: <274704@nixpkgs.nixlore.dev> <274704.rc1429013653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274853#issuecomment-1860177304
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274704#discussion_r1429969862
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you mind if I merge this?
+> diff --git a/pkgs/by-name/ss/ssh3/package.nix b/pkgs/by-name/ss/ssh3/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  vendorHash = "sha256-ZtKxAKNyMnZ8v96GUUm4EukdIJD+ITDW9kHOez7nYmg=";
+> +
+> +  ldflags = [ "-s" "-w" ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/client $out/bin/ssh3
+> +    mv $out/bin/server $out/bin/ssh3-server
+
+I think this issue is linked: https://github.com/francoismichel/ssh3/pull/56

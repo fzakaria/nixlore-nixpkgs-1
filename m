@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cairo-lang: 2.3.0 -> 2.4.0
-Date: Mon, 18 Dec 2023 09:38:55 +0000
-Message-ID: <273023.merged.1702892335@nixpkgs.nixlore.dev>
-In-Reply-To: <273023@nixpkgs.nixlore.dev>
-References: <273023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.29.7 -> 1.33.9
+Date: Mon, 18 Dec 2023 16:46:12 +0000
+Message-ID: <272743.closed.1702917972@nixpkgs.nixlore.dev>
+In-Reply-To: <272743@nixpkgs.nixlore.dev>
+References: <272743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273023
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272743
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee2c1fb1bfb6c6da1b3edc3eb94342173a3e2684.
+Closed without merging.

@@ -1,50 +1,20 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asyncssh: 2.14.1 -> 2.14.2
-Date: Mon, 18 Dec 2023 21:18:31 +0000
-Message-ID: <275248.c1861674864@nixpkgs.nixlore.dev>
-In-Reply-To: <275248@nixpkgs.nixlore.dev>
-References: <275248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] playwright-driver: fix browser download on darwin
+Date: Mon, 18 Dec 2023 21:22:03 +0000
+Message-ID: <275279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275248#issuecomment-1861674864
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275279
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review is successful on x86_64 Linux. I played a bit with the dependencies, it looks fine.
+Bot-based backport to `release-23.11`, triggered by a label in #274477.
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-  30 packages built:
-
-- dvc (python311Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python311Packages.dvc.dist)
-- python310Packages.aioasuswrt
-- python310Packages.aioasuswrt.dist
-- python310Packages.asyncssh
-- python310Packages.asyncssh.dist
-- python310Packages.dvc
-- python310Packages.dvc-ssh
-- python310Packages.dvc-ssh.dist
-- python310Packages.dvc.dist
-- python310Packages.dvclive
-- python310Packages.dvclive.dist
-- python310Packages.scmrepo
-- python310Packages.scmrepo.dist
-- python310Packages.sshfs
-- python310Packages.sshfs.dist
-- python311Packages.aioasuswrt
-- python311Packages.aioasuswrt.dist
-- python311Packages.asyncssh
-- python311Packages.asyncssh.dist
-- python311Packages.dvc-ssh
-- python311Packages.dvc-ssh.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.scmrepo
-- python311Packages.scmrepo.dist
-- python311Packages.sshfs
-- python311Packages.sshfs.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275279
+base-commit: 29a42cb0c4827b62e5de7ff587985f05d8858436

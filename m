@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prr: init at 0.11.0
-Date: Mon, 18 Dec 2023 18:40:59 +0000
-Message-ID: <273573.merged.1702924859@nixpkgs.nixlore.dev>
-In-Reply-To: <273573@nixpkgs.nixlore.dev>
-References: <273573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.waste_collection_schedule: init at 1.44.0
+Date: Mon, 18 Dec 2023 18:42:25 +0000
+Message-ID: <273717.c1861305608@nixpkgs.nixlore.dev>
+In-Reply-To: <273717@nixpkgs.nixlore.dev>
+References: <273717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273573
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273717#issuecomment-1861305608
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42262f246c5675abb6545cd0af04109a25d217bb.
+@dotlambda I made the formatting changes you requested. IMO this is ready for merge.

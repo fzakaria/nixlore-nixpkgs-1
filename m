@@ -1,33 +1,17 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sharutils: Fix static build on macOS
-Date: Mon, 18 Dec 2023 15:05:17 +0000
-Message-ID: <275208.patch.17d12f1bc1df@nixpkgs.nixlore.dev>
-In-Reply-To: <275208@nixpkgs.nixlore.dev>
-References: <275208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-graphite-exporter: 0.14.0 -> 0.15.0
+Date: Mon, 18 Dec 2023 15:06:11 +0000
+Message-ID: <275104.r1787114288@nixpkgs.nixlore.dev>
+In-Reply-To: <275104@nixpkgs.nixlore.dev>
+References: <275104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275208/commits/17d12f1bc1df0e0988d3ef08394f6b4f0eb780f1
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275104#pullrequestreview-1787114288
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed by nixStatic (via libarchive).
----
- pkgs/tools/archivers/sharutils/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/tools/archivers/sharutils/default.nix b/pkgs/tools/archivers/sharutils/default.nix
-index c504ed8f16e1..002854e045d2 100644
---- a/pkgs/tools/archivers/sharutils/default.nix
-+++ b/pkgs/tools/archivers/sharutils/default.nix
-@@ -58,6 +58,9 @@ stdenv.mkDerivation rec {
-       substituteInPlace intl/Makefile.in --replace "AR = ar" ""
-     '';
- 
-+  # Workaround to fix the static build on macOS.
-+  NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
-+
-   doCheck = true;
- 
-   meta = with lib; {
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

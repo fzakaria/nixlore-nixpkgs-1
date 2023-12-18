@@ -1,12 +1,12 @@
 From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ktls-utils: init at 0.10
-Date: Mon, 18 Dec 2023 19:37:06 +0000
-Message-ID: <275099.rc1430572585@nixpkgs.nixlore.dev>
-In-Reply-To: <275099.rc1430280907@nixpkgs.nixlore.dev>
-References: <275099@nixpkgs.nixlore.dev> <275099.rc1430280907@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2023 19:37:22 +0000
+Message-ID: <275099.rc1430572804@nixpkgs.nixlore.dev>
+In-Reply-To: <275099.rc1430281857@nixpkgs.nixlore.dev>
+References: <275099@nixpkgs.nixlore.dev> <275099.rc1430281857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275099#discussion_r1430572585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275099#discussion_r1430572804
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/kt/ktls-utils/package.nix b/pkgs/by-name/kt/ktls-utils/package.nix
 > @@ -0,0 +1,59 @@
 > [...]
-> +, automake
-> +, autoconf
-> +, pkg-config
-> +, gnutls
-> +, keyutils
-> +, glib
-> +, libnl
-> +, withSystemd ? stdenv.isLinux
+> +    ./autogen.sh
+> +  '';
+> +
+> +  configureFlags = lib.optional withSystemd [ "--with-systemd" ];
+> +
+> +  makeFlags = lib.optional withSystemd [ "unitdir=$(out)/lib/systemd/system" ];
+> +
+> +  doCheck = !stdenv.isDarwin;
 
-Done.
+Not needed anymore.

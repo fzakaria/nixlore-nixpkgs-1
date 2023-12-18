@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feather: 2.5.2 -> 2.6.1; bc-ur: init at 0.3.0
-Date: Mon, 18 Dec 2023 12:56:40 +0000
-Message-ID: <273854.merged.1702904200@nixpkgs.nixlore.dev>
-In-Reply-To: <273854@nixpkgs.nixlore.dev>
-References: <273854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11.dc_535: 535.129.03
+Date: Mon, 18 Dec 2023 13:40:33 +0000
+Message-ID: <273876.c1860530285@nixpkgs.nixlore.dev>
+In-Reply-To: <273876@nixpkgs.nixlore.dev>
+References: <273876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273854
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273876#issuecomment-1860530285
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eac1eb7328e13e3d9014c82ec3138f51088c9cf4.
+gentle ping @Kiskae @edwtjo

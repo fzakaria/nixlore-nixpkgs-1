@@ -1,33 +1,19 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hare: embed paths for cross-compilation toolchains
-Date: Sun, 17 Dec 2023 23:58:13 +0000
-Message-ID: <274565.rc1429316982@nixpkgs.nixlore.dev>
-In-Reply-To: <274565.rc1429285182@nixpkgs.nixlore.dev>
-References: <274565@nixpkgs.nixlore.dev> <274565.rc1429285182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] consul: 1.16.3 -> 1.16.4
+Date: Mon, 18 Dec 2023 00:00:02 +0000
+Message-ID: <274825.r1785564187@nixpkgs.nixlore.dev>
+In-Reply-To: <274825@nixpkgs.nixlore.dev>
+References: <274825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274565#discussion_r1429316982
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274825#pullrequestreview-1785564187
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hare/setup-hook.sh b/pkgs/by-name/ha/hare/setup-hook.sh
-> @@ -1,9 +1,10 @@
-> [...]
->              addToSearchPath HAREPATH "$1/src/hare/$haredir"
->          fi
->      done
->  }
->  
-> -addEnvHooks "$hostOffset" addHarepath
-> +addEnvHooks "${hostOffset:?}" addHarepath
-> +addEnvHooks "${targetOffset:?}" addHarepath
+Approved.
 
-I've taken a look at your [bonsai PR](https://github.com/NixOS/nixpkgs/pull/233892/) and I think I can explain why you had to manually add the dependencies to `HAREPATH` and why I should revert this change.
+`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64. `passthru.tests` pass.
 
-`Hare` binaries, when written in pure `Hare` --- *i. e.*, no `hare build -l<c-lib>` --- are statically linked, so its third party libraries in `nixpkgs` should only be added to `nativeBuildInputs` --- build only dependencies --- and not to `buildInputs` --- runtime dependencies.
-
-In the case of the aforementioned PR, moving `hare-json` and `hare-ev` from `buildInputs` to `nativeBuildInputs` will solve the problem.
-
-`Hare` `Error: unknown mnemonic` errors are caused because it is using the `buildPlatform` architecture as its target platform. For cross-compilation, we must find a way to pass the `-a` flag to `Hare`.
+Reviewed-by: risicle <risicle@users.noreply.github.com>

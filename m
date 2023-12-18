@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.django-ipware: 6.0.1 -> 6.0.3
-Date: Mon, 18 Dec 2023 21:10:45 +0000
-Message-ID: <275277.patch.c9df5dbaec08@nixpkgs.nixlore.dev>
-In-Reply-To: <275277@nixpkgs.nixlore.dev>
-References: <275277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nlohmann_json_schema_validator: init at 2.3.0
+Date: Mon, 18 Dec 2023 21:11:06 +0000
+Message-ID: <275224.rc1430649898@nixpkgs.nixlore.dev>
+In-Reply-To: <275224.rc1430647285@nixpkgs.nixlore.dev>
+References: <275224@nixpkgs.nixlore.dev> <275224.rc1430647285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275277/commits/c9df5dbaec08a3167838321c596621f47f0dd564
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275224#discussion_r1430649898
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-ipware/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix b/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "JSON schema validator for JSON for Modern C++ ";
+> +    homepage = "https://github.com/pboettch/json-schema-validator";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ br337 ];
+> +    platforms = platforms.all;
+> +  };
 
-diff --git a/pkgs/development/python-modules/django-ipware/default.nix b/pkgs/development/python-modules/django-ipware/default.nix
-index 799409f61966..deaf003701b0 100644
---- a/pkgs/development/python-modules/django-ipware/default.nix
-+++ b/pkgs/development/python-modules/django-ipware/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-ipware";
--  version = "6.0.1";
-+  version = "6.0.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-AjM0Ht3MGd5E9GPdPlPIfvncxRn8dKmZEc6+m1gZdUk=";
-+    hash = "sha256-D2gt1POv73kJuz3TlpScNVmCU5vUOS1OnfCwsxYESE0=";
-   };
- 
-   propagatedBuildInputs = [ django ];
+lib.platforms.all ! I forgot it !

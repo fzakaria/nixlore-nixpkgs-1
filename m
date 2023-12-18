@@ -1,38 +1,23 @@
-From: "zaporter" <opensource@zackporter.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pithos: 1.6.0 -> 1.6.1
-Date: Mon, 18 Dec 2023 05:45:25 +0000
-Message-ID: <275129.patch.330eb2ded430@nixpkgs.nixlore.dev>
-In-Reply-To: <275129@nixpkgs.nixlore.dev>
-References: <275129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-firewall-tool: add nftables support
+Date: Mon, 18 Dec 2023 05:47:58 +0000
+Message-ID: <275126.rc1429529693@nixpkgs.nixlore.dev>
+In-Reply-To: <275126.patch.ff0ce0571855@nixpkgs.nixlore.dev>
+References: <275126@nixpkgs.nixlore.dev> <275126.patch.ff0ce0571855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275129/commits/330eb2ded430e9032cdd0b8c3a3d38e1d42427a8
-X-GitHub-Login: zaporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275126#discussion_r1429529693
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pithos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
+> @@ -6,6 +6,8 @@ let
+>  
+>    cfg = config.networking.firewall;
+>  
+> +  backend = if config.networking.nftables.enable then "nftables" else "iptables";
+> +
 
-diff --git a/pkgs/applications/audio/pithos/default.nix b/pkgs/applications/audio/pithos/default.nix
-index ed861f12468b..6de3da92db8a 100644
---- a/pkgs/applications/audio/pithos/default.nix
-+++ b/pkgs/applications/audio/pithos/default.nix
-@@ -4,13 +4,13 @@
- 
- pythonPackages.buildPythonApplication rec {
-   pname = "pithos";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo  = pname;
-     rev = version;
--    hash = "sha256-cFmsdQXfGxgpKe32dw1lgoANU9Drhu5Mecyz37BVP4g=";
-+    hash = "sha256-GPDbFlwiGT/B2paX33d3mUCV77q+fPM0LMaKFsQQjjQ=";
-   };
- 
-   format = "other";
+Could you make the iptables backend selection also explicit? There might be more than two firewall implementations in the future and I'd rather throw here than install the iptables firewall tool in that case.

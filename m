@@ -1,61 +1,48 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/prometheus/nginx-exporter: fix args for 1.0
-Date: Mon, 18 Dec 2023 02:37:46 +0000
-Message-ID: <275112.patch.faff9de75451@nixpkgs.nixlore.dev>
-In-Reply-To: <275112@nixpkgs.nixlore.dev>
-References: <275112@nixpkgs.nixlore.dev>
+Subject: colmapWithCuda: build failure
+Date: Mon, 18 Dec 2023 02:40:04 +0000
+Message-ID: <275113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275112/commits/faff9de75451ca926a0e8c682b2ea217cb7b1fa8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275113
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/monitoring/prometheus/exporters/nginx.nix        | 4 ++--
- nixos/tests/prometheus-exporters.nix                          | 3 ++-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix b/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
-index 3158e71f0468..88dc79fc2503 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
-@@ -43,14 +43,14 @@ in
-     };
-   };
-   serviceOpts = mkMerge ([{
-+    environment.CONST_LABELS = concatStringsSep "," cfg.constLabels;
-     serviceConfig = {
-       ExecStart = ''
-         ${pkgs.prometheus-nginx-exporter}/bin/nginx-prometheus-exporter \
-           --nginx.scrape-uri='${cfg.scrapeUri}' \
--          --nginx.ssl-verify=${boolToString cfg.sslVerify} \
-+          --${lib.optionalString (!cfg.sslVerify) "no-"}nginx.ssl-verify \
-           --web.listen-address=${cfg.listenAddress}:${toString cfg.port} \
-           --web.telemetry-path=${cfg.telemetryPath} \
--          --prometheus.const-labels=${concatStringsSep "," cfg.constLabels} \
-           ${concatStringsSep " \\\n  " cfg.extraFlags}
-       '';
-     };
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index 7840130d4a36..14c0cc0e1d85 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -806,6 +806,7 @@ let
-     nginx = {
-       exporterConfig = {
-         enable = true;
-+        constLabels = [ "foo=bar" ];
-       };
-       metricProvider = {
-         services.nginx = {
-@@ -818,7 +819,7 @@ let
-         wait_for_unit("nginx.service")
-         wait_for_unit("prometheus-nginx-exporter.service")
-         wait_for_open_port(9113)
--        succeed("curl -sSf http://localhost:9113/metrics | grep 'nginx_up 1'")
-+        succeed("curl -sSf http://localhost:9113/metrics | grep 'nginx_up{foo=\"bar\"} 1'")
-       '';
-     };
- 
+Build fails at link time: https://hercules-ci.com/accounts/github/SomeoneSerge/derivations/%2Fnix%2Fstore%2Fsz5rrd5k90incm69risxqx7pkcnb2xih-colmap-3.7.drv/log?via-job=9e2e3781-42da-4528-878e-8c36076d1d55
+
+### Steps To Reproduce
+
+`nix build -f ./. --arg config '{ cudaSupport = true; allowUnfree = true;  }' -L colmap`
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@NixOS/cuda-maintainers @lebastr
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/275113

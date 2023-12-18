@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] path-of-building.data: 2.37.0 -> 2.38.0
-Date: Mon, 18 Dec 2023 10:13:25 +0000
-Message-ID: <275154.merged.1702894405@nixpkgs.nixlore.dev>
-In-Reply-To: <275154@nixpkgs.nixlore.dev>
-References: <275154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 5.7.5 -> 5.7.6
+Date: Mon, 18 Dec 2023 10:27:12 +0000
+Message-ID: <275164.merged.1702895232@nixpkgs.nixlore.dev>
+In-Reply-To: <275164@nixpkgs.nixlore.dev>
+References: <275164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275154
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275164
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a544f340fccdc1f9516ab2bcb7e334187413288f.
+Merged into master as 698b37918c36b8de81733a57f9c7f43f4de2c502.

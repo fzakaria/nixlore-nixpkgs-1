@@ -1,49 +1,61 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.riot:_0.0.2_=E2=86=92_0.0.5?=
-Date: Mon, 18 Dec 2023 07:44:00 +0000
-Message-ID: <275144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.telemetry: init at 0.0.1
+Date: Mon, 18 Dec 2023 07:44:01 +0000
+Message-ID: <275144.patch.39e4eb6cca3c@nixpkgs.nixlore.dev>
+In-Reply-To: <275144@nixpkgs.nixlore.dev>
+References: <275144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275144/commits/39e4eb6cca3c2856d1c9c7579c9473a0acaa726b
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://raw.githubusercontent.com/leostera/riot/0.0.5/CHANGES.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/telemetry/default.nix       | 22 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/telemetry/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275144
-base-commit: 1026f54cf47bc2a3acda64232851cf2cd9bfbf8b
+diff --git a/pkgs/development/ocaml-modules/telemetry/default.nix b/pkgs/development/ocaml-modules/telemetry/default.nix
+new file mode 100644
+index 000000000000..85d6e067f60f
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/telemetry/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildDunePackage, fetchurl }:
++
++buildDunePackage rec {
++  pname = "telemetry";
++  version = "0.0.1";
++
++  minimalOCamlVersion = "4.12";
++
++  src = fetchurl {
++    url = "https://github.com/leostera/telemetry/releases/download/${version}/telemetry-${version}.tbz";
++    hash = "sha256-YEf7zC/F2zJBtQNfyJ2OznKmoFo1Ms9O2WgiOFkhp28=";
++  };
++
++  doCheck = true;
++
++  meta = {
++    description = "A lightweight library for dispatching and handling events, with a focus on metrics and instrumentation";
++    homepage = "https://github.com/leostera/telemetry";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index e6f54a1401ba..f04dc00d0971 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1733,6 +1733,8 @@ let
+ 
+     telegraml = callPackage ../development/ocaml-modules/telegraml { };
+ 
++    telemetry = callPackage ../development/ocaml-modules/telemetry { };
++
+     terminal = callPackage ../development/ocaml-modules/terminal { };
+ 
+     terminal_size = callPackage ../development/ocaml-modules/terminal_size { };

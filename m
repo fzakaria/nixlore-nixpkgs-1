@@ -1,44 +1,60 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [23.11] cinnamon.xreader: 3.8.2 -> 3.8.5
-Date: Mon, 18 Dec 2023 13:49:38 +0000
-Message-ID: <275198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cinnamon.xreader: 3.8.2 -> 3.8.3
+Date: Mon, 18 Dec 2023 13:49:39 +0000
+Message-ID: <275198.patch.5c3ffc057de8@nixpkgs.nixlore.dev>
+In-Reply-To: <275198@nixpkgs.nixlore.dev>
+References: <275198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275198/commits/5c3ffc057de8187df0ab8a04304c37043d7098a9
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-44451, CVE-2023-44452.
+https://github.com/linuxmint/xreader/compare/3.8.2...3.8.3
 
-https://github.com/linuxmint/xreader/compare/3.8.2...3.8.5
-
-(3.8.5 is the version shipped in Mint 21.2. nixos-unstable will be updated to 4.0.0, following Mint 21.3 updates, [ref](http://packages.linuxmint.com/search.php?release=any&section=any&keyword=xreader))
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 31519d989e09945dbb29db2d64e4b48f52096ec3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/275198
-base-commit: 2b81606b1e6b280a6615217a67c0a31b8109d00e
+ pkgs/desktops/cinnamon/xreader/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/desktops/cinnamon/xreader/default.nix b/pkgs/desktops/cinnamon/xreader/default.nix
+index 1da859b3cd17..c1ef0ca15c14 100644
+--- a/pkgs/desktops/cinnamon/xreader/default.nix
++++ b/pkgs/desktops/cinnamon/xreader/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
+-, fetchpatch
+ , glib
+ , gobject-introspection
+ , intltool
+@@ -27,24 +26,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xreader";
+-  version = "3.8.2";
++  version = "3.8.3";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-2zqlfoN4L+V237cQ3PVh49YaZfNKGiLqh2JIiGJE340=";
++    sha256 = "sha256-fLnpBJJzrsQSyN+Ok1u/+CwHzBg+bzFR2Jwkc5mpMPA=";
+   };
+ 
+-  patches = [
+-    # Fix build with meson 1.2, can be dropped on next bump
+-    # https://github.com/linuxmint/xreader/issues/612
+-    (fetchpatch {
+-      url = "https://github.com/linuxmint/xreader/commit/06b18a884c8cf3257ea1f053a82784da078999ed.patch";
+-      sha256 = "sha256-+LXEW3OkfhkIcbxtvfQYjdaC18O8imOx22t91ad/XZw=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     shared-mime-info
+     wrapGAppsHook

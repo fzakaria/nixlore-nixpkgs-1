@@ -1,27 +1,31 @@
 From: "bzm3r" <bzm3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: diagram explaining what it means for a dependency to be propagated
-Date: Mon, 18 Dec 2023 00:53:56 +0000
-Message-ID: <271797.rc1429343173@nixpkgs.nixlore.dev>
-In-Reply-To: <271797.rc1414563989@nixpkgs.nixlore.dev>
-References: <271797@nixpkgs.nixlore.dev> <271797.rc1414563989@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2023 01:13:46 +0000
+Message-ID: <271797.c1859378897@nixpkgs.nixlore.dev>
+In-Reply-To: <271797@nixpkgs.nixlore.dev>
+References: <271797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271797#discussion_r1429343173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271797#issuecomment-1859378897
 X-GitHub-Login: bzm3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/propagation.svg b/doc/stdenv/propagation.svg
+@roberth @infinisil @Ericson2314 
 
-@roberth 
+Am I right in thinking that the primary purpose of this section is to help the reader understand: "under what conditions do I *need* to define propagated dependencies explicitly (given how Nix is designed today)?".
 
-> The text is trying to explain the concept in the domain, not trying to raise questions about implementation details that aren't quite relevant at this early stage of understanding, because I'm pretty sure they've been solved by memoization in pkgs attributes and other package sets in there.
+If so, I am not convinced that the diagram is useful. It does nothing more than reproduce a definition of dependency propagation, where the main point of confusion (for me) was due to wording, so that I messed up the directionality of my arrows. 
 
-Could you please explain further what you mean by the above, given that this is the result of my current attempt at understanding it:
+Instead, I am inclined to think that the text that lead to the confusion can be replaced with something more symbolic (some Nix-like pseudo-code would be good enough) and easier to interpret: if the sore does not exist, then a cure is not needed.
 
-*  **The text is trying to explain the concept in the domain...**: the text is trying to explain the concept of propagated dependencies
+I'm also quite partial to @Ericson2314 's statement of not liking the concept of dependency propagation as presented (due to aesthetic biases, rather than technical expertise). Nor do I like how much of an excuse the rest of the docs make for "living with the mistakes of the past" when it comes to the definition of `target`, `host`, `build`. But all of this is probably quite hard to change? So for now, can we figure out how to move forward on this PR? Three choices:
 
-* **...not trying to raise questions about implementation details**: you're referring here to my question about whether it is okay to repeat inclusion of a package as a dependency at multiple levels, rather than rely on propagation? If so, then, a *point of confusion*: the answer to this question depends on implementation details (and therefore provides some hint about those details) but otherwise is a usage question: "can I rely on Nix to do the smart thing, if I skip using propagated dependencies?".  See next point for further details.
+1. I can close the PR, as I am not convinced of its usefulness anymore. We can then ignore this can of worms for now, and focus on more important things.
 
-* *aren't quite relevant at this early stage of understanding*: How could it not be relevant? Perhaps because you and I are working on different definitions of who is trying to understand this material? I am essentially using myself as the defintion and assuming that I can be (roughly) generalized as "someone who is reading this section in order to directly convert understanding into `which attributes of the attrset needed by a derivation ought I to fill out?`". On the other hand (*point of confusion*) you're referring to someone who is only interested in understanding dependency propagation in total isolation? (Not sure when else it would not be relevant?)
+2. I can create instead a pseudo-code-ish thing illustrating how a propagated dependency is likely to come about. I think however, that this needs to be accompanied by a clarification on : https://github.com/NixOS/nixpkgs/pull/271797#discussion_r1414918783
+
+3. I can update the diagram with `foo`, `bar` etc. (Personally, my mind tends to blank out when it starts seeing `foo`, `bar`, etc; on the other hand, seeing clean, short symbols gives me hope I can parse what's going on.) And then....I am not sure.
+
+Let me know which one of the three you all prefer, and I'll execute ion it ASAP.

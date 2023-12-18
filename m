@@ -1,15 +1,15 @@
-From: "wathiede" <wathiede@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fstl: 0.9.4 -> 0.10.0
-Date: Sun, 17 Dec 2023 23:44:46 +0000
-Message-ID: <264257.c1859327276@nixpkgs.nixlore.dev>
-In-Reply-To: <264257@nixpkgs.nixlore.dev>
-References: <264257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lxd-container: add /run to squashfs
+Date: Mon, 18 Dec 2023 12:23:02 +0000
+Message-ID: <264276.c1860353108@nixpkgs.nixlore.dev>
+In-Reply-To: <264276@nixpkgs.nixlore.dev>
+References: <264276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264257#issuecomment-1859327276
-X-GitHub-Login: wathiede
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264276#issuecomment-1860353108
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe I've addressed the feedback, PTAL
+Is there any new trouble with the images? Otherwise if nixos is supposed to create /run anyways and there's no issues then we can close this PR.

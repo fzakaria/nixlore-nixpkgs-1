@@ -1,27 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.anova-wifi: init at 0.10.3
-Date: Mon, 18 Dec 2023 18:36:48 +0000
-Message-ID: <274149.rc1430519574@nixpkgs.nixlore.dev>
-In-Reply-To: <274149.rc1426714966@nixpkgs.nixlore.dev>
-References: <274149@nixpkgs.nixlore.dev> <274149.rc1426714966@nixpkgs.nixlore.dev>
+Subject: Re: systemd-in-initrd: systemd-makefs only added if autoFormat = yes
+Date: Mon, 18 Dec 2023 18:52:40 +0000
+Message-ID: <274310.c1861330942@nixpkgs.nixlore.dev>
+In-Reply-To: <274310@nixpkgs.nixlore.dev>
+References: <274310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274149#discussion_r1430519574
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274310#issuecomment-1861330942
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/anova-wifi/default.nix b/pkgs/development/python-modules/anova-wifi/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  version = "0.10.3";
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.10";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Lash-L";
-> +    repo = lib.replaceStrings ["-"] ["_"] pname;
+@flokli This is intentional: https://github.com/NixOS/nixpkgs/pull/234877
 
-I was trying to avoid typing it out twice :joy:
+systemd-growfs is an online operation. We do it during stage 2 when `autoResize` is enabled.

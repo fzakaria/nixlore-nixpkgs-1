@@ -1,23 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nlohmann_json_schema_validator: init at 2.3.0
-Date: Mon, 18 Dec 2023 20:46:04 +0000
-Message-ID: <275224.rc1430628847@nixpkgs.nixlore.dev>
-In-Reply-To: <275224.patch.d5f7b82092e2@nixpkgs.nixlore.dev>
-References: <275224@nixpkgs.nixlore.dev> <275224.patch.d5f7b82092e2@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2023 20:46:32 +0000
+Message-ID: <275224.rc1430629194@nixpkgs.nixlore.dev>
+In-Reply-To: <275224.patch.f6b24b3b68df@nixpkgs.nixlore.dev>
+References: <275224@nixpkgs.nixlore.dev> <275224.patch.f6b24b3b68df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275224#discussion_r1430628847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275224#discussion_r1430629194
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2615,6 +2615,12 @@
->        fingerprint = "F549 3B7F 9372 5578 FDD3  D0B8 A1BC 8428 323E CFE8";
->      }];
->    };
-> +  br337 = {
-> +    name = "Brian Porumb";
+> diff --git a/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix b/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  meta = with lib; {
+> +    description = "JSON schema validator for JSON for Modern C++ ";
+> +    homepage = "https://github.com/pboettch/json-schema-validator";
+> +    license = licenses.mit;
+> +    platforms = platforms.all;
+> +    maintainers = with maintainers; [ br337 ];
 
-Sorry to be picky, but can you please sort attributes alphabetically? Just like most of other entries?
+Same here please, sort the attributes alphabetically.

@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cruft: init at 2.15.0
-Date: Mon, 18 Dec 2023 18:59:07 +0000
-Message-ID: <275243.c1861346749@nixpkgs.nixlore.dev>
-In-Reply-To: <275243@nixpkgs.nixlore.dev>
-References: <275243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer-bin: 2023.1130.1 -> 2023.1218.0, osu-lazer: 2023.1026.0 -> 2023.1218.1
+Date: Mon, 18 Dec 2023 18:59:12 +0000
+Message-ID: <275233.c1861346966@nixpkgs.nixlore.dev>
+In-Reply-To: <275233@nixpkgs.nixlore.dev>
+References: <275233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275243#issuecomment-1861346749
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275233#issuecomment-1861346966
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 275233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3120
+  2 packages built:
+
+- osu-lazer
+- osu-lazer-bin

@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc8107Binary: add missing #! patch
-Date: Mon, 18 Dec 2023 15:11:12 +0000
-Message-ID: <273879.closed.1702912272@nixpkgs.nixlore.dev>
-In-Reply-To: <273879@nixpkgs.nixlore.dev>
-References: <273879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redocly-cli: fix build-docs command
+Date: Mon, 18 Dec 2023 17:28:02 +0000
+Message-ID: <273796.merged.1702920482@nixpkgs.nixlore.dev>
+In-Reply-To: <273796@nixpkgs.nixlore.dev>
+References: <273796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273879
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273796
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 2381cb3edac2b320cf0f9401452425d77c0210c8.

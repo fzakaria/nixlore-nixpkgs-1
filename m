@@ -1,36 +1,55 @@
 From: "Brian Porumb" <brian.porumb@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add br337
-Date: Mon, 18 Dec 2023 17:03:49 +0000
-Message-ID: <275224.patch.d5f7b82092e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nlohmann_json_schema_validator: init at 2.3.0
+Date: Mon, 18 Dec 2023 17:03:50 +0000
+Message-ID: <275224.patch.f6b24b3b68df@nixpkgs.nixlore.dev>
 In-Reply-To: <275224@nixpkgs.nixlore.dev>
 References: <275224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275224/commits/d5f7b82092e276e67ca756a2df9e80fc9cb9ace2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275224/commits/f6b24b3b68df2694baff0680da6b69c1f8443cbc
 X-GitHub-Login: br337
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed attribute order in maintainers list
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../package.nix                               | 30 +++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 43c7e681e6a8..7986e81954ca 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2615,6 +2615,12 @@
-       fingerprint = "F549 3B7F 9372 5578 FDD3  D0B8 A1BC 8428 323E CFE8";
-     }];
-   };
-+  br337 = {
-+    email = "brian.porumb@proton.me";
-+    github = "br337";
-+    githubId = 49288125;
-+    name = "Brian Porumb";
+diff --git a/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix b/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix
+new file mode 100644
+index 000000000000..a6317b1f7b28
+--- /dev/null
++++ b/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix
+@@ -0,0 +1,30 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, nlohmann_json
++, cmake
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "nlohmann_json_schema_validator";
++  version = "2.3.0";
++
++  outputs = [ "out" "dev" ];
++
++  src = fetchFromGitHub {
++    owner = "pboettch";
++    repo = "json-schema-validator";
++    rev = finalAttrs.version;
++    hash = "sha256-Ybr5dNmjBBPTYPvgorJ6t2+zvAjxYQISWXJmgUVHBVE=";
 +  };
-   bradediger = {
-     email = "brad@bradediger.com";
-     github = "bradediger";
++
++  buildInputs = [ nlohmann_json ];
++  nativeBuildInputs = [ cmake ];
++
++  meta = {
++    description = "JSON schema validator for JSON for Modern C++";
++    homepage = "https://github.com/pboettch/json-schema-validator";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ br337 ];
++    platforms = lib.platforms.all;
++  };
++})

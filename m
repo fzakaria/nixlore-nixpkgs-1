@@ -1,45 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.cx-freeze: update postPatch section
-Date: Mon, 18 Dec 2023 17:27:11 +0000
-Message-ID: <275226.patch.1a93383024e7@nixpkgs.nixlore.dev>
-In-Reply-To: <275226@nixpkgs.nixlore.dev>
-References: <275226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-authentication-service: init at 0.7.0
+Date: Mon, 18 Dec 2023 17:27:18 +0000
+Message-ID: <275057.c1861128982@nixpkgs.nixlore.dev>
+In-Reply-To: <275057@nixpkgs.nixlore.dev>
+References: <275057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275226/commits/1a93383024e77ba5da00dcb15a61ddf49cd7577a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275057#issuecomment-1861128982
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cx-freeze/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+> Actually I've packaged this before, see https://github.com/NickCao/flakes/blob/master/pkgs/matrix-authentication-service/default.nix for some ideas to steal from.
 
-diff --git a/pkgs/development/python-modules/cx-freeze/default.nix b/pkgs/development/python-modules/cx-freeze/default.nix
-index 7ebdb249854d..91cae6b49d7f 100644
---- a/pkgs/development/python-modules/cx-freeze/default.nix
-+++ b/pkgs/development/python-modules/cx-freeze/default.nix
-@@ -12,7 +12,7 @@
- buildPythonPackage rec {
-   pname = "cx-freeze";
-   version = "6.15.12";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -35,11 +35,10 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     # timestamp need to come after 1980 for zipfiles and nix store is set to epoch
--    substituteInPlace cx_Freeze/freezer.py --replace "st.st_mtime" "time.time()"
-+    substituteInPlace cx_Freeze/freezer.py \
-+      --replace "st.st_mtime" "time.time()"
- 
-     sed -i /patchelf/d pyproject.toml
--    substituteInPlace pyproject.toml \
--      --replace 'setuptools>=61.2,<67' setuptools
-   '';
- 
-   makeWrapperArgs = [
+Thanks, I liked your version a lot and stole a lot (if not all :smile:).

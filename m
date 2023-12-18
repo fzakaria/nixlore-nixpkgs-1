@@ -1,24 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gen6dns: fix cross compilation
-Date: Mon, 18 Dec 2023 15:13:59 +0000
-Message-ID: <275082.rc1430288757@nixpkgs.nixlore.dev>
-In-Reply-To: <275082.patch.0f0bfa834416@nixpkgs.nixlore.dev>
-References: <275082@nixpkgs.nixlore.dev> <275082.patch.0f0bfa834416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unbreak hopenpgp-tools
+Date: Mon, 18 Dec 2023 15:15:45 +0000
+Message-ID: <275209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275082#discussion_r1430288757
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275209
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/gen6dns/default.nix b/pkgs/tools/networking/gen6dns/default.nix
-> @@ -19,6 +19,10 @@ stdenv.mkDerivation rec {
->      installManPage gen6dns.1
->    '';
->  
-> +  configureFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+Refs https://github.com/drduh/YubiKey-Guide/issues/370
+Refs https://github.com/drduh/YubiKey-Guide/issues/406
 
-```suggestion
-  configureFlags = lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+## Description of changes
+
+unbreak `hopenpgp-tools`
+
+## Things done
+
+
 ```
+$ nix build  .#legacyPackages.x86_64-linux.haskellPackages.hopenpgp-tools
+$
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275209
+base-commit: bd2e933a4ccab8d0a07c3f277096f6b91328fe9e

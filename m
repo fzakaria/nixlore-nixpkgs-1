@@ -1,27 +1,44 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.swoole: 5.0.3 -> 5.1.2
-Date: Mon, 18 Dec 2023 11:38:39 +0000
-Message-ID: <275176.r1786708924@nixpkgs.nixlore.dev>
-In-Reply-To: <275176@nixpkgs.nixlore.dev>
-References: <275176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-firewall-tool: add nftables support
+Date: Mon, 18 Dec 2023 11:43:41 +0000
+Message-ID: <275126.rc1430013672@nixpkgs.nixlore.dev>
+In-Reply-To: <275126.rc1429534803@nixpkgs.nixlore.dev>
+References: <275126@nixpkgs.nixlore.dev> <275126.rc1429534803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275176#pullrequestreview-1786708924
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275126#discussion_r1430013672
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/tests/firewall.nix b/nixos/tests/firewall.nix
+> @@ -3,14 +3,30 @@
+> [...]
+> +              allowedTCPPorts = [ 10003 ];
+> +              allowedTCPPortRanges = [ { from = 10000; to = 10005; } ];
+> +            };
+> +            interfaces.eth3 = {
+> +              allowedUDPPorts = [ 10003 ];
+> +              allowedUDPPortRanges = [ { from = 10000; to = 10005; } ];
+> +            };
+> +          };
 
-Thanks for your first contribution, very very much appreciated!!!
-
-Things left to do in here:
-
-1. rewrite your commit log and make it match the pull request title
-2. remove the `sha256` attribute and replace it with `hash`
-3. make sure this PR only has 1 single commit
-
-To compute the new hash, you can do locally: `nix build .#phpExtensions.swoole.src -L` 
-
-Feel free to ask for help if needed!
+```suggestion
+            # Syntax smoke test, not actually verified otherwise
+            allowedTCPPorts = [ 25 993 8005 ];
+            allowedTCPPortRanges = [
+              { from = 980; to = 1000; }
+              { from = 990; to = 1010; }
+              { from = 8000; to = 8010; }
+            ];
+            interfaces.eth0 = {
+              allowedTCPPorts = [ 10003 ];
+              allowedTCPPortRanges = [ { from = 10000; to = 10005; } ];
+            };
+            interfaces.eth3 = {
+              allowedUDPPorts = [ 10003 ];
+              allowedUDPPortRanges = [ { from = 10000; to = 10005; } ];
+            };
+          };
+```

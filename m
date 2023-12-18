@@ -1,51 +1,44 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.riot:_0.0.2_=E2=86=92_0.0.5?=
-Date: Mon, 18 Dec 2023 07:44:02 +0000
-Message-ID: <275144.patch.0e4a4b715b0d@nixpkgs.nixlore.dev>
-In-Reply-To: <275144@nixpkgs.nixlore.dev>
-References: <275144@nixpkgs.nixlore.dev>
+Subject: bear fails with erro
+Date: Mon, 18 Dec 2023 07:49:24 +0000
+Message-ID: <275145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275144/commits/0e4a4b715b0deb5b50ccc702c16cf1ebc90c2d57
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275145
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/riot/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+### Describe the bug
+bear is unable to produce compile_commands.json, fails with GLIBC error
 
-diff --git a/pkgs/development/ocaml-modules/riot/default.nix b/pkgs/development/ocaml-modules/riot/default.nix
-index e03ac2c209ed..e830e7034e10 100644
---- a/pkgs/development/ocaml-modules/riot/default.nix
-+++ b/pkgs/development/ocaml-modules/riot/default.nix
-@@ -4,24 +4,26 @@
- , fetchurl
- , iomux
- , ptime
-+, telemetry
- , uri
- }:
- 
- buildDunePackage rec {
-   pname = "riot";
--  version = "0.0.2";
-+  version = "0.0.5";
- 
-   minimalOCamlVersion = "5.1";
- 
-   src = fetchurl {
-     url = "https://github.com/leostera/riot/releases/download/${version}/riot-${version}.tbz";
--    hash = "sha256-ck/tr5o0nKF4WNgjPODHg1/tlaKv1JtuYgqYfIIZ78Q=";
-+    hash = "sha256-Abe4LMxlaxK3MVlg2d8X60aCuPGvaOn+4zFx/uH5z4g=";
-   };
- 
-   propagatedBuildInputs = [
-     bigstringaf
-     iomux
-     ptime
-+    telemetry
-     uri
-   ];
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+executing` bear -- make all` inside a nix results in the following error
+`/usr/bin/env: /lib/x86_64-linux-gnu/libc.so.6: version 'GLIBC_2.38' not found (required by /nix/store/dghjv6hfz0s0z4kffa5ahyw2mhp79215-gcc-12.3.0-lib/lib/libstdc++.so.6)`
+
+
+### Notify maintainers
+@babariviere 
+@alyssais 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/zzjrl1zzc0lbwlc8dvs98l5k906cwd7z-nix-info
+copying path '/nix/store/zzjrl1zzc0lbwlc8dvs98l5k906cwd7z-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.133.1-microsoft-standard-WSL2, Debian GNU/Linux, 12 (bookworm), nobuild`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.8.0`
+ - channels(root): `"nixos-23.11-23.11, nixpkgs"`
+ - channels(ah): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/275145

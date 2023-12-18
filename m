@@ -1,26 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.cached-ipaddress: init at 0.3.0, python311Packages.aiodiscover: 1.5.1 -> 1.6.0
-Date: Mon, 18 Dec 2023 20:15:38 +0000
-Message-ID: <275258.c1861528470@nixpkgs.nixlore.dev>
-In-Reply-To: <275258@nixpkgs.nixlore.dev>
-References: <275258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aiovodafone: 0.4.3 -> 0.5.1
+Date: Mon, 18 Dec 2023 20:16:14 +0000
+Message-ID: <275162.r1787636708@nixpkgs.nixlore.dev>
+In-Reply-To: <275162@nixpkgs.nixlore.dev>
+References: <275162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275258#issuecomment-1861528470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275162#pullrequestreview-1787636708
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275258` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
+Change looks good to me.
 
-- python310Packages.aiodiscover
-- python310Packages.aiodiscover.dist
-- python310Packages.cached-ipaddress
-- python310Packages.cached-ipaddress.dist
-- python311Packages.aiodiscover
-- python311Packages.aiodiscover.dist
-- python311Packages.cached-ipaddress
-- python311Packages.cached-ipaddress.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

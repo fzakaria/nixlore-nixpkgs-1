@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pcsc-tools: 1.6.2 -> 1.7.0
-Date: Mon, 18 Dec 2023 01:03:44 +0000
-Message-ID: <272745.merged.1702861424@nixpkgs.nixlore.dev>
-In-Reply-To: <272745@nixpkgs.nixlore.dev>
-References: <272745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cairo-lang: 2.3.0 -> 2.4.0
+Date: Mon, 18 Dec 2023 09:38:55 +0000
+Message-ID: <273023.merged.1702892335@nixpkgs.nixlore.dev>
+In-Reply-To: <273023@nixpkgs.nixlore.dev>
+References: <273023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272745
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273023
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21470204523b352e62458185980bdf9db91c18eb.
+Merged into master as ee2c1fb1bfb6c6da1b3edc3eb94342173a3e2684.

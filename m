@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ipu6-drivers
-Date: Mon, 18 Dec 2023 05:21:26 +0000
-Message-ID: <267416.closed.1702876886@nixpkgs.nixlore.dev>
-In-Reply-To: <267416@nixpkgs.nixlore.dev>
-References: <267416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: add server support
+Date: Mon, 18 Dec 2023 20:07:21 +0000
+Message-ID: <267301.c1861509947@nixpkgs.nixlore.dev>
+In-Reply-To: <267301@nixpkgs.nixlore.dev>
+References: <267301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267416
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267301#issuecomment-1861509947
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/week-in-geospatial-team-11-17-dec-2023/37035/1

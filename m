@@ -1,15 +1,18 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ouch: 0.5.0 -> 0.5.1
-Date: Mon, 18 Dec 2023 16:28:16 +0000
-Message-ID: <274979.merged.1702916896@nixpkgs.nixlore.dev>
-In-Reply-To: <274979@nixpkgs.nixlore.dev>
-References: <274979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: use llvm 17
+Date: Mon, 18 Dec 2023 16:28:31 +0000
+Message-ID: <274863.c1860969695@nixpkgs.nixlore.dev>
+In-Reply-To: <274863@nixpkgs.nixlore.dev>
+References: <274863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274979
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274863#issuecomment-1860969695
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28476abc9e90adc5220420c296adb7fd116ca471.
+Is it okay for you, @yu-re-ka, if we wait with this until `23.05` is EOL, so things don't diverge even further between the currently maintained releases (`23.05`, `23.11`, `unstable`)?
+
+LGTM otherwise and that updated patch makes sense and is needed.
+Thanks :)

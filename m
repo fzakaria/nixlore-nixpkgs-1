@@ -1,17 +1,26 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-firewall-tool: add nftables support
-Date: Mon, 18 Dec 2023 06:03:22 +0000
-Message-ID: <275126.r1785884754@nixpkgs.nixlore.dev>
-In-Reply-To: <275126@nixpkgs.nixlore.dev>
-References: <275126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jc: 1.23.6 -> 1.24.0
+Date: Mon, 18 Dec 2023 06:09:37 +0000
+Message-ID: <275130.r1785911429@nixpkgs.nixlore.dev>
+In-Reply-To: <275130@nixpkgs.nixlore.dev>
+References: <275130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275126#pullrequestreview-1785884754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275130#pullrequestreview-1785911429
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you split cd362006aced83af980799675184b668ac7cdb04 into two; one that refactors and one that does the actual change? It's hard to tell what it does.
+Approved.
 
-The part pertaining the firewall tool looks pretty good to me though. I can't really review the nftables firewall change; if you want this merged quickly, do those in a separate PR.
+Result of `nixpkgs-review pr 275130` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- jc (python311Packages.jc)
+- jc.dist (python311Packages.jc.dist)
+- python310Packages.jc
+- python310Packages.jc.dist
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

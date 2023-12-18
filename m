@@ -1,17 +1,20 @@
-From: "loco-choco" <loco-choco@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing udev rules in Monado Package
-Date: Mon, 18 Dec 2023 02:53:17 +0000
-Message-ID: <275107.c1859468404@nixpkgs.nixlore.dev>
-In-Reply-To: <275107@nixpkgs.nixlore.dev>
-References: <275107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.11] miniflux: 2.0.50 -> 2.0.51, add emilylange as maintainer, remove `buildGoModule` pin, replace `let in` with `rec`
+Date: Mon, 18 Dec 2023 02:58:52 +0000
+Message-ID: <275116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275107#issuecomment-1859468404
-X-GitHub-Login: loco-choco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275116
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying packaging the udev rules similar to how [brscan4] does it in [here](https://github.com/loco-choco/nixpkgs/tree/monado-module).
+Bot-based backport to `release-23.11`, triggered by a label in #275044.
 
-[brscan4]: https://github.com/NixOS/nixpkgs/blob/dc24789027b047acc63aa8ac73db5d8fcc84efad/pkgs/applications/graphics/sane/backends/brscan4/default.nix
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275116
+base-commit: fc4982249c7df566a852048cf9a0d4eb7b258d37

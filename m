@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis: fix sip and pyqt5-sip compatibility
-Date: Mon, 18 Dec 2023 20:07:20 +0000
-Message-ID: <274408.c1861509918@nixpkgs.nixlore.dev>
-In-Reply-To: <274408@nixpkgs.nixlore.dev>
-References: <274408@nixpkgs.nixlore.dev>
+Subject: Re: systemd-in-initrd: systemd-makefs only added if autoFormat = yes
+Date: Mon, 18 Dec 2023 20:14:56 +0000
+Message-ID: <274310.c1861526764@nixpkgs.nixlore.dev>
+In-Reply-To: <274310@nixpkgs.nixlore.dev>
+References: <274310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274408#issuecomment-1861509918
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274310#issuecomment-1861526764
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> @flokli This is intentional: #234877
+> 
+> systemd-growfs is an online operation. We do it during stage 2 when `autoResize` is enabled.
 
-https://discourse.nixos.org/t/week-in-geospatial-team-11-17-dec-2023/37035/1
+Makes sense, and I even reviewed this PR :laughing: sorry.
+
+> oh, but I see, you're saying we should add `makefs` in case users add the fstab option themselves and don't use the `autoFormat` NixOS option. I think that makes sense. The point of the previous comment stands though; growfs is intentionally not in stage 1.
+
+Yes, in case the fstab options contain `x-systemd.makefs` we should also `needMakefs` (or just add it unconditionally)

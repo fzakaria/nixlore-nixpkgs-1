@@ -1,18 +1,27 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "yonghan" <yonghan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] image/repart: build image with buildPackages
-Date: Mon, 18 Dec 2023 23:04:36 +0000
-Message-ID: <275283.c1861830067@nixpkgs.nixlore.dev>
-In-Reply-To: <275283@nixpkgs.nixlore.dev>
-References: <275283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/zerotierone: Update Zerotier's Nix module to include to ability to define local.conf in Nix
+Date: Mon, 18 Dec 2023 23:08:26 +0000
+Message-ID: <275095.rc1430737055@nixpkgs.nixlore.dev>
+In-Reply-To: <275095.rc1430619160@nixpkgs.nixlore.dev>
+References: <275095@nixpkgs.nixlore.dev> <275095.rc1430619160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275283#issuecomment-1861830067
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275095#discussion_r1430737055
+X-GitHub-Login: yonghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I kinda feel like just using pkgs.callPackage instead of pkgs.buildPackages.callPackage here and instead putting stuff into nativeBuildInputs where necessary is better. I think it should work in this situation, at least. That’s just what I’d personally prefer though, not sure what’s best practice here.
+> diff --git a/nixos/modules/services/networking/zerotierone.nix b/nixos/modules/services/networking/zerotierone.nix
+> @@ -29,6 +31,19 @@ in
+> [...]
+> +      Configuration to be written to the zerotier JSON-based local.conf.
+> +      The configuration will be symlinked to /var/lib/zerotier-one/local.conf at build time.
+> +      To understand the configuration format, refer to https://docs.zerotier.com/config/#local-configuration-options.
+> +      '';
+> +    example = {
+> +      settings.allowTcpFallbackRelay = false;
+> +    };
+> +    type = types.attrs;
 
-
-I'm not able to get that to work, `ruff` always ends up rebuilding :thinking:
+Done!

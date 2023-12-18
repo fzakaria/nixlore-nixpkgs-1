@@ -1,209 +1,53 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] image/repart: build image with buildPackages
-Date: Mon, 18 Dec 2023 21:47:52 +0000
-Message-ID: <275283.patch.f58c5e715444@nixpkgs.nixlore.dev>
-In-Reply-To: <275283@nixpkgs.nixlore.dev>
-References: <275283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: 3.27.8 -> 3.28.1
+Date: Mon, 18 Dec 2023 21:52:50 +0000
+Message-ID: <275284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275283/commits/f58c5e7154440b89dc459876dd5472746d29a13a
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275284
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the repart image is built on the build platform, use
-`buildPackages` to construct the image. This allows for systemd-repart
-images for cross-compiled nixos configurations to work properly.
----
- nixos/modules/image/repart-image.nix | 80 ++++++++++++++++++++++++++++
- nixos/modules/image/repart.nix       | 62 ++++-----------------
- 2 files changed, 89 insertions(+), 53 deletions(-)
- create mode 100644 nixos/modules/image/repart-image.nix
+## Description of changes
 
-diff --git a/nixos/modules/image/repart-image.nix b/nixos/modules/image/repart-image.nix
-new file mode 100644
-index 000000000000..b4a1dfe51ff3
---- /dev/null
-+++ b/nixos/modules/image/repart-image.nix
-@@ -0,0 +1,80 @@
-+# This is an expression meant to be called from `./repart.nix`, it is NOT a
-+# NixOS module that can be imported.
-+
-+{ lib
-+, runCommand
-+, python3
-+, black
-+, ruff
-+, mypy
-+, systemd
-+, fakeroot
-+, util-linux
-+, dosfstools
-+, mtools
-+, e2fsprogs
-+, squashfsTools
-+, erofs-utils
-+, btrfs-progs
-+, xfsprogs
-+
-+  # arguments
-+, name
-+, fileSystems
-+, partitions
-+, split
-+, seed
-+, definitionsDirectory
-+}:
-+
-+let
-+  amendRepartDefinitions = runCommand "amend-repart-definitions.py"
-+    {
-+      # TODO: ruff does not splice properly in nativeBuildInputs
-+      depsBuildBuild = [ ruff ];
-+      nativeBuildInputs = [ python3 black mypy ];
-+    } ''
-+    install ${./amend-repart-definitions.py} $out
-+    patchShebangs --build $out
-+
-+    black --check --diff $out
-+    ruff --line-length 88 $out
-+    mypy --strict $out
-+  '';
-+
-+  fileSystemToolMapping = {
-+    "vfat" = [ dosfstools mtools ];
-+    "ext4" = [ e2fsprogs.bin ];
-+    "squashfs" = [ squashfsTools ];
-+    "erofs" = [ erofs-utils ];
-+    "btrfs" = [ btrfs-progs ];
-+    "xfs" = [ xfsprogs ];
-+  };
-+
-+  fileSystemTools = builtins.concatMap (f: fileSystemToolMapping."${f}") fileSystems;
-+in
-+
-+runCommand name
-+{
-+  nativeBuildInputs = [
-+    systemd
-+    fakeroot
-+    util-linux
-+  ] ++ fileSystemTools;
-+} ''
-+  amendedRepartDefinitions=$(${amendRepartDefinitions} ${partitions} ${definitionsDirectory})
-+
-+  mkdir -p $out
-+  cd $out
-+
-+  unshare --map-root-user fakeroot systemd-repart \
-+    --dry-run=no \
-+    --empty=create \
-+    --size=auto \
-+    --seed="${seed}" \
-+    --definitions="$amendedRepartDefinitions" \
-+    --split="${lib.boolToString split}" \
-+    --json=pretty \
-+    image.raw \
-+    | tee repart-output.json
-+''
-diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
-index 41e6110885b8..da4f45d9a639 100644
---- a/nixos/modules/image/repart.nix
-+++ b/nixos/modules/image/repart.nix
-@@ -90,8 +90,10 @@ in
-     };
- 
-     package = lib.mkPackageOption pkgs "systemd-repart" {
--      default = "systemd";
--      example = "pkgs.systemdMinimal.override { withCryptsetup = true; }";
-+      # We use buildPackages so that repart images are built with the build
-+      # platform's systemd, allowing for cross-compiled systems to work.
-+      default = [ "buildPackages" "systemd" ];
-+      example = "pkgs.buildPackages.systemdMinimal.override { withCryptsetup = true; }";
-     };
- 
-     partitions = lib.mkOption {
-@@ -131,22 +133,10 @@ in
- 
-     system.build.image =
-       let
--        fileSystemToolMapping = with pkgs; {
--          "vfat" = [ dosfstools mtools ];
--          "ext4" = [ e2fsprogs.bin ];
--          "squashfs" = [ squashfsTools ];
--          "erofs" = [ erofs-utils ];
--          "btrfs" = [ btrfs-progs ];
--          "xfs" = [ xfsprogs ];
--        };
--
-         fileSystems = lib.filter
-           (f: f != null)
-           (lib.mapAttrsToList (_n: v: v.repartConfig.Format or null) cfg.partitions);
- 
--        fileSystemTools = builtins.concatMap (f: fileSystemToolMapping."${f}") fileSystems;
--
--
-         makeClosure = paths: pkgs.closureInfo { rootPaths = paths; };
- 
-         # Add the closure of the provided Nix store paths to cfg.partitions so
-@@ -157,23 +147,8 @@ in
-             { closure = "${makeClosure partitionConfig.storePaths}/store-paths"; }
-         );
- 
--
-         finalPartitions = lib.mapAttrs addClosure cfg.partitions;
- 
--
--        amendRepartDefinitions = pkgs.runCommand "amend-repart-definitions.py"
--          {
--            nativeBuildInputs = with pkgs; [ black ruff mypy ];
--            buildInputs = [ pkgs.python3 ];
--          } ''
--          install ${./amend-repart-definitions.py} $out
--          patchShebangs --host $out
--
--          black --check --diff $out
--          ruff --line-length 88 $out
--          mypy --strict $out
--        '';
--
-         format = pkgs.formats.ini { };
- 
-         definitionsDirectory = utils.systemdUtils.lib.definitions
-@@ -183,30 +158,11 @@ in
- 
-         partitions = pkgs.writeText "partitions.json" (builtins.toJSON finalPartitions);
-       in
--      pkgs.runCommand cfg.name
--        {
--          nativeBuildInputs = [
--            cfg.package
--            pkgs.fakeroot
--            pkgs.util-linux
--          ] ++ fileSystemTools;
--        } ''
--        amendedRepartDefinitions=$(${amendRepartDefinitions} ${partitions} ${definitionsDirectory})
--
--        mkdir -p $out
--        cd $out
--
--        unshare --map-root-user fakeroot systemd-repart \
--          --dry-run=no \
--          --empty=create \
--          --size=auto \
--          --seed="${cfg.seed}" \
--          --definitions="$amendedRepartDefinitions" \
--          --split="${lib.boolToString cfg.split}" \
--          --json=pretty \
--          image.raw \
--          | tee repart-output.json
--      '';
-+      pkgs.callPackage ./repart-image.nix {
-+        systemd = cfg.package;
-+        inherit (cfg) name split seed;
-+        inherit fileSystems definitionsDirectory partitions;
-+      };
- 
-     meta.maintainers = with lib.maintainers; [ nikstur ];
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Reopened version of #275075
+
+Previous people that participated in previous PR: @AndersonTorres @2xsaiko
+
+Sorry for the noise caused by the previous PR
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275284
+base-commit: b7cf3752c9c532e38cff83647fa188cebab9a6a7

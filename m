@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mympd: init
-Date: Mon, 18 Dec 2023 22:32:20 +0000
-Message-ID: <275281.rc1430713862@nixpkgs.nixlore.dev>
-In-Reply-To: <275281.patch.3c4ddf82842a@nixpkgs.nixlore.dev>
-References: <275281@nixpkgs.nixlore.dev> <275281.patch.3c4ddf82842a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] pithos: 1.6.0 -> 1.6.1
+Date: Mon, 18 Dec 2023 22:32:41 +0000
+Message-ID: <275211.merged.1702938761@nixpkgs.nixlore.dev>
+In-Reply-To: <275211@nixpkgs.nixlore.dev>
+References: <275211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275281#discussion_r1430713862
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275211
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mympd.nix b/nixos/modules/services/audio/mympd.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +        type = with lib.types;
-> +          attrsOf
-> +            (nullOr
-> +              (oneOf [
-> +                str
-> +                bool
-> +                int
-> +              ]));
-
-```suggestion
-        type = with lib.types; attrsOf (nullOr (oneOf [ str bool int ]));
-```
-even if this is slightly less readable, we usually write it into one or a few lines
+Merged into release-23.11 as d998a0542b2bf0d00f5d9a9441e9bf6939af6d19.

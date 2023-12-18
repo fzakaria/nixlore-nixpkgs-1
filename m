@@ -1,15 +1,17 @@
-From: "snpschaaf" <snpschaaf@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mkdocs-markdownextradata-plugin: init at 0.2.4
-Date: Mon, 18 Dec 2023 12:03:57 +0000
-Message-ID: <271193.closed.1702901037@nixpkgs.nixlore.dev>
-In-Reply-To: <271193@nixpkgs.nixlore.dev>
-References: <271193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] livekit: init at 1.5.1
+Date: Mon, 18 Dec 2023 20:34:19 +0000
+Message-ID: <271503.r1787659133@nixpkgs.nixlore.dev>
+In-Reply-To: <271503@nixpkgs.nixlore.dev>
+References: <271503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271193
-X-GitHub-Login: snpschaaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271503#pullrequestreview-1787659133
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: MikaelFangel <MikaelFangel@users.noreply.github.com>

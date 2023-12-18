@@ -1,16 +1,15 @@
-From: "rblrblrblrbl" <rblrblrblrbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python-cryptography fails to cross compile for armv7l
-Date: Mon, 18 Dec 2023 14:47:00 +0000
-Message-ID: <262073.c1860693073@nixpkgs.nixlore.dev>
-In-Reply-To: <262073@nixpkgs.nixlore.dev>
-References: <262073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] setuptools-rust-hook: Use correct python for cross
+Date: Mon, 18 Dec 2023 19:43:45 +0000
+Message-ID: <262123.c1861448984@nixpkgs.nixlore.dev>
+In-Reply-To: <262123@nixpkgs.nixlore.dev>
+References: <262123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262073#issuecomment-1860693073
-X-GitHub-Login: rblrblrblrbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262123#issuecomment-1861448984
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @kjeremy 
-I'm facing the same issue, did you succeed in making it work, with potentially some workarounds ?
+@kjeremy can you do the fix noticed in the comment before this one?

@@ -1,15 +1,27 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openlilypond-font-lilyjazz doesn't install supplementary fonts due to incorrect directory name
-Date: Mon, 18 Dec 2023 18:23:43 +0000
-Message-ID: <274329.c1861261422@nixpkgs.nixlore.dev>
-In-Reply-To: <274329@nixpkgs.nixlore.dev>
-References: <274329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.anova-wifi: init at 0.10.3
+Date: Mon, 18 Dec 2023 18:36:48 +0000
+Message-ID: <274149.rc1430519574@nixpkgs.nixlore.dev>
+In-Reply-To: <274149.rc1426714966@nixpkgs.nixlore.dev>
+References: <274149@nixpkgs.nixlore.dev> <274149.rc1426714966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274329#issuecomment-1861261422
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274149#discussion_r1430519574
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report. Might you be willing and able to open a PR to fix it?
+> diff --git a/pkgs/development/python-modules/anova-wifi/default.nix b/pkgs/development/python-modules/anova-wifi/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  version = "0.10.3";
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.10";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Lash-L";
+> +    repo = lib.replaceStrings ["-"] ["_"] pname;
+
+I was trying to avoid typing it out twice :joy:

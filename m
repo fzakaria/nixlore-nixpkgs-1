@@ -1,27 +1,28 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unityhub, Attempt to free invalid pointer
-Date: Mon, 18 Dec 2023 15:30:33 +0000
-Message-ID: <275213.c1860820339@nixpkgs.nixlore.dev>
-In-Reply-To: <275213@nixpkgs.nixlore.dev>
-References: <275213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.auth0-python: 4.6.1 -> 4.7.0
+Date: Mon, 18 Dec 2023 15:30:38 +0000
+Message-ID: <275178.rc1430310353@nixpkgs.nixlore.dev>
+In-Reply-To: <275178.patch.59302f4a91eb@nixpkgs.nixlore.dev>
+References: <275178@nixpkgs.nixlore.dev> <275178.patch.59302f4a91eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275213#issuecomment-1860820339
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275178#discussion_r1430310353
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another bug, might be the actual issue.
+> diff --git a/pkgs/development/python-modules/auth0-python/default.nix b/pkgs/development/python-modules/auth0-python/default.nix
+> @@ -15,7 +15,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "auth0-python";
+> -  version = "4.6.1";
+> +  version = "4.7.0";
+>    format = "pyproject";
+>  
+>    disabled = pythonOlder "3.7";
 
+```suggestion
+  disabled = pythonOlder "3.8";
 ```
-(Unity:11807): Gtk-CRITICAL **: 16:29:53.599: gtk_container_foreach: assertion 'GTK_IS_CONTAINER (container)' failed
-```
-```
-Unable to load player prefs
-```
-```
-../../third_party/tcmalloc/chromium/src/tcmalloc.cc:289] Attempt to free invalid pointer 0x564dc9d7c5a0 
-```
-
-May be related from my radeon card?

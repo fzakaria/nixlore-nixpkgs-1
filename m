@@ -1,34 +1,22 @@
-From: "uggwar" <uggwar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vulkan-tools-lunarg is missing applications
-Date: Mon, 18 Dec 2023 12:41:11 +0000
-Message-ID: <275187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.polars: 0.19.12 -> 0.20.0
+Date: Mon, 18 Dec 2023 12:41:12 +0000
+Message-ID: <275150.c1860395858@nixpkgs.nixlore.dev>
+In-Reply-To: <275150@nixpkgs.nixlore.dev>
+References: <275150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275187
-X-GitHub-Login: uggwar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275150#issuecomment-1860395858
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 275150` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Add vulkan-tools-lunarg to a devshell and see that the only executable it provides is vkvia. It should also at least build and provice vkconfig
+  4 packages built:
 
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. Add vulkan-tools-lunarg to a devshell
-2. Try to execute vkconfig to debug your vulkan application
-3. See that it is not found in your path
-
-### Expected behavior
-
-I expected vkconfig to be built and included in the vulkan-tools-lunarg derivation
-
-
-### Notify maintainers
-
-@expipiplus1
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/275187
+- python310Packages.polars
+- python310Packages.polars.dist
+- python311Packages.polars
+- python311Packages.polars.dist

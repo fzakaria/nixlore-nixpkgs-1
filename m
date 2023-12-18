@@ -1,15 +1,16 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium/electron: animated PNGs flickering
-Date: Mon, 18 Dec 2023 17:33:12 +0000
-Message-ID: <274350.closed.1702920792@nixpkgs.nixlore.dev>
-In-Reply-To: <274350@nixpkgs.nixlore.dev>
-References: <274350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: never use libpng-apng patch
+Date: Mon, 18 Dec 2023 17:33:45 +0000
+Message-ID: <274386.c1861143981@nixpkgs.nixlore.dev>
+In-Reply-To: <274386@nixpkgs.nixlore.dev>
+References: <274386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274350
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274386#issuecomment-1861143981
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-23.11`:
+- #275231

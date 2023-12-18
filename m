@@ -1,17 +1,27 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunarml: 0.0.20231113 -> 0.1.0
-Date: Mon, 18 Dec 2023 14:51:51 +0000
-Message-ID: <275132.r1787057758@nixpkgs.nixlore.dev>
-In-Reply-To: <275132@nixpkgs.nixlore.dev>
-References: <275132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-authentication-service: init at 0.7.0
+Date: Mon, 18 Dec 2023 14:53:20 +0000
+Message-ID: <275057.rc1430245397@nixpkgs.nixlore.dev>
+In-Reply-To: <275057.patch.05e00f63f7c6@nixpkgs.nixlore.dev>
+References: <275057@nixpkgs.nixlore.dev> <275057.patch.05e00f63f7c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275132#pullrequestreview-1787057758
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275057#discussion_r1430245397
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +    pname = "matrix-authentication-service-policies";
+> +    sourceRoot = "source/policies";
+> +    nativeBuiltInputs = [ gnumake open-policy-agent ];
+> +    preBuild = ''
+> +      # Patch opa binary path
+> +      substituteInPlace Makefile \
+> +        --replace "opa" "${open-policy-agent}/bin/opa";
+> +    '';
 
-Reviewed-by: toastal <toastal@users.noreply.github.com>
+This shall not be needed.

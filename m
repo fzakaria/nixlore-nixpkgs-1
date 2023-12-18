@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 3.1.1 -> 3.1.2
-Date: Mon, 18 Dec 2023 06:30:42 +0000
-Message-ID: <275135.r1785930299@nixpkgs.nixlore.dev>
-In-Reply-To: <275135@nixpkgs.nixlore.dev>
-References: <275135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-desktop-base: 2022.11.15-deepin -> 2023.09.05
+Date: Mon, 18 Dec 2023 06:32:12 +0000
+Message-ID: <275115.r1785931636@nixpkgs.nixlore.dev>
+In-Reply-To: <275115@nixpkgs.nixlore.dev>
+References: <275115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275135#pullrequestreview-1785930299
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275115#pullrequestreview-1785931636
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: ghost <ghost@users.noreply.github.com>

@@ -1,56 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.anthropic: 0.7.4 -> 0.7.8
-Date: Mon, 18 Dec 2023 09:26:24 +0000
-Message-ID: <275163.patch.565076587a53@nixpkgs.nixlore.dev>
-In-Reply-To: <275163@nixpkgs.nixlore.dev>
-References: <275163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] symfony-cli: 5.7.5 -> 5.7.6
+Date: Mon, 18 Dec 2023 09:29:43 +0000
+Message-ID: <275164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275163/commits/565076587a53f4b1ce1a8bc8033bfceae4466146
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275164
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/anthropic/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Diff: https://github.com/symfony-cli/symfony-cli/compare/v5.7.5...v5.7.6
 
-diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
-index 228342f97082..f7a0a8ba6372 100644
---- a/pkgs/development/python-modules/anthropic/default.nix
-+++ b/pkgs/development/python-modules/anthropic/default.nix
-@@ -6,6 +6,7 @@
- , distro
- , dirty-equals
- , httpx
-+, sniffio
- , pydantic
- , pytest-asyncio
- , respx
-@@ -17,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "anthropic";
--  version = "0.7.4";
-+  version = "0.7.8";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -26,7 +27,7 @@ buildPythonPackage rec {
-     owner = "anthropics";
-     repo = "anthropic-sdk-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-iLHzoWgAMDZ0AJGVXw2Xnaby07FbhJqNGfW5bPNgfws=";
-+    hash = "sha256-1mpNwZJbYdKVmUeUM+PBL6vPhwe8tr2SnAP/t/MMKpI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,6 +38,7 @@ buildPythonPackage rec {
-     anyio
-     distro
-     httpx
-+    sniffio
-     pydantic
-     tokenizers
-     typing-extensions
+Changelog: https://github.com/symfony-cli/symfony-cli/releases/tag/v5.7.6
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275164
+base-commit: 17c3ebdba5e71682d381e6385a14546cdb5bf48c

@@ -1,19 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regex2json: init at 0.11.0
-Date: Mon, 18 Dec 2023 23:21:41 +0000
-Message-ID: <275280.c1861845461@nixpkgs.nixlore.dev>
-In-Reply-To: <275280@nixpkgs.nixlore.dev>
-References: <275280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: add final newline to /etc/crypttab
+Date: Mon, 18 Dec 2023 23:21:56 +0000
+Message-ID: <275105.c1861845743@nixpkgs.nixlore.dev>
+In-Reply-To: <275105@nixpkgs.nixlore.dev>
+References: <275105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275280#issuecomment-1861845461
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275105#issuecomment-1861845743
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275280` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@ofborg test systemd-initrd-luks-keyfile
 
-  1 package built:
-
-- regex2json
+Whoops, typed the test wrong

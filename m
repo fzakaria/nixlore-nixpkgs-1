@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thenonameguy" <thenonameguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.eigenpy: 3.1.4 -> 3.2.0
-Date: Mon, 18 Dec 2023 07:52:54 +0000
-Message-ID: <275094.merged.1702885974@nixpkgs.nixlore.dev>
-In-Reply-To: <275094@nixpkgs.nixlore.dev>
-References: <275094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] process-compose: 0.77.4 -> 0.77.6
+Date: Mon, 18 Dec 2023 08:03:42 +0000
+Message-ID: <275096.r1786059689@nixpkgs.nixlore.dev>
+In-Reply-To: <275096@nixpkgs.nixlore.dev>
+References: <275096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275094
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275096#pullrequestreview-1786059689
+X-GitHub-Login: thenonameguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 149eda7392ab883ed066001ace43948cc4c6df19.
+Approved.
+
+Reviewed-by: thenonameguy <thenonameguy@users.noreply.github.com>

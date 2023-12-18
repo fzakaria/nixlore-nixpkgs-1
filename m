@@ -1,20 +1,55 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] playwright-driver: fix browser download on darwin
-Date: Mon, 18 Dec 2023 21:22:03 +0000
-Message-ID: <275279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] playwright-driver: fix browser download on darwin
+Date: Mon, 18 Dec 2023 21:22:04 +0000
+Message-ID: <275279.patch.4708f044b7b8@nixpkgs.nixlore.dev>
+In-Reply-To: <275279@nixpkgs.nixlore.dev>
+References: <275279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275279/commits/4708f044b7b8e85dca952c3e5611585cd2ab62c0
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #274477.
+We are currently using an impure method to build a derivation for
+playwrights browsers on darwin: We just call `playwright install`
+during build-time. But this recently began to fail, with an error that
+the azure certificate would be self-signed, while it was not. This is
+presumably due to https://github.com/NixOS/nixpkgs/pull/257513
+where we started to use the systems CA store for nodejs instead of
+the bundled one, so we add cacert to fix it.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+Maybe the whole impure method of downloading browsers on darwin
+should be reconsidered in favor of following the same approach as
+on Linux, but that would probably have the drawback that we'd loose
+safari as one of the browsers.
 
+(cherry picked from commit bb74ebb72bb621a03313107f1d32401493b3c438)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/275279
-base-commit: 29a42cb0c4827b62e5de7ff587985f05d8858436
+ pkgs/development/web/playwright/driver.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
+index 9dc0401a2e2d..643de5101560 100644
+--- a/pkgs/development/web/playwright/driver.nix
++++ b/pkgs/development/web/playwright/driver.nix
+@@ -11,6 +11,7 @@
+ , makeWrapper
+ , runCommand
+ , unzip
++, cacert
+ }:
+ let
+   inherit (stdenv.hostPlatform) system;
+@@ -86,6 +87,10 @@ let
+ 
+     dontUnpack = true;
+ 
++    nativeBuildInputs = [
++      cacert
++    ];
++
+     installPhase = ''
+       runHook preInstall
+ 

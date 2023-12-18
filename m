@@ -1,51 +1,15 @@
-From: =?utf-8?q?Laure=CE=B7t?= <laurent@fainsin.bzh>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] okolors: init at 0.5.1
-Date: Mon, 18 Dec 2023 16:32:57 +0000
-Message-ID: <275222.patch.363cea29239e@nixpkgs.nixlore.dev>
-In-Reply-To: <275222@nixpkgs.nixlore.dev>
-References: <275222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.argilla: 1.19.0 -> 1.20.0
+Date: Mon, 18 Dec 2023 16:40:46 +0000
+Message-ID: <275171.merged.1702917646@nixpkgs.nixlore.dev>
+In-Reply-To: <275171@nixpkgs.nixlore.dev>
+References: <275171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275222/commits/363cea29239ee412b17fd79ffa759e40d75f7ab5
-X-GitHub-Login: Laurent2916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275171
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ok/okolors/package.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/ok/okolors/package.nix
-
-diff --git a/pkgs/by-name/ok/okolors/package.nix b/pkgs/by-name/ok/okolors/package.nix
-new file mode 100644
-index 000000000000..b6fd0750f7f2
---- /dev/null
-+++ b/pkgs/by-name/ok/okolors/package.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "okolors";
-+  version = "0.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "Ivordir";
-+    repo = "Okolors";
-+    rev = "v${version}";
-+    sha256 = "sha256-Cwe6kyhsCU3wbuD0PTnj1JQOnMjH+sLmG5AiJImRGSU=";
-+  };
-+
-+  cargoSha256 = "sha256-RVUrgz/YddT41N1omoPCW3Cjz7IWjc8sB7OwkCUDjM8=";
-+
-+  meta = with lib; {
-+    description = "Generate a color palette from an image using k-means clustering in the Oklab color space";
-+    homepage = "https://github.com/Ivordir/Okolors";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ laurent-f1z1 ];
-+    mainProgram = "okolors";
-+  };
-+}
+Merged into master as 68c4188ea4efa98a84c2c9a9cdac2407b5f0490c.

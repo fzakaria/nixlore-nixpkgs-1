@@ -1,15 +1,19 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "atalii" <atalii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 119.0.2151.72 -> 120.0.2210.77
-Date: Mon, 18 Dec 2023 03:10:37 +0000
-Message-ID: <274828.closed.1702869037@nixpkgs.nixlore.dev>
-In-Reply-To: <274828@nixpkgs.nixlore.dev>
-References: <274828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qrtool: 0.8.5 -> 0.10.0
+Date: Mon, 18 Dec 2023 04:55:20 +0000
+Message-ID: <274806.r1785856399@nixpkgs.nixlore.dev>
+In-Reply-To: <274806@nixpkgs.nixlore.dev>
+References: <274806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274828
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274806#pullrequestreview-1785856399
+X-GitHub-Login: atalii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+This all looks and works good; thanks for your patience :)
+
+Reviewed-by: atalii <atalii@users.noreply.github.com>

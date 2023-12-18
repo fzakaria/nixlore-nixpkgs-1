@@ -1,39 +1,17 @@
-From: "Nathan Henrie" <nate@n8henrie.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] espanso: fix sandbox issue with /bin/echo
-Date: Mon, 18 Dec 2023 17:43:02 +0000
-Message-ID: <275232.patch.552ffb31c20d@nixpkgs.nixlore.dev>
-In-Reply-To: <275232@nixpkgs.nixlore.dev>
-References: <275232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-authentication-service: init at 0.7.0
+Date: Mon, 18 Dec 2023 17:43:16 +0000
+Message-ID: <275057.c1861165894@nixpkgs.nixlore.dev>
+In-Reply-To: <275057@nixpkgs.nixlore.dev>
+References: <275057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275232/commits/552ffb31c20dd7d047c639cd82f10a37cb6ca206
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275057#issuecomment-1861165894
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/espanso/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> Do you mean a simple version test? In case you think of something more complex, can you point me to an example?
 
-diff --git a/pkgs/applications/office/espanso/default.nix b/pkgs/applications/office/espanso/default.nix
-index 037cf509a1f7..d4d0290277e1 100644
---- a/pkgs/applications/office/espanso/default.nix
-+++ b/pkgs/applications/office/espanso/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, coreutils
- , fetchFromGitHub
- , rustPlatform
- , pkg-config
-@@ -106,7 +107,9 @@ rustPlatform.buildRustPackage rec {
-   ];
- 
-   postPatch = lib.optionalString stdenv.isDarwin ''
--    substituteInPlace scripts/create_bundle.sh --replace target/mac/ $out/Applications/
-+    substituteInPlace scripts/create_bundle.sh \
-+      --replace target/mac/ $out/Applications/ \
-+      --replace /bin/echo ${coreutils}/bin/echo
-     patchShebangs scripts/create_bundle.sh
-     substituteInPlace espanso/src/res/macos/Info.plist \
-       --replace "<string>espanso</string>" "<string>${placeholder "out"}/Applications/Espanso.app/Contents/MacOS/espanso</string>"
+Something like `nixos/tests/matrix/synapse.nix`, but with MAS instead of builtin authentication.

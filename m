@@ -1,17 +1,17 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.11.0 -> 1.11.1
-Date: Mon, 18 Dec 2023 11:30:48 +0000
-Message-ID: <275173.r1786683130@nixpkgs.nixlore.dev>
-In-Reply-To: <275173@nixpkgs.nixlore.dev>
-References: <275173@nixpkgs.nixlore.dev>
+Subject: Re: `isabelle vscode` fails to open
+Date: Mon, 18 Dec 2023 11:31:23 +0000
+Message-ID: <275159.c1860224535@nixpkgs.nixlore.dev>
+In-Reply-To: <275159@nixpkgs.nixlore.dev>
+References: <275159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275173#pullrequestreview-1786683130
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275159#issuecomment-1860224535
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yes this is a known issue, I don't use vscode and I did not have time to try to get that working. I would assume you would at least have to replace the bundled version of electron with the one from nixos, but possibly it requires rebuilding the custom vscode based off the nixos.
 
-Reviewed-by: stephank <stephank@users.noreply.github.com>
+I won't have time to look into that any time soon

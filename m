@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jleightcap" <jleightcap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mympd: init
-Date: Mon, 18 Dec 2023 22:34:48 +0000
-Message-ID: <275281.r1787814673@nixpkgs.nixlore.dev>
-In-Reply-To: <275281@nixpkgs.nixlore.dev>
-References: <275281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.crc: 5.0.0 -> 6.0.0
+Date: Mon, 18 Dec 2023 22:36:16 +0000
+Message-ID: <275216.r1787818334@nixpkgs.nixlore.dev>
+In-Reply-To: <275216@nixpkgs.nixlore.dev>
+References: <275216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275281#pullrequestreview-1787814673
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275216#pullrequestreview-1787818334
+X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise LGTM
+Approved.
+
+Reviewed-by: jleightcap <jleightcap@users.noreply.github.com>

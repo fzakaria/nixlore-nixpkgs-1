@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dissect-esedb: 3.9 -> 3.10
-Date: Mon, 18 Dec 2023 19:57:22 +0000
-Message-ID: <275262.patch.e2a49d958215@nixpkgs.nixlore.dev>
-In-Reply-To: <275262@nixpkgs.nixlore.dev>
-References: <275262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyasuswrt: 0.1.20 -> 0.1.21
+Date: Mon, 18 Dec 2023 19:59:23 +0000
+Message-ID: <275253.c1861485985@nixpkgs.nixlore.dev>
+In-Reply-To: <275253@nixpkgs.nixlore.dev>
+References: <275253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275262/commits/e2a49d958215321048bd0dac8efbae07417cb626
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275253#issuecomment-1861485985
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dissect-esedb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 275253` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/dissect-esedb/default.nix b/pkgs/development/python-modules/dissect-esedb/default.nix
-index 8c9767f6c066..76e9eae46fa4 100644
---- a/pkgs/development/python-modules/dissect-esedb/default.nix
-+++ b/pkgs/development/python-modules/dissect-esedb/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "dissect-esedb";
--  version = "3.9";
-+  version = "3.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "fox-it";
-     repo = "dissect.esedb";
-     rev = "refs/tags/${version}";
--    hash = "sha256-MdEKAArdbOG/FnTSksuJCt8o8161NY3vL0KGnUHJEdQ=";
-+    hash = "sha256-RlXnUD+KiBmntM/f7jEzdZ0Tdb8vPGvW0e3XoANaPnk=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+  4 packages built:
+
+- python310Packages.pyasuswrt
+- python310Packages.pyasuswrt.dist
+- python311Packages.pyasuswrt
+- python311Packages.pyasuswrt.dist

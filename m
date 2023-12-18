@@ -1,43 +1,29 @@
-From: "linsui" <linsui@inbox.lv>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] temurin-bin: set sourceProvenance
-Date: Mon, 18 Dec 2023 14:25:48 +0000
-Message-ID: <275205.patch.9823f4230871@nixpkgs.nixlore.dev>
-In-Reply-To: <275205@nixpkgs.nixlore.dev>
-References: <275205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syn2mas: init at 0.7.0
+Date: Mon, 18 Dec 2023 14:50:22 +0000
+Message-ID: <275058.rc1430241564@nixpkgs.nixlore.dev>
+In-Reply-To: <275058.patch.51f5b7df9723@nixpkgs.nixlore.dev>
+References: <275058@nixpkgs.nixlore.dev> <275058.patch.51f5b7df9723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275205/commits/9823f42308711b53cbd1bc26fb6ebb0e19ce1ccb
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275058#discussion_r1430241564
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix | 1 +
- pkgs/development/compilers/temurin-bin/jdk-linux-base.nix  | 1 +
- 2 files changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/sy/syn2mas/package.nix b/pkgs/by-name/sy/syn2mas/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  sourceRoot = "source/tools/syn2mas";
+> +
+> +  npmDepsHash = "sha256-CdEjfT4rXINv0Fzy56T//XftuAzrn03lQd76/PC2QR8=";
+> +
+> +  dontBuild = true;
+> +
+> +  meta = with lib; {
+> +    description = "Tool to help with the migration of a Matrix Synapse installation to the Matrix Authentication Service.";
 
-diff --git a/pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix b/pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix
-index eff9eda73ed3..14871813273d 100644
---- a/pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix
-+++ b/pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix
-@@ -64,6 +64,7 @@ let
- 
-     meta = with lib; {
-       license = licenses.gpl2Classpath;
-+      sourceProvenance = with sourceTypes; [ binaryNativeCode binaryBytecode ];
-       description = "${brand-name}, prebuilt OpenJDK binary";
-       platforms = builtins.map (arch: arch + "-darwin") providedCpuTypes;  # some inherit jre.meta.platforms
-       maintainers = with maintainers; [ taku0 ];
-diff --git a/pkgs/development/compilers/temurin-bin/jdk-linux-base.nix b/pkgs/development/compilers/temurin-bin/jdk-linux-base.nix
-index b8726749bef8..ba56518e15a6 100644
---- a/pkgs/development/compilers/temurin-bin/jdk-linux-base.nix
-+++ b/pkgs/development/compilers/temurin-bin/jdk-linux-base.nix
-@@ -121,6 +121,7 @@ let
- 
-     meta = with lib; {
-       license = licenses.gpl2Classpath;
-+      sourceProvenance = with sourceTypes; [ binaryNativeCode binaryBytecode ];
-       description = "${brand-name}, prebuilt OpenJDK binary";
-       platforms = builtins.map (arch: arch + "-linux") providedCpuTypes;  # some inherit jre.meta.platforms
-       maintainers = with maintainers; [ taku0 ];
+```suggestion
+    description = "Tool to help with the migration of a Matrix Synapse installation to the Matrix Authentication Service";
+```

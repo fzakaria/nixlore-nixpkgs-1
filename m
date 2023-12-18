@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "phillipzink" <phillipzink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.29.7 -> 1.33.9
-Date: Mon, 18 Dec 2023 16:46:12 +0000
-Message-ID: <272743.closed.1702917972@nixpkgs.nixlore.dev>
-In-Reply-To: <272743@nixpkgs.nixlore.dev>
-References: <272743@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llama-cpp
+Date: Mon, 18 Dec 2023 17:20:00 +0000
+Message-ID: <272569.c1861111129@nixpkgs.nixlore.dev>
+In-Reply-To: <272569@nixpkgs.nixlore.dev>
+References: <272569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272743
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272569#issuecomment-1861111129
+X-GitHub-Login: phillipzink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Or alternatively to patching nixpkgs itself, which is annoying, here as a dependency of ollama:
+> 
+> ```nix
+> with pkgs; (ollama.override { llama-cpp = (llama-cpp.override { stdenv = gcc11Stdenv; }); }
+> ```
+
+Where should this line be added? Somewhere in configuration.nix?

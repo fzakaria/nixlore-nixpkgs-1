@@ -1,29 +1,18 @@
 From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Steam fails to launch
-Date: Mon, 18 Dec 2023 15:38:58 +0000
-Message-ID: <266260.c1860841406@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2023 16:25:22 +0000
+Message-ID: <266260.c1860962135@nixpkgs.nixlore.dev>
 In-Reply-To: <266260@nixpkgs.nixlore.dev>
 References: <266260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266260#issuecomment-1860841406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266260#issuecomment-1860962135
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Steam suddenly broke for me too... it had no problem 2 days ago.
-I tried `rm -rf ~/.steam ~/.steampath ~/.steampid ~/.local/share/Steam`, but no luck.
-https://fars.ee/ExAg
-```
-~ > nixos-version --json
-{"nixosVersion":"24.05.20231211.a9bf124","nixpkgsRevision":"a9bf124c46ef298113270b1f84a164865987a91c"}
+Seems like I am facing a different issue here :/
 
-~ > nix run nixpkgs#nix-info -- -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.4-zen1, NixOS, 24.05 (Uakari), 24.05.20231211.a9bf124`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `not found`
-```
+After a bisect I found that it is caused by I accidentally removed `hardware.opengl.driSupport32Bit = true;`
+This is [done automatically](https://github.com/NixOS/nixpkgs/blob/f61b7ce80fcc95be72c5c4fea19fba928072af8b/nixos/modules/programs/steam.nix#L115) in nixpkgs's `program.steam.enable = true;`, but since I installed Steam through home-manager...

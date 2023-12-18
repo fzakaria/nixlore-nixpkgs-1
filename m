@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ssh3: init at 0.1.7, nixos/ssh3: init
-Date: Mon, 18 Dec 2023 11:29:03 +0000
-Message-ID: <274704.rc1429969862@nixpkgs.nixlore.dev>
-In-Reply-To: <274704.rc1429013653@nixpkgs.nixlore.dev>
-References: <274704@nixpkgs.nixlore.dev> <274704.rc1429013653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oelint-adv: 3.26.4 -> 3.26.5
+Date: Mon, 18 Dec 2023 11:31:15 +0000
+Message-ID: <274946.r1786684665@nixpkgs.nixlore.dev>
+In-Reply-To: <274946@nixpkgs.nixlore.dev>
+References: <274946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274704#discussion_r1429969862
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274946#pullrequestreview-1786684665
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/ssh3/package.nix b/pkgs/by-name/ss/ssh3/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  vendorHash = "sha256-ZtKxAKNyMnZ8v96GUUm4EukdIJD+ITDW9kHOez7nYmg=";
-> +
-> +  ldflags = [ "-s" "-w" ];
-> +
-> +  postInstall = ''
-> +    mv $out/bin/client $out/bin/ssh3
-> +    mv $out/bin/server $out/bin/ssh3-server
+Approved.
 
-I think this issue is linked: https://github.com/francoismichel/ssh3/pull/56
+Reviewed-by: otavio <otavio@users.noreply.github.com>

@@ -1,15 +1,20 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatk: 4.4.0.0 -> 4.5.0.0
-Date: Mon, 18 Dec 2023 17:46:35 +0000
-Message-ID: <274363.merged.1702921595@nixpkgs.nixlore.dev>
-In-Reply-To: <274363@nixpkgs.nixlore.dev>
-References: <274363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: fix sip and pyqt5-sip compatibility
+Date: Mon, 18 Dec 2023 18:13:33 +0000
+Message-ID: <274408.c1861237039@nixpkgs.nixlore.dev>
+In-Reply-To: <274408@nixpkgs.nixlore.dev>
+References: <274408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274363
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274408#issuecomment-1861237039
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17e365438ec8a35fe9e14ff5a33520fc7553d35c.
+Result of `nixpkgs-review pr 274408` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- qgis
+- qgis-ltr

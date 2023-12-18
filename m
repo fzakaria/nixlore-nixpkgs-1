@@ -1,438 +1,103 @@
-From: "Robert Rose" <robert.rose@mailbox.org>
+From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/k3s: extend k3s module
-Date: Mon, 18 Dec 2023 11:25:38 +0000
-Message-ID: <275180.patch.a64423c7453d@nixpkgs.nixlore.dev>
-In-Reply-To: <275180@nixpkgs.nixlore.dev>
-References: <275180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build(deps): bump korthout/backport-action from 2.1.1 to 2.3.0
+Date: Mon, 18 Dec 2023 11:28:57 +0000
+Message-ID: <275181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275180/commits/a64423c7453de407944b3ff0cb2d5d78b2c001bf
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275181
+X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This contribution extends the k3s module to
-enable the usage of Helm charts and container
-images in air-gapped environments. Additionally,
-the manifests option allows to specify arbitrary
-manifests that are deployed by k3s automatically.
-It is now possible to deploy Kubernetes workloads
-using the k3s module.
----
- .../modules/services/cluster/k3s/default.nix  | 241 ++++++++++++++++++
- nixos/tests/k3s/auto-deploy.nix               | 122 +++++++++
- nixos/tests/k3s/default.nix                   |   2 +
- 3 files changed, 365 insertions(+)
- create mode 100644 nixos/tests/k3s/auto-deploy.nix
+Bumps [korthout/backport-action](https://github.com/korthout/backport-action) from 2.1.1 to 2.3.0.
 
-diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
-index 4d18d378d794..32d8f3dfecd5 100644
---- a/nixos/modules/services/cluster/k3s/default.nix
-+++ b/nixos/modules/services/cluster/k3s/default.nix
-@@ -17,6 +17,109 @@ let
-       ]
-       ++ config
-     ) instruction;
-+
-+  manifestDir = "/var/lib/rancher/k3s/server/manifests";
-+  chartDir = "/var/lib/rancher/k3s/server/static/charts";
-+  imageDir = "/var/lib/rancher/k3s/agent/images";
-+
-+  manifestModule =
-+    let
-+      mkTarget =
-+        name: if (lib.hasSuffix ".yaml" name || lib.hasSuffix ".yml" name) then name else name + ".yaml";
-+    in
-+    lib.types.submodule (
-+      {
-+        name,
-+        config,
-+        options,
-+        ...
-+      }:
-+      {
-+        options = {
-+          enable = lib.mkOption {
-+            type = lib.types.bool;
-+            default = true;
-+            description = "Whether this manifest file should be generated.";
-+          };
-+
-+          target = lib.mkOption {
-+            type = lib.types.nonEmptyStr;
-+            example = lib.literalExpression "manifest.yaml";
-+            description = ''
-+              Name of the symlink (relative to {file}`${manifestDir}`).
-+              Defaults to the attribute name.
-+            '';
-+          };
-+
-+          content = lib.mkOption {
-+            type = with lib.types; nullOr (either attrs (listOf attrs));
-+            default = null;
-+            description = ''
-+              Content of the manifest file. A single attribute set will
-+              generate a single document YAML file. A list of attribute sets
-+              will generate multiple documents separated by `---` in a single
-+              YAML file.
-+            '';
-+          };
-+
-+          source = lib.mkOption {
-+            type = lib.types.path;
-+            example = lib.literalExpression "./manifests/app.yaml";
-+            description = ''
-+              Path of the source `.yaml` file.
-+            '';
-+          };
-+        };
-+
-+        config = {
-+          target = lib.mkDefault (mkTarget name);
-+          source = lib.mkIf (config.content != null) (
-+            let
-+              name' = "k3s-manifest-" + builtins.baseNameOf name;
-+              docName = "k3s-manifest-doc-" + builtins.baseNameOf name;
-+              yamlDocSeparator = builtins.toFile "yaml-doc-separator" "\n---\n";
-+              mkYaml = name: x: (pkgs.formats.yaml { }).generate name x;
-+              mkSource =
-+                value:
-+                if builtins.isList value then
-+                  pkgs.concatText name' (
-+                    lib.concatMap (x: [
-+                      yamlDocSeparator
-+                      (mkYaml docName x)
-+                    ]) value
-+                  )
-+                else
-+                  mkYaml name' value;
-+            in
-+            lib.mkDerivedConfig options.content mkSource
-+          );
-+        };
-+      }
-+    );
-+
-+  enabledManifests = with builtins; filter (m: m.enable) (attrValues cfg.manifests);
-+  linkManifestEntry = m: "${pkgs.coreutils-full}/bin/ln -sfn ${m.source} ${manifestDir}/${m.target}";
-+  linkImageEntry = image: "${pkgs.coreutils-full}/bin/ln -sfn ${image} ${imageDir}/${image.name}";
-+  linkChartEntry =
-+    let
-+      mkTarget = name: if (lib.hasSuffix ".tgz" name) then name else name + ".tgz";
-+    in
-+    name: value:
-+    "${pkgs.coreutils-full}/bin/ln -sfn ${value} ${chartDir}/${mkTarget (builtins.baseNameOf name)}";
-+
-+  activateK3sContent = pkgs.writeShellScript "activate-k3s-content" ''
-+    ${lib.optionalString (
-+      builtins.length enabledManifests > 0
-+    ) "${pkgs.coreutils-full}/bin/mkdir -p ${manifestDir}"}
-+    ${lib.optionalString (cfg.charts != { }) "${pkgs.coreutils-full}/bin/mkdir -p ${chartDir}"}
-+    ${lib.optionalString (
-+      builtins.length cfg.images > 0
-+    ) "${pkgs.coreutils-full}/bin/mkdir -p ${imageDir}"}
-+
-+    ${builtins.concatStringsSep "\n" (map linkManifestEntry enabledManifests)}
-+    ${builtins.concatStringsSep "\n" (lib.mapAttrsToList linkChartEntry cfg.charts)}
-+    ${builtins.concatStringsSep "\n" (map linkImageEntry cfg.images)}
-+  '';
- in
- {
-   imports = [ (removeOption [ "docker" ] "k3s docker option is no longer supported.") ];
-@@ -127,11 +230,148 @@ in
-       default = null;
-       description = "File path containing the k3s YAML config. This is useful when the config is generated (for example on boot).";
-     };
-+
-+    manifests = mkOption {
-+      type = types.attrsOf manifestModule;
-+      default = { };
-+      example = lib.literalExpression ''
-+        deployment.source = ../manifests/deployment.yaml;
-+        my-service = {
-+          enable = false;
-+          target = "app-service.yaml";
-+          content = {
-+            apiVersion = "v1";
-+            kind = "Service";
-+            metadata = {
-+              name = "app-service";
-+            };
-+            spec = {
-+              selector = {
-+                "app.kubernetes.io/name" = "MyApp";
-+              };
-+              ports = [
-+                {
-+                  name = "name-of-service-port";
-+                  protocol = "TCP";
-+                  port = 80;
-+                  targetPort = "http-web-svc";
-+                }
-+              ];
-+            };
-+          }
-+        };
-+
-+        nginx.content = [
-+          {
-+            apiVersion = "v1";
-+            kind = "Pod";
-+            metadata = {
-+              name = "nginx";
-+              labels = {
-+                "app.kubernetes.io/name" = "MyApp";
-+              };
-+            };
-+            spec = {
-+              containers = [
-+                {
-+                  name = "nginx";
-+                  image = "nginx:1.14.2";
-+                  ports = [
-+                    {
-+                      containerPort = 80;
-+                      name = "http-web-svc";
-+                    }
-+                  ];
-+                }
-+              ];
-+            };
-+          }
-+          {
-+            apiVersion = "v1";
-+            kind = "Service";
-+            metadata = {
-+              name = "nginx-service";
-+            };
-+            spec = {
-+              selector = {
-+                "app.kubernetes.io/name" = "MyApp";
-+              };
-+              ports = [
-+                {
-+                  name = "name-of-service-port";
-+                  protocol = "TCP";
-+                  port = 80;
-+                  targetPort = "http-web-svc";
-+                }
-+              ];
-+            };
-+          }
-+        ];
-+      '';
-+      description = ''
-+        Auto-deploying manifests that are linked to {file}`${manifestDir}` before k3s starts.
-+        Note that deleting manifest files will not remove or otherwise modify the resources
-+        it created. Please use the the `--disable` flag or `.skip` files to delete/disable AddOns,
-+        as mentioned in the [docs](https://docs.k3s.io/installation/packaged-components#disabling-manifests).
-+        This option only makes sense on server nodes (`role = server`).
-+        Read the [auto-deploying manifests docs](https://docs.k3s.io/installation/packaged-components#auto-deploying-manifests-addons)
-+        for further information.
-+      '';
-+    };
-+
-+    charts = mkOption {
-+      type = with types; attrsOf (either path package);
-+      default = { };
-+      example = lib.literalExpression ''
-+        nginx = ../charts/my-nginx-chart.tgz;
-+        redis = ../charts/my-redis-chart.tgz;
-+      '';
-+      description = ''
-+        Packaged Helm charts that are linked to {file}`${chartDir}` before k3s starts.
-+        The attribute name will be used as the link target (relative to {file}`${chartDir}`).
-+        The specified charts will only be placed on the file system and made available to the
-+        Kubernetes APIServer from within the cluster, you may use the
-+        [k3s Helm controller](https://docs.k3s.io/helm#using-the-helm-controller)
-+        to deploy the charts. This option only makes sense on server nodes
-+        (`role = server`).
-+      '';
-+    };
-+
-+    images = mkOption {
-+      type = with types; listOf package;
-+      default = [ ];
-+      example = lib.literalExpression ''
-+        [
-+          (pkgs.dockerTools.pullImage {
-+            imageName = "docker.io/bitnami/keycloak";
-+            imageDigest = "sha256:714dfadc66a8e3adea6609bda350345bd3711657b7ef3cf2e8015b526bac2d6b";
-+            sha256 = "0imblp0kw9vkcr7sp962jmj20fpmb3hvd3hmf4cs4x04klnq3k90";
-+            finalImageTag = "21.1.2-debian-11-r0";
-+          })
-+        ]
-+      '';
-+      description = ''
-+        List of derivations that provide container images.
-+        All images are linked to {file}`${imageDir}` before k3s starts and consequently imported
-+        by the k3s agent. This option only makes sense on nodes with an enabled agent.
-+      '';
-+    };
-   };
- 
-   # implementation
- 
-   config = mkIf cfg.enable {
-+    warnings =
-+      (lib.optional (cfg.role != "server" && cfg.manifests != { })
-+        "k3s: Auto deploying manifests are only installed on server nodes (role == server), they will be ignored by this node."
-+      )
-+      ++ (lib.optional (cfg.role != "server" && cfg.charts != { })
-+        "k3s: Helm charts are only made available to the cluster on server nodes (role == server), they will be ignored by this node."
-+      )
-+      ++ (lib.optional (cfg.disableAgent && cfg.images != [ ])
-+        "k3s: Images are only imported on nodes with an enabled agent, they will be ignored by this node"
-+      );
-+
-     assertions = [
-       {
-         assertion = cfg.role == "agent" -> (cfg.configPath != null || cfg.serverAddr != "");
-@@ -178,6 +418,7 @@ in
-         LimitCORE = "infinity";
-         TasksMax = "infinity";
-         EnvironmentFile = cfg.environmentFile;
-+        ExecStartPre = activateK3sContent;
-         ExecStart = concatStringsSep " \\\n " (
-           [ "${cfg.package}/bin/k3s ${cfg.role}" ]
-           ++ (optional cfg.clusterInit "--cluster-init")
-diff --git a/nixos/tests/k3s/auto-deploy.nix b/nixos/tests/k3s/auto-deploy.nix
-new file mode 100644
-index 000000000000..c2fae36c60be
---- /dev/null
-+++ b/nixos/tests/k3s/auto-deploy.nix
-@@ -0,0 +1,122 @@
-+import ../make-test-python.nix (
-+  {
-+    pkgs,
-+    lib,
-+    k3s,
-+    ...
-+  }:
-+  let
-+    pauseImageEnv = pkgs.buildEnv {
-+      name = "k3s-pause-image-env";
-+      paths = with pkgs; [
-+        tini
-+        (hiPrio coreutils)
-+        busybox
-+      ];
-+    };
-+    pauseImage = pkgs.dockerTools.buildImage {
-+      name = "test.local/pause";
-+      tag = "local";
-+      copyToRoot = pauseImageEnv;
-+      config.Entrypoint = [
-+        "/bin/tini"
-+        "--"
-+        "/bin/sleep"
-+        "inf"
-+      ];
-+    };
-+    helloImage = pkgs.dockerTools.buildImage {
-+      name = "test.local/hello";
-+      tag = "local";
-+      copyToRoot = pkgs.hello;
-+      config.Entrypoint = [ "${pkgs.hello}/bin/hello" ];
-+    };
-+  in
-+  {
-+    name = "${k3s.name}-auto-deploy";
-+
-+    nodes.machine =
-+      { pkgs, ... }:
-+      {
-+        environment.systemPackages = [ k3s ];
-+
-+        # k3s uses enough resources the default vm fails.
-+        virtualisation.memorySize = 1536;
-+        virtualisation.diskSize = 4096;
-+
-+        services.k3s.enable = true;
-+        services.k3s.role = "server";
-+        services.k3s.package = k3s;
-+        # Slightly reduce resource usage
-+        services.k3s.extraFlags = builtins.toString [
-+          "--disable coredns"
-+          "--disable local-storage"
-+          "--disable metrics-server"
-+          "--disable servicelb"
-+          "--disable traefik"
-+          "--pause-image test.local/pause:local"
-+        ];
-+        services.k3s.images = [
-+          pauseImage
-+          helloImage
-+        ];
-+        services.k3s.manifests = {
-+          absent = {
-+            enable = false;
-+            content = {
-+              apiVersion = "v1";
-+              kind = "Namespace";
-+              metadata.name = "absent";
-+            };
-+          };
-+
-+          present = {
-+            target = "foo-namespace.yaml";
-+            content = {
-+              apiVersion = "v1";
-+              kind = "Namespace";
-+              metadata.name = "foo";
-+            };
-+          };
-+
-+          hello.content = {
-+            apiVersion = "batch/v1";
-+            kind = "Job";
-+            metadata.name = "hello";
-+            spec = {
-+              template.spec = {
-+                containers = [
-+                  {
-+                    name = "hello";
-+                    image = "test.local/hello:local";
-+                  }
-+                ];
-+                restartPolicy = "OnFailure";
-+              };
-+            };
-+          };
-+        };
-+      };
-+
-+    testScript = ''
-+      start_all()
-+
-+      machine.wait_for_unit("k3s")
-+      # check existence of the manifest files
-+      machine.fail("ls /var/lib/rancher/k3s/server/manifests/absent.yaml")
-+      machine.succeed("ls /var/lib/rancher/k3s/server/manifests/foo-namespace.yaml")
-+      machine.succeed("ls /var/lib/rancher/k3s/server/manifests/hello.yaml")
-+
-+      # check if container images got imported
-+      machine.succeed("crictl img | grep 'test\.local/pause'")
-+      machine.succeed("crictl img | grep 'test\.local/hello'")
-+
-+      # check if resources of manifests got created
-+      machine.wait_until_succeeds("kubectl get ns foo")
-+      machine.wait_until_succeeds("kubectl wait --for=condition=complete job/hello")
-+      machine.fail("kubectl get ns absent")
-+
-+      machine.shutdown()
-+    '';
-+  }
-+)
-diff --git a/nixos/tests/k3s/default.nix b/nixos/tests/k3s/default.nix
-index 297b05a4e4a7..b8a3ace44f3e 100644
---- a/nixos/tests/k3s/default.nix
-+++ b/nixos/tests/k3s/default.nix
-@@ -19,4 +19,6 @@ in
-   single-node = lib.mapAttrs (_: k3s: import ./single-node.nix { inherit system pkgs k3s; }) allK3s;
-   # Run a multi-node k3s cluster and verify pod networking works across nodes
-   multi-node = lib.mapAttrs (_: k3s: import ./multi-node.nix { inherit system pkgs k3s; }) allK3s;
-+  # Test wether container images are imported and auto deploying manifests work
-+  auto-deploy = lib.mapAttrs (_: k3s: import ./auto-deploy.nix { inherit system pkgs k3s; }) allK3s;
- }
+Release notes
+*Sourced from korthout/backport-action's releases <https://github.com/korthout/backport-action/releases>.*
+<blockquote>
+<h2>Backport-action v2.3.0</h2>
+<h2>What's Changed</h2>
+This release introduces a new `created_pull_numbers` output <https://github.com/korthout/backport-action#outputs> that you can use in successive steps. For example, label the created pull requests or trigger your CI on the created pull requests <https://redirect.github.com/korthout/backport-action/issues/403>. Massive thanks to `@​GuyAv46` <https://github.com/GuyAv46> for this contribution.
+
+- Add `created_pull_numbers` output by `@​GuyAv46` <https://github.com/GuyAv46> in korthout/backport-action#404 <https://redirect.github.com/korthout/backport-action/pull/404>
+
+<h2>New Contributors</h2>
+
+- `@​GuyAv46` <https://github.com/GuyAv46> made their first contribution in korthout/backport-action#404 <https://redirect.github.com/korthout/backport-action/pull/404>
+
+**Full Changelog**: https://github.com/korthout/backport-action/compare/v2.2.0...v2.3.0 <https://github.com/korthout/backport-action/compare/v2.2.0...v2.3.0>
+<h2>Backport-action v2.2.0</h2>
+<h2>What's Changed</h2>
+This release introduces a new `experimental` <https://github.com/korthout/backport-action#experimental> input that you can use to configure experimental features. We encourage everyone to try them out and share feedback.
+As a first experimental feature, this release adds `detect_merge_method` <https://github.com/korthout/backport-action#detect_merge_method>. When enabled, it cherry-picks the resulting commits based on the detected merge method. Give it a try if you're using the `Squash and merge` or `Rebase and merge` merge method for your pull requests, and please report any issues <https://github.com/korthout/backport-action/issues/new?labels=bug&amp;template=bug_report.md> you encounter.
+To enable merge method detection add the following to your backport workflow:
+<pre lang="yaml">`using: korthout/backport-action@v2
+with:
+  experimental: &gt;
+    {
+      &quot;detect_merge_method&quot;: true
+    }
+`</pre>
+A special shoutout and heartfelt thanks to `@​jschmid1` <https://github.com/jschmid1> for their outstanding contribution to the `detect_merge_method` feature!
+
+- Detect squash and rebase merge methods by `@​jschmid1` <https://github.com/jschmid1> in korthout/backport-action#399 <https://redirect.github.com/korthout/backport-action/pull/399>
+
+<h2>Documentation</h2>
+
+- Avoid loop in backport by comment usage example by `@​jschmid1` <https://github.com/jschmid1> in korthout/backport-action#400 <https://redirect.github.com/korthout/backport-action/pull/400>
+- Align event type in usage example by `@​chillleader` <https://github.com/chillleader> in korthout/backport-action#401 <https://redirect.github.com/korthout/backport-action/pull/401>
+
+<h2>Updated Dependencies</h2>
+
+- build(deps): bump `@​types/dedent` from 0.7.1 to 0.7.2 by `@​dependabot` <https://github.com/dependabot> in korthout/backport-action#396 <https://redirect.github.com/korthout/backport-action/pull/396>
+
+<h2>New Contributors</h2>
+
+- `@​chillleader` <https://github.com/chillleader> made their first contribution in korthout/backport-action#401 <https://redirect.github.com/korthout/backport-action/pull/401>
+
+**Full Changelog**: https://github.com/korthout/backport-action/compare/v2.1.0...v2.2.0 <https://github.com/korthout/backport-action/compare/v2.1.0...v2.2.0>
+</blockquote>
+
+Commits
+
+- `addffea` <https://github.com/korthout/backport-action/commit/addffea45a2f0b5682f1d5ba0506f45bc18bf174> dist: release 2.3.0
+- `3fbdf41` <https://github.com/korthout/backport-action/commit/3fbdf41e30dc690a31c818b25b0e9d8a763caa9e> Merge pull request #402 <https://redirect.github.com/korthout/backport-action/issues/402> from korthout/dependabot/npm_and_yarn/prettier-3.1.1
+- `518c779` <https://github.com/korthout/backport-action/commit/518c7793413e6fc437e633c9e82a60a13db39451> Merge pull request #404 <https://redirect.github.com/korthout/backport-action/issues/404> from GuyAv46/main
+- `598ae04` <https://github.com/korthout/backport-action/commit/598ae045a24beea4c24ee845bb38143d8458a593> dist: build new release
+- `56bbfb0` <https://github.com/korthout/backport-action/commit/56bbfb0d31bc29f1970dbed24b46fa9a9cdd66b8> fix: rename output to created_pull_numbers
+- `14ae080` <https://github.com/korthout/backport-action/commit/14ae0809f2e8ab355c609f825d89f4d0f24e7481> build and pack
+- `07b5e6c` <https://github.com/korthout/backport-action/commit/07b5e6c68617ac64e694d7d50e2a054c6e360eae> formatting
+- `7c7755d` <https://github.com/korthout/backport-action/commit/7c7755d343b8414d8617897fc4e96bc3311a7957> update readme and action.yml
+- `8a76cca` <https://github.com/korthout/backport-action/commit/8a76cca4761f1c86dbabd693847d1b53f4270fb5> adding successful PR numbers to the outputs
+- `1752b1a` <https://github.com/korthout/backport-action/commit/1752b1ae170961e760c3ae1f0b7d245390d2e21a> build(deps-dev): bump prettier from 3.1.0 to 3.1.1
+- Additional commits viewable in compare view <https://github.com/korthout/backport-action/compare/08bafb375e6e9a9a2b53a744b987e5d81a133191...addffea45a2f0b5682f1d5ba0506f45bc18bf174>
+
+[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=korthout/backport-action&package-manager=github_actions&previous-version=2.1.1&new-version=2.3.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+
+You can trigger a rebase of this PR by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
+
+---
+
+Dependabot commands and options
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot merge` will merge this PR after your CI passes on it
+- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
+- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
+- `@dependabot reopen` will reopen this PR if it is closed
+- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
+> **Note**
+> Automatic rebases have been disabled on this pull request as it has been open for over 30 days.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275181
+base-commit: 698b37918c36b8de81733a57f9c7f43f4de2c502

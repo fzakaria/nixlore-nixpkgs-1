@@ -1,26 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-anymail: fix package
-Date: Mon, 18 Dec 2023 19:13:28 +0000
-Message-ID: <272050.c1861380885@nixpkgs.nixlore.dev>
-In-Reply-To: <272050@nixpkgs.nixlore.dev>
-References: <272050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proj: 9.3.0 -> 9.3.1
+Date: Mon, 18 Dec 2023 20:07:16 +0000
+Message-ID: <271993.c1861509772@nixpkgs.nixlore.dev>
+In-Reply-To: <271993@nixpkgs.nixlore.dev>
+References: <271993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272050#issuecomment-1861380885
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271993#issuecomment-1861509772
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea why this error is thrown, but it is the cause for ofborg claiming 0 rebuilds
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-[nix-shell:/dev/shm/nixpkgs-review/pr-272050]$ nom-build nixpkgs/ -A python3Packages.django-anymail
-error: assertion '((pyproject != null) -> (format == null))' failed
-
-       at /dev/shm/nixpkgs-review/pr-272050/nixpkgs/pkgs/development/interpreters/python/mk-python-derivation.nix:110:1:
-
-          109|
-          110| assert (pyproject != null) -> (format == null);
-             | ^
-```
+https://discourse.nixos.org/t/week-in-geospatial-team-11-17-dec-2023/37035/1

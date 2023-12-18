@@ -1,49 +1,31 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] obs-studio{,-plugins.wlrobs}: remove self as maintainer
-Date: Mon, 18 Dec 2023 19:55:00 +0000
-Message-ID: <275260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] obs-studio: remove self as maintainer
+Date: Mon, 18 Dec 2023 19:55:01 +0000
+Message-ID: <275260.patch.1eb75826beb2@nixpkgs.nixlore.dev>
+In-Reply-To: <275260@nixpkgs.nixlore.dev>
+References: <275260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275260/commits/1eb75826beb297ffc9800c2673ae3f9a7b8555bb
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I rarely use OBS these days and don't have the time to dedicate to being an active maintainer of it any more.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/obs-studio/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275260
-base-commit: 5a9be42754cee0d35d893cbed08737486e5f5e6d
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+index fee8325bf6d5..a19e996064a0 100644
+--- a/pkgs/applications/video/obs-studio/default.nix
++++ b/pkgs/applications/video/obs-studio/default.nix
+@@ -170,7 +170,7 @@ stdenv.mkDerivation rec {
+       video content, efficiently
+     '';
+     homepage = "https://obsproject.com";
+-    maintainers = with maintainers; [ jb55 MP2E V materus ];
++    maintainers = with maintainers; [ jb55 MP2E materus ];
+     license = licenses.gpl2Plus;
+     platforms = [ "x86_64-linux" "i686-linux" "aarch64-linux" ];
+     mainProgram = "obs";

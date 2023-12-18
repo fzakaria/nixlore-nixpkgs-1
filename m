@@ -1,55 +1,52 @@
-From: "Brian Porumb" <brian.porumb@proton.me>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nlohmann_json_schema_validator: init at 2.3.0
-Date: Mon, 18 Dec 2023 17:03:50 +0000
-Message-ID: <275224.patch.f6b24b3b68df@nixpkgs.nixlore.dev>
-In-Reply-To: <275224@nixpkgs.nixlore.dev>
-References: <275224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] witness: 0.1.14 -> 0.2.0
+Date: Mon, 18 Dec 2023 17:04:24 +0000
+Message-ID: <275225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275224/commits/f6b24b3b68df2694baff0680da6b69c1f8443cbc
-X-GitHub-Login: br337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275225
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package.nix                               | 30 +++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix b/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix
-new file mode 100644
-index 000000000000..a6317b1f7b28
---- /dev/null
-+++ b/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix
-@@ -0,0 +1,30 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, nlohmann_json
-+, cmake
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nlohmann_json_schema_validator";
-+  version = "2.3.0";
-+
-+  outputs = [ "out" "dev" ];
-+
-+  src = fetchFromGitHub {
-+    owner = "pboettch";
-+    repo = "json-schema-validator";
-+    rev = finalAttrs.version;
-+    hash = "sha256-Ybr5dNmjBBPTYPvgorJ6t2+zvAjxYQISWXJmgUVHBVE=";
-+  };
-+
-+  buildInputs = [ nlohmann_json ];
-+  nativeBuildInputs = [ cmake ];
-+
-+  meta = {
-+    description = "JSON schema validator for JSON for Modern C++";
-+    homepage = "https://github.com/pboettch/json-schema-validator";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ br337 ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+Updated witness to 0.2.0
+Point to new repo location
+
+**Wait for darwin builds** removed the vendor proxy to check if it's still needed
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [X] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275225
+base-commit: 6ae8bce49df89886d5eb0ef95199a0f120d78b62

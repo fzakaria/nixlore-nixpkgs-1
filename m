@@ -1,44 +1,51 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unittest-cpp: fix 'Version:' field in .pc file
-Date: Mon, 18 Dec 2023 19:22:04 +0000
-Message-ID: <275245.patch.21714bc071d1@nixpkgs.nixlore.dev>
-In-Reply-To: <275245@nixpkgs.nixlore.dev>
-References: <275245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.blinkpy: 0.22.3 -> 0.22.4
+Date: Mon, 18 Dec 2023 19:26:15 +0000
+Message-ID: <275246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275245/commits/21714bc071d192f02277ecb0ca9e0f2740c42582
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275246
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before the change project built using `cmake` had Version field empty:
+Diff: https://github.com/fronzbot/blinkpy/compare/refs/tags/v0.22.3...v0.22.4
 
-    Version:
+Changelog: https://github.com/fronzbot/blinkpy/blob/refs/tags/v0.22.4/CHANGES.rst
 
-After the change version is set as expected:
+## Description of changes
 
-    Version: 2.1.0
+## Things done
 
-Noticed as as a build failure of `echant-2.6.4` which failed to find the
-package using `pkg-config --exists --print-errors "UnitTest++ >= 1.6"`
-expression.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/unittest-cpp/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/unittest-cpp/default.nix b/pkgs/development/libraries/unittest-cpp/default.nix
-index e9f67a74f9a3..6a6407eb32ff 100644
---- a/pkgs/development/libraries/unittest-cpp/default.nix
-+++ b/pkgs/development/libraries/unittest-cpp/default.nix
-@@ -24,6 +24,10 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  # Fix 'Version:' setting in .pc file. TODO: remove once upstreamed:
-+  #     https://github.com/unittest-cpp/unittest-cpp/pull/188
-+  cmakeFlags = [ "-DPACKAGE_VERSION=${version}" ];
-+
-   nativeBuildInputs = [ cmake ];
- 
-   doCheck = false;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275246
+base-commit: 5a9be42754cee0d35d893cbed08737486e5f5e6d

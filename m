@@ -1,15 +1,23 @@
-From: "br337" <br337@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nlohmann_json_schema_validator: init at 2.3.0
-Date: Mon, 18 Dec 2023 20:40:34 +0000
-Message-ID: <275224.reopened.1702932034@nixpkgs.nixlore.dev>
-In-Reply-To: <275224@nixpkgs.nixlore.dev>
-References: <275224@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2023 20:46:04 +0000
+Message-ID: <275224.rc1430628847@nixpkgs.nixlore.dev>
+In-Reply-To: <275224.patch.d5f7b82092e2@nixpkgs.nixlore.dev>
+References: <275224@nixpkgs.nixlore.dev> <275224.patch.d5f7b82092e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275224
-X-GitHub-Login: br337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275224#discussion_r1430628847
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2615,6 +2615,12 @@
+>        fingerprint = "F549 3B7F 9372 5578 FDD3  D0B8 A1BC 8428 323E CFE8";
+>      }];
+>    };
+> +  br337 = {
+> +    name = "Brian Porumb";
+
+Sorry to be picky, but can you please sort attributes alphabetically? Just like most of other entries?

@@ -1,19 +1,24 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-llvm-cov: 0.5.37 -> 0.5.39
-Date: Mon, 18 Dec 2023 05:37:44 +0000
-Message-ID: <274162.r1785886128@nixpkgs.nixlore.dev>
-In-Reply-To: <274162@nixpkgs.nixlore.dev>
-References: <274162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 6.40.0 -> 6.42.0
+Date: Mon, 18 Dec 2023 06:31:16 +0000
+Message-ID: <274426.c1859633952@nixpkgs.nixlore.dev>
+In-Reply-To: <274426@nixpkgs.nixlore.dev>
+References: <274426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274162#pullrequestreview-1785886128
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274426#issuecomment-1859633952
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-I just `nix shell 'github:matthiasbeyer/nixpkgs?ref=update-cargo-llvm-cov#cargo-llvm-cov' -c cargo llvm-cov`'d on a project of mine and it works
-
-Reviewed-by: CobaltCause <CobaltCause@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-274426-to-release-23.11 origin/release-23.11
+cd .worktree/backport-274426-to-release-23.11
+git switch --create backport-274426-to-release-23.11
+git cherry-pick -x 8347def627f8a5a7405adf9f477f7092c62ac356
+```

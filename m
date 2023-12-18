@@ -1,46 +1,44 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] avogadro2: 1.97.0 -> 1.98.1
-Date: Mon, 18 Dec 2023 13:24:56 +0000
-Message-ID: <275193.patch.1d2d308e2e25@nixpkgs.nixlore.dev>
-In-Reply-To: <275193@nixpkgs.nixlore.dev>
-References: <275193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Cinnamon updates 2023-12-18
+Date: Mon, 18 Dec 2023 13:29:30 +0000
+Message-ID: <275194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275193/commits/1d2d308e2e25d5a5c38a2b44d4d2d4fe83416a0a
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275194
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/avogadro2/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/science/chemistry/avogadro2/default.nix b/pkgs/applications/science/chemistry/avogadro2/default.nix
-index 2ff0cab1847a..dad31b738a84 100644
---- a/pkgs/applications/science/chemistry/avogadro2/default.nix
-+++ b/pkgs/applications/science/chemistry/avogadro2/default.nix
-@@ -6,19 +6,19 @@ let
-   avogadroI18N = fetchFromGitHub {
-     owner = "OpenChemistry";
-     repo = "avogadro-i18n";
--    rev = "3b8a86cc37e988b043d1503d2f11068389b0aca3";
--    sha256 = "9wLY7/EJyIZYnlUAMsViCwD5kGc1vCNbk8vUhb90LMQ=";
-+    rev = "7eef0b83ded6221a3ddb85c0118cc26f9a35375c";
-+    hash = "sha256-AR/y70zeYR9xBzWDB5JXjJdDM+NLOX6yxCQte2lYN/U=";
-   };
- 
- in stdenv.mkDerivation rec {
-   pname = "avogadro2";
--  version = "1.97.0";
-+  version = "1.98.1";
- 
-   src = fetchFromGitHub {
-     owner = "OpenChemistry";
-     repo = "avogadroapp";
-     rev = version;
--    hash = "sha256-gZpMgFSPz70QNfd8gH5Jb9RTxQfQalWx33LkgXLEqOQ=";
-+    hash = "sha256-N35WGYZbgfjKnorzGKCnbBvlrlt9Vr04YIG2R3k+b8A=";
-   };
- 
-   postUnpack = ''
+https://github.com/linuxmint/xreader/compare/3.8.4...4.0.0 https://github.com/linuxmint/slick-greeter/compare/2.0.1...2.0.2
+
+- Fixes CVE-2023-44451, CVE-2023-44452. #275198
+- Closes #275333
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275194
+base-commit: ab3bf474f83dbf40be1d091d8f95e29bf9df35d8

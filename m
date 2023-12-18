@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.asana: 4.0.11 -> 5.0.3
-Date: Mon, 18 Dec 2023 13:43:04 +0000
-Message-ID: <275172.merged.1702906984@nixpkgs.nixlore.dev>
-In-Reply-To: <275172@nixpkgs.nixlore.dev>
-References: <275172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.appthreat-vulnerability-db: 5.5.4 -> 5.5.6
+Date: Mon, 18 Dec 2023 13:43:51 +0000
+Message-ID: <275167.r1786923462@nixpkgs.nixlore.dev>
+In-Reply-To: <275167@nixpkgs.nixlore.dev>
+References: <275167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275167#pullrequestreview-1786923462
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f339fd9bb1a8fb0c31202f1f573b9f47529a9d6.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

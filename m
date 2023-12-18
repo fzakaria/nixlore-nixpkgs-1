@@ -1,42 +1,40 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_cgal=5F4:_4.14.2_=E2=86=92_4.14.3?=
-Date: Mon, 18 Dec 2023 06:59:41 +0000
-Message-ID: <275140.patch.c527e5690efe@nixpkgs.nixlore.dev>
-In-Reply-To: <275140@nixpkgs.nixlore.dev>
-References: <275140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.minidump: 0.0.22 -> 0.0.23
+Date: Mon, 18 Dec 2023 07:02:28 +0000
+Message-ID: <275139.c1859661626@nixpkgs.nixlore.dev>
+In-Reply-To: <275139@nixpkgs.nixlore.dev>
+References: <275139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275140/commits/c527e5690efe765ac63778551bd08204207caf96
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275139#issuecomment-1859661626
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/CGAL/4.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+Result of `nixpkgs-review pr 275139` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/CGAL/4.nix b/pkgs/development/libraries/CGAL/4.nix
-index d30492c89061..d04a7bccded6 100644
---- a/pkgs/development/libraries/CGAL/4.nix
-+++ b/pkgs/development/libraries/CGAL/4.nix
-@@ -1,14 +1,12 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, boost, gmp, mpfr }:
-+{ lib, stdenv, fetchurl, fetchpatch, cmake, boost, gmp, mpfr }:
- 
- stdenv.mkDerivation rec {
--  version = "4.14.2";
-+  version = "4.14.3";
-   pname = "cgal";
- 
--  src = fetchFromGitHub {
--    owner = "CGAL";
--    repo = "releases";
--    rev = "CGAL-${version}";
--    sha256 = "1p1xyws2s9h2c8hlkz1af4ix48qma160av24by6lcm8al1g44pca";
-+  src = fetchurl {
-+    url = "https://github.com/CGAL/cgal/releases/download/releases%2FCGAL-${version}/CGAL-${version}.tar.xz";
-+    hash = "sha256-W6/nq+hDW+yhehCCBi02M2jsHj8NZYG7DaiwEPs4n+Q=";
-   };
- 
-   patches = [
+  22 packages built:
+
+- crackmapexec
+- crackmapexec.dist
+- python310Packages.lsassy
+- python310Packages.lsassy.dist
+- python310Packages.minidump
+- python310Packages.minidump.dist
+- python310Packages.pypykatz
+- python310Packages.pypykatz.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.lsassy
+- python311Packages.lsassy.dist
+- python311Packages.minidump
+- python311Packages.minidump.dist
+- python311Packages.pypykatz
+- python311Packages.pypykatz.dist

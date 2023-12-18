@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ktls-utils: init at 0.10
-Date: Mon, 18 Dec 2023 15:08:12 +0000
-Message-ID: <275099.rc1430280291@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2023 15:08:39 +0000
+Message-ID: <275099.rc1430280907@nixpkgs.nixlore.dev>
 In-Reply-To: <275099.patch.aaae1b52a3c2@nixpkgs.nixlore.dev>
 References: <275099@nixpkgs.nixlore.dev> <275099.patch.aaae1b52a3c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275099#discussion_r1430280291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275099#discussion_r1430280907
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/kt/ktls-utils/package.nix b/pkgs/by-name/kt/ktls-utils/package.nix
 > @@ -0,0 +1,59 @@
 > [...]
-> +    libnl
-> +  ];
-> +
-> +  outputs = [ "out" "man" ];
-> +
-> +  preConfigure = ''
-> +    ./autogen.sh
-> +  '';
+> +, automake
+> +, autoconf
+> +, pkg-config
+> +, gnutls
+> +, keyutils
+> +, glib
+> +, libnl
+> +, withSystemd ? stdenv.isLinux
 
 ```suggestion
+, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
 ```

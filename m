@@ -1,38 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-nut-exporter: 3.0.0 -> 3.1.1
-Date: Mon, 18 Dec 2023 02:43:36 +0000
-Message-ID: <275114.patch.9578e89eef09@nixpkgs.nixlore.dev>
-In-Reply-To: <275114@nixpkgs.nixlore.dev>
-References: <275114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnustep: replace custom builder with hooks
+Date: Mon, 18 Dec 2023 02:44:51 +0000
+Message-ID: <275111.c1859457060@nixpkgs.nixlore.dev>
+In-Reply-To: <275111@nixpkgs.nixlore.dev>
+References: <275111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275114/commits/9578e89eef096bd619488d224a4b22c4d1cded17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275111#issuecomment-1859457060
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/nut-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/monitoring/prometheus/nut-exporter.nix b/pkgs/servers/monitoring/prometheus/nut-exporter.nix
-index fee6bd1f4dbb..7b1ea2087bed 100644
---- a/pkgs/servers/monitoring/prometheus/nut-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/nut-exporter.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "nut-exporter";
--  version = "3.0.0";
-+  version = "3.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "DRuggeri";
-     repo = "nut_exporter";
-     rev = "v${version}";
--    sha256 = "sha256-Y8G8nFhZ9Onxx40DJSTi0rnef8ulNTkj4bsPfqylOjQ=";
-+    sha256 = "sha256-izD2Ks29/4/FBsZoH0raFzqb0DgPR8hXRYBZQEvET+s=";
-   };
- 
-   vendorHash = "sha256-DGCNYklINPPzC7kCdEUS7TqVvg2SnKFqe0qHs5RSmzY=";
+  2 packages failed to build:
+
+- portmod
+- portmod.dist
+
+  42 packages built:
+
+- bazarr
+- bookworm
+- bottles
+- bottles-unwrapped
+- datalad
+- datalad.dist
+- facetimehd-calibration
+- gnustep.back
+- gnustep.base
+- gnustep.base.dev
+- gnustep.base.lib
+- gnustep.gorm
+- gnustep.gui
+- gnustep.gworkspace
+- gnustep.make
+- gnustep.projectcenter
+- gnustep.system_preferences
+- gnustep.wrapGNUstepAppsHook
+- libsForQt5.ark
+- libsForQt5.ark.dev
+- openvpn-auth-ldap
+- owl-compositor
+- patool (python311Packages.patool)
+- patool.dist (python311Packages.patool.dist)
+- pikopixel
+- python310Packages.heudiconv
+- python310Packages.heudiconv.dist
+- python310Packages.patool
+- python310Packages.patool.dist
+- python310Packages.pyunpack
+- python310Packages.pyunpack.dist
+- python311Packages.heudiconv
+- python311Packages.heudiconv.dist
+- python311Packages.pyunpack
+- python311Packages.pyunpack.dist
+- sogo
+- sope
+- unar
+- unrar-wrapper
+- unrar-wrapper.dist
+- xarchiver
+- yazi

@@ -1,49 +1,97 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "Alexandre Acebedo" <alexandre@acebedo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cruft: init at 2.15.0
-Date: Mon, 18 Dec 2023 18:55:30 +0000
-Message-ID: <275243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cruft: init at 2.15.0
+Date: Mon, 18 Dec 2023 18:55:31 +0000
+Message-ID: <275243.patch.8ea126a4c4d1@nixpkgs.nixlore.dev>
+In-Reply-To: <275243@nixpkgs.nixlore.dev>
+References: <275243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275243/commits/8ea126a4c4d1dc33562aaeaf73821744423f1ed4
 X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Continued and fixed https://github.com/NixOS/nixpkgs/pull/259529
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/cruft/default.nix          | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cruft/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275243
-base-commit: b0d1fe9a32113e0269fae0ea6dd00e5604ccf6a9
+diff --git a/pkgs/development/python-modules/cruft/default.nix b/pkgs/development/python-modules/cruft/default.nix
+new file mode 100644
+index 000000000000..4b94ce11e2a7
+--- /dev/null
++++ b/pkgs/development/python-modules/cruft/default.nix
+@@ -0,0 +1,44 @@
++{ lib, python3Packages, fetchFromGitHub, fetchPypi }:
++let
++  # Pin the version of cookiecutter to 2.1.1, since upper versions seem to
++  # break cruft functionalities.
++  cookiecutter = python3Packages.cookiecutter.overridePythonAttrs
++    (oldAttrs: rec {
++      version = "2.1.1";
++      pname = "cookiecutter";
++      src = fetchPypi {
++        inherit pname version;
++        hash = "sha256-85gr6NnFPawSYYZAE/3sf4Ov0uQu3m9t0GnF4UnFQNU=";
++      };
++    });
++in python3Packages.buildPythonApplication rec {
++  pname = "cruft";
++  version = "2.15.0";
++
++  src = fetchFromGitHub {
++    repo = "cruft";
++    owner = "cruft";
++    rev = "${version}";
++    sha256 = "sha256-qIVyNMoI3LsoOV/6XPa60Y1vTRvkezesF7wF9WVSLGk=";
++  };
++
++  format = "pyproject";
++
++  nativeBuildInputs = with python3Packages; [ poetry-core ];
++
++  propagatedBuildInputs = with python3Packages; [
++    click
++    cookiecutter
++    gitpython
++    importlib-metadata
++    toml
++    typer
++  ];
++
++  meta = with lib; {
++    description = "A utility to maintain boilerplate separated from a intentionally written code";
++    homepage = "https://github.com/cruft/cruft";
++    license = licenses.mit;
++    maintainers = with maintainers; [ aacebedo avh4 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cd2434bcb4df..f9af9d9ff1e3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18927,6 +18927,8 @@ with pkgs;
+     inherit (llvmPackages_8) llvm libclang;
+   };
+ 
++  cruft = with python3Packages; toPythonApplication cruft;
++
+   cscope = callPackage ../development/tools/misc/cscope { };
+ 
+   csmith = callPackage ../development/tools/misc/csmith { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e9f44f729a9e..56897cf8f121 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2417,6 +2417,8 @@ self: super: with self; {
+ 
+   crownstone-uart = callPackage ../development/python-modules/crownstone-uart { };
+ 
++  cruft = callPackage ../development/python-modules/cruft { };
++
+   cryptacular = callPackage ../development/python-modules/cryptacular { };
+ 
+   cryptg = callPackage ../development/python-modules/cryptg { };

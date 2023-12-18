@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdal: 2.5.6 -> 2.6.2
-Date: Mon, 18 Dec 2023 20:07:21 +0000
-Message-ID: <273948.c1861509976@nixpkgs.nixlore.dev>
-In-Reply-To: <273948@nixpkgs.nixlore.dev>
-References: <273948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: Test for broken URLs in `manpage-urls.json`
+Date: Mon, 18 Dec 2023 20:35:06 +0000
+Message-ID: <273773.rc1430620272@nixpkgs.nixlore.dev>
+In-Reply-To: <273773.rc1430542133@nixpkgs.nixlore.dev>
+References: <273773@nixpkgs.nixlore.dev> <273773.rc1430542133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273948#issuecomment-1861509976
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273773#discussion_r1430620272
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/doc/tests/manpage-urls.py b/doc/tests/manpage-urls.py
+> @@ -0,0 +1,109 @@
+> [...]
+> +    logger.info(f"Done: {broken} broken links, "
+> +                f"{ok} correct links, and {unknown} unexpected status")
+> +
+> +    return count
+> +
+> +
+> +def parse_args(args=None):
+> +    parser = ArgumentParser(
 
-https://discourse.nixos.org/t/week-in-geospatial-team-11-17-dec-2023/37035/1
+```
+❯ ruff check --extend-select ANN --ignore E401 doc/tests/manpage-urls.py
+```
+
+(`ANN` are the rules enforcing there are type annotations)

@@ -1,47 +1,39 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "Nathan Henrie" <nate@n8henrie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] espanso: fix sandbox issue with /bin/echo
-Date: Mon, 18 Dec 2023 17:43:01 +0000
-Message-ID: <275232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] espanso: fix sandbox issue with /bin/echo
+Date: Mon, 18 Dec 2023 17:43:02 +0000
+Message-ID: <275232.patch.552ffb31c20d@nixpkgs.nixlore.dev>
+In-Reply-To: <275232@nixpkgs.nixlore.dev>
+References: <275232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275232/commits/552ffb31c20dd7d047c639cd82f10a37cb6ca206
 X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/espanso/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275232
-base-commit: c1ea547e39727e7ab89d48ed53b65a2499f4d257
+diff --git a/pkgs/applications/office/espanso/default.nix b/pkgs/applications/office/espanso/default.nix
+index 037cf509a1f7..d4d0290277e1 100644
+--- a/pkgs/applications/office/espanso/default.nix
++++ b/pkgs/applications/office/espanso/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, coreutils
+ , fetchFromGitHub
+ , rustPlatform
+ , pkg-config
+@@ -106,7 +107,9 @@ rustPlatform.buildRustPackage rec {
+   ];
+ 
+   postPatch = lib.optionalString stdenv.isDarwin ''
+-    substituteInPlace scripts/create_bundle.sh --replace target/mac/ $out/Applications/
++    substituteInPlace scripts/create_bundle.sh \
++      --replace target/mac/ $out/Applications/ \
++      --replace /bin/echo ${coreutils}/bin/echo
+     patchShebangs scripts/create_bundle.sh
+     substituteInPlace espanso/src/res/macos/Info.plist \
+       --replace "<string>espanso</string>" "<string>${placeholder "out"}/Applications/Espanso.app/Contents/MacOS/espanso</string>"

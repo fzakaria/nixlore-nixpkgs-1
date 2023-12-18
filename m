@@ -1,27 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Mon, 18 Dec 2023 16:43:26 +0000
-Message-ID: <275195.rc1430396294@nixpkgs.nixlore.dev>
-In-Reply-To: <275195.patch.22f14055afdf@nixpkgs.nixlore.dev>
-References: <275195@nixpkgs.nixlore.dev> <275195.patch.22f14055afdf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.censys: 2.2.9 -> 2.2.10
+Date: Mon, 18 Dec 2023 16:44:34 +0000
+Message-ID: <275196.r1787308448@nixpkgs.nixlore.dev>
+In-Reply-To: <275196@nixpkgs.nixlore.dev>
+References: <275196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1430396294
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275196#pullrequestreview-1787308448
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +
-> +  pythonImportsCheck = [
-> +    "torchrl"
-> +    "torchrl._torchrl"
-> +  ];
-> +
-> +  preCheck = ''
-> +    # We have to delete the source because otherwise it is used intead the installed package.
+Approved.
 
-let's keep comments out of nix strings. they unnecessarily affect drv hashes
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

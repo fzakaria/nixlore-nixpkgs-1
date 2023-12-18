@@ -1,8 +1,8 @@
 From: "yonghan" <yonghan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/zerotierone: Update Zerotier's Nix module to include to ability to define local.conf in Nix
-Date: Mon, 18 Dec 2023 00:00:06 +0000
-Message-ID: <275095.closed.1702857606@nixpkgs.nixlore.dev>
+Date: Mon, 18 Dec 2023 00:01:00 +0000
+Message-ID: <275095.reopened.1702857660@nixpkgs.nixlore.dev>
 In-Reply-To: <275095@nixpkgs.nixlore.dev>
 References: <275095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

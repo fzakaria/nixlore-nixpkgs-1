@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kaidan: 0.8.0 -> 0.9.1
-Date: Mon, 18 Dec 2023 03:07:10 +0000
-Message-ID: <274823.r1785779037@nixpkgs.nixlore.dev>
-In-Reply-To: <274823@nixpkgs.nixlore.dev>
-References: <274823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 119.0.2151.72 -> 120.0.2210.77
+Date: Mon, 18 Dec 2023 03:10:37 +0000
+Message-ID: <274828.c1859482164@nixpkgs.nixlore.dev>
+In-Reply-To: <274828@nixpkgs.nixlore.dev>
+References: <274828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274823#pullrequestreview-1785779037
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274828#issuecomment-1859482164
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Happening in #273872

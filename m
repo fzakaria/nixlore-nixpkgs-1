@@ -1,17 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11.dc_535: 535.129.03
-Date: Mon, 18 Dec 2023 17:45:31 +0000
-Message-ID: <273876.c1861170845@nixpkgs.nixlore.dev>
-In-Reply-To: <273876@nixpkgs.nixlore.dev>
-References: <273876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asn: 0.75 -> 0.75.2
+Date: Mon, 18 Dec 2023 17:45:41 +0000
+Message-ID: <273895.merged.1702921541@nixpkgs.nixlore.dev>
+In-Reply-To: <273895@nixpkgs.nixlore.dev>
+References: <273895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273876#issuecomment-1861170845
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273895
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, it looks like this only adds an option to `linuxPackages.nvidiaPackages`, which isn't evaluated by default.
-
-EDIT: also because of the license check it is not visible to ofborg, which makes `nixpkgs-review` ignore it completely.
+Merged into master as 8bd77a164f851097eda41c44a2b09dd0846e7e9c.

@@ -1,27 +1,17 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: init at 0.32.0
-Date: Sun, 17 Dec 2023 17:31:17 +0000
-Message-ID: <265288.rc1429218854@nixpkgs.nixlore.dev>
-In-Reply-To: <265288.rc1429215612@nixpkgs.nixlore.dev>
-References: <265288@nixpkgs.nixlore.dev> <265288.rc1429215612@nixpkgs.nixlore.dev>
+Subject: Re: Tracking package regressions with electron 25
+Date: Mon, 18 Dec 2023 09:04:13 +0000
+Message-ID: <265125.c1859847636@nixpkgs.nixlore.dev>
+In-Reply-To: <265125@nixpkgs.nixlore.dev>
+References: <265125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265288#discussion_r1429218854
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265125#issuecomment-1859847636
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix b/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +        longDescription = (args.meta.lonqDescription or "") +
-> +          "\n\nPlugins can be installed via a plugin entry in the Hyprland NixOS or Home Manager options.";
-> +      };
-> +    });
-> +
-> +  plugins = {
-> +    hy3 = { fetchFromGitHub, cmake, hyprland }:
-> +      mkHyprlandPlugin {
+FYI: Logseq fixed [this issue](https://github.com/logseq/logseq/issues/10681) about [five days ago](https://github.com/logseq/logseq/pull/10689). The latest nightly should include the fix.
 
-Thanks
+I don't know if that's relevant for nixpkgs (probably just have to sit it out and wait for the next stable release) but might help someone who needs a quick workaround.

@@ -1,63 +1,46 @@
-From: =?utf-8?q?Motiejus_Jak=C5=A1tys?= <motiejus@jakstys.lt>
+From: "dylex" <dylex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unbreak hopenpgp-tools
-Date: Mon, 18 Dec 2023 15:15:46 +0000
-Message-ID: <275209.patch.af68d108326f@nixpkgs.nixlore.dev>
-In-Reply-To: <275209@nixpkgs.nixlore.dev>
-References: <275209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.compiler.ghc*Binary: add missing #! patch
+Date: Mon, 18 Dec 2023 15:16:15 +0000
+Message-ID: <275210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275209/commits/af68d108326f3a25a856a18756e43b63aa0e8cfc
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275210
+X-GitHub-Login: dylex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refs https://github.com/drduh/YubiKey-Guide/issues/370
-Refs https://github.com/drduh/YubiKey-Guide/issues/406
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml    | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix        | 5 ++---
- 2 files changed, 2 insertions(+), 4 deletions(-)
+inplace/bin/mkdirhier needs #!/bin/sh patched to run properly. This may affect other dists, too, but this is where I ran into it.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 27db7e3c351d..b15c0624df39 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -2496,7 +2496,6 @@ broken-packages:
-   - hopencc # failure in job https://hydra.nixos.org/build/233192954 at 2023-09-02
-   - hopencl # failure in job https://hydra.nixos.org/build/233249443 at 2023-09-02
-   - HOpenCV # failure in job https://hydra.nixos.org/build/233255422 at 2023-09-02
--  - hopenpgp-tools # failure in job https://hydra.nixos.org/build/233259304 at 2023-09-02
-   - hopfield # failure in job https://hydra.nixos.org/build/233598214 at 2023-09-02
-   - hoppy-generator # failure in job https://hydra.nixos.org/build/233240608 at 2023-09-02
-   - hops # failure in job https://hydra.nixos.org/build/233207172 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index acd673beb812..3f3474373963 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -152319,7 +152319,7 @@ self: {
-      , containers, cryptonite, directory, errors, fgl, graphviz, happy
-      , hOpenPGP, http-client, http-client-tls, http-types, ixset-typed
-      , lens, memory, monad-loops, mtl, openpgp-asciiarmor
--     , optparse-applicative, prettyprinter, prettyprinter-ansi-terminal
-+     , optparse-applicative_0_18_1_0, prettyprinter, prettyprinter-ansi-terminal
-      , resourcet, text, time, time-locale-compat, transformers
-      , unordered-containers, vector, yaml
-      }:
-@@ -152334,7 +152334,7 @@ self: {
-          conduit conduit-extra containers cryptonite directory errors fgl
-          graphviz hOpenPGP http-client http-client-tls http-types
-          ixset-typed lens memory monad-loops mtl openpgp-asciiarmor
--         optparse-applicative prettyprinter prettyprinter-ansi-terminal
-+         optparse-applicative_0_18_1_0 prettyprinter prettyprinter-ansi-terminal
-          resourcet text time time-locale-compat transformers
-          unordered-containers vector yaml
-        ];
-@@ -152342,7 +152342,6 @@ self: {
-        description = "hOpenPGP-based command-line tools";
-        license = lib.licenses.agpl3Plus;
-        hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "hopenssl" = callPackage
+## Description of changes
+
+Attempting to build ghc8107Binary (to bootstrap default ghc) on non-nixos host was failing on release-23.11 with glibc version errors when attempting to run inplace/bin/mkdirhier during make install. This adds script in this directory (just this one really) to the patchShebang list.
+
+I've only tested this on 8.10.7 but it does look like >= 8.10 will be similarly affected.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275210
+base-commit: 1fc6296f9bfb29b5338049d884d3f217847bd460

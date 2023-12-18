@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wagtail: 5.1.3 -> 5.2.2
-Date: Mon, 18 Dec 2023 22:00:21 +0000
-Message-ID: <273359.r1787781412@nixpkgs.nixlore.dev>
-In-Reply-To: <273359@nixpkgs.nixlore.dev>
-References: <273359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcfflasher: 4.0.3-beta -> 4.3.0-beta
+Date: Mon, 18 Dec 2023 23:05:19 +0000
+Message-ID: <273519.c1861830727@nixpkgs.nixlore.dev>
+In-Reply-To: <273519@nixpkgs.nixlore.dev>
+References: <273519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273359#pullrequestreview-1787781412
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273519#issuecomment-1861830727
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 273519` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+  1 package built:
+
+- gcfflasher

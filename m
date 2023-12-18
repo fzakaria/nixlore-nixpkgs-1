@@ -1,15 +1,19 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.27.8 -> 3.28.1
-Date: Mon, 18 Dec 2023 22:11:28 +0000
-Message-ID: <275284.c1861772810@nixpkgs.nixlore.dev>
-In-Reply-To: <275284@nixpkgs.nixlore.dev>
-References: <275284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fanbox-dl: init at 0.17.0
+Date: Mon, 18 Dec 2023 22:13:51 +0000
+Message-ID: <275265.c1861775600@nixpkgs.nixlore.dev>
+In-Reply-To: <275265@nixpkgs.nixlore.dev>
+References: <275265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275284#issuecomment-1861772810
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275265#issuecomment-1861775600
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should have maybe stressed more that you should follow the steps in that link. Sorry! 😅
+Result of `nixpkgs-review pr 275265` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fanbox-dl

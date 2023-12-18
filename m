@@ -1,19 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: fix bcachefs filesystem with symlinks
-Date: Mon, 18 Dec 2023 15:25:37 +0000
-Message-ID: <268127.c1860807138@nixpkgs.nixlore.dev>
-In-Reply-To: <268127@nixpkgs.nixlore.dev>
-References: <268127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] geos: 3.11.2 -> 3.12.1
+Date: Mon, 18 Dec 2023 20:07:17 +0000
+Message-ID: <268130.c1861509804@nixpkgs.nixlore.dev>
+In-Reply-To: <268130@nixpkgs.nixlore.dev>
+References: <268130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268127#issuecomment-1860807138
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268130#issuecomment-1861509804
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kloenk I'm not sure I follow. My concern is that we have to `readlink -f` the device for scripted initrd before we `bcachefs unlock` it, but we don't have to do that for systemd initrd. There is a line of code that literally runs `bcachefs unlock` on the device without `readlink -f`'ing it.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/NixOS/nixpkgs/blob/6d461357c1350109aa5ce93ec31ef3e27f953980/nixos/modules/tasks/filesystems/bcachefs.nix#L89
-
-My question is *why is there this discrepancy between when we need to `readlink -f` the device?* It has nothing to do with checking that the device exists.
+https://discourse.nixos.org/t/week-in-geospatial-team-11-17-dec-2023/37035/1

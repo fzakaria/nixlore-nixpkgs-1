@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wagtail: 5.1.3 -> 5.2.2
-Date: Mon, 18 Dec 2023 20:03:30 +0000
-Message-ID: <273359.c1861501286@nixpkgs.nixlore.dev>
-In-Reply-To: <273359@nixpkgs.nixlore.dev>
-References: <273359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fasthenry: init at 3.0.1
+Date: Mon, 18 Dec 2023 20:06:47 +0000
+Message-ID: <273404.c1861508679@nixpkgs.nixlore.dev>
+In-Reply-To: <273404@nixpkgs.nixlore.dev>
+References: <273404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273359#issuecomment-1861501286
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273404#issuecomment-1861508679
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The x86_64-darwin error might be a regression however, since it [passes on hydra](https://hydra.nixos.org/build/244072688). @wegank, is opencv float precision issues common on darwin?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3121

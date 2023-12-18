@@ -1,17 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-desktop-base: 2022.11.15-deepin -> 2023.09.05
-Date: Mon, 18 Dec 2023 06:32:12 +0000
-Message-ID: <275115.r1785931636@nixpkgs.nixlore.dev>
-In-Reply-To: <275115@nixpkgs.nixlore.dev>
-References: <275115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] signal-desktop: 6.40.0 -> 6.42.0
+Date: Mon, 18 Dec 2023 06:33:04 +0000
+Message-ID: <275136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275115#pullrequestreview-1785931636
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275136
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.05`, triggered by a label in #274426.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275136
+base-commit: e5781dbbc3f75ce76b095aca4b88dc61a5dedc73

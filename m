@@ -1,54 +1,105 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] addOpenGLRunpath: deprecate
-Date: Mon, 18 Dec 2023 18:49:57 +0000
-Message-ID: <275241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] addOpenGLRunpath: deprecate
+Date: Mon, 18 Dec 2023 18:49:58 +0000
+Message-ID: <275241.patch.484dd2f92f13@nixpkgs.nixlore.dev>
+In-Reply-To: <275241@nixpkgs.nixlore.dev>
+References: <275241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275241/commits/484dd2f92f13113c2c5367952d19c7733c60d7d8
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Now that https://github.com/NixOS/nixpkgs/pull/269475 is merged, let's go ahead and
-
-1. deprecate `addOpenGLRunpath`
-2. update all packages (and modules) in the tree to use `addDriverRunPath`
-
-~~It looks like the last PR didn't introduce an `autoAddDriverRunpathHook` helper for cuda packages. If desired, I can move it into a separate PR.~~ See #301176
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ .../add-opengl-runpath/default.nix            | 12 --------
+ .../add-opengl-runpath/setup-hook.sh          | 29 -------------------
+ pkgs/top-level/aliases.nix                    |  2 ++
+ pkgs/top-level/all-packages.nix               |  4 ---
+ 4 files changed, 2 insertions(+), 45 deletions(-)
+ delete mode 100644 pkgs/build-support/add-opengl-runpath/default.nix
+ delete mode 100644 pkgs/build-support/add-opengl-runpath/setup-hook.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275241
-base-commit: 06c0912a4fbd73466b35b646189a9118b6d489f5
+diff --git a/pkgs/build-support/add-opengl-runpath/default.nix b/pkgs/build-support/add-opengl-runpath/default.nix
+deleted file mode 100644
+index 5cab0937e074..000000000000
+--- a/pkgs/build-support/add-opengl-runpath/default.nix
++++ /dev/null
+@@ -1,12 +0,0 @@
+-{ lib, stdenv }:
+-
+-stdenv.mkDerivation {
+-  name = "add-opengl-runpath";
+-
+-  driverLink = "/run/opengl-driver" + lib.optionalString stdenv.isi686 "-32";
+-
+-  buildCommand = ''
+-    mkdir -p $out/nix-support
+-    substituteAll ${./setup-hook.sh} $out/nix-support/setup-hook
+-  '';
+-}
+diff --git a/pkgs/build-support/add-opengl-runpath/setup-hook.sh b/pkgs/build-support/add-opengl-runpath/setup-hook.sh
+deleted file mode 100644
+index e556e7ead2a7..000000000000
+--- a/pkgs/build-support/add-opengl-runpath/setup-hook.sh
++++ /dev/null
+@@ -1,29 +0,0 @@
+-# Set RUNPATH so that driver libraries in /run/opengl-driver(-32)/lib can be found.
+-# This is needed to not rely on LD_LIBRARY_PATH which does not work with setuid
+-# executables. Fixes https://github.com/NixOS/nixpkgs/issues/22760. It must be run
+-# in postFixup because RUNPATH stripping in fixup would undo it. Note that patchelf
+-# actually sets RUNPATH not RPATH, which applies only to dependencies of the binary
+-# it set on (including for dlopen), so the RUNPATH must indeed be set on these
+-# libraries and would not work if set only on executables.
+-addOpenGLRunpath() {
+-    local forceRpath=
+-
+-    while [ $# -gt 0 ]; do
+-        case "$1" in
+-            --) shift; break;;
+-            --force-rpath) shift; forceRpath=1;;
+-            --*)
+-                echo "addOpenGLRunpath: ERROR: Invalid command line" \
+-                     "argument: $1" >&2
+-                return 1;;
+-            *) break;;
+-        esac
+-    done
+-
+-    for file in "$@"; do
+-        if ! isELF "$file"; then continue; fi
+-        local origRpath="$(patchelf --print-rpath "$file")"
+-        patchelf --set-rpath "@driverLink@/lib:$origRpath" ${forceRpath:+--force-rpath} "$file"
+-    done
+-}
+-
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8a5e10e86faf..2cbf4cdae0d3 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -69,6 +69,8 @@ mapAliases ({
+   adtool = throw "'adtool' has been removed, as it was broken and unmaintained";
+   adom = throw "'adom' has been removed, as it was broken and unmaintained"; # added 2024-05-09
+   advcpmv = throw "'advcpmv' has been removed, as it is not being actively maintained and break recent coreutils."; # Added 2024-03-29
++  # Post 24.11 branch-off, this should throw an error
++  addOpenGLRunpath = addDriverRunpath; # Added 2024-05-25
+   aether = throw "aether has been removed from nixpkgs; upstream unmaintained, security issues"; # Added 2023-10-03
+   afl = throw "afl has been removed as the upstream project was archived. Consider using 'aflplusplus'"; # Added 2024-04-21
+   airfield = throw "airfield has been removed due to being unmaintained"; # Added 2023-05-19
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bd60e1a1ab3c..49391a0f6d5d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -226,10 +226,6 @@ with pkgs;
+   # many more scenarios than just opengl now.
+   addDriverRunpath = callPackage ../build-support/add-driver-runpath { };
+ 
+-  # addOpenGLRunpath should be added to aliases.nix after the 24.05 branch-off.
+-  # Post 24.11 branch-off, this should throw an error in aliases.nix.
+-  addOpenGLRunpath = callPackage ../build-support/add-opengl-runpath { };
+-
+   quickgui = callPackage ../applications/virtualization/quickgui { };
+ 
+   adcli = callPackage ../os-specific/linux/adcli { };

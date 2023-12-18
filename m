@@ -1,15 +1,19 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: Test for broken URLs in `manpage-urls.json`
-Date: Mon, 18 Dec 2023 20:39:08 +0000
-Message-ID: <273773.c1861582460@nixpkgs.nixlore.dev>
-In-Reply-To: <273773@nixpkgs.nixlore.dev>
-References: <273773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] default jdk: 19 -> 21
+Date: Mon, 18 Dec 2023 20:44:34 +0000
+Message-ID: <273811.r1787671835@nixpkgs.nixlore.dev>
+In-Reply-To: <273811@nixpkgs.nixlore.dev>
+References: <273811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273773#issuecomment-1861582460
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273811#pullrequestreview-1787671835
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the noise, the first push had an incorrect type annotation.
+Approved.
+
+[JDK 21 release notes](https://openjdk.org/projects/jdk/21/)
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>

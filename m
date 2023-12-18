@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nnpdf: 4.0.6 -> 4.0.7
-Date: Mon, 18 Dec 2023 09:59:19 +0000
-Message-ID: <274910.merged.1702893559@nixpkgs.nixlore.dev>
-In-Reply-To: <274910@nixpkgs.nixlore.dev>
-References: <274910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: set correct MIME type for .mjs files
+Date: Mon, 18 Dec 2023 10:07:16 +0000
+Message-ID: <275053.r1786401855@nixpkgs.nixlore.dev>
+In-Reply-To: <275053@nixpkgs.nixlore.dev>
+References: <275053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274910
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275053#pullrequestreview-1786401855
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a034b122750f8a3ea986dd97e8898b0bd805d5e.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

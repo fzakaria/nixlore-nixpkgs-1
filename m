@@ -1,47 +1,100 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vsmtp: drop as upstream has gone
-Date: Mon, 18 Dec 2023 23:53:42 +0000
-Message-ID: <275301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vsmtp: drop as upstream has gone
+Date: Mon, 18 Dec 2023 23:53:43 +0000
+Message-ID: <275301.patch.517916e94f7d@nixpkgs.nixlore.dev>
+In-Reply-To: <275301@nixpkgs.nixlore.dev>
+References: <275301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275301/commits/517916e94f7d588929db327634a027fd9c99c851
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mail/vsmtp/default.nix | 48 -----------------------------
+ pkgs/top-level/aliases.nix          |  1 +
+ pkgs/top-level/all-packages.nix     |  2 --
+ 3 files changed, 1 insertion(+), 50 deletions(-)
+ delete mode 100644 pkgs/servers/mail/vsmtp/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275301
-base-commit: 4aeb82afc8f6e5f196b700565ecbe72480b13cfe
+diff --git a/pkgs/servers/mail/vsmtp/default.nix b/pkgs/servers/mail/vsmtp/default.nix
+deleted file mode 100644
+index a6fc770cf5e0..000000000000
+--- a/pkgs/servers/mail/vsmtp/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, installShellFiles
+-, testers
+-, vsmtp
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "vsmtp";
+-  version = "2.2.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "viridIT";
+-    repo = "vsmtp";
+-    rev = "v${version}";
+-    hash = "sha256-dRw5Q6bejaAJCnoR9j2wBU+L+p1pk1Tnxtm0WcRyOaY=";
+-  };
+-
+-  cargoHash = "sha256-RYHn9kZZApgXWTExAHl9ZnCsuvqnnb67unmvd4Pnwz0=";
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  buildFeatures = [
+-    "telemetry"
+-    "journald"
+-    "syslog"
+-  ];
+-
+-  # tests do not run well in the nix sandbox
+-  doCheck = false;
+-
+-  postInstall = ''
+-    installManPage tools/install/man/*.1
+-  '';
+-
+-  passthru = {
+-    tests.version = testers.testVersion { package = vsmtp; version = "v${version}"; };
+-  };
+-
+-  meta = with lib; {
+-    description = "A next-gen mail transfer agent (MTA) written in Rust";
+-    homepage = "https://viridit.com";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ nickcao ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c92fcd000d80..8fa94e82377a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -994,6 +994,7 @@ mapAliases ({
+   virtmanager-qt = throw "'virtmanager-qt' has been renamed to/replaced by 'virt-manager-qt'"; # Converted to throw 2023-09-10
+   vivaldi-widevine = throw "'vivaldi-widevine' has been renamed to/replaced by 'widevine-cdm'"; # Added 2023-02-25
+   vkBasalt = vkbasalt; # Added 2022-11-22
++  vsmtp = throw "'vsmtp' has been removed, upstream gone"; # Added 2023-12-18
+   vte_290 = throw "'vte_290' has been renamed to/replaced by 'vte'"; # Added 2023-01-05
+   varnish72 = throw "varnish 7.2 is EOL. Either use the LTS or upgrade."; # Added 2023-10-09
+   varnish73 = throw "varnish 7.3 is EOL. Either use the LTS or upgrade."; # Added 2023-10-09
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 91535dc67b97..c49767d3c1aa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25514,8 +25514,6 @@ with pkgs;
+ 
+   vrpn = callPackage ../development/libraries/vrpn { };
+ 
+-  vsmtp = callPackage ../servers/mail/vsmtp { };
+-
+   vsqlite = callPackage ../development/libraries/vsqlite { };
+ 
+   vte = callPackage ../development/libraries/vte { };

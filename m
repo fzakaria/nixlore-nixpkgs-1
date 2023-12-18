@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyqt5_sip: 12.11.0 -> 12.13.0
-Date: Mon, 18 Dec 2023 20:07:19 +0000
-Message-ID: <273914.c1861509886@nixpkgs.nixlore.dev>
-In-Reply-To: <273914@nixpkgs.nixlore.dev>
-References: <273914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdal: 2.5.6 -> 2.6.2
+Date: Mon, 18 Dec 2023 20:07:21 +0000
+Message-ID: <273948.c1861509976@nixpkgs.nixlore.dev>
+In-Reply-To: <273948@nixpkgs.nixlore.dev>
+References: <273948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273914#issuecomment-1861509886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273948#issuecomment-1861509976
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

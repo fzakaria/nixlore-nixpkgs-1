@@ -1,20 +1,17 @@
-From: "asmundo" <asmundo@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] service buildkite-agent: make it possible add groups to agent users
-Date: Mon, 18 Dec 2023 12:26:44 +0000
-Message-ID: <273937.c1860361292@nixpkgs.nixlore.dev>
-In-Reply-To: <273937@nixpkgs.nixlore.dev>
-References: <273937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/check-meta: Use bespoke type checking
+Date: Mon, 18 Dec 2023 12:41:02 +0000
+Message-ID: <273935.c1860395417@nixpkgs.nixlore.dev>
+In-Reply-To: <273935@nixpkgs.nixlore.dev>
+References: <273935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273937#issuecomment-1860361292
-X-GitHub-Login: asmundo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273935#issuecomment-1860395417
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @flokli,
-Sorry to bother you! 
-You did get suggested as somebody with knowledge and possibly the time to look at this small pull request. 
+I am okay with the changes. While I generally am also for reducing tech debt where possible, I acknowledge that this touches on a lot of parts of Nixpkgs where I honestly don't think it's easily possible.
 
-Best regards,
-Åsmund Østvold
+One small question though: `union` takes a list of types, yet like `either` it is mostly instantiated with exactly two types. What would be the performance impact of adding a special case there too? (IIRC the big module system has `either` for two types and `oneOf` for more. I could live with `union` and `union2` or `union` and `either`, or even just `union` where the special casing happens internally and transparently.)

@@ -1,22 +1,21 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.anova-wifi: init at 0.10.3
-Date: Mon, 18 Dec 2023 18:57:47 +0000
-Message-ID: <274149.c1861343678@nixpkgs.nixlore.dev>
-In-Reply-To: <274149@nixpkgs.nixlore.dev>
-References: <274149@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_argos:_unstable-20230404_=E2=86=92_unstable-202?= =?utf-8?q?3-09-26?=
+Date: Mon, 18 Dec 2023 19:20:10 +0000
+Message-ID: <274134.c1861396213@nixpkgs.nixlore.dev>
+In-Reply-To: <274134@nixpkgs.nixlore.dev>
+References: <274134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274149#issuecomment-1861343678
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274134#issuecomment-1861396213
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274149` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+please reword the commit `gnomeExtensions.argos: 20230404 -> unstable-2023-0-26`
 
-  4 packages built:
+Result of `nixpkgs-review pr 274134` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- python310Packages.anova-wifi
-- python310Packages.anova-wifi.dist
-- python311Packages.anova-wifi
-- python311Packages.anova-wifi.dist
+  1 package built:
+
+- gnomeExtensions.argos

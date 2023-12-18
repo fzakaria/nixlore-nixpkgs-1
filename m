@@ -1,51 +1,51 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regex2json: init at 0.11.0
-Date: Mon, 18 Dec 2023 21:37:25 +0000
-Message-ID: <275280.patch.6ca6d3cb984d@nixpkgs.nixlore.dev>
-In-Reply-To: <275280@nixpkgs.nixlore.dev>
-References: <275280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/mympd: init
+Date: Mon, 18 Dec 2023 21:39:03 +0000
+Message-ID: <275281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275280/commits/6ca6d3cb984dcd1d5fee085cd5dc1f6695037a63
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275281
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regex2json/package.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/re/regex2json/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/re/regex2json/package.nix b/pkgs/by-name/re/regex2json/package.nix
-new file mode 100644
-index 000000000000..e728adab0426
---- /dev/null
-+++ b/pkgs/by-name/re/regex2json/package.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildGoModule, fetchFromGitLab }:
-+
-+buildGoModule rec {
-+  pname = "regex2json";
-+  version = "0.11.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "tozd";
-+    repo = "regex2json";
-+    rev = "v${version}";
-+    hash = "sha256-WoxrwAH2ocDuwRj52QHPN3sOMXIF3ygzKeb83BKZqKo=";
-+  };
-+
-+  vendorHash = "sha256-myMUs9urHjYaOQ/UaPYlLZstvClOuvF5xJao4lTP5bY=";
-+
-+  ldflags = [ "-s" "-w" ];
-+
-+  meta = {
-+    description = "Convert text to JSON using only regular expressions";
-+    homepage = "https://gitlab.com/tozd/regex2json";
-+    changelog = "https://gitlab.com/tozd/regex2json/-/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ nagy ];
-+    mainProgram = "regex2json";
-+  };
-+}
+This introduces a new service to manage [mympd](https://github.com/jcorporation/myMPD), a nice web mpd client. The package was already in nixpkgs.
+
+The systemd service uses a dynamic user, as described in [the official documentation](https://jcorporation.github.io/myMPD/running).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275281
+base-commit: d644f3882d553e717e225e69ec8254d6736b8cba

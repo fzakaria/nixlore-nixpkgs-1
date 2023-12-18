@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_trunk_0.17.2_=E2=86=92_0.18.0?=
-Date: Mon, 18 Dec 2023 01:40:01 +0000
-Message-ID: <274133.closed.1702863601@nixpkgs.nixlore.dev>
-In-Reply-To: <274133@nixpkgs.nixlore.dev>
-References: <274133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trunk: 0.17.2 -> 0.18.0
+Date: Mon, 18 Dec 2023 01:43:10 +0000
+Message-ID: <274304.c1859409929@nixpkgs.nixlore.dev>
+In-Reply-To: <274304@nixpkgs.nixlore.dev>
+References: <274304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274133
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274304#issuecomment-1859409929
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@marsam I believe Darwin build was still broken. Or has it been fixed?

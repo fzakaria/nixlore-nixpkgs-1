@@ -1,20 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] waagent: cleanups
-Date: Tue, 19 Dec 2023 12:02:51 +0000
-Message-ID: <274220.c1862632720@nixpkgs.nixlore.dev>
-In-Reply-To: <274220@nixpkgs.nixlore.dev>
-References: <274220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnulib: Fix path to perl in prefix-gnulib-mk
+Date: Tue, 19 Dec 2023 12:09:02 +0000
+Message-ID: <274161.c1862642455@nixpkgs.nixlore.dev>
+In-Reply-To: <274161@nixpkgs.nixlore.dev>
+References: <274161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274220#issuecomment-1862632720
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274161#issuecomment-1862642455
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been running this for some time now.
- - waagent doesn't crash
- - I can make use of the udev rules to format the resource disk in initrd
- - The product_uuid node in /sys has the right permissions
+Thank you for your feedback, @SuperSandro2000, this PR's merge base has now been changed to `master`.
 
-@Atry , @dmytrokyrychuk do you have any further remarks, or is this good to merge?
+Unfortunately I cannot answer that question with confidence, I assume that we never hit that code path. I only came across it while trying to manually build groff from within a `nix develop` shell.

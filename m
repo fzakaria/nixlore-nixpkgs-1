@@ -1,30 +1,21 @@
-From: "zzywysm" <zzywysm@users.noreply.github.com>
+From: "imlonghao" <imlonghao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Linux kernel builds with relro hardening that gets ignored
-Date: Tue, 19 Dec 2023 14:45:38 +0000
-Message-ID: <275424@nixpkgs.nixlore.dev>
+Subject: Re: borgmatic: allow running under different users
+Date: Tue, 19 Dec 2023 14:46:12 +0000
+Message-ID: <275323.c1862894195@nixpkgs.nixlore.dev>
+In-Reply-To: <275323@nixpkgs.nixlore.dev>
+References: <275323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275424
-X-GitHub-Login: zzywysm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275323#issuecomment-1862894195
+X-GitHub-Login: imlonghao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the Linux kernel gets built, it uses the standard set of Nix hardening flags.  However, the kernel is incompatible with the "relro" option, leading to a ton of warnings being logged and the option getting ignored.
+Indeed, currently borgmatic service is running as root, but it seems to be difficult to add support for running as a custom user.
 
-### Steps To Reproduce
-1. Look at pretty much any kernel build log, e.g. https://hydra.nixos.org/build/244324936
-2. Observe many many instances of the following warning:
-/nix/store/zzxh4c6lg7f04sav05h4hca94d4hch1m-binutils-2.40/bin/ld: warning: -z relro ignored
+Now we have `services.borgmatic.settings` for `/etc/borgmatic/config.yaml` and `services.borgmatic.configurations.<name>` for `/etc/borgmatic.d/<name>.yaml`. When the borgmatic service runs, it runs both of them, due to the [per-application backups](https://torsion.org/borgmatic/docs/how-to/make-per-application-backups/)
 
-### Additional context
-This can almost certainly be fixed with the proper application of the line
-hardeningDisable = [ "relro" ];
+Are you going to introduce another one, for example, `services.borgmatic.jobs.<name>`?
 
-If I knew the proper place to put it, I'd have filed a pull request instead.
-
-### Notify maintainers
-cc @Artturin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/275424
+Doesn't it seem too duplicated? For one service, we have three-way to write the config, two the official way, one the Nix way.

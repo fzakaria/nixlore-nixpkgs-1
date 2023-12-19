@@ -1,21 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6Packages.qxlsx: 1.4.6 -> 1.4.7
-Date: Tue, 19 Dec 2023 17:11:54 +0000
-Message-ID: <275215.c1863175869@nixpkgs.nixlore.dev>
-In-Reply-To: <275215@nixpkgs.nixlore.dev>
-References: <275215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] mpv: use correct nv-codec-headers version
+Date: Tue, 19 Dec 2023 17:12:02 +0000
+Message-ID: <275456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275215#issuecomment-1863175869
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275456
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275215` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #273318.
 
-  3 packages built:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- libsForQt5.qxlsx (plasma5Packages.qxlsx)
-- qt6Packages.qxlsx
-- stellarium
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275456
+base-commit: 093cffd33371b29257a4302206c214e87a0297ac

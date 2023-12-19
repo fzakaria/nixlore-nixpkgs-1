@@ -1,15 +1,20 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: update dhall and related packages
-Date: Tue, 19 Dec 2023 11:55:04 +0000
-Message-ID: <275353.c1862622171@nixpkgs.nixlore.dev>
-In-Reply-To: <275353@nixpkgs.nixlore.dev>
-References: <275353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fable: 4.5.0 -> 4.9.0, added updateScript
+Date: Tue, 19 Dec 2023 11:55:18 +0000
+Message-ID: <275359.rc1431308373@nixpkgs.nixlore.dev>
+In-Reply-To: <275359.rc1431305170@nixpkgs.nixlore.dev>
+References: <275359@nixpkgs.nixlore.dev> <275359.rc1431305170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275353#issuecomment-1862622171
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275359#discussion_r1431308373
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, wait. You manually updated the stackage.yaml. That will get overwritten by our next bump. But because that will be the update to LTS-22, this is an acceptable solution in this case. Just note that we will probably need some kind of fix again then.
+> diff --git a/pkgs/development/tools/fable/update.sh b/pkgs/development/tools/fable/update.sh
+> @@ -0,0 +1,39 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash -p curl gnused gawk nix-prefetch jq dotnet-sdk_6 nuget-to-nix
+
+thanks. this is artifact from where I copied it

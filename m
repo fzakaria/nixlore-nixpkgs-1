@@ -1,41 +1,70 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.python-didl-lite: 1.3.2 -> 1.4.0
-Date: Tue, 19 Dec 2023 08:34:32 +0000
-Message-ID: <275355.patch.3df514a5c588@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.python-didl-lite: refactor
+Date: Tue, 19 Dec 2023 08:34:33 +0000
+Message-ID: <275355.patch.c3deab041fe5@nixpkgs.nixlore.dev>
 In-Reply-To: <275355@nixpkgs.nixlore.dev>
 References: <275355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275355/commits/3df514a5c588e20fdc0f5eae4b4450475ffa3680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275355/commits/c3deab041fe5d6742e722c7dec93c8291cad2ad8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/StevenLooman/python-didl-lite/compare/1.3.2...1.4.0
 ---
- pkgs/development/python-modules/python-didl-lite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-didl-lite/default.nix              | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-didl-lite/default.nix b/pkgs/development/python-modules/python-didl-lite/default.nix
-index bd19b5f827c6..0368f46198ba 100644
+index 0368f46198ba..aaa546730844 100644
 --- a/pkgs/development/python-modules/python-didl-lite/default.nix
 +++ b/pkgs/development/python-modules/python-didl-lite/default.nix
-@@ -8,7 +8,7 @@
+@@ -4,21 +4,27 @@
+ , pythonOlder
+ , defusedxml
+ , pytestCheckHook
++, setuptools
+ }:
  
  buildPythonPackage rec {
    pname = "python-didl-lite";
--  version = "1.3.2";
-+  version = "1.4.0";
-   format = "setuptools";
-   disabled = pythonOlder "3.5.3";
+   version = "1.4.0";
+-  format = "setuptools";
+-  disabled = pythonOlder "3.5.3";
++  pyroject = true;
++
++  disabled = pythonOlder "3.8";
  
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "StevenLooman";
-     repo = pname;
-     rev = version;
--    hash = "sha256-laKmWGDEzlBVJCUSKxekjPEXVlAz4MIzM7dNJfta/ek=";
-+    hash = "sha256-A+G97T/udyL/yRqykq1sEGDEI6ZwtDBc5xUNFiJp0UQ=";
+-    repo = pname;
+-    rev = version;
++    repo = "python-didl-lite";
++    rev = "refs/tags/${version}";
+     hash = "sha256-A+G97T/udyL/yRqykq1sEGDEI6ZwtDBc5xUNFiJp0UQ=";
    };
  
++  nativeBuildInputs = [
++    setuptools
++  ];
++
    propagatedBuildInputs = [
+     defusedxml
+   ];
+@@ -27,11 +33,14 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "didl_lite" ];
++  pythonImportsCheck = [
++    "didl_lite"
++  ];
+ 
+   meta = with lib; {
+     description = "DIDL-Lite (Digital Item Declaration Language) tools for Python";
+     homepage = "https://github.com/StevenLooman/python-didl-lite";
++    changelog = "https://github.com/StevenLooman/python-didl-lite/blob/${version}/CHANGES.rst";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ hexa ];
+   };

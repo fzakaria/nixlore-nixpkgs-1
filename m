@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devspace: 6.3.5 -> 6.3.7
-Date: Tue, 19 Dec 2023 19:49:40 +0000
-Message-ID: <273821.c1863382657@nixpkgs.nixlore.dev>
-In-Reply-To: <273821@nixpkgs.nixlore.dev>
-References: <273821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] `lib.fileset.gitTracked`: Support out-of-tree builds
+Date: Tue, 19 Dec 2023 21:12:39 +0000
+Message-ID: <273893.c1863479118@nixpkgs.nixlore.dev>
+In-Reply-To: <273893@nixpkgs.nixlore.dev>
+References: <273893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273821#issuecomment-1863382657
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273893#issuecomment-1863479118
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Ugh CI failed because I forgot to update the tests after updating the `throw` message.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3130
+I won't bother waiting another 3h just for CI to finish.. I tested it locally, it works now

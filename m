@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-music: 2.1.0 -> 3.1.0
-Date: Tue, 19 Dec 2023 22:29:57 +0000
-Message-ID: <274079.c1863561652@nixpkgs.nixlore.dev>
-In-Reply-To: <274079@nixpkgs.nixlore.dev>
-References: <274079@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_argos:_unstable-20230404_=E2=86=92_unstable-202?= =?utf-8?q?3-09-26?=
+Date: Tue, 19 Dec 2023 22:53:31 +0000
+Message-ID: <274134.c1863583554@nixpkgs.nixlore.dev>
+In-Reply-To: <274134@nixpkgs.nixlore.dev>
+References: <274134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274079#issuecomment-1863561652
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274134#issuecomment-1863583554
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build youtube-music youtube-music.passthru.tests
+Yeah, I'll redirect you to the true experts in #ofborg:nixos.org on matrix

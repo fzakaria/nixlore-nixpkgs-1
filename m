@@ -1,49 +1,49 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pcl: minor cleanup & fix darwin build
-Date: Tue, 19 Dec 2023 02:13:53 +0000
-Message-ID: <275314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pcl: rename withCuda to cudaSupport
+Date: Tue, 19 Dec 2023 02:13:54 +0000
+Message-ID: <275314.patch.adce32e028ec@nixpkgs.nixlore.dev>
+In-Reply-To: <275314@nixpkgs.nixlore.dev>
+References: <275314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275314/commits/adce32e028ecedb3fda532ced186510ed5e14a8e
 X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/NixOS/nixpkgs/issues/275090 suggested changing `withCuda` to `cudaSupport` to maintain consistency with other derivations. https://github.com/NixOS/nixpkgs/pull/275092 also mentioned that the build was broken on x86_64-darwin. Update the `pcl` derivation to address both of these issues.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/pcl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275314
-base-commit: 013efb1edc1b83d737cf691f7883913ec685a27a
+diff --git a/pkgs/development/libraries/pcl/default.nix b/pkgs/development/libraries/pcl/default.nix
+index 31198124faac..624ca4aa6672 100644
+--- a/pkgs/development/libraries/pcl/default.nix
++++ b/pkgs/development/libraries/pcl/default.nix
+@@ -19,7 +19,7 @@
+ , AGL
+ , OpenGL
+ , config
+-, withCuda ? config.cudaSupport, cudaPackages
++, cudaSupport ? config.cudaSupport, cudaPackages
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
+     cmake
+     wrapQtAppsHook
+   ]
+-  ++ lib.optionals withCuda [ cudaPackages.cuda_nvcc ];
++  ++ lib.optionals cudaSupport [ cudaPackages.cuda_nvcc ];
+ 
+   buildInputs = [
+     eigen
+@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = lib.optionals stdenv.isDarwin [
+     "-DOPENGL_INCLUDE_DIR=${OpenGL}/Library/Frameworks"
+-  ] ++ lib.optionals withCuda [ "-DWITH_CUDA=true" ];
++  ] ++ lib.optionals cudaSupport [ "-DWITH_CUDA=true" ];
+ 
+   meta = {
+     homepage = "https://pointclouds.org/";

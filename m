@@ -1,26 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guile-chickadee: init at 0.10.0
-Date: Tue, 19 Dec 2023 23:46:57 +0000
-Message-ID: <275493.rc1432042670@nixpkgs.nixlore.dev>
-In-Reply-To: <275493.patch.38c2ef20d53c@nixpkgs.nixlore.dev>
-References: <275493@nixpkgs.nixlore.dev> <275493.patch.38c2ef20d53c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: fix darwin build
+Date: Tue, 19 Dec 2023 23:49:02 +0000
+Message-ID: <275377.c1863626602@nixpkgs.nixlore.dev>
+In-Reply-To: <275377@nixpkgs.nixlore.dev>
+References: <275377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275493#discussion_r1432042670
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275377#issuecomment-1863626602
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3246,6 +3246,11 @@
->      githubId = 4526429;
->      name = "Philipp Dargel";
->    };
-> +  chito = {
-> +    github = "chitochi";
-> +    githubId = 153365419;
-> +    name = "Chito";
-> +  };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Would you mind adding one way to reach out to you like email or matrix?
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1325

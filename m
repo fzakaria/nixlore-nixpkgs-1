@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pip-audit: 2.6.1 -> 2.6.2
-Date: Tue, 19 Dec 2023 16:40:45 +0000
-Message-ID: <275345.merged.1703004045@nixpkgs.nixlore.dev>
-In-Reply-To: <275345@nixpkgs.nixlore.dev>
-References: <275345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] rio: 0.0.32 -> 0.0.33
+Date: Tue, 19 Dec 2023 16:40:52 +0000
+Message-ID: <275447.r1789298553@nixpkgs.nixlore.dev>
+In-Reply-To: <275447@nixpkgs.nixlore.dev>
+References: <275447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275345
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275447#pullrequestreview-1789298553
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7f38eab69bce5f3703b9bc46450f16046a607a6.
+Approved.
+
+Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>

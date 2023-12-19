@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.etils: 1.5.2 -> 1.6.0
-Date: Tue, 19 Dec 2023 03:42:37 +0000
-Message-ID: <275322.patch.18c3ca7dccd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.etils: update disabled
+Date: Tue, 19 Dec 2023 03:42:38 +0000
+Message-ID: <275322.patch.cc76c0f75524@nixpkgs.nixlore.dev>
 In-Reply-To: <275322@nixpkgs.nixlore.dev>
 References: <275322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275322/commits/18c3ca7dccd208461376f4a9faeff2ff2ef5d9d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275322/commits/cc76c0f75524fccc1c9924415cc9d9e5fcbbc91c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/etils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/etils/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/etils/default.nix b/pkgs/development/python-modules/etils/default.nix
-index 4eb12d98386e..2807f3ea3604 100644
+index 2807f3ea3604..36c5ebb71c52 100644
 --- a/pkgs/development/python-modules/etils/default.nix
 +++ b/pkgs/development/python-modules/etils/default.nix
-@@ -28,14 +28,14 @@
- 
+@@ -29,9 +29,9 @@
  buildPythonPackage rec {
    pname = "etils";
--  version = "1.5.2";
-+  version = "1.6.0";
-   format = "pyproject";
+   version = "1.6.0";
+-  format = "pyproject";
++  pyproject = true;
  
-   disabled = pythonOlder "3.8";
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.10";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-umo+Gv+Vx2kTB3aqF2wRVAY39d2IHzt5FypRSbaxxEY=";
-+    hash = "sha256-xjX70Cp5/tStdoJdMTBrWB0itAZxch2qi8J5z2Mz5Io=";
-   };
+@@ -81,7 +81,7 @@ buildPythonPackage rec {
  
-   nativeBuildInputs = [
+   meta = with lib; {
+     changelog = "https://github.com/google/etils/blob/v${version}/CHANGELOG.md";
+-    description = "Collection of eclectic utils for python";
++    description = "Collection of eclectic utils";
+     homepage = "https://github.com/google/etils";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ mcwitt ];

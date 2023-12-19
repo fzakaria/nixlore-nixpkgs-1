@@ -1,8 +1,8 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport staging-23.11] sharutils: Fix static build on macOS
-Date: Tue, 19 Dec 2023 14:09:06 +0000
-Message-ID: <275415.closed.1702994946@nixpkgs.nixlore.dev>
+Date: Tue, 19 Dec 2023 14:09:08 +0000
+Message-ID: <275415.reopened.1702994948@nixpkgs.nixlore.dev>
 In-Reply-To: <275415@nixpkgs.nixlore.dev>
 References: <275415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

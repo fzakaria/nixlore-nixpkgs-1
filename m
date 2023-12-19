@@ -1,15 +1,20 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jwx: 2.0.16 -> 2.0.18
-Date: Tue, 19 Dec 2023 08:43:53 +0000
-Message-ID: <274587.merged.1702975433@nixpkgs.nixlore.dev>
-In-Reply-To: <274587@nixpkgs.nixlore.dev>
-References: <274587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prusa-slicer: 2.7.0->2.7.1
+Date: Tue, 19 Dec 2023 10:27:07 +0000
+Message-ID: <274713.c1862500323@nixpkgs.nixlore.dev>
+In-Reply-To: <274713@nixpkgs.nixlore.dev>
+References: <274713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274587
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274713#issuecomment-1862500323
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cf92d75e7978fe2ca83a0274cfa860486e4385b.
+Result of `nixpkgs-review pr 274713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- prusa-slicer
+- prusa-slicer.debug

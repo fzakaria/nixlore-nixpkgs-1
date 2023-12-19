@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-language: 2.11.1 -> 2.12.0
-Date: Tue, 19 Dec 2023 20:04:47 +0000
-Message-ID: <275487.patch.d0a40a24c25e@nixpkgs.nixlore.dev>
-In-Reply-To: <275487@nixpkgs.nixlore.dev>
-References: <275487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: add desktop icon
+Date: Tue, 19 Dec 2023 20:10:26 +0000
+Message-ID: <275240.rc1431892809@nixpkgs.nixlore.dev>
+In-Reply-To: <275240.patch.ba20f7d5876d@nixpkgs.nixlore.dev>
+References: <275240@nixpkgs.nixlore.dev> <275240.patch.ba20f7d5876d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275487/commits/d0a40a24c25e86b0e627c7bc025761e104052bd8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275240#discussion_r1431892809
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-language/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/office/appflowy/default.nix b/pkgs/applications/office/appflowy/default.nix
+> @@ -47,6 +47,9 @@ stdenv.mkDerivation rec {
+>      # Copy archive contents to the outpout directory
+>      cp -r ./* $out/opt/
+>  
+> +    # Copy icon
+> +    install -Dm444 data/flutter_assets/assets/images/flowy_logo.svg $out/share/icons/appflowy.svg
 
-diff --git a/pkgs/development/python-modules/google-cloud-language/default.nix b/pkgs/development/python-modules/google-cloud-language/default.nix
-index 54397f68cd8f..e04591791d3c 100644
---- a/pkgs/development/python-modules/google-cloud-language/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-language/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-language";
--  version = "2.11.1";
-+  version = "2.12.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-XxhECfBAwMcwV8JhbmvS6G5FrrZGGA0ZwYnfSqPQLbo=";
-+    hash = "sha256-efuO/hWDM+aMBXR+nqhrWYsvQpoS83FJ2DrG+hhFlio=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+    install -Dm444 data/flutter_assets/assets/images/flowy_logo.svg $out/share/pixmaps/appflowy.svg
+```
+
+```suggestion
+    install -Dm444 data/flutter_assets/assets/images/flowy_logo.svg $out/share/icons/hicolor/scalable/apps/appflowy.svg
+```
+
+AFAIK /usr/share/icons is for specific icon themes.

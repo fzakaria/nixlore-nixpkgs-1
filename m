@@ -1,52 +1,56 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wolfssl: 5.6.4 -> 5.6.6
-Date: Tue, 19 Dec 2023 23:01:59 +0000
-Message-ID: <275527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wolfssl: 5.6.4 -> 5.6.6
+Date: Tue, 19 Dec 2023 23:02:00 +0000
+Message-ID: <275527.patch.9af669c9db2f@nixpkgs.nixlore.dev>
+In-Reply-To: <275527@nixpkgs.nixlore.dev>
+References: <275527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275527/commits/9af669c9db2f6ba4f4c5d38bb00213ef33f1dc63
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[wolfssl changelog](https://github.com/wolfSSL/wolfssl/releases/tag/v5.6.6-stable)
-
-This contains fixes for CVE-2023-6935, CVE-2023-6936 and CVE-2023-6937.
-To me, those don't seem so bad, so not that critical.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/wolfssl/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275527
-base-commit: 4649bbe47c6642b042961f47c68ebda48b245d8e
+diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
+index d43571247476..60a6e10c8334 100644
+--- a/pkgs/development/libraries/wolfssl/default.nix
++++ b/pkgs/development/libraries/wolfssl/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , Security
+ , autoreconfHook
+ , util-linux
+@@ -15,23 +14,15 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wolfssl-${variant}";
+-  version = "5.6.4";
++  version = "5.6.6";
+ 
+   src = fetchFromGitHub {
+     owner = "wolfSSL";
+     repo = "wolfssl";
+     rev = "refs/tags/v${finalAttrs.version}-stable";
+-    hash = "sha256-a9a3ca4Zb/XTS5YfPJwnXPYbDjmgD8qylhPQg5pjzJM=";
++    hash = "sha256-HXl8GgngC1J8Dlt7fXBrVRa+IV7thVr+MIpeuf3Khcg=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-expected-test-response.patch";
+-      url = "https://github.com/wolfSSL/wolfssl/commit/ca694938fd053a8557f9f08b1b4265292d8bef65.patch";
+-      hash = "sha256-ETxszjjEMk0WdYgXHWTxTaWZPpyDs9jdko0jtkjzgwI=";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs ./scripts
+     # ocsp stapling tests require network access, so skip them

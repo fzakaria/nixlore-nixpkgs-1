@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] planner: 0.14.91 -> 0.14.92
-Date: Tue, 19 Dec 2023 10:34:07 +0000
-Message-ID: <275374.patch.71ff76b255ae@nixpkgs.nixlore.dev>
-In-Reply-To: <275374@nixpkgs.nixlore.dev>
-References: <275374@nixpkgs.nixlore.dev>
+Subject: Build failure: deno 1.39.0 on darwin
+Date: Tue, 19 Dec 2023 10:34:23 +0000
+Message-ID: <275375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275374/commits/71ff76b255ae5d406c10f6cde87bb005ce28fa65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275375
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/planner/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/office/planner/default.nix b/pkgs/applications/office/planner/default.nix
-index 51957037cc2b..8dbcd13f1c99 100644
---- a/pkgs/applications/office/planner/default.nix
-+++ b/pkgs/applications/office/planner/default.nix
-@@ -17,14 +17,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "planner";
--  version = "0.14.91";
-+  version = "0.14.92";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "planner";
-     rev = version;
--    hash = "sha256-LxctZv/CKolJ1I4Hql20E+/+p+ZoJLR1eZe34HPMqvY=";
-+    hash = "sha256-2LmNeyZURVtA52Vosyn44wT8zSaJn8tR+8sPM9atAwM=";
-   };
- 
-   postPatch = ''
+Steps to reproduce the behavior:
+1. build deno on darwin
+
+aarch64: https://hydra.nixos.org/build/244340479
+x68_64: https://hydra.nixos.org/build/244339583
+
+### Build log
+
+https://hydra.nixos.org/build/244339583/nixlog/1
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@06kellyjac 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.2.0, macOS 14.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/store/4fgs7yzsy2dqnjw8j42qlp9i1vgarzy0-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/275375

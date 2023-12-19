@@ -1,27 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trimesh: 4.0.5 -> 4.0.6
-Date: Tue, 19 Dec 2023 14:01:21 +0000
-Message-ID: <275413.c1862813202@nixpkgs.nixlore.dev>
-In-Reply-To: <275413@nixpkgs.nixlore.dev>
-References: <275413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/munge: update the systemd service
+Date: Tue, 19 Dec 2023 14:02:34 +0000
+Message-ID: <275080.rc1431446128@nixpkgs.nixlore.dev>
+In-Reply-To: <275080.rc1429292673@nixpkgs.nixlore.dev>
+References: <275080@nixpkgs.nixlore.dev> <275080.rc1429292673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275413#issuecomment-1862813202
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275080#discussion_r1431446128
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275413` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/security/munge.nix b/nixos/modules/services/security/munge.nix
+> @@ -45,19 +45,25 @@ in
+> [...]
+> -      after = [ "network.target" ];
+> +      wants = [
+> +        "network-online.target"
+> +        "time-sync.target"
+> +      ];
+> +      after = [
+> +        "network-online.target"
+> +        "time-sync.target"
 
-  9 packages built:
-
-- cura
-- python310Packages.pyrender
-- python310Packages.pyrender.dist
-- python310Packages.trimesh
-- python310Packages.trimesh.dist
-- python311Packages.pyrender
-- python311Packages.pyrender.dist
-- python311Packages.trimesh
-- python311Packages.trimesh.dist
+I did observe `gettimeofday` marked as an "error" instead of a "warning" in the logs a few times, but only in conjunction with other failures, so it was hard to say which one was the primal cause. Ultimately, I'd like to just remove this one variable out of the equation

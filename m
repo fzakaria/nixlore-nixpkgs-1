@@ -1,19 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lack of QA for changes to `maintainers/maintainer-list.nix`
-Date: Tue, 19 Dec 2023 16:11:48 +0000
-Message-ID: <275410.c1863062953@nixpkgs.nixlore.dev>
-In-Reply-To: <275410@nixpkgs.nixlore.dev>
-References: <275410@nixpkgs.nixlore.dev>
+Subject: Re: GHC >= 9.6 TemplateHaskell doesn't work in pkgsStatic
+Date: Tue, 19 Dec 2023 16:12:08 +0000
+Message-ID: <275304.c1863063577@nixpkgs.nixlore.dev>
+In-Reply-To: <275304@nixpkgs.nixlore.dev>
+References: <275304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275410#issuecomment-1863062953
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275304#issuecomment-1863063577
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's please keep this scoped towards only discussing a QA process for the maintainers file, and not go into other points of disagreement from the issues that sparked this discussion.
+Thanks @sternenseemann! Your hypothesis does sound plausible.
 
-> A straightforward suggestion regarding this would be to install one or more maintainers for that file itself. These would have to review any PRs touching it before merging would be allowed.
-
-Proposal in #275443.
+Recently we did rework Haddock to take documentation from Haskell interface (`.hi`) files. I can't help but wonder whether this logic may be culpable: https://gitlab.haskell.org/ghc/haddock/-/blob/b0b0e0366457c9aefebcc94df74e5de4d00e17b7/haddock-api/src/Haddock.hs#L170. This was apparently introduced due to https://github.com/haskell/haddock/issues/256.

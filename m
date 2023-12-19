@@ -1,15 +1,22 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinnamon.xreader: 3.8.4 -> 4.0.0
-Date: Tue, 19 Dec 2023 06:53:47 +0000
-Message-ID: <275333.c1862218173@nixpkgs.nixlore.dev>
-In-Reply-To: <275333@nixpkgs.nixlore.dev>
-References: <275333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.qingping-ble: 0.8.2 -> 0.9.0
+Date: Tue, 19 Dec 2023 06:59:17 +0000
+Message-ID: <275256.c1862223300@nixpkgs.nixlore.dev>
+In-Reply-To: <275256@nixpkgs.nixlore.dev>
+References: <275256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275333#issuecomment-1862218173
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275256#issuecomment-1862223300
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already in https://github.com/NixOS/nixpkgs/pull/275194. I explicitly added libarchive to buildInputs per https://github.com/linuxmint/xreader/commit/cd678889ecfe4e84a5cbcf3a0489e15a5e2e3736
+Result of `nixpkgs-review pr 275256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.qingping-ble
+- python310Packages.qingping-ble.dist
+- python311Packages.qingping-ble
+- python311Packages.qingping-ble.dist

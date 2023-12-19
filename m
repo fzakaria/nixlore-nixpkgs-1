@@ -1,15 +1,17 @@
-From: "Avimitin" <Avimitin@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: link circt-llvm headers and libs to circt install dir
-Date: Tue, 19 Dec 2023 04:47:14 +0000
-Message-ID: <274755.closed.1702961234@nixpkgs.nixlore.dev>
-In-Reply-To: <274755@nixpkgs.nixlore.dev>
-References: <274755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.5.2 -> 4.6.0
+Date: Tue, 19 Dec 2023 05:19:52 +0000
+Message-ID: <274984.r1788116744@nixpkgs.nixlore.dev>
+In-Reply-To: <274984@nixpkgs.nixlore.dev>
+References: <274984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274755
-X-GitHub-Login: Avimitin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274984#pullrequestreview-1788116744
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: huantianad <huantianad@users.noreply.github.com>

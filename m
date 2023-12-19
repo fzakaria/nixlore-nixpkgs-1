@@ -1,27 +1,26 @@
 From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ryzen_smu: init at 0.1.5, ryzen_monitor_ng: init at 2.0.5
-Date: Tue, 19 Dec 2023 02:55:13 +0000
-Message-ID: <271342.rc1430857307@nixpkgs.nixlore.dev>
-In-Reply-To: <271342.r1788015627@nixpkgs.nixlore.dev>
-References: <271342@nixpkgs.nixlore.dev> <271342.r1788015627@nixpkgs.nixlore.dev>
+Date: Tue, 19 Dec 2023 02:55:58 +0000
+Message-ID: <271342.rc1430857737@nixpkgs.nixlore.dev>
+In-Reply-To: <271342.patch.cc0f05649269@nixpkgs.nixlore.dev>
+References: <271342@nixpkgs.nixlore.dev> <271342.patch.cc0f05649269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#discussion_r1430857307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#discussion_r1430857737
 X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ryzen-smu/monitor-cpu.nix b/pkgs/os-specific/linux/ryzen-smu/monitor-cpu.nix
-> @@ -0,0 +1,36 @@
-> +{ lib, stdenv, fetchFromGitLab }:
+> diff --git a/pkgs/os-specific/linux/ryzen-smu/default.nix b/pkgs/os-specific/linux/ryzen-smu/default.nix
+> @@ -0,0 +1,42 @@
+> +{ lib, stdenv, fetchFromGitLab, kernel, linuxHeaders }:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "ryzen_smu-${kernel.version}";
+> +  version = "0.1.5";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "mann1x";
 
-I don't think it's a good idea to separate `monitor-cpu` from `ryzen-smu`, there's written in [`README.md`](https://gitlab.com/leogx9r/ryzen_smu/-/blob/master/README.md?ref_type=heads&plain=1#L413) that
-
-> This header file must be compatible with the version of the driver installed.
-
-, and the `monitor-cpu` uses the header file `libsmu.h`.
-
-Separating them may cause version inconsistency, and people may forget to enable ryzen_smu option or even install it on a non-nixos system.
-
-Plus, the name `monitor-cpu` is too common but actually it's for AMD Ryzen processors only.
+Please tell us why you choose a fork instead of the origin repo.

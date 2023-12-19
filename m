@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "bollu" <bollu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.elasticsearch8: 8.11.0 -> 8.11.1
-Date: Tue, 19 Dec 2023 15:12:51 +0000
-Message-ID: <275318.merged.1702998771@nixpkgs.nixlore.dev>
-In-Reply-To: <275318@nixpkgs.nixlore.dev>
-References: <275318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hotcrp: init at 3.0b3
+Date: Tue, 19 Dec 2023 15:14:04 +0000
+Message-ID: <275405.c1862958152@nixpkgs.nixlore.dev>
+In-Reply-To: <275405@nixpkgs.nixlore.dev>
+References: <275405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275318
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275405#issuecomment-1862958152
+X-GitHub-Login: bollu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63dd8e1d2e81aaecb7de9b70ca143a607b19a3b9.
+@Aleksanaa I have changed the PR title and the commit title. I am not sure what should be marked as `nixos/hotcrp: init`. I've added to the maintainer list as well.

@@ -1,17 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.anthropic: 0.7.4 -> 0.7.8
-Date: Tue, 19 Dec 2023 06:28:42 +0000
-Message-ID: <275163.r1788183824@nixpkgs.nixlore.dev>
-In-Reply-To: <275163@nixpkgs.nixlore.dev>
-References: <275163@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: k9s 0.29.1 on aarch64-darwin
+Date: Tue, 19 Dec 2023 06:29:04 +0000
+Message-ID: <275336.c1862196976@nixpkgs.nixlore.dev>
+In-Reply-To: <275336@nixpkgs.nixlore.dev>
+References: <275336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275163#pullrequestreview-1788183824
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275336#issuecomment-1862196976
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+I don't have nix-darwin, is there a way to test this without a Mac?

@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] armadillo: 12.6.6 -> 12.6.7
-Date: Tue, 19 Dec 2023 05:33:14 +0000
-Message-ID: <275334.patch.8c8b517d1aa3@nixpkgs.nixlore.dev>
-In-Reply-To: <275334@nixpkgs.nixlore.dev>
-References: <275334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
+Date: Tue, 19 Dec 2023 05:35:32 +0000
+Message-ID: <275195.rc1430934286@nixpkgs.nixlore.dev>
+In-Reply-To: <275195.patch.22f14055afdf@nixpkgs.nixlore.dev>
+References: <275195@nixpkgs.nixlore.dev> <275195.patch.22f14055afdf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275334/commits/8c8b517d1aa30018c1ac8dcfd1add4df3aee2f3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1430934286
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/armadillo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +  ]
+> +  ++ passthru.optional-dependencies.checkpointing
+> +  ;
+> +
+> +  meta = with lib; {
+> +    description = "A modular, primitive-first, python-first PyTorch library for Reinforcement Learning";
+> +    homepage = "https://github.com/pytorch/rl";
+> +    license = licenses.mit;
 
-diff --git a/pkgs/development/libraries/armadillo/default.nix b/pkgs/development/libraries/armadillo/default.nix
-index 63ccedd56a19..72c1214970ce 100644
---- a/pkgs/development/libraries/armadillo/default.nix
-+++ b/pkgs/development/libraries/armadillo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "armadillo";
--  version = "12.6.6";
-+  version = "12.6.7";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/arma/armadillo-${version}.tar.xz";
--    hash = "sha256-OFiw/UMXcq8DKtPzXCrrVOjavqWRaefR6fzNeLyCrTU=";
-+    hash = "sha256-3zIGS99cRxU88YCzwgEsihlKB+6JJlSmkUtIb/8s+mk=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Is it a dual license for MIT and BSD?
+https://github.com/pytorch/rl/blob/1bb192e0f3ad9e7b8c6fa769bfa3bb9d82ca4f29/setup.py#L230
+https://github.com/pytorch/rl/blob/1bb192e0f3ad9e7b8c6fa769bfa3bb9d82ca4f29/setup.py#L257C42-L257C42

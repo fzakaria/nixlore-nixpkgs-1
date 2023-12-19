@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.reolink-aio: 0.8.2 -> 0.8.4
-Date: Tue, 19 Dec 2023 07:01:22 +0000
-Message-ID: <275254.merged.1702969282@nixpkgs.nixlore.dev>
-In-Reply-To: <275254@nixpkgs.nixlore.dev>
-References: <275254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyasuswrt: 0.1.20 -> 0.1.21
+Date: Tue, 19 Dec 2023 07:01:34 +0000
+Message-ID: <275253.merged.1702969294@nixpkgs.nixlore.dev>
+In-Reply-To: <275253@nixpkgs.nixlore.dev>
+References: <275253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275253
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24c2d658bc63050c0d000989f49406515b9e3a09.
+Merged into master as cd80641efd401468517a2c08386eed40b6f5a09b.

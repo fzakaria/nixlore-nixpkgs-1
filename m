@@ -1,84 +1,42 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] home-assistant-custom-components.waste_collection_schedule: init at 1.44.0
-Date: Tue, 19 Dec 2023 20:46:24 +0000
-Message-ID: <275496.patch.bf375e233360@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] prometheus-collectd-exporter: 0.5.0 -> 0.6.0 (#275097)
+Date: Tue, 19 Dec 2023 20:46:25 +0000
+Message-ID: <275496.patch.012459f7ba27@nixpkgs.nixlore.dev>
 In-Reply-To: <275496@nixpkgs.nixlore.dev>
 References: <275496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275496/commits/bf375e2333609302e7d479a980c10b6e8bec9c3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275496/commits/012459f7ba279ebe6503f356ddd2e1705ed9ee4c
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../custom-components/default.nix             |  2 +
- .../waste_collection_schedule/default.nix     | 47 +++++++++++++++++++
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/waste_collection_schedule/default.nix
+ pkgs/servers/monitoring/prometheus/collectd-exporter.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
-index fe1c39487903..310b4592b20f 100644
---- a/pkgs/servers/home-assistant/custom-components/default.nix
-+++ b/pkgs/servers/home-assistant/custom-components/default.nix
-@@ -9,4 +9,6 @@
-   miele = callPackage ./miele {};
+diff --git a/pkgs/servers/monitoring/prometheus/collectd-exporter.nix b/pkgs/servers/monitoring/prometheus/collectd-exporter.nix
+index 8b842b7ce3da..1ff0ad38f47a 100644
+--- a/pkgs/servers/monitoring/prometheus/collectd-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/collectd-exporter.nix
+@@ -2,16 +2,16 @@
  
-   prometheus_sensor = callPackage ./prometheus_sensor {};
-+
-+  waste_collection_schedule = callPackage ./waste_collection_schedule {};
- }
-diff --git a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/default.nix b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/default.nix
-new file mode 100644
-index 000000000000..513d593ce51d
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, buildHomeAssistantComponent
-+, fetchFromGitHub
-+, fetchpatch
-+, beautifulsoup4
-+, icalendar
-+, icalevents
-+, lxml
-+, recurring-ical-events
-+}:
-+
-+buildHomeAssistantComponent rec {
-+  owner = "mampfes";
-+  domain = "waste_collection_schedule";
-+  version = "1.44.0";
-+
-+  src = fetchFromGitHub {
-+    inherit owner;
-+    repo = "hacs_${domain}";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-G1x7HtgdtK+IaPAfxT+7xsDJi5FnXN4Pg3q7T5Xr8lA=";
-+  };
-+
-+  patches = [
-+    # Corrects a dependency on beautifulsoup4
-+    (fetchpatch {
-+      url = "https://github.com/mampfes/hacs_waste_collection_schedule/pull/1515.patch";
-+      hash = "sha256-dvmicKTjolEcCrKRtZfpN0M/9RQCEQkFk+M6E+qCqfQ=";
-+    })
-+  ];
-+
-+  propagatedBuildInputs = [
-+    beautifulsoup4
-+    icalendar
-+    icalevents
-+    lxml
-+    recurring-ical-events
-+  ];
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/${version}";
-+    description = "Home Assistant integration framework for (garbage collection) schedules";
-+    homepage = "https://github.com/mampfes/hacs_waste_collection_schedule";
-+    maintainers = with maintainers; [jamiemagee];
-+    license = licenses.mit;
-+  };
-+}
+ buildGoModule rec {
+   pname = "collectd-exporter";
+-  version = "0.5.0";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "prometheus";
+     repo = "collectd_exporter";
+     rev = "v${version}";
+-    sha256 = "0vb6vnd2j87iqxdl86j30dk65vrv4scprv200xb83203aprngqgh";
++    sha256 = "sha256-8oibunEHPtNdbhVgF3CL6D/xE7bR8hee6+D2IJMzaqY=";
+   };
+ 
+-  vendorHash = null;
++  vendorHash = "sha256-fQO2fiotqv18xewXVyh6sA4zx5ZNUR6mCebYenryrKI=";
+ 
+   ldflags = [ "-s" "-w" ];
+ 

@@ -1,17 +1,23 @@
-From: "justanotherariel" <justanotherariel@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] morgen: 3.0.1 -> 3.1.6
-Date: Tue, 19 Dec 2023 19:54:18 +0000
-Message-ID: <274212.c1863389057@nixpkgs.nixlore.dev>
-In-Reply-To: <274212@nixpkgs.nixlore.dev>
-References: <274212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-music: 2.1.0 -> 3.1.0
+Date: Tue, 19 Dec 2023 20:22:15 +0000
+Message-ID: <274079.rc1431902993@nixpkgs.nixlore.dev>
+In-Reply-To: <274079.patch.c747c6236436@nixpkgs.nixlore.dev>
+References: <274079@nixpkgs.nixlore.dev> <274079.patch.c747c6236436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274212#issuecomment-1863389057
-X-GitHub-Login: justanotherariel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274079#discussion_r1431902993
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was trying to find the link structure of todesktop but couldn't find it, so thank you, @mdehollander! I also thought it would be nice to have an update script for the Morgen app, so I spent a few hours trying to implement it. I tested it, and it should work (the update script did the final update to 3.1.3). It definitely was a steep learning curve, and the todesktop API is not the nicest (head requests return a 404, and I had to figure out how to get the request headers of a GET request without downloading the file.)  But all good now :) Feel free to give me feedback on my update script.
+> diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
+> @@ -93,6 +137,6 @@ buildNpmPackage {
+>      license = licenses.mit;
+>      maintainers = [ maintainers.aacebedo ];
+>      mainProgram = "youtube-music";
+> -    platforms = platforms.all;
+> +    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
 
-@WolfangAukang I think it's ready to merge now.
+This seems more wrong than `platforms.all`, as `electron` supports more Linux platforms.

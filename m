@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] geos: 3.11.2 -> 3.12.1
-Date: Mon, 18 Dec 2023 20:07:17 +0000
-Message-ID: <268130.c1861509804@nixpkgs.nixlore.dev>
-In-Reply-To: <268130@nixpkgs.nixlore.dev>
-References: <268130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greetd: create cache dir for tuigreet
+Date: Tue, 19 Dec 2023 00:29:30 +0000
+Message-ID: <268497.rc1430779938@nixpkgs.nixlore.dev>
+In-Reply-To: <268497.patch.3e4e76e6769b@nixpkgs.nixlore.dev>
+References: <268497@nixpkgs.nixlore.dev> <268497.patch.3e4e76e6769b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268130#issuecomment-1861509804
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268497#discussion_r1430779938
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/display-managers/greetd.nix b/nixos/modules/services/display-managers/greetd.nix
+> @@ -102,12 +102,18 @@ in
+>  
+>      systemd.defaultUnit = "graphical.target";
+>  
+> +    # Create directories potentially required by supported greeters
+> +    # See https://github.com/NixOS/nixpkgs/issues/248323
+> +    systemd.tmpfiles.rules = [
+> +      "d '/var/cache/tuigreet' - greeter greeter - -"
 
-https://discourse.nixos.org/t/week-in-geospatial-team-11-17-dec-2023/37035/1
+This doesn't account for `services.greetd.settings.user`

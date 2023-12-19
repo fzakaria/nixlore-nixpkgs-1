@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-securitycenter: 1.24.1 -> 1.25.0
-Date: Tue, 19 Dec 2023 21:49:34 +0000
-Message-ID: <275515.patch.b9aa7e7eaf61@nixpkgs.nixlore.dev>
-In-Reply-To: <275515@nixpkgs.nixlore.dev>
-References: <275515@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.11]_argos:_unstable-202304?= =?utf-8?q?04_=E2=86=92_unstable-2023-09-26?=
+Date: Tue, 19 Dec 2023 21:49:36 +0000
+Message-ID: <275366.merged.1703022576@nixpkgs.nixlore.dev>
+In-Reply-To: <275366@nixpkgs.nixlore.dev>
+References: <275366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275515/commits/b9aa7e7eaf61db0b290492dbc65bbaeb3e7e5476
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275366
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-securitycenter/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-index 9663d7f3cd4f..291760011587 100644
---- a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-securitycenter";
--  version = "1.24.1";
-+  version = "1.25.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-P1Hj4HidTr4R29PwpAhT5xn6sTKDo6gL6M7AgunEU5k=";
-+    hash = "sha256-SofrNcO5Rir8iQfwjADlUJnGmf1y1xkBG8r6gBVxva4=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into release-23.11 as 60d70c1ac03374821ba3f0841221d03ce3d38429.

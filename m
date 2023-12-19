@@ -1,21 +1,17 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: fix darwin build
-Date: Tue, 19 Dec 2023 22:45:16 +0000
-Message-ID: <275377.c1863575637@nixpkgs.nixlore.dev>
-In-Reply-To: <275377@nixpkgs.nixlore.dev>
-References: <275377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "maintainer-list: drop gm6k"
+Date: Tue, 19 Dec 2023 22:49:23 +0000
+Message-ID: <275396.c1863579550@nixpkgs.nixlore.dev>
+In-Reply-To: <275396@nixpkgs.nixlore.dev>
+References: <275396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275377#issuecomment-1863575637
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275396#issuecomment-1863579550
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aqrln you have extra double quotes and `link-arg` instead of `link-args` in there, that won't work.
-```
-substituteInPlace .cargo/config.toml --replace "link-args=-fuse-ld=lld " "link-args="
-```
-if you want to use `substituteInPlace`.
+> I'm not a committer
 
-Edit: and we still need `link-args=` for the other `-weak_framework` flags apparently.
+Um sorry, what? Fix in https://github.com/NixOS/nixpkgs-committers/issues/60#issuecomment-1863576669

@@ -1,19 +1,17 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] floorp: 11.6.1 -> 11.7.1
-Date: Tue, 19 Dec 2023 19:14:49 +0000
-Message-ID: <275386.r1789562683@nixpkgs.nixlore.dev>
-In-Reply-To: <275386@nixpkgs.nixlore.dev>
-References: <275386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ferretdb: 1.16.0 -> 1.17.0
+Date: Tue, 19 Dec 2023 19:15:28 +0000
+Message-ID: <275286.r1789563757@nixpkgs.nixlore.dev>
+In-Reply-To: <275286@nixpkgs.nixlore.dev>
+References: <275286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275386#pullrequestreview-1789562683
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275286#pullrequestreview-1789563757
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff LGTM
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

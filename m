@@ -1,34 +1,31 @@
 From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add DimitarNestorov
-Date: Tue, 19 Dec 2023 11:26:58 +0000
-Message-ID: <275387.patch.b4aa3fab8764@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] yarn-berry: add DimitarNestorov to maintainers
+Date: Tue, 19 Dec 2023 11:26:59 +0000
+Message-ID: <275387.patch.46bdb36ebba2@nixpkgs.nixlore.dev>
 In-Reply-To: <275387@nixpkgs.nixlore.dev>
 References: <275387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275387/commits/b4aa3fab876491888ea335dc9c342d6cfbd0b995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275387/commits/46bdb36ebba2a5d224c22c4e786df3f3fc25946d
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/tools/yarn-berry/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3ed0af81fc6d..5bf7b2af21fb 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4800,6 +4800,11 @@
-     githubId = 32810399;
-     name = "Diffumist";
+diff --git a/pkgs/development/tools/yarn-berry/default.nix b/pkgs/development/tools/yarn-berry/default.nix
+index d52d6d27e880..642fd8fb8230 100644
+--- a/pkgs/development/tools/yarn-berry/default.nix
++++ b/pkgs/development/tools/yarn-berry/default.nix
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://yarnpkg.com/";
+     description = "Fast, reliable, and secure dependency management.";
+     license = licenses.bsd2;
+-    maintainers = with maintainers; [ ryota-ka thehedgeh0g ];
++    maintainers = with maintainers; [ ryota-ka thehedgeh0g DimitarNestorov ];
+     platforms = platforms.unix;
+     mainProgram = "yarn";
    };
-+  DimitarNestorov = {
-+    name = "Dimitar Nestorov";
-+    github = "DimitarNestorov";
-+    githubId = 8790386;
-+  };
-   diogotcorreia = {
-     name = "Diogo Correia";
-     email = "me@diogotc.com";

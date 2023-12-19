@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.enlighten: 1.12.2 -> 1.12.3
-Date: Tue, 19 Dec 2023 03:08:00 +0000
-Message-ID: <275320.patch.2b90473e9690@nixpkgs.nixlore.dev>
-In-Reply-To: <275320@nixpkgs.nixlore.dev>
-References: <275320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dsda-doom: init at 0.27.5
+Date: Tue, 19 Dec 2023 03:17:40 +0000
+Message-ID: <275291.c1862041723@nixpkgs.nixlore.dev>
+In-Reply-To: <275291@nixpkgs.nixlore.dev>
+References: <275291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275320/commits/2b90473e9690a0f867abeca094e5c5425545aa51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275291#issuecomment-1862041723
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/enlighten/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I updated the PR according to your suggestions.
 
-diff --git a/pkgs/development/python-modules/enlighten/default.nix b/pkgs/development/python-modules/enlighten/default.nix
-index af24162ada3e..8849f0f237fd 100644
---- a/pkgs/development/python-modules/enlighten/default.nix
-+++ b/pkgs/development/python-modules/enlighten/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "enlighten";
--  version = "1.12.2";
-+  version = "1.12.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-jAn2VxEZdGzuZ3bL9OfASkjoiPTMrm2zd6WHZ0HwiZ8=";
-+    hash = "sha256-0lf4lQi0ICwj+uxBRfDMe1dVgkgBfpF/Z0sYKE8J6qM=";
-   };
- 
-   propagatedBuildInputs = [
+The error you are getting is totally normal as you are trying to launch dsda without an IWAD.
+IWADs are game files, `DOOM.WAD` for example.
+
+I tested the package myself, but if you want to test it yourself you must either own any classic Doom games or download `Freedoom` which is a free replacement for Doom that can find at https://freedoom.github.io/.
+
+Then, you would have to launch dsda like so `dsda-doom -iwad </path/to/DOOM.WAD>`

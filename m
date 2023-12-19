@@ -1,38 +1,23 @@
-From: "Mirko Lenz" <mirko@mirkolenz.com>
+From: "jjpe" <jjpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flake: allow providing a custom lib to nixosSystem
-Date: Tue, 19 Dec 2023 13:15:23 +0000
-Message-ID: <275408.patch.27f84c8ef545@nixpkgs.nixlore.dev>
-In-Reply-To: <275408@nixpkgs.nixlore.dev>
-References: <275408@nixpkgs.nixlore.dev>
+Subject: Re: Steam crashes when opened
+Date: Tue, 19 Dec 2023 13:15:29 +0000
+Message-ID: <275384.c1862740114@nixpkgs.nixlore.dev>
+In-Reply-To: <275384@nixpkgs.nixlore.dev>
+References: <275384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275408/commits/27f84c8ef5452d272a2e751000d01177132e61db
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275384#issuecomment-1862740114
+X-GitHub-Login: jjpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- flake.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Just rolled back to my previous system update @ December 15. 
+Steam works, confirming a window of `15-12-2023` - `19-12-2023` for this bug to have crept in.
 
-diff --git a/flake.nix b/flake.nix
-index f16bc7d05fce..bc6f782e033b 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -21,12 +21,13 @@
- 
-         nixosSystem = args:
-           import ./nixos/lib/eval-config.nix (
--            args // { inherit (self) lib; } // lib.optionalAttrs (! args?system) {
-+            {
-+              inherit (self) lib;
-               # Allow system to be set modularly in nixpkgs.system.
-               # We set it to null, to remove the "legacy" entrypoint's
-               # non-hermetic default.
-               system = null;
--            }
-+            } // args
-           );
-       });
- 
+> Should probably be fixed as well but it's not the main problem.
+I'm not really sure what that is though, or what to do about it.
+
+Though if there's any other info or help I can provide, please let me know;
+Steam works, but I'm invested in this bug being squashed quickly, because I use an NVidia card.
+The driver (headers) for NVidia cards is recompiled for each kernel update (breaking the other installed kernels w.r.t. gfx accel), and so games have a horrible frame rate on the rolled-back system snapshot.

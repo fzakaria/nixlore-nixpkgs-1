@@ -1,19 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: add hmacKey support
-Date: Tue, 19 Dec 2023 20:14:04 +0000
-Message-ID: <270260.r1789648628@nixpkgs.nixlore.dev>
-In-Reply-To: <270260@nixpkgs.nixlore.dev>
-References: <270260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.packagesFromDirectoryRecursive: init
+Date: Tue, 19 Dec 2023 21:02:52 +0000
+Message-ID: <270537.c1863467690@nixpkgs.nixlore.dev>
+In-Reply-To: <270537@nixpkgs.nixlore.dev>
+References: <270537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270260#pullrequestreview-1789648628
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#issuecomment-1863467690
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM with the previous change added!
-
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+Not gonna bother waiting for CI, it's too slow.. I tested it locally, all good :+1:

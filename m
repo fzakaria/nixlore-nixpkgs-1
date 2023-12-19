@@ -1,19 +1,39 @@
 From: "eymeric" <eymericdechelette@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add eymeric
-Date: Tue, 19 Dec 2023 22:31:06 +0000
-Message-ID: <275522.patch.1084c1b0be92@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zapzap: init at 4.5.5.2
+Date: Tue, 19 Dec 2023 22:31:07 +0000
+Message-ID: <275522.patch.646694ae0520@nixpkgs.nixlore.dev>
 In-Reply-To: <275522@nixpkgs.nixlore.dev>
 References: <275522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275522/commits/1084c1b0be92233556261735eb4d21f923590c36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275522/commits/646694ae052040cf21fb63752f6aac24e5bdc280
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
 ---
-[nixlore: this commit changes 9325 files, too many to show as a patch.]
+ pkgs/by-name/za/zapzap/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/1084c1b0be92233556261735eb4d21f923590c36.patch
+diff --git a/pkgs/by-name/za/zapzap/package.nix b/pkgs/by-name/za/zapzap/package.nix
+index 893e43eed712..2c9eb8748670 100644
+--- a/pkgs/by-name/za/zapzap/package.nix
++++ b/pkgs/by-name/za/zapzap/package.nix
+@@ -46,14 +46,10 @@ python3Packages.buildPythonApplication rec {
+     pyqt6-sip
+   ];
+ 
++
+   postInstall = ''
+     install -Dm555 share/applications/com.rtosta.zapzap.desktop -t $out/share/applications/
+-    install -Dm555 share/icons/com.rtosta.zapzap.svg -t $out/share/icons/hicolor/scalable/apps/
+-  '';
+-
+-  dontWrapQtApps = true;
+-  preFixup = ''
+-    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++    install -Dm555 share/icons/com.rtosta.zapzap.svg -t $out/share/icons/hicolor/scalable/
+   '';
+ 
+   # has no tests

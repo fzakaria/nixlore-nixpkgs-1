@@ -1,15 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] gnomeExtensions.system-monitor-next: Patch to fix runtime errors
-Date: Tue, 19 Dec 2023 22:17:41 +0000
-Message-ID: <275445.c1863549645@nixpkgs.nixlore.dev>
-In-Reply-To: <275445@nixpkgs.nixlore.dev>
-References: <275445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: add desktop icon
+Date: Tue, 19 Dec 2023 22:18:12 +0000
+Message-ID: <275240.r1789794785@nixpkgs.nixlore.dev>
+In-Reply-To: <275240@nixpkgs.nixlore.dev>
+References: <275240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275445#issuecomment-1863549645
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275240#pullrequestreview-1789794785
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll let one of the GNOME maintainers decide on this :)
+Changes requested.

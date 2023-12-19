@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] signald: Add xargs and sed dependencies to wrapper
-Date: Tue, 19 Dec 2023 04:39:52 +0000
-Message-ID: <275330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signald: Add xargs and sed dependencies to wrapper
+Date: Tue, 19 Dec 2023 04:39:53 +0000
+Message-ID: <275272.c1862106603@nixpkgs.nixlore.dev>
+In-Reply-To: <275272@nixpkgs.nixlore.dev>
+References: <275272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275272#issuecomment-1862106603
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #275272.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275330
-base-commit: f43475709d504d6b24e39728083823651b281113
+Successfully created backport PR for `release-23.11`:
+- #275330

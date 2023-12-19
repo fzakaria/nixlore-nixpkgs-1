@@ -1,15 +1,19 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "dmytrokyrychuk" <dmytrokyrychuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exodus: 23.11.6 -> 23.12.7
-Date: Tue, 19 Dec 2023 16:22:01 +0000
-Message-ID: <274388.merged.1703002921@nixpkgs.nixlore.dev>
-In-Reply-To: <274388@nixpkgs.nixlore.dev>
-References: <274388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] waagent: cleanups
+Date: Tue, 19 Dec 2023 16:31:00 +0000
+Message-ID: <274220.r1789280518@nixpkgs.nixlore.dev>
+In-Reply-To: <274220@nixpkgs.nixlore.dev>
+References: <274220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274388
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274220#pullrequestreview-1789280518
+X-GitHub-Login: dmytrokyrychuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 389b3f4ad217ce363882bd6bc3fe9b166c5d5c56.
+Approved.
+
+I didn't test this on Azure, but the code looks good👍
+
+Reviewed-by: dmytrokyrychuk <dmytrokyrychuk@users.noreply.github.com>

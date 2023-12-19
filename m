@@ -1,12 +1,12 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.google-cloud-bigquery-datatransfer: 3.12.1 -> 3.13.0
-Date: Tue, 19 Dec 2023 17:34:00 +0000
-Message-ID: <275460.patch.5700b331633c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.google-cloud-bigquery-datatransfer: update URLs
+Date: Tue, 19 Dec 2023 17:34:01 +0000
+Message-ID: <275460.patch.9826114268bb@nixpkgs.nixlore.dev>
 In-Reply-To: <275460@nixpkgs.nixlore.dev>
 References: <275460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275460/commits/5700b331633c0dbd85fd123472980a1ef89ac3a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275460/commits/9826114268bbab5033285a9d6806b3bf7476419b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-index d64bd1bf7340..864e0ee30a27 100644
+index 864e0ee30a27..bf293c41541d 100644
 --- a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-@@ -14,14 +14,14 @@
+@@ -50,8 +50,8 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "google-cloud-bigquery-datatransfer";
--  version = "3.12.1";
-+  version = "3.13.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-uEWnQIGs4yybuukzgrAqaduFYKNW9h/WouX2MzSVgUg=";
-+    hash = "sha256-J6hFyyJgWlEsBc4owokNLvl61O38mBevVVpz2AJOw7o=";
+   meta = with lib; {
+     description = "BigQuery Data Transfer API client library";
+-    homepage = "https://github.com/googleapis/python-bigquery-datatransfer";
+-    changelog = "https://github.com/googleapis/python-bigquery-datatransfer/blob/v${version}/CHANGELOG.md";
++    homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-bigquery-datatransfer";
++    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-bigquery-datatransfer-v${version}/packages/google-cloud-bigquery-datatransfer/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ ];
    };
- 
-   propagatedBuildInputs = [

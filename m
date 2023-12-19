@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] ooniprobe-cli: 3.19.1 -> 3.20.0
-Date: Tue, 19 Dec 2023 20:46:15 +0000
-Message-ID: <275496.patch.077fd7b3c118@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] python310Packages.fschat: 0.2.33 -> 0.2.34
+Date: Tue, 19 Dec 2023 20:46:16 +0000
+Message-ID: <275496.patch.b7c550c69641@nixpkgs.nixlore.dev>
 In-Reply-To: <275496@nixpkgs.nixlore.dev>
 References: <275496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275496/commits/077fd7b3c118bd253157a0bcb3446fa8cc54b786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275496/commits/b7c550c69641dcab061e128bc456b35c549106f8
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/ooniprobe-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/fschat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/ooniprobe-cli/default.nix b/pkgs/tools/networking/ooniprobe-cli/default.nix
-index b677b1d1ca01..a3c4c64a1097 100644
---- a/pkgs/tools/networking/ooniprobe-cli/default.nix
-+++ b/pkgs/tools/networking/ooniprobe-cli/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "ooniprobe-cli";
--  version = "3.19.1";
-+  version = "3.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "ooni";
-     repo = "probe-cli";
-     rev = "v${version}";
--    hash = "sha256-sYIp5zl49waERfTYPfNjbyzep7p4sRlweDVcuTtWB28=";
-+    hash = "sha256-kOARV3tnRyOAScc3Vn96TFQFgqvTgi6NFHWM7ZbpciU=";
+diff --git a/pkgs/development/python-modules/fschat/default.nix b/pkgs/development/python-modules/fschat/default.nix
+index 44420ae6c61f..1d99fcd3e4cc 100644
+--- a/pkgs/development/python-modules/fschat/default.nix
++++ b/pkgs/development/python-modules/fschat/default.nix
+@@ -29,7 +29,7 @@
+ , protobuf
+ }:
+ let
+-  version = "0.2.33";
++  version = "0.2.34";
+ in
+ buildPythonPackage {
+   pname = "fschat";
+@@ -40,7 +40,7 @@ buildPythonPackage {
+     owner = "lm-sys";
+     repo = "FastChat";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-tfFgiYJBuVt71qHOmkDoSrZ2tvXStjubmkw7sexkGZg=";
++    hash = "sha256-4dnKrLQYkd2uQh2K2yaQ7EgrkgX8bO4QXfjIOqpzCE8=";
    };
  
--  vendorHash = "sha256-6RyK0oy9Lcuh2TXpQqAqmrA+bS9hug6+il7L1z+kYvs=";
-+  vendorHash = "sha256-c922VpxtpNfua3Sx3vXKz4x1FsLMwbaSvRH4dyFrr9s=";
- 
-   subPackages = [ "cmd/ooniprobe" ];
- 
+   nativeBuildInputs = [

@@ -1,45 +1,55 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Tue, 19 Dec 2023 15:33:58 +0000
-Message-ID: <269551.c1862992356@nixpkgs.nixlore.dev>
-In-Reply-To: <269551@nixpkgs.nixlore.dev>
-References: <269551@nixpkgs.nixlore.dev>
+Subject: Re: Package request: GDLauncher Carbon
+Date: Tue, 19 Dec 2023 15:34:46 +0000
+Message-ID: <269067.c1862993841@nixpkgs.nixlore.dev>
+In-Reply-To: <269067@nixpkgs.nixlore.dev>
+References: <269067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1862992356
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269067#issuecomment-1862993841
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: I started getting eval errors and bisected it to this commit:
+I've been unable to figure out how to get it to build from source unfortunately. However, they do provide an appimage link in their discord server which, afaik, is the only place it can be found. You can use this to install it:
 ```
-$ nix flake check
-• Updated input 'nixpkgs':
-    'github:NixOS/nixpkgs/29653f452eb7c6728d8c6600b7d27d6f483ca791' (2023-12-13)
-  → 'github:NixOS/nixpkgs/bef10a5ace31b021e938fced8e6b86cf293e4010' (2023-12-13)
-error:
-       … while checking flake output 'hydraJobs'
+{ lib,
+  appimageTools,
+  fetchurl,
+}:
+let
+  pname = "gdlauncher-carbon";
+  version = "alpha.1702056058";
+  src = fetchurl {
+    url = "https://cdn-raw.gdl.gg/launcher/GDLauncher__2.0.0-${version}__linux__x64.AppImage";
+    hash = "sha256-zzzy0mILrRX/o3o7Ni8WpQCliMhrGWqoXXlz5/j/y+o=";
+  };
 
-         at «none»:0: (source not available)
+  appimageContents = appimageTools.extractType2 { inherit pname version src; };
+in
+appimageTools.wrapType2 {
+  inherit pname version src;
 
-       … while calling the 'head' builtin
+  extraInstallCommands = ''
+    mv $out/bin/${pname}-${version} $out/bin/${pname}
 
-         at /nix/store/qav9x9cyw9d3xc2bdwb7ghg20hvcwfkq-source/lib/attrsets.nix:960:11:
+    install -Dm444 ${appimageContents}/@gddesktop.desktop -t $out/share/applications
+    install -Dm444 ${appimageContents}/@gddesktop.png $out/share/pixmaps/gdlauncher-carbon.png
+    substituteInPlace $out/share/applications/@gddesktop.desktop \
+      --replace 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}' \
+      --replace 'Icon=@gddesktop' 'Icon=gdlauncher-carbon'
+    cp -r ${appimageContents}/usr/share/icons $out/share
+  '';
 
-          959|         || pred here (elemAt values 1) (head values) then
-          960|           head values
-             |           ^
-          961|         else
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: attribute 'i686-linux' missing
-
-       at /nix/store/a5spqvgdp4qxhz4arxxn2374jv0r7acv-source/modules/transposition.nix:70:32:
-
-           69|       mapAttrs
-           70|         (attrName: attrConfig: flake.${attrName}.${system})
-             |                                ^
-           71|         config.transposition;
+  meta = with lib; {
+    description = "A simple, yet powerful Minecraft custom launcher with a strong focus on the user experience";
+    homepage = "https://gdlauncher.com/";
+    license = licenses.bsl11;
+    mainProgram = "gdlauncher-carbon";
+    maintainers = with maintainers; [ ];
+    platforms = [ "x86_64-linux" ];
+  };
+}
 ```
+They update the version pretty frequently.

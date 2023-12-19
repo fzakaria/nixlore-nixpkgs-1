@@ -1,21 +1,15 @@
-From: "AlexChalk" <AlexChalk@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: console.font is correctly set, but then unset
-Date: Tue, 19 Dec 2023 03:10:08 +0000
-Message-ID: <274545.c1862035870@nixpkgs.nixlore.dev>
-In-Reply-To: <274545@nixpkgs.nixlore.dev>
-References: <274545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland-per-window-layout: 2.3.1 -> 2.4
+Date: Tue, 19 Dec 2023 06:42:37 +0000
+Message-ID: <274528.merged.1702968157@nixpkgs.nixlore.dev>
+In-Reply-To: <274528@nixpkgs.nixlore.dev>
+References: <274528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274545#issuecomment-1862035870
-X-GitHub-Login: AlexChalk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274528
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I solved this by adding the config for my device from https://github.com/NixOS/nixos-hardware ([this one](https://github.com/NixOS/nixos-hardware/blob/7763c6fd1f299cb9361ff2abf755ed9619ef01d6/lenovo/thinkpad/t480/default.nix)).
-
-My guess is it's one of these settings:
-
-https://github.com/NixOS/nixos-hardware/blob/7763c6fd1f299cb9361ff2abf755ed9619ef01d6/common/gpu/intel/default.nix#L3-L15
-
-https://github.com/NixOS/nixos-hardware/blob/7763c6fd1f299cb9361ff2abf755ed9619ef01d6/common/cpu/intel/cpu-only.nix#L4-L5
+Merged into master as 4fcaf2827c008dc46d67e90a2f796b15f071e4c6.

@@ -1,15 +1,15 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam crashes when opened
-Date: Tue, 19 Dec 2023 12:26:54 +0000
-Message-ID: <275384.c1862668712@nixpkgs.nixlore.dev>
-In-Reply-To: <275384@nixpkgs.nixlore.dev>
-References: <275384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: fix darwin build
+Date: Tue, 19 Dec 2023 12:29:20 +0000
+Message-ID: <275377.c1862672347@nixpkgs.nixlore.dev>
+In-Reply-To: <275377@nixpkgs.nixlore.dev>
+References: <275377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275384#issuecomment-1862668712
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275377#issuecomment-1862672347
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Steam needs to set up extra stuff (such as 32-bit drivers which I think is the problem here), you should use `programs.steam.enable = true` instead.
+@xanderio

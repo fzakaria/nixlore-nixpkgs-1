@@ -1,26 +1,36 @@
-From: "jjpe" <jjpe@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam crashes when opened
-Date: Tue, 19 Dec 2023 22:24:54 +0000
-Message-ID: <275384.c1863556643@nixpkgs.nixlore.dev>
-In-Reply-To: <275384@nixpkgs.nixlore.dev>
-References: <275384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: disable automatic advertise of HTTP/3 protocol support
+Date: Tue, 19 Dec 2023 22:26:47 +0000
+Message-ID: <275484.c1863558456@nixpkgs.nixlore.dev>
+In-Reply-To: <275484@nixpkgs.nixlore.dev>
+References: <275484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275384#issuecomment-1863556643
-X-GitHub-Login: jjpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275484#issuecomment-1863558456
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you using a Wayland-based desktop environmnent such as GNOME? Maybe Xwayland is missing in your setup.
+> So having an add_header statement in a location block means all the add_header statements from the parent block get ignored? Ouch. Yeah that makes sense then.
 
-I am using KDE / Xorg. 
-I did try KDE / Wayland today, but Steam itself was flickering so wildly it was plausibly seizure-inducing.
-That's something I've never seen before on Xorg, so I went back to my regular KDE / Xorg session.
-
-**EDIT:** 
-I just installed XWayland and tried KDE / Wayland again. 
-That works, so that just became the path of least resistance (sort of, the Steam flickering issue remains).
-
-That said, if anything else is needed from me, please let me know. 
-I'd still like this issue resolved.
+Yes, nginx ignores them.
+Example configuration:
+```
+  server {
+    ...
+    location / {
+      try_files $uri =404;
+    }
+    location ^~ /images/ {
+      try_files $uri =404;
+      alias /var/data/gitea/data/avatars/;
+      default_type "image";
+      add_header Cache-Control 'public, max-age=2419200, must-revalidate';
+    }
+    add_header Strict-Transport-Security 'max-age=63072000; includeSubDomains';
+    add_header Alt-Svc 'h3=":$server_port"; ma=86400';
+  }
+```
+If request the file `/index.html`, the server will return the following headers - `Strict-Transport-Security` and `Alt-Svc`
+But when requesting the file `/images/example.gif` only `Cache-Control`.

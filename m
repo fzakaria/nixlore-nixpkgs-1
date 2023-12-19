@@ -1,24 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.ollama-nvim: init at 2023-12-03
-Date: Tue, 19 Dec 2023 16:07:37 +0000
-Message-ID: <275437.rc1431629788@nixpkgs.nixlore.dev>
-In-Reply-To: <275437.rc1431625483@nixpkgs.nixlore.dev>
-References: <275437@nixpkgs.nixlore.dev> <275437.rc1431625483@nixpkgs.nixlore.dev>
+Subject: Re: Lack of QA for changes to `maintainers/maintainer-list.nix`
+Date: Tue, 19 Dec 2023 16:11:48 +0000
+Message-ID: <275410.c1863062953@nixpkgs.nixlore.dev>
+In-Reply-To: <275410@nixpkgs.nixlore.dev>
+References: <275410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275437#discussion_r1431629788
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275410#issuecomment-1863062953
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -920,6 +920,10 @@ self: super: {
->      dependencies = with self; [ telescope-nvim plenary-nvim ];
->    };
->  
-> +  ollama-nvim = super.ollama-nvim.overrideAttrs {
-> +    dependencies = with super; [ plenary-nvim ];
+Let's please keep this scoped towards only discussing a QA process for the maintainers file, and not go into other points of disagreement from the issues that sparked this discussion.
 
-Thank you for pointing this out !
-Fixed :)
+> A straightforward suggestion regarding this would be to install one or more maintainers for that file itself. These would have to review any PRs touching it before merging would be allowed.
+
+Proposal in #275443.

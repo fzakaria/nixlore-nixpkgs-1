@@ -1,19 +1,20 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: Watch the maintainers lists
-Date: Tue, 19 Dec 2023 16:59:53 +0000
-Message-ID: <275443.r1789337619@nixpkgs.nixlore.dev>
-In-Reply-To: <275443@nixpkgs.nixlore.dev>
-References: <275443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixpkgs-hammering: unstable-2023-03-09 -> unstable-2023-11-06
+Date: Tue, 19 Dec 2023 17:01:10 +0000
+Message-ID: <275453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275443#pullrequestreview-1789337619
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275453
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #273672.
 
-Please do remove this change if it ever becomes to painful
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275453
+base-commit: 093cffd33371b29257a4302206c214e87a0297ac

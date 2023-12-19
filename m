@@ -1,23 +1,51 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "maintainer-list: drop gm6k"
-Date: Tue, 19 Dec 2023 16:39:22 +0000
-Message-ID: <275396.c1863110690@nixpkgs.nixlore.dev>
-In-Reply-To: <275396@nixpkgs.nixlore.dev>
-References: <275396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opentofu: 1.6.0-beta5 -> 1.6.0-rc1
+Date: Tue, 19 Dec 2023 16:39:55 +0000
+Message-ID: <275449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275396#issuecomment-1863110690
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275449
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I fear that you would view this as a personal aggression
+Diff: https://github.com/opentofu/opentofu/compare/v1.6.0-beta5...v1.6.0-rc1
 
-> I kindly ask you to stop publicly stating anything which contains assumptions about the inner motives of other people's actions, and to keep any speculations for yourself.
+Changelog: https://github.com/opentofu/opentofu/blob/v1.6.0-rc1/CHANGELOG.md
 
-I'll let this sit for a moment before I get back to hopefully resolving this incident. Still, I'd like to raise awareness about how I'm not the only one who might want to think before assuming something about other people.
+## Description of changes
 
-My PR headlines were often edited as it felt appropriate, so there was no reason to assume I would even object. So, I don't know why you decided to leave the headline as it is. But publicly asking someone to refrain from a behaviour you employ yourself (openly speculating about other people) could be considered as verbal agression.
+## Things done
 
-I don't wish to take it as an offense, just saying that a calm and constructive discussion can't work this way. And this would be a pity considering your valuable contributions to several recent threads.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275449
+base-commit: 8b3fb82c6ddeef6dbfc9dbcaa2ec6f2b562a91a7

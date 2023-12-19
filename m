@@ -1,42 +1,98 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] prometheus-mysqld-exporter: 0.15.0 -> 0.15.1 (#275110)
-Date: Tue, 19 Dec 2023 20:46:20 +0000
-Message-ID: <275496.patch.4b31bd700485@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] python311Packages.anova-wifi: init at 0.10.3
+Date: Tue, 19 Dec 2023 20:46:21 +0000
+Message-ID: <275496.patch.2c47a72e2dc7@nixpkgs.nixlore.dev>
 In-Reply-To: <275496@nixpkgs.nixlore.dev>
 References: <275496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275496/commits/4b31bd70048590fbb7aa0f3e4cb77d02b27cf0e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275496/commits/2c47a72e2dc7c87a03347a13bcbe4472db62d1a5
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/mysqld-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/anova-wifi/default.nix     | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/anova-wifi/default.nix
 
-diff --git a/pkgs/servers/monitoring/prometheus/mysqld-exporter.nix b/pkgs/servers/monitoring/prometheus/mysqld-exporter.nix
-index f0d2ac078274..2e2bead90b35 100644
---- a/pkgs/servers/monitoring/prometheus/mysqld-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/mysqld-exporter.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/anova-wifi/default.nix b/pkgs/development/python-modules/anova-wifi/default.nix
+new file mode 100644
+index 000000000000..b6f885daf619
+--- /dev/null
++++ b/pkgs/development/python-modules/anova-wifi/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, poetry-core
++, aiohttp
++, sensor-state-data
++, pytestCheckHook
++, pytest-asyncio
++}:
++
++buildPythonPackage rec {
++  pname = "anova-wifi";
++  version = "0.10.3";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "Lash-L";
++    repo = "anova_wifi";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-tCmvp29KSCkc+g0w0odcB7vGjtDx6evac7XsHEF0syM=";
++  };
++
++  postPatch = ''
++      substituteInPlace pyproject.toml \
++        --replace "--cov=anova_wifi --cov-report=term-missing:skip-covered" ""
++    '';
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++    sensor-state-data
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-asyncio
++  ];
++
++  disabledTests = [
++    # Makes network calls
++    "test_async_data_1"
++  ];
++
++  pythonImportsCheck = [ "anova_wifi" ];
++
++  meta = with lib; {
++    description = "A Python package for reading anova sous vide api data";
++    homepage = "https://github.com/Lash-L/anova_wifi";
++    changelog = "https://github.com/Lash-L/anova_wifi/releases/tag/v${version}";
++    maintainers = with maintainers; [ jamiemagee ];
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6ec2f1204846..68a7d169b72c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -554,6 +554,8 @@ self: super: with self; {
  
- buildGoModule rec {
-   pname = "mysqld_exporter";
--  version = "0.15.0";
-+  version = "0.15.1";
+   anonip = callPackage ../development/python-modules/anonip { };
  
-   src = fetchFromGitHub {
-     owner = "prometheus";
-     repo = "mysqld_exporter";
-     rev = "v${version}";
--    sha256 = "sha256-LW9vH//TjnKbZGMF3owDSUx/Mu0TUuWxMtmdeKM/q7k=";
-+    sha256 = "sha256-P7EoWa0BWuAr3sjtrUxzofwlklhRLpzwpGVe31hFo7Q=";
-   };
++  anova-wifi = callPackage ../development/python-modules/anova-wifi { };
++
+   ansi2html = callPackage ../development/python-modules/ansi2html { };
  
--  vendorHash = "sha256-8zoiYSW8/z1Ch5W1WJHbWAPKFUOhUT8YcjrvyhwI+8w=";
-+  vendorHash = "sha256-GEL9sMwwdGqpklm4yKNqzSOM6I/JzZjg3+ZB2ix2M8w=";
- 
-   ldflags = let t = "github.com/prometheus/common/version"; in [
-     "-s" "-w"
+   ansi2image = callPackage ../development/python-modules/ansi2image { };

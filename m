@@ -1,51 +1,91 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] read-it-later: init at 0.5.0
-Date: Tue, 19 Dec 2023 16:42:36 +0000
-Message-ID: <275450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] read-it-later: init at 0.5.0
+Date: Tue, 19 Dec 2023 16:42:37 +0000
+Message-ID: <275450.patch.761476f10e89@nixpkgs.nixlore.dev>
+In-Reply-To: <275450@nixpkgs.nixlore.dev>
+References: <275450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275450/commits/761476f10e89fe0de5b714917fb5cb5e4a8ab87a
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Not tested on darwin, seemingly work?
-
-Closes https://github.com/NixOS/nixpkgs/issues/204794
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/re/read-it-later/package.nix | 66 +++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/re/read-it-later/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275450
-base-commit: 7a5842ac2e50ad324d57cce373256923749b5553
+diff --git a/pkgs/by-name/re/read-it-later/package.nix b/pkgs/by-name/re/read-it-later/package.nix
+new file mode 100644
+index 000000000000..f63d734093e9
+--- /dev/null
++++ b/pkgs/by-name/re/read-it-later/package.nix
+@@ -0,0 +1,66 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, rustPlatform
++, meson
++, ninja
++, pkg-config
++, rustc
++, cargo
++, wrapGAppsHook4
++, desktop-file-utils
++, libxml2
++, libadwaita
++, openssl
++, libsoup_3
++, webkitgtk_6_0
++, sqlite
++}:
++
++stdenv.mkDerivation rec {
++  pname = "read-it-later";
++  version = "0.5.0";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "World";
++    repo = pname;
++    rev = version;
++    hash = "sha256-A8u1fecJAsVlordgZmUJt/KZWxx6EWMhfdayKWHTTFY=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-wK7cegcjiu8i1Grey6ELoqAn2BrvElDXlCwafTLuFv0=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    rustPlatform.cargoSetupHook
++    rustc
++    cargo
++    wrapGAppsHook4
++    desktop-file-utils
++    libxml2.bin #xmllint
++  ];
++
++  buildInputs = [
++    libadwaita
++    openssl
++    libsoup_3
++    webkitgtk_6_0
++    sqlite
++  ];
++
++  meta = with lib; {
++    description = "A simple Wallabag client with basic features to manage articles";
++    homepage = "https://gitlab.gnome.org/World/read-it-later";
++    license = licenses.gpl3Plus;
++    mainProgram = "read-it-later";
++    maintainers = with maintainers; [ aleksana ];
++    platforms = platforms.unix;
++  };
++}

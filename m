@@ -1,22 +1,17 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] contour: 0.3.12.262 -> 0.4.0.6245
-Date: Tue, 19 Dec 2023 23:30:07 +0000
-Message-ID: <275529.c1863613374@nixpkgs.nixlore.dev>
-In-Reply-To: <275529@nixpkgs.nixlore.dev>
-References: <275529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: add desktop icon
+Date: Tue, 19 Dec 2023 23:30:34 +0000
+Message-ID: <275240.r1789860899@nixpkgs.nixlore.dev>
+In-Reply-To: <275240@nixpkgs.nixlore.dev>
+References: <275240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275529#issuecomment-1863613374
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275240#pullrequestreview-1789860899
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275529` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- boxed-cpp
-- contour
-- contour.terminfo
-- libunicode
+Reviewed-by: dblsaiko <dblsaiko@users.noreply.github.com>

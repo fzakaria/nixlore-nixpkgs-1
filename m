@@ -1,23 +1,15 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-music: 2.1.0 -> 3.1.0
-Date: Tue, 19 Dec 2023 21:42:16 +0000
-Message-ID: <274079.rc1431965258@nixpkgs.nixlore.dev>
-In-Reply-To: <274079.rc1431902993@nixpkgs.nixlore.dev>
-References: <274079@nixpkgs.nixlore.dev> <274079.rc1431902993@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_argos:_unstable-20230404_=E2=86=92_unstable-202?= =?utf-8?q?3-09-26?=
+Date: Tue, 19 Dec 2023 21:45:50 +0000
+Message-ID: <274134.c1863516447@nixpkgs.nixlore.dev>
+In-Reply-To: <274134@nixpkgs.nixlore.dev>
+References: <274134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274079#discussion_r1431965258
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274134#issuecomment-1863516447
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
-> @@ -93,6 +137,6 @@ buildNpmPackage {
->      license = licenses.mit;
->      maintainers = [ maintainers.aacebedo ];
->      mainProgram = "youtube-music";
-> -    platforms = platforms.all;
-> +    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
-
-I used the one that was build. The value is not so important to me, I just want to get this merged.
+Mm okay, I do see that. (On the other hand, why? It seems like reusing the evaluation it already does would be way more robust than scraping commit messages, not to mention more scalable than spending reviewers’ limited available time checking thousands of PRs for commit message standardization. Maybe a better topic for elsewhere. I’ll keep this in mind for now.)

@@ -1,40 +1,26 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.trimesh: 4.0.5 -> 4.0.6
-Date: Tue, 19 Dec 2023 13:26:19 +0000
-Message-ID: <275413.patch.385cb5a5f85c@nixpkgs.nixlore.dev>
-In-Reply-To: <275413@nixpkgs.nixlore.dev>
-References: <275413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.hopengpg-tools: Unmark broken
+Date: Tue, 19 Dec 2023 13:26:51 +0000
+Message-ID: <275414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275413/commits/385cb5a5f85c922eb9a28f5646872aea1df5b547
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275414
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mikedh/trimesh/releases/tag/4.0.6
----
- pkgs/development/python-modules/trimesh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/drduh/YubiKey-Guide/issues/370
+https://github.com/drduh/YubiKey-Guide/issues/406
 
-diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
-index 477fb3b97438..510956cb9c86 100644
---- a/pkgs/development/python-modules/trimesh/default.nix
-+++ b/pkgs/development/python-modules/trimesh/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "trimesh";
--  version = "4.0.5";
-+  version = "4.0.6";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ub/P7AO3CrTSHwVd8atz6HQN0LyP1WSCc+74/sds3fk=";
-+    hash = "sha256-wbcNtIErAOS2IHKNa+EfSEmxZulQ2TarBdO8SmtefU0=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+
+## Things done
+
+```
+$ nix build  .#legacyPackages.x86_64-linux.haskellPackages.hopenpgp-tools
+$
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275414
+base-commit: 233c67e6c55fa92a1eaa61719ac1489f0fb1096f

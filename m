@@ -1,22 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.qingping-ble: 0.8.2 -> 0.9.0
-Date: Tue, 19 Dec 2023 06:59:17 +0000
-Message-ID: <275256.c1862223300@nixpkgs.nixlore.dev>
-In-Reply-To: <275256@nixpkgs.nixlore.dev>
-References: <275256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.opower: 0.0.41 -> 0.1.0
+Date: Tue, 19 Dec 2023 06:59:21 +0000
+Message-ID: <275255.c1862223363@nixpkgs.nixlore.dev>
+In-Reply-To: <275255@nixpkgs.nixlore.dev>
+References: <275255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275256#issuecomment-1862223300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275255#issuecomment-1862223363
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 275255` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   4 packages built:
 
-- python310Packages.qingping-ble
-- python310Packages.qingping-ble.dist
-- python311Packages.qingping-ble
-- python311Packages.qingping-ble.dist
+- python310Packages.opower
+- python310Packages.opower.dist
+- python311Packages.opower
+- python311Packages.opower.dist

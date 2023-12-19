@@ -1,15 +1,27 @@
-From: "bollu" <bollu@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hotcrp: init at 3.0b3
-Date: Tue, 19 Dec 2023 13:08:00 +0000
-Message-ID: <275405.c1862728566@nixpkgs.nixlore.dev>
-In-Reply-To: <275405@nixpkgs.nixlore.dev>
-References: <275405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: fix darwin build
+Date: Tue, 19 Dec 2023 13:08:36 +0000
+Message-ID: <275377.c1862729441@nixpkgs.nixlore.dev>
+In-Reply-To: <275377@nixpkgs.nixlore.dev>
+References: <275377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275405#issuecomment-1862728566
-X-GitHub-Login: bollu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275377#issuecomment-1862729441
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm new to nixpkgs, and this package will probably have lots of stylistic issues. I will fix all of the formatting (thanks for the linting!).
+Result of `nixpkgs-review pr 275377` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 packages failed to build:
+
+- deno
+- python310Packages.nbdev
+- python310Packages.nbdev.dist
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- quarto
+- quartoMinimal
+- vimPlugins.denops-vim
+- vimPlugins.vim-pluto

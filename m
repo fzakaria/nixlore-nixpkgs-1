@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixpkgs-check-by-name: make all github-driven checks locally reproducible
-Date: Sat, 16 Dec 2023 02:27:33 +0000
-Message-ID: <266937.c1858685576@nixpkgs.nixlore.dev>
-In-Reply-To: <266937@nixpkgs.nixlore.dev>
-References: <266937@nixpkgs.nixlore.dev>
+Subject: Re: gitmoji broken
+Date: Tue, 19 Dec 2023 03:14:59 +0000
+Message-ID: <266783.c1862039736@nixpkgs.nixlore.dev>
+In-Reply-To: <266783@nixpkgs.nixlore.dev>
+References: <266783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266937#issuecomment-1858685576
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266783#issuecomment-1862039736
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To make this actually work it has to be implemented a bit differently, I'm doing that here: https://github.com/NixOS/nixpkgs/pull/274591
+I think <https://www.npmjs.com/package/meow> should be packaged to NixOS to make gitmoji work.

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: 9.5p1 -> 9.6p1
-Date: Tue, 19 Dec 2023 12:24:44 +0000
-Message-ID: <275249.c1862665445@nixpkgs.nixlore.dev>
-In-Reply-To: <275249@nixpkgs.nixlore.dev>
-References: <275249@nixpkgs.nixlore.dev>
+Subject: Re: Steam crashes when opened
+Date: Tue, 19 Dec 2023 12:26:54 +0000
+Message-ID: <275384.c1862668712@nixpkgs.nixlore.dev>
+In-Reply-To: <275384@nixpkgs.nixlore.dev>
+References: <275384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275249#issuecomment-1862665445
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275384#issuecomment-1862668712
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #275399
+Steam needs to set up extra stuff (such as 32-bit drivers which I think is the problem here), you should use `programs.steam.enable = true` instead.

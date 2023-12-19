@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "jurraca" <jurraca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] witness: 0.1.14 -> 0.2.0
-Date: Tue, 19 Dec 2023 10:19:18 +0000
-Message-ID: <275225.c1862488080@nixpkgs.nixlore.dev>
-In-Reply-To: <275225@nixpkgs.nixlore.dev>
-References: <275225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nostr-rs-relay: 0.8.12 -> 0.8.13
+Date: Tue, 19 Dec 2023 10:25:33 +0000
+Message-ID: <275367.c1862498069@nixpkgs.nixlore.dev>
+In-Reply-To: <275367@nixpkgs.nixlore.dev>
+References: <275367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275225#issuecomment-1862488080
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275367#issuecomment-1862498069
+X-GitHub-Login: jurraca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275225` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- witness
+tested on `x86_64-linux` :+1:

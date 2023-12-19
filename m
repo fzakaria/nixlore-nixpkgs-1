@@ -1,29 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Ryoschin" <Ryoschin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hareThirdParty.hare-ev: init at unstable-2023-10-31
-Date: Tue, 19 Dec 2023 17:04:13 +0000
-Message-ID: <274505.rc1431705564@nixpkgs.nixlore.dev>
-In-Reply-To: <274505.patch.9f1bfb2ad78b@nixpkgs.nixlore.dev>
-References: <274505@nixpkgs.nixlore.dev> <274505.patch.9f1bfb2ad78b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vinegar: add segrevert patch for wine 9.0-rc1-staging
+Date: Tue, 19 Dec 2023 17:07:36 +0000
+Message-ID: <274542.c1863166719@nixpkgs.nixlore.dev>
+In-Reply-To: <274542@nixpkgs.nixlore.dev>
+References: <274542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274505#discussion_r1431705564
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274542#issuecomment-1863166719
+X-GitHub-Login: Ryoschin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/hare-third-party/hare-ev/default.nix b/pkgs/development/hare-third-party/hare-ev/default.nix
-> @@ -0,0 +1,39 @@
-> +{ stdenv
-> +, lib
-> +, fetchFromSourcehut
-> +, hare
-> +, unstableGitUpdater
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-
-```suggestion
-stdenv.mkDerivation {
-```
-the rec here isn't used so we should remove it.
+So, does it work right now? And, is there anything more I have to wait for, at this point in time?

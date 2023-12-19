@@ -1,19 +1,15 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lack of QA for changes to `maintainers/maintainer-list.nix`
-Date: Tue, 19 Dec 2023 17:05:03 +0000
-Message-ID: <275410.c1863160024@nixpkgs.nixlore.dev>
-In-Reply-To: <275410@nixpkgs.nixlore.dev>
-References: <275410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.qxlsx: 1.4.6 -> 1.4.7
+Date: Tue, 19 Dec 2023 17:05:45 +0000
+Message-ID: <275215.merged.1703005545@nixpkgs.nixlore.dev>
+In-Reply-To: <275215@nixpkgs.nixlore.dev>
+References: <275215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275410#issuecomment-1863160024
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275215
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, on GitHub and more specifically the nixpkgs repo we almost exclusively handle the technical side of things
-
-Well, the maintainer list is currently maintained in code, so the platform where the repository resides should be an appropriate place to discuss how that's done.
-
-Of course, one might argue that this is a mistake in the first place considering the unclear situation regarding how to comply with the GDPR with such a setup. If we go that route, then yes, maintenance of the list should also be discussed somewhere else.
+Merged into master as 67402e9e6654882bebe2c504bbff2fa3457568ab.

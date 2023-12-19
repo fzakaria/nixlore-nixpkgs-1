@@ -1,91 +1,36 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] r2modman: use `finalAttrs` pattern
-Date: Tue, 19 Dec 2023 20:58:37 +0000
-Message-ID: <275499.patch.632170ae7a32@nixpkgs.nixlore.dev>
-In-Reply-To: <275499@nixpkgs.nixlore.dev>
-References: <275499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: disable automatic advertise of HTTP/3 protocol support
+Date: Tue, 19 Dec 2023 21:03:42 +0000
+Message-ID: <275484.rc1431936578@nixpkgs.nixlore.dev>
+In-Reply-To: <275484.patch.2fb0b52c5072@nixpkgs.nixlore.dev>
+References: <275484@nixpkgs.nixlore.dev> <275484.patch.2fb0b52c5072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275499/commits/632170ae7a32c550b5822bbd0523ba35a889b6f7
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275484#discussion_r1431936578
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/r2modman/default.nix | 30 +++++++++++++++---------------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -44,6 +44,28 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+> [...]
+> +    locations."^~ /assets/" = {
+> +      ...
+> +      extraConfig = ''
+> +        ...
+> +        add_header Alt-Svc 'h3=":$server_port"; ma=86400';
+> +      '';
+> +    };
+> +
 
-diff --git a/pkgs/games/r2modman/default.nix b/pkgs/games/r2modman/default.nix
-index b330b92305a5..8c284bece161 100644
---- a/pkgs/games/r2modman/default.nix
-+++ b/pkgs/games/r2modman/default.nix
-@@ -12,19 +12,19 @@
- , copyDesktopItems
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "r2modman";
-   version = "3.1.45";
- 
-   src = fetchFromGitHub {
-     owner = "ebkr";
-     repo = "r2modmanPlus";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-6o6iPDKKqCzt7H0a64HGTvEvwO6hjRh1Drl8o4x+4ew=";
-   };
- 
-   offlineCache = fetchYarnDeps {
--    yarnLock = "${src}/yarn.lock";
-+    yarnLock = "${finalAttrs.src}/yarn.lock";
-     hash = "sha256-CXitb/b2tvTfrkFrFv4KP4WdmMg+1sDtC/s2u5ezDfI=";
-   };
- 
-@@ -79,7 +79,7 @@ stdenv.mkDerivation rec {
-         dimensions=''${img#favicon-}
-         dimensions=''${dimensions%.png}
-         mkdir -p $out/share/icons/hicolor/$dimensions/apps
--        cp $img $out/share/icons/hicolor/$dimensions/apps/${pname}.png
-+        cp $img $out/share/icons/hicolor/$dimensions/apps/r2modman.png
-       done
-     )
- 
-@@ -93,11 +93,11 @@ stdenv.mkDerivation rec {
- 
-   desktopItems = [
-     (makeDesktopItem {
--      name = pname;
--      exec = pname;
--      icon = pname;
--      desktopName = pname;
--      comment = meta.description;
-+      name = "r2modman";
-+      exec = "r2modman";
-+      icon = "r2modman";
-+      desktopName = "r2modman";
-+      comment = finalAttrs.meta.description;
-       categories = [ "Game" ];
-       keywords = [ "launcher" "mod manager" "thunderstore" ];
-     })
-@@ -107,13 +107,13 @@ stdenv.mkDerivation rec {
-     rev-prefix = "v";
-   };
- 
--  meta = with lib; {
-+  meta = {
-+    changelog = "https://github.com/ebkr/r2modmanPlus/releases/tag/v${finalAttrs.version}";
-     description = "Unofficial Thunderstore mod manager";
-     homepage = "https://github.com/ebkr/r2modmanPlus";
--    changelog = "https://github.com/ebkr/r2modmanPlus/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ aidalgol huantian ];
-+    license = lib.licenses.mit;
-+    mainProgram = "r2modman";
-+    maintainers = with lib.maintainers; [ aidalgol huantian ];
-     inherit (electron.meta) platforms;
--    mainProgram = pname;
-   };
--}
-+})
+```suggestion
+    locations."/".extraConfig = ''
+      add_header Alt-Svc 'h3=":$server_port"; ma=86400';
+    '';
+
+    locations."^~ /assets/".extraConfig = ''
+      add_header Alt-Svc 'h3=":$server_port"; ma=86400';
+    '';
+```
+we can condense this a bit

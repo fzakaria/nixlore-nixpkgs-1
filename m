@@ -1,91 +1,49 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "Ex-32" <Ex-32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: disable automatic advertise of HTTP/3 protocol support
-Date: Tue, 19 Dec 2023 19:34:42 +0000
-Message-ID: <275484.patch.2fb0b52c5072@nixpkgs.nixlore.dev>
-In-Reply-To: <275484@nixpkgs.nixlore.dev>
-References: <275484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/binfmt: added assertion to prevent emulation of current system
+Date: Tue, 19 Dec 2023 19:37:52 +0000
+Message-ID: <275485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275484/commits/2fb0b52c5072da82e31ca58b46a673fd3876e0d5
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275485
+X-GitHub-Login: Ex-32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automatic advertise in the `http` block about support of HTTP/3
-protocol makes it difficult to automatically configure services
-to work with it.
-HTTP/3 availability must be manually advertised, preferably in
-each location block.
----
- nixos/doc/manual/release-notes/rl-2405.section.md    | 12 ++++++++++++
- nixos/modules/services/web-servers/nginx/default.nix |  6 ------
- .../services/web-servers/nginx/vhost-options.nix     |  7 +++----
- 3 files changed, 15 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index b347992031d9..cec9bbe2d99c 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -59,6 +59,18 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
- - `mkosi` was updated to v19. Parts of the user interface have changed. Consult the
-   [release notes](https://github.com/systemd/mkosi/releases/tag/v19) for a list of changes.
- 
-+- `services.nginx` will no longer advertise HTTP/3 availability automatically. This must now be manually added, preferably to each location block.
-+  Example:
-+
-+  ```nix
-+    locations."/".extraConfig = ''
-+      add_header Alt-Svc 'h3=":$server_port"; ma=86400';
-+    '';
-+    locations."^~ /assets/".extraConfig = ''
-+      add_header Alt-Svc 'h3=":$server_port"; ma=86400';
-+    '';
-+
-+  ```
- - The `kanata` package has been updated to v1.5.0, which includes [breaking changes](https://github.com/jtroo/kanata/releases/tag/v1.5.0).
- 
- - The latest available version of Nextcloud is v28 (available as `pkgs.nextcloud28`). The installation logic is as follows:
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index f44400eb4159..a3ee36093022 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -408,12 +408,6 @@ let
-             ssl_conf_command Options KTLS;
-           ''}
- 
--          ${optionalString (hasSSL && vhost.quic && vhost.http3)
--            # Advertise that HTTP/3 is available
--          ''
--            add_header Alt-Svc 'h3=":$server_port"; ma=86400';
--          ''}
--
-           ${mkBasicAuth vhostName vhost}
- 
-           ${optionalString (vhost.root != null) "root ${vhost.root};"}
-diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-index 64a95afab9f4..ea98439d3823 100644
---- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-@@ -235,9 +235,9 @@ with lib;
-         which can be achieved by setting `services.nginx.package = pkgs.nginxQuic;`
-         and activate the QUIC transport protocol
-         `services.nginx.virtualHosts.<name>.quic = true;`.
--        Note that HTTP/3 support is experimental and
--        *not* yet recommended for production.
-+        Note that HTTP/3 support is experimental and *not* yet recommended for production.
-         Read more at https://quic.nginx.org/
-+        HTTP/3 availability must be manually advertised, preferably in each location block.
-       '';
-     };
- 
-@@ -250,8 +250,7 @@ with lib;
-         which can be achieved by setting `services.nginx.package = pkgs.nginxQuic;`
-         and activate the QUIC transport protocol
-         `services.nginx.virtualHosts.<name>.quic = true;`.
--        Note that special application protocol support is experimental and
--        *not* yet recommended for production.
-+        Note that special application protocol support is experimental and *not* yet recommended for production.
-         Read more at https://quic.nginx.org/
-       '';
-     };
+This PR should fix [issue #218464](https://github.com/NixOS/nixpkgs/issues/218465) with a simple assertion that none of the system(s) passed into `boot.binfmt.emulatedSystems` are the current system.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275485
+base-commit: b0d1fe9a32113e0269fae0ea6dd00e5604ccf6a9

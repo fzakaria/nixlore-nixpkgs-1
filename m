@@ -1,20 +1,19 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fable: 4.5.0 -> 4.9.0, added updateScript
-Date: Tue, 19 Dec 2023 11:55:18 +0000
-Message-ID: <275359.rc1431308373@nixpkgs.nixlore.dev>
-In-Reply-To: <275359.rc1431305170@nixpkgs.nixlore.dev>
-References: <275359@nixpkgs.nixlore.dev> <275359.rc1431305170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: serve flac and ogg files
+Date: Tue, 19 Dec 2023 11:56:29 +0000
+Message-ID: <275383.r1788717167@nixpkgs.nixlore.dev>
+In-Reply-To: <275383@nixpkgs.nixlore.dev>
+References: <275383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275359#discussion_r1431308373
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275383#pullrequestreview-1788717167
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/fable/update.sh b/pkgs/development/tools/fable/update.sh
-> @@ -0,0 +1,39 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p curl gnused gawk nix-prefetch jq dotnet-sdk_6 nuget-to-nix
+Approved.
 
-thanks. this is artifact from where I copied it
+source: https://docs.nextcloud.com/server/latest/admin_manual/release_notes/upgrade_to_28.html
+
+Reviewed-by: dblsaiko <dblsaiko@users.noreply.github.com>

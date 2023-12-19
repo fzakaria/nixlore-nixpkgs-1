@@ -1,20 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-music: 2.1.0 -> 3.1.0
-Date: Tue, 19 Dec 2023 12:40:58 +0000
-Message-ID: <274079.rc1431353271@nixpkgs.nixlore.dev>
-In-Reply-To: <274079.patch.c747c6236436@nixpkgs.nixlore.dev>
-References: <274079@nixpkgs.nixlore.dev> <274079.patch.c747c6236436@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_argos:_unstable-20230404_=E2=86=92_unstable-202?= =?utf-8?q?3-09-26?=
+Date: Tue, 19 Dec 2023 12:45:01 +0000
+Message-ID: <274134.c1862694461@nixpkgs.nixlore.dev>
+In-Reply-To: <274134@nixpkgs.nixlore.dev>
+References: <274134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274079#discussion_r1431353271
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274134#issuecomment-1862694461
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
-> @@ -95,4 +139,4 @@ buildNpmPackage {
->      mainProgram = "youtube-music";
->      platforms = platforms.all;
+> @SuperSandro2000 since when are we against these? I am happy to use them and happy for every other person who does.
 
-This one is not true
+I don't know how to type those on a normal keyboard and I don't think I am alone with that. Also on mobile the standard special character keyboard doesn't contain it.
+This is just a minor inconvenience when working with those commits (e.g. grepping though the history) but still makes things yet a little more complex.
+
+Also I wouldn't be surprised if in unicode style there are at least two of those errors which are displayed very similar.

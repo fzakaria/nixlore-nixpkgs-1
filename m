@@ -1,15 +1,107 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add endle
-Date: Tue, 19 Dec 2023 16:16:10 +0000
-Message-ID: <275109.merged.1703002570@nixpkgs.nixlore.dev>
-In-Reply-To: <275109@nixpkgs.nixlore.dev>
-References: <275109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.ollama-nvim: init at 2023-12-03
+Date: Tue, 19 Dec 2023 16:16:52 +0000
+Message-ID: <275437.c1863071550@nixpkgs.nixlore.dev>
+In-Reply-To: <275437@nixpkgs.nixlore.dev>
+References: <275437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275109
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275437#issuecomment-1863071550
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2eb53cef84774971809e45c93ac13d6f420499f4.
+Result of `nixpkgs-review pr 275437` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  89 packages built:
+
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.adwaita-nvim
+- vimPlugins.barbar-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.ccc-nvim
+- vimPlugins.chadtree
+- vimPlugins.codeium-vim
+- vimPlugins.completion-treesitter
+- vimPlugins.copilot-lua
+- vimPlugins.crates-nvim
+- vimPlugins.dracula-nvim
+- vimPlugins.dropbar-nvim
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.fidget-nvim
+- vimPlugins.flit-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.go-nvim
+- vimPlugins.harpoon2
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.image-nvim
+- vimPlugins.inc-rename-nvim
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.lspcontainers-nvim
+- vimPlugins.luasnip
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.molten-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neogit
+- vimPlugins.neotest
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-jest
+- vimPlugins.nerdcommenter
+- vimPlugins.nightfox-nvim
+- vimPlugins.nvim-cokeline
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-hlslens
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-spider
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.gomod
+- vimPlugins.nvim-treesitter-parsers.haskell
+- vimPlugins.nvim-treesitter-parsers.nim
+- vimPlugins.nvim-treesitter-parsers.styled
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.v
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.nvim-ufo
+- vimPlugins.nvim-window-picker
+- vimPlugins.octo-nvim
+- vimPlugins.ollama-nvim
+- vimPlugins.orgmode
+- vimPlugins.playground
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.ssr
+- vimPlugins.telescope-live-grep-args-nvim
+- vimPlugins.telescope-sg
+- vimPlugins.text-case-nvim
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.unison
+- vimPlugins.vifm-vim
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-just
+- vimPlugins.vim-lsp-settings
+- vimPlugins.vim-matchup
+- vimPlugins.vim-mundo
+- vimPlugins.vim-pandoc
+- vimPlugins.vim-which-key
+- vimPlugins.vim-zettel
+- vimPlugins.vimtex

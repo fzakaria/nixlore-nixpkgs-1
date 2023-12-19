@@ -1,123 +1,51 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tracetest: init at 0.15.4
-Date: Tue, 19 Dec 2023 13:10:00 +0000
-Message-ID: <275406.patch.4b8e60f1dd84@nixpkgs.nixlore.dev>
-In-Reply-To: <275406@nixpkgs.nixlore.dev>
-References: <275406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] annotator: init at 1.2.1
+Date: Tue, 19 Dec 2023 13:11:01 +0000
+Message-ID: <275407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275406/commits/4b8e60f1dd841ebc303ccbe571f4d3bc51fc538b
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275407
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tracetest/package.nix | 98 +++++++++++++++++++++++++++
- 1 file changed, 98 insertions(+)
- create mode 100644 pkgs/by-name/tr/tracetest/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/tr/tracetest/package.nix b/pkgs/by-name/tr/tracetest/package.nix
-new file mode 100644
-index 000000000000..68a5e89ac62e
---- /dev/null
-+++ b/pkgs/by-name/tr/tracetest/package.nix
-@@ -0,0 +1,98 @@
-+{ lib
-+, buildNpmPackage
-+, buildGoModule
-+, fetchFromGitHub
-+, installShellFiles
-+, testers
-+, tracetest
-+}:
-+
-+let
-+  pname = "tracetest";
-+  version = "0.15.4";
-+  src = fetchFromGitHub {
-+    owner = "kubeshop";
-+    repo = "tracetest";
-+    rev = "v${version}";
-+    hash = "sha256-JOzQvG/10VL8s7D1X1M/lM+QUJlY+6z6NhUIhUhEsWA=";
-+  };
-+  ui = buildNpmPackage {
-+    inherit pname version src;
-+
-+    sourceRoot = "source/web";
-+
-+    npmDepsHash = "sha256-2FhPXNyDBDvRlHawYOF3VRdp9nqacZMi01gboHCkxns=";
-+
-+    npmPackFlags = [ "--ignore-scripts" ];
-+
-+    env.CYPRESS_INSTALL_BINARY = 0;
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      cp -r build $out
-+
-+      runHook postInstall
-+    '';
-+  };
-+in
-+buildGoModule rec {
-+  inherit pname version src;
-+
-+  vendorHash = "sha256-tB2arEMG0RCGuPR4QH73wDrAIZxdD0zEvOERoM/FTrw=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  subPackages = [ "cli" "server" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/kubeshop/tracetest/server/version.Version=${version}"
-+    "-X github.com/kubeshop/tracetest/cli/version.Version=${version}"
-+  ];
-+
-+  preBuild = ''
-+    cp -r ${ui} web/build
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    cp $GOPATH/bin/cli $out/bin/tracetest
-+    cp $GOPATH/bin/server $out/bin/tracetest-server
-+
-+    runHook postInstall
-+  '';
-+
-+  postInstall = ''
-+    installShellCompletion --cmd tracetest \
-+      --bash <($out/bin/tracetest completion bash) \
-+      --fish <($out/bin/tracetest completion fish) \
-+      --zsh <($out/bin/tracetest completion zsh)
-+
-+    installShellCompletion --cmd tracetest-server \
-+      --bash <($out/bin/tracetest-server completion bash) \
-+      --fish <($out/bin/tracetest-server completion fish) \
-+      --zsh <($out/bin/tracetest-server completion zsh)
-+  '';
-+
-+  passthru = {
-+    inherit ui;
-+    tests.version = testers.testVersion {
-+      package = tracetest;
-+      # tracetest CLI requires server to be setup
-+      command = "tracetest-server version";
-+    };
-+  };
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/kubeshop/tracetest/releases/tag/v${version}";
-+    description = "Build integration and end-to-end tests in minutes using OpenTelemetry and trace-based testing";
-+    homepage = "https://github.com/kubeshop/tracetest";
-+    license = licenses.mit;
-+    mainProgram = "tracetest";
-+    maintainers = with maintainers; [ gaelreyrol ];
-+  };
-+}
+Closes https://github.com/NixOS/nixpkgs/issues/157510
+
+Darwin support seems not available at the moment: https://github.com/phase1geo/Annotator/issues/49
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275407
+base-commit: 2b76501a4b83976b59a44fbad445e39eb4cc0704

@@ -1,47 +1,53 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "duament" <duament@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainer-list: drop gm6k
-Date: Tue, 19 Dec 2023 09:50:48 +0000
-Message-ID: <275370.patch.c0b8651ed455@nixpkgs.nixlore.dev>
-In-Reply-To: <275370@nixpkgs.nixlore.dev>
-References: <275370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/firewall-nftables: use named set for runtime manipulation
+Date: Tue, 19 Dec 2023 09:53:07 +0000
+Message-ID: <275371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275370/commits/c0b8651ed455eef4d008faf1e1af8925ac9dbce5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275371
+X-GitHub-Login: duament
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 49f9ceb4f71274bb25bfdd54f3974115d40d647c)
----
- maintainers/maintainer-list.nix                | 4 ----
- pkgs/by-name/mi/minetest-mapserver/package.nix | 2 +-
- 2 files changed, 1 insertion(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 79da9536127f..9d3efb74d1ff 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6678,10 +6678,6 @@
-     githubId = 1447245;
-     name = "Robin Gloster";
-   };
--  gm6k = {
--    email = "nix@quidecco.pl";
--    name = "Isidor Zeuner";
--  };
-   gmemstr = {
-     email = "git@gmem.ca";
-     github = "gmemstr";
-diff --git a/pkgs/by-name/mi/minetest-mapserver/package.nix b/pkgs/by-name/mi/minetest-mapserver/package.nix
-index 629a46511f50..67f16cdea2a1 100644
---- a/pkgs/by-name/mi/minetest-mapserver/package.nix
-+++ b/pkgs/by-name/mi/minetest-mapserver/package.nix
-@@ -23,6 +23,6 @@ buildGoModule rec {
-     changelog = "https://github.com/${pname}/mapserver/releases/tag/v${version}";
-     license = with licenses; [ mit cc-by-sa-30 ];
-     platforms = platforms.all;
--    maintainers = with maintainers; [ gm6k ];
-+    maintainers = with maintainers; [ ];
-   };
- }
+Split from #275126
+
+Use 3 named sets (`tcp-ports`, `udp-ports`, `interface-ports`) for open ports.
+
+This makes it easy to manipulate the firewall at runtime.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275371
+base-commit: 71d505009b68e8a7ad338be3dc0d67cd21645cb1

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trimesh: 4.0.5 -> 4.0.6
-Date: Tue, 19 Dec 2023 16:48:32 +0000
-Message-ID: <275413.merged.1703004512@nixpkgs.nixlore.dev>
-In-Reply-To: <275413@nixpkgs.nixlore.dev>
-References: <275413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.flask-jwt-extended: 4.5.3 -> 4.6.0
+Date: Tue, 19 Dec 2023 16:51:08 +0000
+Message-ID: <275395.r1789321147@nixpkgs.nixlore.dev>
+In-Reply-To: <275395@nixpkgs.nixlore.dev>
+References: <275395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275395#pullrequestreview-1789321147
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d40741ef51550abc435c8b9336948666e009ca31.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

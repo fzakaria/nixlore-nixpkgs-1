@@ -1,13 +1,13 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.packagesFromDirectoryRecursive: init
-Date: Tue, 19 Dec 2023 17:34:34 +0000
-Message-ID: <270537.rc1431737607@nixpkgs.nixlore.dev>
+Date: Tue, 19 Dec 2023 17:35:27 +0000
+Message-ID: <270537.rc1431738446@nixpkgs.nixlore.dev>
 In-Reply-To: <270537.rc1430807600@nixpkgs.nixlore.dev>
 References: <270537@nixpkgs.nixlore.dev> <270537.rc1430807600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#discussion_r1431737607
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#discussion_r1431738446
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            lib.filesystem.packagesFromDirectoryRecursive: Unsupported file type ${type} at path ${toString subdirectory}
 > +          '';
 
-I tried this, but because Nix can't differentiate between symlinks to files and symlinks to directories, the behavior was pretty confusing -- symlinks to individual nix files worked fine, but directories didn't show up at all.
+Ah yeah that's a good point!

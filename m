@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_mpvScripts.{blacklistExtensions,_seekTo}:_unsta?= =?utf-8?q?ble-2022-10-02_=E2=86=92_2023-11-25?=
-Date: Tue, 19 Dec 2023 13:00:16 +0000
-Message-ID: <272108.c1862716157@nixpkgs.nixlore.dev>
-In-Reply-To: <272108@nixpkgs.nixlore.dev>
-References: <272108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtkclipblock: init at 0.2.2
+Date: Tue, 19 Dec 2023 13:01:40 +0000
+Message-ID: <272092.rc1431375456@nixpkgs.nixlore.dev>
+In-Reply-To: <272092.rc1430655655@nixpkgs.nixlore.dev>
+References: <272092@nixpkgs.nixlore.dev> <272092.rc1430655655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272108#issuecomment-1862716157
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272092#discussion_r1431375456
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #275404
+> diff --git a/pkgs/by-name/gt/gtkclipblock/package.nix b/pkgs/by-name/gt/gtkclipblock/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    substituteInPlace subprojects/funchook-helper/subprojects/funchook/CMakeLists.txt \
+> +      --replace "GIT_REPOSITORY https://github.com/gdabah/distorm.git" "SOURCE_DIR ${distorm-src}"
+> +  '';
+> +
+> +  dontUseCmakeConfigure = true;
+> +
+> +  meta = with lib; {
+> +    description = "A hack to prevent GTK programs from interacting with the primary clipboard";
+
+https://search.nixos.org/packages?query=LD_PRELOAD

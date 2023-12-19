@@ -1,12 +1,12 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.google-cloud-trace: 1.11.3 -> 1.12.0
-Date: Tue, 19 Dec 2023 22:43:22 +0000
-Message-ID: <275524.patch.b74154b568b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.google-cloud-trace: update URLs
+Date: Tue, 19 Dec 2023 22:43:23 +0000
+Message-ID: <275524.patch.98e7866e60ca@nixpkgs.nixlore.dev>
 In-Reply-To: <275524@nixpkgs.nixlore.dev>
 References: <275524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275524/commits/b74154b568b0ac0c5269c8562a74ff3316d33fe8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275524/commits/98e7866e60cacfcdfc6cc14b07b2c936e849e616
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-trace/default.nix b/pkgs/development/python-modules/google-cloud-trace/default.nix
-index ac134f2472ca..470b5a623ed8 100644
+index 470b5a623ed8..98a62651013c 100644
 --- a/pkgs/development/python-modules/google-cloud-trace/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-trace/default.nix
-@@ -13,14 +13,14 @@
+@@ -50,8 +50,8 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "google-cloud-trace";
--  version = "1.11.3";
-+  version = "1.12.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ud0MLfv5Oy3AV6RdAkyMbCxM2+55txtfoekTB1eznFE=";
-+    hash = "sha256-IvbMxHbOMQHUH7q86sP+/N/gV9KWez6OIMAmcTY6Uko=";
+   meta = with lib; {
+     description = "Cloud Trace API client library";
+-    homepage = "https://github.com/googleapis/python-trace";
+-    changelog = "https://github.com/googleapis/python-trace/blob/v${version}/CHANGELOG.md";
++    homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-trace";
++    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-trace-v${version}/packages/google-cloud-trace/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ ];
    };
- 
-   propagatedBuildInputs = [

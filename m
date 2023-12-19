@@ -1,17 +1,29 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hareThirdParty.hare-ev: init at unstable-2023-10-31
-Date: Tue, 19 Dec 2023 18:29:28 +0000
-Message-ID: <274505.r1789489390@nixpkgs.nixlore.dev>
-In-Reply-To: <274505@nixpkgs.nixlore.dev>
-References: <274505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pdoc: 14.1.0 -> 14.2.0
+Date: Tue, 19 Dec 2023 18:41:28 +0000
+Message-ID: <274521.rc1431805281@nixpkgs.nixlore.dev>
+In-Reply-To: <274521.patch.628e3e2921e4@nixpkgs.nixlore.dev>
+References: <274521@nixpkgs.nixlore.dev> <274521.patch.628e3e2921e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274505#pullrequestreview-1789489390
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274521#discussion_r1431805281
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pdoc-pyo3-sample-library/default.nix b/pkgs/development/python-modules/pdoc-pyo3-sample-library/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +, fetchPypi
+> +, rustPlatform
+> +, cargo
+> +, rustc
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pdoc_pyo3_sample_library";
 
-Reviewed-by: onemoresuza <onemoresuza@users.noreply.github.com>
+```suggestion
+  pname = "pdoc-pyo3-sample-library";
+```

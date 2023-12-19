@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtkclipblock: init at 0.2.2
-Date: Tue, 19 Dec 2023 01:29:10 +0000
-Message-ID: <272092.rc1430807939@nixpkgs.nixlore.dev>
-In-Reply-To: <272092.rc1430655655@nixpkgs.nixlore.dev>
-References: <272092@nixpkgs.nixlore.dev> <272092.rc1430655655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/96] haskellPackages: update stackage and hackage
+Date: Tue, 19 Dec 2023 02:57:48 +0000
+Message-ID: <272097.c1862026457@nixpkgs.nixlore.dev>
+In-Reply-To: <272097@nixpkgs.nixlore.dev>
+References: <272097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272092#discussion_r1430807939
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097#issuecomment-1862026457
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gt/gtkclipblock/package.nix b/pkgs/by-name/gt/gtkclipblock/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    substituteInPlace subprojects/funchook-helper/subprojects/funchook/CMakeLists.txt \
-> +      --replace "GIT_REPOSITORY https://github.com/gdabah/distorm.git" "SOURCE_DIR ${distorm-src}"
-> +  '';
-> +
-> +  dontUseCmakeConfigure = true;
-> +
-> +  meta = with lib; {
-> +    description = "A hack to prevent GTK programs from interacting with the primary clipboard";
+@maralorn I haven't gotten around to fixing termonad yet.  It should be transitively broken because of `gi-vte`.
 
-We don't - or shouldn't - do hints of usage in `description`.
+How about marking `gi-vte` broken, and then termonad should be automatically marked transitively broken?

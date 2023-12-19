@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Tue, 19 Dec 2023 11:05:18 +0000
-Message-ID: <275195.rc1431252791@nixpkgs.nixlore.dev>
-In-Reply-To: <275195.rc1430931140@nixpkgs.nixlore.dev>
-References: <275195@nixpkgs.nixlore.dev> <275195.rc1430931140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainer-list: drop gm6k
+Date: Tue, 19 Dec 2023 11:05:36 +0000
+Message-ID: <275328.c1862556703@nixpkgs.nixlore.dev>
+In-Reply-To: <275328@nixpkgs.nixlore.dev>
+References: <275328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1431252791
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275328#issuecomment-1862556703
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +, pyyaml
-> +, scipy
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "torchrl";
-> +  version = "0.2.1";
-> +  format = "setuptools";
-
-Indeed it works !
+I did not revoke your maintenance status but you asked us to remove personal identifiable while threatening with legal consequences. Since this is a serious allegations it's better to be act fast and be better on the safe side. Feel free to open a pull request to restore this status if you have changed your mind. Currently it's too much of a legal minefield to me to readd your name without your explicit consent, so it's better if you do it yourself.

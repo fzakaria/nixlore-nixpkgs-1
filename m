@@ -1,27 +1,19 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] livekit: init at 1.5.1
-Date: Tue, 19 Dec 2023 05:13:49 +0000
-Message-ID: <271503.rc1430923063@nixpkgs.nixlore.dev>
-In-Reply-To: <271503.rc1416484332@nixpkgs.nixlore.dev>
-References: <271503@nixpkgs.nixlore.dev> <271503.rc1416484332@nixpkgs.nixlore.dev>
+Date: Tue, 19 Dec 2023 05:14:31 +0000
+Message-ID: <271503.r1788112971@nixpkgs.nixlore.dev>
+In-Reply-To: <271503@nixpkgs.nixlore.dev>
+References: <271503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271503#discussion_r1430923063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271503#pullrequestreview-1788112971
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/livekit/package.nix b/pkgs/by-name/li/livekit/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    hash = "sha256-3KRES/2mGO6b1ZZEGx29Yu5wgEG4NOJ7/J0xPvQiNWk=";
-> +  };
-> +
-> +  vendorHash = "sha256-5wByIkMs3321u4/2vPpsZ/L5zlcgrZo0b+NjeMR1RWE=";
-> +
-> +  subPackages = [ "cmd/server" ];
-> +
-> +  postInstall = "mv $out/bin/server $out/bin/livekit-server";
+Approved.
 
-I can't find any references, but for maintainability, it would be better to use an indented string for shell script.
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

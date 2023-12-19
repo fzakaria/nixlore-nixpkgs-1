@@ -1,19 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: fix sandbox issue with /bin/echo
-Date: Tue, 19 Dec 2023 19:31:49 +0000
-Message-ID: <275232.c1863359897@nixpkgs.nixlore.dev>
-In-Reply-To: <275232@nixpkgs.nixlore.dev>
-References: <275232@nixpkgs.nixlore.dev>
+Subject: Re: gotools conflicts with sox
+Date: Tue, 19 Dec 2023 19:32:01 +0000
+Message-ID: <275392.c1863360129@nixpkgs.nixlore.dev>
+In-Reply-To: <275392@nixpkgs.nixlore.dev>
+References: <275392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275232#issuecomment-1863359897
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275392#issuecomment-1863360129
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275232` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> But a "play" command in the env, to me at least, feels more audio-like than a go playground.
 
-  1 package built:
+This is something upstream should probably fix.
 
-- espanso
+
+
+> One alternative might be -- like we do for gopls, we separate the play package out into -- say -- goplay. But I don't totally like that either.
+
+I don't really want to split the package into multiple things or to consider what to build. 😓 
+
+> Perhaps we could close this, and I'll resolve the collision in my home manager settings:
+
+Yeah, this is probably the best unless the binary collision is really common.

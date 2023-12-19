@@ -1,17 +1,20 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnulib: Fix path to perl in prefix-gnulib-mk
-Date: Tue, 19 Dec 2023 12:09:02 +0000
-Message-ID: <274161.c1862642455@nixpkgs.nixlore.dev>
-In-Reply-To: <274161@nixpkgs.nixlore.dev>
-References: <274161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-music: 2.1.0 -> 3.1.0
+Date: Tue, 19 Dec 2023 12:40:58 +0000
+Message-ID: <274079.rc1431353271@nixpkgs.nixlore.dev>
+In-Reply-To: <274079.patch.c747c6236436@nixpkgs.nixlore.dev>
+References: <274079@nixpkgs.nixlore.dev> <274079.patch.c747c6236436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274161#issuecomment-1862642455
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274079#discussion_r1431353271
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your feedback, @SuperSandro2000, this PR's merge base has now been changed to `master`.
+> diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
+> @@ -95,4 +139,4 @@ buildNpmPackage {
+>      mainProgram = "youtube-music";
+>      platforms = platforms.all;
 
-Unfortunately I cannot answer that question with confidence, I assume that we never hit that code path. I only came across it while trying to manually build groff from within a `nix develop` shell.
+This one is not true

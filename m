@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: 23.11.29 -> 23.12.15
-Date: Tue, 19 Dec 2023 16:57:26 +0000
-Message-ID: <275040.merged.1703005046@nixpkgs.nixlore.dev>
-In-Reply-To: <275040@nixpkgs.nixlore.dev>
-References: <275040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipam: init at 0.3.0-1
+Date: Tue, 19 Dec 2023 16:58:43 +0000
+Message-ID: <274943.c1863143186@nixpkgs.nixlore.dev>
+In-Reply-To: <274943@nixpkgs.nixlore.dev>
+References: <274943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275040
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274943#issuecomment-1863143186
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1d9dd43f4b26db17a9fe83d1c238b3b37ef7d79.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1320

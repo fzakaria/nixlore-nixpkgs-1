@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.elasticsearch8: 8.11.0 -> 8.11.1
-Date: Tue, 19 Dec 2023 02:41:59 +0000
-Message-ID: <275318.patch.3c553dbb434b@nixpkgs.nixlore.dev>
-In-Reply-To: <275318@nixpkgs.nixlore.dev>
-References: <275318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio{,-plugins.wlrobs}: remove self as maintainer
+Date: Tue, 19 Dec 2023 02:42:31 +0000
+Message-ID: <275260.merged.1702953751@nixpkgs.nixlore.dev>
+In-Reply-To: <275260@nixpkgs.nixlore.dev>
+References: <275260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275318/commits/3c553dbb434bce2ecd7e418ecc07197f1b35c631
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275260
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/elasticsearch8/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/elasticsearch8/default.nix b/pkgs/development/python-modules/elasticsearch8/default.nix
-index b3c06adb539e..23187eb603e9 100644
---- a/pkgs/development/python-modules/elasticsearch8/default.nix
-+++ b/pkgs/development/python-modules/elasticsearch8/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "elasticsearch8";
--  version = "8.11.0";
-+  version = "8.11.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-+y9U5fscYLAfP6IhLxzUUOENaNC4i8NAPEFtVP5+HG4=";
-+    hash = "sha256-nY+qZ94uVBLMPb0i0k7gEUfcR5lsE6lcbtFtGQkTKeo=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as a1743eb1c9edd1db289ffd4cfb31f6b0105151e9.

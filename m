@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python311Packages.dvc-data: 2.24.0 -> 3.0.1, python311Packages.dvc-objects: 2.0.1 -> 3.0.0
-Date: Tue, 19 Dec 2023 07:12:28 +0000
-Message-ID: <274701.closed.1702969948@nixpkgs.nixlore.dev>
-In-Reply-To: <274701@nixpkgs.nixlore.dev>
-References: <274701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oterm: init at 0.1.17
+Date: Tue, 19 Dec 2023 07:12:55 +0000
+Message-ID: <274759.rc1431004449@nixpkgs.nixlore.dev>
+In-Reply-To: <274759.r1788226086@nixpkgs.nixlore.dev>
+References: <274759@nixpkgs.nixlore.dev> <274759.r1788226086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274701
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274759#discussion_r1431004449
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/oterm/default.nix b/pkgs/development/python-modules/oterm/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  buildInputs = [
+> +    ruff
+> +    black
+> +    pytest
+> +    pytest-asyncio
+> +    textual-dev
+> +    aiohttp
+> +  ];
+
+```suggestion
+```
+We don't need dev.dependencies for the packaging.

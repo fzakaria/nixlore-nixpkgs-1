@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gamescope: add update script
-Date: Tue, 19 Dec 2023 10:18:29 +0000
-Message-ID: <275372.patch.4a0f1c81d3ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gamescope: 3.13.19 -> 3.14.1
+Date: Tue, 19 Dec 2023 10:18:30 +0000
+Message-ID: <275372.patch.ed9221d40d23@nixpkgs.nixlore.dev>
 In-Reply-To: <275372@nixpkgs.nixlore.dev>
 References: <275372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275372/commits/4a0f1c81d3eee3fe19724a457e1520144cefbfdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275372/commits/ed9221d40d2373b80b9cd1eca5c0c270099ce2f2
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/applications/window-managers/gamescope/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/window-managers/gamescope/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/window-managers/gamescope/default.nix b/pkgs/applications/window-managers/gamescope/default.nix
-index 2326d686c2a2..7185f2288a01 100644
+index 7185f2288a01..eb78ae71a14f 100644
 --- a/pkgs/applications/window-managers/gamescope/default.nix
 +++ b/pkgs/applications/window-managers/gamescope/default.nix
-@@ -26,6 +26,7 @@
- , libdisplay-info
- , lib
- , makeBinaryWrapper
-+, nix-update-script
- , enableExecutable ? true
- , enableWsi ? true
- }:
-@@ -131,6 +132,8 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -r ${joshShaders}/* $out/share/gamescope/reshade/
-   '';
+@@ -13,6 +13,7 @@
+ , glm
+ , gbenchmark
+ , libcap
++, libavif
+ , SDL2
+ , pipewire
+ , pixman
+@@ -40,14 +41,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gamescope";
+-  version = "3.13.19";
++  version = "3.14.1";
  
-+  passthru.updateScript = nix-update-script {};
-+
-   meta = with lib; {
-     description = "SteamOS session compositing window manager";
-     homepage = "https://github.com/ValveSoftware/gamescope";
+   src = fetchFromGitHub {
+     owner = "ValveSoftware";
+     repo = "gamescope";
+     rev = "refs/tags/${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-WKQgVbuHvTbZnvTU5imV35AKZ4AF0EDsdESBZwVH7+M=";
++    hash = "sha256-lJt6JVolorQdrhumkW9yjyItxqpw6ZtEUbkjNqzHfb8=";
+   };
+ 
+   patches = [
+@@ -109,6 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
+     xorg.libXres
+     xorg.libXtst
+     xorg.libXxf86vm
++    libavif
+     libdrm
+     libliftoff
+     SDL2

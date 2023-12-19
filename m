@@ -1,15 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: fix darwin build
-Date: Tue, 19 Dec 2023 12:29:20 +0000
-Message-ID: <275377.c1862672347@nixpkgs.nixlore.dev>
-In-Reply-To: <275377@nixpkgs.nixlore.dev>
-References: <275377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Linux kernels 2023-12-19
+Date: Tue, 19 Dec 2023 12:30:29 +0000
+Message-ID: <275385.r1788770413@nixpkgs.nixlore.dev>
+In-Reply-To: <275385@nixpkgs.nixlore.dev>
+References: <275385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275377#issuecomment-1862672347
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275385#pullrequestreview-1788770413
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xanderio
+Approved.
+
+LGTM. Didn't test the RC6 yet for bcachefs but I think there should be no problem at this point.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

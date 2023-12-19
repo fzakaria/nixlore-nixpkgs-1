@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] `lib.fileset.gitTracked`: Support out-of-tree builds
-Date: Tue, 19 Dec 2023 16:54:23 +0000
-Message-ID: <273893.rc1431693732@nixpkgs.nixlore.dev>
+Date: Tue, 19 Dec 2023 16:55:14 +0000
+Message-ID: <273893.rc1431694776@nixpkgs.nixlore.dev>
 In-Reply-To: <273893.rc1431169357@nixpkgs.nixlore.dev>
 References: <273893@nixpkgs.nixlore.dev> <273893.rc1431169357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273893#discussion_r1431693732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273893#discussion_r1431694776
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    the function returns the Git-tracked files even in such a case.
 > +    So this function doesn't interfere with out-of-tree building.
 
-Yeah sgtm.
-
-I wish we could just claim equivalence, but for example `fetchGit` implements `export-ignore` by default for historic reasons.
+Oh the "default" part is WIP actually...

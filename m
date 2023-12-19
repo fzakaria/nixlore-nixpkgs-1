@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: 9.5p1 -> 9.6p1
-Date: Tue, 19 Dec 2023 12:17:14 +0000
-Message-ID: <275249.c1862654383@nixpkgs.nixlore.dev>
-In-Reply-To: <275249@nixpkgs.nixlore.dev>
-References: <275249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.djangorestframework-simplejwt: 5.3.0 -> 5.3.1
+Date: Tue, 19 Dec 2023 12:17:15 +0000
+Message-ID: <275298.merged.1702988235@nixpkgs.nixlore.dev>
+In-Reply-To: <275298@nixpkgs.nixlore.dev>
+References: <275298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275249#issuecomment-1862654383
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275298
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @wahjava
+Merged into master as 76edbde87df764d0046e1e09095c2e120ca1b721.

@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.aiosql:_9.0_=E2=86=92_9.1?=
-Date: Tue, 19 Dec 2023 03:34:12 +0000
-Message-ID: <272447.merged.1702956852@nixpkgs.nixlore.dev>
-In-Reply-To: <272447@nixpkgs.nixlore.dev>
-References: <272447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/96] haskellPackages: update stackage and hackage
+Date: Tue, 19 Dec 2023 08:23:19 +0000
+Message-ID: <272097.c1862315247@nixpkgs.nixlore.dev>
+In-Reply-To: <272097@nixpkgs.nixlore.dev>
+References: <272097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272447
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097#issuecomment-1862315247
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e25424390351cf15a51475218b12f663e15ecef1.
+Dhall PR https://github.com/NixOS/nixpkgs/pull/275353

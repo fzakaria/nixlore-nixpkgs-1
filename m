@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: 1.7.5004 -> 1.7.5318
-Date: Tue, 19 Dec 2023 12:46:33 +0000
-Message-ID: <273330.c1862696668@nixpkgs.nixlore.dev>
-In-Reply-To: <273330@nixpkgs.nixlore.dev>
-References: <273330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainer-list: make `github`, `githubId` mandatory fields
+Date: Tue, 19 Dec 2023 12:55:12 +0000
+Message-ID: <273220.c1862708657@nixpkgs.nixlore.dev>
+In-Reply-To: <273220@nixpkgs.nixlore.dev>
+References: <273220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273330#issuecomment-1862696668
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273220#issuecomment-1862708657
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3124
+Since there were only two accounts effecting this, why do we need go to through the RFC process? We are already almost living this and this just puts that into the rules. IMO the RFC is way to overblown for this change and it will only take longer and make everything more complex.

@@ -1,19 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overskride: init at 0.5.6
-Date: Tue, 19 Dec 2023 20:47:35 +0000
-Message-ID: <269055.c1863450473@nixpkgs.nixlore.dev>
-In-Reply-To: <269055@nixpkgs.nixlore.dev>
-References: <269055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] sqlite: 3.41.2 -> 3.43.2
+Date: Tue, 19 Dec 2023 21:47:09 +0000
+Message-ID: <268787.c1863517783@nixpkgs.nixlore.dev>
+In-Reply-To: <268787@nixpkgs.nixlore.dev>
+References: <268787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269055#issuecomment-1863450473
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268787#issuecomment-1863517783
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 269055` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- overskride
+@wmertens Please check up on the regressions, as this is blocking staging-next-23.05. Otherwise, we'll need to revert.

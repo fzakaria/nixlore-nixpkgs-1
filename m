@@ -1,17 +1,15 @@
-From: "mvisonneau" <mvisonneau@users.noreply.github.com>
+From: "bollu" <bollu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-gitlab-ci-pipelines-exporter: 0.5.5 -> 0.5.6
-Date: Tue, 19 Dec 2023 13:07:09 +0000
-Message-ID: <275103.r1788830180@nixpkgs.nixlore.dev>
-In-Reply-To: <275103@nixpkgs.nixlore.dev>
-References: <275103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hotcrp: init at 3.0b3
+Date: Tue, 19 Dec 2023 13:08:00 +0000
+Message-ID: <275405.c1862728566@nixpkgs.nixlore.dev>
+In-Reply-To: <275405@nixpkgs.nixlore.dev>
+References: <275405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275103#pullrequestreview-1788830180
-X-GitHub-Login: mvisonneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275405#issuecomment-1862728566
+X-GitHub-Login: bollu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mvisonneau <mvisonneau@users.noreply.github.com>
+I'm new to nixpkgs, and this package will probably have lots of stylistic issues. I will fix all of the formatting (thanks for the linting!).

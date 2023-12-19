@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-artifact-registry: 1.9.0 -> 1.10.0
-Date: Tue, 19 Dec 2023 17:16:04 +0000
-Message-ID: <275457.patch.66aefa229a54@nixpkgs.nixlore.dev>
-In-Reply-To: <275457@nixpkgs.nixlore.dev>
-References: <275457@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_fritzing_1.0.1_=E2=86=92_1.0.2?=
+Date: Tue, 19 Dec 2023 17:17:00 +0000
+Message-ID: <275458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275457/commits/66aefa229a5419578d4c5f1385c0cc4e44546c04
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275458
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-artifact-registry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: fritzing
+- Latest released version: 1.0.1 (not tagged, it appears to be https://github.com/fritzing/fritzing-app/commit/8f5f1373835050ce014299c78d91c24beea9b633 )
 
-diff --git a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
-index f778b745cb4c..38210fe9990b 100644
---- a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-artifact-registry";
--  version = "1.9.0";
-+  version = "1.10.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-NITSosBPrfpIC+FqVU0B5H5MT0taEjzTcl6GW03X8yU=";
-+    hash = "sha256-JrW6lkaRiVsisuOCHLNTxh6LF44PO/RhRfTkORDSIt4=";
-   };
- 
-   propagatedBuildInputs = [
+- Current version on the unstable channel: unstable-2022-07-01
+- Current version on the stable/release channel: unstable-2022-07-01
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@robberer @muscaln
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/275458

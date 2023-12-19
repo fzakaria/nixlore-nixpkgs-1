@@ -1,96 +1,173 @@
 From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libunicode: 0.3.0 -> 0.4.0
-Date: Tue, 19 Dec 2023 23:05:43 +0000
-Message-ID: <275529.patch.bf0cf6f215eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] contour: 0.3.12.262 -> 0.4.0.6245
+Date: Tue, 19 Dec 2023 23:05:44 +0000
+Message-ID: <275529.patch.fa7f4072d24c@nixpkgs.nixlore.dev>
 In-Reply-To: <275529@nixpkgs.nixlore.dev>
 References: <275529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275529/commits/bf0cf6f215eb30d6f00c0c50c948e28234b80b6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275529/commits/fa7f4072d24cf8a56aef48436059255eea76bf49
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libunicode/default.nix          |  9 ++++++---
- .../libunicode/remove-target-properties.diff  | 19 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  6 +++++-
- 3 files changed, 30 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/development/libraries/libunicode/remove-target-properties.diff
+ .../contour/contour-cmakelists.diff           | 20 ------------------
+ .../terminal-emulators/contour/default.nix    | 18 +++++++---------
+ .../contour/dont-fix-app-bundle.diff          | 21 +++++++++++++++++++
+ .../contour/macos-codesign.diff               | 21 -------------------
+ 4 files changed, 29 insertions(+), 51 deletions(-)
+ delete mode 100644 pkgs/applications/terminal-emulators/contour/contour-cmakelists.diff
+ create mode 100644 pkgs/applications/terminal-emulators/contour/dont-fix-app-bundle.diff
+ delete mode 100644 pkgs/applications/terminal-emulators/contour/macos-codesign.diff
 
-diff --git a/pkgs/development/libraries/libunicode/default.nix b/pkgs/development/libraries/libunicode/default.nix
-index 4241f5bc7676..725dacebcc25 100644
---- a/pkgs/development/libraries/libunicode/default.nix
-+++ b/pkgs/development/libraries/libunicode/default.nix
-@@ -10,15 +10,18 @@ let
-   };
- in stdenv.mkDerivation (final: {
-   pname = "libunicode";
--  version = "0.3.0-unstable-2023-03-05";
-+  version = "0.4.0";
+diff --git a/pkgs/applications/terminal-emulators/contour/contour-cmakelists.diff b/pkgs/applications/terminal-emulators/contour/contour-cmakelists.diff
+deleted file mode 100644
+index 2c958c4ce46d..000000000000
+--- a/pkgs/applications/terminal-emulators/contour/contour-cmakelists.diff
++++ /dev/null
+@@ -1,20 +0,0 @@
+-diff --git a/src/contour/display/CMakeLists.txt b/src/contour/display/CMakeLists.txt
+-index e2e9768c..fc1ea72f 100644
+---- a/src/contour/display/CMakeLists.txt
+-+++ b/src/contour/display/CMakeLists.txt
+-@@ -1,5 +1,5 @@
+- if(CONTOUR_QT_VERSION EQUAL "6")
+--   find_package(Qt6 COMPONENTS Core Gui OpenGLWidgets Widgets REQUIRED)
+-+   find_package(Qt6 COMPONENTS Core Gui OpenGLWidgets Widgets Multimedia REQUIRED)
+- else()
+-    find_package(Qt5 COMPONENTS Gui Widgets REQUIRED)  # apt install qtbase5-dev libqt5gui5
+- endif()
+-@@ -31,7 +31,7 @@ endif()
+- target_include_directories(ContourTerminalDisplay PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/../..")
+- target_link_libraries(ContourTerminalDisplay vtrasterizer)
+- if(CONTOUR_QT_VERSION EQUAL "6")
+--    target_link_libraries(ContourTerminalDisplay Qt6::Core Qt6::Gui Qt6::OpenGL Qt6::OpenGLWidgets Qt6::Widgets)
+-+    target_link_libraries(ContourTerminalDisplay Qt6::Core Qt6::Gui Qt6::OpenGL Qt6::OpenGLWidgets Qt6::Widgets Qt6::Multimedia)
+- else()
+-     target_link_libraries(ContourTerminalDisplay Qt5::Gui Qt5::Widgets)
+- endif()
+diff --git a/pkgs/applications/terminal-emulators/contour/default.nix b/pkgs/applications/terminal-emulators/contour/default.nix
+index 4a50625cc81e..a01975a73ef3 100644
+--- a/pkgs/applications/terminal-emulators/contour/default.nix
++++ b/pkgs/applications/terminal-emulators/contour/default.nix
+@@ -4,12 +4,14 @@
+ , fetchurl
+ , cmake
+ , pkg-config
++, boxed-cpp
+ , freetype
+ , fontconfig
+ , libunicode
+ , libutempter
+ , termbench-pro
+ , qtmultimedia
++, qt5compat
+ , wrapQtAppsHook
+ , pcre
+ , boost
+@@ -28,19 +30,18 @@
+ 
+ stdenv.mkDerivation (final: {
+   pname = "contour";
+-  version = "0.3.12.262";
++  version = "0.4.0.6245";
  
    src = fetchFromGitHub {
      owner = "contour-terminal";
-     repo = "libunicode";
--    rev = "65e0c6ddf9648b94aa9bc7dda0718401efa9ef8e";
--    hash = "sha256-F4CVU5MImkM571mD4iFxqTnNbk2GXKTGksqO4LH2uEk=";
-+    rev = "v${final.version}";
-+    hash = "sha256-Us3T4fnGsArdsVB7IUhwdex43C+H1+lfL8yK9enhf2c=";
+     repo = "contour";
+     rev = "v${final.version}";
+-    hash = "sha256-4R0NyUtsyr3plYfVPom+EjJ5W0Cb/uuaSB5zyJ0yIB4=";
++    hash = "sha256-0A3fGbQPfzV4V4f5GGyjbQLJK+tX7ZVerAL7TkHhjdo=";
    };
  
-+  # Fix: set_target_properties Can not find target to add properties to: Catch2, et al.
-+  patches = [ ./remove-target-properties.diff ];
-+
-   nativeBuildInputs = [ cmake python3 ];
-   buildInputs = [ catch2 fmt ];
+-  outputs = [ "out" "terminfo" ];
++  patches = [ ./dont-fix-app-bundle.diff ];
  
-diff --git a/pkgs/development/libraries/libunicode/remove-target-properties.diff b/pkgs/development/libraries/libunicode/remove-target-properties.diff
+-  # fix missing <QtMultimedia/QAudioSink> on Darwin and codesign the binary
+-  patches = [ ./contour-cmakelists.diff ./macos-codesign.diff ];
++  outputs = [ "out" "terminfo" ];
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -52,11 +53,13 @@ stdenv.mkDerivation (final: {
+   ] ++ lib.optionals stdenv.isDarwin [ sigtool ];
+ 
+   buildInputs = [
++    boxed-cpp
+     fontconfig
+     freetype
+     libunicode
+     termbench-pro
+     qtmultimedia
++    qt5compat
+     pcre
+     boost
+     catch2
+@@ -70,11 +73,6 @@ stdenv.mkDerivation (final: {
+ 
+   cmakeFlags = [ "-DCONTOUR_QT_VERSION=6" ];
+ 
+-  preConfigure = ''
+-    # Don't fix Darwin app bundle
+-    sed -i '/fixup_bundle/d' src/contour/CMakeLists.txt
+-  '';
+-
+   postInstall = ''
+     mkdir -p $out/nix-support $terminfo/share
+   '' + lib.optionalString stdenv.isDarwin ''
+diff --git a/pkgs/applications/terminal-emulators/contour/dont-fix-app-bundle.diff b/pkgs/applications/terminal-emulators/contour/dont-fix-app-bundle.diff
 new file mode 100644
-index 000000000000..4bf665cf3e7c
+index 000000000000..e5f8bb44c50c
 --- /dev/null
-+++ b/pkgs/development/libraries/libunicode/remove-target-properties.diff
-@@ -0,0 +1,19 @@
-+diff --git a/src/libunicode/CMakeLists.txt b/src/libunicode/CMakeLists.txt
-+index 6c5ac20..9fa13a3 100644
-+--- a/src/libunicode/CMakeLists.txt
-++++ b/src/libunicode/CMakeLists.txt
-+@@ -223,10 +223,10 @@ if(LIBUNICODE_TESTING)
-+     # supress conversion warnings for Catch2
-+     # https://github.com/catchorg/Catch2/issues/2583
-+     # https://github.com/SFML/SFML/blob/e45628e2ebc5843baa3739781276fa85a54d4653/test/CMakeLists.txt#L18-L22
-+-    set_target_properties(Catch2 PROPERTIES COMPILE_OPTIONS "" EXPORT_COMPILE_COMMANDS OFF)
-+-    set_target_properties(Catch2WithMain PROPERTIES EXPORT_COMPILE_COMMANDS OFF)
-+-    get_target_property(CATCH2_INCLUDE_DIRS Catch2 INTERFACE_INCLUDE_DIRECTORIES)
-+-    target_include_directories(Catch2 SYSTEM INTERFACE ${CATCH2_INCLUDE_DIRS})
-++    # set_target_properties(Catch2 PROPERTIES COMPILE_OPTIONS "" EXPORT_COMPILE_COMMANDS OFF)
-++    # set_target_properties(Catch2WithMain PROPERTIES EXPORT_COMPILE_COMMANDS OFF)
-++    # get_target_property(CATCH2_INCLUDE_DIRS Catch2 INTERFACE_INCLUDE_DIRECTORIES)
-++    # target_include_directories(Catch2 SYSTEM INTERFACE ${CATCH2_INCLUDE_DIRS})
++++ b/pkgs/applications/terminal-emulators/contour/dont-fix-app-bundle.diff
+@@ -0,0 +1,21 @@
++diff --git a/src/contour/CMakeLists.txt b/src/contour/CMakeLists.txt
++index 92afdf31..19416460 100644
++--- a/src/contour/CMakeLists.txt
+++++ b/src/contour/CMakeLists.txt
++@@ -496,11 +496,11 @@ elseif(APPLE)
++         endforeach()
 + 
-+     target_link_libraries(unicode_test unicode Catch2::Catch2WithMain fmt::fmt-header-only)
-+     add_test(unicode_test unicode_test)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 60b5802a02a5..1157fd3d3c27 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3063,6 +3063,7 @@ with pkgs;
-     inherit (darwin.apple_sdk_11_0.libs) utmp;
-     inherit (darwin) sigtool;
-     stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
-+    catch2 = catch2_3;
-     fmt = fmt_9;
-   };
- 
-@@ -23651,7 +23652,10 @@ with pkgs;
- 
-   libuldaq = callPackage ../development/libraries/libuldaq { };
- 
--  libunicode = callPackage ../development/libraries/libunicode { fmt = fmt_8; };
-+  libunicode = callPackage ../development/libraries/libunicode {
-+    catch2 = catch2_3;
-+    fmt = fmt_9;
-+  };
- 
-   libunwind =
-     if stdenv.isDarwin then darwin.libunwind
++         include(BundleUtilities)
++-        fixup_bundle(
++-            \"${BUNDLE_APP}\"
++-            \"\${PLUGIN_PATHS}\"
++-            \"${LIBS_SEARCH_DIRS}\"
++-        )
+++        # fixup_bundle(
+++        #     \"${BUNDLE_APP}\"
+++        #     \"\${PLUGIN_PATHS}\"
+++        #     \"${LIBS_SEARCH_DIRS}\"
+++        # )
++ 
++         # Post-fix libqcocoa.dylib platform plugin's rpath,
++         # The already provided rpath (@loader_path/../../../../lib) does not work
+diff --git a/pkgs/applications/terminal-emulators/contour/macos-codesign.diff b/pkgs/applications/terminal-emulators/contour/macos-codesign.diff
+deleted file mode 100644
+index 8e449dd0a493..000000000000
+--- a/pkgs/applications/terminal-emulators/contour/macos-codesign.diff
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/src/contour/CMakeLists.txt b/src/contour/CMakeLists.txt
+-index 0eebd585..5d0bc3c0 100644
+---- a/src/contour/CMakeLists.txt
+-+++ b/src/contour/CMakeLists.txt
+-@@ -145,6 +145,16 @@ if(CONTOUR_BUILD_WITH_MIMALLOC)
+-     target_link_libraries(contour mimalloc)
+- endif()
+- 
+-+if(APPLE)
+-+  add_custom_command(
+-+    TARGET contour POST_BUILD
+-+    WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+-+    COMMAND codesign --force --sign - contour.app/Contents/MacOS/contour
+-+    COMMENT "Codesigning macOS bundle executable"
+-+    VERBATIM
+-+  )
+-+endif()
+-+
+- if(NOT(WIN32))
+-     set(terminfo_file "contour.terminfo")
+-     set(terminfo_basedir "${CMAKE_CURRENT_BINARY_DIR}/terminfo")

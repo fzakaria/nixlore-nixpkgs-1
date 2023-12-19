@@ -1,21 +1,25 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "duament" <duament@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainer-list: drop gm6k
-Date: Tue, 19 Dec 2023 10:10:23 +0000
-Message-ID: <275328.c1862474207@nixpkgs.nixlore.dev>
-In-Reply-To: <275328@nixpkgs.nixlore.dev>
-References: <275328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-firewall-tool: add nftables support
+Date: Tue, 19 Dec 2023 10:15:46 +0000
+Message-ID: <275126.c1862482818@nixpkgs.nixlore.dev>
+In-Reply-To: <275126@nixpkgs.nixlore.dev>
+References: <275126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275328#issuecomment-1862474207
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275126#issuecomment-1862482818
+X-GitHub-Login: duament
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Under what conditions to lose maintainer status is described here: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md?plain=1#L45 ff. The author did not provide any evidence for the maintainer being unresponsive, and also did not wait for one week, so this PR is invalid as per our community guidelines.
+> I agree with [#275126 (review)](https://github.com/NixOS/nixpkgs/pull/275126#pullrequestreview-1785884754) to split out the required changes in the firewall module to the changes in the `nixos-firewall-tool`. The changes in the nftables module look quite sensible without `nixos-firewall-tool` too and I would like give people the options to discuss this separately. We can merge both PRs one after another later.
 
-Furthermore, the claims (which aren't relevant for revoking maintainer status) seem to be wrong. I could not find evidence anywhere for the maintainer asking to remove "all their personal information" from the repository. Furthermore, legal action cannot be confirmed since the author did not provide any court or file number to verify.
+You're right. I created #275371 for the firewall module change.
 
-Taking also into account that the author was involved in several attempts to boycott contributions from the maintainer for no obvious reason, this seems to be a case where the author abused his commit privilege for bullying a developer he has personal issues with.
+> Regarding your change at `nixos-firewall-tool` I'm not sure yet if it is a good idea to maintain two similarly looking programs as two different code bases.
+> 
+> Future changes in script can break CLI command compatibility with the other. Is this even a requirement?
+> 
+> Passing the backend as a package option causes `nix-shell` or `nix shell` commands or using it in `${pkgs.nixos-firewall-tool}` to always bring up the iptables version. This can lead to problems when integrating it into scripts for example. Do we care about this or should users rely on having the script in their path?
 
-Should this not be the case, the author can revert this commit, refrain from his attempt to push it to further branches, and publish a loud and unambiguous apology on Discourse and GitHub.
+I guess we can support both backends in one script and determine which one to use at runtime. Just check if `iptables` or `nft` command is in PATH? In this way, we don't need runtimeInputs any more. It also avoid the version mismatch problem.

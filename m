@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainer-list: drop gm6k
-Date: Tue, 19 Dec 2023 11:05:36 +0000
-Message-ID: <275328.c1862556703@nixpkgs.nixlore.dev>
-In-Reply-To: <275328@nixpkgs.nixlore.dev>
-References: <275328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
+Date: Tue, 19 Dec 2023 11:05:40 +0000
+Message-ID: <275195.rc1431253247@nixpkgs.nixlore.dev>
+In-Reply-To: <275195.rc1430934286@nixpkgs.nixlore.dev>
+References: <275195@nixpkgs.nixlore.dev> <275195.rc1430934286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275328#issuecomment-1862556703
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1431253247
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not revoke your maintenance status but you asked us to remove personal identifiable while threatening with legal consequences. Since this is a serious allegations it's better to be act fast and be better on the safe side. Feel free to open a pull request to restore this status if you have changed your mind. Currently it's too much of a legal minefield to me to readd your name without your explicit consent, so it's better if you do it yourself.
+> diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +  ]
+> +  ++ passthru.optional-dependencies.checkpointing
+> +  ;
+> +
+> +  meta = with lib; {
+> +    description = "A modular, primitive-first, python-first PyTorch library for Reinforcement Learning";
+> +    homepage = "https://github.com/pytorch/rl";
+> +    license = licenses.mit;
+
+Oh, I just saw your other comment: switching back to MIT only.

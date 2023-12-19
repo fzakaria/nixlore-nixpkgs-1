@@ -1,15 +1,15 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: 9.5p1 -> 9.6p1
-Date: Tue, 19 Dec 2023 11:53:45 +0000
-Message-ID: <275249.c1862620601@nixpkgs.nixlore.dev>
-In-Reply-To: <275249@nixpkgs.nixlore.dev>
-References: <275249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: update dhall and related packages
+Date: Tue, 19 Dec 2023 11:55:04 +0000
+Message-ID: <275353.c1862622171@nixpkgs.nixlore.dev>
+In-Reply-To: <275353@nixpkgs.nixlore.dev>
+References: <275353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275249#issuecomment-1862620601
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275353#issuecomment-1862622171
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that OpenSSH versions before 9.6 are affected by CVE-2023-48795 (MITM downgrade attack), see e.g. [here](https://www.openwall.com/lists/oss-security/2023/12/18/3) and [here](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-48795).
+Oh, wait. You manually updated the stackage.yaml. That will get overwritten by our next bump. But because that will be the update to LTS-22, this is an acceptable solution in this case. Just note that we will probably need some kind of fix again then.

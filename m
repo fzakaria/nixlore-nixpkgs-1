@@ -1,27 +1,19 @@
 From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ryzen_smu: init at 0.1.5, ryzen_monitor_ng: init at 2.0.5
-Date: Tue, 19 Dec 2023 02:57:33 +0000
-Message-ID: <271342.rc1430858541@nixpkgs.nixlore.dev>
-In-Reply-To: <271342.r1788015627@nixpkgs.nixlore.dev>
-References: <271342@nixpkgs.nixlore.dev> <271342.r1788015627@nixpkgs.nixlore.dev>
+Date: Tue, 19 Dec 2023 03:01:11 +0000
+Message-ID: <271342.r1788015627@nixpkgs.nixlore.dev>
+In-Reply-To: <271342@nixpkgs.nixlore.dev>
+References: <271342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#discussion_r1430858541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#pullrequestreview-1788015627
 X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/ryzen-smu.nix b/nixos/modules/hardware/ryzen-smu.nix
-> @@ -0,0 +1,26 @@
-> +{ config, lib, pkgs, ... }:
-> +
-> +with lib;
-> +
-> +let
-> +  cfg = config.hardware.ryzen_smu;
-> +  ryzen_smu = config.boot.kernelPackages.ryzen_smu;
+I would like to introduce these two patches to support Phonix and Rembrandt.
 
-I would like to add a warn for users installing `ryzenadj`
+https://github.com/Cryolitia/nixpkgs/commit/9aecdf4daaedca78bb47cea2442f5c5c96176b30#diff-2cc356432ce45563cde8df0d10e36f41c3524284e9ceb526c281f3a61219ffdaR44
 
-see: https://github.com/Cryolitia/nixpkgs/commit/3ad727527e6812d99ccd9670ae4fc7fc9c494d8b#diff-cfa37d3b44e600d07a4205281c998e804ef83b678a07590f509e8b42c1af4049R9
+Would you like to co-maintain the module ryzen-smu, together. I take the liberty of making this request. I would be honored if you would accept it.

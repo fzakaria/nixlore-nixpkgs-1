@@ -1,105 +1,21 @@
-From: "Rvfg" <i@rvf6.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/firewall-nftables: use named set for runtime manipulation
-Date: Tue, 19 Dec 2023 09:53:09 +0000
-Message-ID: <275371.patch.95ad7433744c@nixpkgs.nixlore.dev>
-In-Reply-To: <275371@nixpkgs.nixlore.dev>
-References: <275371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainer-list: drop gm6k
+Date: Tue, 19 Dec 2023 10:10:23 +0000
+Message-ID: <275328.c1862474207@nixpkgs.nixlore.dev>
+In-Reply-To: <275328@nixpkgs.nixlore.dev>
+References: <275328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275371/commits/95ad7433744c28d0298c0d230f419a05fe263515
-X-GitHub-Login: duament
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275328#issuecomment-1862474207
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/networking/firewall-nftables.nix | 50 ++++++++++++++-----
- 1 file changed, 38 insertions(+), 12 deletions(-)
+Under what conditions to lose maintainer status is described here: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md?plain=1#L45 ff. The author did not provide any evidence for the maintainer being unresponsive, and also did not wait for one week, so this PR is invalid as per our community guidelines.
 
-diff --git a/nixos/modules/services/networking/firewall-nftables.nix b/nixos/modules/services/networking/firewall-nftables.nix
-index d2b1dd045a8d..ee25592b5a89 100644
---- a/nixos/modules/services/networking/firewall-nftables.nix
-+++ b/nixos/modules/services/networking/firewall-nftables.nix
-@@ -2,7 +2,7 @@
- 
- let
- 
--  inherit (lib) mkIf mkOption types mdDoc optionalString concatStrings concatStringsSep hasPrefix mapAttrsToList;
-+  inherit (lib) mkIf mkOption types mdDoc optionalString concatStringsSep hasPrefix mapAttrsToList;
- 
-   cfg = config.networking.firewall;
- 
-@@ -10,11 +10,21 @@ let
-     map (x: ''"${x}"'') cfg.trustedInterfaces
-   );
- 
-+  writeElements = elements: optionalString (elements != "") "elements = { ${elements} }";
-+
-   portsToNftSet = ports: portRanges: concatStringsSep ", " (
-     map (x: toString x) ports
-     ++ map (x: "${toString x.from}-${toString x.to}") portRanges
-   );
- 
-+  interfacePorts = builtins.concatStringsSep ", " (builtins.concatLists (mapAttrsToList
-+  (interface: value:
-+    map (port: "${interface} . tcp . ${toString port}") value.allowedTCPPorts
-+    ++ map (range: "${interface} . tcp . ${toString range.from}-${toString range.to}") value.allowedTCPPortRanges
-+    ++ map (port: "${interface} . udp . ${toString port}") value.allowedUDPPorts
-+    ++ map (range: "${interface} . udp . ${toString range.from}-${toString range.to}") value.allowedUDPPortRanges
-+  ) cfg.interfaces));
-+
- in
- 
- {
-@@ -72,6 +82,30 @@ in
- 
-     networking.nftables.tables."nixos-fw".family = "inet";
-     networking.nftables.tables."nixos-fw".content = ''
-+        set tcp-ports {
-+          comment "Open TCP ports"
-+          type inet_service
-+          flags interval
-+          auto-merge
-+          ${writeElements (portsToNftSet cfg.allowedTCPPorts cfg.allowedTCPPortRanges)}
-+        }
-+
-+        set udp-ports {
-+          comment "Open UDP ports"
-+          type inet_service
-+          flags interval
-+          auto-merge
-+          ${writeElements (portsToNftSet cfg.allowedUDPPorts cfg.allowedUDPPortRanges)}
-+        }
-+
-+        set interface-ports {
-+          comment "Interface-specific open ports"
-+          type ifname . inet_proto . inet_service
-+          flags interval
-+          auto-merge
-+          ${writeElements interfacePorts}
-+        }
-+
-         ${optionalString (cfg.checkReversePath != false) ''
-           chain rpfilter {
-             type filter hook prerouting priority mangle + 10; policy drop;
-@@ -120,17 +154,9 @@ in
- 
-         chain input-allow {
- 
--          ${concatStrings (mapAttrsToList (iface: cfg:
--            let
--              ifaceExpr = optionalString (iface != "default") "iifname ${iface}";
--              tcpSet = portsToNftSet cfg.allowedTCPPorts cfg.allowedTCPPortRanges;
--              udpSet = portsToNftSet cfg.allowedUDPPorts cfg.allowedUDPPortRanges;
--            in
--            ''
--              ${optionalString (tcpSet != "") "${ifaceExpr} tcp dport { ${tcpSet} } accept"}
--              ${optionalString (udpSet != "") "${ifaceExpr} udp dport { ${udpSet} } accept"}
--            ''
--          ) cfg.allInterfaces)}
-+          tcp dport @tcp-ports accept
-+          udp dport @udp-ports accept
-+          iifname . meta l4proto . th dport @interface-ports accept
- 
-           ${optionalString cfg.allowPing ''
-             icmp type echo-request ${optionalString (cfg.pingLimit != null) "limit rate ${cfg.pingLimit}"} accept comment "allow ping"
+Furthermore, the claims (which aren't relevant for revoking maintainer status) seem to be wrong. I could not find evidence anywhere for the maintainer asking to remove "all their personal information" from the repository. Furthermore, legal action cannot be confirmed since the author did not provide any court or file number to verify.
+
+Taking also into account that the author was involved in several attempts to boycott contributions from the maintainer for no obvious reason, this seems to be a case where the author abused his commit privilege for bullying a developer he has personal issues with.
+
+Should this not be the case, the author can revert this commit, refrain from his attempt to push it to further branches, and publish a loud and unambiguous apology on Discourse and GitHub.

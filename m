@@ -1,31 +1,54 @@
 From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nitter: document requirement for guest accounts
-Date: Tue, 19 Dec 2023 15:57:50 +0000
-Message-ID: <275439.patch.23a56af4b403@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nitter: update tests to use guestAccounts
+Date: Tue, 19 Dec 2023 15:57:51 +0000
+Message-ID: <275439.patch.d380604c4464@nixpkgs.nixlore.dev>
 In-Reply-To: <275439@nixpkgs.nixlore.dev>
 References: <275439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275439/commits/23a56af4b40304234e71fb0350056046196953f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275439/commits/d380604c446487eaadd71284c7ceaec83eff4d8a
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/tests/nitter.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 619a77f4a9ca..b32064c60f07 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -39,6 +39,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+diff --git a/nixos/tests/nitter.nix b/nixos/tests/nitter.nix
+index 8bc55ba8c69f..114f1aac7c7a 100644
+--- a/nixos/tests/nitter.nix
++++ b/nixos/tests/nitter.nix
+@@ -1,13 +1,28 @@
+ import ./make-test-python.nix ({ pkgs, ... }:
  
- - `k9s` was updated to v0.29. There have been breaking changes in the config file format, check out the [changelog](https://github.com/derailed/k9s/releases/tag/v0.29.0) for details.
++let
++  # In a real deployment this should naturally not common from the nix store
++  # and be seeded via agenix or as a non-nix managed file.
++  #
++  # These credentials are from the nitter wiki and are expired. We must provide
++  # credentials in the correct format, otherwise nitter fails to start. They
++  # must not be valid, as unauthorized errors are handled gracefully.
++  guestAccountFile = pkgs.writeText "guest_accounts.jsonl" ''
++    {"oauth_token":"1719213587296620928-BsXY2RIJEw7fjxoNwbBemgjJhueK0m","oauth_token_secret":"N0WB0xhL4ng6WTN44aZO82SUJjz7ssI3hHez2CUhTiYqy"}
++  '';
++in
+ {
+   name = "nitter";
+   meta.maintainers = with pkgs.lib.maintainers; [ erdnaxe ];
  
-+- `nitter` requires a `guest_accounts.jsonl` to be provided as a path or loaded into the default location at `/var/lib/nitter/guest_accounts.jsonl`. See [Guest Account Branch Deployment](https://github.com/zedeus/nitter/wiki/Guest-Account-Branch-Deployment) for details.
-+
- - Invidious has changed its default database username from `kemal` to `invidious`. Setups involving an externally provisioned database (i.e. `services.invidious.database.createLocally == false`) should adjust their configuration accordingly. The old `kemal` user will not be removed automatically even when the database is provisioned automatically.(https://github.com/NixOS/nixpkgs/pull/265857)
+   nodes.machine = {
+-    services.nitter.enable = true;
+-    # Test CAP_NET_BIND_SERVICE
+-    services.nitter.server.port = 80;
++    services.nitter = {
++      enable = true;
++      # Test CAP_NET_BIND_SERVICE
++      server.port = 80;
++      # Provide dummy guest accounts
++      guestAccounts = guestAccountFile;
++    };
+   };
  
- - `mkosi` was updated to v19. Parts of the user interface have changed. Consult the
+   testScript = ''

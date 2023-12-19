@@ -1,17 +1,18 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "jjpe" <jjpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 12.6.6 -> 12.6.7
-Date: Tue, 19 Dec 2023 12:34:59 +0000
-Message-ID: <275334.r1788777430@nixpkgs.nixlore.dev>
-In-Reply-To: <275334@nixpkgs.nixlore.dev>
-References: <275334@nixpkgs.nixlore.dev>
+Subject: Re: Steam crashes when opened
+Date: Tue, 19 Dec 2023 12:36:33 +0000
+Message-ID: <275384.c1862682686@nixpkgs.nixlore.dev>
+In-Reply-To: <275384@nixpkgs.nixlore.dev>
+References: <275384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275334#pullrequestreview-1788777430
-X-GitHub-Login: juliendehos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275384#issuecomment-1862682686
+X-GitHub-Login: jjpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+As it turns out, `programs.steam.enable = true` was also in my configuration.nix.
+I've disabled the `environment.systemPackages` entry, and still get the same issue.
 
-Reviewed-by: juliendehos <juliendehos@users.noreply.github.com>
+So I guess the problem is with whatever `programs.steam.enable = true` does.

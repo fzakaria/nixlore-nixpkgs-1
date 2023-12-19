@@ -1,51 +1,42 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] chromium: drop inactive maintainers, CODEOWNERS: init chromium
-Date: Tue, 19 Dec 2023 17:18:53 +0000
-Message-ID: <275459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] chromium: drop inactive maintainers
+Date: Tue, 19 Dec 2023 17:18:54 +0000
+Message-ID: <275459.patch.477e7d6b60e8@nixpkgs.nixlore.dev>
+In-Reply-To: <275459@nixpkgs.nixlore.dev>
+References: <275459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275459/commits/477e7d6b60e817661632ff3a8aaf2e39c4cceadc
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Our [`./maintainers/README.md`](https://github.com/NixOS/nixpkgs/blob/67402e9e6654882bebe2c504bbff2fa3457568ab/maintainers/README.md#how-to-lose-maintainer-status) has a section titled "How to lose maintainer
+Our ./maintainers/README.md has a section titled "How to lose maintainer
 status", which describes an "inactivity measure":
 
-Maintainers how haven't reacted to "package-related notifications" for more than 3 months can be removed.
+Maintainers how haven't reacted to "package-related notifications" for
+more than 3 months can be removed.
 
-All those 4 maintainers (@primeos, @thefloweringash, @squalus, @michaeladler) that are getting dropped as part of this commit haven't responded to any such notifications (mostly review pings) for at least 3 months.
-
-I'll wait at least 1 week, just as [`./maintainers/README.md`](https://github.com/NixOS/nixpkgs/blob/67402e9e6654882bebe2c504bbff2fa3457568ab/maintainers/README.md#how-to-lose-maintainer-status) recommends, before merging this.
-
-This also adds me as the only GitHub CODEOWNER, a feature that requires write/commit access, for the package itself and the VM test (but not the nixos module), because ofborg pings are still somewhat unreliable.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+All those 4 maintainers that are getting dropped as part of this commit
+haven't responded to any such notifications (mostly review pings) for at
+least 3 months.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/275459
-base-commit: cf3205c5ef7813e2de3ffda8f25584106964403e
+ pkgs/applications/networking/browsers/chromium/browser.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
+index 909b506457e5..24811cc336b6 100644
+--- a/pkgs/applications/networking/browsers/chromium/browser.nix
++++ b/pkgs/applications/networking/browsers/chromium/browser.nix
+@@ -85,8 +85,8 @@ mkChromiumDerivation (base: rec {
+       then "https://github.com/ungoogled-software/ungoogled-chromium"
+       else "https://www.chromium.org/";
+     maintainers = with lib.maintainers; if ungoogled
+-      then [ squalus primeos michaeladler networkexception emilylange ]
+-      else [ primeos thefloweringash networkexception emilylange ];
++      then [ networkexception emilylange ]
++      else [ networkexception emilylange ];
+     license = if enableWideVine then lib.licenses.unfree else lib.licenses.bsd3;
+     platforms = lib.platforms.linux;
+     mainProgram = "chromium";

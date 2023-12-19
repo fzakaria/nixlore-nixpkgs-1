@@ -1,26 +1,107 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Tue, 19 Dec 2023 15:55:27 +0000
-Message-ID: <275195.c1863029233@nixpkgs.nixlore.dev>
-In-Reply-To: <275195@nixpkgs.nixlore.dev>
-References: <275195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.ollama-nvim: init at 2023-12-03
+Date: Tue, 19 Dec 2023 15:57:33 +0000
+Message-ID: <275437.c1863032985@nixpkgs.nixlore.dev>
+In-Reply-To: <275437@nixpkgs.nixlore.dev>
+References: <275437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#issuecomment-1863029233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275437#issuecomment-1863032985
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I released this PR a bit too soon.
-I realized that some tests require packages that depend on broken dependencies.
-Right now, I am struggling to fix `python311Packages.plotnine`...
-- ...which is required by `python311Packages.bsuite`...
-- ...which is required by `python311Packages.rlax`...
-- ...which is required by `python311Packages.dm-haiku`...
-- ...which is required by `python311Packages.open-spiel`...
-- ...which is required by `python311Packages.shimmy`...
-- ...which is required by the tests of `python311Packages.torchrl`.
+Result of `nixpkgs-review pr 275437` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Some `plotnine` tests fail for no reason. I can't replicate them in a non-nix environment (using a python `venv`).
-Progress tracked in https://github.com/NixOS/nixpkgs/pull/275438.
+  89 packages built:
+
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.adwaita-nvim
+- vimPlugins.barbar-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.ccc-nvim
+- vimPlugins.chadtree
+- vimPlugins.codeium-vim
+- vimPlugins.completion-treesitter
+- vimPlugins.copilot-lua
+- vimPlugins.crates-nvim
+- vimPlugins.dracula-nvim
+- vimPlugins.dropbar-nvim
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.fidget-nvim
+- vimPlugins.flit-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.go-nvim
+- vimPlugins.harpoon2
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.image-nvim
+- vimPlugins.inc-rename-nvim
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.lspcontainers-nvim
+- vimPlugins.luasnip
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.molten-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neogit
+- vimPlugins.neotest
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-jest
+- vimPlugins.nerdcommenter
+- vimPlugins.nightfox-nvim
+- vimPlugins.nvim-cokeline
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-hlslens
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-spider
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.gomod
+- vimPlugins.nvim-treesitter-parsers.haskell
+- vimPlugins.nvim-treesitter-parsers.nim
+- vimPlugins.nvim-treesitter-parsers.styled
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.v
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.nvim-ufo
+- vimPlugins.nvim-window-picker
+- vimPlugins.octo-nvim
+- vimPlugins.ollama-nvim
+- vimPlugins.orgmode
+- vimPlugins.playground
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.ssr
+- vimPlugins.telescope-live-grep-args-nvim
+- vimPlugins.telescope-sg
+- vimPlugins.text-case-nvim
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.unison
+- vimPlugins.vifm-vim
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-just
+- vimPlugins.vim-lsp-settings
+- vimPlugins.vim-matchup
+- vimPlugins.vim-mundo
+- vimPlugins.vim-pandoc
+- vimPlugins.vim-which-key
+- vimPlugins.vim-zettel
+- vimPlugins.vimtex

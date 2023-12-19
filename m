@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_argos:_unstable-20230404_=E2=86=92_unstable-202?= =?utf-8?q?3-09-26?=
-Date: Tue, 19 Dec 2023 19:17:38 +0000
-Message-ID: <274134.c1863342432@nixpkgs.nixlore.dev>
-In-Reply-To: <274134@nixpkgs.nixlore.dev>
-References: <274134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-music: 2.1.0 -> 3.1.0
+Date: Tue, 19 Dec 2023 19:47:58 +0000
+Message-ID: <274079.rc1431872485@nixpkgs.nixlore.dev>
+In-Reply-To: <274079.rc1431353271@nixpkgs.nixlore.dev>
+References: <274079@nixpkgs.nixlore.dev> <274079.rc1431353271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274134#issuecomment-1863342432
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274079#discussion_r1431872485
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Many `$EDITOR`s seems to turn `->` into `→`,
+> diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
+> @@ -95,4 +139,4 @@ buildNpmPackage {
+>      mainProgram = "youtube-music";
+>      platforms = platforms.all;
 
-Which ones? How is that feature called? I am actually interested in that feature but I've never seen this before.
+fixed

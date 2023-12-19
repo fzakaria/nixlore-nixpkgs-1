@@ -1,57 +1,37 @@
-From: "kmjayadeep" <kmjayadeep@users.noreply.github.com>
+From: "Jayadeep KM" <6793260+kmjayadeep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vit: 2.2.0 -> 2.3.2
-Date: Tue, 19 Dec 2023 01:03:05 +0000
-Message-ID: <275306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vit: 2.2.0 -> 2.3.2
+Date: Tue, 19 Dec 2023 01:03:06 +0000
+Message-ID: <275306.patch.a092e4c7be39@nixpkgs.nixlore.dev>
+In-Reply-To: <275306@nixpkgs.nixlore.dev>
+References: <275306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275306/commits/a092e4c7be399ccad81a7df9aa2facde027db385
 X-GitHub-Login: kmjayadeep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updating vit (taskwarrior front-end using ncurses) to 2.3.2
-
-Changelogs:
-
-* https://github.com/vit-project/vit/releases/tag/v2.3.0
-* https://github.com/vit-project/vit/releases/tag/v2.3.1
-* https://github.com/vit-project/vit/releases/tag/v2.3.2
-
-I'm fairly new to nix and this is my first contribution to nixpkgs. Thanks for reviewing!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/vit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275306
-base-commit: 4aeb82afc8f6e5f196b700565ecbe72480b13cfe
+diff --git a/pkgs/applications/misc/vit/default.nix b/pkgs/applications/misc/vit/default.nix
+index 4cae8df86a9f..b7594add350a 100644
+--- a/pkgs/applications/misc/vit/default.nix
++++ b/pkgs/applications/misc/vit/default.nix
+@@ -9,12 +9,12 @@ with python3Packages;
+ 
+ buildPythonApplication rec {
+   pname = "vit";
+-  version = "2.2.0";
++  version = "2.3.2";
+   disabled = lib.versionOlder python.version "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-6GbIc5giuecxUqswyaAJw675R1M8BvelyyRNFcTqKW8=";
++    sha256 = "sha256-qDfY6GWnDQ44Sh540xQzDwANEI+mLjpy2a7G3sfKIzw=";
+   };
+ 
+   propagatedBuildInputs = [

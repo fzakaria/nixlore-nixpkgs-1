@@ -1,17 +1,19 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-authentication-service: init at 0.7.0
-Date: Tue, 19 Dec 2023 00:56:05 +0000
-Message-ID: <275057.c1861929038@nixpkgs.nixlore.dev>
-In-Reply-To: <275057@nixpkgs.nixlore.dev>
-References: <275057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2023.12 -> 1.2023.13
+Date: Tue, 19 Dec 2023 01:02:19 +0000
+Message-ID: <275066.r1787933495@nixpkgs.nixlore.dev>
+In-Reply-To: <275066@nixpkgs.nixlore.dev>
+References: <275066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275057#issuecomment-1861929038
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275066#pullrequestreview-1787933495
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was missing `translations` path.
+Approved.
 
-I started something regarding module / test in this branch: https://github.com/teutat3s/nixpkgs/commit/287fbae6e5bbc5baed1fef45c9497327f067c1d3
+Built on `x86_64-darwin` and tested executable.
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

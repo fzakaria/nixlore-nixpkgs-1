@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.rlax: fix build
-Date: Tue, 19 Dec 2023 23:12:03 +0000
-Message-ID: <275438.r1789844273@nixpkgs.nixlore.dev>
-In-Reply-To: <275438@nixpkgs.nixlore.dev>
-References: <275438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: fix darwin build
+Date: Tue, 19 Dec 2023 23:13:49 +0000
+Message-ID: <275377.c1863600556@nixpkgs.nixlore.dev>
+In-Reply-To: <275377@nixpkgs.nixlore.dev>
+References: <275377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275438#pullrequestreview-1789844273
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275377#issuecomment-1863600556
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like this is still a WIP, but my review was requested so providing some feedback in its current state
+Oh I guess I didnt actually push. I did change the substitute to work but its not showing up on GH

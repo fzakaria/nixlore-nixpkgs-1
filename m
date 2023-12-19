@@ -1,17 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] appimageTools.wrapAppImage: remove version from `pname`
-Date: Mon, 18 Dec 2023 21:29:16 +0000
-Message-ID: <271071.c1861698400@nixpkgs.nixlore.dev>
-In-Reply-To: <271071@nixpkgs.nixlore.dev>
-References: <271071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ryzen_smu: init at 0.1.5, ryzen_monitor_ng: init at 2.0.5
+Date: Tue, 19 Dec 2023 02:55:13 +0000
+Message-ID: <271342.rc1430857307@nixpkgs.nixlore.dev>
+In-Reply-To: <271342.r1788015627@nixpkgs.nixlore.dev>
+References: <271342@nixpkgs.nixlore.dev> <271342.r1788015627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271071#issuecomment-1861698400
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#discussion_r1430857307
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any interest in merging this? 
+> diff --git a/pkgs/os-specific/linux/ryzen-smu/monitor-cpu.nix b/pkgs/os-specific/linux/ryzen-smu/monitor-cpu.nix
+> @@ -0,0 +1,36 @@
+> +{ lib, stdenv, fetchFromGitLab }:
 
-If so please either run a nixpkgs-review right before doing so or let me know, because [more affected packages keep being added](https://github.com/NixOS/nixpkgs/pull/270664) and i'd like to have a list of what to fix in https://github.com/NixOS/nixpkgs/pull/273719
+I don't think it's a good idea to separate `monitor-cpu` from `ryzen-smu`, there's written in [`README.md`](https://gitlab.com/leogx9r/ryzen_smu/-/blob/master/README.md?ref_type=heads&plain=1#L413) that
+
+> This header file must be compatible with the version of the driver installed.
+
+, and the `monitor-cpu` uses the header file `libsmu.h`.
+
+Separating them may cause version inconsistency, and people may forget to enable ryzen_smu option or even install it on a non-nixos system.
+
+Plus, the name `monitor-cpu` is too common but actually it's for AMD Ryzen processors only.

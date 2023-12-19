@@ -1,15 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.apycula: 0.9.1 -> 0.10.0
-Date: Tue, 19 Dec 2023 06:40:28 +0000
-Message-ID: <275175.merged.1702968028@nixpkgs.nixlore.dev>
-In-Reply-To: <275175@nixpkgs.nixlore.dev>
-References: <275175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] image/repart: build image with buildPackages
+Date: Tue, 19 Dec 2023 06:41:32 +0000
+Message-ID: <275283.rc1430982909@nixpkgs.nixlore.dev>
+In-Reply-To: <275283.rc1430936694@nixpkgs.nixlore.dev>
+References: <275283@nixpkgs.nixlore.dev> <275283.rc1430936694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275175
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275283#discussion_r1430982909
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6c0129bd5800fdf1ebcaba6bbea5febf9dfe69c.
+> diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
+> @@ -183,30 +156,12 @@ in
+> [...]
+> -          --seed="${cfg.seed}" \
+> -          --definitions="$amendedRepartDefinitions" \
+> -          --split="${lib.boolToString cfg.split}" \
+> -          --json=pretty \
+> -          image.raw \
+> -          | tee repart-output.json
+> -      '';
+> +      pkgs.buildPackages.callPackage
+
+See further comments on this PR.

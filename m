@@ -1,54 +1,48 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd/initrd: add systemd-makefs unconditionally
-Date: Tue, 19 Dec 2023 06:44:38 +0000
-Message-ID: <275340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd/initrd: add systemd-makefs unconditionally
+Date: Tue, 19 Dec 2023 06:44:39 +0000
+Message-ID: <275340.patch.5a57cde1105d@nixpkgs.nixlore.dev>
+In-Reply-To: <275340@nixpkgs.nixlore.dev>
+References: <275340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275340/commits/5a57cde1105ddfaa1f24d5661f74adbd8787ce6d
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 As discussed in
-https://github.com/NixOS/nixpkgs/issues/274310#issuecomment-1861842634, the size increase is negligible, and this might be triggered via fstab options or the cmdline too.
+https://github.com/NixOS/nixpkgs/issues/274310#issuecomment-1861842634,
+the size increase is negligible, and this might be triggered via fstab
+options or the cmdline too.
 
 systemd-growfs is an online operation, so it's taken care of in stage 2.
 
 Fixes https://github.com/NixOS/nixpkgs/issues/274310.
-
-## Things done
-
-Ran `nixosTests.systemd-initrd-luks-keyfile`, which uses the autoFormat functionality.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/systemd/initrd.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275340
-base-commit: 4eb7d08b2a2237820b13feb220c5eeba3c4db565
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index 0e7d59b32075..d7e8a67c4bc9 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -90,8 +90,6 @@ let
+ 
+   fileSystems = filter utils.fsNeededForBoot config.system.build.fileSystems;
+ 
+-  needMakefs = lib.any (fs: fs.autoFormat) fileSystems;
+-
+   kernel-name = config.boot.kernelPackages.kernel.name or "kernel";
+   modulesTree = config.system.modulesTree.override { name = kernel-name + "-modules"; };
+   firmware = config.hardware.firmware;
+@@ -430,7 +428,7 @@ in {
+         "${cfg.package}/lib/systemd/systemd-fsck"
+         "${cfg.package}/lib/systemd/systemd-hibernate-resume"
+         "${cfg.package}/lib/systemd/systemd-journald"
+-        (lib.mkIf needMakefs "${cfg.package}/lib/systemd/systemd-makefs")
++        "${cfg.package}/lib/systemd/systemd-makefs"
+         "${cfg.package}/lib/systemd/systemd-modules-load"
+         "${cfg.package}/lib/systemd/systemd-remount-fs"
+         "${cfg.package}/lib/systemd/systemd-shutdown"

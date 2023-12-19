@@ -1,25 +1,49 @@
-From: "duament" <duament@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-firewall-tool: add nftables support
-Date: Tue, 19 Dec 2023 10:15:46 +0000
-Message-ID: <275126.c1862482818@nixpkgs.nixlore.dev>
-In-Reply-To: <275126@nixpkgs.nixlore.dev>
-References: <275126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] openvr: 1.26.7 -> 2.2.3, gamescope: 3.13.19 -> 3.14.1
+Date: Tue, 19 Dec 2023 10:18:27 +0000
+Message-ID: <275372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275126#issuecomment-1862482818
-X-GitHub-Login: duament
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275372
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I agree with [#275126 (review)](https://github.com/NixOS/nixpkgs/pull/275126#pullrequestreview-1785884754) to split out the required changes in the firewall module to the changes in the `nixos-firewall-tool`. The changes in the nftables module look quite sensible without `nixos-firewall-tool` too and I would like give people the options to discuss this separately. We can merge both PRs one after another later.
+## Description of changes
 
-You're right. I created #275371 for the firewall module change.
+https://github.com/ValveSoftware/openvr/compare/v1.26.7...v2.2.3
 
-> Regarding your change at `nixos-firewall-tool` I'm not sure yet if it is a good idea to maintain two similarly looking programs as two different code bases.
-> 
-> Future changes in script can break CLI command compatibility with the other. Is this even a requirement?
-> 
-> Passing the backend as a package option causes `nix-shell` or `nix shell` commands or using it in `${pkgs.nixos-firewall-tool}` to always bring up the iptables version. This can lead to problems when integrating it into scripts for example. Do we care about this or should users rely on having the script in their path?
+## Things done
 
-I guess we can support both backends in one script and determine which one to use at runtime. Just check if `iptables` or `nft` command is in PATH? In this way, we don't need runtimeInputs any more. It also avoid the version mismatch problem.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275372
+base-commit: f9798440511a644ba4ca23db6b6df15d11553b24

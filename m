@@ -1,17 +1,23 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hopengpg-tools: Unmark broken
-Date: Tue, 19 Dec 2023 14:33:58 +0000
-Message-ID: <275414.c1862871496@nixpkgs.nixlore.dev>
-In-Reply-To: <275414@nixpkgs.nixlore.dev>
-References: <275414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamtk: 6.16 -> 6.17
+Date: Tue, 19 Dec 2023 14:39:07 +0000
+Message-ID: <275354.r1789012973@nixpkgs.nixlore.dev>
+In-Reply-To: <275354@nixpkgs.nixlore.dev>
+References: <275354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275414#issuecomment-1862871496
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275354#pullrequestreview-1789012973
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, sorry. I just noticed you are manually editing hackage-packages.nix. That won’t work because that file gets frequently auto-regenerated.
+Approved.
 
-The correct solution is to override this in configuration-common.nix. You can have a look at that file it has plenty of examples and your case is a very usual one.
+LGTM!
+
+* Changes reviewed.
+* `clamtk` functionality tested (by opening the window and scanning a file and a directory).
+* Man page viewed with `man --manpath="$(nix path-info ./nixpkgs#clamtk.man)/share/man" clamtk`.
+
+Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>

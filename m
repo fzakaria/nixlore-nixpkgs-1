@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinnamon.xreader: 3.8.4 -> 4.0.0
-Date: Tue, 19 Dec 2023 05:22:39 +0000
-Message-ID: <275333.patch.63b6f78b9c82@nixpkgs.nixlore.dev>
-In-Reply-To: <275333@nixpkgs.nixlore.dev>
-References: <275333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
+Date: Tue, 19 Dec 2023 05:24:44 +0000
+Message-ID: <275195.rc1430928661@nixpkgs.nixlore.dev>
+In-Reply-To: <275195.patch.1642ca6fc6f0@nixpkgs.nixlore.dev>
+References: <275195@nixpkgs.nixlore.dev> <275195.patch.1642ca6fc6f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275333/commits/63b6f78b9c82da1bb49ebc4bbc297b17a4a9975d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1430928661
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/cinnamon/xreader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +  nativeCheckInputs = [
+> +    h5py
+> +    pytestCheckHook
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "TensorDict is a pytorch dedicated tensor container";
 
-diff --git a/pkgs/desktops/cinnamon/xreader/default.nix b/pkgs/desktops/cinnamon/xreader/default.nix
-index 828a9afbdb60..76950ead5a60 100644
---- a/pkgs/desktops/cinnamon/xreader/default.nix
-+++ b/pkgs/desktops/cinnamon/xreader/default.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xreader";
--  version = "3.8.4";
-+  version = "4.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-eSMPXBJ+VIMrIy86mMbRtZ28DvX7aCzLAAQ+RWqlCpc=";
-+    sha256 = "sha256-TL8LlNQLGUevXlNcnS9HcdGh1TzC/0I/6reJpe6rahM=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    description = "A pytorch dedicated tensor container";
+```
+> For brevity, don’t repeat the name of package — just describe what it does.
+https://nixos.org/manual/nixpkgs/stable/#var-meta-description

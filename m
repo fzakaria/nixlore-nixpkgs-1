@@ -1,17 +1,25 @@
-From: "Cybolic" <Cybolic@users.noreply.github.com>
+From: "blackheaven" <blackheaven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam crashes when opened
-Date: Tue, 19 Dec 2023 22:08:39 +0000
-Message-ID: <275384.c1863540232@nixpkgs.nixlore.dev>
-In-Reply-To: <275384@nixpkgs.nixlore.dev>
-References: <275384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: add desktop icon
+Date: Tue, 19 Dec 2023 22:12:52 +0000
+Message-ID: <275240.rc1431987260@nixpkgs.nixlore.dev>
+In-Reply-To: <275240.rc1431892809@nixpkgs.nixlore.dev>
+References: <275240@nixpkgs.nixlore.dev> <275240.rc1431892809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275384#issuecomment-1863540232
-X-GitHub-Login: Cybolic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275240#discussion_r1431987260
+X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue with an AMD card, using the mesa packages (`mesa.driver` + 32bit and `mesa.opencl`) on KDE Plasma X11. Only difference is that Steam is installed through home-manager, but both the system and hm are on unstable.
+> diff --git a/pkgs/applications/office/appflowy/default.nix b/pkgs/applications/office/appflowy/default.nix
+> @@ -47,6 +47,9 @@ stdenv.mkDerivation rec {
+>      # Copy archive contents to the outpout directory
+>      cp -r ./* $out/opt/
+>  
+> +    # Copy icon
+> +    install -Dm444 data/flutter_assets/assets/images/flowy_logo.svg $out/share/icons/appflowy.svg
 
-UPDATE: Steam works when rolling back home-manager's nixpkgs to revision `4ce1a2ab6fb9494914a2d696aa3a848027cd394d` (just before the merged PR @jjpe mentioned) whilst keeping the system on the latest revision, so I suppose that limits the affected packages (I don't have any "system" or desktop environment packages in home-manager)
+I didn't know that, thanks.
+
+For reference: https://specifications.freedesktop.org/icon-theme-spec/latest/ar01s03.html

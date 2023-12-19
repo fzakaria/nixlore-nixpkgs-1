@@ -1,15 +1,15 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fable: 4.5.0 -> 4.9.0
-Date: Tue, 19 Dec 2023 11:07:10 +0000
-Message-ID: <272345.closed.1702984030@nixpkgs.nixlore.dev>
-In-Reply-To: <272345@nixpkgs.nixlore.dev>
-References: <272345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/96] haskellPackages: update stackage and hackage
+Date: Tue, 19 Dec 2023 11:49:15 +0000
+Message-ID: <272097.c1862615075@nixpkgs.nixlore.dev>
+In-Reply-To: <272097@nixpkgs.nixlore.dev>
+References: <272097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272345
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097#issuecomment-1862615075
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@cdepillabout I am sorry, I didn’t know that we had previously accepted it to be broken. I think someone fixed some gtk dependency which transitively unbroke termonad and made it appear in the report again. I’ll just ignore it and it will automatically disappear.

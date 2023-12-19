@@ -1,42 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] prometheus-collectd-exporter: 0.5.0 -> 0.6.0 (#275097)
-Date: Tue, 19 Dec 2023 20:46:25 +0000
-Message-ID: <275496.patch.012459f7ba27@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] path-of-building.data: 2.38.2 -> 2.38.3
+Date: Tue, 19 Dec 2023 20:46:26 +0000
+Message-ID: <275496.patch.e69bb92ebc0a@nixpkgs.nixlore.dev>
 In-Reply-To: <275496@nixpkgs.nixlore.dev>
 References: <275496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275496/commits/012459f7ba279ebe6503f356ddd2e1705ed9ee4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275496/commits/e69bb92ebc0ac9d6fa20870e4c7bc3306ab57ccc
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/PathOfBuildingCommunity/PathOfBuilding/compare/v2.38.2...v2.38.3
 ---
- pkgs/servers/monitoring/prometheus/collectd-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/games/path-of-building/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/collectd-exporter.nix b/pkgs/servers/monitoring/prometheus/collectd-exporter.nix
-index 8b842b7ce3da..1ff0ad38f47a 100644
---- a/pkgs/servers/monitoring/prometheus/collectd-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/collectd-exporter.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/games/path-of-building/default.nix b/pkgs/games/path-of-building/default.nix
+index baa10d462862..c8265d13b1a8 100644
+--- a/pkgs/games/path-of-building/default.nix
++++ b/pkgs/games/path-of-building/default.nix
+@@ -2,13 +2,13 @@
+ let
+   data = stdenv.mkDerivation(finalAttrs: {
+     pname = "path-of-building-data";
+-    version = "2.38.2";
++    version = "2.38.3";
  
- buildGoModule rec {
-   pname = "collectd-exporter";
--  version = "0.5.0";
-+  version = "0.6.0";
+     src = fetchFromGitHub {
+       owner = "PathOfBuildingCommunity";
+       repo = "PathOfBuilding";
+       rev = "v${finalAttrs.version}";
+-      hash = "sha256-WgnYjG47E5p0R5MXlDXN8sbh0Y9E8cZN0gMSdkHpXfw=";
++      hash = "sha256-LzNHc6lx0d+Hg0qkOb9G50V5pYOxH7eavQdcAXE5EKI=";
+     };
  
-   src = fetchFromGitHub {
-     owner = "prometheus";
-     repo = "collectd_exporter";
-     rev = "v${version}";
--    sha256 = "0vb6vnd2j87iqxdl86j30dk65vrv4scprv200xb83203aprngqgh";
-+    sha256 = "sha256-8oibunEHPtNdbhVgF3CL6D/xE7bR8hee6+D2IJMzaqY=";
-   };
- 
--  vendorHash = null;
-+  vendorHash = "sha256-fQO2fiotqv18xewXVyh6sA4zx5ZNUR6mCebYenryrKI=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+     nativeBuildInputs = [ unzip ];

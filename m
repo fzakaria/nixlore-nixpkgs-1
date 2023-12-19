@@ -1,42 +1,26 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "jjpe" <jjpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: fix darwin build
+Subject: Re: Steam crashes when opened
 Date: Tue, 19 Dec 2023 22:24:54 +0000
-Message-ID: <275377.c1863556648@nixpkgs.nixlore.dev>
-In-Reply-To: <275377@nixpkgs.nixlore.dev>
-References: <275377@nixpkgs.nixlore.dev>
+Message-ID: <275384.c1863556643@nixpkgs.nixlore.dev>
+In-Reply-To: <275384@nixpkgs.nixlore.dev>
+References: <275384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275377#issuecomment-1863556648
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275384#issuecomment-1863556643
+X-GitHub-Login: jjpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minimal patch that fixes the build:
+> Are you using a Wayland-based desktop environmnent such as GNOME? Maybe Xwayland is missing in your setup.
 
-```diff
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index 5ab831adb2d9..abd85b8059fe 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage rec {
-   postPatch = ''
-     # upstream uses lld on aarch64-darwin for faster builds
-     # within nix lld looks for CoreFoundation rather than CoreFoundation.tbd and fails
--    substituteInPlace .cargo/config.toml --replace '"-C", "link-arg=-fuse-ld=lld"' ""
-+    substituteInPlace .cargo/config.toml --replace '"link-arg=-fuse-ld=lld"' ""
-   '';
- 
-   # uses zlib-ng but can't dynamically link yet
-@@ -39,9 +39,10 @@ rustPlatform.buildRustPackage rec {
-     protobuf
-     installShellFiles
-   ];
-   buildInputs = lib.optionals stdenv.isDarwin (
-     [ libiconv darwin.libobjc ] ++
--    (with darwin.apple_sdk.frameworks; [ Security CoreServices Metal Foundation QuartzCore ])
-+    (with darwin.apple_sdk.frameworks; [ Security CoreServices Metal MetalPerformanceShaders Foundation QuartzCore ])
-   );
- 
-   # work around "error: unknown warning group '-Wunused-but-set-parameter'"
-```
+I am using KDE / Xorg. 
+I did try KDE / Wayland today, but Steam itself was flickering so wildly it was plausibly seizure-inducing.
+That's something I've never seen before on Xorg, so I went back to my regular KDE / Xorg session.
+
+**EDIT:** 
+I just installed XWayland and tried KDE / Wayland again. 
+That works, so that just became the path of least resistance (sort of, the Steam flickering issue remains).
+
+That said, if anything else is needed from me, please let me know. 
+I'd still like this issue resolved.

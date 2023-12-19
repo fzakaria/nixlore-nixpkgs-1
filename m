@@ -1,47 +1,50 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electron: add missing phase hooks
-Date: Tue, 19 Dec 2023 20:56:32 +0000
-Message-ID: <275498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electron: add missing phase hooks
+Date: Tue, 19 Dec 2023 20:56:33 +0000
+Message-ID: <275498.patch.f3915a9fa14f@nixpkgs.nixlore.dev>
+In-Reply-To: <275498@nixpkgs.nixlore.dev>
+References: <275498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275498/commits/f3915a9fa14f5950526ee2ad2cc35741e46b0a76
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/electron/common.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275498
-base-commit: 9ee63abe2cbeea5bf15f319a0a5aaf0919fe22e8
+diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
+index 497a321c3f14..01f3bae90eac 100644
+--- a/pkgs/development/tools/electron/common.nix
++++ b/pkgs/development/tools/electron/common.nix
+@@ -174,8 +174,12 @@ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+   };
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $libExecPath
+     unzip -d $libExecPath out/Release/dist.zip
++
++    runHook postInstall
+   '';
+ 
+   requiredSystemFeatures = [ "big-parallel" ];
+@@ -187,10 +191,14 @@ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+       nativeBuildInputs = [ python3 ];
+       src = fetchdep info.deps."src/third_party/electron_node";
+       buildPhase = ''
++        runHook preBuild
+         make tar-headers
++        runHook postBuild
+       '';
+       installPhase = ''
++        runHook preInstall
+         mv ${name} $out
++        runHook postInstall
+       '';
+     };
+   };

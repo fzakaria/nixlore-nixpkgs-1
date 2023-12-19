@@ -1,23 +1,26 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd/initrd: add systemd-makefs unconditionally
-Date: Tue, 19 Dec 2023 08:45:52 +0000
-Message-ID: <275340.rc1431090972@nixpkgs.nixlore.dev>
-In-Reply-To: <275340.patch.5a57cde1105d@nixpkgs.nixlore.dev>
-References: <275340@nixpkgs.nixlore.dev> <275340.patch.5a57cde1105d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-firewall-tool: add nftables support
+Date: Tue, 19 Dec 2023 08:46:55 +0000
+Message-ID: <275126.rc1431092154@nixpkgs.nixlore.dev>
+In-Reply-To: <275126.patch.95ad7433744c@nixpkgs.nixlore.dev>
+References: <275126@nixpkgs.nixlore.dev> <275126.patch.95ad7433744c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275340#discussion_r1431090972
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275126#discussion_r1431092154
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-> @@ -430,7 +428,7 @@ in {
->          "${cfg.package}/lib/systemd/systemd-fsck"
->          "${cfg.package}/lib/systemd/systemd-hibernate-resume"
->          "${cfg.package}/lib/systemd/systemd-journald"
-> -        (lib.mkIf needMakefs "${cfg.package}/lib/systemd/systemd-makefs")
-> +        "${cfg.package}/lib/systemd/systemd-makefs"
+> diff --git a/nixos/modules/services/networking/firewall-nftables.nix b/nixos/modules/services/networking/firewall-nftables.nix
+> @@ -1,20 +1,30 @@
+> -{ config, lib, pkgs, ... }:
+> -
+> -with lib;
+> +{ config, lib, ... }:
+>  
+>  let
+>  
+> +  inherit (lib) mkIf mkOption types mdDoc optionalString;
 
-Honestly lets also add `systemd-growfs`. Somebody is gonna show up with a usecase where they want to grow a filesystem in initrd.  (E.g. appliance images that never switch-root; but need an extra data volume).
+Why do you not inherit `concatStringsSep`, `mapAttrsToList`, ... here too?

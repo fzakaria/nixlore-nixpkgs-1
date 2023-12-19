@@ -1,26 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_12_2.cudatoolkit: 12.2.0 -> 12.2.2
-Date: Tue, 19 Dec 2023 09:24:56 +0000
-Message-ID: <275313.c1862403673@nixpkgs.nixlore.dev>
-In-Reply-To: <275313@nixpkgs.nixlore.dev>
-References: <275313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/zerotierone: Update Zerotier's Nix module to include to ability to define local.conf in Nix
+Date: Tue, 19 Dec 2023 09:26:16 +0000
+Message-ID: <275095.rc1431137470@nixpkgs.nixlore.dev>
+In-Reply-To: <275095.patch.bc39b8f81d40@nixpkgs.nixlore.dev>
+References: <275095@nixpkgs.nixlore.dev> <275095.patch.bc39b8f81d40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275313#issuecomment-1862403673
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275095#discussion_r1431137470
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Thanks! Just one remark about the commit message: this PR makes `cudaPackages_12_2.cudatoolkit` catch up with the rest of `cudaPackages_12_2`, which are already at 12.2.2:
+> diff --git a/nixos/modules/services/networking/zerotierone.nix b/nixos/modules/services/networking/zerotierone.nix
+> @@ -45,7 +60,18 @@ in
+> [...]
+> +        if [ -L "${localConfFilePath}" ]
+> +        then
+> +          rm ${localConfFilePath}
+> +        elif [ -f "${localConfFilePath}" ]
+> +        then
+> +          mv ${localConfFilePath} ${localConfFilePath}.bak
+> +        fi
+> +      '' + optionalString (cfg.localConf != null) ''
 
-```
-❯ nix eval nixpkgs#cudaPackages_12_2.cudaVersion
-"12.2"
-❯ nix eval nixpkgs#cudaPackages_12_2.libnvjpeg.version
-"12.2.2.4"
-❯ nix eval nixpkgs#cudaPackages_12_2.cudatoolkit.version
-"12.2.0"
-```
-
-I think it's a bit confusing, but we keep `cudaPackages.cudatoolkit` for compatibility. @timothyklim could you update the commit message to reflect the full attribute path?
+If `cfg.localConf == null` then I don't think anything in /var/lib/zerotier-one should modified.

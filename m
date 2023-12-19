@@ -1,15 +1,20 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: fix sandbox issue with /bin/echo
-Date: Tue, 19 Dec 2023 14:46:14 +0000
-Message-ID: <275232.c1862894243@nixpkgs.nixlore.dev>
-In-Reply-To: <275232@nixpkgs.nixlore.dev>
-References: <275232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] python3Packages.brother-ql: apply patch for PIL
+Date: Tue, 19 Dec 2023 14:46:16 +0000
+Message-ID: <275425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275232#issuecomment-1862894243
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275425
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank thanks for the review. I've incorporated the change and squashed.
+Bot-based backport to `release-23.11`, triggered by a label in #273044.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275425
+base-commit: ca145534ebd23811ba134772592fedc2f9a17a95

@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Tue, 19 Dec 2023 15:47:40 +0000
-Message-ID: <275195.rc1431600168@nixpkgs.nixlore.dev>
-In-Reply-To: <275195.rc1430395382@nixpkgs.nixlore.dev>
-References: <275195@nixpkgs.nixlore.dev> <275195.rc1430395382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] maintainer-list: drop gm6k
+Date: Tue, 19 Dec 2023 15:48:06 +0000
+Message-ID: <275370.c1863016615@nixpkgs.nixlore.dev>
+In-Reply-To: <275370@nixpkgs.nixlore.dev>
+References: <275370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1431600168
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275370#issuecomment-1863016615
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +    flaky
-> +    gymnasium
-> +    pytestCheckHook
-> +    pyyaml
-> +    scipy
-> +  ]
-> +  ++ passthru.optional-dependencies.checkpointing
-> +  ;
-
-Done :)
+Converted to draft until the situation on the main PR has cleared up a bit.

@@ -1,33 +1,49 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_testing: 6.7-rc5 -> 6.7-rc6
-Date: Tue, 19 Dec 2023 17:03:20 +0000
-Message-ID: <275454.patch.00860c295dbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux-rt_6_1: 6.1.65-rt18 -> 6.1.67-rt20
+Date: Tue, 19 Dec 2023 17:03:21 +0000
+Message-ID: <275454.patch.b2cdadc42b05@nixpkgs.nixlore.dev>
 In-Reply-To: <275454@nixpkgs.nixlore.dev>
 References: <275454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275454/commits/00860c295dbf588e3c983217d24a3fbf0eec0c0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275454/commits/b2cdadc42b0533b50732130ab891440cd347024a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dd9b63a911646b87c49044f99f7cbd5842438108)
+(cherry picked from commit 4ae92838239e69c262d3a6388f45ac1b40af700e)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-rt-6.1.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index c7c73f79db6f..4c03804b18d8 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "6.7-rc5",
--        "hash": "sha256:125zdj2sxcwkfvm2ckjk3mbwfll8950bn7kr38s5pvlx2a10zv04"
-+        "version": "6.7-rc6",
-+        "hash": "sha256:164jik11lv35jxfbci3vdb413qi241w51jrisilvfqy8ap0ccs4k"
-     },
-     "6.5": {
-         "version": "6.5.13",
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
+index e57b2859b8cb..7f0fa9ff7e2a 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-6.1.nix
+@@ -6,7 +6,7 @@
+ , ... } @ args:
+ 
+ let
+-  version = "6.1.65-rt18"; # updated by ./update-rt.sh
++  version = "6.1.67-rt20"; # updated by ./update-rt.sh
+   branch = lib.versions.majorMinor version;
+   kversion = builtins.elemAt (lib.splitString "-" version) 0;
+ in buildLinux (args // {
+@@ -18,14 +18,14 @@ in buildLinux (args // {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v6.x/linux-${kversion}.tar.xz";
+-    sha256 = "02mj394ina3npp6qqinc4pc6afp5pg1rlbjc90g4p902d29jjwj0";
++    sha256 = "11cjqll3b7iq3mblwyzjrd5ph8avgk23f4mw4shm8j6ai5rdndvm";
+   };
+ 
+   kernelPatches = let rt-patch = {
+     name = "rt";
+     patch = fetchurl {
+       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
+-      sha256 = "0axy543q47xv5nsrw6prmy9dqvbp27wkn2brwygl05nl8grjvhr8";
++      sha256 = "1s7v4dc5hjl63h0z5nai2jpd0g739nc1573f1rlnc6cqy9y26gqg";
+     };
+   }; in [ rt-patch ] ++ kernelPatches;
+ 

@@ -1,39 +1,20 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_gnuradio_3.10.7.0_=E2=86=92_3.10.8.0?=
-Date: Tue, 19 Dec 2023 15:04:36 +0000
-Message-ID: <275427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nix-serve-ng: unbreak.
+Date: Tue, 19 Dec 2023 15:05:08 +0000
+Message-ID: <275428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275427
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275428
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: gnuradio
-- Latest released version: 3.10.8.0
+Bot-based backport to `release-23.11`, triggered by a label in #275390.
 
-- Current version on the unstable channel: 3.10.7.0
-- Current version on the stable/release channel:3.10.7.0
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@doronbehar
-@bjornfor
-@fpletz
-@jiegec
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/275427
+GitHub: https://github.com/NixOS/nixpkgs/pull/275428
+base-commit: 25f0d2e5429e8155b55c6de96287e8601edd9dbc

@@ -1,15 +1,18 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonraker: add setting file_manager.check_klipper_config_path
-Date: Tue, 19 Dec 2023 14:36:54 +0000
-Message-ID: <274818.merged.1702996614@nixpkgs.nixlore.dev>
-In-Reply-To: <274818@nixpkgs.nixlore.dev>
-References: <274818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oterm: init at 0.1.17
+Date: Tue, 19 Dec 2023 15:19:37 +0000
+Message-ID: <274759.c1862967970@nixpkgs.nixlore.dev>
+In-Reply-To: <274759@nixpkgs.nixlore.dev>
+References: <274759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274818
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274759#issuecomment-1862967970
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e42d80fa6dca9d4091f9cec8ecfd85143d908124.
+> Tests depend on http connection and thus are not applicable.
+
+Then, could you please add `doCheck = false` with such a comment?
+Besides this, LGTM.

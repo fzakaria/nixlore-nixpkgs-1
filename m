@@ -1,126 +1,90 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.plotnine: 0.12.3 -> 0.12.4
-Date: Tue, 19 Dec 2023 15:54:48 +0000
-Message-ID: <275438.patch.30535095d529@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.rlax: fix build
+Date: Tue, 19 Dec 2023 15:54:49 +0000
+Message-ID: <275438.patch.f1166a3501bf@nixpkgs.nixlore.dev>
 In-Reply-To: <275438@nixpkgs.nixlore.dev>
 References: <275438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275438/commits/30535095d529b6365cb0c72b7d052338c4e6d3c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275438/commits/f1166a3501bf2d6ae773b971e82a770878811cc6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/has2k1/plotnine/releases/tag/v0.12.4
 ---
- .../python-modules/plotnine/default.nix       | 68 ++++++++++++-------
- 1 file changed, 43 insertions(+), 25 deletions(-)
+ .../python-modules/rlax/default.nix           | 42 ++++++++++++-------
+ 1 file changed, 28 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plotnine/default.nix b/pkgs/development/python-modules/plotnine/default.nix
-index 241dced9f7e5..d1ac7b37a76f 100644
---- a/pkgs/development/python-modules/plotnine/default.nix
-+++ b/pkgs/development/python-modules/plotnine/default.nix
-@@ -1,30 +1,31 @@
+diff --git a/pkgs/development/python-modules/rlax/default.nix b/pkgs/development/python-modules/rlax/default.nix
+index c73433e146a1..1bb7189d6957 100644
+--- a/pkgs/development/python-modules/rlax/default.nix
++++ b/pkgs/development/python-modules/rlax/default.nix
+@@ -1,39 +1,53 @@
  { lib
--, adjusttext
- , buildPythonPackage
 -, fetchPypi
--, geopandas
-+, pythonOlder
+ , buildPythonPackage
 +, fetchFromGitHub
-+, setuptools-scm
- , matplotlib
- , mizani
- , pandas
- , patsy
--, pytestCheckHook
--, pythonOlder
--, scikit-misc
- , scipy
--, setuptools-scm
- , statsmodels
-+, geopandas
-+, pytestCheckHook
-+, scikit-misc
- }:
++, fetchpatch
++, absl-py
+ , chex
++, distrax
++, dm-env
++, jax
+ , jaxlib
++, numpy
+ , tensorflow-probability
+-, optax
+ , dm-haiku
+-, bsuite
+-, frozendict
++, optax
+ , pytestCheckHook
+-, dm-env
+-, distrax }:
++}:
  
  buildPythonPackage rec {
-   pname = "plotnine";
--  version = "0.12.3";
--  format = "pyproject";
-+  version = "0.12.4";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
+   pname = "rlax";
+   version = "0.1.6";
+   format = "setuptools";
  
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-o43LNgf8ADweWa4MnVNdrngXZQ0cvC5W5W5bPeiN/pk=";
+-    hash = "sha256-C3nFOv/zxvAoz6WZ0RAZffzEbxIx/XrGabO4QPxrik8=";
 +  src = fetchFromGitHub {
-+    owner = "has2k1";
-+    repo = "plotnine";
++    owner = "google-deepmind";
++    repo = "rlax";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-bm7xMCFDFimINlUePqLYw5bZtI5B151QOtltajgSm2U=";
++    hash = "sha256-v2Lbzya+E9d7tlUVlQQa4fuPp2q3E309Qvyt70mcdb0=";
    };
  
-   nativeBuildInputs = [
-@@ -46,7 +47,6 @@ buildPythonPackage rec {
+-  buildInputs = [
++  patches = [
++    (fetchpatch {  # Follow chex API change (https://github.com/google-deepmind/chex/pull/52)
++      name = "replace-deprecated-chex-assertions";
++      url = "https://github.com/google-deepmind/rlax/commit/30e7913a1102667137654d6e652a6c4b9e9ba1f4.patch";
++      hash = "sha256-OPnuTKEtwZ28hzR1660v3DcktxTYjhR1xYvFbQvOhgs=";
++    })
++  ];
++
++  propagatedBuildInputs = [
++    absl-py
+     chex
+-    jaxlib
+     distrax
++    dm-env
++    jax
++    jaxlib
++    numpy
+     tensorflow-probability
    ];
  
    nativeCheckInputs = [
--    adjusttext
-     geopandas
+-    bsuite
+-    dm-env
+     dm-haiku
+-    frozendict
+     optax
      pytestCheckHook
-     scikit-misc
-@@ -61,20 +61,38 @@ buildPythonPackage rec {
    ];
- 
-   disabledTestPaths = [
--    # Assertion Errors
--    "tests/test_theme.py"
--    "tests/test_scale_internals.py"
--    "tests/test_scale_labelling.py"
--    "tests/test_position.py"
--    "tests/test_geom_text_label.py"
--    "tests/test_geom_smooth.py"
--    "tests/test_geom_segment.py"
--    "tests/test_geom_ribbon_area.py"
--    "tests/test_geom_map.py"
-+    # Assertion Errors:
-+    # Generated plot images do not exactly match the expected files.
-+    # After manually checking, this is caused by extremely subtle differences in label placement.
-+    "tests/test_annotation_logticks.py"
-+    "tests/test_coords.py"
-     "tests/test_facets.py"
-     "tests/test_facet_labelling.py"
--    "tests/test_coords.py"
--    "tests/test_annotation_logticks.py"
-+    "tests/test_geom_bar_col_histogram.py"
-+    "tests/test_geom_bin_2d.py"
-+    "tests/test_geom_boxplot.py"
-+    "tests/test_geom_density.py"
-+    "tests/test_geom_dotplot.py"
-+    "tests/test_geom_map.py"
-+    "tests/test_geom_path_line_step.py"
-+    "tests/test_geom_point.py"
-+    "tests/test_geom_raster.py"
-+    "tests/test_geom_ribbon_area.py"
-+    "tests/test_geom_sina.py"
-+    "tests/test_geom_smooth.py"
-+    "tests/test_geom_text_label.py"
-+    "tests/test_geom_violin.py"
-+    "tests/test_position.py"
-+    "tests/test_qplot.py"
-+    "tests/test_scale_internals.py"
-+    "tests/test_scale_labelling.py"
-+    "tests/test_stat_ecdf.py"
-+    "tests/test_stat_summary.py"
-+    "tests/test_theme.py"
-+
-+    # Linting / formatting: useless as it has nothing to do with the package functionning
-+    # Disabling this prevents adding a dependency on 'ruff' and 'black'.
-+    "tests/test_lint_and_format.py"
-   ];
- 
-   meta = with lib; {

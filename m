@@ -1,43 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.dockerspawner: update meta
-Date: Tue, 19 Dec 2023 00:03:36 +0000
-Message-ID: <275302.patch.385f27da5907@nixpkgs.nixlore.dev>
-In-Reply-To: <275302@nixpkgs.nixlore.dev>
-References: <275302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vsmtp: drop as upstream has gone
+Date: Tue, 19 Dec 2023 00:11:04 +0000
+Message-ID: <275301.rc1430771254@nixpkgs.nixlore.dev>
+In-Reply-To: <275301.patch.517916e94f7d@nixpkgs.nixlore.dev>
+References: <275301@nixpkgs.nixlore.dev> <275301.patch.517916e94f7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275302/commits/385f27da5907131709a7b32203812c78529c7ba3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275301#discussion_r1430771254
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add changelog to meta
----
- .../python-modules/dockerspawner/default.nix          | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -994,6 +994,7 @@ mapAliases ({
+>    virtmanager-qt = throw "'virtmanager-qt' has been renamed to/replaced by 'virt-manager-qt'"; # Converted to throw 2023-09-10
+>    vivaldi-widevine = throw "'vivaldi-widevine' has been renamed to/replaced by 'widevine-cdm'"; # Added 2023-02-25
+>    vkBasalt = vkbasalt; # Added 2022-11-22
+> +  vsmtp = throw "'vsmtp' as been removed, upstream gone"; # Added 2023-12-18
 
-diff --git a/pkgs/development/python-modules/dockerspawner/default.nix b/pkgs/development/python-modules/dockerspawner/default.nix
-index 961ced28643e..b2c5b2790fbe 100644
---- a/pkgs/development/python-modules/dockerspawner/default.nix
-+++ b/pkgs/development/python-modules/dockerspawner/default.nix
-@@ -25,12 +25,15 @@ buildPythonPackage rec {
-   # tests require docker
-   doCheck = false;
- 
--  pythonImportsCheck = [ "dockerspawner" ];
-+  pythonImportsCheck = [
-+    "dockerspawner"
-+  ];
- 
-   meta = with lib; {
--    description = "Dockerspawner: A custom spawner for Jupyterhub";
--    homepage = "https://jupyter.org";
-+    description = "A custom spawner for Jupyterhub";
-+    homepage = "https://github.com/jupyterhub/dockerspawner";
-+    changelog = "https://github.com/jupyterhub/dockerspawner/blob/${version}/docs/source/changelog.md";
-     license = licenses.bsd3;
--    maintainers = [ ];
-+    maintainers = with maintainers; [ ];
-   };
- }
+s/as/has ?

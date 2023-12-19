@@ -1,26 +1,29 @@
-From: "thebitstick" <thebitstick@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=E2=80=9Cnix-env_--upgrade=E2=80=9D_says_=E2=80=9CUnsupport?= =?utf-8?q?ed_Nix_system:_aarch64-darwin=E2=80=9D?=
-Date: Tue, 19 Dec 2023 19:48:07 +0000
-Message-ID: <274817.c1863380667@nixpkgs.nixlore.dev>
-In-Reply-To: <274817@nixpkgs.nixlore.dev>
-References: <274817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parsify: init at 2.0.1
+Date: Tue, 19 Dec 2023 19:57:22 +0000
+Message-ID: <274845.rc1431881439@nixpkgs.nixlore.dev>
+In-Reply-To: <274845.patch.b5162bfa84e0@nixpkgs.nixlore.dev>
+References: <274845@nixpkgs.nixlore.dev> <274845.patch.b5162bfa84e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274817#issuecomment-1863380667
-X-GitHub-Login: thebitstick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274845#discussion_r1431881439
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same here on
-```shell
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.2.0, macOS 14.2`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.11.1`
- - channels(thebitstick): `"nixpkgs"`
- - channels(root): `""`
- - nixpkgs: `/Users/thebitstick/.nix-defexpr/channels/nixpkgs`
- ```
+> diff --git a/pkgs/by-name/pa/parsify/package.nix b/pkgs/by-name/pa/parsify/package.nix
+> @@ -0,0 +1,26 @@
+> +{ lib,
+> +appimageTools,
+> +fetchurl
+> +}:
+
+nitpicky style comment, but someone else'll complain about it even if I don't:
+
+```suggestion
+{ lib
+, appimageTools
+, fetchurl
+}:
+```

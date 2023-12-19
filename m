@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: Watch the maintainers lists
-Date: Tue, 19 Dec 2023 16:40:38 +0000
-Message-ID: <275443.c1863112593@nixpkgs.nixlore.dev>
-In-Reply-To: <275443@nixpkgs.nixlore.dev>
-References: <275443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pip-audit: 2.6.1 -> 2.6.2
+Date: Tue, 19 Dec 2023 16:40:39 +0000
+Message-ID: <275345.r1789298126@nixpkgs.nixlore.dev>
+In-Reply-To: <275345@nixpkgs.nixlore.dev>
+References: <275345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275443#issuecomment-1863112593
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275345#pullrequestreview-1789298126
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can add me as well if you want, I check my notifications way too much anyways.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

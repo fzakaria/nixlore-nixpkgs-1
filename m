@@ -1,55 +1,49 @@
-From: "happysalada" <raphael@megzari.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: 0.1.11 -> 0.1.17
-Date: Tue, 19 Dec 2023 04:18:08 +0000
-Message-ID: <275327.patch.cdbfd046bffa@nixpkgs.nixlore.dev>
-In-Reply-To: <275327@nixpkgs.nixlore.dev>
-References: <275327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainer-list: drop gm6k
+Date: Tue, 19 Dec 2023 04:23:52 +0000
+Message-ID: <275328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275327/commits/cdbfd046bffaf2a61ae1b9ef6aecb68fb6b312ec
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275328
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ollama/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/ollama/default.nix b/pkgs/tools/misc/ollama/default.nix
-index c0ac7f415f95..2176582e1fe9 100644
---- a/pkgs/tools/misc/ollama/default.nix
-+++ b/pkgs/tools/misc/ollama/default.nix
-@@ -2,18 +2,17 @@
- , buildGoModule
- , fetchFromGitHub
- , llama-cpp
--, stdenv
- }:
- 
- buildGoModule rec {
-   pname = "ollama";
--  version = "0.1.11";
-+  version = "0.1.17";
- 
-   src = fetchFromGitHub {
-     owner = "jmorganca";
-     repo = "ollama";
-     rev = "v${version}";
--    hash = "sha256-Jc6w+zQS/L3GKbfCaJO281LAgVdxNrseT0GX04N9MMY=";
-+    hash = "sha256-eXukNn9Lu1hF19GEi7S7a96qktsjnmXCUp38gw+3MzY=";
-   };
- 
-   patches = [
-@@ -28,9 +27,10 @@ buildGoModule rec {
-   postPatch = ''
-     substituteInPlace llm/llama.go \
-       --subst-var-by llamaCppServer "${llama-cpp}/bin/llama-cpp-server"
-+    substituteInPlace server/routes_test.go --replace "0.0.0" "${version}"
-   '';
- 
--  vendorHash = "sha256-fuSHaDDpkuQThYVNoEjnHgWkgh/LFLNHNss5Gezlv5w=";
-+  vendorHash = "sha256-yGdCsTJtvdwHw21v0Ot6I8gxtccAvNzZyRu1T0vaius=";
- 
-   ldflags = [
-     "-s"
+This user has requested their personal information to be removed and wants to proceed further legal actions to enforce it. To comply we are proactivly removing all their personal information from this repository. See https://github.com/NixOS/nixpkgs/pull/273146#issuecomment-1858088510
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275328
+base-commit: 9d60f8bd69182ceb928f2a4131c1abdefc423aaf

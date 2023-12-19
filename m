@@ -1,48 +1,29 @@
-From: "Douglas M." <douglasmassolari@hotmail.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gleam: 0.32.4 -> 0.33.0
-Date: Tue, 19 Dec 2023 13:22:12 +0000
-Message-ID: <275409.patch.4e8975a97a26@nixpkgs.nixlore.dev>
-In-Reply-To: <275409@nixpkgs.nixlore.dev>
-References: <275409@nixpkgs.nixlore.dev>
+Subject: Lack of QA for changes to `maintainers/maintainer-list.nix`
+Date: Tue, 19 Dec 2023 13:22:32 +0000
+Message-ID: <275410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275409/commits/4e8975a97a26a61e00bd732c96a996adbd0030b2
-X-GitHub-Login: Massolari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275410
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gleam-lang/gleam/blob/v0.33.0/CHANGELOG.md#v0330---2023-12-18
----
- pkgs/development/compilers/gleam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
-index 0f49384d6e7c..ff3fa0de1b72 100644
---- a/pkgs/development/compilers/gleam/default.nix
-+++ b/pkgs/development/compilers/gleam/default.nix
-@@ -12,13 +12,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gleam";
--  version = "0.32.4";
-+  version = "0.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "gleam-lang";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xl75692d8h1uvh32pf+VJcXwQJwocxDaBNbfolHJKXU=";
-+    hash = "sha256-fAI4GKdMg2FlNLqXtqAEpmvi63RApRZdQEWPqEf+Dyw=";
-   };
- 
-   nativeBuildInputs = [ git pkg-config ];
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ] ++
-     lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
- 
--  cargoHash = "sha256-SwG7cfoDYGyBu+1qF3+ynnw9rOA6jNExRV9uOVwgO60=";
-+  cargoHash = "sha256-Ogjt6lIOvoTPWQhtNFqMgACNrH/27+8JRDlFb//9oUg=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+The file `maintainers/maintainer-list.nix` seems to be randomly edited by committers who feel like doing so, thereby ignoring data protection laws governing some regions where our contributors come from (e.g. https://github.com/NixOS/nixpkgs/pull/178656, https://github.com/NixOS/nixpkgs/pull/272199, https://github.com/NixOS/nixpkgs/pull/273137 as of before the force-push) guidelines our community gave to itself (e.g. https://github.com/NixOS/nixpkgs/pull/275328, https://github.com/NixOS/nixpkgs/pull/275370). Having our community guidelines ignored at random lets NixOS look unprofessional and can scare away contributors and supporters. Having data protection laws ignored might even lead to expensive liabilities for the NixOS foundation, meaning that the money would be missing when paying for servers or incentivizing contributors. Therefore, there should be some QA when editing that file.
+
+A straightforward suggestion regarding this would be to install one or more maintainers for that file itself. These would have to review any PRs touching it before merging would be allowed. The maintainers should provide evidence that they are aware of laws governing personal data in the different jurisdictions we work with, and aware of our community guidelines.
+
+### Steps to reproduce
+
+1. Wait
+2. See commits happening where laws and/or community guidelines are being ignored
+
+## Technical details
+
+Not applicable.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/275410

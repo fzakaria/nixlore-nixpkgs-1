@@ -1,17 +1,23 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-studio: fix build with alsa/pulseaudio/pipewire support disabled
-Date: Tue, 19 Dec 2023 00:58:06 +0000
-Message-ID: <273575.c1861930406@nixpkgs.nixlore.dev>
-In-Reply-To: <273575@nixpkgs.nixlore.dev>
-References: <273575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentelemetry-collector: 0.90.1 -> 0.92.0, opentelemetry-collector-contrib: 0.87.0 -> 0.92.0
+Date: Tue, 19 Dec 2023 01:28:41 +0000
+Message-ID: <273739.r1787950765@nixpkgs.nixlore.dev>
+In-Reply-To: <273739@nixpkgs.nixlore.dev>
+References: <273739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273575#issuecomment-1861930406
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273739#pullrequestreview-1787950765
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> yeah I noticed that too, not sure if it goes with this PR or should be separate.
+Changes requested.
 
-Either seems fine to me.
+Tests are failing:
+
+```
+       >                         Error:          Received unexpected error:
+       >                                     listen tcp 127.0.0.1:8081: bind: address already in use
+       >                        Test:           TestDefaultReceivers/collectd/lifecycle
+```

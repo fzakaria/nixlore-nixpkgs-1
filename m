@@ -1,13 +1,13 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] greetd: create cache dir for tuigreet
-Date: Tue, 19 Dec 2023 00:32:53 +0000
-Message-ID: <268497.rc1430781526@nixpkgs.nixlore.dev>
-In-Reply-To: <268497.patch.3e4e76e6769b@nixpkgs.nixlore.dev>
-References: <268497@nixpkgs.nixlore.dev> <268497.patch.3e4e76e6769b@nixpkgs.nixlore.dev>
+Date: Tue, 19 Dec 2023 06:32:03 +0000
+Message-ID: <268497.rc1430976827@nixpkgs.nixlore.dev>
+In-Reply-To: <268497.rc1430779938@nixpkgs.nixlore.dev>
+References: <268497@nixpkgs.nixlore.dev> <268497.rc1430779938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268497#discussion_r1430781526
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268497#discussion_r1430976827
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    systemd.tmpfiles.rules = [
 > +      "d '/var/cache/tuigreet' - greeter greeter - -"
 
-It might also be good to use `750` instead of `755` for the directory's permissions, idk
+I'm aware of this, but so does the rest of the module, see https://github.com/katexochen/nixpkgs/blob/3e4e76e6769bab6fa7f1f6f9d63967147e701ac8/nixos/modules/services/display-managers/greetd.nix#L111-L116

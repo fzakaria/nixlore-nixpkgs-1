@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cilium-cli: 0.15.12 -> 0.15.17
-Date: Tue, 19 Dec 2023 16:59:10 +0000
-Message-ID: <274042.merged.1703005150@nixpkgs.nixlore.dev>
-In-Reply-To: <274042@nixpkgs.nixlore.dev>
-References: <274042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.6.4 -> 1.6.5
+Date: Tue, 19 Dec 2023 16:59:43 +0000
+Message-ID: <273979.merged.1703005183@nixpkgs.nixlore.dev>
+In-Reply-To: <273979@nixpkgs.nixlore.dev>
+References: <273979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273979
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0da9bffcc32c648ad8b23ae192c8abca8b2e786f.
+Merged into master as ee53772ce3fc892ace45d5c8d4b9f8225c8e6d93.

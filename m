@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: `modules.sh` should check JSON output for predictability
-Date: Tue, 19 Dec 2023 17:30:02 +0000
-Message-ID: <275264.merged.1703007002@nixpkgs.nixlore.dev>
-In-Reply-To: <275264@nixpkgs.nixlore.dev>
-References: <275264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.85.0.23343 -> 1.85.1.23348
+Date: Tue, 19 Dec 2023 17:31:08 +0000
+Message-ID: <275324.merged.1703007068@nixpkgs.nixlore.dev>
+In-Reply-To: <275324@nixpkgs.nixlore.dev>
+References: <275324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275264
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275324
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ece77b476343cf4d608adcf0f77cf048b261cc8.
+Merged into master as 62182b60fa76feedfd0787446b1f7f87871afa5f.

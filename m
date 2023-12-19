@@ -1,15 +1,20 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/96] haskellPackages: update stackage and hackage
-Date: Tue, 19 Dec 2023 11:55:43 +0000
-Message-ID: <272097.c1862622956@nixpkgs.nixlore.dev>
-In-Reply-To: <272097@nixpkgs.nixlore.dev>
-References: <272097@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_mpvScripts.{blacklistExtensions,_seekTo}:_unsta?= =?utf-8?q?ble-2022-10-02_=E2=86=92_2023-11-25?=
+Date: Tue, 19 Dec 2023 12:59:19 +0000
+Message-ID: <272108.c1862714712@nixpkgs.nixlore.dev>
+In-Reply-To: <272108@nixpkgs.nixlore.dev>
+References: <272108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097#issuecomment-1862622956
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272108#issuecomment-1862714712
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maralorn Ah, originally I had thought that I would have time to fix Termonad during this PR, but it doesn't look like I'll have time.  I'll try to get to it in the next `haskell-updates` PR.  (Unless of course someone else wants to fix up `gi-vte` for me!)
+Result of `nixpkgs-review pr 272108` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- mpvScripts.blacklistExtensions
+- mpvScripts.seekTo

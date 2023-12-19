@@ -1,56 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.folium: 0.15.0 -> 0.15.1
-Date: Tue, 19 Dec 2023 14:09:11 +0000
-Message-ID: <275419.patch.c8c68e50a5ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.folium: switch to pypa build
+Date: Tue, 19 Dec 2023 14:09:12 +0000
+Message-ID: <275419.patch.eb5760d61f83@nixpkgs.nixlore.dev>
 In-Reply-To: <275419@nixpkgs.nixlore.dev>
 References: <275419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275419/commits/c8c68e50a5ea392c3ae3f59994275f7f08cfa7d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275419/commits/eb5760d61f83df3f75109c74ee275311a59c9bb3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/folium/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/folium/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/folium/default.nix b/pkgs/development/python-modules/folium/default.nix
-index 8b29b61fe698..f46220cd7fef 100644
+index f46220cd7fef..d5384fc221c6 100644
 --- a/pkgs/development/python-modules/folium/default.nix
 +++ b/pkgs/development/python-modules/folium/default.nix
-@@ -18,7 +18,7 @@
+@@ -12,14 +12,16 @@
+ , pythonOlder
+ , requests
+ , selenium
++, setuptools
+ , setuptools-scm
++, wheel
+ , xyzservices
+ }:
  
  buildPythonPackage rec {
    pname = "folium";
--  version = "0.15.0";
-+  version = "0.15.1";
-   format = "setuptools";
+   version = "0.15.1";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "python-visualization";
-     repo = "folium";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xaz9oelkyS8lWECCmKs8P3mHB3Usv0KMUoh/K7rBnAs=";
-+    hash = "sha256-CHPHxp8xEZhEEMLvhs/xAiOr2Hw6B+5svFNY+QvQa+U=";
-   };
  
+@@ -33,7 +35,9 @@ buildPythonPackage rec {
    SETUPTOOLS_SCM_PRETEND_VERSION = version;
-@@ -41,6 +41,7 @@ buildPythonPackage rec {
-     jinja2
-     numpy
-     requests
-+    xyzservices
+ 
+   nativeBuildInputs = [
++    setuptools
+     setuptools-scm
++    wheel
    ];
  
-   nativeCheckInputs = [
-@@ -50,7 +51,6 @@ buildPythonPackage rec {
-     pillow
-     pytestCheckHook
-     selenium
--    xyzservices
-   ];
- 
-   disabledTests = [
+   propagatedBuildInputs = [

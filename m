@@ -1,90 +1,26 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.rlax: fix build
-Date: Tue, 19 Dec 2023 15:54:49 +0000
-Message-ID: <275438.patch.f1166a3501bf@nixpkgs.nixlore.dev>
-In-Reply-To: <275438@nixpkgs.nixlore.dev>
-References: <275438@nixpkgs.nixlore.dev>
+Subject: Re: Lack of QA for changes to `maintainers/maintainer-list.nix`
+Date: Tue, 19 Dec 2023 15:54:54 +0000
+Message-ID: <275410.c1863028260@nixpkgs.nixlore.dev>
+In-Reply-To: <275410@nixpkgs.nixlore.dev>
+References: <275410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275438/commits/f1166a3501bf2d6ae773b971e82a770878811cc6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275410#issuecomment-1863028260
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/rlax/default.nix           | 42 ++++++++++++-------
- 1 file changed, 28 insertions(+), 14 deletions(-)
+Hi, on GitHub and more specifically the nixpkgs repo we almost exclusively handle the technical side of things, so keeping moderation and foundation related discussions low would be greatly appreciated (yes there is some exceptions).
+We have https://discourse.nixos.org/ for general commmunity disscusion.
+I generally understand your issue, and I'm fearly certian that the foundation takes gdpr serious, and if you actually want to send a gdpr deletion request send it to one of the listed contact methods on https://nixos.org/
 
-diff --git a/pkgs/development/python-modules/rlax/default.nix b/pkgs/development/python-modules/rlax/default.nix
-index c73433e146a1..1bb7189d6957 100644
---- a/pkgs/development/python-modules/rlax/default.nix
-+++ b/pkgs/development/python-modules/rlax/default.nix
-@@ -1,39 +1,53 @@
- { lib
--, fetchPypi
- , buildPythonPackage
-+, fetchFromGitHub
-+, fetchpatch
-+, absl-py
- , chex
-+, distrax
-+, dm-env
-+, jax
- , jaxlib
-+, numpy
- , tensorflow-probability
--, optax
- , dm-haiku
--, bsuite
--, frozendict
-+, optax
- , pytestCheckHook
--, dm-env
--, distrax }:
-+}:
- 
- buildPythonPackage rec {
-   pname = "rlax";
-   version = "0.1.6";
-   format = "setuptools";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-C3nFOv/zxvAoz6WZ0RAZffzEbxIx/XrGabO4QPxrik8=";
-+  src = fetchFromGitHub {
-+    owner = "google-deepmind";
-+    repo = "rlax";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-v2Lbzya+E9d7tlUVlQQa4fuPp2q3E309Qvyt70mcdb0=";
-   };
- 
--  buildInputs = [
-+  patches = [
-+    (fetchpatch {  # Follow chex API change (https://github.com/google-deepmind/chex/pull/52)
-+      name = "replace-deprecated-chex-assertions";
-+      url = "https://github.com/google-deepmind/rlax/commit/30e7913a1102667137654d6e652a6c4b9e9ba1f4.patch";
-+      hash = "sha256-OPnuTKEtwZ28hzR1660v3DcktxTYjhR1xYvFbQvOhgs=";
-+    })
-+  ];
-+
-+  propagatedBuildInputs = [
-+    absl-py
-     chex
--    jaxlib
-     distrax
-+    dm-env
-+    jax
-+    jaxlib
-+    numpy
-     tensorflow-probability
-   ];
- 
-   nativeCheckInputs = [
--    bsuite
--    dm-env
-     dm-haiku
--    frozendict
-     optax
-     pytestCheckHook
-   ];
+If you have a problem with the way someone in a nix* project bevhaves then please message one of the mods privatley or report it in the [#moderation:nixos.org](https://matrix.to/#/#moderation:nixos.org) matrix room.
+
+Please keep in mind that Nix, NixOS, Nixpkgs and almost any other Project under the foundations hat are community first Projects and most people particpating do so in there spare time.
+And that the way you are currently behaving comes across quite childish.
+
+And you might also want to note that your github handle, even if we don't track it in the maintainers file, still ends up in the git history anyways because github puts it in the commit messages of pr merges, so not having it in the list basically doesn't matter.
+
+The point aobut Lack of QA for changes to maintainers/maintainer-list.nix might be valid and if you want to persue the issue I would suggest you do a discourse post to raise awrness and try to convince one or two well-known community mebers to put them selfs as code owners for the file.

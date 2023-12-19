@@ -1,40 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.glfw: 2.6.2 -> 2.6.4
-Date: Tue, 19 Dec 2023 15:36:17 +0000
-Message-ID: <275433.patch.a25ef29557b9@nixpkgs.nixlore.dev>
-In-Reply-To: <275433@nixpkgs.nixlore.dev>
-References: <275433@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_where-is-my-sddm-theme_1.5.1_=E2=86=92_1.6.0?=
+Date: Tue, 19 Dec 2023 15:36:19 +0000
+Message-ID: <275434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275433/commits/a25ef29557b93a2abc230d249b6b2554c6860944
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275434
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/glfw/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: where-is-my-sddm-theme
+- Latest released version: 1.6.0
 
-diff --git a/pkgs/development/python-modules/glfw/default.nix b/pkgs/development/python-modules/glfw/default.nix
-index d39daf9e9dc2..31d6c0a275d8 100644
---- a/pkgs/development/python-modules/glfw/default.nix
-+++ b/pkgs/development/python-modules/glfw/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "glfw";
--  version = "2.6.2";
-+  version = "2.6.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "FlorianRhiem";
-     repo = "pyGLFW";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-3K+mDSz4ifVYkUvhd2XDPbhh6UCY4y54YqNLoAYDsP0=";
-+    hash = "sha256-ANydW+4uLIJelUdDCHZ6WJgIJHNXzdc9jK/nZbZHi+I=";
-   };
- 
-   # Patch path to GLFW shared object
+- Current version on the unstable channel: 1.5.1
+- Current version on the stable/release channel: 1.5.1
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@name-snrl
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/275434

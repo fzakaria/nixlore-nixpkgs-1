@@ -1,43 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.etils: update disabled
-Date: Tue, 19 Dec 2023 03:42:38 +0000
-Message-ID: <275322.patch.cc76c0f75524@nixpkgs.nixlore.dev>
-In-Reply-To: <275322@nixpkgs.nixlore.dev>
-References: <275322@nixpkgs.nixlore.dev>
+Subject: borgmatic: allow running under different users
+Date: Tue, 19 Dec 2023 03:48:38 +0000
+Message-ID: <275323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275322/commits/cc76c0f75524fccc1c9924415cc9d9e5fcbbc91c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275323
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/etils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hello,
+I have a small Nextcloud instance which gets backed up regularly (database and files) by a custom script using borgbackup which runs under the same user as the Nextcloud to not break Postgres socket authentication and increase security by not running as root.
 
-diff --git a/pkgs/development/python-modules/etils/default.nix b/pkgs/development/python-modules/etils/default.nix
-index 2807f3ea3604..36c5ebb71c52 100644
---- a/pkgs/development/python-modules/etils/default.nix
-+++ b/pkgs/development/python-modules/etils/default.nix
-@@ -29,9 +29,9 @@
- buildPythonPackage rec {
-   pname = "etils";
-   version = "1.6.0";
--  format = "pyproject";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -81,7 +81,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     changelog = "https://github.com/google/etils/blob/v${version}/CHANGELOG.md";
--    description = "Collection of eclectic utils for python";
-+    description = "Collection of eclectic utils";
-     homepage = "https://github.com/google/etils";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ mcwitt ];
+I was looking into replacing my custom backup script with borgmatic and noticed that there seems to be no options to allow running specific configurations as a different user.
+
+I thought that implementing options similar to [`services.borgbackup.jobs`](https://search.nixos.org/options?channel=23.11&show=services.borgbackup.jobs&from=0&size=50&sort=relevance&type=packages&query=services.borgbackup.jobs) would be possible by generating separate configuration directories for each job and using the `--config` command line option of borgmatic.
+
+If there is interest in this feature by @imlonghao I would be willing to work on a implementation.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/275323

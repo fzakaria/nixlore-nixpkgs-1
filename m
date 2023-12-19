@@ -1,23 +1,32 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "actuday6418" <actuday6418@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamtk: 6.16 -> 6.17
-Date: Tue, 19 Dec 2023 14:39:07 +0000
-Message-ID: <275354.r1789012973@nixpkgs.nixlore.dev>
-In-Reply-To: <275354@nixpkgs.nixlore.dev>
-References: <275354@nixpkgs.nixlore.dev>
+Subject: Fix version in package `ollama`
+Date: Tue, 19 Dec 2023 14:39:50 +0000
+Message-ID: <275422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275354#pullrequestreview-1789012973
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275422
+X-GitHub-Login: actuday6418
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+The ollama package displays version as `0.0.0` at runtime.
 
-LGTM!
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install `ollama`
+2. run `ollama -v`
 
-* Changes reviewed.
-* `clamtk` functionality tested (by opening the window and scanning a file and a directory).
-* Man page viewed with `man --manpath="$(nix path-info ./nixpkgs#clamtk.man)/share/man" clamtk`.
+### Expected behavior
+It should display version `0.1.11`.
 
-Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
+### Additional context
+Based on the [script used to publish the package](https://github.com/jmorganca/ollama/blob/ed195f3562f2470ff7ac5cff8ce4ab93a98fefb8/scripts/publish.sh#L4), we need to set environment variable `VERSION` during the build.
+
+### Notify maintainers
+
+@dit7ya @elohmeier
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/275422

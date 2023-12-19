@@ -1,56 +1,19 @@
-From: "Adrian Pistol" <vifino@posteo.net>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wolfssl: 5.6.4 -> 5.6.6
-Date: Tue, 19 Dec 2023 23:02:00 +0000
-Message-ID: <275527.patch.9af669c9db2f@nixpkgs.nixlore.dev>
-In-Reply-To: <275527@nixpkgs.nixlore.dev>
-References: <275527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] asyncssh: 2.14.1 -> 2.14.2
+Date: Tue, 19 Dec 2023 23:02:40 +0000
+Message-ID: <275506.r1789840250@nixpkgs.nixlore.dev>
+In-Reply-To: <275506@nixpkgs.nixlore.dev>
+References: <275506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275527/commits/9af669c9db2f6ba4f4c5d38bb00213ef33f1dc63
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275506#pullrequestreview-1789840250
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wolfssl/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
-index d43571247476..60a6e10c8334 100644
---- a/pkgs/development/libraries/wolfssl/default.nix
-+++ b/pkgs/development/libraries/wolfssl/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , Security
- , autoreconfHook
- , util-linux
-@@ -15,23 +14,15 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wolfssl-${variant}";
--  version = "5.6.4";
-+  version = "5.6.6";
- 
-   src = fetchFromGitHub {
-     owner = "wolfSSL";
-     repo = "wolfssl";
-     rev = "refs/tags/v${finalAttrs.version}-stable";
--    hash = "sha256-a9a3ca4Zb/XTS5YfPJwnXPYbDjmgD8qylhPQg5pjzJM=";
-+    hash = "sha256-HXl8GgngC1J8Dlt7fXBrVRa+IV7thVr+MIpeuf3Khcg=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "fix-expected-test-response.patch";
--      url = "https://github.com/wolfSSL/wolfssl/commit/ca694938fd053a8557f9f08b1b4265292d8bef65.patch";
--      hash = "sha256-ETxszjjEMk0WdYgXHWTxTaWZPpyDs9jdko0jtkjzgwI=";
--    })
--  ];
--
-   postPatch = ''
-     patchShebangs ./scripts
-     # ocsp stapling tests require network access, so skip them
+`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

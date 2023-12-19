@@ -1,29 +1,17 @@
-From: "posch" <posch@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/munge: update the systemd service
-Date: Tue, 19 Dec 2023 12:56:23 +0000
-Message-ID: <275080.rc1431369751@nixpkgs.nixlore.dev>
-In-Reply-To: <275080.rc1429292673@nixpkgs.nixlore.dev>
-References: <275080@nixpkgs.nixlore.dev> <275080.rc1429292673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-instafix: init at 0.2.1
+Date: Tue, 19 Dec 2023 12:56:57 +0000
+Message-ID: <275402.c1862711265@nixpkgs.nixlore.dev>
+In-Reply-To: <275402@nixpkgs.nixlore.dev>
+References: <275402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275080#discussion_r1431369751
-X-GitHub-Login: posch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275402#issuecomment-1862711265
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/munge.nix b/nixos/modules/services/security/munge.nix
-> @@ -45,19 +45,25 @@ in
-> [...]
-> -      after = [ "network.target" ];
-> +      wants = [
-> +        "network-online.target"
-> +        "time-sync.target"
-> +      ];
-> +      after = [
-> +        "network-online.target"
-> +        "time-sync.target"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-synchronized time is actually important for munge. slurm doesn't work if system times differ too much.
-I just checked our CentOS/Rocky cluster, and the systemd units for munge also wait for time-sync.target.
-I have no preference wrt network-online vs network. For some units it's import to wait for network-online, but I haven't seen problems with munge here.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3125

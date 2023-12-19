@@ -1,15 +1,15 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-anymail: fix package
-Date: Tue, 19 Dec 2023 08:39:07 +0000
-Message-ID: <272050.c1862337129@nixpkgs.nixlore.dev>
-In-Reply-To: <272050@nixpkgs.nixlore.dev>
-References: <272050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] 2023/12/02 major updates (python312Packages, pythonRuntimeDepsCheckHook)
+Date: Tue, 19 Dec 2023 09:11:48 +0000
+Message-ID: <271586.c1862384100@nixpkgs.nixlore.dev>
+In-Reply-To: <271586@nixpkgs.nixlore.dev>
+References: <271586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272050#issuecomment-1862337129
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271586#issuecomment-1862384100
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+❓ [babel 2.14.0](https://github.com/python-babel/babel/releases/tag/v2.14.0) was released on Dec 12. What would it take to include that release in this update?

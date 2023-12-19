@@ -1,123 +1,212 @@
 From: "Vinicius Bernardino" <viniciusbernardino1@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bloodhound-py: 1.6.1 > 1.7.1 + refactor
-Date: Tue, 19 Dec 2023 23:40:41 +0000
-Message-ID: <275531.patch.aed25dc7da77@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] netexec: init at 1.1.0
+Date: Tue, 19 Dec 2023 23:40:42 +0000
+Message-ID: <275531.patch.07520a61c593@nixpkgs.nixlore.dev>
 In-Reply-To: <275531@nixpkgs.nixlore.dev>
 References: <275531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275531/commits/aed25dc7da77b6c69bac7ba0624818a933db4f81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275531/commits/07520a61c5938ce0f892a657d6d590938dddaba9
 X-GitHub-Login: vncsb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaging bloodhound.py with buildPythonPackage so that it can be used as a module and application as well.
+Netexec is the fork of crackmapexec that will be maintened for now on.
 ---
- .../python-modules/bloodhound-py/default.nix  | 30 ++++++++++++++++++
- pkgs/tools/security/bloodhound-py/default.nix | 31 -------------------
- pkgs/top-level/all-packages.nix               |  2 +-
- pkgs/top-level/python-packages.nix            |  2 ++
- 4 files changed, 33 insertions(+), 32 deletions(-)
- create mode 100644 pkgs/development/python-modules/bloodhound-py/default.nix
- delete mode 100644 pkgs/tools/security/bloodhound-py/default.nix
+ pkgs/tools/security/netexec/default.nix | 172 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |   2 +
+ 2 files changed, 174 insertions(+)
+ create mode 100644 pkgs/tools/security/netexec/default.nix
 
-diff --git a/pkgs/development/python-modules/bloodhound-py/default.nix b/pkgs/development/python-modules/bloodhound-py/default.nix
+diff --git a/pkgs/tools/security/netexec/default.nix b/pkgs/tools/security/netexec/default.nix
 new file mode 100644
-index 000000000000..8d2c8e3ad444
+index 000000000000..d5925365a87a
 --- /dev/null
-+++ b/pkgs/development/python-modules/bloodhound-py/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/tools/security/netexec/default.nix
+@@ -0,0 +1,172 @@
 +{ lib
-+, fetchPypi
++, fetchFromGitHub
 +, python3
++, buildPythonPackage
++, fetchPypi
 +}:
-+python3.pkgs.buildPythonPackage rec {
-+  pname = "bloodhound-py";
-+  version = "1.7.1";
-+
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "bloodhound";
-+    hash = "sha256-BryByUo9FCSrrJgXoXoVPBjpmh32I0xRoeKBsYj8nSE=";
++let
++  python = python3.override {
++    packageOverrides = self: super: {
++      impacket = super.impacket.overridePythonAttrs {
++        version = "0.12.0.dev1";
++        src = fetchFromGitHub {
++          owner = "Pennyw0rth";
++          repo = "impacket";
++          rev = "d370e6359a410063b2c9c68f6572c3b5fb178a38";
++          hash = "sha256-Jozn4lKAnLQ2I53+bx0mFY++OH5P4KyqVmrS5XJUY3E=";
++        };
++      };
++      bloodhound-py = super.bloodhound-py.overridePythonAttrs (old: {
++        propagatedBuildInputs =
++          lib.lists.remove super.impacket old.propagatedBuildInputs
++          ++ [ self.impacket ];
++      });
++    };
 +  };
 +
-+  propagatedBuildInputs = with python3.pkgs; [
-+    impacket
-+    ldap3
-+    dnspython
++  python-easyconfig = buildPythonPackage rec {
++    pname = "python-easyconfig";
++    version = "0.1.7";
++    src = fetchPypi {
++      inherit version;
++      pname = "Python-EasyConfig";
++      hash = "sha256-tUjxmrhQtVFU9hFi8xTj27J24R47JpUbio+gaDwGuyk=";
++    };
++    propagatedBuildInputs = with python.pkgs; [
++      six
++      pyyaml
++    ];
++  };
++
++  jsonform = buildPythonPackage rec {
++    pname = "jsonform";
++    version = "0.0.2";
++    doCheck = false;
++    src = fetchPypi {
++      inherit version;
++      pname = "JsonForm";
++      hash = "sha256-cfi3ohU44wyphLad3gTwKYDNbNwhg6GKp8oC2VCZiOY=";
++    };
++    propagatedBuildInputs = with python.pkgs; [
++      jsonschema
++    ];
++  };
++
++  jsonsir = buildPythonPackage rec {
++    pname = "jsonsir";
++    version = "0.0.2";
++    doCheck = false;
++    src = fetchPypi {
++      inherit version;
++      pname = "JsonSir";
++      hash = "sha256-QBRHxekx94h4Uc6b8kB/401aqwsUZ7sku787dg5b0/s=";
++    };
++  };
++
++  dploot = buildPythonPackage rec {
++    pname = "dploot";
++    version = "2.2.4";
++    pyproject = true;
++    src = fetchPypi {
++      inherit pname version;
++      hash = "sha256-40/5KOlEFvPL9ohCfR3kqoikpKFfJO22MToq3GhamKM=";
++    };
++    nativeBuildInputs = with python.pkgs; [
++      poetry-core
++    ];
++    propagatedBuildInputs = with python.pkgs; [
++      impacket
++      cryptography
++      pyasn1
++      lxml
++    ];
++  };
++
++  resource = buildPythonPackage rec {
++    pname = "resource";
++    version = "0.2.1";
++    doCheck = false;
++    src = fetchPypi {
++      inherit version;
++      pname = "Resource";
++      hash = "sha256-mDVKvY7+c9WhDyEJnYC774Xs7ffKIqQW/yAlClGs2RY=";
++    };
++    propagatedBuildInputs = with python.pkgs; [
++      python-easyconfig
++      jsonform
++      jsonsir
++    ];
++  };
++in
++python.pkgs.buildPythonApplication rec {
++  pname = "netexec";
++  version = "1.1.0";
++  pyproject = true;
++  doCheck = true;
++  pythonRelaxDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "Pennyw0rth";
++    repo = "NetExec";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-cNkZoIdfrKs5ZvHGKGBybCWGwA6C4rqjCOEM+pX70S8=";
++  };
++
++  nativeBuildInputs = with python.pkgs; [
++    poetry-core
++    pythonRelaxDepsHook
 +  ];
 +
-+  # the package has no tests
-+  doCheck = false;
++  propagatedBuildInputs = with python.pkgs; [
++    requests
++    beautifulsoup4
++    lsassy
++    termcolor
++    msgpack
++    neo4j
++    pylnk3
++    pypsrp
++    paramiko
++    impacket
++    dsinternals
++    xmltodict
++    terminaltables
++    aioconsole
++    pywerview
++    minikerberos
++    pypykatz
++    aardwolf
++    dploot
++    bloodhound-py
++    asyauth
++    masky
++    sqlalchemy
++    aiosqlite
++    pyasn1-modules
++    rich
++    python-libnmap
++    resource
++    oscrypto
++  ];
++
++  nativeCheckInputs = with python.pkgs; [
++    pytest
++  ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace '{ git = "https://github.com/Pennyw0rth/impacket.git", branch = "gkdi" }' '"*"'
++
++    substituteInPlace pyproject.toml \
++      --replace '{ git = "https://github.com/Pennyw0rth/oscrypto" }' '"*"'
++  '';
 +
 +  meta = with lib; {
-+    description = "Python based ingestor for BloodHound, based on Impacket.";
-+    homepage = "https://github.com/dirkjanm/BloodHound.py";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ exploitoverload ];
++    description = "Network service exploitation tool (Maintaned fork of CrackMapExec)";
++    homepage = "https://github.com/Pennyw0rth/NetExec";
++    changelog = "https://github.com/Pennyw0rth/NetExec/releases/tag/v${version}";
++    license = with licenses; [ bsd2 ];
++    mainProgram = "nxc";
++    maintainers = with maintainers; [ vncsb ];
 +  };
 +}
-diff --git a/pkgs/tools/security/bloodhound-py/default.nix b/pkgs/tools/security/bloodhound-py/default.nix
-deleted file mode 100644
-index 197be429bee9..000000000000
---- a/pkgs/tools/security/bloodhound-py/default.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{ lib
--, fetchPypi
--, python3
--}:
--
--python3.pkgs.buildPythonApplication rec {
--  pname = "bloodhound-py";
--  version = "1.6.1";
--
--  src = fetchPypi {
--    inherit version;
--    pname = "bloodhound";
--    hash = "sha256-SRP74I5euKJErnSkm6OSdAwznv/ZQeEtNG4XofnIEec=";
--  };
--
--  propagatedBuildInputs = with python3.pkgs; [
--    impacket
--    ldap3
--    dnspython
--  ];
--
--  # the package has no tests
--  doCheck = false;
--
--  meta = with lib; {
--    description = "Ingestor for BloodHound";
--    homepage = "https://github.com/fox-it/BloodHound.py";
--    license = licenses.mit;
--    maintainers = with maintainers; [ exploitoverload ];
--  };
--}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dfa420b45ad8..999ad6eae9a4 100644
+index 999ad6eae9a4..f3cd7f9c4b53 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -379,7 +379,7 @@ with pkgs;
+@@ -10281,6 +10281,8 @@ with pkgs;
  
-   bloom = qt6Packages.callPackage ../development/tools/bloom { };
+   ncrack = callPackage ../tools/security/ncrack { };
  
--  bloodhound-py = callPackage ../tools/security/bloodhound-py { };
-+  bloodhound-py = with python3Packages; toPythonApplication bloodhound-py;
- 
-   bodyclose = callPackage ../development/tools/bodyclose { };
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3c40cdc0b7c9..c68e6d9ec102 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1548,6 +1548,8 @@ self: super: with self; {
- 
-   blocksat-cli = callPackage ../development/python-modules/blocksat-cli { };
- 
-+  bloodhound-py = callPackage ../development/python-modules/bloodhound-py { };
++  netexec = python3Packages.callPackage ../tools/security/netexec { };
 +
-   blosc2 = callPackage ../development/python-modules/blosc2 { };
+   nerdctl = callPackage ../applications/networking/cluster/nerdctl { };
  
-   bluemaestro-ble = callPackage ../development/python-modules/bluemaestro-ble { };
+   netdata = callPackage ../tools/system/netdata {

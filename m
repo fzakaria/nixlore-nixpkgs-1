@@ -1,19 +1,20 @@
-From: "zzywysm" <zzywysm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: add relro to the list of disabled hardening flags
-Date: Tue, 19 Dec 2023 16:15:00 +0000
-Message-ID: <275442.c1863068393@nixpkgs.nixlore.dev>
-In-Reply-To: <275442@nixpkgs.nixlore.dev>
-References: <275442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] gnomeExtensions.system-monitor-next: Patch to fix runtime errors
+Date: Tue, 19 Dec 2023 16:15:44 +0000
+Message-ID: <275445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275442#issuecomment-1863068393
-X-GitHub-Login: zzywysm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275445
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't it aarch64-only issue?
+Bot-based backport to `release-23.11`, triggered by a label in #274140.
 
-Indeed, I don't see any such warnings in the x86_64-linux build log.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-However, if you look at the change I made, most of the hardening flags are disabled for the kernel already, and I'm just adding one more to the pile.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275445
+base-commit: 8406aa15b40ee6899854e6a883fd02ebf56f113a

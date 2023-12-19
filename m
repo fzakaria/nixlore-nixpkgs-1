@@ -1,47 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Tue, 19 Dec 2023 19:10:08 +0000
-Message-ID: <275476.patch.6c7fcae7829e@nixpkgs.nixlore.dev>
-In-Reply-To: <275476@nixpkgs.nixlore.dev>
-References: <275476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-nginx-exporter: 0.11.0 -> 1.0.0
+Date: Tue, 19 Dec 2023 19:11:50 +0000
+Message-ID: <275112.c1863335176@nixpkgs.nixlore.dev>
+In-Reply-To: <275112@nixpkgs.nixlore.dev>
+References: <275112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275476/commits/6c7fcae7829ea6dad78466c6e8b924b8bc8c7a95
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275112#issuecomment-1863335176
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+It looks like the exporter is failing to start after this update, [according to ofborg logs](https://logs.ofborg.org/?key=nixos/nixpkgs.275112&attempt_id=af1d8247-7412-474b-a605-1ba156a757bd):
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 31a389b98200..84a7ac2023a5 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -1530,6 +1530,7 @@
-       dbus-fast
-       esphome-dashboard-api
-       fnv-hash-fast
-+      gardena-bluetooth
-       ha-ffmpeg
-       hassil
-       home-assistant-intents
-@@ -1541,7 +1542,7 @@
-       sqlalchemy
-       webrtc-noise-gain
-       zeroconf
--    ]; # missing inputs: gardena-bluetooth
-+    ];
-     "gaviota" = ps: with ps; [
-     ];
-     "gc100" = ps: with ps; [
-@@ -5783,6 +5784,7 @@
-     "frontier_silicon"
-     "fully_kiosk"
-     "garages_amsterdam"
-+    "gardena_bluetooth"
-     "gdacs"
-     "generic"
-     "generic_hygrostat"
+```
+nginx # [    5.420521] systemd[1]: Started prometheus-nginx-exporter.service.
+nginx # [    5.510962] nginx-prometheus-exporter[859]: nginx-prometheus-exporter: error: unexpected true, try --help
+nginx # [    5.514209] systemd[1]: prometheus-nginx-exporter.service: Main process exited, code=exited, status=1/FAILURE
+nginx # [    5.518304] systemd[1]: prometheus-nginx-exporter.service: Failed with result 'exit-code'.
+```

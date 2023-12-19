@@ -1,17 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_alsa-ucm-conf:_apply_patch_to_fix_SplitPCM:_Dev?= =?utf-8?q?ice_argument_may_not_b=E2=80=A6?=
-Date: Tue, 19 Dec 2023 12:26:49 +0000
-Message-ID: <272991.r1788764434@nixpkgs.nixlore.dev>
-In-Reply-To: <272991@nixpkgs.nixlore.dev>
-References: <272991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.brother-ql: apply patch for PIL
+Date: Tue, 19 Dec 2023 13:15:12 +0000
+Message-ID: <273044.c1862739707@nixpkgs.nixlore.dev>
+In-Reply-To: <273044@nixpkgs.nixlore.dev>
+References: <273044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272991#pullrequestreview-1788764434
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273044#issuecomment-1862739707
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: oddlama <oddlama@users.noreply.github.com>
+@ofborg build python311Packages.brother-ql

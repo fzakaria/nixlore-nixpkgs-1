@@ -1,40 +1,55 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] planify: 4.2.1 -> 4.3.1
-Date: Tue, 19 Dec 2023 14:31:48 +0000
-Message-ID: <275421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] planify: 4.2.1 -> 4.3.1
+Date: Tue, 19 Dec 2023 14:31:49 +0000
+Message-ID: <275421.patch.76b336bae84d@nixpkgs.nixlore.dev>
+In-Reply-To: <275421@nixpkgs.nixlore.dev>
+References: <275421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275421/commits/76b336bae84d950308acb925293e6d7f752ec892
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/alainm23/planify/compare/4.2.1...4.3.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/275421
-base-commit: c1ea547e39727e7ab89d48ed53b65a2499f4d257
+ pkgs/applications/office/planify/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/planify/default.nix b/pkgs/applications/office/planify/default.nix
+index 0f54e8436e80..f8b23b533b69 100644
+--- a/pkgs/applications/office/planify/default.nix
++++ b/pkgs/applications/office/planify/default.nix
+@@ -16,6 +16,7 @@
+ , libgee
+ , libical
+ , libportal-gtk4
++, libsoup_3
+ , pantheon
+ , sqlite
+ , webkitgtk_6_0
+@@ -23,13 +24,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "planify";
+-  version = "4.2.1";
++  version = "4.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "alainm23";
+     repo = "planify";
+     rev = version;
+-    hash = "sha256-tcQNnfM690Je8sF19OSZ4GnXkhsSSrNHZ5EDXmMOW9Q=";
++    hash = "sha256-YF4un5j7zv0ishcgt00XDGy0AhR/bo6HJj04t0qfxwU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -51,6 +52,7 @@ stdenv.mkDerivation rec {
+     libgee
+     libical
+     libportal-gtk4
++    libsoup_3
+     pantheon.granite7
+     sqlite
+     webkitgtk_6_0

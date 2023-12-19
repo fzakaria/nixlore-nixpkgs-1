@@ -1,28 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: disable automatic advertise of HTTP/3 protocol support
-Date: Tue, 19 Dec 2023 21:04:44 +0000
-Message-ID: <275484.rc1431937302@nixpkgs.nixlore.dev>
-In-Reply-To: <275484.patch.2fb0b52c5072@nixpkgs.nixlore.dev>
-References: <275484@nixpkgs.nixlore.dev> <275484.patch.2fb0b52c5072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: `modules.sh` should check JSON output for predictability
+Date: Tue, 19 Dec 2023 21:07:02 +0000
+Message-ID: <275264.c1863472362@nixpkgs.nixlore.dev>
+In-Reply-To: <275264@nixpkgs.nixlore.dev>
+References: <275264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275484#discussion_r1431937302
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275264#issuecomment-1863472362
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-> @@ -238,6 +238,8 @@ with lib;
->          Note that HTTP/3 support is experimental and
->          *not* yet recommended for production.
->          Read more at https://quic.nginx.org/
-> +        It is also recommended manually add advertise the HTTP/3
-> +        availability to the location blocks.
+Backport failed for `staging-23.05`, because it was unable to cherry-pick the commit(s).
 
-```suggestion
-        Note that HTTP/3 support is experimental and *not* yet recommended for production.
-        Read more at <https://quic.nginx.org/>.
-        It is also recommended manually add advertise the HTTP/3 availability to the location blocks.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-23.05
+git worktree add -d .worktree/backport-275264-to-staging-23.05 origin/staging-23.05
+cd .worktree/backport-275264-to-staging-23.05
+git switch --create backport-275264-to-staging-23.05
+git cherry-pick -x fa9727cf1e4916d948529946b877eae7f0a61b0d
 ```
-We don't need to limit ourselves to those very short line lengths to reduce readability. The other lines have long links though.

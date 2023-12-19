@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-in-initrd: systemd-makefs only added if autoFormat = yes
-Date: Tue, 19 Dec 2023 06:44:50 +0000
-Message-ID: <274310.c1862210154@nixpkgs.nixlore.dev>
-In-Reply-To: <274310@nixpkgs.nixlore.dev>
-References: <274310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-broker: 33 -> 34
+Date: Tue, 19 Dec 2023 09:04:16 +0000
+Message-ID: <274299.c1862372463@nixpkgs.nixlore.dev>
+In-Reply-To: <274299@nixpkgs.nixlore.dev>
+References: <274299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274310#issuecomment-1862210154
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274299#issuecomment-1862372463
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR up at https://github.com/NixOS/nixpkgs/pull/275340.
+Fixes #274223

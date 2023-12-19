@@ -1,22 +1,17 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vit: 2.2.0 -> 2.3.2
-Date: Tue, 19 Dec 2023 01:28:33 +0000
-Message-ID: <275306.c1861953746@nixpkgs.nixlore.dev>
-In-Reply-To: <275306@nixpkgs.nixlore.dev>
-References: <275306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellhub-agent: 0.13.4 -> 0.13.6
+Date: Tue, 19 Dec 2023 01:30:40 +0000
+Message-ID: <275261.r1787952101@nixpkgs.nixlore.dev>
+In-Reply-To: <275261@nixpkgs.nixlore.dev>
+References: <275261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275306#issuecomment-1861953746
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275261#pullrequestreview-1787952101
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built on `x86_64-darwin`. Launched executable, but didn't get far since I am unfamiliar with TaskWarrrior. Still, indications are things are working.
+Approved.
 
-Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- vit
-- vit.dist
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

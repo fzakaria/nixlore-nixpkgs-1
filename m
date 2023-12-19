@@ -1,24 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wagtail: relax django-taggit dependency
-Date: Tue, 19 Dec 2023 12:50:36 +0000
-Message-ID: <275356.rc1431363434@nixpkgs.nixlore.dev>
-In-Reply-To: <275356.patch.6425843adacf@nixpkgs.nixlore.dev>
-References: <275356@nixpkgs.nixlore.dev> <275356.patch.6425843adacf@nixpkgs.nixlore.dev>
+Subject: Re: Steam crashes when opened
+Date: Tue, 19 Dec 2023 12:51:10 +0000
+Message-ID: <275384.c1862702949@nixpkgs.nixlore.dev>
+In-Reply-To: <275384@nixpkgs.nixlore.dev>
+References: <275384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275356#discussion_r1431363434
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275384#issuecomment-1862702949
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
-> @@ -37,7 +37,8 @@ buildPythonPackage rec {
->    postPatch = ''
->      substituteInPlace setup.py \
->        --replace "beautifulsoup4>=4.8,<4.12" "beautifulsoup4>=4.8" \
-> -      --replace "draftjs_exporter>=2.1.5,<3.0" "draftjs_exporter>=2.1.5,<6.0"
-> +      --replace "draftjs_exporter>=2.1.5,<3.0" "draftjs_exporter>=2.1.5,<6.0" \
-> +      --replace "django-taggit>=2.0,<5.0" "django-taggit>=2.0,<5.1"
+Hm, weird. Anyway, I think the initial problem is this here: 
 
-Just replace it with 6.0. we don't want to fix this when 5.1 is out
+> src/steamexe/updateui_xwin.cpp (339) : Could not open connection to X
+> src/steamexe/updateui_xwin.cpp (339) : Could not open connection to X
+
+I think the libxml error is just a result of Steam trying to run zenity due it not being able to open its window to show an error message. Should probably be fixed as well but it's not the main problem.

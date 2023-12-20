@@ -1,17 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] earthly: 0.7.22 -> 0.7.23
-Date: Wed, 20 Dec 2023 15:13:19 +0000
-Message-ID: <275335.r1791105900@nixpkgs.nixlore.dev>
-In-Reply-To: <275335@nixpkgs.nixlore.dev>
-References: <275335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] mediamtx: 1.3.0 -> 1.4.0
+Date: Wed, 20 Dec 2023 15:22:29 +0000
+Message-ID: <275311.merged.1703085749@nixpkgs.nixlore.dev>
+In-Reply-To: <275311@nixpkgs.nixlore.dev>
+References: <275311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275335#pullrequestreview-1791105900
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275311
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
+Merged into release-23.11 as e6b69ce04705f4b77cc45ef7d41b6484f990ed86.

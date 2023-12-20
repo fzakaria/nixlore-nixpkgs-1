@@ -1,15 +1,31 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Bruno Rodrigues" <brodriguesco@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ihm: 0.42 -> 0.43
+Subject: [PATCH 5/8] Update use-system-node.patch
 Date: Wed, 20 Dec 2023 13:54:50 +0000
-Message-ID: <275559.merged.1703080490@nixpkgs.nixlore.dev>
-In-Reply-To: <275559@nixpkgs.nixlore.dev>
-References: <275559@nixpkgs.nixlore.dev>
+Message-ID: <275649.patch.123bd723cfd9@nixpkgs.nixlore.dev>
+In-Reply-To: <275649@nixpkgs.nixlore.dev>
+References: <275649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275559
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275649/commits/123bd723cfd9e90c3fced89fc228445a5fac3368
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eff16d8bcff5cc91b18930811c5fbe53514026fe.
+---
+ pkgs/applications/editors/rstudio/use-system-node.patch | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/rstudio/use-system-node.patch b/pkgs/applications/editors/rstudio/use-system-node.patch
+index a566e04f0e31..6e0acf46dda0 100644
+--- a/pkgs/applications/editors/rstudio/use-system-node.patch
++++ b/pkgs/applications/editors/rstudio/use-system-node.patch
+@@ -6,7 +6,7 @@ index d18362b..98cdd4c 100644
+  external-pandoc-path=${RSTUDIO_DEPENDENCIES_PANDOC_DIR}
+  external-quarto-path=${RSTUDIO_DEPENDENCIES_QUARTO_DIR}
+  external-libclang-path=${RSTUDIO_DEPENDENCIES_DIR}/common/libclang
+--external-node-path=${RSTUDIO_DEPENDENCIES_DIR}/common/node/16.14.0/bin/node
++-external-node-path=${RSTUDIO_DEPENDENCIES_DIR}/common/node/18.18.2/bin/node
+ +external-node-path=@node@/bin/node
+  
+  # enable copilot

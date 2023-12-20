@@ -1,34 +1,20 @@
-From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/applications/misc/bambu-studio/orca-slicer.nix
-Date: Wed, 20 Dec 2023 12:59:35 +0000
-Message-ID: <275638.patch.c52e817405b2@nixpkgs.nixlore.dev>
-In-Reply-To: <275638@nixpkgs.nixlore.dev>
-References: <275638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] Allow IPv6LinkLocalAddressGenerationMode in networkConfig
+Date: Wed, 20 Dec 2023 12:59:38 +0000
+Message-ID: <275639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275638/commits/c52e817405b223e09f7390af7d0dd4a6f0d9f727
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275639
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/applications/misc/bambu-studio/orca-slicer.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #207717.
 
-diff --git a/pkgs/applications/misc/bambu-studio/orca-slicer.nix b/pkgs/applications/misc/bambu-studio/orca-slicer.nix
-index e6e48f4af4f6..17896cf5fa20 100644
---- a/pkgs/applications/misc/bambu-studio/orca-slicer.nix
-+++ b/pkgs/applications/misc/bambu-studio/orca-slicer.nix
-@@ -1,9 +1,6 @@
- { lib, fetchFromGitHub, makeDesktopItem, bambu-studio }:
- let
--
--
--  orca-slicer = bambu-studio.overrideAttrs (finalAttrs: previousAttrs: rec {
--
-+  orca-slicer = bambu-studio.overrideAttrs (finalAttrs: previousAttrs: {
-     version = "1.8.1";
-     pname = "orca-slicer";
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275639
+base-commit: f1f519256f007a3910a50b88bff7bcfe6d1202da

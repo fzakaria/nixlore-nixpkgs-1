@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib: Add contribution guidelines
-Date: Wed, 20 Dec 2023 09:40:05 +0000
-Message-ID: <272083.rc1432480653@nixpkgs.nixlore.dev>
+Date: Wed, 20 Dec 2023 10:05:58 +0000
+Message-ID: <272083.rc1432509505@nixpkgs.nixlore.dev>
 In-Reply-To: <272083.rc1422188965@nixpkgs.nixlore.dev>
 References: <272083@nixpkgs.nixlore.dev> <272083.rc1422188965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272083#discussion_r1432480653
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272083#discussion_r1432509505
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +If there's no obvious best name, include the alternatives you considered.
 > +If you don't know what name to choose, indicate this as a discussion point in the PR.
 
-Sorry, the ping went by without me noticing. The thumbs up was intended for the entirety of roberth's comment, so if you removed the sentence I think all is good!
+Cool thanks!

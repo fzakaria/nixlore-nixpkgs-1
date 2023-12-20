@@ -1,45 +1,59 @@
-From: "materus" <materus@podkos.pl>
+From: "Charles Hall" <charles@computer.surgery>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] libcef: add ANGLE libs to output
-Date: Wed, 20 Dec 2023 01:50:52 +0000
-Message-ID: <275544.patch.2a40d8498115@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] qrcodegencpp: init at 1.8.0
+Date: Wed, 20 Dec 2023 01:50:53 +0000
+Message-ID: <275544.patch.de88f45da933@nixpkgs.nixlore.dev>
 In-Reply-To: <275544@nixpkgs.nixlore.dev>
 References: <275544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275544/commits/2a40d849811597b86a9f8de5ad39a1f03504f74f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275544/commits/de88f45da933599e7f6eb1f7be71af3e1fc38e34
 X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: materus <materus@podkos.pl>
+Co-authored-by: Franz Pletz <fpletz@fnordicwalking.de>
 ---
- pkgs/development/libraries/libcef/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/qr/qrcodegencpp/package.nix | 32 ++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/qr/qrcodegencpp/package.nix
 
-diff --git a/pkgs/development/libraries/libcef/default.nix b/pkgs/development/libraries/libcef/default.nix
-index 2fb83097c02a..d0a9092f6898 100644
---- a/pkgs/development/libraries/libcef/default.nix
-+++ b/pkgs/development/libraries/libcef/default.nix
-@@ -30,6 +30,10 @@
- }:
- 
- let
-+  gl_rpath = lib.makeLibraryPath [
-+    stdenv.cc.cc.lib
+diff --git a/pkgs/by-name/qr/qrcodegencpp/package.nix b/pkgs/by-name/qr/qrcodegencpp/package.nix
+new file mode 100644
+index 000000000000..655b948e81e1
+--- /dev/null
++++ b/pkgs/by-name/qr/qrcodegencpp/package.nix
+@@ -0,0 +1,32 @@
++{ lib
++, stdenv
++, qrcodegen
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "qrcodegencpp";
++  version = qrcodegen.version;
++
++  src = qrcodegen.src;
++
++  sourceRoot = "${finalAttrs.src.name}/cpp";
++
++  nativeBuildInputs = lib.optionals stdenv.cc.isClang [
++    stdenv.cc.cc.libllvm.out
 +  ];
 +
-   rpath = lib.makeLibraryPath [
-     glib
-     nss
-@@ -92,7 +96,11 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/lib/ $out/share/cef/
-     cp libcef_dll_wrapper/libcef_dll_wrapper.a $out/lib/
-     cp ../Release/libcef.so $out/lib/
-+    cp ../Release/libEGL.so $out/lib/
-+    cp ../Release/libGLESv2.so $out/lib/
-     patchelf --set-rpath "${rpath}" $out/lib/libcef.so
-+    patchelf --set-rpath "${gl_rpath}" $out/lib/libEGL.so
-+    patchelf --set-rpath "${gl_rpath}" $out/lib/libGLESv2.so
-     cp ../Release/*.bin $out/share/cef/
-     cp -r ../Resources/* $out/share/cef/
-     cp -r ../include $out/
++  makeFlags = lib.optionals stdenv.cc.isClang [ "AR=llvm-ar" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dt $out/lib/ libqrcodegencpp.a
++    install -Dt $out/include/qrcodegen/ qrcodegen.hpp
++
++    runHook postInstall
++  '';
++
++  meta = {
++    inherit (qrcodegen.meta) description homepage license maintainers platforms;
++  };
++})

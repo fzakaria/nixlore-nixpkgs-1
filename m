@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.django-anymail: fix package
-Date: Wed, 20 Dec 2023 17:21:33 +0000
-Message-ID: <272050.rc1432989086@nixpkgs.nixlore.dev>
+Date: Wed, 20 Dec 2023 19:03:50 +0000
+Message-ID: <272050.rc1433082820@nixpkgs.nixlore.dev>
 In-Reply-To: <272050.rc1432988771@nixpkgs.nixlore.dev>
 References: <272050@nixpkgs.nixlore.dev> <272050.rc1432988771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272050#discussion_r1432989086
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272050#discussion_r1433082820
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  pythonImportsCheck = [ "anymail" ];
 > +  checkPhase = "CONTINUOUS_INTEGRATION=1 python runtests.py";
 
-Did the package stop using pytest?
+I checked the history and I couldn’t find any trace of it ever using pytest. 🤷

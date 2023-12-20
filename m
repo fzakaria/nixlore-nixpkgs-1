@@ -1,37 +1,85 @@
-From: "Dan Callaghan" <dan.callaghan@morsemicro.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_python311Packages.gflanguages:_0.5.10_=E2=86=92_0.5?= =?utf-8?q?.13?=
-Date: Wed, 20 Dec 2023 22:02:23 +0000
-Message-ID: <275729.patch.03288b60ad8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.gflanguages: refactor
+Date: Wed, 20 Dec 2023 22:02:24 +0000
+Message-ID: <275729.patch.9f9bcedb4b62@nixpkgs.nixlore.dev>
 In-Reply-To: <275729@nixpkgs.nixlore.dev>
 References: <275729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275729/commits/03288b60ad8a8479d94f78682bad65dbe919c9a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275729/commits/9f9bcedb4b62d2aec703e8d78ca739223c7a2d89
 X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gflanguages/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/gflanguages/default.nix    | 28 +++++++++++--------
+ 1 file changed, 17 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/python-modules/gflanguages/default.nix b/pkgs/development/python-modules/gflanguages/default.nix
-index 5a4f3d447290..1abae7e72816 100644
+index 1abae7e72816..626495ed6f77 100644
 --- a/pkgs/development/python-modules/gflanguages/default.nix
 +++ b/pkgs/development/python-modules/gflanguages/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "gflanguages";
--  version = "0.5.10";
-+  version = "0.5.13";
+@@ -2,9 +2,10 @@
+ , buildPythonPackage
+ , fetchPypi
+ , protobuf
+-, setuptools-scm
+-, pythonRelaxDepsHook
+ , pytestCheckHook
++, pythonOlder
++, pythonRelaxDepsHook
++, setuptools-scm
+ , uharfbuzz
+ , youseedee
+ }:
+@@ -14,19 +15,29 @@ buildPythonPackage rec {
+   version = "0.5.13";
    format = "setuptools";
  
++  disabled = pythonOlder "3.7";
++
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-JVeI7TlJjbKCa+gGmjylbNiEhX3qmpbLXiH3VpFqgXc=";
-+    hash = "sha256-LoppJHzX0dOpHnwMCyS1ACdIO4cqwb370ksvsXDFHzQ=";
+     hash = "sha256-LoppJHzX0dOpHnwMCyS1ACdIO4cqwb370ksvsXDFHzQ=";
    };
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [
+-    protobuf
++  # Relax the dependency on protobuf 3. Other packages in the Google Fonts
++  # ecosystem have begun upgrading from protobuf 3 to protobuf 4,
++  # so we need to use protobuf 4 here as well to avoid a conflict
++  # in the closure of fontbakery. It seems to be compatible enough.
++  pythonRelaxDeps = [
++    "protobuf"
+   ];
++
+   nativeBuildInputs = [
+     setuptools-scm
+   ];
+ 
+-  doCheck = true;
++  propagatedBuildInputs = [
++    protobuf
++  ];
++
+   nativeCheckInputs = [
+     pythonRelaxDepsHook
+     pytestCheckHook
+@@ -34,15 +45,10 @@ buildPythonPackage rec {
+     youseedee
+   ];
+ 
+-  # Relax the dependency on protobuf 3. Other packages in the Google Fonts
+-  # ecosystem have begun upgrading from protobuf 3 to protobuf 4,
+-  # so we need to use protobuf 4 here as well to avoid a conflict
+-  # in the closure of fontbakery. It seems to be compatible enough.
+-  pythonRelaxDeps = [ "protobuf" ];
+-
+   meta = with lib; {
+     description = "Python library for Google Fonts language metadata";
+     homepage = "https://github.com/googlefonts/lang";
++    changelog = "https://github.com/googlefonts/lang/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ danc86 ];
+   };

@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-direnv should not bundle nix
-Date: Wed, 20 Dec 2023 07:28:20 +0000
-Message-ID: <270741.c1863977184@nixpkgs.nixlore.dev>
-In-Reply-To: <270741@nixpkgs.nixlore.dev>
-References: <270741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.11] stdenv: consistent phases header
+Date: Wed, 20 Dec 2023 08:52:30 +0000
+Message-ID: <270564.merged.1703062350@nixpkgs.nixlore.dev>
+In-Reply-To: <270564@nixpkgs.nixlore.dev>
+References: <270564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270741#issuecomment-1863977184
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270564
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@szlend Please turn this into an upstream issue first in nix-direnv. @kingarrrt recently migrated nix-direnv to resholve and we need to fix this on this level
+Merged into staging-23.11 as f62203ad4911be07f4c53a6ed07f7cdfc405479c.

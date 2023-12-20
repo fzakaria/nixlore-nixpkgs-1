@@ -1,74 +1,57 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "StarLederer" <StarLederer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] vulkan-tools: 1.3.268.0 -> 1.3.274
-Date: Wed, 20 Dec 2023 15:40:44 +0000
-Message-ID: <275668.patch.f430d37c07d6@nixpkgs.nixlore.dev>
-In-Reply-To: <275668@nixpkgs.nixlore.dev>
-References: <275668@nixpkgs.nixlore.dev>
+Subject: VSCodium (with extensions) is unable to install extensions onto remotes due to missing `.config` directory
+Date: Wed, 20 Dec 2023 15:41:57 +0000
+Message-ID: <275669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275668/commits/f430d37c07d62250a06cd5812f480b110f52d508
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275669
+X-GitHub-Login: StarLederer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/vulkan-tools/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+### Describe the bug
+VSCodium built using `vscode-with-extensions` (and `vscode = vscodium`) is unable to install extensions onto remotes when connecting using [Open Remote - SSH](https://github.com/jeanp413/open-remote-ssh) because it expects to find the extensions' respective VSIX in `.config/VSCodium/CachedExtensionVSIXs` which, of course, is missing when installing VSCode from Nix.
 
-diff --git a/pkgs/tools/graphics/vulkan-tools/default.nix b/pkgs/tools/graphics/vulkan-tools/default.nix
-index d590ac7d340c..858f43fb1b63 100644
---- a/pkgs/tools/graphics/vulkan-tools/default.nix
-+++ b/pkgs/tools/graphics/vulkan-tools/default.nix
-@@ -19,17 +19,18 @@
- , moltenvk
- , AppKit
- , Cocoa
-+, volk
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "vulkan-tools";
--  version = "1.3.268.0";
-+  version = "1.3.274";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "Vulkan-Tools";
--    rev = "vulkan-sdk-${version}";
--    hash = "sha256-IsMxiAR4ak6kC3BNYhtI+JVNkEka4ZceSElxk39THXg=";
-+    rev = "v${version}";
-+    hash = "sha256-J08hpV7xN1cMWfhBvuByiSnS+bS8T2gmB1fDg0hi3wI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,6 +43,7 @@ stdenv.mkDerivation rec {
-     glslang
-     vulkan-headers
-     vulkan-loader
-+    volk
-   ] ++ lib.optionals (!stdenv.isDarwin) [
-     libffi
-     libX11
-@@ -73,7 +75,7 @@ stdenv.mkDerivation rec {
- 
-   dontPatchELF = true;
- 
--  env.PKG_CONFIG_WAYLAND_SCANNER_WAYLAND_SCANNER="${buildPackages.wayland-scanner}/bin/wayland-scanner";
-+  env.PKG_CONFIG_WAYLAND_SCANNER_WAYLAND_SCANNER = "${buildPackages.wayland-scanner}/bin/wayland-scanner";
- 
-   cmakeFlags = [
-     # Don't build the mock ICD as it may get used instead of other drivers, if installed
-@@ -97,9 +99,9 @@ stdenv.mkDerivation rec {
-       development by enabling developers to verify their applications correct
-       use of the Vulkan API.
-     '';
--    homepage    = "https://github.com/KhronosGroup/Vulkan-Tools";
--    platforms   = platforms.unix;
--    license     = licenses.asl20;
-+    homepage = "https://github.com/KhronosGroup/Vulkan-Tools";
-+    platforms = platforms.unix;
-+    license = licenses.asl20;
-     maintainers = [ maintainers.ralith ];
-   };
- }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Build VSCode(ium) with Open Remote - SSH ([VSIX](https://open-vsx.org/api/jeanp413/open-remote-ssh/0.0.45/file/jeanp413.open-remote-ssh-0.0.45.vsix)) and any extension that requires VSCode server functionality, e.g [ESLint](https://search.nixos.org/packages?channel=23.11&show=vscode-extensions.dbaeumer.vscode-eslint).
+2. Get an FHS-compliant SSH remote (Nix remotes won't work with this extension but I am planning to contribute soon), e.g. a [Debian](https://hub.docker.com/_/debian) container.
+3. Connect to that remote using the extension (`f1` -> `Remote-SSH: Connect to Host...`).
+4. Open the extensions panel.
+5. Attempt to `Install in SSH` any extension that requires it, e.g ESLint.
+
+### Expected behavior
+The extension installs on the remote and becomes usable.
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/55361752/d7f782d1-9b5c-4d2b-9bb0-98d270a951ad)
+
+### Additional context
+~~This might be solvable by Open Remoe - SSH and I've opened an [issue for it](https://github.com/jeanp413/open-remote-ssh/issues/124)~~. Update: Maintainer claims that it is part of VSCode and not part of their extension.
+
+I also have an idea how to solve this by building the extension cache using Nix and symlinking it to where it is expected but I am not sure if this is a good idea, especially considering that I am not using Home Manager.
+
+### Notify maintainers
+
+@synthetica @bobby285271 @ludovicopiero
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.63, NixOS, 24.05 (Uakari), 24.05.20231124.8b8c940`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/275669

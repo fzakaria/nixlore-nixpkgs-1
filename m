@@ -1,34 +1,40 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cudaPackages.cuda-samples: migrate from deprecated cudatoolkit, respect cudaFlags, unbreak with cuda12
-Date: Wed, 20 Dec 2023 19:33:16 +0000
-Message-ID: <275709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xflr5: use fetchsvn instead of fetchzip
+Date: Wed, 20 Dec 2023 19:37:22 +0000
+Message-ID: <275710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275709
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275710
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+## Description of changes
+The Sourceforge ZIP URLs aren't stable. They (sometimes?) disappear and throw 404. Probably until someone requests the file to be generated from the UI. This made the build of xflr5 fail. By using the SVN checkout we should be on the safer side.
 
-cudaPackages_12 build: https://hercules-ci.com/accounts/github/SomeoneSerge/derivations/%2Fnix%2Fstore%2Fnwgz3i3afqb7yg70c9lnbkk352skpq53-cuda-samples-12.2.drv/log?via-job=01589e1d-9231-48a5-8f82-0fb9b89672cf
+## Things done
 
-Also shows that `cudaFlags` are ignored
-
-The package is still using the deprecated `cudaPackages.cudatoolkit`: https://github.com/NixOS/nixpkgs/blob/f27bb1216c942b4a7b3ec57fcbd24acb9b34c71c/pkgs/test/cuda/cuda-samples/generic.nix#L44-L46
-
-Additionally, the package doesn't include neither `cudatoolkit` nor `cuda_nvcc` in the `nativeBuildInputs`, i.e. it's probably broken after https://github.com/NixOS/nixpkgs/pull/271078
-
-@NixOS/cuda-maintainers 
-
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+- Built on platform(s)
+  - [x] x86_64-linux
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/275709
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275710
+base-commit: ac58b65cf53f8bebbb5ec35ae870a88466301a66

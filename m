@@ -1,45 +1,40 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] vulkan*: 1.3.268.0 -> 1.3.274
-Date: Wed, 20 Dec 2023 15:40:37 +0000
-Message-ID: <275668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] vulkan-validation-layers: 1.3.268.0 -> 1.3.274
+Date: Wed, 20 Dec 2023 15:40:38 +0000
+Message-ID: <275668.patch.ac0587568c70@nixpkgs.nixlore.dev>
+In-Reply-To: <275668@nixpkgs.nixlore.dev>
+References: <275668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275668/commits/ac0587568c70573f9a7ea9ca743699088f098176
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/KhronosGroup/Vulkan-ValidationLayers/compare/v1.3.268.0...v1.3.274
 ---
+ pkgs/development/tools/vulkan-validation-layers/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275668
-base-commit: 5d7d3930accfe114f5f676b8ccb0e2f405f489c3
+diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
+index 09a11cef84f4..c21a8ec32b69 100644
+--- a/pkgs/development/tools/vulkan-validation-layers/default.nix
++++ b/pkgs/development/tools/vulkan-validation-layers/default.nix
+@@ -23,13 +23,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "vulkan-validation-layers";
+-  version = "1.3.268.0";
++  version = "1.3.274";
+ 
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "Vulkan-ValidationLayers";
+-    rev = "vulkan-sdk-${version}";
+-    hash = "sha256-DwkSUclStYKe54tC1H3jMv1KOSScgqf25tR5ajQZ6os=";
++    rev = "v${version}";
++    hash = "sha256-kH/swMpPsNht46j5LfvtKrkFZAs6H32KhFzPUGfwE5k=";
+   };
+ 
+   nativeBuildInputs = [

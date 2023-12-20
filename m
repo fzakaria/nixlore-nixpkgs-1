@@ -1,55 +1,27 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai: 1.3.7 -> 1.5.0
-Date: Wed, 20 Dec 2023 12:33:25 +0000
-Message-ID: <274961.c1864399172@nixpkgs.nixlore.dev>
-In-Reply-To: <274961@nixpkgs.nixlore.dev>
-References: <274961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 0.73.1 -> 0.74.0
+Date: Wed, 20 Dec 2023 12:36:14 +0000
+Message-ID: <275007.rc1432662065@nixpkgs.nixlore.dev>
+In-Reply-To: <275007.rc1429215964@nixpkgs.nixlore.dev>
+References: <275007@nixpkgs.nixlore.dev> <275007.rc1429215964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274961#issuecomment-1864399172
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275007#discussion_r1432662065
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274961` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
+> @@ -11,21 +11,21 @@
+> [...]
+>  
+>    nativeBuildInputs = [ makeWrapper prefetch-yarn-deps ];
+>    buildInputs = [ yarn nodejs ];
+>  
+>    yarnOfflineCache = fetchYarnDeps {
+>      yarnLock = "${src}/yarn.lock";
+> -    hash = "sha256-TRZlkDe7ARLGmfw5a0Dw9hSBRhqWvOfuBfPZ5/Bt/TI=";
+> +    hash = "sha256-yrCohOgZdqrzuuaTx+exs/aPABN6Ng2Ok763L0KTWIc=";
 
-  4 packages marked as broken and skipped:
-
-- chatgpt-retrieval-plugin
-- chatgpt-retrieval-plugin.dist
-- khoj
-- khoj.dist
-
-  2 packages failed to build:
-
-- llm (python311Packages.llm)
-- llm.dist (python311Packages.llm.dist)
-
-  25 packages built:
-
-- chatblade
-- chatblade.dist
-- checkov
-- checkov.dist
-- imaginer
-- open-interpreter
-- open-interpreter.dist
-- openai (python311Packages.openai)
-- openai.dist (python311Packages.openai.dist)
-- pentestgpt
-- pentestgpt.dist
-- python310Packages.guidance
-- python310Packages.guidance.dist
-- python310Packages.litellm
-- python310Packages.litellm.dist
-- python310Packages.minichain
-- python310Packages.minichain.dist
-- python310Packages.openai
-- python310Packages.openai.dist
-- python311Packages.guidance
-- python311Packages.guidance.dist
-- python311Packages.litellm
-- python311Packages.litellm.dist
-- shell-genie
-- shell-genie.dist
+That is because that hash isn't the hash of the `yarn.lock` file, but of the resulting `node-modules` folder. The only way to update this is to build it and copy the new hash from the resulting error message.

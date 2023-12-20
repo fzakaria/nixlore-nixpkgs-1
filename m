@@ -1,47 +1,102 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-direnv: 3.0.1 -> 3.0.3
-Date: Wed, 20 Dec 2023 07:40:49 +0000
-Message-ID: <275580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-direnv: 3.0.1 -> 3.0.3
+Date: Wed, 20 Dec 2023 07:40:50 +0000
+Message-ID: <275580.patch.6deb84aa7402@nixpkgs.nixlore.dev>
+In-Reply-To: <275580@nixpkgs.nixlore.dev>
+References: <275580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275580/commits/6deb84aa74026fed292e38abc3bdae896521dbde
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nix-direnv/package.nix | 57 +++++++++++++++++++-------
+ 1 file changed, 43 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275580
-base-commit: 808d2bd0ae2bdcf60685f3335d2229221c3d2b8d
+diff --git a/pkgs/by-name/ni/nix-direnv/package.nix b/pkgs/by-name/ni/nix-direnv/package.nix
+index 9ef7510d9817..f718b1e9d692 100644
+--- a/pkgs/by-name/ni/nix-direnv/package.nix
++++ b/pkgs/by-name/ni/nix-direnv/package.nix
+@@ -1,31 +1,60 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, nix
+-}:
+-stdenv.mkDerivation (finalAttrs:{
++{ resholve, lib, coreutils, direnv, nix, fetchFromGitHub }:
++
++# resholve does not yet support `finalAttrs` call pattern hence `rec`
++# https://github.com/abathur/resholve/issues/107
++resholve.mkDerivation rec {
+   pname = "nix-direnv";
+-  version = "3.0.1";
++  version = "3.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "nix-direnv";
+-    rev = finalAttrs.version;
+-    hash = "sha256-bfcQYZViFuo7WsEl47pM7Iclg/paf+cLciX9NgaG01U=";
++    rev = version;
++    hash = "sha256-dwSICqFshBI9/4u40fkEqOuhTndnAx/w88zsnIzEcBk=";
+   };
+ 
+-  # Substitute instead of wrapping because the resulting file is
+-  # getting sourced, not executed:
++  # skip min version checks which are redundant when built with nix
+   postPatch = ''
+-    sed -i "1a NIX_BIN_PREFIX=${nix}/bin/" direnvrc
++    sed -i 1iNIX_DIRENV_SKIP_VERSION_CHECK=1 direnvrc
+   '';
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -m500 -D direnvrc $out/share/nix-direnv/direnvrc
++    install -m400 -D direnvrc $out/share/nix-direnv/direnvrc
+     runHook postInstall
+   '';
+ 
++  solutions = {
++    default = {
++      scripts = [ "share/nix-direnv/direnvrc" ];
++      interpreter = "none";
++      inputs = [ coreutils nix ];
++      fake = {
++        builtin = [
++          "PATH_add"
++          "direnv_layout_dir"
++          "has"
++          "log_error"
++          "log_status"
++          "watch_file"
++        ];
++        function = [
++          # not really a function - this is in an else branch for macOS/homebrew that
++          # cannot be reached when built with nix
++          "shasum"
++        ];
++      };
++      keep = {
++        "$cmd" = true;
++        "$direnv" = true;
++      };
++      execer = [
++        "cannot:${direnv}/bin/direnv"
++        "cannot:${nix}/bin/nix"
++      ];
++    };
++  };
++
+   meta = {
+     description = "A fast, persistent use_nix implementation for direnv";
+     homepage    = "https://github.com/nix-community/nix-direnv";
+@@ -33,4 +62,4 @@ stdenv.mkDerivation (finalAttrs:{
+     platforms   = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ mic92 bbenne10 ];
+   };
+-})
++}

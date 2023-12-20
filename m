@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.grad-cam: 1.4.8 -> 1.5.0
-Date: Wed, 20 Dec 2023 10:33:38 +0000
-Message-ID: <275533.c1864237757@nixpkgs.nixlore.dev>
-In-Reply-To: <275533@nixpkgs.nixlore.dev>
-References: <275533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] openssh: 9.5p1 -> 9.6p1
+Date: Wed, 20 Dec 2023 10:33:42 +0000
+Message-ID: <275399.merged.1703068422@nixpkgs.nixlore.dev>
+In-Reply-To: <275399@nixpkgs.nixlore.dev>
+References: <275399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275533#issuecomment-1864237757
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275399
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275533` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.grad-cam
-- python310Packages.grad-cam.dist
-- python311Packages.grad-cam
-- python311Packages.grad-cam.dist
+Merged into release-23.11 as d65bceaee0fb1e64363f7871bc43dc1c6ecad99f.

@@ -1,21 +1,19 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers-list.nix: allow maintainer contact using Discourse
-Date: Wed, 20 Dec 2023 07:18:52 +0000
-Message-ID: <275059.c1863966995@nixpkgs.nixlore.dev>
-In-Reply-To: <275059@nixpkgs.nixlore.dev>
-References: <275059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terrapin-scanner: init at 1.0.3
+Date: Wed, 20 Dec 2023 07:25:35 +0000
+Message-ID: <275526.c1863974143@nixpkgs.nixlore.dev>
+In-Reply-To: <275526@nixpkgs.nixlore.dev>
+References: <275526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275059#issuecomment-1863966995
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275526#issuecomment-1863974143
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Additionally, since the Discourse server is ran under control of the NixOS foundation
-> 
-> Well, yes and no. It is kindled hosted by Flying Circus but the moderation and so on is done by community members.
+Result of `nixpkgs-review pr 275526` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Having the hosting part outsourced to a separate entity is not too uncommon. The important question would be whether someone out of the community has access to the database and would thus be able to migrate the Discourse to a different hosting in the event that this would become necessary. If so, I would call that "control" in this context.
+  1 package built:
 
-The hosting by Flying Circus might imply that an EU standard regarding data protection would apply for that part. This might also be relevant for some maintainers.
+- terrapin-scanner

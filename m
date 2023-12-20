@@ -1,17 +1,15 @@
-From: "roastiek" <roastiek@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_alsa-ucm-conf:_apply_patch_to_fix_SplitPCM:_Dev?= =?utf-8?q?ice_argument_may_not_b=E2=80=A6?=
-Date: Wed, 20 Dec 2023 08:54:45 +0000
-Message-ID: <272991.r1790441060@nixpkgs.nixlore.dev>
-In-Reply-To: <272991@nixpkgs.nixlore.dev>
-References: <272991@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_flutter_3.13.8_=E2=86=92_3.16.3?=
+Date: Wed, 20 Dec 2023 10:13:59 +0000
+Message-ID: <272977.c1864206891@nixpkgs.nixlore.dev>
+In-Reply-To: <272977@nixpkgs.nixlore.dev>
+References: <272977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272991#pullrequestreview-1790441060
-X-GitHub-Login: roastiek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272977#issuecomment-1864206891
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: roastiek <roastiek@users.noreply.github.com>
+I have the same problem, the flutter version is very outdated to work on recent projects!

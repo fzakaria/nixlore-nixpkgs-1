@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] civo: 1.0.69 -> 1.0.70
-Date: Wed, 20 Dec 2023 16:39:03 +0000
-Message-ID: <275581.merged.1703090343@nixpkgs.nixlore.dev>
-In-Reply-To: <275581@nixpkgs.nixlore.dev>
-References: <275581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kondo: 0.7 -> 0.8
+Date: Wed, 20 Dec 2023 16:40:24 +0000
+Message-ID: <275572.r1791288122@nixpkgs.nixlore.dev>
+In-Reply-To: <275572@nixpkgs.nixlore.dev>
+References: <275572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275572#pullrequestreview-1791288122
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a57f5afdb31be3bbd12b61f2328a9f7e13acca10.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,42 +1,17 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libde265: 1.0.14 -> 1.0.15
-Date: Wed, 20 Dec 2023 21:03:32 +0000
-Message-ID: <275720.patch.c32a8776b07d@nixpkgs.nixlore.dev>
-In-Reply-To: <275720@nixpkgs.nixlore.dev>
-References: <275720@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: epson-escpr2
+Date: Wed, 20 Dec 2023 21:05:21 +0000
+Message-ID: <275717.c1865136905@nixpkgs.nixlore.dev>
+In-Reply-To: <275717@nixpkgs.nixlore.dev>
+References: <275717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275720/commits/c32a8776b07d15e491f3ba5a8ebefca718e0662d
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275717#issuecomment-1865136905
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-49465, CVE-2023-49467 and CVE-2023-49468
+No worries in the ping, the actual maintainers can be checked in the `meta.maintainers` of the package, or by eval of it `nix eval nixpkgs\#legacyPackages.x86_64-linux.epson-escpr2.meta.maintainers` (should work in case you have nix command enabled and a nixpkgs on the NIX_PATH called nixpkgs). 
 
-https://github.com/strukturag/libde265/releases/tag/v1.0.15
----
- pkgs/development/libraries/libde265/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libde265/default.nix b/pkgs/development/libraries/libde265/default.nix
-index 3071bd2a8ca0..6259fa5b4839 100644
---- a/pkgs/development/libraries/libde265/default.nix
-+++ b/pkgs/development/libraries/libde265/default.nix
-@@ -14,14 +14,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: rec {
--  version = "1.0.14";
-+  version = "1.0.15";
-   pname = "libde265";
- 
-   src = fetchFromGitHub {
-     owner = "strukturag";
-     repo = "libde265";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-aZRtF4wYWxi/6ORNu7yVxFFdkvJTvBwPinL5lC0Mlqg=";
-+    hash = "sha256-guiLM4RNe5O0qpeCoQUbs1Z7j0wp8iK9za2+6NIB8yY=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+See  https://github.com/NixOS/nixpkgs/issues/274840 and https://github.com/NixOS/nixpkgs/pull/275009 . That looks to me like the same issue, so please consider closing it, if that PR fixes it.

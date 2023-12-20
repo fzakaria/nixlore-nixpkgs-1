@@ -1,17 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Hacky-The-Sheep" <Hacky-The-Sheep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.05] Firefox: 120.0.1 -> 121.0; 115.5.0esr -> 115.6.0esr
-Date: Wed, 20 Dec 2023 15:59:54 +0000
-Message-ID: <275563.r1791216583@nixpkgs.nixlore.dev>
-In-Reply-To: <275563@nixpkgs.nixlore.dev>
-References: <275563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update package.nix
+Date: Wed, 20 Dec 2023 16:00:28 +0000
+Message-ID: <275672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275563#pullrequestreview-1791216583
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275672
+X-GitHub-Login: Hacky-The-Sheep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Update the link/package to version 5.4.1
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275672
+base-commit: d02ffbbe834b5599fc5f134e644e49397eb07188

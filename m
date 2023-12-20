@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/mympd: init
-Date: Wed, 20 Dec 2023 13:02:01 +0000
-Message-ID: <275281.rc1432688022@nixpkgs.nixlore.dev>
-In-Reply-To: <275281.patch.3c4ddf82842a@nixpkgs.nixlore.dev>
-References: <275281@nixpkgs.nixlore.dev> <275281.patch.3c4ddf82842a@nixpkgs.nixlore.dev>
+Date: Wed, 20 Dec 2023 13:07:06 +0000
+Message-ID: <275281.rc1432692964@nixpkgs.nixlore.dev>
+In-Reply-To: <275281.rc1432688022@nixpkgs.nixlore.dev>
+References: <275281@nixpkgs.nixlore.dev> <275281.rc1432688022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275281#discussion_r1432688022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275281#discussion_r1432692964
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      ssl = cfg.ssl;
 > +    };
 
-Why do you expose the `port` and `ssl` options, if they are treated as part of the `config` anyway?
+BTW it'd be nice to also have a `openFirewall` option, as implemented in:
+
+https://github.com/NixOS/nixpkgs/blob/4fa61810859ac4bbcdf0e8a1014040fac21a83c7/nixos/modules/programs/weylus.nix#L12-L35

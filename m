@@ -1,27 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Add contribution guidelines
-Date: Wed, 20 Dec 2023 10:05:58 +0000
-Message-ID: <272083.rc1432509505@nixpkgs.nixlore.dev>
-In-Reply-To: <272083.rc1422188965@nixpkgs.nixlore.dev>
-References: <272083@nixpkgs.nixlore.dev> <272083.rc1422188965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtkclipblock: init at 0.2.2
+Date: Wed, 20 Dec 2023 10:42:37 +0000
+Message-ID: <272092.rc1432551397@nixpkgs.nixlore.dev>
+In-Reply-To: <272092.rc1431381162@nixpkgs.nixlore.dev>
+References: <272092@nixpkgs.nixlore.dev> <272092.rc1431381162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272083#discussion_r1432509505
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272092#discussion_r1432551397
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/README.md b/lib/README.md
-> @@ -36,6 +36,70 @@ The [module system](https://nixos.org/manual/nixpkgs/#module-system) spans multi
+> diff --git a/pkgs/by-name/gt/gtkclipblock/package.nix b/pkgs/by-name/gt/gtkclipblock/package.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> +### Name the interface appropriately
 > +
-> +When introducing new names to the interface, such as new function, or new function attributes,
-> +make sure to name it appropriately.
+> +  dontUseCmakeConfigure = true;
 > +
-> +Names should be self-explanatory and consistent with the rest of `lib`.
-> +If there's no obvious best name, include the alternatives you considered.
-> +If you don't know what name to choose, indicate this as a discussion point in the PR.
+> +  meta = with lib; {
+> +    description = "A hack to prevent GTK programs from interacting with the primary clipboard";
+> +    license = licenses.lgpl3Only;
+> +    maintainers = with maintainers; [ uartman ];
+> +    platforms = platforms.unix;
 
-Cool thanks!
+If the latter
+
+```suggestion
+    platforms = [ "x86_64-linux" ];
+```

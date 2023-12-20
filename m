@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sudo{,-rs}: De-duplicate common code
-Date: Tue, 19 Dec 2023 00:29:01 +0000
-Message-ID: <263488.c1861909413@nixpkgs.nixlore.dev>
-In-Reply-To: <263488@nixpkgs.nixlore.dev>
-References: <263488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: 1.3.450 -> 1.4.550
+Date: Wed, 20 Dec 2023 07:53:58 +0000
+Message-ID: <263108.c1864018942@nixpkgs.nixlore.dev>
+In-Reply-To: <263108@nixpkgs.nixlore.dev>
+References: <263108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263488#issuecomment-1861909413
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263108#issuecomment-1864018942
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK it's been 2 months now, what's the way forward?
+Everything still ok on version 1.4.531-prerelease. Question: once the new version actually gets released (beginning of next year, from what I’ve heard), should I open a new pull request or squash all the commets and simply change the status of this one?

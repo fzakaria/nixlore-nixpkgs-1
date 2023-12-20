@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r2modman: use `finalattrs` pattern
-Date: Wed, 20 Dec 2023 04:44:23 +0000
-Message-ID: <275499.merged.1703047463@nixpkgs.nixlore.dev>
-In-Reply-To: <275499@nixpkgs.nixlore.dev>
-References: <275499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Firefox: 120.0.1 -> 121.0; 115.5.0esr -> 115.6.0esr
+Date: Wed, 20 Dec 2023 05:01:29 +0000
+Message-ID: <275441.merged.1703048489@nixpkgs.nixlore.dev>
+In-Reply-To: <275441@nixpkgs.nixlore.dev>
+References: <275441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275499
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275441
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01c346f3bf19e41d5a700c997fbd3e189c6f9bef.
+Merged into master as be1d7cbc4a586241f9aec11d773f014be89d67ff.

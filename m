@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: add missing phase hooks
-Date: Wed, 20 Dec 2023 17:05:05 +0000
-Message-ID: <275498.merged.1703091905@nixpkgs.nixlore.dev>
-In-Reply-To: <275498@nixpkgs.nixlore.dev>
-References: <275498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.51 -> 1.11.52
+Date: Wed, 20 Dec 2023 17:07:56 +0000
+Message-ID: <275507.c1864837992@nixpkgs.nixlore.dev>
+In-Reply-To: <275507@nixpkgs.nixlore.dev>
+References: <275507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275498
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275507#issuecomment-1864837992
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5863466ef649903b880652bfff62a9e206084437.
+Successfully created backport PR for `release-23.05`:
+- #275691

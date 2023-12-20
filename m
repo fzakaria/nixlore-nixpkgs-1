@@ -1,69 +1,57 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] translitcodec: init at 0.7.0
-Date: Wed, 20 Dec 2023 22:39:12 +0000
-Message-ID: <275733.patch.b90056626f72@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] amphetype: init at 1.0.0
+Date: Wed, 20 Dec 2023 22:39:13 +0000
+Message-ID: <275733.patch.14edf5d25505@nixpkgs.nixlore.dev>
 In-Reply-To: <275733@nixpkgs.nixlore.dev>
 References: <275733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275733/commits/b90056626f726b24e3643b24a365cb1a7ed5d967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275733/commits/14edf5d255054593566822a55fe9d102820243a2
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/translitcodec/default.nix  | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/translitcodec/default.nix
+ pkgs/by-name/am/amphetype/package.nix | 32 +++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/am/amphetype/package.nix
 
-diff --git a/pkgs/development/python-modules/translitcodec/default.nix b/pkgs/development/python-modules/translitcodec/default.nix
+diff --git a/pkgs/by-name/am/amphetype/package.nix b/pkgs/by-name/am/amphetype/package.nix
 new file mode 100644
-index 000000000000..20da4d3431c4
+index 000000000000..a59febee6692
 --- /dev/null
-+++ b/pkgs/development/python-modules/translitcodec/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, pytestCheckHook, pythonOlder }:
++++ b/pkgs/by-name/am/amphetype/package.nix
+@@ -0,0 +1,32 @@
++{ fetchFromGitLab, lib, python3Packages, qt5 }:
 +
 +let
-+  pname = "translitcodec";
-+  version = "0.7.0";
-+in buildPythonPackage {
++  pname = "amphetype";
++  version = "1.0.0";
++in python3Packages.buildPythonApplication {
 +  inherit pname version;
 +
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "claudep";
++  src = fetchFromGitLab {
++    owner = "franksh";
 +    repo = pname;
-+    rev = "version-${version}";
-+    hash = "sha256-/EKquTchx9i3fZqJ6AMzHYP9yCORvwbuUQ95WJQOQbI=";
++    rev = "v${version}";
++    hash = "sha256-pve2f+XMfFokMCtW3KdeOJ9Ey330Gwv/dk1+WBtrBEQ=";
 +  };
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  propagatedBuildInputs = with python3Packages; [
++    editdistance
++    pyqt5
++    translitcodec
++  ];
 +
-+  pythonImportsCheck = [ pname ];
++  doCheck = false;
++
++  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
 +
 +  meta = with lib; {
-+    description = "Unicode to 8-bit charset transliteration codec";
-+    homepage = "https://github.com/claudep/translitcodec";
-+    license = with licenses; [ mit ];
++    description = "An advanced typing practice program";
++    homepage = "https://gitlab.com/franksh/amphetype";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ rycee ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 281022e7fa5c..e089baded120 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14453,6 +14453,8 @@ self: super: with self; {
- 
-   translationstring = callPackage ../development/python-modules/translationstring { };
- 
-+  translitcodec = callPackage ../development/python-modules/translitcodec { };
-+
-   transmission-rpc = callPackage ../development/python-modules/transmission-rpc { };
- 
-   transmissionrpc = callPackage ../development/python-modules/transmissionrpc { };

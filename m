@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.logilab-common: 1.11.0 -> 2.0.0
-Date: Wed, 20 Dec 2023 17:07:06 +0000
-Message-ID: <275690.patch.3b51d3ea335e@nixpkgs.nixlore.dev>
-In-Reply-To: <275690@nixpkgs.nixlore.dev>
-References: <275690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] element-{web,desktop}: 1.11.51 -> 1.11.52
+Date: Wed, 20 Dec 2023 17:07:55 +0000
+Message-ID: <275691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275690/commits/3b51d3ea335eadde2d190092bf26efdc6ebc46e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275691
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/logilab/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #275507.
 
-diff --git a/pkgs/development/python-modules/logilab/common.nix b/pkgs/development/python-modules/logilab/common.nix
-index b03fd98eefe8..cc08451950fe 100644
---- a/pkgs/development/python-modules/logilab/common.nix
-+++ b/pkgs/development/python-modules/logilab/common.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "logilab-common";
--  version = "1.11.0";
-+  version = "2.0.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-lWl6654nbOBCec24iJ7GGKEcYy/gYDn9wMil3PPqWkk=";
-+    hash = "sha256-ojvR2k3Wpj5Ej0OS57I4aFX/cGFVeL/PmT7riCTelws=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275691
+base-commit: e547058f99d9e884328c9930504c19bcdb13d83e

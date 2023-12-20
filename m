@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gytis-ivaskevicius" <gytis-ivaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portfolio: 0.65.6 -> 0.66.2
-Date: Wed, 20 Dec 2023 20:24:58 +0000
-Message-ID: <273993.c1865087323@nixpkgs.nixlore.dev>
-In-Reply-To: <273993@nixpkgs.nixlore.dev>
-References: <273993@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: declare all state locations
+Date: Wed, 20 Dec 2023 22:19:41 +0000
+Message-ID: <273972.c1865219705@nixpkgs.nixlore.dev>
+In-Reply-To: <273972@nixpkgs.nixlore.dev>
+References: <273972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273993#issuecomment-1865087323
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273972#issuecomment-1865219705
+X-GitHub-Login: gytis-ivaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+How about we do this the other way around? Configure applications to use certain state directory like `/volumes/postgres` whenever possible
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1329
+this would allow users to easily find data directories and configure mountpoints/snapshotting and since its a custom path - it would allow us to easily find other state locations which are not properly configured
+
+Not sure if there is much point in doing so, just a thought

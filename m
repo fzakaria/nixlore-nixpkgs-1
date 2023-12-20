@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-system-monitor: 6.0.8 -> 6.0.9
-Date: Wed, 20 Dec 2023 16:42:19 +0000
-Message-ID: <275569.merged.1703090539@nixpkgs.nixlore.dev>
-In-Reply-To: <275569@nixpkgs.nixlore.dev>
-References: <275569@nixpkgs.nixlore.dev>
+Subject: Re: Switching to apparmor.enable = true fails
+Date: Wed, 20 Dec 2023 16:43:15 +0000
+Message-ID: <275590.c1864801599@nixpkgs.nixlore.dev>
+In-Reply-To: <275590@nixpkgs.nixlore.dev>
+References: <275590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275569
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275590#issuecomment-1864801599
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70603684be07f9b4dcd3e8a71cdcf859a046a542.
+Did you set:
+
+    security.apparmor.enable = true;

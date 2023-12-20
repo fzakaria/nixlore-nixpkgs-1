@@ -1,17 +1,31 @@
-From: "danc86" <danc86@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.gflanguages: 0.5.10 -> 5.0.4
-Date: Wed, 20 Dec 2023 21:49:28 +0000
-Message-ID: <275430.r1791718171@nixpkgs.nixlore.dev>
-In-Reply-To: <275430@nixpkgs.nixlore.dev>
-References: <275430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/mympd: init
+Date: Wed, 20 Dec 2023 21:52:01 +0000
+Message-ID: <275281.rc1433217660@nixpkgs.nixlore.dev>
+In-Reply-To: <275281.patch.3c4ddf82842a@nixpkgs.nixlore.dev>
+References: <275281@nixpkgs.nixlore.dev> <275281.patch.3c4ddf82842a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275430#pullrequestreview-1791718171
-X-GitHub-Login: danc86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275281#discussion_r1433217660
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/audio/mympd.nix b/nixos/modules/services/audio/mympd.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +        default = [ ];
+> +        example = [ "music" ];
+> +        description = lib.mdDoc ''
+> +          Additional groups for the systemd service.
+> +        '';
+> +      };
+> +
+> +      config = lib.mkOption {
 
-5.0.4 is yanked
+This is _so close_ to being RFC42 conformant
+
+```suggestion
+      settings = lib.mkOption {
+```

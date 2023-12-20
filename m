@@ -1,17 +1,17 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hcloud: 1.32.0 -> 1.33.0
-Date: Wed, 20 Dec 2023 11:23:11 +0000
-Message-ID: <275551.r1790698115@nixpkgs.nixlore.dev>
-In-Reply-To: <275551@nixpkgs.nixlore.dev>
-References: <275551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libnvme: 1.6 -> 1.7.1; nvme-cli: 2.6 -> 2.7
+Date: Wed, 20 Dec 2023 11:50:44 +0000
+Message-ID: <275436.r1790737756@nixpkgs.nixlore.dev>
+In-Reply-To: <275436@nixpkgs.nixlore.dev>
+References: <275436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275551#pullrequestreview-1790698115
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275436#pullrequestreview-1790737756
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: liff <liff@users.noreply.github.com>
+Reviewed-by: fogti <fogti@users.noreply.github.com>

@@ -1,80 +1,47 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnuradioMinimal: 3.10.7.0 -> 3.10.8.0
-Date: Wed, 20 Dec 2023 13:39:31 +0000
-Message-ID: <275645.patch.a68d59d0796e@nixpkgs.nixlore.dev>
-In-Reply-To: <275645@nixpkgs.nixlore.dev>
-References: <275645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] composer-require-checker: init at 4.8.0
+Date: Wed, 20 Dec 2023 13:39:45 +0000
+Message-ID: <275646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275645/commits/a68d59d0796e999da4db62a9bdfd4539b8c54091
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275646
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gnuradio/gnuradio/compare/v3.10.7.0...v3.10.8.0
+## Description of changes
 
-Close #275427 .
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/radio/gnuradio/default.nix       | 10 ++--------
- .../gnuradio/modtool-newmod-permissions.patch      | 14 +++++++-------
- 2 files changed, 9 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
-index d1f0a3fd6fb6..7765b92c1d26 100644
---- a/pkgs/applications/radio/gnuradio/default.nix
-+++ b/pkgs/applications/radio/gnuradio/default.nix
-@@ -45,11 +45,11 @@
- # If one wishes to use a different src or name for a very custom build
- , overrideSrc ? {}
- , pname ? "gnuradio"
--, version ? "3.10.7.0"
-+, version ? "3.10.8.0"
- }:
- 
- let
--  sourceSha256 = "sha256-7fIQMcx90wI4mAZmR26/rkBKPKhNxgu3oWpJTV3C+Ek=";
-+  sourceSha256 = "sha256-4BoJciL3ffd9Dgk3HxXCOOwnGHqCEVuo+a1AtzJG4IY=";
-   featuresInfo = {
-     # Needed always
-     basic = {
-@@ -291,12 +291,6 @@ stdenv.mkDerivation (finalAttrs: (shared // {
-   patches = [
-     # Not accepted upstream, see https://github.com/gnuradio/gnuradio/pull/5227
-     ./modtool-newmod-permissions.patch
--    # https://github.com/gnuradio/gnuradio/pull/6808
--    (fetchpatch {
--      name = "gnuradio-fmt10.1.patch";
--      url = "https://github.com/gnuradio/gnuradio/commit/9357c17721a27cc0aae3fe809af140c84e492f37.patch";
--      hash = "sha256-w3b22PTqoORyYQ3RKRG+2htQWbITzQiOdSDyuejUtHQ=";
--    })
-   ];
-   passthru = shared.passthru // {
-     # Deps that are potentially overridden and are used inside GR plugins - the same version must
-diff --git a/pkgs/applications/radio/gnuradio/modtool-newmod-permissions.patch b/pkgs/applications/radio/gnuradio/modtool-newmod-permissions.patch
-index 7cab73fede0c..671a7559f4e4 100644
---- a/pkgs/applications/radio/gnuradio/modtool-newmod-permissions.patch
-+++ b/pkgs/applications/radio/gnuradio/modtool-newmod-permissions.patch
-@@ -1,8 +1,8 @@
--diff --git c/gr-utils/modtool/core/newmod.py w/gr-utils/modtool/core/newmod.py
--index babebfcde..9a02f663e 100644
----- c/gr-utils/modtool/core/newmod.py
-+diff --git i/gr-utils/modtool/core/newmod.py w/gr-utils/modtool/core/newmod.py
-+index 8b222473f..c82fcd538 100644
-+--- i/gr-utils/modtool/core/newmod.py
- +++ w/gr-utils/modtool/core/newmod.py
--@@ -62,7 +62,9 @@ class ModToolNewModule(ModTool):
-+@@ -66,7 +66,9 @@ class ModToolNewModule(ModTool):
-          self._setup_scm(mode='new')
-          logger.info(f"Creating out-of-tree module in {self.dir}...")
-          try:
-@@ -10,6 +10,6 @@ index babebfcde..9a02f663e 100644
- +            # https://stackoverflow.com/a/17022146/4935114
- +            shutil.copystat = lambda x, y: x
- +            shutil.copytree(self.srcdir, self.dir, copy_function=shutil.copyfile)
--             try:
--               shutil.copyfile(os.path.join(gr.prefix(), 'share', 'gnuradio', 'clang-format.conf'),
--                               os.path.join(self.dir, '.clang-format'))
-+             source_dir = os.path.join(gr.prefix(), "share", "gnuradio")
-+             for source_name, target_name in (
-+                     ("clang-format.conf", ".clang-format"),
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275646
+base-commit: 42841c10e5967007541bbf23423b216882923940

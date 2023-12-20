@@ -1,22 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hotcrp: init at 3.0b3
-Date: Wed, 20 Dec 2023 05:23:13 +0000
-Message-ID: <275405.rc1432261539@nixpkgs.nixlore.dev>
+Date: Wed, 20 Dec 2023 05:24:26 +0000
+Message-ID: <275405.rc1432262168@nixpkgs.nixlore.dev>
 In-Reply-To: <275405.patch.f7f7d3d0eba8@nixpkgs.nixlore.dev>
 References: <275405@nixpkgs.nixlore.dev> <275405.patch.f7f7d3d0eba8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275405#discussion_r1432261539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275405#discussion_r1432262168
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26657,6 +26657,8 @@ with pkgs;
->  
->    gotosocial = callPackage ../servers/gotosocial { };
->  
-> +  hotcrp = callPackage ../servers/web-apps/hotcrp { };
+> diff --git a/nixos/modules/services/web-apps/hotcrp.nix b/nixos/modules/services/web-apps/hotcrp.nix
+> @@ -0,0 +1,199 @@
+> [...]
+> +              } ];
+> +            };
+> +
+> +    # 80: HTTP
+> +    # 442: HTTPS
+> +    # 25, 465, 587: sendmail.
+> +    # 23: telnet
+> +    networking.firewall.allowedTCPPorts = [ 80 443 25 465 587 23 ];
 
-New packages should be placed in `pkgs/by-name`, thus no index is needed.
+You can't make your module occupy these ports by default.

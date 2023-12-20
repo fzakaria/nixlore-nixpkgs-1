@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "langfingaz" <langfingaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] contour: 0.3.12.262 -> 0.4.0.6245
-Date: Wed, 20 Dec 2023 12:02:32 +0000
-Message-ID: <275529.c1864358606@nixpkgs.nixlore.dev>
-In-Reply-To: <275529@nixpkgs.nixlore.dev>
-References: <275529@nixpkgs.nixlore.dev>
+Subject: Re: spaceFM error on start
+Date: Wed, 20 Dec 2023 12:15:41 +0000
+Message-ID: <275426.c1864375841@nixpkgs.nixlore.dev>
+In-Reply-To: <275426@nixpkgs.nixlore.dev>
+References: <275426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275529#issuecomment-1864358606
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275426#issuecomment-1864375841
+X-GitHub-Login: langfingaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Thanks for the quick reply. Apart from a small typo (`spacefm` instead of `spaceFM`), I can confirm that this works under Wayland :+1: 
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3132
+Since my error does not originate from Nix packaging, please excuse my bug report here. I'll close this as completed.

@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_vulkan_beta: 535.43.20 -> 535.43.22
-Date: Wed, 20 Dec 2023 14:29:43 +0000
-Message-ID: <275634.merged.1703082583@nixpkgs.nixlore.dev>
-In-Reply-To: <275634@nixpkgs.nixlore.dev>
-References: <275634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh2: apply patch for CVE-2023-48795
+Date: Wed, 20 Dec 2023 14:29:45 +0000
+Message-ID: <275641.r1791011581@nixpkgs.nixlore.dev>
+In-Reply-To: <275641@nixpkgs.nixlore.dev>
+References: <275641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275634
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275641#pullrequestreview-1791011581
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d1cd12633cb12eb05014ccd33d6931691b52ce9.
+Approved.
+
+LGTM
+
+build on `x86_64-linux`, `aarch64-linux` and `aarch64-darwin`
+
+Reviewed-by: kloenk <kloenk@users.noreply.github.com>

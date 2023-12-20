@@ -1,15 +1,24 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.05]_webkitgtk:_2.42.3_?= =?utf-8?q?=E2=86=92_2.42.4?=
-Date: Wed, 20 Dec 2023 14:11:40 +0000
-Message-ID: <274790.merged.1703081500@nixpkgs.nixlore.dev>
-In-Reply-To: <274790@nixpkgs.nixlore.dev>
-References: <274790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] messer-slim: 4.0.1 -> 4.1
+Date: Wed, 20 Dec 2023 14:41:22 +0000
+Message-ID: <274810.r1791034549@nixpkgs.nixlore.dev>
+In-Reply-To: <274810@nixpkgs.nixlore.dev>
+References: <274810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274790
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274810#pullrequestreview-1791034549
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as e547058f99d9e884328c9930504c19bcdb13d83e.
+Approved.
+
+LGTM
+The only minor problem I see is the date into the usage message:
+
+SLiM version 4.1, built Jan  1 1980 00:00:00.
+
+I'll check that and propose a PR if I can fix this
+
+Reviewed-by: bzizou <bzizou@users.noreply.github.com>

@@ -1,30 +1,24 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.srt: fix build
-Date: Wed, 20 Dec 2023 16:24:26 +0000
-Message-ID: <275678.patch.e5c34ed85e93@nixpkgs.nixlore.dev>
-In-Reply-To: <275678@nixpkgs.nixlore.dev>
-References: <275678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vulkan*: 1.3.268.0 -> 1.3.274
+Date: Wed, 20 Dec 2023 16:25:18 +0000
+Message-ID: <275668.rc1432929779@nixpkgs.nixlore.dev>
+In-Reply-To: <275668.patch.7175f8ed232e@nixpkgs.nixlore.dev>
+References: <275668@nixpkgs.nixlore.dev> <275668.patch.7175f8ed232e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275678/commits/e5c34ed85e938bb42728cf3d2e16eed8d7c445d3
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275668#discussion_r1432929779
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/srt/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7885,10 +7885,10 @@ with pkgs;
+>  
+>    volctl = callPackage ../tools/audio/volctl { };
+>  
+> -  volk = if (stdenv.isDarwin && stdenv.isAarch64) then
+> -    (callPackage ../development/libraries/volk/2.5.0.nix { })
+> +  libvolk = if (stdenv.isDarwin && stdenv.isAarch64) then
 
-diff --git a/pkgs/development/libraries/srt/default.nix b/pkgs/development/libraries/srt/default.nix
-index d25aab35da22..5ba8039ccff8 100644
---- a/pkgs/development/libraries/srt/default.nix
-+++ b/pkgs/development/libraries/srt/default.nix
-@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
-     # (setting it to an absolute path causes include files to go to $out/$out/include,
-     #  because the absolute path is interpreted with root at $out).
-     "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    "-DENABLE_SHARED=${if stdenv.hostPlatform.isStatic then "OFF" else "ON"}"
-     # TODO Remove this when https://github.com/Haivision/srt/issues/538 is fixed and available to nixpkgs
-     # Workaround for the fact that srt incorrectly disables GNUInstallDirs when LIBDIR is specified,
-     # see https://github.com/NixOS/nixpkgs/pull/54463#discussion_r249878330
+I had to resolve a naming conflict. Renaming this to libvolk seems appropriate: https://www.libvolk.org/

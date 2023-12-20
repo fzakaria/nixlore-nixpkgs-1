@@ -1,15 +1,34 @@
-From: "emanueleperuffo" <emanueleperuffo@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switching to apparmor.enable = true fails
-Date: Wed, 20 Dec 2023 19:31:05 +0000
-Message-ID: <275590.c1865022796@nixpkgs.nixlore.dev>
-In-Reply-To: <275590@nixpkgs.nixlore.dev>
-References: <275590@nixpkgs.nixlore.dev>
+Subject: cudaPackages.cuda-samples: migrate from deprecated cudatoolkit, respect cudaFlags, unbreak with cuda12
+Date: Wed, 20 Dec 2023 19:33:16 +0000
+Message-ID: <275709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275590#issuecomment-1865022796
-X-GitHub-Login: emanueleperuffo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275709
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I did. Just that without any profile or include. Is it happening only to me?
+## Issue description
+
+cudaPackages_12 build: https://hercules-ci.com/accounts/github/SomeoneSerge/derivations/%2Fnix%2Fstore%2Fnwgz3i3afqb7yg70c9lnbkk352skpq53-cuda-samples-12.2.drv/log?via-job=01589e1d-9231-48a5-8f82-0fb9b89672cf
+
+Also shows that `cudaFlags` are ignored
+
+The package is still using the deprecated `cudaPackages.cudatoolkit`: https://github.com/NixOS/nixpkgs/blob/f27bb1216c942b4a7b3ec57fcbd24acb9b34c71c/pkgs/test/cuda/cuda-samples/generic.nix#L44-L46
+
+Additionally, the package doesn't include neither `cudatoolkit` nor `cuda_nvcc` in the `nativeBuildInputs`, i.e. it's probably broken after https://github.com/NixOS/nixpkgs/pull/271078
+
+@NixOS/cuda-maintainers 
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/275709

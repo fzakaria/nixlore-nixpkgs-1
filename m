@@ -1,46 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 9.11.0 -> 9.12.0
-Date: Wed, 20 Dec 2023 11:08:36 +0000
-Message-ID: <275619.patch.881d0c7b464a@nixpkgs.nixlore.dev>
-In-Reply-To: <275619@nixpkgs.nixlore.dev>
-References: <275619@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2023-12-20
+Date: Wed, 20 Dec 2023 11:12:03 +0000
+Message-ID: <275620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275619/commits/881d0c7b464a5d4ade7eab376cd81958df0185d9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275620
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mondoohq/cnspec/compare/refs/tags/v9.11.0...v9.12.0
+##### Helpful links
 
-Changelog: https://github.com/mondoohq/cnspec/releases/tag/v9.12.0
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/271377
+- - - 
+##### Mass breakages
+(will be edited based on progress)
+
+- libxml2 reorganized headers. The change was mostly reverted but some patches might be still needed to be cherry-picked from https://github.com/NixOS/nixpkgs/pull/269060
+
 ---
- pkgs/tools/security/cnspec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/cnspec/default.nix b/pkgs/tools/security/cnspec/default.nix
-index 40e9eb46ea97..b0ca29f5ea0c 100644
---- a/pkgs/tools/security/cnspec/default.nix
-+++ b/pkgs/tools/security/cnspec/default.nix
-@@ -5,17 +5,17 @@
- 
- buildGoModule rec {
-   pname = "cnspec";
--  version = "9.11.0";
-+  version = "9.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Lcky8+tY91ndZEJ6ZcBxxLHYj6k7U0Yu6BKs5MiB15U=";
-+    hash = "sha256-bNSSU7UJBexnZ95fJM0Oa70jGbbM0ghNA0ePESRMjX0=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-bFnlvstu+yYteq719r9g0A2sNJAaxV/jZR9Ww3FoG28=";
-+  vendorHash = "sha256-9hjQBoZW6pnuo1YDegp+yxpvR4Ja+6BqOg5/fqwPRig=";
- 
-   subPackages = [
-     "apps/cnspec"
+GitHub: https://github.com/NixOS/nixpkgs/pull/275620
+base-commit: 9d0a9dca6e2814a460ea7f03adabb2b9e3971bcf

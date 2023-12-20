@@ -1,19 +1,15 @@
-From: "chitochi" <chitochi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guile-chickadee: init at 0.10.0
-Date: Wed, 20 Dec 2023 01:05:19 +0000
-Message-ID: <275493.c1863681709@nixpkgs.nixlore.dev>
-In-Reply-To: <275493@nixpkgs.nixlore.dev>
-References: <275493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] Linux kernels 2023-12-19
+Date: Wed, 20 Dec 2023 01:14:33 +0000
+Message-ID: <275455.merged.1703034873@nixpkgs.nixlore.dev>
+In-Reply-To: <275455@nixpkgs.nixlore.dev>
+References: <275455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275493#issuecomment-1863681709
-X-GitHub-Login: chitochi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275455
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, sorry, I pushed the changes too soon. :'(
-Now, it should be working! :crossed_fingers:
-I added a test, I hope I did an ok one!
-EDIT: I updated the test so that it uses `testers.testVersion` instead of `runCommand`.
-EDIT 2: Since the test failed on Darwin I disabled it on this platform.
+Merged into release-23.11 as 5cd416ce9c5aa2b8b58d16f9add72ae232b40820.

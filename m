@@ -1,49 +1,92 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] coq_8_19: init at 8.19+rc1
-Date: Wed, 20 Dec 2023 09:57:34 +0000
-Message-ID: <275608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] coq_8_19: init at 8.19+rc1
+Date: Wed, 20 Dec 2023 09:57:35 +0000
+Message-ID: <275608.patch.d77d8f69f716@nixpkgs.nixlore.dev>
+In-Reply-To: <275608@nixpkgs.nixlore.dev>
+References: <275608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275608/commits/d77d8f69f716dc5397234d795d7b3109910c2e04
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add release candidate for Coq 8.19
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/logic/coq/default.nix      | 1 +
+ pkgs/development/coq-modules/mathcomp/default.nix    | 2 +-
+ pkgs/development/coq-modules/pocklington/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                      | 1 +
+ pkgs/top-level/coq-packages.nix                      | 2 ++
+ 5 files changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275608
-base-commit: 20759a5da8e6b2f3e40d22168eac13a50651c538
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index 9717e69e9c26..039a5334969e 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -56,6 +56,7 @@ let
+    "8.17.0".sha256   = "sha256-TGwm7S6+vkeZ8cidvp8pkiAd9tk008jvvPvYgfEOXhM=";
+    "8.17.1".sha256   = "sha256-x+RwkbxMg9aR0L3WSCtpIz8jwA5cJA4tXAtHMZb20y4=";
+    "8.18.0".sha256   = "sha256-WhiBs4nzPHQ0R24xAdM49kmxSCPOxiOVMA1iiMYunz4=";
++   "8.19+rc1".sha256   = "sha256-hQ57tLj8lXTbMrW+F0skPtzpHJnXbqPIc/EzocRV5qo=";
+   };
+   releaseRev = v: "V${v}";
+   fetched = import ../../../../build-support/coq/meta-fetch/default.nix
+diff --git a/pkgs/development/coq-modules/mathcomp/default.nix b/pkgs/development/coq-modules/mathcomp/default.nix
+index f95f1d425ea8..43bee68e7b5e 100644
+--- a/pkgs/development/coq-modules/mathcomp/default.nix
++++ b/pkgs/development/coq-modules/mathcomp/default.nix
+@@ -19,7 +19,7 @@ let
+   owner = "math-comp";
+   withDoc = single && (args.withDoc or false);
+   defaultVersion = with versions; lib.switch coq.coq-version [
+-      { case = isGe "8.17"; out = "1.18.0"; }
++      { case = range "8.17" "8.18"; out = "1.18.0"; }
+       { case = range "8.15" "8.18"; out = "1.17.0"; }
+       { case = range "8.16" "8.18"; out = "2.1.0"; }
+       { case = range "8.16" "8.18"; out = "2.0.0"; }
+diff --git a/pkgs/development/coq-modules/pocklington/default.nix b/pkgs/development/coq-modules/pocklington/default.nix
+index a9e0d43a5a7a..1ee80e9a4b6e 100644
+--- a/pkgs/development/coq-modules/pocklington/default.nix
++++ b/pkgs/development/coq-modules/pocklington/default.nix
+@@ -9,7 +9,7 @@ mkCoqDerivation {
+ 
+   inherit version;
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
+-    { case = isGe "8.7"; out = "8.12.0"; }
++    { case = range "8.7" "8.18"; out = "8.12.0"; }
+   ] null;
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6d1b7bf80480..560767e41ea2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39503,6 +39503,7 @@ with pkgs;
+     coqPackages_8_16 coq_8_16
+     coqPackages_8_17 coq_8_17
+     coqPackages_8_18 coq_8_18
++    coqPackages_8_19 coq_8_19
+     coqPackages      coq
+   ;
+ 
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index 64cbe925b518..64d4bef12132 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -189,6 +189,7 @@ in rec {
+   coq_8_16 = mkCoq "8.16";
+   coq_8_17 = mkCoq "8.17";
+   coq_8_18 = mkCoq "8.18";
++  coq_8_19 = mkCoq "8.19";
+ 
+   coqPackages_8_5 = mkCoqPackages coq_8_5 // { __attrsFailEvaluation = true; };
+   coqPackages_8_6 = mkCoqPackages coq_8_6 // { __attrsFailEvaluation = true; };
+@@ -204,6 +205,7 @@ in rec {
+   coqPackages_8_16 = mkCoqPackages coq_8_16 // { __attrsFailEvaluation = true; };
+   coqPackages_8_17 = mkCoqPackages coq_8_17 // { __attrsFailEvaluation = true; };
+   coqPackages_8_18 = mkCoqPackages coq_8_18 // { __attrsFailEvaluation = true; };
++  coqPackages_8_19 = mkCoqPackages coq_8_19 // { __attrsFailEvaluation = true; };
+   coqPackages =
+     let cp = recurseIntoAttrs coqPackages_8_18;
+     in cp // { coqPackages = cp.coqPackages // { __attrsFailEvaluation = true; }; } // { __recurseIntoDerivationForReleaseJobs = true; };

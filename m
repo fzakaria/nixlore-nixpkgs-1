@@ -1,137 +1,219 @@
-From: "cwp" <cwp@users.noreply.github.com>
+From: "Colin Putney" <colin.putney@vannevarlabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Fix venv creation in Python environments
-Date: Wed, 20 Dec 2023 18:34:40 +0000
-Message-ID: <275701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Fix venv creation in Python environments
+Date: Wed, 20 Dec 2023 18:34:41 +0000
+Message-ID: <275701.patch.137f434a9dcc@nixpkgs.nixlore.dev>
+In-Reply-To: <275701@nixpkgs.nixlore.dev>
+References: <275701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275701/commits/137f434a9dcc290f0febe3e076acc4ed06d2d6dd
 X-GitHub-Login: cwp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## The problem
+The way we build python environments is subtly broken. A python
+environment should be semantically identical to a vanilla Python
+installation in, say, /usr/local. The current implementation, however,
+differs in two important ways. The first is that it's impossible to use
+python packages from the environment in python virtual environments. The
+second is that the nix-generated environment appears to be a venv, but
+it's not.
 
-The way we build python environments is subtly broken. A python environment should be semantically
-identical to a vanilla Python installation in, say, `/usr/local`. The current implementation,
-however, differs in two important ways.
+This commit changes the way python environments are built:
 
-The first is that it's impossible to use python packages from the environment in python virtual
-environments. Here's a demonstration:
-```shell
-# build using nixpkgs master branch
-> nix-build \
-  -E '{pkgs ? import <nixpkgs> {}}: pkgs.python3.withPackages (ps: [ps.requests])' \
-  -o classic
-/nix/store/g8r3c4fwrl5gzz2qybj3i7s5119q8qs2-python3-3.10.12-env
+  * When generating wrappers for python executables, we set argv0 to
+    the full path of the wrapper. This causes python to initialize its
+    configuration in the environment with all the correct paths.
+  * We remove the sitecustomize.py file from the base python package.
+    This file was used tweak the python configuration after it was
+    incorrectly initialized. That's no longer necessary.
+  * When building the environment's bin directory, we now detect wrapped
+    python scripts from installed packages, and generate unwrapped
+    copies with the environment's python executable as the interpreter.
 
-# we can import a package installed in the environment
-> classic/bin/python -c 'import requests; print(requests)'
-<module 'requests' from '/nix/store/g8r3c4fwrl5gzz2qybj3i7s5119q8qs2-python3-3.10.12-env/lib/python3.10/site-packages/requests/__init__.py'>
-
-# but can't import that package from a venv
-> classic/bin/python -m venv --system-site-packages classic-venv
-> classic-venv/bin/python -c 'import requests; print(requests)'
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-ModuleNotFoundError: No module named 'requests'
-```
-Another problem is that the nix installation of python appears to python code to be a virtual
-environment. The canonical way to detect a Python venv is to compare `sys.prefix` to
-`sys.base_prefix`. In the base python installation, they will have the same value, but a venv will
-update `sys.prefix` to point to the venv.
-```shell
-# the nix environment appears to be a venv
-> classic/bin/python -c 'import sys; print(sys.base_prefix); print(sys.prefix)'
-/nix/store/2rrfpkq6cr8ppip9szl0z1qfdlskdinq-python3-3.10.12
-/nix/store/g8r3c4fwrl5gzz2qybj3i7s5119q8qs2-python3-3.10.12-env
-
-# the venv has sys.base_prefix set to the bare python interpreter package
-> classic-venv/bin/python -c 'import sys; print(sys.base_prefix); print(sys.prefix)'
-/nix/store/2rrfpkq6cr8ppip9szl0z1qfdlskdinq-python3-3.10.12
-/Users/cwp/dev/nixpkgs/classic-venv
-```
-The nix-generated environment *appears* to be a venv, but it's not. Most notably, it lacks a
-`pyvenv.cfg` file in the root directory, but the structure of the file tree and the symlinks it
-contains are also a bit different. Sophisticated python code that manipulates virtualenvs fails when
-run in a nix environment.
-
-## The cause
-
-The build machinery for Python packages does some clever manipulation of the Python runtime to make
-the python interpreter and python packages that are individually defined as nix derivations
-available to python code without copying them all into a single directory the way a vanilla Python
-installation does.
-
-The python interpreter packages use the [sitecustomize](https://docs.python.org/3/library/site.html#module-sitecustomize)
-hook to read environment variables and manipulate the python runtime:
-  - it sets `sys.executable` based on `NIX_PYTHONEXECUTABLE`
-  - it sets `sys.prefix` based on `NIX_PYTHONPREFIX`
-  - it adds directories to `sys.path` based on `NIX_PYTHONPATH`
-
-When a python environment with additional packages is built, a wrapper is [created](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/wrapper.nix#L45)
-that invokes the python interpreter with the correct environment supply the sitecustomize module
-with the information it needs. This wrapper is what causes the issues mentioned above. The python
-interpeter relies *very heavily* on the path with which it is invoked to initialize its runtime. The
-wrapper is quite transparent; it invokes the python interpreter with the "real" path of the
-interpreter rather than that of the wrapper. This leads the python runtime to get built in the
-context of the bare interpreter, rather than the full environment. The sitecustomize module then
-makes some tweaks, but it can't completely compensate for the "incorrect" initialization of the
-runtime.
-
-## The solution
-
-The fix is pretty simple. Rather than invoking python with the "correct" path to the interpreter,
-we invoke it with the path to the *wrapper*. This causes python to initialize its runtime correctly,
-and makes all the sitecustomize machinery unnecessary. Rather than manipulating the
-python runtime, we rely on symlinks to make the various nix packages available in the enviornment.
-```shell
-# build using a patched nixpkgs
-> nix-build \
-  -I nixpkgs="$HOME/dev/nixpkgs" \
-  -E '{pkgs ? import <nixpkgs> {}}: pkgs.python3.withPackages (ps: [ps.requests])' \
-  -o fixed
-/nix/store/bm1s987flajl504nk3k7bkidx4zf1pj0-python3-3.10.12-env
-
-# we can import packages from the nix environment and the venv
-> /nix/store/bm1s987flajl504nk3k7bkidx4zf1pj0-python3-3.10.12-env/bin/python -m venv --system-site-packages fixed-venv
-> fixed-venv/bin/pip install six
-Collecting six
-  Using cached six-1.16.0-py2.py3-none-any.whl (11 kB)
-Installing collected packages: six
-Successfully installed six-1.16.0
-> fixed-venv/bin/python -c 'import six; import requests; print(six); print(requests)'
-<module 'six' from '/Users/cwp/dev/eg-nix-venv/fixed-venv/lib/python3.10/site-packages/six.py'>
-<module 'requests' from '/nix/store/bm1s987flajl504nk3k7bkidx4zf1pj0-python3-3.10.12-env/lib/python3.10/site-packages/requests/__init__.py'>
-
-# sys.prefix matches sys.base_prefix, so it doesn't look like a venv
-> /nix/store/bm1s987flajl504nk3k7bkidx4zf1pj0-python3-3.10.12-env/bin/python -c 'import sys; print(sys.base_prefix); print(sys.prefix)'
-/nix/store/bm1s987flajl504nk3k7bkidx4zf1pj0-python3-3.10.12-env
-/nix/store/bm1s987flajl504nk3k7bkidx4zf1pj0-python3-3.10.12-env
-
-# this also works when python is invoked through a symlink
-> fixed/bin/python -c 'import sys; print(sys.base_prefix); print(sys.prefix)'
-/Users/cwp/dev/eg-nix-venv/fixed
-/Users/cwp/dev/eg-nix-venv/fixed
-
-# the venv has sys.base_prefix set to the environment
-> fixed-venv/bin/python -c 'import sys; print(sys.base_prefix); print(sys.prefix)'
-/nix/store/bm1s987flajl504nk3k7bkidx4zf1pj0-python3-3.10.12-env
-/Users/cwp/dev/eg-nix-venv/fixed-venv
-```
-This approach has several benefits:
-- virtualenvs can use packages from the python environment
-- the nix environment no longer looks like a virtualenv to Python code
-- simplifies the Python interpreter packages
-- makes it possible to write nix packages that use `sitecustomize` for their own purposes
-
-## Testing
-
-This change obviously affects a great many packages, some of which may depend on the current
-behavior. I haven't done much testing, because:
-- it requires a large graph of packages to be compiled from scratch, even when applied to an older commit of nixpkgs
-- automated tests seem to fail with errors unrelated to the change
-
+The end result is that python environments no longer appear to be venvs,
+and behave more like a vanilla python installation. In addition it's
+possible to create a venv using an environment and use packages from
+both the environment and the venv.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/275701
-base-commit: 5a2110cb61a9a9b743d5a5e5c5d1cfbd2e6cbb8d
+ .../python/cpython/2.7/default.nix            |  2 -
+ .../interpreters/python/cpython/default.nix   |  3 +-
+ .../interpreters/python/pypy/default.nix      |  3 --
+ .../interpreters/python/pypy/prebuilt.nix     |  3 --
+ .../interpreters/python/pypy/prebuilt_2_7.nix |  3 --
+ .../interpreters/python/sitecustomize.py      | 39 -------------------
+ .../development/interpreters/python/tests.nix |  2 -
+ .../tests/test_environments/test_python.py    |  2 +-
+ .../interpreters/python/wrapper.nix           | 10 ++++-
+ 9 files changed, 11 insertions(+), 56 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/python/sitecustomize.py
+
+diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+index dda254fca389..86b09fa87768 100644
+--- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
++++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+@@ -318,8 +318,6 @@ in with passthru; stdenv.mkDerivation ({
+     inherit passthru;
+ 
+     postFixup = ''
+-      # Include a sitecustomize.py file. Note it causes an error when it's in postInstall with 2.7.
+-      cp ${../../sitecustomize.py} $out/${sitePackages}/sitecustomize.py
+     '' + lib.optionalString strip2to3 ''
+       rm -R $out/bin/2to3 $out/lib/python*/lib2to3
+     '' + lib.optionalString stripConfig ''
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 0191517aa9ef..e2f6a1b42bbe 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -530,8 +530,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+     # Strip tests
+     rm -R $out/lib/python*/test $out/lib/python*/**/test{,s}
+     '' + optionalString includeSiteCustomize ''
+-    # Include a sitecustomize.py file
+-    cp ${../sitecustomize.py} $out/${sitePackages}/sitecustomize.py
++
+     '' + optionalString stripBytecode ''
+     # Determinism: deterministic bytecode
+     # First we delete all old bytecode.
+diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
+index c64c65df350e..c11ca7330c2c 100644
+--- a/pkgs/development/interpreters/python/pypy/default.nix
++++ b/pkgs/development/interpreters/python/pypy/default.nix
+@@ -126,9 +126,6 @@ in with passthru; stdenv.mkDerivation rec {
+     ln -s $out/${executable}-c/include $out/include/${libPrefix}
+     ln -s $out/${executable}-c/lib-python/${if isPy3k then "3" else pythonVersion} $out/lib/${libPrefix}
+ 
+-    # Include a sitecustomize.py file
+-    cp ${../sitecustomize.py} $out/${if isPy38OrNewer then sitePackages else "lib/${libPrefix}/${sitePackages}"}/sitecustomize.py
+-
+     runHook postInstall
+   '';
+ 
+diff --git a/pkgs/development/interpreters/python/pypy/prebuilt.nix b/pkgs/development/interpreters/python/pypy/prebuilt.nix
+index 4b47c642eca4..70f8711ef086 100644
+--- a/pkgs/development/interpreters/python/pypy/prebuilt.nix
++++ b/pkgs/development/interpreters/python/pypy/prebuilt.nix
+@@ -95,9 +95,6 @@ in with passthru; stdenv.mkDerivation {
+     echo "Removing bytecode"
+     find . -name "__pycache__" -type d -depth -delete
+ 
+-    # Include a sitecustomize.py file
+-    cp ${../sitecustomize.py} $out/${sitePackages}/sitecustomize.py
+-
+     runHook postInstall
+   '';
+ 
+diff --git a/pkgs/development/interpreters/python/pypy/prebuilt_2_7.nix b/pkgs/development/interpreters/python/pypy/prebuilt_2_7.nix
+index 37a06f9f61ed..f0b60c2333f5 100644
+--- a/pkgs/development/interpreters/python/pypy/prebuilt_2_7.nix
++++ b/pkgs/development/interpreters/python/pypy/prebuilt_2_7.nix
+@@ -96,9 +96,6 @@ in with passthru; stdenv.mkDerivation {
+     echo "Removing bytecode"
+     find . -name "__pycache__" -type d -depth -delete
+ 
+-    # Include a sitecustomize.py file
+-    cp ${../sitecustomize.py} $out/${sitePackages}/sitecustomize.py
+-
+     runHook postInstall
+   '';
+ 
+diff --git a/pkgs/development/interpreters/python/sitecustomize.py b/pkgs/development/interpreters/python/sitecustomize.py
+deleted file mode 100644
+index d79a4696d8ea..000000000000
+--- a/pkgs/development/interpreters/python/sitecustomize.py
++++ /dev/null
+@@ -1,39 +0,0 @@
+-"""
+-This is a Nix-specific module for discovering modules built with Nix.
+-
+-The module recursively adds paths that are on `NIX_PYTHONPATH` to `sys.path`. In
+-order to process possible `.pth` files `site.addsitedir` is used.
+-
+-The paths listed in `PYTHONPATH` are added to `sys.path` afterwards, but they
+-will be added before the entries we add here and thus take precedence.
+-
+-Note the `NIX_PYTHONPATH` environment variable is unset in order to prevent leakage.
+-
+-Similarly, this module listens to the environment variable `NIX_PYTHONEXECUTABLE`
+-and sets `sys.executable` to its value.
+-"""
+-import site
+-import sys
+-import os
+-import functools
+-
+-paths = os.environ.pop('NIX_PYTHONPATH', None)
+-if paths:
+-    functools.reduce(lambda k, p: site.addsitedir(p, k), paths.split(':'), site._init_pathinfo())
+-
+-# Check whether we are in a venv or virtualenv. 
+-# For Python 3 we check whether our `base_prefix` is different from our current `prefix`.
+-# For Python 2 we check whether the non-standard `real_prefix` is set.
+-# https://stackoverflow.com/questions/1871549/determine-if-python-is-running-inside-virtualenv
+-in_venv = (sys.version_info.major == 3 and sys.prefix != sys.base_prefix) or (sys.version_info.major == 2 and hasattr(sys, "real_prefix"))
+-
+-if not in_venv:
+-    executable = os.environ.pop('NIX_PYTHONEXECUTABLE', None)
+-    prefix = os.environ.pop('NIX_PYTHONPREFIX', None)
+-
+-    if 'PYTHONEXECUTABLE' not in os.environ and executable is not None:
+-        sys.executable = executable
+-    if prefix is not None:
+-        # Sysconfig does not like it when sys.prefix is set to None
+-        sys.prefix = sys.exec_prefix = prefix
+-        site.PREFIXES.insert(0, prefix)
+diff --git a/pkgs/development/interpreters/python/tests.nix b/pkgs/development/interpreters/python/tests.nix
+index df4484f9ec68..dd4dd9b56bfb 100644
+--- a/pkgs/development/interpreters/python/tests.nix
++++ b/pkgs/development/interpreters/python/tests.nix
+@@ -75,8 +75,6 @@ let
+ 
+     } // lib.optionalAttrs (python.pythonAtLeast "3.8") {
+       # Venv built using Python Nix environment (python.buildEnv)
+-      # TODO: Cannot create venv from a  nix env
+-      # Error: Command '['/nix/store/ddc8nqx73pda86ibvhzdmvdsqmwnbjf7-python3-3.7.6-venv/bin/python3.7', '-Im', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+       nixenv-venv = rec {
+         env = runCommand "${python.name}-venv" {} ''
+           ${pythonEnv.interpreter} -m venv $out
+diff --git a/pkgs/development/interpreters/python/tests/test_environments/test_python.py b/pkgs/development/interpreters/python/tests/test_environments/test_python.py
+index 0fc4b8a9e91c..538273f65dbc 100644
+--- a/pkgs/development/interpreters/python/tests/test_environments/test_python.py
++++ b/pkgs/development/interpreters/python/tests/test_environments/test_python.py
+@@ -38,7 +38,7 @@ class TestCasePython(unittest.TestCase):
+ 
+     @unittest.skipIf(IS_PYPY or sys.version_info.major==2, "Python 2 does not have base_prefix")
+     def test_base_prefix(self):
+-        if IS_VENV or IS_NIXENV or IS_VIRTUALENV:
++        if IS_VENV or IS_VIRTUALENV:
+             self.assertNotEqual(sys.prefix, sys.base_prefix)
+         else:
+             self.assertEqual(sys.prefix, sys.base_prefix)
+diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
+index f5f9b03e0fd3..7c419d320f50 100644
+--- a/pkgs/development/interpreters/python/wrapper.nix
++++ b/pkgs/development/interpreters/python/wrapper.nix
+@@ -35,6 +35,8 @@ let
+       fi
+       mkdir -p "$out/bin"
+ 
++      rm -f $out/bin/.*-wrapped
++
+       for path in ${lib.concatStringsSep " " paths}; do
+         if [ -d "$path/bin" ]; then
+           cd "$path/bin"
+@@ -42,7 +44,13 @@ let
+             if [ -f "$prg" ]; then
+               rm -f "$out/bin/$prg"
+               if [ -x "$prg" ]; then
+-                makeWrapper "$path/bin/$prg" "$out/bin/$prg" --set NIX_PYTHONPREFIX "$out" --set NIX_PYTHONEXECUTABLE ${pythonExecutable} --set NIX_PYTHONPATH ${pythonPath} ${lib.optionalString (!permitUserSite) ''--set PYTHONNOUSERSITE "true"''} ${lib.concatStringsSep " " makeWrapperArgs}
++                if [ -f ".$prg-wrapped" ]; then
++                  echo "#!${pythonExecutable}" > "$out/bin/$prg"
++                  sed -e '1d' -e '3d' ".$prg-wrapped" >> "$out/bin/$prg"
++                  chmod +x "$out/bin/$prg"
++                else
++                  makeWrapper "$path/bin/$prg" "$out/bin/$prg" --argv0 "$out/bin/$prg" ${lib.optionalString (!permitUserSite) ''--set PYTHONNOUSERSITE "true"''} ${lib.concatStringsSep " " makeWrapperArgs}
++                fi
+               fi
+             fi
+           done

@@ -2,14 +2,14 @@ From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnomeExtensions.system-monitor: GNOME 45 compatibility
 Date: Wed, 20 Dec 2023 02:05:28 +0000
-Message-ID: <271526.c1863739851@nixpkgs.nixlore.dev>
+Message-ID: <271526.closed.1703037928@nixpkgs.nixlore.dev>
 In-Reply-To: <271526@nixpkgs.nixlore.dev>
 References: <271526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271526#issuecomment-1863739851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271526
 X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #274140
+Closed without merging.

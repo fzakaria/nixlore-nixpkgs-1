@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conmon: 2.1.9 -> 2.1.10
-Date: Wed, 20 Dec 2023 16:35:24 +0000
-Message-ID: <275611.c1864790716@nixpkgs.nixlore.dev>
-In-Reply-To: <275611@nixpkgs.nixlore.dev>
-References: <275611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nebula: 1.8.0 -> 1.8.1
+Date: Wed, 20 Dec 2023 16:35:25 +0000
+Message-ID: <275681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275611#issuecomment-1864790716
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275681
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test podman
+Bot-based backport to `release-23.11`, triggered by a label in #275612.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275681
+base-commit: e6b69ce04705f4b77cc45ef7d41b6484f990ed86

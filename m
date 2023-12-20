@@ -1,55 +1,51 @@
-From: "Marc-Alexis-com" <149798617+marc-alexis-com@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obsidian: fix font picker on Linux
-Date: Sat, 12 Dec 2026 16:03:29 +0000
-Message-ID: <601411.patch.60d647bb801e@nixpkgs.nixlore.dev>
-In-Reply-To: <601411@nixpkgs.nixlore.dev>
-References: <601411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tigerbeetle: init at 0.14.171
+Date: Wed, 20 Dec 2023 03:42:39 +0000
+Message-ID: <275556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601411/commits/60d647bb801eb36f0a09c42952e4460d6ce89007
-X-GitHub-Login: marc-alexis-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275556
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/ob/obsidian/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
-index f48d06fdad22..157cb198ab71 100644
---- a/pkgs/by-name/ob/obsidian/package.nix
-+++ b/pkgs/by-name/ob/obsidian/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   fetchurl,
-   lib,
-+  fontconfig,
-   makeWrapper,
-   electron_43, # TODO: remove when electron 43 is eol; check whether nixos/nixpkgs#594743 regresses
-   makeDesktopItem,
-@@ -88,6 +89,11 @@ let
-       imagemagick
-       asar
-     ];
-+    # For the native get-fonts module inside app.asar, see installPhase.
-+    buildInputs = [
-+      stdenv.cc.cc.lib
-+      fontconfig
-+    ];
-     installPhase = ''
-       runHook preInstall
-       mkdir -p $out/bin
-@@ -98,6 +104,11 @@ let
-       asar extract resources/app.asar app-src
-       substituteInPlace app-src/main.js \
-         --replace-fail "supportFetchAPI: true," "supportFetchAPI: true, corsEnabled: true,"
-+      # The font picker lists system fonts through a native module that links
-+      # libstdc++ and libfontconfig. Being packed in app.asar, it is out of reach
-+      # of the fixup phase: without patching it fails to load and Obsidian
-+      # silently falls back to a fixed list of Windows and macOS font names.
-+      autoPatchelf app-src/node_modules/get-fonts
-       asar pack app-src resources/app.asar
- 
-       makeWrapper ${electron_43}/bin/electron $out/bin/obsidian \
+This PR packages the server binary for [tigerbeetle](https://tigerbeetle.com/). There are client libraries available on their website, but it's outside the scope of this contribution. Upstream also builds MacOS binaries, but I don't have access to any mac machine, so I only packaged for linux.
+
+PS: there's another old draft PR to add the same binary (#194099), but it seems abandoned, so I created this new PR and am available to maintain the new package. It might be a good idea to close that PR if this one is merged.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275556
+base-commit: 264102ace7db13bf3450d7ac29b204bf0ff0c97d

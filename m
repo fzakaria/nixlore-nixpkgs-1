@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wineWow64Packages.unstable: 8.20 -> 8.21
-Date: Wed, 20 Dec 2023 15:18:12 +0000
-Message-ID: <273271.closed.1703085492@nixpkgs.nixlore.dev>
-In-Reply-To: <273271@nixpkgs.nixlore.dev>
-References: <273271@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_appstream:_0.15.5_=E2=86=92_1.0.1?=
+Date: Wed, 20 Dec 2023 20:56:17 +0000
+Message-ID: <273297.c1865127040@nixpkgs.nixlore.dev>
+In-Reply-To: <273297@nixpkgs.nixlore.dev>
+References: <273297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273271
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273297#issuecomment-1865127040
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Are we good to go here then?

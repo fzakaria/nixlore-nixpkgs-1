@@ -1,20 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.27.8 -> 3.28.1
-Date: Wed, 20 Dec 2023 01:26:49 +0000
-Message-ID: <275284.rc1432088495@nixpkgs.nixlore.dev>
-In-Reply-To: <275284.rc1431438805@nixpkgs.nixlore.dev>
-References: <275284@nixpkgs.nixlore.dev> <275284.rc1431438805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2modman: use `finalattrs` pattern
+Date: Wed, 20 Dec 2023 01:27:29 +0000
+Message-ID: <275499.r1789935059@nixpkgs.nixlore.dev>
+In-Reply-To: <275499@nixpkgs.nixlore.dev>
+References: <275499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275284#discussion_r1432088495
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275499#pullrequestreview-1789935059
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake/005-remove-systemconfiguration-dep.diff b/pkgs/by-name/cm/cmake/005-remove-systemconfiguration-dep.diff
-> @@ -1,10 +1,10 @@
->  diff -Naur cmake-3.27.7/Utilities/cmcurl/CMakeLists.txt cmake-3.27.7-new/Utilities/cmcurl/CMakeLists.txt
->  --- cmake-3.27.7/Utilities/cmcurl/CMakeLists.txt	2023-10-06 10:08:35.000000000 -0300
+Approved.
 
-I personally prefer them generated via `diff old-dir new-dir`.
+Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>

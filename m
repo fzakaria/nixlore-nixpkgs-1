@@ -1,33 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.grpcio-health-checking: 1.59.3 -> 1.60.0
-Date: Wed, 20 Dec 2023 05:16:14 +0000
-Message-ID: <275537.c1863866600@nixpkgs.nixlore.dev>
-In-Reply-To: <275537@nixpkgs.nixlore.dev>
-References: <275537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hotcrp: init at 3.0b3
+Date: Wed, 20 Dec 2023 05:16:34 +0000
+Message-ID: <275405.c1863866942@nixpkgs.nixlore.dev>
+In-Reply-To: <275405@nixpkgs.nixlore.dev>
+References: <275405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275537#issuecomment-1863866600
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275405#issuecomment-1863866942
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275537` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> @Aleksanaa I have changed the PR title and the commit title. I am not sure what should be marked as `nixos/hotcrp: init`. I've added to the maintainer list as well. 
 
-  4 packages failed to build:
-
-- python310Packages.openllm
-- python310Packages.openllm.dist
-- python311Packages.openllm
-- python311Packages.openllm.dist
-
-  8 packages built:
-
-- python310Packages.bentoml
-- python310Packages.bentoml.dist
-- python310Packages.grpcio-health-checking
-- python310Packages.grpcio-health-checking.dist
-- python311Packages.bentoml
-- python311Packages.bentoml.dist
-- python311Packages.grpcio-health-checking
-- python311Packages.grpcio-health-checking.dist
+I mean the **same package/module**, not all commits. You've added a nixos module and a package. "nixos/hotcrp" is the module you added.

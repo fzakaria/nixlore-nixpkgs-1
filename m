@@ -1,32 +1,40 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2023-12-20
-Date: Wed, 20 Dec 2023 11:12:03 +0000
-Message-ID: <275620@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] stabber: disable blanket -Werror
+Date: Wed, 20 Dec 2023 11:12:04 +0000
+Message-ID: <275620.patch.8abb9b3a92fc@nixpkgs.nixlore.dev>
+In-Reply-To: <275620@nixpkgs.nixlore.dev>
+References: <275620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275620/commits/8abb9b3a92fc04c5a1a6b3789f0128f50899d36f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
+Without the change `stabber` fails to build on `staging-next` as:
 
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/271377
-- - - 
-##### Mass breakages
-(will be edited based on progress)
+    src/server/stanza.c: In function 'stanza_to_string':
+    /nix/store/dlkvzm8kb7s8bhni6f23i1p2qcv8w4dq-glib-2.78.3-dev/include/glib-2.0/glib/gstring.h:74:5: error: ignoring return value of 'g_string_free_and_steal' declared with attribute 'warn_unused_result' [-Werror=unused-result]
 
-- libxml2 reorganized headers. The change was mostly reverted but some patches might be still needed to be cherry-picked from https://github.com/NixOS/nixpkgs/pull/269060
-
+It happens due to blanket `-Werror` option. Disable it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/275620
-base-commit: 9d0a9dca6e2814a460ea7f03adabb2b9e3971bcf
+ pkgs/misc/stabber/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/misc/stabber/default.nix b/pkgs/misc/stabber/default.nix
+index ff89241a2469..7ec9a8985e1d 100644
+--- a/pkgs/misc/stabber/default.nix
++++ b/pkgs/misc/stabber/default.nix
+@@ -15,6 +15,11 @@ stdenv.mkDerivation {
+     sha256 = "0042nbgagl4gcxa5fj7bikjdi1gbk0jwyqnzc5lswpb0l5y0i1ql";
+   };
+ 
++  postPatch = ''
++    # New toolchainsd like gcc-13 trigger warnings and fail the build.
++    substituteInPlace configure.ac --replace "-Werror" ""
++  '';
++
+   preAutoreconf = ''
+     mkdir m4
+   '';

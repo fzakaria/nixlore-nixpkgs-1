@@ -1,15 +1,15 @@
-From: "hcsch" <hcsch@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesonlsp: init at 4.2.2
-Date: Wed, 20 Dec 2023 20:17:18 +0000
-Message-ID: <269042.c1865077243@nixpkgs.nixlore.dev>
-In-Reply-To: <269042@nixpkgs.nixlore.dev>
-References: <269042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obs-studio: 29.1.3 -> 30.0.0
+Date: Wed, 20 Dec 2023 20:20:57 +0000
+Message-ID: <269008.c1865082731@nixpkgs.nixlore.dev>
+In-Reply-To: <269008@nixpkgs.nixlore.dev>
+References: <269008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269042#issuecomment-1865077243
-X-GitHub-Login: hcsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269008#issuecomment-1865082731
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for clearing that up. I guess I should expect not quite guaranteed the same inputs made ok by caching a bit more.
+Didn't notice anybody was working on this. We'll continue in #275544. Thanks for the work @materusPL!

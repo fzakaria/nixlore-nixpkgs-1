@@ -1,15 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: semgrep-1.37.0
-Date: Wed, 20 Dec 2023 16:17:20 +0000
-Message-ID: <275525.c1864764387@nixpkgs.nixlore.dev>
-In-Reply-To: <275525@nixpkgs.nixlore.dev>
-References: <275525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terrapin-scanner: init at 1.0.3
+Date: Wed, 20 Dec 2023 16:50:06 +0000
+Message-ID: <275526.c1864811506@nixpkgs.nixlore.dev>
+In-Reply-To: <275526@nixpkgs.nixlore.dev>
+References: <275526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275525#issuecomment-1864764387
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275526#issuecomment-1864811506
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure, haven't found one yet.
+FYI the package was also init in #275236

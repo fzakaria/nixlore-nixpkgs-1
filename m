@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ctrld: init at 1.3.3
-Date: Wed, 20 Dec 2023 22:37:19 +0000
-Message-ID: <275730.c1865235140@nixpkgs.nixlore.dev>
-In-Reply-To: <275730@nixpkgs.nixlore.dev>
-References: <275730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: fix cross-compile with python
+Date: Wed, 20 Dec 2023 22:38:40 +0000
+Message-ID: <275731.c1865236284@nixpkgs.nixlore.dev>
+In-Reply-To: <275731@nixpkgs.nixlore.dev>
+References: <275731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275730#issuecomment-1865235140
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275731#issuecomment-1865236284
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I asked "Nix Cross Compiling" to review the change.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3134
+Do you need a `qemu` hack because `python` gets interrogated at `./configure` time? Sounds like a bug.
+
+I would normally expect something like `${python3}` or `${pkgsHostHost.python3}` as an interpreter to be embedded into `gdb` runnable on `$host`.

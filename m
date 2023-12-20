@@ -1,17 +1,25 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] obs-studio: 29.1.3 -> 30.0.2
-Date: Wed, 20 Dec 2023 23:49:20 +0000
-Message-ID: <275544.c1865285913@nixpkgs.nixlore.dev>
-In-Reply-To: <275544@nixpkgs.nixlore.dev>
-References: <275544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromium: drop inactive maintainers, CODEOWNERS: init chromium
+Date: Wed, 20 Dec 2023 23:55:06 +0000
+Message-ID: <275459.c1865289528@nixpkgs.nixlore.dev>
+In-Reply-To: <275459@nixpkgs.nixlore.dev>
+References: <275459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275544#issuecomment-1865285913
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275459#issuecomment-1865289528
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the heads up. I wasn't aware of that PR. Yeah, we should get that merged first. It's a shame though that the package init also targets staging since strictly speaking only the ffmpeg change would require that.
+Please don't feel like I want you all gone.
 
-I haven't had Intel hardware for a while so I can't really say if temporarily disabling the QuickSync OBS plugin (obs-qsv11) via `-DENABLE_QSV11=OFF` would work for most users. Then we could drop the dependency on `libvpl` for now. My guess would be that encoding on Intel hardware via VAAPI would still be available in OBS in that case but I can't test.
+It's just that it's been quite discouraging (at least for me) to see you all getting pinged all the time and not even a single sign of life.
+
+Simply put, I did not expect reactions from you to this PR at all. Thanks! :)
+
+But I also get that one might have better things to do now.
+
+@squalus for example, seems to have moved to `librewolf` (judging from their past PRs).
+
+I would rather want to keep those as maintainers, that feel able to bump chromium from time to time (and maybe even fix stuff if issues arise), than to artificially reduce the maintainer count.

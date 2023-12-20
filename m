@@ -1,16 +1,15 @@
-From: "stessaris" <stessaris@users.noreply.github.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: upgrade apache-ant to fix SOURCE_DATE_EPOCH bug
-Date: Wed, 20 Dec 2023 13:01:15 +0000
-Message-ID: <275640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] Allow IPv6LinkLocalAddressGenerationMode in networkConfig
+Date: Wed, 20 Dec 2023 13:01:33 +0000
+Message-ID: <275639.c1864436074@nixpkgs.nixlore.dev>
+In-Reply-To: <275639@nixpkgs.nixlore.dev>
+References: <275639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275640
-X-GitHub-Login: stessaris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275639#issuecomment-1864436074
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ant versions prior to 1.10.13 might fail to parse the `SOURCE_DATE_EPOCH` environment variable, setting timestamps to a wrong value (see [ant/WHATSNEW](https://github.com/apache/ant/blob/master/WHATSNEW) and [Fix integer overflow when parsing SOURCE_DATE_EPOCH by mizdebsk · Pull Request #186 · apache/ant](https://github.com/apache/ant/pull/186)). This is problematic in Nix since it sets that variable for reproducibility.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/275640
+This is a trivial non-breaking change (only exposing options that have existed in networkd for a long time), good candidate for backporting.

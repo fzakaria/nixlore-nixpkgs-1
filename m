@@ -1,15 +1,15 @@
-From: "jpts" <jpts@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cherrypy-cors: init at 1.7.0
-Date: Wed, 20 Dec 2023 12:04:21 +0000
-Message-ID: <263671.c1864361136@nixpkgs.nixlore.dev>
-In-Reply-To: <263671@nixpkgs.nixlore.dev>
-References: <263671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/luksroot: add fido2luks options
+Date: Wed, 20 Dec 2023 22:12:55 +0000
+Message-ID: <263631.c1865213435@nixpkgs.nixlore.dev>
+In-Reply-To: <263631@nixpkgs.nixlore.dev>
+References: <263631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263671#issuecomment-1864361136
-X-GitHub-Login: jpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263631#issuecomment-1865213435
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium I have made the requested changes, are you able to approve please?
+cc @dadada since you worked a bunch with this iirc

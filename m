@@ -1,17 +1,63 @@
-From: "yannham" <yannham@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] auto-patchelf: add support for __structuredAttrs
-Date: Wed, 20 Dec 2023 17:35:19 +0000
-Message-ID: <272752.c1864874243@nixpkgs.nixlore.dev>
+Date: Wed, 20 Dec 2023 18:24:29 +0000
+Message-ID: <272752.c1864935923@nixpkgs.nixlore.dev>
 In-Reply-To: <272752@nixpkgs.nixlore.dev>
 References: <272752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272752#issuecomment-1864874243
-X-GitHub-Login: yannham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272752#issuecomment-1864935923
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil thanks a lot for the detailed instructions! I set up something in [e92f2dc](https://github.com/NixOS/nixpkgs/pull/272752/commits/e92f2dc0d80a3a6dba33039390621cc4799369b5) following your advice. I built `sslmate-agent` with and without `autoPatchelf` to see the difference, and it seems that the only thing which is modified is the interpreter (no `RUNPATH` is set), so I wrote the test in consequence.
+Oh I see, that's not a great test case then, because most code paths aren't actually exercised. `autoPatchelfHook` is most useful when providing libraries as dependencies.
 
-If I remove the `autoPatchelf` from the native build inputs of the test, the test fails as expected, so at least it checks that patching happens. However, if I mess a bit with `autoPatchelf` (for example reverting back to before this PR) the test continues to pass, so I'm not entirely convinced this really triggers the code path which checks this new functionality.
+I looked around a bit more and found `tonelib-jam` to be a better example. Here's my recommendation that also sets some `autoPatchelfHook` flags to influence its behavior:
+
+```nix
+{ stdenv
+, fetchurl
+, autoPatchelfHook
+, dpkg
+, freetype
+}:
+
+stdenv.mkDerivation {
+  name = "auto-patchelf-test";
+
+  src = fetchurl {
+    url = "https://tonelib.net/download/221222/ToneLib-Jam-amd64.deb";
+    sha256 = "sha256-c6At2lRPngQPpE7O+VY/Hsfw+QfIb3COIuHfbqqIEuM=";
+  };
+
+  unpackCmd = "dpkg -x $curSrc source";
+
+  nativeBuildInputs = [
+    dpkg
+    autoPatchelfHook
+  ];
+
+  installPhase = ''
+    mv usr $out
+  '';
+
+  buildInputs = [
+    freetype
+  ];
+
+  autoPatchelfIgnoreMissingDeps = [
+    "libGL.so.1"
+    "libasound.so.2"
+  ];
+
+  runtimeDependencies = [
+    "/some/dep"
+    # This might only work with __structuredAttrs!
+    "/a dep with a space"
+  ];
+}
+```
+
+You'll have to add an `installCheckPhase` still, but now you can verify both the result of `patchelf --print-interpreter` and `patchelf --print-rpath`.

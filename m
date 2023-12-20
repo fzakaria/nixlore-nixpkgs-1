@@ -1,18 +1,15 @@
-From: "jys1670" <jys1670@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam crashes when opened
-Date: Wed, 20 Dec 2023 20:26:35 +0000
-Message-ID: <275384.c1865089687@nixpkgs.nixlore.dev>
-In-Reply-To: <275384@nixpkgs.nixlore.dev>
-References: <275384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] redocly-cli: fix build-docs command
+Date: Wed, 20 Dec 2023 20:37:06 +0000
+Message-ID: <275228.merged.1703104626@nixpkgs.nixlore.dev>
+In-Reply-To: <275228@nixpkgs.nixlore.dev>
+References: <275228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275384#issuecomment-1865089687
-X-GitHub-Login: jys1670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275228
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just for clarification, [195248b](https://github.com/NixOS/nixpkgs/commit/195248b6c101f3d58002d5c7e15be38231780786) doesn't work for me, but it's parent [452b816](https://github.com/NixOS/nixpkgs/commit/452b8162ecc995793d906cde424b652fa3dd1314) does work. I am testing with `nix run nixpkgs/HASH#steam` though, so it may have different results when installed.
-
-Same here on KDE/Xorg with intel gpu
-Current nixos-unstable is broken, `452b816` works fine for me
+Merged into release-23.11 as d5c1691a154a1314a54ca8c2ae2e1ad01edf495f.

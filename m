@@ -1,40 +1,40 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] vulkan-validation-layers: 1.3.268.0 -> 1.3.274
-Date: Wed, 20 Dec 2023 15:40:38 +0000
-Message-ID: <275668.patch.ac0587568c70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] vulkan-loader: 1.3.268.0 -> 1.3.274
+Date: Wed, 20 Dec 2023 15:40:39 +0000
+Message-ID: <275668.patch.d5fd2b5825cc@nixpkgs.nixlore.dev>
 In-Reply-To: <275668@nixpkgs.nixlore.dev>
 References: <275668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275668/commits/ac0587568c70573f9a7ea9ca743699088f098176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275668/commits/d5fd2b5825cc7348914b07f5a9834faad148cce4
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/Vulkan-ValidationLayers/compare/v1.3.268.0...v1.3.274
+Diff: https://github.com/KhronosGroup/Vulkan-Loader/compare/v1.3.268.0...v1.3.274
 ---
- pkgs/development/tools/vulkan-validation-layers/default.nix | 6 +++---
+ pkgs/development/libraries/vulkan-loader/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
-index 09a11cef84f4..c21a8ec32b69 100644
---- a/pkgs/development/tools/vulkan-validation-layers/default.nix
-+++ b/pkgs/development/tools/vulkan-validation-layers/default.nix
-@@ -23,13 +23,13 @@ let
- in
+diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
+index 068c1d3d2c2a..88507a8f8eb8 100644
+--- a/pkgs/development/libraries/vulkan-loader/default.nix
++++ b/pkgs/development/libraries/vulkan-loader/default.nix
+@@ -3,13 +3,13 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "vulkan-validation-layers";
+   pname = "vulkan-loader";
 -  version = "1.3.268.0";
 +  version = "1.3.274";
  
    src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "Vulkan-ValidationLayers";
+     repo = "Vulkan-Loader";
 -    rev = "vulkan-sdk-${version}";
--    hash = "sha256-DwkSUclStYKe54tC1H3jMv1KOSScgqf25tR5ajQZ6os=";
+-    hash = "sha256-TDn8eVz1fhGfvUiGcxqOk2BN9tuIF5+ssIXtOo3weS0=";
 +    rev = "v${version}";
-+    hash = "sha256-kH/swMpPsNht46j5LfvtKrkFZAs6H32KhFzPUGfwE5k=";
++    hash = "sha256-QXDcJBNryOAxs2w0TV31sT3w0vTDp1k4j9e1jDM662U=";
    };
  
-   nativeBuildInputs = [
+   patches = [ ./fix-pkgconfig.patch ];

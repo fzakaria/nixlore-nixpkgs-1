@@ -1,15 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-artifact-registry: 1.9.0 -> 1.10.0
-Date: Wed, 20 Dec 2023 01:18:04 +0000
-Message-ID: <275457.merged.1703035084@nixpkgs.nixlore.dev>
-In-Reply-To: <275457@nixpkgs.nixlore.dev>
-References: <275457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-ai-generativelanguage: 0.3.5 -> 0.4.0
+Date: Wed, 20 Dec 2023 01:19:03 +0000
+Message-ID: <275451.merged.1703035143@nixpkgs.nixlore.dev>
+In-Reply-To: <275451@nixpkgs.nixlore.dev>
+References: <275451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275451
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ca0a77245bde56078a799d1de38342f1516cbf3.
+Merged into master as 2321da588816366f6a885d673d0cea0d82ca5aaa.

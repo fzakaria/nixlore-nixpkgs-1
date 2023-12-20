@@ -1,13 +1,13 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] louvre: init at 1.1.0-1
-Date: Wed, 20 Dec 2023 19:00:04 +0000
-Message-ID: <269247.rc1433079809@nixpkgs.nixlore.dev>
+Date: Wed, 20 Dec 2023 19:01:47 +0000
+Message-ID: <269247.rc1433081174@nixpkgs.nixlore.dev>
 In-Reply-To: <269247.rc1432864639@nixpkgs.nixlore.dev>
 References: <269247@nixpkgs.nixlore.dev> <269247.rc1432864639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269247#discussion_r1433079809
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269247#discussion_r1433081174
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  outputs = [ "dev" "out" ];
 
-Aha! I had no idea the order mattered. Likely I wrote it like this because it's the alphabetical order.
+Me neither ^^ that's most likely why I got so confused.

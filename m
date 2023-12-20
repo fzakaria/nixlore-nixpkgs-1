@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.intellifire4py: 3.5.0 -> 3.6.1
-Date: Wed, 20 Dec 2023 12:48:09 +0000
-Message-ID: <275636.patch.7d5c09cbb818@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.intellifire4py: update changelog entry
+Date: Wed, 20 Dec 2023 12:48:10 +0000
+Message-ID: <275636.patch.eb265b37c2fc@nixpkgs.nixlore.dev>
 In-Reply-To: <275636@nixpkgs.nixlore.dev>
 References: <275636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275636/commits/7d5c09cbb818f577cf34fc7208a2ebc14c0ebba6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275636/commits/eb265b37c2fc2a8a6563b11985e07639ff372f32
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/intellifire4py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/intellifire4py/default.nix         | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/intellifire4py/default.nix b/pkgs/development/python-modules/intellifire4py/default.nix
-index 8c7a9f69d50e..620ca2e6e6ee 100644
+index 620ca2e6e6ee..15045b4695c4 100644
 --- a/pkgs/development/python-modules/intellifire4py/default.nix
 +++ b/pkgs/development/python-modules/intellifire4py/default.nix
-@@ -14,7 +14,7 @@
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "intellifire4py";
--  version = "3.5.0";
-+  version = "3.6.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "jeeftor";
-     repo = pname;
+-    repo = pname;
++    repo = "intellifire4py";
      rev = "refs/tags/v${version}";
--    hash = "sha256-lbBQbcVhozca7gYkeUFClS+5WaPaTajQMdfqDL07xdk=";
-+    hash = "sha256-ovJUL8Z98F6gyKG04CoOiQE5dJbp9yTVHcTgniJBvOw=";
+     hash = "sha256-ovJUL8Z98F6gyKG04CoOiQE5dJbp9yTVHcTgniJBvOw=";
    };
+@@ -37,19 +37,20 @@ buildPythonPackage rec {
+     rich
+   ];
  
-   nativeBuildInputs = [
+-  pythonImportsCheck = [
+-    "intellifire4py"
+-  ];
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytest-httpx
+     pytestCheckHook
+   ];
+ 
++  pythonImportsCheck = [
++    "intellifire4py"
++  ];
++
+   meta = with lib; {
+     description = "Module to read Intellifire fireplace status data";
+     homepage = "https://github.com/jeeftor/intellifire4py";
+-    changelog = "https://github.com/jeeftor/intellifire4py/blob/${version}/CHANGELOG";
++    changelog = "https://github.com/jeeftor/intellifire4py/releases/tag/v${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };

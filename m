@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] Merge staging-next into staging
-Date: Wed, 20 Dec 2023 11:12:51 +0000
-Message-ID: <275620.patch.a5650ee564f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] Merge #275854: python311Packages.lxml: fix build with clang
+Date: Wed, 20 Dec 2023 11:12:52 +0000
+Message-ID: <275620.patch.e41b94c4c1f9@nixpkgs.nixlore.dev>
 In-Reply-To: <275620@nixpkgs.nixlore.dev>
 References: <275620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275620/commits/a5650ee564f1bd0f5d1258da37e6366cf45a9d2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275620/commits/e41b94c4c1f934d937e2c5e4075669c26f36fa20
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a5650ee564f1bd0f5d1258da37e6366cf45a9d2b is a merge and has no patch of its own.]
+[nixlore: commit e41b94c4c1f934d937e2c5e4075669c26f36fa20 is a merge and has no patch of its own.]

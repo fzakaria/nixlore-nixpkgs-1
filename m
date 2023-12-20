@@ -1,15 +1,23 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] orca-slicer: init at 1.8.1
-Date: Wed, 20 Dec 2023 15:34:50 +0000
-Message-ID: <275638.c1864689058@nixpkgs.nixlore.dev>
-In-Reply-To: <275638@nixpkgs.nixlore.dev>
-References: <275638@nixpkgs.nixlore.dev>
+Subject: Re: sqitchPg does not work on NixOS 23.11
+Date: Wed, 20 Dec 2023 15:39:14 +0000
+Message-ID: <275647.c1864701290@nixpkgs.nixlore.dev>
+In-Reply-To: <275647@nixpkgs.nixlore.dev>
+References: <275647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275638#issuecomment-1864689058
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275647#issuecomment-1864701290
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should not be copied and pasted; look at the way `super-slicer` is packaged. Additionally, you might want to offer @ovlach position as a maintainer as well, since they have been packaging this for months while awaiting `bambu-studio` to land in nixpkgs.
+I am not familiar with Perl but I found out that: 
+
+> Constants from lexical variables potentially modified elsewhere are no longer permitted
+> […]
+> This usage was deprecated, and as of Perl 5.32 is no longer allowed
+
+Source: https://perldoc.perl.org/perldiag#Constants-from-lexical-variables-potentially-modified-elsewhere-are-no-longer-permitted
+
+There are mentions of `perl-5.38` (> Perl 5.32) in my logs.

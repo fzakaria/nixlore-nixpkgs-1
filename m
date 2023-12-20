@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Linux kernels 2023-12-20
-Date: Wed, 20 Dec 2023 16:30:35 +0000
-Message-ID: <275670.c1864783804@nixpkgs.nixlore.dev>
-In-Reply-To: <275670@nixpkgs.nixlore.dev>
-References: <275670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protolock: 0.16.0 -> 0.17.0
+Date: Wed, 20 Dec 2023 16:31:31 +0000
+Message-ID: <275624.r1791273031@nixpkgs.nixlore.dev>
+In-Reply-To: <275624@nixpkgs.nixlore.dev>
+References: <275624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275670#issuecomment-1864783804
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275624#pullrequestreview-1791273031
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And there they are.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

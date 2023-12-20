@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use cuda_compat drivers when available
-Date: Wed, 20 Dec 2023 02:42:19 +0000
-Message-ID: <267247.c1863764330@nixpkgs.nixlore.dev>
-In-Reply-To: <267247@nixpkgs.nixlore.dev>
-References: <267247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: woodpecker-*: 1.0.5 -> 2.0.0
+Date: Wed, 20 Dec 2023 19:01:01 +0000
+Message-ID: <267320.c1864989161@nixpkgs.nixlore.dev>
+In-Reply-To: <267320@nixpkgs.nixlore.dev>
+References: <267320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267247#issuecomment-1863764330
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267320#issuecomment-1864989161
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/on-nixpkgs-and-the-ai-follow-up-to-2023-nix-developer-dialogues/37087/1
+I looked into this more and it seems like something goes wrong when converting from https://github.com/woodpecker-ci/woodpecker/blob/main/web/pnpm-lock.yaml to the vendored yarn lock. I tried building the frontend with pnpm but got stuck at somepoint.

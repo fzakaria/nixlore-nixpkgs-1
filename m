@@ -1,15 +1,33 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] In-kernel Rust on Linux (Optional) (2nd Attempt)
-Date: Wed, 20 Dec 2023 14:49:14 +0000
-Message-ID: <272029.c1864603837@nixpkgs.nixlore.dev>
-In-Reply-To: <272029@nixpkgs.nixlore.dev>
-References: <272029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-anymail: fix package
+Date: Wed, 20 Dec 2023 17:21:10 +0000
+Message-ID: <272050.rc1432988771@nixpkgs.nixlore.dev>
+In-Reply-To: <272050.patch.1bd1b47005de@nixpkgs.nixlore.dev>
+References: <272050@nixpkgs.nixlore.dev> <272050.patch.1bd1b47005de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272029#issuecomment-1864603837
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272050#discussion_r1432988771
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais I've rebased this PR and limited the changes to Linux 6.7 (`linux_testing`). The kernel builds, but otherwise, it's a bit hard to test, because `staging` seems b0rken. `perl5.38.2-XML-LibXML-2.0209` which is a dependency of the test driver doesn't build. :crying_cat_face:
+> diff --git a/pkgs/development/python-modules/django-anymail/default.nix b/pkgs/development/python-modules/django-anymail/default.nix
+> @@ -23,28 +24,27 @@ buildPythonPackage rec {
+> [...]
+> -    "test_no_debug_logging"
+> -  ];
+> +  passthru.optional-dependencies = {
+> +    amazon-ses = [ boto3 ];
+> +  };
+>  
+> -  pythonImportsCheck = [ "anymail" ];
+> +  checkPhase = "CONTINUOUS_INTEGRATION=1 python runtests.py";
+
+```suggestion
+  checkPhase = ''
+    runHook preCheck
+    CONTINUOUS_INTEGRATION=1 python runtests.py
+    runHook postCheck
+  '';
+```

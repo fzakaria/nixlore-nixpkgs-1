@@ -1,17 +1,17 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oneVPL for intel gpus
-Date: Wed, 20 Dec 2023 02:52:11 +0000
-Message-ID: <264621.c1863770563@nixpkgs.nixlore.dev>
-In-Reply-To: <264621@nixpkgs.nixlore.dev>
-References: <264621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/usbStorage: adapt upstream
+Date: Wed, 20 Dec 2023 11:33:59 +0000
+Message-ID: <265030.r1790714386@nixpkgs.nixlore.dev>
+In-Reply-To: <265030@nixpkgs.nixlore.dev>
+References: <265030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#issuecomment-1863770563
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265030#pullrequestreview-1790714386
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the heads up!
+Approved.
 
-I can see about the pkgs/by-name scheme as well..
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

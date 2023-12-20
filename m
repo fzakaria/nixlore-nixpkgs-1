@@ -1,27 +1,24 @@
-From: "Sixstring982" <Sixstring982@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.minttea: init at 0.0.1
-Date: Wed, 20 Dec 2023 23:13:31 +0000
-Message-ID: <275721.rc1433268704@nixpkgs.nixlore.dev>
-In-Reply-To: <275721.rc1433207845@nixpkgs.nixlore.dev>
-References: <275721@nixpkgs.nixlore.dev> <275721.rc1433207845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: fix cross-compile with python
+Date: Wed, 20 Dec 2023 23:14:04 +0000
+Message-ID: <275731.c1865262860@nixpkgs.nixlore.dev>
+In-Reply-To: <275731@nixpkgs.nixlore.dev>
+References: <275731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275721#discussion_r1433268704
-X-GitHub-Login: Sixstring982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275731#issuecomment-1865262860
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/minttea/default.nix b/pkgs/development/ocaml-modules/minttea/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    url = "https://github.com/leostera/minttea/releases/download/${version}/minttea-${version}.tbz";
-> +    hash = "sha256-Ca0wa6cYs+cuQr2igB7ZhtQ0Dtk=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    mdx
-> +    riot
-> +    tty
+@trofi 
+> Do you need a qemu hack because python gets interrogated at ./configure time? Sounds like a bug.
 
-Perhaps -- let me figure out how to build locally, that will help me figure out what's going on here.
+Yes, they are calling at `./configure` time this file:
+https://github.com/bminor/binutils-gdb/blob/master/gdb/python/python-config.py
+
+> I would normally expect something like ${python3} or ${pkgsHostHost.python3} as an interpreter to be embedded into gdb runnable on $host.
+
+I agree. I could create "bash" script for this like here: https://sourceware.org/gdb/wiki/CrossCompilingWithPythonSupport
+But I don't know ldflags/includes what we have in python.

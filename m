@@ -1,40 +1,171 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] haskell: fixes for the benefit of the haskell-updates jobset
-Date: Wed, 20 Dec 2023 09:53:11 +0000
-Message-ID: <275606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskell.packages.*.{terminfo,xhtml}: allow builds on Hydra for cross
+Date: Wed, 20 Dec 2023 09:53:12 +0000
+Message-ID: <275606.patch.21acd3b78753@nixpkgs.nixlore.dev>
+In-Reply-To: <275606@nixpkgs.nixlore.dev>
+References: <275606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275606/commits/21acd3b7875379b642ae075b8c122f3c0bbe24cf
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We have some jobs that hit this case in release-haskell.nix, but they
+are not actually created, since we forgot to relax hydraPlatforms…
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/275606
-base-commit: 0b3450476c35411d4c7fd98768107127fe255d2a
+ pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix | 4 ++--
+ pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix  | 4 ++--
+ pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix  | 4 ++--
+ pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix | 2 +-
+ pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix  | 4 ++--
+ pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix  | 4 ++--
+ pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix  | 2 +-
+ pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix  | 2 +-
+ 8 files changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index c541c852df36..3fa693bebd73 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -39,14 +39,14 @@ self: super: {
+   stm = null;
+   template-haskell = null;
+   # GHC only builds terminfo if it is a native compiler
+-  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else self.terminfo_0_4_1_6;
++  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else doDistribute self.terminfo_0_4_1_6;
+   text = null;
+   time = null;
+   transformers = null;
+   unix = null;
+   # GHC only bundles the xhtml library if haddock is enabled, check if this is
+   # still the case when updating: https://gitlab.haskell.org/ghc/ghc/-/blob/0198841877f6f04269d6050892b98b5c3807ce4c/ghc.mk#L463
+-  xhtml = if self.ghc.hasHaddock or true then null else self.xhtml_3000_3_0_0;
++  xhtml = if self.ghc.hasHaddock or true then null else doDistribute self.xhtml_3000_3_0_0;
+ 
+   # Need the Cabal-syntax-3.6.0.0 fake package for Cabal < 3.8 to allow callPackage and the constraint solver to work
+   Cabal-syntax = self.Cabal-syntax_3_6_0_0;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+index 7cd010e22d9c..7d71328bdc23 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+@@ -38,14 +38,14 @@ self: super: {
+   stm = null;
+   template-haskell = null;
+   # GHC only builds terminfo if it is a native compiler
+-  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else self.terminfo_0_4_1_6;
++  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else doDistribute self.terminfo_0_4_1_6;
+   text = null;
+   time = null;
+   transformers = null;
+   unix = null;
+   # GHC only bundles the xhtml library if haddock is enabled, check if this is
+   # still the case when updating: https://gitlab.haskell.org/ghc/ghc/-/blob/0198841877f6f04269d6050892b98b5c3807ce4c/ghc.mk#L463
+-  xhtml = if self.ghc.hasHaddock or true then null else self.xhtml_3000_3_0_0;
++  xhtml = if self.ghc.hasHaddock or true then null else doDistribute self.xhtml_3000_3_0_0;
+ 
+   # Need the Cabal-syntax-3.6.0.0 fake package for Cabal < 3.8 to allow callPackage and the constraint solver to work
+   Cabal-syntax = self.Cabal-syntax_3_6_0_0;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+index de1412f4c0ee..477fc72395b0 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+@@ -40,14 +40,14 @@ self: super: {
+   stm = null;
+   template-haskell = null;
+   # GHC only builds terminfo if it is a native compiler
+-  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else self.terminfo_0_4_1_6;
++  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else doDistribute self.terminfo_0_4_1_6;
+   text = null;
+   time = null;
+   transformers = null;
+   unix = null;
+   # GHC only bundles the xhtml library if haddock is enabled, check if this is
+   # still the case when updating: https://gitlab.haskell.org/ghc/ghc/-/blob/0198841877f6f04269d6050892b98b5c3807ce4c/ghc.mk#L463
+-  xhtml = if self.ghc.hasHaddock or true then null else self.xhtml_3000_3_0_0;
++  xhtml = if self.ghc.hasHaddock or true then null else doDistribute self.xhtml_3000_3_0_0;
+ 
+   # Need the Cabal-syntax-3.6.0.0 fake package for Cabal < 3.8 to allow callPackage and the constraint solver to work
+   Cabal-syntax = self.Cabal-syntax_3_6_0_0;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+index 99f48333323c..dce4a6f3750b 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+@@ -43,7 +43,7 @@ self: super: {
+   system-cxx-std-lib = null;
+   template-haskell = null;
+   # GHC only builds terminfo if it is a native compiler
+-  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else self.terminfo_0_4_1_6;
++  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else haskellLib.doDistribute self.terminfo_0_4_1_6;
+   text = null;
+   time = null;
+   transformers = null;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+index 0c1bf8518ea4..7f79e365417f 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+@@ -40,14 +40,14 @@ self: super: {
+   stm = null;
+   template-haskell = null;
+   # GHC only builds terminfo if it is a native compiler
+-  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else self.terminfo_0_4_1_6;
++  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else doDistribute self.terminfo_0_4_1_6;
+   text = null;
+   time = null;
+   transformers = null;
+   unix = null;
+   # GHC only bundles the xhtml library if haddock is enabled, check if this is
+   # still the case when updating: https://gitlab.haskell.org/ghc/ghc/-/blob/0198841877f6f04269d6050892b98b5c3807ce4c/ghc.mk#L463
+-  xhtml = if self.ghc.hasHaddock or true then null else self.xhtml_3000_3_0_0;
++  xhtml = if self.ghc.hasHaddock or true then null else doDistribute self.xhtml_3000_3_0_0;
+ 
+   # Need the Cabal-syntax-3.6.0.0 fake package for Cabal < 3.8 to allow callPackage and the constraint solver to work
+   Cabal-syntax = self.Cabal-syntax_3_6_0_0;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+index d13e4cfe9cfc..79bdee986940 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+@@ -46,14 +46,14 @@ in {
+   system-cxx-std-lib = null;
+   template-haskell = null;
+   # GHC only builds terminfo if it is a native compiler
+-  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else self.terminfo_0_4_1_6;
++  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else doDistribute self.terminfo_0_4_1_6;
+   text = null;
+   time = null;
+   transformers = null;
+   unix = null;
+   # GHC only bundles the xhtml library if haddock is enabled, check if this is
+   # still the case when updating: https://gitlab.haskell.org/ghc/ghc/-/blob/0198841877f6f04269d6050892b98b5c3807ce4c/ghc.mk#L463
+-  xhtml = if self.ghc.hasHaddock or true then null else self.xhtml_3000_3_0_0;
++  xhtml = if self.ghc.hasHaddock or true then null else doDistribute self.xhtml_3000_3_0_0;
+ 
+   # Jailbreaks & Version Updates
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index bae278f126e4..879f06537353 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -54,7 +54,7 @@ self: super: {
+   system-cxx-std-lib = null;
+   template-haskell = null;
+   # terminfo is not built if GHC is a cross compiler
+-  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else self.terminfo_0_4_1_5;
++  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else doDistribute self.terminfo_0_4_1_5;
+   text = null;
+   time = null;
+   transformers = null;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+index cab81349733e..b0bc3fb86ffc 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -41,7 +41,7 @@ self: super: {
+   stm = null;
+   template-haskell = null;
+   # GHC only builds terminfo if it is a native compiler
+-  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else self.terminfo_0_4_1_6;
++  terminfo = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then null else doDistribute self.terminfo_0_4_1_6;
+   text = null;
+   time = null;
+   transformers = null;

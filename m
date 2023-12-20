@@ -1,36 +1,25 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add package keymapp
-Date: Wed, 20 Dec 2023 11:37:09 +0000
-Message-ID: <268299.rc1432606383@nixpkgs.nixlore.dev>
-In-Reply-To: <268299.rc1429172464@nixpkgs.nixlore.dev>
-References: <268299@nixpkgs.nixlore.dev> <268299.rc1429172464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] json_c: 0.16 -> 0.17
+Date: Wed, 20 Dec 2023 18:06:48 +0000
+Message-ID: <268526.c1864912653@nixpkgs.nixlore.dev>
+In-Reply-To: <268526@nixpkgs.nixlore.dev>
+References: <268526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268299#discussion_r1432606383
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268526#issuecomment-1864912653
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/keymapp/default.nix b/pkgs/applications/misc/keymapp/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +  sourceRoot = ".";
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -m755 -D keymapp "$out/bin/${pname}"
-> +    install -Dm644 ${./keymapp.png} "$out/share/pixmaps/keymapp.png"
+Sampled some reverse dependencies, and they all build
 
-> Hello,
->
->I'm going to add the icon to the tarball starting from next release expected end of this week. It will be called icon.png. Let me know if it works for you ?
->
->Best,
->Florian Didron,
->Lead Developer,
->ZSA Technology Labs Inc.
 
-I think that this should be fine/good for our situation.
+* [x] `nom build github:NixOS/nixpkgs/refs/pull/268526/head#json_c`
+* [x] `nom build github:NixOS/nixpkgs/refs/pull/268526/head#mya`
+* [x] `nom build github:NixOS/nixpkgs/refs/pull/268526/head#ttyd`
+* [x] `nom build github:NixOS/nixpkgs/refs/pull/268526/head#clamav`
+* [x] `nom build github:NixOS/nixpkgs/refs/pull/268526/head#drm_info`
+* [x] `nom build github:NixOS/nixpkgs/refs/pull/268526/head#netifd`
+
+LGTM

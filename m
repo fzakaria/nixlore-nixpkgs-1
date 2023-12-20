@@ -1,34 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pdoc: 14.1.0 -> 14.2.0
-Date: Wed, 20 Dec 2023 11:19:23 +0000
-Message-ID: <274521.c1864302138@nixpkgs.nixlore.dev>
-In-Reply-To: <274521@nixpkgs.nixlore.dev>
-References: <274521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: Add mingw32 support
+Date: Wed, 20 Dec 2023 21:10:04 +0000
+Message-ID: <274540.c1865142321@nixpkgs.nixlore.dev>
+In-Reply-To: <274540@nixpkgs.nixlore.dev>
+References: <274540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274521#issuecomment-1864302138
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274540#issuecomment-1865142321
+X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> can't this use `lib.meta.availableOn`? iirc that's the preferred pattern.
 
-  16 packages built:
-
-- python310Packages.bx-py-utils
-- python310Packages.bx-py-utils.dist
-- python310Packages.jaraco-abode
-- python310Packages.jaraco-abode.dist
-- python310Packages.pdoc
-- python310Packages.pdoc-pyo3-sample-library
-- python310Packages.pdoc-pyo3-sample-library.dist
-- python310Packages.pdoc.dist
-- python311Packages.bx-py-utils
-- python311Packages.bx-py-utils.dist
-- python311Packages.jaraco-abode
-- python311Packages.jaraco-abode.dist
-- python311Packages.pdoc
-- python311Packages.pdoc-pyo3-sample-library
-- python311Packages.pdoc-pyo3-sample-library.dist
-- python311Packages.pdoc.dist
+Okay found an example. If you are asking about the withMakeWrapper option, I think the answer is no. 
+```
+nix-repl> lib.meta.availableOn pkgsCross.mingw32.stdenv.hostPlatform pkgsCross.mingw32.makeWrapper
+true
+```
+I think this response should be false. makeWrapper does not work when you try to target mingw. This is because bash is not a supported target for mingw32.

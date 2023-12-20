@@ -1,37 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "harvest316" <harvest316@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.guessit: 3.7.1 -> 3.8.0
-Date: Wed, 20 Dec 2023 02:01:52 +0000
-Message-ID: <275546.patch.2f4e02cfd338@nixpkgs.nixlore.dev>
-In-Reply-To: <275546@nixpkgs.nixlore.dev>
-References: <275546@nixpkgs.nixlore.dev>
+Subject: Package request: QORTAL
+Date: Wed, 20 Dec 2023 02:10:04 +0000
+Message-ID: <275547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275546/commits/2f4e02cfd338e7222b0944dc7c0f829b4c65ef46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275547
+X-GitHub-Login: harvest316
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/guessit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/guessit/default.nix b/pkgs/development/python-modules/guessit/default.nix
-index 1b1639ef7d1a..4e9fbe4bab23 100644
---- a/pkgs/development/python-modules/guessit/default.nix
-+++ b/pkgs/development/python-modules/guessit/default.nix
-@@ -15,12 +15,12 @@
- 
- buildPythonPackage rec {
-   pname = "guessit";
--  version = "3.7.1";
-+  version = "3.8.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LBjZgu5tsw211ZVXrdAySitJvzlAp1KUdRBjKitYo8E=";
-+    hash = "sha256-Zhn8u/mgUQ7IwsM3RMQlHK0FB7HVc9Bch13hftxe2+0=";
-   };
- 
-   propagatedBuildInputs = [
+Community-Driven and Developed, Completely Custom Built, and Truly Decentralized. With its Unique Egalitarian Consensus Protocol, Leveling System, and Blockchain-Secured Distributed Data Network, QORTAL is Designed To Create A Completely Secure and Liberating Digital World.
+
+QORTAL is a completely unique blockchain-based infrastructure platform capable of rebuilding the internet entirely, as well as establishing the framework for a worldwide economic system based on individual input for gaining influence on the network.
+
+QORTAL completely removes the ability to gain any influence by monetary means. Rather than financial input or computer power, QORTAL uses time as the value metric for importance as a node on the network.  No longer can a user begin with a large amount of money and have an advantage. This creates a truly fair and honest ecosystem wherein users may provide their assistance, support, and various methods of input in order to obtain larger influence on the network and weight on the voting system that decides its future.
+
+**Metadata**
+
+* homepage URL: https://qortal.org/
+* source URL: https://qortal.org/downloads/ https://github.com/qortal/qortal/releases/
+* license: open source
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/275547

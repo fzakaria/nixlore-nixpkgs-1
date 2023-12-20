@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "evanrichter" <evanrichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] icu: 73.2 -> 74.1
-Date: Wed, 20 Dec 2023 02:29:38 +0000
-Message-ID: <264932.c1863756142@nixpkgs.nixlore.dev>
-In-Reply-To: <264932@nixpkgs.nixlore.dev>
-References: <264932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oneVPL for intel gpus
+Date: Wed, 20 Dec 2023 02:52:11 +0000
+Message-ID: <264621.c1863770563@nixpkgs.nixlore.dev>
+In-Reply-To: <264621@nixpkgs.nixlore.dev>
+References: <264621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264932#issuecomment-1863756142
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#issuecomment-1863770563
+X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you test some if the usual breakage candidates like nodjs?
+thanks for the heads up!
 
-@ofborg build nodejs
+I can see about the pkgs/by-name scheme as well..

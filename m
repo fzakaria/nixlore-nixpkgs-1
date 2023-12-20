@@ -1,49 +1,43 @@
 From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] aacgain: use submodules, fix build
-Date: Wed, 20 Dec 2023 16:44:31 +0000
-Message-ID: <275682.patch.b9b32adaed14@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] aacgain: 2.0.0 -> 2.0.0-unstable-2022-07-12
+Date: Wed, 20 Dec 2023 16:44:32 +0000
+Message-ID: <275682.patch.a8629016228e@nixpkgs.nixlore.dev>
 In-Reply-To: <275682@nixpkgs.nixlore.dev>
 References: <275682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275682/commits/b9b32adaed148560455bb805528e95c51f6f31b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275682/commits/a8629016228ed03963b25d0ad292bab8abf7115a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/aacgain/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/applications/audio/aacgain/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/audio/aacgain/default.nix b/pkgs/applications/audio/aacgain/default.nix
-index 4d45de86f3a1..a89bb224a710 100644
+index a89bb224a710..2bee14797815 100644
 --- a/pkgs/applications/audio/aacgain/default.nix
 +++ b/pkgs/applications/audio/aacgain/default.nix
-@@ -5,8 +5,6 @@
- , autoconf
- , automake
+@@ -7,15 +7,15 @@
  , libtool
--, faad2
--, mp4v2
  }:
  
- stdenv.mkDerivation rec {
-@@ -17,15 +15,10 @@ stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "aacgain";
+-  version = "2.0.0";
++  version = "2.0.0-unstable-2022-07-12";
+ 
+   src = fetchFromGitHub {
      owner = "dgilman";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-9Y23Zh7q3oB4ha17Fpm1Hu2+wtQOA1llj6WDUAO2ARU=";
-+    hash = "sha256-842+ueBSrTRs/e14d2LUd+uFi2qgJOYv+dswpC0lgIo=";
-+    fetchSubmodules = true;
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-842+ueBSrTRs/e14d2LUd+uFi2qgJOYv+dswpC0lgIo=";
++    repo = "aacgain";
++    rev = "9f9ae95a20197d1072994dbd89672bba2904bdb5";
++    hash = "sha256-WqL9rKY4lQD7wQSZizoM3sHNzLIG0E9xZtjw8y7fgmE=";
+     fetchSubmodules = true;
    };
  
--  postPatch = ''
--    cp -R ${faad2.src}/* 3rdparty/faad2
--    cp -R ${mp4v2.src}/* 3rdparty/mp4v2
--    chmod -R +w 3rdparty
--  '';
--
-   nativeBuildInputs = [
-     cmake
-     autoconf

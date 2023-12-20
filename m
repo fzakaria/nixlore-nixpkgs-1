@@ -1,26 +1,17 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/guix: add Guix home support
-Date: Wed, 20 Dec 2023 14:02:26 +0000
-Message-ID: <274192.rc1432753935@nixpkgs.nixlore.dev>
-In-Reply-To: <274192.rc1427588645@nixpkgs.nixlore.dev>
-References: <274192@nixpkgs.nixlore.dev> <274192.rc1427588645@nixpkgs.nixlore.dev>
+Subject: Re: Inkscape segmentation fault when exporting to PNG
+Date: Wed, 20 Dec 2023 14:08:12 +0000
+Message-ID: <274240.c1864536511@nixpkgs.nixlore.dev>
+In-Reply-To: <274240@nixpkgs.nixlore.dev>
+References: <274240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274192#discussion_r1432753935
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274240#issuecomment-1864536511
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/guix/default.nix b/nixos/modules/services/misc/guix/default.nix
-> @@ -262,20 +270,31 @@ in
->        # ephemeral setups where only certain part of the filesystem is
->        # persistent (e.g., "Erase my darlings"-type of setup).
->        system.userActivationScripts.guix-activate-user-profiles.text = let
-> +        guixProfile = profile: "${cfg.stateDir}/guix/profiles/per-user/\${USER}/${profile}";
-> +        linkProfile = profile: location: let
-> +          userProfile = guixProfile profile;
-> +        in ''
-> +          [ -d "${userProfile}" ] && [ -L "${location}" ] || ln -sf "${userProfile}" "${location}"
+The stack traces reported by crash handlers often include the crash handler itself. The crash handlers also offer less details because they often do not resolve debug symbols. For that reason, I recommend using `bt` in `coredumpctl gdb`.
 
-This also happens to fix #275432 which is nicer so doubly thanks.
+Either way, if you compare your trace starting on line marked `2#` with `#0` in mine, you will see matching lengths of sequences of function calls from the same libraries. Combined with the trigger being the same, I doubt you have a different crash.

@@ -1,17 +1,17 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foliate: 3.0.1 -> 4
-Date: Wed, 20 Dec 2023 09:00:05 +0000
-Message-ID: <275568.r1790450761@nixpkgs.nixlore.dev>
-In-Reply-To: <275568@nixpkgs.nixlore.dev>
-References: <275568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-direnv: respect configured nix package
+Date: Wed, 20 Dec 2023 09:00:51 +0000
+Message-ID: <275591.c1864098457@nixpkgs.nixlore.dev>
+In-Reply-To: <275591@nixpkgs.nixlore.dev>
+References: <275591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275568#pullrequestreview-1790450761
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275591#issuecomment-1864098457
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Should we not instead make this the default of the `nix-direnv.package` option, so that it can still be overridden if needed?
 
-Version 4 doesn't exist at this time; I think this is pulling some random commit whose hash starts with 4. Build succeeds but program crashes because the wrong version of WebKit2 is expected.
+That's a good point, though then you need to remember to override `nix` if you for example take `nix-direnv` from unstable. But if https://github.com/nix-community/nix-direnv/issues/451 is resolved and we prefer to pick up `nix` from `PATH`, then this is not a big issue I suppose.

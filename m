@@ -1,21 +1,17 @@
-From: "Ryoschin" <Ryoschin@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vinegar: add segrevert patch for wine 9.0-rc1-staging
-Date: Tue, 19 Dec 2023 21:46:42 +0000
-Message-ID: <274542.c1863517336@nixpkgs.nixlore.dev>
-In-Reply-To: <274542@nixpkgs.nixlore.dev>
-References: <274542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hareThirdParty.hare-ev: init at unstable-2023-10-31
+Date: Wed, 20 Dec 2023 00:28:28 +0000
+Message-ID: <274505.r1789897426@nixpkgs.nixlore.dev>
+In-Reply-To: <274505@nixpkgs.nixlore.dev>
+References: <274505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274542#issuecomment-1863517336
-X-GitHub-Login: Ryoschin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274505#pullrequestreview-1789897426
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > So, does it work right now? And, is there anything more I have to wait for, at this point in time?
-> 
-> Yes, this PR has made it to nixos-unstable now (see https://nixpk.gs/pr-tracker.html?pr=274542), so you should be able to update and have it work now
-> 
-> If it is still not working for seemingly unrelated reasons, please open a new issue and ping maintainers. Thanks!
+Approved.
 
-I asked because I stumbled upon this one yesterday, hence gave it a try as well, however it seemed like the issue remained. I suppose the nixpkgs did not receive their update yet. As for now though, it does work. Thank you.
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>

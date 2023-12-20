@@ -1,19 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "colons" <colons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libkiwix: 12.1.1 -> 13.0.0
-Date: Wed, 20 Dec 2023 09:35:02 +0000
-Message-ID: <274680.r1790511661@nixpkgs.nixlore.dev>
-In-Reply-To: <274680@nixpkgs.nixlore.dev>
-References: <274680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitwig-studio: 5.0.11 -> 5.1.2
+Date: Wed, 20 Dec 2023 10:14:19 +0000
+Message-ID: <275012.c1864207362@nixpkgs.nixlore.dev>
+In-Reply-To: <275012@nixpkgs.nixlore.dev>
+References: <275012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274680#pullrequestreview-1790511661
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275012#issuecomment-1864207362
+X-GitHub-Login: colons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+okay, yeah, that works. thank you
 
-see <https://github.com/NixOS/nixpkgs/pull/269953#issuecomment-1827022776>
-
-kiwix-tools 3.6.0 builds successfully with libkiwix 13.0.0, however there is no released version of kiwix-desktop which builds with 13.0.0. so this PR is blocked on a new kiwix-desktop release (or patch).
+im curious, though; if it's possible to hold back releases like that, why make different packages for different 'major' versions at all? it seems like the difference between a major release and a point release is in marketing; certainly, they're treated the same for licensing purposes

@@ -1,50 +1,91 @@
-From: "relief-melone" <relief-melone@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: epson-escpr2
-Date: Wed, 20 Dec 2023 20:46:49 +0000
-Message-ID: <275717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunodo-cli: init at 0.10.3
+Date: Wed, 20 Dec 2023 20:48:25 +0000
+Message-ID: <275674.c1865119355@nixpkgs.nixlore.dev>
+In-Reply-To: <275674@nixpkgs.nixlore.dev>
+References: <275674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275717
-X-GitHub-Login: relief-melone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275674#issuecomment-1865119355
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Result of `nixpkgs-review pr 275674` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Steps to reproduce the behavior:
-use the current package epson-espr2 package and try to build
+  2 packages marked as broken and skipped:
 
-### Build log
-The part from the log that seems to be interesting is this part
+- emanote
+- emanote.data
 
-```
-Running phase: configurePhase
-fixing libtool script ./ltmain.sh
-./configure
-patching script interpreter paths in ./configure
-./configure: interpreter directive changed from "#! /bin/sh" to "/nix/store/2ishn1q3c9qk9p5ax4j2y4rk0yqh09gj-busybox-1.36.1/bin/sh"
-stat: unrecognized option '--printf'
-BusyBox v1.36.1 () multi-call binary.
-```
+  10 packages failed to build:
 
-### Additional context
-It looks like the issue might be related to a change from 3 days ago. The last time the channel was working for me was on 11th of September. Also the change indicates a switch from busybox to rpm and cpio. Would still consider myself a novice in nix but from the logs I think a correlation might be plausible
+- discourse
+- discourseAllPlugins
+- geph.gui
+- joplin
+- lv_img_conv
+- openvscode-server
+- pot
+- sharedown
+- teck-programmer
+- vscode-extensions.rust-lang.rust-analyzer
 
-### Notify maintainers
-@Shawn8901 I hope it's ok to mention you here. Don't know if you are the maintainer but sice the most recent change was from you, you might have a little more insight in the topic.
+  53 packages built:
 
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.5, NixOS, 24.05 (Uakari), 24.05pre557885.666fc80e7b2a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- akkoma-frontends.akkoma-fe
+- balena-cli
+- bat-extras.prettybat
+- commitlint
+- concurrently
+- create-cycle-app
+- documenso
+- elmPackages.elm-doc-preview
+- elmPackages.elm-pages
+- elmPackages.elm-spa
+- emacsPackages.lsp-bridge
+- emojione
+- fast-cli
+- graphite-cli
+- homepage-dashboard
+- image_optim
+- lemmy-ui
+- lessc
+- lighthouse
+- matrix-appservice-irc
+- mx-puppet-discord
+- nodehun
+- pgrok
+- pgrok.server
+- pm2
+- postcss-cli
+- pscid
+- pulp
+- pyright
+- styx
+- styx.lib
+- styx.themes
+- sunodo-cli
+- theLoungePlugins.plugins.closepms
+- theLoungePlugins.plugins.giphy
+- theLoungePlugins.themes.flat-blue
+- theLoungePlugins.themes.flat-dark
+- uppy-companion
+- vesktop
+- vimPlugins.coc-clangd
+- vimPlugins.coc-go
+- vimPlugins.coc-markdownlint
+- vimPlugins.coc-metals
+- vimPlugins.coc-pyright
+- vimPlugins.coc-sh
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-tslint
+- vimPlugins.coc-tsserver
+- vimPlugins.coc-vetur
+- vscode-extensions.ms-python.vscode-pylance
+- wasm-text-gen
+- wrangler
+- youtube-music
 
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/275717
+It breaks too many packages, I will try to manually edit `node-packages.nix` leaving only additions and not removals/edits.

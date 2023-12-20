@@ -1,31 +1,30 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] obs-studio: add fpletz to maintainers
-Date: Wed, 20 Dec 2023 01:50:57 +0000
-Message-ID: <275544.patch.8e72586fca24@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] obs-studio-plugins.obs-hyperion: remove broken flag
+Date: Wed, 20 Dec 2023 01:50:58 +0000
+Message-ID: <275544.patch.94d0f298bfa7@nixpkgs.nixlore.dev>
 In-Reply-To: <275544@nixpkgs.nixlore.dev>
 References: <275544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275544/commits/8e72586fca24a6bb9ef03015851ff310f8001dcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275544/commits/94d0f298bfa796f4aa6c21538e0f731655bee870
 X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This package was recently bumped and seems to work.
 ---
- pkgs/applications/video/obs-studio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../video/obs-studio/plugins/obs-hyperion/default.nix            | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-index d64efcd37999..d64f52d90d4d 100644
---- a/pkgs/applications/video/obs-studio/default.nix
-+++ b/pkgs/applications/video/obs-studio/default.nix
-@@ -176,7 +176,7 @@ stdenv.mkDerivation (finalAttrs: {
-       video content, efficiently
-     '';
-     homepage = "https://obsproject.com";
--    maintainers = with maintainers; [ jb55 MP2E materus ];
-+    maintainers = with maintainers; [ jb55 MP2E materus fpletz ];
-     license = licenses.gpl2Plus;
-     platforms = [ "x86_64-linux" "i686-linux" "aarch64-linux" ];
-     mainProgram = "obs";
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-hyperion/default.nix b/pkgs/applications/video/obs-studio/plugins/obs-hyperion/default.nix
+index c92bdd9346c8..85606e05f0c1 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-hyperion/default.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-hyperion/default.nix
+@@ -33,6 +33,5 @@ stdenv.mkDerivation rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ algram ];
+     platforms = [ "x86_64-linux" ];
+-    broken = true; # Not compatible with qt6 yet but required by OBS28
+   };
+ }

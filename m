@@ -1,27 +1,19 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chiaki4deck: 1.4.1 -> 1.5.1
-Date: Wed, 20 Dec 2023 21:38:21 +0000
-Message-ID: <274766.rc1433207119@nixpkgs.nixlore.dev>
-In-Reply-To: <274766.rc1433178223@nixpkgs.nixlore.dev>
-References: <274766@nixpkgs.nixlore.dev> <274766.rc1433178223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbig2dec cross fix
+Date: Wed, 20 Dec 2023 22:04:03 +0000
+Message-ID: <275027.r1791732648@nixpkgs.nixlore.dev>
+In-Reply-To: <275027@nixpkgs.nixlore.dev>
+References: <275027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274766#discussion_r1433207119
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275027#pullrequestreview-1791732648
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/chiaki4deck/default.nix b/pkgs/games/chiaki4deck/default.nix
-> @@ -54,6 +55,16 @@ mkDerivation rec {
-> [...]
-> +    python3.pkgs.requests
-> +  ];
-> +
-> +  postInstall = ''
-> +    install -Dm755 $src/scripts/psn-account-id.py $out/bin/psn-account-id
-> +  '';
-> +
-> +  postFixup = "wrapPythonPrograms";
+Approved.
 
-Done, thanks.
+deployed to my aarch64 box; dependents like evince and gnome-frog are working fine
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

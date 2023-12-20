@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fanbox-dl: init at 0.17.0
-Date: Wed, 20 Dec 2023 12:02:31 +0000
-Message-ID: <275265.c1864358582@nixpkgs.nixlore.dev>
-In-Reply-To: <275265@nixpkgs.nixlore.dev>
-References: <275265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] contour: 0.3.12.262 -> 0.4.0.6245
+Date: Wed, 20 Dec 2023 12:02:32 +0000
+Message-ID: <275529.c1864358606@nixpkgs.nixlore.dev>
+In-Reply-To: <275529@nixpkgs.nixlore.dev>
+References: <275529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275265#issuecomment-1864358582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275529#issuecomment-1864358606
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

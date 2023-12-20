@@ -1,20 +1,27 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: epson-escpr2
-Date: Wed, 20 Dec 2023 23:02:11 +0000
-Message-ID: <275717.c1865254530@nixpkgs.nixlore.dev>
-In-Reply-To: <275717@nixpkgs.nixlore.dev>
-References: <275717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vikunja-frontend: refactor into a FOD
+Date: Wed, 20 Dec 2023 23:12:46 +0000
+Message-ID: <275736.rc1433268367@nixpkgs.nixlore.dev>
+In-Reply-To: <275736.rc1433261697@nixpkgs.nixlore.dev>
+References: <275736@nixpkgs.nixlore.dev> <275736.rc1433261697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275717#issuecomment-1865254530
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275736#discussion_r1433268367
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a community tool that help in tracking the channel settlements. 
-For the PR on unstable this is the url https://nixpk.gs/pr-tracker.html?pr=275009 (be aware that it needs a quite long loading time). 
-Depending on how your system is set up (e.G flakes vs channels) you can pull just the package in. 
-I just googled shortly for a blog post that is covering that topic (https://astrid.tech/2022/11/03/0/overlay-nixpkgs-pr/)
-On channels setup you may either add a channel or just fetch that and build the driver out of that.
-Possibly this wiki page could be helpful in archiving it https://wiki.nixos.org/wiki/FAQ/Pinning_Nixpkgs
+> diff --git a/pkgs/servers/web-apps/vikunja/frontend.nix b/pkgs/servers/web-apps/vikunja/frontend.nix
+> @@ -1,26 +1,13 @@
+> [...]
+> -
+> -  installPhase = ''
+> -    runHook preInstall
+> -
+> -    mkdir -p $out/
+> -    cp -r * $out/
+> +  url = "https://dl.vikunja.io/frontend/${pname}-${version}.zip";
+> +  hash = "sha256-mMfK+58nN014ta09/mTbz/6BgQIBj6DqJSPaRtGZ3A8=";
+
+the prior hash was using fetchurl, which stored the archive. This one hashes the unpacked results

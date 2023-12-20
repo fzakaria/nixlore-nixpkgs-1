@@ -1,15 +1,15 @@
-From: "cocreature" <cocreature@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrazer: 3.6.1 -> 3.7.0
-Date: Wed, 20 Dec 2023 14:48:42 +0000
-Message-ID: <271992.c1864602988@nixpkgs.nixlore.dev>
-In-Reply-To: <271992@nixpkgs.nixlore.dev>
-References: <271992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] In-kernel Rust on Linux (Optional) (2nd Attempt)
+Date: Wed, 20 Dec 2023 14:49:14 +0000
+Message-ID: <272029.c1864603837@nixpkgs.nixlore.dev>
+In-Reply-To: <272029@nixpkgs.nixlore.dev>
+References: <272029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271992#issuecomment-1864602988
-X-GitHub-Login: cocreature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272029#issuecomment-1864603837
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 apologies for pinging you, I saw that you did the last upgrade. What do I need to do to get this approved and merged?
+@alyssais I've rebased this PR and limited the changes to Linux 6.7 (`linux_testing`). The kernel builds, but otherwise, it's a bit hard to test, because `staging` seems b0rken. `perl5.38.2-XML-LibXML-2.0209` which is a dependency of the test driver doesn't build. :crying_cat_face:

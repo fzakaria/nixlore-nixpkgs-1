@@ -1,35 +1,30 @@
 From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] TLS Support for Bacula
-Date: Wed, 20 Dec 2023 02:16:17 +0000
-Message-ID: <272865.rc1432175528@nixpkgs.nixlore.dev>
+Date: Wed, 20 Dec 2023 02:20:56 +0000
+Message-ID: <272865.rc1432177695@nixpkgs.nixlore.dev>
 In-Reply-To: <272865.patch.e6eb5882fdda@nixpkgs.nixlore.dev>
 References: <272865@nixpkgs.nixlore.dev> <272865.patch.e6eb5882fdda@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272865#discussion_r1432175528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272865#discussion_r1432177695
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/backup/bacula.nix b/nixos/modules/services/backup/bacula.nix
-> @@ -9,6 +9,21 @@ with lib;
->  let
->    libDir = "/var/lib/bacula";
+> @@ -108,13 +128,95 @@ let
+> [...]
+> +          is valid for a server and in a client context. If this directive is
+> +          specified, the peer certificate will be verified against this list.
+> +          In the case this directive is configured on a server side, the allowed
+> +          CN list will not be checked if TLS Verify Peer is set to false.
+> +        '';
+> +      };
+> +      caCertificateFile = mkOption {
+> +        type = types.nullOr types.str;
 
+maybe
 ```suggestion
-  inherit (lib)
-    concatStringsSep
-    literalExpression
-    mdDoc
-    mkOption
-    optional
-    optionalString
-    types
-    # and any other used functions from lib
-    ;
+        type = types.nullOr types.path;
 ```
-
-+ remove the `with lib;`
-
-https://nix.dev/guides/best-practices#with-scopes

@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terrapin-scanner: init at 1.0.3
-Date: Wed, 20 Dec 2023 07:25:35 +0000
-Message-ID: <275526.c1863974143@nixpkgs.nixlore.dev>
-In-Reply-To: <275526@nixpkgs.nixlore.dev>
-References: <275526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-securitycenter: 1.24.1 -> 1.25.0
+Date: Wed, 20 Dec 2023 07:31:01 +0000
+Message-ID: <275515.r1790319698@nixpkgs.nixlore.dev>
+In-Reply-To: <275515@nixpkgs.nixlore.dev>
+References: <275515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275526#issuecomment-1863974143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275515#pullrequestreview-1790319698
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275526` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- terrapin-scanner
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

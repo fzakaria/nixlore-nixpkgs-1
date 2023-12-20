@@ -1,39 +1,40 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mastodon: remove tools from propagatedBuildInputs
-Date: Wed, 20 Dec 2023 15:06:18 +0000
-Message-ID: <275663.patch.ab65e2d6d315@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/mastodon: replace ffmpeg to ffmpeg-headless
+Date: Wed, 20 Dec 2023 15:06:19 +0000
+Message-ID: <275663.patch.8a0a8c7a04a9@nixpkgs.nixlore.dev>
 In-Reply-To: <275663@nixpkgs.nixlore.dev>
 References: <275663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275663/commits/ab65e2d6d31518e49e47eb05054bad768940e92c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275663/commits/8a0a8c7a04a93ae9f98510da4dd07ca1024abe78
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mastodon/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/mastodon.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
-index ac4083fd9be7..25b6fc41a07b 100644
---- a/pkgs/servers/mastodon/default.nix
-+++ b/pkgs/servers/mastodon/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, nodejs-slim, bundlerEnv, nixosTests
--, yarn, callPackage, imagemagick, ffmpeg, file, ruby, writeShellScript
-+, yarn, callPackage, ruby, writeShellScript
- , fetchYarnDeps, prefetch-yarn-deps
- , brotli
+diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+index 40219edcd447..538e728fcc72 100644
+--- a/nixos/modules/services/web-apps/mastodon.nix
++++ b/nixos/modules/services/web-apps/mastodon.nix
+@@ -136,7 +136,7 @@ let
+         # System Call Filtering
+         SystemCallFilter = [ ("~" + lib.concatStringsSep " " systemCallsList) "@chown" "pipe" "pipe2" ];
+       } // cfgService;
+-      path = with pkgs; [ file imagemagick ffmpeg ];
++      path = with pkgs; [ ffmpeg-headless file imagemagick ];
+     })
+   ) cfg.sidekiqProcesses;
  
-@@ -96,7 +96,8 @@ stdenv.mkDerivation rec {
-     '';
-   };
+@@ -773,7 +773,7 @@ in {
+         # System Call Filtering
+         SystemCallFilter = [ ("~" + lib.concatStringsSep " " systemCallsList) "@chown" "pipe" "pipe2" ];
+       } // cfgService;
+-      path = with pkgs; [ file imagemagick ffmpeg ];
++      path = with pkgs; [ ffmpeg-headless file imagemagick ];
+     };
  
--  propagatedBuildInputs = [ imagemagick ffmpeg file mastodonGems.wrappedRuby ];
-+  propagatedBuildInputs = [ mastodonGems.wrappedRuby ];
-+  nativeBuildInputs = [ brotli ];
-   buildInputs = [ mastodonGems nodejs-slim ];
- 
-   buildPhase = ''
+     systemd.services.mastodon-media-auto-remove = lib.mkIf cfg.mediaAutoRemove.enable {

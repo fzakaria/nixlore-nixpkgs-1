@@ -1,71 +1,24 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] net-news-wire: refactor into a FOD
-Date: Wed, 20 Dec 2023 23:29:27 +0000
-Message-ID: <275739.patch.0a2d35df01e0@nixpkgs.nixlore.dev>
-In-Reply-To: <275739@nixpkgs.nixlore.dev>
-References: <275739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "maintainer-list: drop gm6k"
+Date: Wed, 20 Dec 2023 23:29:55 +0000
+Message-ID: <275605.r1791846807@nixpkgs.nixlore.dev>
+In-Reply-To: <275605@nixpkgs.nixlore.dev>
+References: <275605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275739/commits/0a2d35df01e092b099ce561e4c2b78bece807751
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275605#pullrequestreview-1791846807
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoids unpacking a new copy to the nixpkgs cache every time stdenvNoCC is touched
----
- pkgs/by-name/ne/net-news-wire/package.nix | 29 +++++++++--------------
- 1 file changed, 11 insertions(+), 18 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ne/net-news-wire/package.nix b/pkgs/by-name/ne/net-news-wire/package.nix
-index 95873d5da0c6..ebe8d0d38637 100644
---- a/pkgs/by-name/ne/net-news-wire/package.nix
-+++ b/pkgs/by-name/ne/net-news-wire/package.nix
-@@ -1,29 +1,21 @@
- { lib
--, stdenvNoCC
--, fetchurl
--, unzip
-+, fetchzip
- }:
- 
--stdenvNoCC.mkDerivation rec {
-+fetchzip rec {
-   pname = "net-news-wire";
-   version = "6.1.4";
- 
--  src = fetchurl {
--    url = "https://github.com/Ranchero-Software/NetNewsWire/releases/download/mac-${version}/NetNewsWire${version}.zip";
--    hash = "sha256-dNdbniXGre8G2/Ac0GB3GHJ2k1dEiHmAlTX3dJOEC7s=";
--  };
--
--  sourceRoot = ".";
-+  url = "https://github.com/Ranchero-Software/NetNewsWire/releases/download/mac-${version}/NetNewsWire${version}.zip";
-+  hash = "sha256-GFSWlkC+IoKkfDifH4/TGuFeaJn+qH+xQCTwynFOntE=";
- 
--  nativeBuildInputs = [
--    unzip
--  ];
-+  stripRoot = false;
- 
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/Applications
--    cp -R NetNewsWire.app $out/Applications/
--    runHook postInstall
-+  postFetch = ''
-+    rm -rf $out/__MACOSX
-+    shopt -s extglob
-+    mkdir $out/Applications
-+    mv $out/!(Applications) $out/Applications
-   '';
- 
-   meta = with lib; {
-@@ -37,6 +29,7 @@ stdenvNoCC.mkDerivation rec {
-       "https://github.com/Ranchero-Software/NetNewsWire/releases/tag/mac-${version}";
-     license = licenses.mit;
-     platforms = platforms.darwin;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     maintainers = with maintainers; [ jakuzure ];
-   };
- }
+Leaving aside the needlessly confrontational language¹ in the PR description, as I argued in 
+https://github.com/NixOS/nixpkgs/pull/275396#issuecomment-1863511202, I think this PR should be merged while any proposed changes to whether GitHub accounts are required in `maintainer-list.nix` are debated, because we all know that debate could take months if not years.
+
+---
+
+¹ Seriously @zeuner, you're not doing yourself any favors by repeatedly calling out a trusted member of the community as ‘violat[ing] community guidelines’ when there are other, more generous interpretations at hand—can't you see how you're making this worse for yourself? Your feelings about how all this has gone down are understandably negative but exaggerating the actions others have taken that you don't like is not going to lead to reconciliation. If you have to blow off some steam, I strongly recommend doing it somewhere else.
+
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

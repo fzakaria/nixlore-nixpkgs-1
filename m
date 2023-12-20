@@ -1,420 +1,217 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] cuda-modules: wip refactor for cross-compilation
-Date: Wed, 20 Dec 2023 04:17:47 +0000
-Message-ID: <275560.patch.49953cc4885a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] cuda-modules: wip refactor for cross-compilation
+Date: Wed, 20 Dec 2023 04:17:48 +0000
+Message-ID: <275560.patch.91f763407f30@nixpkgs.nixlore.dev>
 In-Reply-To: <275560@nixpkgs.nixlore.dev>
 References: <275560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275560/commits/49953cc4885a993cbbaf7a19725e74adf26b385d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275560/commits/91f763407f3071baab8194b54a7f0accd3718d23
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cuda-modules/modules/cuda/fixup.nix       |   4 +-
- .../modules/generic/manifests/default.nix     |   2 +-
- pkgs/top-level/cuda-packages.nix              | 333 +++++++++---------
- 3 files changed, 160 insertions(+), 179 deletions(-)
+ pkgs/development/cuda-modules/flags.nix       | 60 +++++++------------
+ .../generic-builders/manifest.nix             | 50 ++++++++++------
+ .../generic-builders/multiplex.nix            |  2 +-
+ .../development/cuda-modules/nccl/default.nix |  3 +
+ 4 files changed, 57 insertions(+), 58 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/modules/cuda/fixup.nix b/pkgs/development/cuda-modules/modules/cuda/fixup.nix
-index 004433b89cfc..ad1383577f10 100644
---- a/pkgs/development/cuda-modules/modules/cuda/fixup.nix
-+++ b/pkgs/development/cuda-modules/modules/cuda/fixup.nix
-@@ -1,5 +1,5 @@
- # A function which when callPackage'd returns a function to be given to overrideAttrs.
--{ lib, manifests, ... }:
-+{ config, redistName, version, lib, ... }:
- prevAttrs:
- prevAttrs
- // {
-@@ -9,7 +9,7 @@ prevAttrs
-       url =
-         let
-           default = "${prevAttrs.pname}/LICENSE.txt";
--          nullableDesired = manifests.redistrib.${prevAttrs.pname}.license_path;
-+          nullableDesired = config.${redistName}.${version}.redistrib.${prevAttrs.pname}.license_path;
-         in
-         "https://developer.download.nvidia.com/compute/cuda/redist/"
-         + (if nullableDesired != null then nullableDesired else default);
-diff --git a/pkgs/development/cuda-modules/modules/generic/manifests/default.nix b/pkgs/development/cuda-modules/modules/generic/manifests/default.nix
-index 2d839badf0cb..417fdd4ce71a 100644
---- a/pkgs/development/cuda-modules/modules/generic/manifests/default.nix
-+++ b/pkgs/development/cuda-modules/modules/generic/manifests/default.nix
-@@ -95,7 +95,7 @@ in
-           configurations, they do not preserve functionArgs, and so callPackage will fail because it cannot supply
-           arguments by default.
-         '';
--        default = _: {};
-+        default = {}: {};
-         type = types.oneOf [types.path (types.functionTo types.attrs)];
-       };
-       indexedFixupFn = options.mkOption {
-diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-index f0f17dfc7f8e..b113785605e9 100644
---- a/pkgs/top-level/cuda-packages.nix
-+++ b/pkgs/top-level/cuda-packages.nix
-@@ -42,6 +42,9 @@ let
-   cuda-modules = modules.evalModules {
-     modules = [
-       {
-+        # Apply any user-specified overrides.
-+        imports = pkgs.config.extraCudaModules or [ ];
-+
-         inherit (pkgs.config) cudaSupport;
-         cudaCapabilities = pkgs.config.cudaCapabilities or [ ];
-         cudaForwardCompat = pkgs.config.cudaForwardCompat or true;
-@@ -91,53 +94,152 @@ let
-       # as the `final` argument is not used to compute the attribute names.
-       callPackageOnAttrs = attrsets.mapAttrs (_: value: final.callPackage value { });
+diff --git a/pkgs/development/cuda-modules/flags.nix b/pkgs/development/cuda-modules/flags.nix
+index 3e90c8ac2b86..2f45c76c6985 100644
+--- a/pkgs/development/cuda-modules/flags.nix
++++ b/pkgs/development/cuda-modules/flags.nix
+@@ -103,44 +103,28 @@ let
+       "-gencode=arch=compute_${dropDot computeCapability},code=${feat}_${dropDot computeCapability}"
+     );
  
--      # Helper function to get the general fixup function for a redistributable package.
--      getGeneralFixupFn =
--        {
--          redistName,
--          args ? { },
--        }:
--        final.callPackage config.${redistName}.generalFixupFn args;
+-  # Maps Nix system to NVIDIA redist arch.
+-  # NOTE: We swap out the default `linux-sbsa` redist (for server-grade ARM chips) with the
+-  # `linux-aarch64` redist (which is for Jetson devices) if we're building any Jetson devices.
+-  # Since both are based on aarch64, we can only have one or the other, otherwise there's an
+-  # ambiguity as to which should be used.
+-  # getRedistArch :: String -> String
+-  getRedistArch =
+-    nixSystem:
+-    if nixSystem == "aarch64-linux" then
+-      if jetsonTargets != [] then "linux-aarch64" else "linux-sbsa"
+-    else if nixSystem == "x86_64-linux" then
+-      "linux-x86_64"
+-    else if nixSystem == "ppc64le-linux" then
+-      "linux-ppc64le"
+-    else if nixSystem == "x86_64-windows" then
+-      "windows-x86_64"
+-    else
+-      builtins.throw "Unsupported Nix system: ${nixSystem}";
 -
--      # Helper function to get the indexed fixup function for a redistributable package.
--      getIndexedFixupFn =
--        { redistName }:
--        trivial.pipe config.${redistName}.indexedFixupFn [
--          # If it's a path, we need to import it before passing it along.
--          # The default value is an empty attrset so we don't need to import it.
--          (iff: if builtins.isPath iff then builtins.import iff else iff)
--          callPackageOnAttrs
--        ];
--
-       # Helper function which wraps the generic manifest builder.
-+      # Manifests have the shape { ${version} = { redistrib, feature }; }
-+      # This builder will create an attribute set containing packages from each pair of redistributable and feature
-+      # manifests for a given redistName.
-+      #
-+      # If `version` is non-null, only the package set for that version will be returned. No suffix will be appended.
-+      #
-+      # Otherwise, package sets for each version will be suffixed with the version and unioned with each other and the
-+      # package set from the newest version of the manifest, which will not be suffixed.
-+      # This means that packages from the newest manifest are available both with and without a suffix, while packages
-+      # from older manifests are only available with a suffix.
-       genericManifestBuilderFn =
-         {
--          pname,
-           redistName,
--          manifests,
--          generalFixupFn,
--          indexedFixupFn,
--          libPath ? null,
-+          useLibPath,
-+          # If version is specified, only build the redistributable package for that version.
-+          version ? null,
-         }:
--        trivial.pipe ../development/cuda-modules/generic-builders/manifest.nix [
--          # Build the package
--          (
--            path:
--            final.callPackage path {
--              inherit
--                pname
--                redistName
--                manifests
--                libPath
--                ;
--            }
--          )
--          # General package fixup
--          (drv: drv.overrideAttrs generalFixupFn)
--          # Package-specific fixup if it exists
--          (drv: drv.overrideAttrs (attrsets.attrByPath [ pname ] { } indexedFixupFn))
--        ];
-+        let
-+          # TODO(@connorbaker): Update the modules so it's named versionedManifests.
-+          # Retrieve all versions of the manifests available for our redistName.
-+          # versionedManifests :: { ${version} = { redistrib, feature }; }
-+          versionedManifests =
-+            let
-+              allVersionedManifests =
-+                attrsets.attrByPath
-+                  [
-+                    redistName
-+                    "manifests"
-+                  ]
-+                  { }
-+                  config;
-+            in
-+            if version != null then
-+              # If version is specified, only build the redistributable package for that version.
-+              # If we're specifying the version explicitly, it is assumed that it exists.
-+              # It will be bother the only and the nested manifest.
-+              { "${version}" = allVersionedManifests.${version}; }
-+            else
-+              allVersionedManifests;
+-  # Maps NVIDIA redist arch to Nix system.
+-  # It is imperative that we include the boolean condition based on jetsonTargets to ensure
+-  # we don't advertise availability of packages only available on server-grade ARM
+-  # as being available for the Jetson, since both `linux-sbsa` and `linux-aarch64` are
+-  # mapped to the Nix system `aarch64-linux`.
+-  getNixSystem =
+-    redistArch:
+-    if redistArch == "linux-sbsa" && jetsonTargets == [] then
+-      "aarch64-linux"
+-    else if redistArch == "linux-aarch64" && jetsonTargets != [] then
+-      "aarch64-linux"
+-    else if redistArch == "linux-x86_64" then
+-      "x86_64-linux"
+-    else if redistArch == "linux-ppc64le" then
+-      "ppc64le-linux"
+-    else if redistArch == "windows-x86_64" then
+-      "x86_64-windows"
+-    else
+-      builtins.throw "Unsupported NVIDIA redist arch: ${redistArch}";
++  # NOTE: This function *will* be called by unsupported systems because `cudaPackages` is part of
++  # `all-packages.nix`, which is evaluated on all systems. As such, we need to handle unsupported
++  # systems gracefully.
++  # getRedistArch :: String -> Optional String
++  getRedistArch = nixSystem: attrsets.attrByPath [ nixSystem ] null {
++    aarch64-linux = if jetsonTargets != [] then "linux-aarch64" else "linux-sbsa";
++    x86_64-linux = "linux-x86_64";
++    ppc64le-linux = "linux-ppc64le";
++    x86_64-windows = "windows-x86_64";
++  };
 +
-+          # Our cudaVersion tells us which version of CUDA we're building against.
-+          # The subdirectories in lib/ tell us which versions of CUDA are supported.
-+          # Typically the names will look like this:
-+          #
-+          # - 10.2
-+          # - 11
-+          # - 11.0
-+          # - 12
-+          #
-+          # Not every package uses this layout, but we can precompute it here.
-+          # libPath :: String
-+          libPath =
-+            if useLibPath then if cudaVersion == "10.2" then cudaVersion else cudaMajorVersion else null;
-+
-+          # Build a redistributable package given the version and corresponding manifest.
-+          buildPackageSetFromVersionedManifest =
-+            let
-+              # Retrieve our fixup functions which do not rely on the version of the manifest being processed.
-+              indexedFixupFn = trivial.pipe config.${redistName}.indexedFixupFn [
-+                # If it's a path, we need to import it before passing it along.
-+                # The default value is an empty attrset so we don't need to import it.
-+                (maybePath: if builtins.isPath maybePath then builtins.import maybePath else maybePath)
-+                # Use callPackage on the values in the attrset.
-+                callPackageOnAttrs
-+              ];
-+            in
-+            # version :: String
-+            version:
-+            let
-+              # Retrieve our indexedFixupFn, which does not rely on the version of the manifest being processed.
-+              generalFixupFn = final.callPackage config.${redistName}.generalFixupFn {
-+                inherit redistName version;
-+              };
-+            in
-+            # manifests :: { redistrib, feature }
-+            manifests:
-+
-+            # Map over the attribute names of the feature manifest, which contain only package names.
-+            attrsets.genAttrs (builtins.attrNames manifests.feature) (
-+              # pname :: String
-+              pname:
-+              trivial.pipe pname [
-+                # Build the package
-+                (
-+                  pname:
-+                  final.callPackage ../development/cuda-modules/generic-builders/manifest.nix {
-+                    inherit
-+                      pname
-+                      redistName
-+                      manifests
-+                      libPath
-+                      ;
-+                  }
-+                )
-+                # General package fixup
-+                (drv: drv.overrideAttrs generalFixupFn)
-+                # Package-specific fixup if it exists
-+                (drv: drv.overrideAttrs (attrsets.attrByPath [ pname ] { } indexedFixupFn))
-+              ]
-+            );
++  # NOTE: This function *will* be called by unsupported systems because `cudaPackages` is part of
++  # `all-packages.nix`, which is evaluated on all systems. As such, we need to handle unsupported
++  # systems gracefully.
++  # getNixSystem :: String -> Optional String
++  getNixSystem = redistArch: attrsets.attrByPath [ redistArch ] null {
++    linux-sbsa = "aarch64-linux";
++    linux-aarch64 = "aarch64-linux";
++    linux-x86_64 = "x86_64-linux";
++    linux-ppc64le = "ppc64le-linux";
++    windows-x86_64 = "x86_64-windows";
++  };
  
-+          # For each version in our manifests, build a package set.
-+          # Do not rename packages yet; that's handled later.
-+          versionedPackageSets = attrsets.mapAttrs buildPackageSetFromVersionedManifest versionedManifests;
-+
-+          # Fold over any remaining package sets and append a suffix to the package names.
-+          flattenedVersionedSuffixedPackageSets =
-+            attrsets.concatMapAttrs
-+              (
-+                # version :: String
-+                version:
-+                # packages :: { ${pname} = drv; }
-+                packages:
-+                attrsets.mapAttrs'
-+                  (pname: drv: {
-+                    name = mkVersionedPackageName pname version;
-+                    value = drv;
-+                  })
-+                  packages
-+              )
-+              versionedPackageSets;
-+        in
-+        trivial.throwIf (versionedPackageSets == { })
-+          ''
-+            No manifests found for ${redistName}.
-+            Please check that there are in fact manifest files present and that there are not filtered out by a version
-+            check or (within the module evaluation) by an incorrect manifest filename (which would case the regex to
-+            fail to match).
-+          ''
-+          (
-+            let
-+              # Since versionedPackageSets is non-empty, we can safely assume that newestToOldestVersion is non-empty.
-+              newestToOldestVersion = lists.sort (trivial.flip strings.versionOlder) (
-+                builtins.attrNames versionedManifests
-+              );
-+              newestVersion = builtins.head newestToOldestVersion;
-+              newestPackageSet = versionedPackageSets.${newestVersion};
-+            in
-+            if version != null then
-+              # If version is non-null, just return the newest package set.
-+              newestPackageSet
-+            else
-+              # Otherwise, return the flattened package set unioned with the default package set (the newest).
-+              newestPackageSet // flattenedVersionedSuffixedPackageSets
-+          );
-       # Helper function which wraps the generic multiplex builder.
-       genericMultiplexBuilderFn =
-         pname:
-@@ -189,144 +291,23 @@ let
-     # Setup hooks
-     // callPackageOnAttrs (builtins.import ../development/cuda-modules/setup-hooks)
-     # Redistributable packages
--    // (
--      let
--        redistName = "cuda";
--
--        # Retrieve the manifests for our cudaVersion.
--        # We unconditionally access manifests.feature so we need to make sure it exists (even if it is empty).
--        # manifests :: { redistrib, feature }
--        manifests =
--          attrsets.attrByPath
--            [
--              redistName
--              "manifests"
--              cudaVersion
--            ]
--            ({
--              redistrib = { };
--              feature = { };
--            })
--            config;
--
--        # Retrieve our fixup functions.
--        generalFixupFn = getGeneralFixupFn { 
--          inherit redistName;
--          args = {inherit manifests; };
--        };
--        indexedFixupFn = getIndexedFixupFn { inherit redistName; };
--
--        # Build a single redistributable package.
--        buildRedistPackage =
--          pname:
--          genericManifestBuilderFn {
--            inherit
--              manifests
--              pname
--              redistName
--              generalFixupFn
--              indexedFixupFn
--              ;
--          };
--
--        # Map our buildRedistPackage function over all the packages in manifests.feature.
--        # This is an empty attrset if manifests.feature is empty, which is what we want.
--        redistPackages = trivial.pipe manifests.feature [
--          # Get all the package names
--          builtins.attrNames
--          # Build the redist packages
--          (trivial.flip attrsets.genAttrs buildRedistPackage)
--        ];
--      in
--      redistPackages
--    )
-+    // genericManifestBuilderFn {
-+      redistName = "cuda";
-+      useLibPath = false;
-+      version = cudaVersion;
-+    }
-     # CuTensor
--    // (
--      let
--        # redistArch :: Optional String
--        redistArch = flags.getRedistArch hostPlatform.system;
--        redistName = "cutensor";
--        pname = "libcutensor";
--        
--        # Our cudaVersion tells us which version of CUDA we're building against.
--        # The subdirectories in lib/ tell us which versions of CUDA are supported.
--        # Typically the names will look like this:
--        #
--        # - 10.2
--        # - 11
--        # - 11.0
--        # - 12
--        # libPath :: String
--        libPath = if cudaVersion == "10.2" then cudaVersion else cudaMajorVersion;
--        
--        # Our build for cutensor is actually multiplexed -- we build a cutensor package for each version of CUDA that
--        # cutensor supports. Currently, we don't know ahead of time what the contents of the lib directory are for
--        # each package, so building these is best-effort.
--        # manifests :: { ${version} = { redistrib, feature }; }
--        manifests =
--          attrsets.filterAttrs
--            (
--              _version: manifests:
--              lists.all trivial.id [
--                # Platform must be supported
--                (redistArch != null)
--                (
--                  attrsets.attrByPath
--                    [
--                      pname
--                      redistArch
--                    ]
--                    null
--                    manifests.feature != null
--                )
--              ]
--            )
--            config.${redistName}.manifests;
--
--        # Retrieve our fixup functions.
--        generalFixupFn = getGeneralFixupFn { inherit redistName; };
--        indexedFixupFn = getIndexedFixupFn { inherit redistName; };
--
--        redistPackages =
--          attrsets.mapAttrs'
--            (version: manifests: {
--              name = mkVersionedPackageName pname version;
--              value = genericManifestBuilderFn {
--                inherit
--                  manifests
--                  pname
--                  redistName
--                  generalFixupFn
--                  indexedFixupFn
--                  libPath
--                  ;
--              };
--            })
--            manifests;
--      in
--      redistPackages
--      // attrsets.optionalAttrs (redistPackages != { }) {
--        ${pname} =
--          let
--            # Get the newest version in our pruned manifests.
--            nameOfNewest = trivial.pipe manifests [
--              # Get all the versions
--              builtins.attrNames
--              # Sort in descending order
--              (lists.sort (trivial.flip strings.versionOlder))
--              # Get the first element
--              builtins.head
--              # Get the name of the newest version
--              (mkVersionedPackageName pname)
--            ];
--          in
--          redistPackages.${nameOfNewest};
--      }
--    )
-+    # Our build for cutensor is actually multiplexed -- we build a cutensor package for each version of CUDA that
-+    # cutensor supports. Currently, we don't know ahead of time what the contents of the lib directory are for
-+    # each package, so building these is best-effort.
-+    // genericManifestBuilderFn {
-+      redistName = "cutensor";
-+      useLibPath = true;
-+    }
-     # CUDNN
--    // (genericMultiplexBuilderFn "cudnn")
-+    // genericMultiplexBuilderFn "cudnn"
-     # TensorRT
--    // (genericMultiplexBuilderFn "tensorrt");
-+    // genericMultiplexBuilderFn "tensorrt";
+   formatCapabilities =
+     {
+diff --git a/pkgs/development/cuda-modules/generic-builders/manifest.nix b/pkgs/development/cuda-modules/generic-builders/manifest.nix
+index 33fe02ec51c0..917751d5c2bd 100644
+--- a/pkgs/development/cuda-modules/generic-builders/manifest.nix
++++ b/pkgs/development/cuda-modules/generic-builders/manifest.nix
+@@ -45,6 +45,7 @@ let
+   # Get the redist architectures for which package provides distributables.
+   # These are used by meta.platforms.
+   supportedRedistArchs = builtins.attrNames featureRelease;
++  # redistArch :: Optional String
+   redistArch = flags.getRedistArch hostPlatform.system;
  in
- trivial.pipe config.versions [
-   (builtins.map (
+ backendStdenv.mkDerivation (
+@@ -65,7 +66,8 @@ backendStdenv.mkDerivation (
+     strictDeps = true;
+ 
+     # NOTE: Outputs are evaluated jointly with meta, so in the case that this is an unsupported platform,
+-    # we still need to provide a list of outputs.
++    # we still need to provide a list of outputs. The top-level binding is wrapped in `lists.optionals`
++    # to avoid evaluating attrByPath with a potentially null redistArch.
+     outputs =
+       let
+         # Checks whether the redistributable provides an output.
+@@ -90,7 +92,7 @@ backendStdenv.mkDerivation (
+           "python"
+         ];
+         # The out output is special -- it's the default output and we always include it.
+-        outputs = ["out"] ++ additionalOutputs;
++        outputs = ["out"] ++ lists.optionals (redistArch != null) additionalOutputs;
+       in
+       outputs;
+ 
+@@ -110,15 +112,27 @@ backendStdenv.mkDerivation (
+     # Useful for introspecting why something went wrong.
+     # Maps descriptions of why the derivation would be marked broken to
+     # booleans indicating whether that description is true.
+-    brokenConditions = {};
+-
+-    src = fetchurl {
+-      url = "https://developer.download.nvidia.com/compute/${redistName}/redist/${
+-        redistribRelease.${redistArch}.relative_path
+-      }";
+-      inherit (redistribRelease.${redistArch}) sha256;
++    brokenConditions = {
++      # Using an unrecognized redistArch
++      "Unrecognized NixOS platform ${hostPlatform.system}" = redistArch == null;
++      # Trying to build for a platform that doesn't have a redistributable
++      "Unsupported NixOS platform (or configuration) ${hostPlatform.system}" = finalAttrs.src == null;
+     };
+ 
++    src = trivial.pipe redistArch [
++      # If redistArch is null, return null. Otherwise, get the redistributable for that architecture, returning null
++      # if it doesn't exist.
++      (trivial.mapNullable (redistArch: redistribRelease.${redistArch} or null))
++      # If the release is non-null, fetch the source.
++      (trivial.mapNullable (
++        { relative_path, sha256, ... }:
++        fetchurl {
++          url = "https://developer.download.nvidia.com/compute/${redistName}/redist/${relative_path}";
++          inherit sha256;
++        }
++      ))
++    ];
++
+     # We do need some other phases, like configurePhase, so the multiple-output setup hook works.
+     dontBuild = true;
+ 
+@@ -246,16 +260,14 @@ backendStdenv.mkDerivation (
+     meta = {
+       description = "${redistribRelease.name}. By downloading and using the packages you accept the terms and conditions of the ${finalAttrs.meta.license.shortName}";
+       sourceProvenance = [sourceTypes.binaryNativeCode];
+-      platforms =
+-        lists.concatMap
+-          (
+-            redistArch:
+-            let
+-              nixSystem = builtins.tryEval (flags.getNixSystem redistArch);
+-            in
+-            if nixSystem.success then [nixSystem.value] else []
+-          )
+-          supportedRedistArchs;
++      platforms = trivial.pipe supportedRedistArchs [
++        # Map each redist arch to the equivalent nix system or null if there is no equivalent.
++        (trivial.flip attrsets.genAttrs flags.getNixSystem)
++        # Filter out entries which do not have a corresponding nix system
++        (attrsets.filterAttrs (_: value: value != null))
++        # Get the remaining nix systems
++        attrsets.attrValues
++      ];
+       broken = lists.any trivial.id (attrsets.attrValues finalAttrs.brokenConditions);
+       license = licenses.unfree;
+       maintainers = teams.cuda.members;
+diff --git a/pkgs/development/cuda-modules/generic-builders/multiplex.nix b/pkgs/development/cuda-modules/generic-builders/multiplex.nix
+index d931a3cfaa3a..dbd2898f8f7d 100644
+--- a/pkgs/development/cuda-modules/generic-builders/multiplex.nix
++++ b/pkgs/development/cuda-modules/generic-builders/multiplex.nix
+@@ -15,7 +15,6 @@ let
+   inherit (lib)
+     attrsets
+     lists
+-    modules
+     strings
+     ;
+   cfg = config.${pname};
+@@ -37,6 +36,7 @@ let
+     && strings.versionAtLeast package.maxCudaVersion cudaVersion;
+ 
+   # Get all of the packages for our given platform.
++  # redistArch :: Optional String
+   redistArch = flags.getRedistArch hostPlatform.system;
+ 
+   # All the supported packages we can build for our platform.
+diff --git a/pkgs/development/cuda-modules/nccl/default.nix b/pkgs/development/cuda-modules/nccl/default.nix
+index c56d59cb4206..6e385688d0f8 100644
+--- a/pkgs/development/cuda-modules/nccl/default.nix
++++ b/pkgs/development/cuda-modules/nccl/default.nix
+@@ -100,6 +100,9 @@ backendStdenv.mkDerivation (
+       homepage = "https://developer.nvidia.com/nccl";
+       license = licenses.bsd3;
+       platforms = platforms.linux;
++      # NCCL is not supported on Jetson, because it does not use NVLink or PCI-e for inter-GPU communication.
++      # https://forums.developer.nvidia.com/t/can-jetson-orin-support-nccl/232845/9
++      badPlatforms = lib.optionals cudaFlags.isJetsonBuild [ "aarch64-linux" ];
+       maintainers =
+         with maintainers;
+         [

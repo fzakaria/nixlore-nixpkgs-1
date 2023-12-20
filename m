@@ -1,51 +1,73 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/oauth2-proxy-nginx: lift auth_request to http block
-Date: Wed, 20 Dec 2023 01:30:37 +0000
-Message-ID: <275541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/oauth2-proxy-nginx: lift auth_request to http block
+Date: Wed, 20 Dec 2023 01:30:38 +0000
+Message-ID: <275541.patch.a911604762be@nixpkgs.nixlore.dev>
+In-Reply-To: <275541@nixpkgs.nixlore.dev>
+References: <275541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275541/commits/a911604762beaccb2efdc64f993fb8dad6635ecf
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Depends and includes #273234
-
-With this change now all location blocks are protected by oauth2-proxy and not only /
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+With this change now all location blocks are protected by oauth2-proxy
+and not only /
 ---
+ .../services/security/oauth2_proxy_nginx.nix  | 34 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275541
-base-commit: 4ebca4f72e149f48527f50e2d0c266206b84851e
+diff --git a/nixos/modules/services/security/oauth2_proxy_nginx.nix b/nixos/modules/services/security/oauth2_proxy_nginx.nix
+index 1178b70e4343..87ea61276837 100644
+--- a/nixos/modules/services/security/oauth2_proxy_nginx.nix
++++ b/nixos/modules/services/security/oauth2_proxy_nginx.nix
+@@ -28,7 +28,8 @@ in
+       type = types.listOf types.str;
+       default = [];
+       description = ''
+-        A list of nginx virtual hosts to put behind the oauth2 proxy
++        A list of nginx virtual hosts to put behind the oauth2 proxy.
++        You can exclude specific locations by setting `auth_request off;` in the locations extraConfig setting.
+       '';
+     };
+   };
+@@ -50,18 +51,27 @@ in
+   ] ++ optional (cfg.virtualHosts != []) {
+     recommendedProxySettings = true; # needed because duplicate headers
+   } ++ (map (vhost: {
+-    virtualHosts.${vhost}.locations = {
+-      "/oauth2/auth" = {
+-        proxyPass = cfg.proxy;
+-        extraConfig = ''
+-          proxy_set_header X-Scheme         $scheme;
+-          # nginx auth_request includes headers but not body
+-          proxy_set_header Content-Length   "";
+-          proxy_pass_request_body           off;
+-        '';
++    virtualHosts.${vhost} = {
++      locations = {
++        "/oauth2/auth" = {
++          proxyPass = cfg.proxy;
++          extraConfig = ''
++            auth_request off;
++            proxy_set_header X-Scheme         $scheme;
++            # nginx auth_request includes headers but not body
++            proxy_set_header Content-Length   "";
++            proxy_pass_request_body           off;
++          '';
++        };
++        "@redirectToAuth2ProxyLogin" = {
++          return = "307 https://${cfg.domain}/oauth2/start?rd=$scheme://$host$request_uri";
++          extraConfig = ''
++            auth_request off;
++          '';
++        };
+       };
+-      "@redirectToAuth2ProxyLogin".return = "307 https://${cfg.domain}/oauth2/start?rd=$scheme://$host$request_uri";
+-      "/".extraConfig = ''
++
++      extraConfig = ''
+         auth_request /oauth2/auth;
+         error_page 401 = @redirectToAuth2ProxyLogin;
+ 

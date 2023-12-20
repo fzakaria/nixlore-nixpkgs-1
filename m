@@ -1,53 +1,167 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [RFC 140 2a] `pkgs/by-name`: Enforce for new packages
-Date: Wed, 20 Dec 2023 01:15:03 +0000
-Message-ID: <275539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] tests.nixpkgs-check-by-name: Basic info for non-by-name attributes
+Date: Wed, 20 Dec 2023 01:15:04 +0000
+Message-ID: <275539.patch.69fc71a82c0e@nixpkgs.nixlore.dev>
+In-Reply-To: <275539@nixpkgs.nixlore.dev>
+References: <275539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275539/commits/69fc71a82c0e3acba5045666b48cdaf5adc8d4c3
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [!note]
-> An open call for the final review and merge was held on 2024-01-15, see https://github.com/NixOS/nixpkgs/pull/275539#issuecomment-1892513546
-
-## Context
-
-This is part of the effort to implement [RFC 140](https://github.com/NixOS/rfcs/pull/140), aka `pkgs/by-name`. While [previous PRs](https://github.com/NixOS/nixpkgs/pull/237439) already enabled users to define packages using `pkgs/by-name`, there's still thousands of packages still using `all-packages.nix`, and new ones added [every day](https://github.com/NixOS/nixpkgs/commits/master/pkgs/top-level/all-packages.nix).
-
-This PR is part of the [RFC 140 migration plan](https://github.com/NixOS/nixpkgs/issues/258650), building on top of https://github.com/NixOS/nixpkgs/pull/272395 and https://github.com/NixOS/nixpkgs/pull/274591.
-
-This work is sponsored by [Antithesis](https://antithesis.com/) and [Tweag](https://www.tweag.io/) :sparkles:
-
-## Changes
-
-This PR prevents _new_ packages using `pkgs.callPackage` from being defined not in `pkgs/by-name`. Instead the `pkgs/by-name` directory has to be used instead. This the A-side of [Part 2 of the RFC](https://github.com/NixOS/rfcs/blob/master/rfcs/0140-simple-package-paths.md#pr-2-automated-migration).
-
-This doesn't affect packages defined using alternate `callPackage`'s like `libsForQt5.callPackage` or `callPackages`, which `pkgs/by-name` cannot handle (yet?).
-
-> [!Note]
-> The effects of this PR will only be seen once the nixos-unstable channel updates, since its pre-built version of the tooling is used for CI.
-
-## Things done
-
-- [x] Tests updated
-  - [x] Test to ensure that new packages using `callPackage` but not using `pkgs/by-name` throw an error
-  - [x] Test to ensure that a package moved out of `pkgs/by-name` throws an error
-  - [x] Test to ensure that new packages using an alternate `callPackage` doesn't give an error.
-- [x] Tested on the entirety of Nixpkgs
-  - [x] Ensured okay performance (about 25 single-core seconds on my machine)
-- [x] Tidy code
-- [x] Clean history
-
+In a future commit this will be extended
 ---
+ pkgs/test/nixpkgs-check-by-name/src/eval.nix  | 27 +++++++++++++------
+ pkgs/test/nixpkgs-check-by-name/src/eval.rs   | 26 +++++++++++++-----
+ .../test/nixpkgs-check-by-name/src/ratchet.rs |  6 ++---
+ 3 files changed, 41 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275539
-base-commit: b313472dc75e3a946a18a677274db54a9fb7a309
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.nix b/pkgs/test/nixpkgs-check-by-name/src/eval.nix
+index 7707dc732b70..9c0248486c66 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/eval.nix
++++ b/pkgs/test/nixpkgs-check-by-name/src/eval.nix
+@@ -79,15 +79,26 @@ let
+         };
+       };
+ 
+-  attrInfos = map (name: [
++  byNameAttrs = map (name: [
+     name
+-    (
+-      if ! pkgs ? ${name} then
+-        { Missing = null; }
+-      else
+-        { Existing = attrInfo name pkgs.${name}; }
+-    )
++    {
++      ByName =
++        if ! pkgs ? ${name} then
++          { Missing = null; }
++        else
++          { Existing = attrInfo name pkgs.${name}; };
++    }
+   ]) attrs;
+ 
++  # Information on all attributes that exist but are not in pkgs/by-name.
++  # We need this to enforce pkgs/by-name for new packages
++  nonByNameAttrs = map (name:
++    [
++      name
++      {
++        NonByName = null;
++      }
++    ]
++  ) (builtins.attrNames (builtins.removeAttrs pkgs attrs));
+ in
+-attrInfos
++byNameAttrs ++ nonByNameAttrs
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+index 65f71ccafc6f..fdf74eba2cb5 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/eval.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+@@ -11,6 +11,14 @@ use std::process;
+ use tempfile::NamedTempFile;
+ 
+ /// Attribute set of this structure is returned by eval.nix
++#[derive(Deserialize)]
++enum Attribute {
++    /// An attribute that should be defined via pkgs/by-name
++    ByName(ByNameAttribute),
++    /// An attribute not defined via pkgs/by-name
++    NonByName,
++}
++
+ #[derive(Deserialize)]
+ enum ByNameAttribute {
+     /// The attribute doesn't exist at all
+@@ -120,7 +128,7 @@ pub fn check_values(
+         anyhow::bail!("Failed to run command {command:?}");
+     }
+     // Parse the resulting JSON value
+-    let attributes: Vec<(String, ByNameAttribute)> = serde_json::from_slice(&result.stdout)
++    let attributes: Vec<(String, Attribute)> = serde_json::from_slice(&result.stdout)
+         .with_context(|| {
+             format!(
+                 "Failed to deserialise {}",
+@@ -133,30 +141,34 @@ pub fn check_values(
+             let relative_package_file = structure::relative_file_for_package(&attribute_name);
+ 
+             use ratchet::RatchetState::*;
++            use Attribute::*;
+             use AttributeInfo::*;
+             use ByNameAttribute::*;
+             use CallPackageVariant::*;
+ 
+             let check_result = match attribute_value {
+-                Missing => NixpkgsProblem::UndefinedAttr {
++                NonByName => Success(ratchet::Package {
++                    empty_non_auto_called: Tight,
++                }),
++                ByName(Missing) => NixpkgsProblem::UndefinedAttr {
+                     relative_package_file: relative_package_file.clone(),
+                     package_name: attribute_name.clone(),
+                 }
+                 .into(),
+-                Existing(NonAttributeSet) => NixpkgsProblem::NonDerivation {
++                ByName(Existing(NonAttributeSet)) => NixpkgsProblem::NonDerivation {
+                     relative_package_file: relative_package_file.clone(),
+                     package_name: attribute_name.clone(),
+                 }
+                 .into(),
+-                Existing(NonCallPackage) => NixpkgsProblem::WrongCallPackage {
++                ByName(Existing(NonCallPackage)) => NixpkgsProblem::WrongCallPackage {
+                     relative_package_file: relative_package_file.clone(),
+                     package_name: attribute_name.clone(),
+                 }
+                 .into(),
+-                Existing(CallPackage(CallPackageInfo {
++                ByName(Existing(CallPackage(CallPackageInfo {
+                     is_derivation,
+                     call_package_variant,
+-                })) => {
++                }))) => {
+                     let check_result = if !is_derivation {
+                         NixpkgsProblem::NonDerivation {
+                             relative_package_file: relative_package_file.clone(),
+@@ -203,7 +215,7 @@ pub fn check_values(
+     ));
+ 
+     Ok(check_result.map(|elems| ratchet::Nixpkgs {
+-        package_names,
++        package_names: elems.iter().map(|(name, _)| name.to_owned()).collect(),
+         package_map: elems.into_iter().collect(),
+     }))
+ }
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs b/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs
+index 85feb0eee62f..46d71baae1b5 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs
+@@ -10,7 +10,7 @@ use std::collections::HashMap;
+ /// The ratchet value for the entirety of Nixpkgs.
+ #[derive(Default)]
+ pub struct Nixpkgs {
+-    /// Sorted list of attributes in package_map
++    /// Sorted list of packages in package_map
+     pub package_names: Vec<String>,
+     /// The ratchet values for all packages
+     pub package_map: HashMap<String, Package>,
+@@ -29,14 +29,14 @@ impl Nixpkgs {
+     }
+ }
+ 
+-/// The ratchet value for a single package in `pkgs/by-name`
++/// The ratchet value for a top-level package
+ pub struct Package {
+     /// The ratchet value for the check for non-auto-called empty arguments
+     pub empty_non_auto_called: RatchetState<EmptyNonAutoCalled>,
+ }
+ 
+ impl Package {
+-    /// Validates the ratchet checks for a single package defined in `pkgs/by-name`
++    /// Validates the ratchet checks for a top-level package
+     pub fn compare(name: &str, optional_from: Option<&Self>, to: &Self) -> Validation<()> {
+         RatchetState::<EmptyNonAutoCalled>::compare(
+             name,

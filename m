@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.gotenberg-client: 0.3.0 -> 0.4.1
-Date: Wed, 20 Dec 2023 10:28:41 +0000
-Message-ID: <275532.merged.1703068121@nixpkgs.nixlore.dev>
-In-Reply-To: <275532@nixpkgs.nixlore.dev>
-References: <275532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcpdump: fix static build
+Date: Wed, 20 Dec 2023 10:31:45 +0000
+Message-ID: <275321.merged.1703068305@nixpkgs.nixlore.dev>
+In-Reply-To: <275321@nixpkgs.nixlore.dev>
+References: <275321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275532
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275321
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c19d7b41cd739198271be54a1df4f78da7b9809.
+Merged into master as 21fee7de2354306ce6302ed63325bd460d50ced8.

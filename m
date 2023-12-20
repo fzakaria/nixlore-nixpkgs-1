@@ -1,15 +1,15 @@
-From: "PierreBeucher" <PierreBeucher@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sunshine nvenc error `Cannot load libcuda.so.1`, defaulting to software encoding
-Date: Wed, 20 Dec 2023 17:17:06 +0000
-Message-ID: <272221.c1864850665@nixpkgs.nixlore.dev>
-In-Reply-To: <272221@nixpkgs.nixlore.dev>
-References: <272221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtkclipblock: init at 0.2.2
+Date: Wed, 20 Dec 2023 17:19:03 +0000
+Message-ID: <272092.c1864853182@nixpkgs.nixlore.dev>
+In-Reply-To: <272092@nixpkgs.nixlore.dev>
+References: <272092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272221#issuecomment-1864850665
-X-GitHub-Login: PierreBeucher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272092#issuecomment-1864853182
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your replies ! I'll give it a try as soon as I have a few moments.
+Rebase and force push is the way to go. Keep the maintainer commit separate 👍

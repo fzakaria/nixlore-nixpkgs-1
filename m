@@ -1,140 +1,75 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] tests.nixpkgs-check-by-name: Sort the eval validation results
-Date: Wed, 20 Dec 2023 01:15:06 +0000
-Message-ID: <275539.patch.cbff02834f3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] tests.nixpkgs-check-by-name: Use real lib for tests
+Date: Wed, 20 Dec 2023 01:15:07 +0000
+Message-ID: <275539.patch.d659d5f8acb0@nixpkgs.nixlore.dev>
 In-Reply-To: <275539@nixpkgs.nixlore.dev>
 References: <275539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275539/commits/cbff02834f3c0a1daa3502566fcf19433f9ca214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275539/commits/d659d5f8acb06ada213dac7c7d87ac20cba15c22
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not that important, but nice.
-Also adds a nice test case show-casing the two current ratchet checks at
-once.
+This way we can also detect regressions caused by lib
 ---
- pkgs/test/nixpkgs-check-by-name/src/eval.nix  | 51 ++++++++++---------
- .../tests/sorted-order/all-packages.nix       |  6 +++
- .../tests/sorted-order/default.nix            |  1 +
- .../tests/sorted-order/expected               |  4 ++
- .../sorted-order/pkgs/by-name/a/a/package.nix |  1 +
- .../sorted-order/pkgs/by-name/c/c/package.nix |  1 +
- 6 files changed, 40 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/sorted-order/all-packages.nix
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/sorted-order/default.nix
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/sorted-order/expected
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/sorted-order/pkgs/by-name/a/a/package.nix
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/sorted-order/pkgs/by-name/c/c/package.nix
+ pkgs/test/nixpkgs-check-by-name/src/main.rs   |  6 ++++--
+ .../tests/mock-nixpkgs.nix                    | 20 +------------------
+ 2 files changed, 5 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.nix b/pkgs/test/nixpkgs-check-by-name/src/eval.nix
-index f13dbd167a00..87c54b6444ee 100644
---- a/pkgs/test/nixpkgs-check-by-name/src/eval.nix
-+++ b/pkgs/test/nixpkgs-check-by-name/src/eval.nix
-@@ -79,34 +79,37 @@ let
-         };
-       };
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/main.rs b/pkgs/test/nixpkgs-check-by-name/src/main.rs
+index d7627acb5fee..62ae159df35c 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/main.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/main.rs
+@@ -226,7 +226,9 @@ mod tests {
+     }
  
--  byNameAttrs = map (name: [
--    name
--    {
--      ByName =
--        if ! pkgs ? ${name} then
--          { Missing = null; }
--        else
--          { Existing = attrInfo name pkgs.${name}; };
--    }
--  ]) attrs;
-+  byNameAttrs = builtins.listToAttrs (map (name: {
-+    inherit name;
-+    value.ByName =
-+      if ! pkgs ? ${name} then
-+        { Missing = null; }
-+      else
-+        { Existing = attrInfo name pkgs.${name}; };
-+  }) attrs);
+     fn test_nixpkgs(name: &str, path: &Path, expected_errors: &str) -> anyhow::Result<()> {
+-        let extra_nix_path = Path::new("tests/mock-nixpkgs.nix");
++        let mock_nixpkgs_path = Path::new("tests/mock-nixpkgs.nix");
++        let real_lib_path = Path::new("../../../lib");
++        let extra_nix_path = [mock_nixpkgs_path, real_lib_path];
  
-   # Information on all attributes that exist but are not in pkgs/by-name.
-   # We need this to enforce pkgs/by-name for new packages
--  nonByNameAttrs = map (name:
-+  nonByNameAttrs = builtins.mapAttrs (name: value:
-     let
--      output = attrInfo name pkgs.${name};
-+      output = attrInfo name value;
-       result = builtins.tryEval (builtins.deepSeq output null);
-     in
--    [
--      name
--      {
--        NonByName =
--          if result.success then
--            { EvalSuccess = output; }
--          else
--            { EvalFailure = null; };
--      }
--    ]
--  ) (builtins.attrNames (builtins.removeAttrs pkgs attrs));
-+    {
-+      NonByName =
-+        if result.success then
-+          { EvalSuccess = output; }
-+        else
-+          { EvalFailure = null; };
-+    }
-+  ) (builtins.removeAttrs pkgs attrs);
-+
-+  # All attributes
-+  attributes = byNameAttrs // nonByNameAttrs;
- in
--byNameAttrs ++ nonByNameAttrs
-+# We output them in the form [ [ <name> <value> ] ]` such that the Rust side
-+# doesn't need to sort them again to get deterministic behavior (good for testing)
-+map (name: [
-+  name
-+  attributes.${name}
-+]) (builtins.attrNames attributes)
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/all-packages.nix
-new file mode 100644
-index 000000000000..688f52b9358f
---- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/all-packages.nix
-@@ -0,0 +1,6 @@
-+self: super: {
-+  a = self.callPackage ./pkgs/by-name/a/a/package.nix { };
-+  b = self.callPackage ({ someDrv }: someDrv) { };
-+  c = self.callPackage ./pkgs/by-name/c/c/package.nix { };
-+  d = self.callPackage ({ someDrv }: someDrv) { };
-+}
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/default.nix
-new file mode 100644
-index 000000000000..af25d1450122
---- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/default.nix
-@@ -0,0 +1 @@
-+import ../mock-nixpkgs.nix { root = ./.; }
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/expected b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/expected
-new file mode 100644
-index 000000000000..349e9ad47c41
---- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/expected
-@@ -0,0 +1,4 @@
-+pkgs.a: This attribute is manually defined (most likely in pkgs/top-level/all-packages.nix), which is only allowed if the definition is of the form `pkgs.callPackage pkgs/by-name/a/a/package.nix { ... }` with a non-empty second argument.
-+pkgs.b: This is a new top-level package of the form `callPackage ... { }`. Please define it in pkgs/by-name/b/b/package.nix instead. See `pkgs/by-name/README.md` for more details. Since the second `callPackage` argument is `{ }`, no manual `callPackage` (e.g. in `pkgs/top-level/all-packages.nix`) is needed anymore.
-+pkgs.c: This attribute is manually defined (most likely in pkgs/top-level/all-packages.nix), which is only allowed if the definition is of the form `pkgs.callPackage pkgs/by-name/c/c/package.nix { ... }` with a non-empty second argument.
-+pkgs.d: This is a new top-level package of the form `callPackage ... { }`. Please define it in pkgs/by-name/d/d/package.nix instead. See `pkgs/by-name/README.md` for more details. Since the second `callPackage` argument is `{ }`, no manual `callPackage` (e.g. in `pkgs/top-level/all-packages.nix`) is needed anymore.
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/pkgs/by-name/a/a/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/pkgs/by-name/a/a/package.nix
-new file mode 100644
-index 000000000000..a1b92efbbadb
---- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/pkgs/by-name/a/a/package.nix
-@@ -0,0 +1 @@
-+{ someDrv }: someDrv
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/pkgs/by-name/c/c/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/pkgs/by-name/c/c/package.nix
-new file mode 100644
-index 000000000000..a1b92efbbadb
---- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/pkgs/by-name/c/c/package.nix
-@@ -0,0 +1 @@
-+{ someDrv }: someDrv
+         let base_path = path.join("base");
+         let base_nixpkgs = if base_path.exists() {
+@@ -238,7 +240,7 @@ mod tests {
+         // We don't want coloring to mess up the tests
+         let writer = temp_env::with_var("NO_COLOR", Some("1"), || -> anyhow::Result<_> {
+             let mut writer = vec![];
+-            process(base_nixpkgs, &path, &[&extra_nix_path], &mut writer)
++            process(base_nixpkgs, &path, &extra_nix_path, &mut writer)
+                 .with_context(|| format!("Failed test case {name}"))?;
+             Ok(writer)
+         })?;
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/mock-nixpkgs.nix b/pkgs/test/nixpkgs-check-by-name/tests/mock-nixpkgs.nix
+index cb8066062cc6..2f4657bafe52 100644
+--- a/pkgs/test/nixpkgs-check-by-name/tests/mock-nixpkgs.nix
++++ b/pkgs/test/nixpkgs-check-by-name/tests/mock-nixpkgs.nix
+@@ -25,25 +25,7 @@ It returns a Nixpkgs-like function that can be auto-called and evaluates to an a
+ let
+ 
+   # Simplified versions of lib functions
+-  lib = {
+-    fix = f: let x = f x; in x;
+-
+-    extends = overlay: f: final:
+-      let
+-        prev = f final;
+-      in
+-      prev // overlay final prev;
+-
+-    callPackageWith = autoArgs: fn: args:
+-      let
+-        f = if builtins.isFunction fn then fn else import fn;
+-        fargs = builtins.functionArgs f;
+-        allArgs = builtins.intersectAttrs fargs autoArgs // args;
+-      in
+-      f allArgs;
+-
+-    isDerivation = value: value.type or null == "derivation";
+-  };
++  lib = import ../../../../lib;
+ 
+   # The base fixed-point function to populate the resulting attribute set
+   pkgsFun = self: {

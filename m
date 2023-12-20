@@ -1,27 +1,15 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mympd: init
-Date: Wed, 20 Dec 2023 19:08:24 +0000
-Message-ID: <275281.rc1433086439@nixpkgs.nixlore.dev>
-In-Reply-To: <275281.rc1432714821@nixpkgs.nixlore.dev>
-References: <275281@nixpkgs.nixlore.dev> <275281.rc1432714821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claws-mail: ensure latest plugins are used
+Date: Wed, 20 Dec 2023 19:20:20 +0000
+Message-ID: <275520.c1865010868@nixpkgs.nixlore.dev>
+In-Reply-To: <275520@nixpkgs.nixlore.dev>
+References: <275520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275281#discussion_r1433086439
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275520#issuecomment-1865010868
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mympd.nix b/nixos/modules/services/audio/mympd.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +      description = "MyMPD Server";
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      preStart = with lib; ''
-> +        config_dir="/var/lib/mympd/config"
-> +        mkdir -p "$config_dir"
-> +
-> +        ${concatStringsSep "\n" (mapAttrsToList (name: value: ''
-
-I tried to do something, still not very readable IMHO.
+IMHO modifying the users' configuration is a quite ugly hack to fix this. I would prefer to patch claws-mail itself to be able to load modules relative to its install directory. What do you think?

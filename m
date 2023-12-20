@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] krane: 3.3.0 -> 3.4.0
-Date: Wed, 20 Dec 2023 20:08:45 +0000
-Message-ID: <274157.merged.1703102925@nixpkgs.nixlore.dev>
-In-Reply-To: <274157@nixpkgs.nixlore.dev>
-References: <274157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] wamr: 1.2.3 -> 1.3.0
+Date: Wed, 20 Dec 2023 22:30:37 +0000
+Message-ID: <274072.c1865229503@nixpkgs.nixlore.dev>
+In-Reply-To: <274072@nixpkgs.nixlore.dev>
+References: <274072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274157
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274072#issuecomment-1865229503
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06e69d679355db3f539188e383b3af35fcadc4e6.
+FYI, adding the label `backport release-23.11` to #273129 would've caused a bot to create this PR for you. This label can be added after merge

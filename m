@@ -1,18 +1,17 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC >= 9.6 TemplateHaskell doesn't work in pkgsStatic
-Date: Wed, 20 Dec 2023 11:13:51 +0000
-Message-ID: <275304.c1864294185@nixpkgs.nixlore.dev>
-In-Reply-To: <275304@nixpkgs.nixlore.dev>
-References: <275304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: fix darwin build
+Date: Wed, 20 Dec 2023 11:22:59 +0000
+Message-ID: <275377.r1790697841@nixpkgs.nixlore.dev>
+In-Reply-To: <275377@nixpkgs.nixlore.dev>
+References: <275377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275304#issuecomment-1864294185
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275377#pullrequestreview-1790697841
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann 
-> re-using the documentation built natively
+Approved.
 
-This :D
+Reviewed-by: ryanccn <ryanccn@users.noreply.github.com>

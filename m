@@ -1,47 +1,61 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "Federico Beffa" <beffa@fbengineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xyce: 7.7.0 -> 7.8.0
-Date: Thu, 21 Dec 2023 18:44:49 +0000
-Message-ID: <275873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xyce: 7.7.0 -> 7.8.0
+Date: Thu, 21 Dec 2023 18:44:50 +0000
+Message-ID: <275873.patch.a596167020d7@nixpkgs.nixlore.dev>
+In-Reply-To: <275873@nixpkgs.nixlore.dev>
+References: <275873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275873/commits/a596167020d731658d02ac71743fdb78ac8dbe91
 X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/electronics/xyce/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275873
-base-commit: 490828bce1b0cdfe328adc7f6280a519d7e68ed4
+diff --git a/pkgs/applications/science/electronics/xyce/default.nix b/pkgs/applications/science/electronics/xyce/default.nix
+index 30d8e0b8186d..93c155038a22 100644
+--- a/pkgs/applications/science/electronics/xyce/default.nix
++++ b/pkgs/applications/science/electronics/xyce/default.nix
+@@ -32,21 +32,21 @@
+ assert withMPI -> trilinos.withMPI;
+ 
+ let
+-  version = "7.7.0";
++  version = "7.8.0";
+ 
+   # useing fetchurl or fetchFromGitHub doesn't include the manuals
+   # due to .gitattributes files
+   xyce_src = fetchgit {
+     url = "https://github.com/Xyce/Xyce.git";
+     rev = "Release-${version}";
+-    sha256 = "sha256-F0kO86eliD1AfUUjeVllxJ231ZElXkfBfGJ3jhT0s9w=";
++    sha256 = "sha256-+aNy2bGuFQ517FZUvU0YqN0gmChRpVuFEmFGTCx9AgY=";
+   };
+ 
+   regression_src = fetchFromGitHub {
+     owner = "Xyce";
+     repo = "Xyce_Regression";
+     rev = "Release-${version}";
+-    sha256 = "sha256-iDxm0Vcn3JuuREciCt3/b7q94E8GhXoIUD/BCx0mW6Q=";
++    sha256 = "sha256-Fxi/NpXXIw/bseWaLi2iQ4sg4S9Z+othGgSvQoxyJ9c=";
+   };
+ in
+ 
+@@ -82,11 +82,13 @@ stdenv.mkDerivation rec {
+     libtool_2
+   ] ++ lib.optionals enableDocs [
+     (texliveMedium.withPackages (ps: with ps; [
++        enumitem
+         koma-script
+         optional
+         framed
+         enumitem
+         multirow
++        newtx
+         preprint
+       ]))
+   ];

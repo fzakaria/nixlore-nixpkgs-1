@@ -1,30 +1,15 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] openvswitch*: enable RECHECK to rerun failed tests
-Date: Thu, 21 Dec 2023 16:08:55 +0000
-Message-ID: <275850.patch.0b871b9fc3df@nixpkgs.nixlore.dev>
-In-Reply-To: <275850@nixpkgs.nixlore.dev>
-References: <275850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zotero: change platforms to x86_64-linux only
+Date: Thu, 21 Dec 2023 16:08:59 +0000
+Message-ID: <275819.merged.1703174939@nixpkgs.nixlore.dev>
+In-Reply-To: <275819@nixpkgs.nixlore.dev>
+References: <275819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275850/commits/0b871b9fc3dfa844ed2b2f07a104d20b8845fdb8
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275819
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/openvswitch/generic.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/os-specific/linux/openvswitch/generic.nix b/pkgs/os-specific/linux/openvswitch/generic.nix
-index fc4386953f7d..ce800a7ba992 100644
---- a/pkgs/os-specific/linux/openvswitch/generic.nix
-+++ b/pkgs/os-specific/linux/openvswitch/generic.nix
-@@ -97,6 +97,7 @@ in stdenv.mkDerivation rec {
-   doCheck = true;
-   preCheck = ''
-     export TESTSUITEFLAGS="-j$NIX_BUILD_CORES"
-+    export RECHECK=yes
- 
-     patchShebangs tests/
-   '';
+Merged into master as d9a204ff0979d65ff40b5d7a8eaec13b9d66e2e9.

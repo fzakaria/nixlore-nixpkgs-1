@@ -1,26 +1,46 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] harfbuzz: add mingw32 support
-Date: Thu, 21 Dec 2023 00:58:38 +0000
-Message-ID: <273663.rc1433322347@nixpkgs.nixlore.dev>
-In-Reply-To: <273663.patch.67024cb668e2@nixpkgs.nixlore.dev>
-References: <273663@nixpkgs.nixlore.dev> <273663.patch.67024cb668e2@nixpkgs.nixlore.dev>
+Subject: Re: makemkv broken after upgrade to 23.11 - "Failed to execute external program 'ccextractor' from location '/usr/local/bin/ccextractor'"
+Date: Thu, 21 Dec 2023 01:01:53 +0000
+Message-ID: <273687.c1865333637@nixpkgs.nixlore.dev>
+In-Reply-To: <273687@nixpkgs.nixlore.dev>
+References: <273687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273663#discussion_r1433322347
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273687#issuecomment-1865333637
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-> @@ -19,18 +19,19 @@
->  , CoreText
->  , withCoreText ? false
->  , withIcu ? false # recommended by upstream as default, but most don't needed and it's big
-> -, withGraphite2 ? true # it is small and major distros do include it
-> +, withGraphite2 ? if stdenv.hostPlatform.isMinGW then false else true # it is small and major distros do include it
+Hi there, I'm trying to reproduce this but can't so far.
 
-```suggestion
-, withGraphite2 ? lib.meta.availableOn stdenv.hostPlatform graphite2 # it is small and major distros do include it
+ccextractor seems vendored with makemkv and is compiled as ``mmccextr``.
+
+I tested running on your nixos-version commit b4372c4924d9 with makemkv debug mode enabled with a random dvd with an empty `~/.MakeMKV`
+
+subtitle info before clicking write
 ```
-I think this would be a lot cleaner. We maybe need to adjust the meta.platforms of graphite though. Or am I assuming wrong that this is not a problem of graphite2 but in harbuzz itself?
+Track information
+Type: Subtitles
+Language: English
+Codec: Closed Captions → Text
+Output format: Text subtitles ( Lossy conversion )
+MKV Flags: Default
+```
+Debug log with successful save:
+```
+CCX001: Launching /nix/store/plfmh0c191zsv7sj2pwhmgy9pmyc2xxi-makemkv-1.17.5/bin/mmccextr
+001003:0020 DEBUG: Code 0 at z6jq?_t<B1y?.8j.EyG^=::29393631
+001003:0020 DEBUG: Code 0 at z6jq?_t<B1y?.8j.EyG^=::29393631
+CCX001: CCExtractor 0.88, Carlos Fernandez Sanz, Volker Quetschke.
+CCX001: Teletext portions taken from Petr Kutalek's telxcc
+CCX001: This is a reduced-functionality version optimised for DVD closed captions transcoding.
+CCX001: --------------------------------------------------------------------------
+CCX001: -----------------------------------------------------------------
+CCX001: Reading from standard input
+CCX001: Analyzing data in CCExtractor's binary format
+CCX001: Sending captions to stdout.
+```
+Is `app_ccextractor` set in ``~/.MakeMKV/settings.conf``?
+
+Was this working for you in 23.05? Is this the only disc that won't work?

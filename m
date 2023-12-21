@@ -1,27 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qemu: add rutabaga-gfx-ffi support (aka wayland/vulkan forwarding)
-Date: Thu, 21 Dec 2023 16:03:50 +0000
-Message-ID: <275820.rc1434253653@nixpkgs.nixlore.dev>
-In-Reply-To: <275820.patch.00caf7cc3104@nixpkgs.nixlore.dev>
-References: <275820@nixpkgs.nixlore.dev> <275820.patch.00caf7cc3104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.parametrize-from-file: 0.18.0 -> 0.19.0
+Date: Thu, 21 Dec 2023 16:03:51 +0000
+Message-ID: <275844.r1793261971@nixpkgs.nixlore.dev>
+In-Reply-To: <275844@nixpkgs.nixlore.dev>
+References: <275844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275820#discussion_r1434253653
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275844#pullrequestreview-1793261971
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rutabaga-gfx-ffi/package.nix b/pkgs/by-name/ru/rutabaga-gfx-ffi/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  patches = [
-> +    ./0001-rutabaga_gfx-don-t-clone-wayland-memfd-file-descript.patch
-> +    ./0002-rutabaga_gfx-super-ugly-workaround-to-get-private-ke.patch
-> +    ./0003-rutabaga_gfx-fix-stale-cross-domain-keymap-resources.patch
-> +  ];
-> +
-> +  buildPhase = ''
-> +    cd rutabaga_gfx/ffi
+Approved.
 
-sourceRoot?
+Diff: https://github.com/kalekundert/parametrize_from_file/compare/v0.18.0...v0.19.0
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

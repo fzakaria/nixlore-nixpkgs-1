@@ -1,33 +1,33 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] php81: 8.1.26 -> 8.1.27
-Date: Thu, 21 Dec 2023 20:09:03 +0000
-Message-ID: <275887.patch.e028a52d6f26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] php82: 8.2.13 -> 8.2.14
+Date: Thu, 21 Dec 2023 20:09:04 +0000
+Message-ID: <275887.patch.9d236a8acee7@nixpkgs.nixlore.dev>
 In-Reply-To: <275887@nixpkgs.nixlore.dev>
 References: <275887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275887/commits/e028a52d6f26cc2b9aad598fd941717b1b2b125c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275887/commits/9d236a8acee7227c25574b7bc8ee6c7f4cf50347
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/php/8.1.nix | 5 ++---
+ pkgs/development/interpreters/php/8.2.nix | 5 ++---
  1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
-index 5f5be6b3d1d8..3082f8b85b62 100644
---- a/pkgs/development/interpreters/php/8.1.nix
-+++ b/pkgs/development/interpreters/php/8.1.nix
+diff --git a/pkgs/development/interpreters/php/8.2.nix b/pkgs/development/interpreters/php/8.2.nix
+index 20aa6aaa0bc0..b934647d9b8c 100644
+--- a/pkgs/development/interpreters/php/8.2.nix
++++ b/pkgs/development/interpreters/php/8.2.nix
 @@ -2,10 +2,9 @@
  
  let
    base = callPackage ./generic.nix (_args // {
--    version = "8.1.26";
--    hash = "sha256-g73iSchKoaBDqMjQ7qCTRcLK5puXhM3wIin8kW+7nqA=";
-+    version = "8.1.27";
-+    hash = "sha256-oV/XPqRPLfMLB9JHhuB9GUiw6j7tC4uEVzXVANwov/E=";
+-    version = "8.2.13";
+-    hash = "sha256-ZlKfQ7ITEx5rJTxWAr7wXwSUWNISknMPzNY7SKBtZ7o=";
++    version = "8.2.14";
++    hash = "sha256-+HHhMTM9YK5sU3sa3dvCrqVMQ2xWKvmG+4MJwGAEC54=";
    });
 -
  in

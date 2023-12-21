@@ -1,17 +1,19 @@
-From: "code-asher" <code-asher@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] code-server: restore and bump (4.16.1 -> 4.19.1)
-Date: Thu, 21 Dec 2023 19:56:52 +0000
-Message-ID: <275429.c1866853270@nixpkgs.nixlore.dev>
-In-Reply-To: <275429@nixpkgs.nixlore.dev>
-References: <275429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: call correct binaries in tests
+Date: Thu, 21 Dec 2023 20:00:24 +0000
+Message-ID: <275389.r1793586412@nixpkgs.nixlore.dev>
+In-Reply-To: <275389@nixpkgs.nixlore.dev>
+References: <275389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275429#issuecomment-1866853270
-X-GitHub-Login: code-asher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275389#pullrequestreview-1793586412
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @code-asher We had to remove code-server in https://github.com/NixOS/nixpkgs/pull/264358 because we didn't get any feedback from you at the time in https://github.com/NixOS/nixpkgs/issues/259181. Are you still OK into maintaining it?
+Approved.
 
-Yeah I am OK with this, sorry about not getting it updated earlier.  Thank you for taking care of it!
+You're right, this is more explicit and as such probably safer. Thanks!
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>

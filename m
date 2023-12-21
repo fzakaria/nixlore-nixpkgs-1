@@ -1,15 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Linux kernels 2023-12-20
-Date: Thu, 21 Dec 2023 01:46:05 +0000
-Message-ID: <275670.c1865360927@nixpkgs.nixlore.dev>
-In-Reply-To: <275670@nixpkgs.nixlore.dev>
-References: <275670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harmonia: 0.7.3 -> 0.7.4
+Date: Thu, 21 Dec 2023 01:50:19 +0000
+Message-ID: <275589.r1791992411@nixpkgs.nixlore.dev>
+In-Reply-To: <275589@nixpkgs.nixlore.dev>
+References: <275589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275670#issuecomment-1865360927
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275589#pullrequestreview-1791992411
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, anthraxx hardened kernel has just released. Pushing those updates here too and building 6.6.8
+Approved.
+
+tested on my server and works like before
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

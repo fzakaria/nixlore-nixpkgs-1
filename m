@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add more details on testers.testVersion
-Date: Thu, 21 Dec 2023 16:18:53 +0000
-Message-ID: <275585.c1866593716@nixpkgs.nixlore.dev>
-In-Reply-To: <275585@nixpkgs.nixlore.dev>
-References: <275585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.1.40 -> 3.1.41
+Date: Thu, 21 Dec 2023 16:19:56 +0000
+Message-ID: <275795.r1793288696@nixpkgs.nixlore.dev>
+In-Reply-To: <275795@nixpkgs.nixlore.dev>
+References: <275795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275585#issuecomment-1866593716
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275795#pullrequestreview-1793288696
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/2023-12-21-documentation-team-meeting-notes-101/37176/1
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

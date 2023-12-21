@@ -1,17 +1,15 @@
-From: "someplaceguy" <someplaceguy@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fstar: fstarlib / fstar.lib not being installed anymore
-Date: Thu, 21 Dec 2023 20:13:12 +0000
-Message-ID: <275866.c1866876258@nixpkgs.nixlore.dev>
-In-Reply-To: <275866@nixpkgs.nixlore.dev>
-References: <275866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] neondb: init at 4459
+Date: Thu, 21 Dec 2023 20:16:07 +0000
+Message-ID: <275877.c1866879121@nixpkgs.nixlore.dev>
+In-Reply-To: <275877@nixpkgs.nixlore.dev>
+References: <275877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275866#issuecomment-1866876258
-X-GitHub-Login: someplaceguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275877#issuecomment-1866879121
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It turns out that the library is actually being installed, but not in its standard location.
-
-Please see #275889 for a potential fix.
+I think this makes sense to also add neondb-specific postgresql fork here, as neondb by itself is unusable without it, but I may split those changes to different PRs.

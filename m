@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guile-chickadee: init at 0.10.0
-Date: Thu, 21 Dec 2023 13:25:10 +0000
-Message-ID: <275493.c1866236358@nixpkgs.nixlore.dev>
-In-Reply-To: <275493@nixpkgs.nixlore.dev>
-References: <275493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.google-cloud-iam-logging: 1.2.2 -> 1.3.0
+Date: Thu, 21 Dec 2023 13:28:17 +0000
+Message-ID: <275486.merged.1703165297@nixpkgs.nixlore.dev>
+In-Reply-To: <275486@nixpkgs.nixlore.dev>
+References: <275486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275493#issuecomment-1866236358
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275486
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also using wayland, sway with nixos-unstable on a thinkpad-t480 to be precise. But no idea why it's crashing for me. I also experience a similar crash in another pr were the author is also running sway but doesn't have the error.
+Merged into master as 7abdf6d3b1d581ccfc3eaf127fa0bb04be7d3d01.

@@ -1,40 +1,15 @@
-From: "chitochi" <chitochi@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guile-chickadee: init at 0.10.0
-Date: Thu, 21 Dec 2023 03:13:12 +0000
-Message-ID: <275493.c1865416328@nixpkgs.nixlore.dev>
-In-Reply-To: <275493@nixpkgs.nixlore.dev>
-References: <275493@nixpkgs.nixlore.dev>
+Subject: Re: Steam crashes when opened
+Date: Thu, 21 Dec 2023 04:22:35 +0000
+Message-ID: <275384.c1865455935@nixpkgs.nixlore.dev>
+In-Reply-To: <275384@nixpkgs.nixlore.dev>
+References: <275384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275493#issuecomment-1865416328
-X-GitHub-Login: chitochi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275384#issuecomment-1865455935
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am indeed using wayland. :o
-
-Here is the code that throw an error:
-```scheme
-;; Try to link against multiple library possibilities, such as the
-;; absolute file name discovered by ./configure or by searching the
-;; library load path as a fallback method.  Useful when distributing
-;; relocatable builds.
-(define (dynamic-link* names)
-  (let loop ((names* names))
-    (match names*
-      (()
-       (error "could not find library" names))
-      ((name . rest)
-       (or (false-if-exception (dynamic-link name))
-           (loop rest))))))
-```
-Could it be that the absolute file name discovered by `./configure` is only valid on my machine? I guess that it's not possible because it's a store path so it should be the same everywhere?
-
-For example, here is the `./configure` output concerning `libmpg123`:
-```
-checking for libmpg123... yes
-checking mpg123 library path... /nix/store/0n44jsihyh8fvff9bfw358xmb2dz0a4k-mpg123-1.32.3/lib
-```
-
-I am trying to reproduce the issue on my machine. :s
+Same -- not working on X11/AMD, does work on Wayland though. Works on X11 if I revert to my previous generation.

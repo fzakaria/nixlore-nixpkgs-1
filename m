@@ -1,29 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Test `pkgs/by-name` ratchet check and remove unneeded definition in `all-packages.nix`
-Date: Thu, 21 Dec 2023 23:30:53 +0000
-Message-ID: <275916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tailscale-nginx-auth: Remove unneeded definition in all-packages.nix
+Date: Thu, 21 Dec 2023 23:30:54 +0000
+Message-ID: <275916.patch.4ecc674e46bb@nixpkgs.nixlore.dev>
+In-Reply-To: <275916@nixpkgs.nixlore.dev>
+References: <275916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275916/commits/4ecc674e46bb7bf93eed4ca89fbb4ab2dd036c89
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR does two things:
-- It tests the new [ratchet check](https://github.com/NixOS/nixpkgs/tree/master/pkgs/test/nixpkgs-check-by-name#ratchet-checks) for `pkgs/by-name`, which disallows _new_ manual definitions of the form `callPackage ../by-name/... { }` (note the empty attribute set)
-  - This is done with an initial commit that adds such a definition. CI should fail
-- After confirming CI fails, and only for the new attribute, a commit is force pushed to remove the only existing attribute that uses such a definition. CI allows this, but future PR's won't be able to re-add it again.
-
 ---
+ pkgs/top-level/all-packages.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275916
-base-commit: 02b3c06b1ce6b2fb2af10d99e5c2e99a7cc6bf94
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ae21ad1aeafb..eb4cd409a83e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27431,8 +27431,6 @@ with pkgs;
+ 
+   tailscale = callPackage ../servers/tailscale { };
+ 
+-  tailscale-nginx-auth = callPackage ../by-name/ta/tailscale-nginx-auth/package.nix { };
+-
+   tailscale-systray = callPackage ../applications/misc/tailscale-systray { };
+ 
+   tailspin = callPackage ../tools/misc/tailspin { };

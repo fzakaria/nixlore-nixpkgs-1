@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/btrbk-section-order.nix: fix test
-Date: Thu, 21 Dec 2023 12:22:35 +0000
-Message-ID: <275718.c1866158644@nixpkgs.nixlore.dev>
-In-Reply-To: <275718@nixpkgs.nixlore.dev>
-References: <275718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnuradio.unwrapped: 3.10.7.0 -> 3.10.8.0
+Date: Thu, 21 Dec 2023 12:27:29 +0000
+Message-ID: <275645.c1866164433@nixpkgs.nixlore.dev>
+In-Reply-To: <275645@nixpkgs.nixlore.dev>
+References: <275645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275718#issuecomment-1866158644
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275645#issuecomment-1866164433
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test btrbk btrbk-doas btrbk-no-timer btrbk-section-order
+Thanks for the notice, refreshed patch, and removed the other patch which was merged upstream. Checked that `configurePhase` passes, but haven't checked full build yet. I may run `nixpkgs-review` in my office after ofborg is green.

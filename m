@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] modem-manager-gui: house keeping; switch to `finalAttrs` pattern
-Date: Thu, 21 Dec 2023 06:45:18 +0000
-Message-ID: <275748.r1792311992@nixpkgs.nixlore.dev>
-In-Reply-To: <275748@nixpkgs.nixlore.dev>
-References: <275748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnuradio.unwrapped: 3.10.7.0 -> 3.10.8.0
+Date: Thu, 21 Dec 2023 06:48:31 +0000
+Message-ID: <275645.c1865652025@nixpkgs.nixlore.dev>
+In-Reply-To: <275645@nixpkgs.nixlore.dev>
+References: <275645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275748#pullrequestreview-1792311992
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275645#issuecomment-1865652025
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+`modtool-newmod-permissions.patch` needs to be rebased.

@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] `pkgs/by-name`: Enable gradual migration checks and add `run-local.sh`
-Date: Thu, 21 Dec 2023 23:17:38 +0000
-Message-ID: <274591.merged.1703200658@nixpkgs.nixlore.dev>
-In-Reply-To: <274591@nixpkgs.nixlore.dev>
-References: <274591@nixpkgs.nixlore.dev>
+Date: Thu, 21 Dec 2023 23:18:38 +0000
+Message-ID: <274591.rc1434584570@nixpkgs.nixlore.dev>
+In-Reply-To: <274591.rc1434415794@nixpkgs.nixlore.dev>
+References: <274591@nixpkgs.nixlore.dev> <274591.rc1434415794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274591
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274591#discussion_r1434584570
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02b3c06b1ce6b2fb2af10d99e5c2e99a7cc6bf94.
+> diff --git a/pkgs/by-name/README.md b/pkgs/by-name/README.md
+> @@ -112,12 +112,11 @@ There's some limitations as to which packages can be defined using this structur
+> [...]
+> -The tool can be run locally using
+> +You can locally emulate the CI check using
+>  
+> -```bash
+> -nix-build -A tests.nixpkgs-check-by-name
+> -result/bin/nixpkgs-check-by-name .
+>  ```
+> +$ ./pkgs/test/nixpkgs-check-by-name/scripts/run-local.sh master
+
+Good to me

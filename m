@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "akgrant43" <akgrant43@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.mediapy: 1.1.9 -> 1.2.0
-Date: Thu, 21 Dec 2023 10:12:02 +0000
-Message-ID: <275703.r1792659458@nixpkgs.nixlore.dev>
-In-Reply-To: <275703@nixpkgs.nixlore.dev>
-References: <275703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glamoroustoolkit: 1.0.7 -> 1.0.9
+Date: Thu, 21 Dec 2023 10:14:33 +0000
+Message-ID: <275749.r1792663661@nixpkgs.nixlore.dev>
+In-Reply-To: <275749@nixpkgs.nixlore.dev>
+References: <275749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275703#pullrequestreview-1792659458
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275749#pullrequestreview-1792663661
+X-GitHub-Login: akgrant43
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: akgrant43 <akgrant43@users.noreply.github.com>

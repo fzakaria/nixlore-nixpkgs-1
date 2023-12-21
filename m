@@ -1,31 +1,64 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/21] python311Packages.jupyter-server-fileid: allow local networking on darwin
-Date: Thu, 21 Dec 2023 10:42:30 +0000
-Message-ID: <275799.patch.0d0687a52695@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/21] python311Packages.ipykernel: add missing inputs
+Date: Thu, 21 Dec 2023 10:42:31 +0000
+Message-ID: <275799.patch.35628cc9db93@nixpkgs.nixlore.dev>
 In-Reply-To: <275799@nixpkgs.nixlore.dev>
 References: <275799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275799/commits/0d0687a52695a5c2570a00f000462dd3fb3a8b4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275799/commits/35628cc9db9304ebc447797aaa7bfcc1e0c84502
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jupyter-server-fileid/default.nix            | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/ipykernel/default.nix           | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/development/python-modules/jupyter-server-fileid/default.nix b/pkgs/development/python-modules/jupyter-server-fileid/default.nix
-index f58197b30bef..302a521cdc4e 100644
---- a/pkgs/development/python-modules/jupyter-server-fileid/default.nix
-+++ b/pkgs/development/python-modules/jupyter-server-fileid/default.nix
-@@ -44,6 +44,8 @@ buildPythonPackage rec {
-     export HOME=$TEMPDIR
-   '';
+diff --git a/pkgs/development/python-modules/ipykernel/default.nix b/pkgs/development/python-modules/ipykernel/default.nix
+index d1b970c34a2e..9d32925f0ca9 100644
+--- a/pkgs/development/python-modules/ipykernel/default.nix
++++ b/pkgs/development/python-modules/ipykernel/default.nix
+@@ -1,14 +1,21 @@
+ { lib
++, stdenv
+ , buildPythonPackage
+ , callPackage
+ , fetchPypi
+ , hatchling
+ , pythonOlder
++, appnope
+ , comm
++, debugpy
+ , ipython
+ , jupyter-client
++, jupyter-core
++, matplotlib-inline
++, nest-asyncio
+ , packaging
+ , psutil
++, pyzmq
+ , tornado
+ , traitlets
+ }:
+@@ -36,12 +43,19 @@ buildPythonPackage rec {
  
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     changelog = "https://github.com/jupyter-server/jupyter_server_fileid/blob/${src.rev}/CHANGELOG.md";
-     description = "An extension that maintains file IDs for documents in a running Jupyter Server";
+   propagatedBuildInputs = [
+     comm
++    debugpy
+     ipython
+     jupyter-client
++    jupyter-core
++    matplotlib-inline
++    nest-asyncio
+     packaging
+     psutil
++    pyzmq
+     tornado
+     traitlets
++  ] ++ lib.optionals stdenv.isDarwin [
++    appnope
+   ];
+ 
+   # check in passthru.tests.pytest to escape infinite recursion with ipyparallel

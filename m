@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsz: 4.5.0 -> 4.6.0
-Date: Thu, 21 Dec 2023 04:51:23 +0000
-Message-ID: <275131.merged.1703134283@nixpkgs.nixlore.dev>
-In-Reply-To: <275131@nixpkgs.nixlore.dev>
-References: <275131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] decent-sampler: init at 1.9.4
+Date: Thu, 21 Dec 2023 04:52:26 +0000
+Message-ID: <275535.rc1433495846@nixpkgs.nixlore.dev>
+In-Reply-To: <275535.patch.a01c16d07770@nixpkgs.nixlore.dev>
+References: <275535@nixpkgs.nixlore.dev> <275535.patch.a01c16d07770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275131
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275535#discussion_r1433495846
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2915d2cefe4f97dd4134430627ae49e2ea9ee58.
+> diff --git a/pkgs/by-name/de/decent-sampler/package.nix b/pkgs/by-name/de/decent-sampler/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +        Decent Sampler is an audio sample player.
+> +        Allowing you to play sample libraries in the DecentSampler format
+> +        (files with extensions: dspreset and dslibrary).
+> +    '';
+> +    mainProgram = "decent-sampler";
+> +    homepage = "https://www.decentsamples.com/product/decent-sampler-plugin/";
+> +    # It claims to be free but we currently cannot find any license
+> +    # that it is released under.
+
+I'm pretty sure with "FREE" they mean gratis, not libre.

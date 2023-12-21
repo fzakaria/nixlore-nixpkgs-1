@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] service buildkite-agent: make it possible add groups to agent users
-Date: Thu, 21 Dec 2023 12:08:31 +0000
-Message-ID: <273937.merged.1703160511@nixpkgs.nixlore.dev>
-In-Reply-To: <273937@nixpkgs.nixlore.dev>
-References: <273937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raspberrypi-eeprom: 2023.10.30-2712 -> 2023.12.06-2712
+Date: Thu, 21 Dec 2023 13:40:35 +0000
+Message-ID: <273953.c1866264331@nixpkgs.nixlore.dev>
+In-Reply-To: <273953@nixpkgs.nixlore.dev>
+References: <273953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273937
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273953#issuecomment-1866264331
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a428d29e7515991f9e19ea36dff0005c782c2f60.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3136

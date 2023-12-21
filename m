@@ -1,47 +1,54 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mercure: 0.15.6 -> 0.15.7
-Date: Thu, 21 Dec 2023 08:14:47 +0000
-Message-ID: <275787.patch.aa116be80fcc@nixpkgs.nixlore.dev>
-In-Reply-To: <275787@nixpkgs.nixlore.dev>
-References: <275787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.zigpy: 0.60.1 -> 0.60.2, python311Packages.bellows: 0.37.3 -> 0.37.4
+Date: Thu, 21 Dec 2023 08:22:33 +0000
+Message-ID: <275784.c1865847951@nixpkgs.nixlore.dev>
+In-Reply-To: <275784@nixpkgs.nixlore.dev>
+References: <275784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275787/commits/aa116be80fccde8a87e6b53eed793568ea0efe09
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275784#issuecomment-1865847951
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dunglas/mercure/compare/v0.15.6...v0.15.7
+Result of `nixpkgs-review pr 275784` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/dunglas/mercure/releases/tag/v0.15.7
----
- pkgs/by-name/me/mercure/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  36 packages built:
 
-diff --git a/pkgs/by-name/me/mercure/package.nix b/pkgs/by-name/me/mercure/package.nix
-index 06b674d6a5bb..5a3adbe559e3 100644
---- a/pkgs/by-name/me/mercure/package.nix
-+++ b/pkgs/by-name/me/mercure/package.nix
-@@ -8,18 +8,18 @@
- 
- buildGoModule rec {
-   pname = "mercure";
--  version = "0.15.6";
-+  version = "0.15.7";
- 
-   src = fetchFromGitHub {
-     owner = "dunglas";
-     repo = "mercure";
-     rev = "v${version}";
--    hash = "sha256-sGMjb7Ilm+RqR6bRGLAYB/nciE5oHeitDllr4H11uHU=";
-+    hash = "sha256-3ar8LoIBwxBovyL9TUCHV13A9IvGp77wt7tNFvE3eEs=";
-   };
- 
-   sourceRoot = "source/caddy";
- 
--  vendorHash = "sha256-v0YKlkflo7eKXh38uqsnxZlLr3+fFl8EMeUsf8UMU48=";
-+  vendorHash = "sha256-pN0FnRy1d+iDpFImCQMWRzs6uG8qgAYY1AREMrCsNfQ=";
- 
-   subPackages = [ "mercure" ];
-   excludedPackages = [ "../cmd/mercure" ];
+- python310Packages.bellows
+- python310Packages.bellows.dist
+- python310Packages.universal-silabs-flasher
+- python310Packages.universal-silabs-flasher.dist
+- python310Packages.zha-quirks
+- python310Packages.zha-quirks.dist
+- python310Packages.zigpy
+- python310Packages.zigpy-cc
+- python310Packages.zigpy-cc.dist
+- python310Packages.zigpy-deconz
+- python310Packages.zigpy-deconz.dist
+- python310Packages.zigpy-xbee
+- python310Packages.zigpy-xbee.dist
+- python310Packages.zigpy-zigate
+- python310Packages.zigpy-zigate.dist
+- python310Packages.zigpy-znp
+- python310Packages.zigpy-znp.dist
+- python310Packages.zigpy.dist
+- python311Packages.bellows
+- python311Packages.bellows.dist
+- python311Packages.universal-silabs-flasher
+- python311Packages.universal-silabs-flasher.dist
+- python311Packages.zha-quirks
+- python311Packages.zha-quirks.dist
+- python311Packages.zigpy
+- python311Packages.zigpy-cc
+- python311Packages.zigpy-cc.dist
+- python311Packages.zigpy-deconz
+- python311Packages.zigpy-deconz.dist
+- python311Packages.zigpy-xbee
+- python311Packages.zigpy-xbee.dist
+- python311Packages.zigpy-zigate
+- python311Packages.zigpy-zigate.dist
+- python311Packages.zigpy-znp
+- python311Packages.zigpy-znp.dist
+- python311Packages.zigpy.dist

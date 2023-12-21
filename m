@@ -1,15 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 5.2.0 -> 5.2.2
-Date: Thu, 21 Dec 2023 09:37:41 +0000
-Message-ID: <275793.c1865944716@nixpkgs.nixlore.dev>
-In-Reply-To: <275793@nixpkgs.nixlore.dev>
-References: <275793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.nibe: 2.5.2 -> 2.6.0
+Date: Thu, 21 Dec 2023 09:37:54 +0000
+Message-ID: <275740.r1792586091@nixpkgs.nixlore.dev>
+In-Reply-To: <275740@nixpkgs.nixlore.dev>
+References: <275740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275793#issuecomment-1865944716
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275740#pullrequestreview-1792586091
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KDE/krita/compare/v5.2.0...v5.2.2
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

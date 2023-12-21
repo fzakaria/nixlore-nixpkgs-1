@@ -1,27 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qemu: add rutabaga-gfx-ffi support (aka wayland/vulkan forwarding)
-Date: Thu, 21 Dec 2023 16:58:31 +0000
-Message-ID: <275820.rc1434307749@nixpkgs.nixlore.dev>
-In-Reply-To: <275820.rc1434257270@nixpkgs.nixlore.dev>
-References: <275820@nixpkgs.nixlore.dev> <275820.rc1434257270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildFHSEnv, steam: fix privateTmp for sddm, make privateTmp overrideable
+Date: Thu, 21 Dec 2023 17:02:10 +0000
+Message-ID: <275857.rc1434311121@nixpkgs.nixlore.dev>
+In-Reply-To: <275857.rc1434296670@nixpkgs.nixlore.dev>
+References: <275857@nixpkgs.nixlore.dev> <275857.rc1434296670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275820#discussion_r1434307749
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275857#discussion_r1434311121
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rutabaga-gfx-ffi/0002-rutabaga_gfx-super-ugly-workaround-to-get-private-ke.patch b/pkgs/by-name/ru/rutabaga-gfx-ffi/0002-rutabaga_gfx-super-ugly-workaround-to-get-private-ke.patch
-> @@ -0,0 +1,75 @@
-> [...]
-> +                     prot,
-> +                     MapFlags::MAP_SHARED,
-> +                     Some(descriptor),
-> +                     0,
-> +-                )?
-> ++                );
-> ++                if let Err(Errno::EPERM) = res {
-> ++                    if prot == ProtFlags::PROT_READ {
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+> @@ -187,6 +187,13 @@ let
+>        x11_args+=(--ro-bind-try "$local_socket" "$local_socket")
+>      fi
+>  
+> +    ${lib.optionalString privateTmp ''
+> +    # sddm places XAUTHORITY in /tmp
+> +    if [[ "$XAUTHORITY" == /tmp/* ]]; then
 
-Do you have a nix expression to get all crosvm build dependencies btw? I want to run their linters/tests locally.
+I just don't like how many different code paths buildFHSEnv is starting to have. I'd rather try to make it more consistent, even if it means a little bit of work that is strictly speaking unnecessary.

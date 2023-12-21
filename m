@@ -1,32 +1,27 @@
-From: "emeinhardt" <emeinhardt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: DNFApproxMC
-Date: Thu, 21 Dec 2023 17:23:10 +0000
-Message-ID: <275865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qemu: add rutabaga-gfx-ffi support (aka wayland/vulkan forwarding)
+Date: Thu, 21 Dec 2023 17:23:47 +0000
+Message-ID: <275820.rc1434331703@nixpkgs.nixlore.dev>
+In-Reply-To: <275820.rc1434253653@nixpkgs.nixlore.dev>
+References: <275820@nixpkgs.nixlore.dev> <275820.rc1434253653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275865
-X-GitHub-Login: emeinhardt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275820#discussion_r1434331703
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/by-name/ru/rutabaga-gfx-ffi/package.nix b/pkgs/by-name/ru/rutabaga-gfx-ffi/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  patches = [
+> +    ./0001-rutabaga_gfx-don-t-clone-wayland-memfd-file-descript.patch
+> +    ./0002-rutabaga_gfx-super-ugly-workaround-to-get-private-ke.patch
+> +    ./0003-rutabaga_gfx-fix-stale-cross-domain-keymap-resources.patch
+> +  ];
+> +
+> +  buildPhase = ''
+> +    cd rutabaga_gfx/ffi
 
-`DNFApproxMC` is a suite of approximate model counters for DNF formulas.
-
-**Metadata**
-
-* homepage URL: https://gitlab.com/Shrotri/DNF_Counting
-* source URL: https://gitlab.com/Shrotri/DNF_Counting
-* license: gpl3+
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/275865
+We don't need to use buildRustPackage — we can use fetchCargoTarball and let the build system do its thing.

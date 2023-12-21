@@ -1,74 +1,22 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/btrbk: Fix adding stream_compression tool
-Date: Thu, 21 Dec 2023 15:40:04 +0000
-Message-ID: <275847.patch.37ad71991eca@nixpkgs.nixlore.dev>
-In-Reply-To: <275847@nixpkgs.nixlore.dev>
-References: <275847@nixpkgs.nixlore.dev>
+Subject: Build failure: stdenv on riscv64-linux: bootstrap-tools needs updating
+Date: Thu, 21 Dec 2023 15:40:43 +0000
+Message-ID: <275848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275847/commits/37ad71991eca96d2910812510a4b9f704e43a10c
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275848
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/btrbk-doas.nix | 7 ++++---
- nixos/tests/btrbk.nix      | 6 ++++--
- 2 files changed, 8 insertions(+), 5 deletions(-)
+(this is a copy of [the message I sent on #stdenv:nixos.org](https://matrix.to/#/%23stdenv%3Anixos.org/%24z7I1Wl4iI_ZRCEVy_PnOWeF0I9S8w9pPTw_21ZHjHd4?via=matrix.org&via=kde.org&via=matrix.mit.edu&via=nixos.dev))
 
-diff --git a/nixos/tests/btrbk-doas.nix b/nixos/tests/btrbk-doas.nix
-index 1e3f8d56addb..c3d0970ff28b 100644
---- a/nixos/tests/btrbk-doas.nix
-+++ b/nixos/tests/btrbk-doas.nix
-@@ -29,7 +29,6 @@ import ./make-test-python.nix ({ pkgs, ... }:
-         # don't do it with real ssh keys.
-         environment.etc."btrbk_key".text = privateKey;
-         services.btrbk = {
--          extraPackages = [ pkgs.lz4 ];
-           instances = {
-             remote = {
-               onCalendar = "minutely";
-@@ -53,14 +52,16 @@ import ./make-test-python.nix ({ pkgs, ... }:
-       main = { ... }: {
-         security.sudo.enable = false;
-         security.doas.enable = true;
--        environment.systemPackages = with pkgs; [ btrfs-progs ];
-+        environment.systemPackages = with pkgs; [
-+          btrfs-progs
-+          lz4
-+        ];
-         services.openssh = {
-           enable = true;
-           passwordAuthentication = false;
-           kbdInteractiveAuthentication = false;
-         };
-         services.btrbk = {
--          extraPackages = [ pkgs.lz4 ];
-           sshAccess = [
-             {
-               key = publicKey;
-diff --git a/nixos/tests/btrbk.nix b/nixos/tests/btrbk.nix
-index 403c9595530d..1126082a2b21 100644
---- a/nixos/tests/btrbk.nix
-+++ b/nixos/tests/btrbk.nix
-@@ -48,7 +48,10 @@ import ./make-test-python.nix ({ pkgs, ... }:
-       };
- 
-       main = { ... }: {
--        environment.systemPackages = with pkgs; [ btrfs-progs ];
-+        environment.systemPackages = with pkgs; [
-+          btrfs-progs
-+          lz4
-+        ];
-         services.openssh = {
-           enable = true;
-           settings = {
-@@ -57,7 +60,6 @@ import ./make-test-python.nix ({ pkgs, ... }:
-           };
-         };
-         services.btrbk = {
--          extraPackages = [ pkgs.lz4 ];
-           sshAccess = [
-             {
-               key = publicKey;
+`stdenv` is currently broken for riscv64-linux in staging due to the 5-year-old assembler in the bootstrap tarball not supporting the vector extension. I built a new one (`freshBootstrapTools.build` on 5a09cb4b393d58f9ed0d9ca1555016a8543c2ac8) and verified that it fixes the issue.
+
+@lovesegfault  I [was told](https://matrix.to/#/%23riscv%3Anixos.org/%24ViH1-25_TiLNUaxXaeppFoYhA4xvaCbIfTl6CRaTtzM?via=nixos.org&via=matrix.org&via=nixos.dev) by @RaitoBezarius to ping you for upload on tarballs.nixos.org
+
+Related: #253713
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/275848

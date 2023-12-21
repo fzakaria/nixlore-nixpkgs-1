@@ -1,17 +1,17 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flowtime: fix build
-Date: Thu, 21 Dec 2023 23:14:38 +0000
-Message-ID: <275906.c1867040946@nixpkgs.nixlore.dev>
-In-Reply-To: <275906@nixpkgs.nixlore.dev>
-References: <275906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia.withPackages: add thomasjm as maintainer
+Date: Thu, 21 Dec 2023 23:15:03 +0000
+Message-ID: <275911.c1867041217@nixpkgs.nixlore.dev>
+In-Reply-To: <275911@nixpkgs.nixlore.dev>
+References: <275911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275906#issuecomment-1867040946
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275911#issuecomment-1867041217
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Dig through the original issue further, it looks like it will only breaks on machine without gstreamer. In fact, both #272124 and #275906 _works_ on my machine, tested using `nix-build -E 'with import <nixpkgs> {}; callPackage ./default.nix {}'` or `nix-build . -A flowtime`. Not sure why this happens. However I will test this pr soon :)
+To each of the ~5 different versions like `1.9.nix`, `1.9-bin.nix`, etc.? I can do that if you prefer.
 
-That must be why I haven't gotten this when I made the old PR. Thanks for the clarification!
+(I wonder if there could be a Julia team in `team-list.nix`?)

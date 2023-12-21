@@ -1,92 +1,89 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.cpufeature: init at 0.2.1
-Date: Thu, 21 Dec 2023 20:21:51 +0000
-Message-ID: <275890.patch.d9500824096f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.aiohttp-zlib-ng: 0.1.1 -> 0.1.2
+Date: Thu, 21 Dec 2023 20:21:52 +0000
+Message-ID: <275890.patch.1a42b666e7b9@nixpkgs.nixlore.dev>
 In-Reply-To: <275890@nixpkgs.nixlore.dev>
 References: <275890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275890/commits/d9500824096fd0d8d4ac918f180c7f69db274054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275890/commits/1a42b666e7b93b561a51af72275b336683f77f06
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python module for detection of CPU features
+Diff: bdraco/aiohttp-zlib-ng@v0.1.1...v0.1.2
 
-https://github.com/robbmcleod/cpufeature
+Changelog: https://github.com/bdraco/aiohttp-zlib-ng/blob/v0.1.2/CHANGELOG.md
 ---
- .../python-modules/cpufeature/default.nix     | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/cpufeature/default.nix
+ .../aiohttp-zlib-ng/default.nix               | 31 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cpufeature/default.nix b/pkgs/development/python-modules/cpufeature/default.nix
-new file mode 100644
-index 000000000000..f65cf04fa4cb
---- /dev/null
-+++ b/pkgs/development/python-modules/cpufeature/default.nix
-@@ -0,0 +1,50 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, unittestCheckHook
+diff --git a/pkgs/development/python-modules/aiohttp-zlib-ng/default.nix b/pkgs/development/python-modules/aiohttp-zlib-ng/default.nix
+index 35be33c05482..65e996535a6f 100644
+--- a/pkgs/development/python-modules/aiohttp-zlib-ng/default.nix
++++ b/pkgs/development/python-modules/aiohttp-zlib-ng/default.nix
+@@ -1,39 +1,56 @@
+ { lib
++, aiohttp
+ , buildPythonPackage
++, cpufeature
+ , fetchFromGitHub
+ , poetry-core
+-, aiohttp
++, pytestCheckHook
 +, pythonOlder
-+, setuptools
-+}:
+ , zlib-ng
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aiohttp-zlib-ng";
+-  version = "0.1.1";
++  version = "0.1.2";
+   pyproject = true;
+ 
++  disabled = pythonOlder "3.8";
 +
-+buildPythonPackage rec {
-+  pname = "cpufeature";
-+  version = "0.2.1";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "robbmcleod";
-+    repo = "cpufeature";
+   src = fetchFromGitHub {
+     owner = "bdraco";
+     repo = "aiohttp-zlib-ng";
+-    rev = "v${version}";
+-    hash = "sha256-dTNwt4eX6ZQ8ySK2/9ziVbc3KFg2aL/EsiBWaJRC4x8=";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-dp569Tp8E5/avQpYvhPNPgS/A+q2e/ie+7BR7h2Ip+I=";
-+  };
++    hash = "sha256-lSzBmEgYrWKthpgceFn9LjsNw/ByPOrdPwVI8WU0Cvo=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace " --cov=aiohttp_zlib_ng --cov-report=term-missing:skip-covered" ""
++  '';
 +
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    setuptools
-+  ];
-+
+   nativeBuildInputs = [
+     poetry-core
+   ];
+ 
+   propagatedBuildInputs = [
+     aiohttp
++    cpufeature
+     zlib-ng
+   ];
+ 
+-  pythonImportsCheck = [ "aiohttp_zlib_ng" ];
 +  nativeCheckInputs = [
-+    unittestCheckHook
++    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "cpufeature"
++    "aiohttp_zlib_ng"
 +  ];
-+
-+  preCheck = ''
-+    # Change into the test directory due to a relative resource path
-+    cd cpufeature
-+  '';
-+
-+  meta = with lib; {
-+    description = "Python module for detection of CPU features";
-+    homepage = "https://github.com/robbmcleod/cpufeature";
-+    license = licenses.cc0;
+ 
+   meta = with lib; {
+     description = "Enable zlib_ng on aiohttp";
+     homepage = "https://github.com/bdraco/aiohttp-zlib-ng";
+-    changelog = "https://github.com/bdraco/aiohttp-zlib-ng/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/bdraco/aiohttp-zlib-ng/blob/${version}/CHANGELOG.md";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ ];
 +    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 02fb6a00b055..14b580c92b50 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2380,6 +2380,8 @@ self: super: with self; {
- 
-   cppy = callPackage ../development/python-modules/cppy { };
- 
-+  cpufeature = callPackage ../development/python-modules/cpufeature { };
-+
-   cpyparsing = callPackage ../development/python-modules/cpyparsing { };
- 
-   cram = callPackage ../development/python-modules/cram { };
+   };
+ }

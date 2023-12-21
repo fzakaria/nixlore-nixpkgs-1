@@ -1,116 +1,51 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.cacheyou: remove
-Date: Thu, 21 Dec 2023 05:14:12 +0000
-Message-ID: <275771.patch.7d1f2d40afac@nixpkgs.nixlore.dev>
-In-Reply-To: <275771@nixpkgs.nixlore.dev>
-References: <275771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hnswlib: 0.7.0 -> 0.8.0
+Date: Thu, 21 Dec 2023 05:28:18 +0000
+Message-ID: <275772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275771/commits/7d1f2d40afac2b7fe58b7d9fe7d5196720467b96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275772
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cacheyou has been removed as it was no longer used for the only consumer
-pdm
----
- .../python-modules/cacheyou/default.nix       | 62 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 64 deletions(-)
- delete mode 100644 pkgs/development/python-modules/cacheyou/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/cacheyou/default.nix b/pkgs/development/python-modules/cacheyou/default.nix
-deleted file mode 100644
-index 375beadd4f6d..000000000000
---- a/pkgs/development/python-modules/cacheyou/default.nix
-+++ /dev/null
-@@ -1,62 +0,0 @@
--{ lib
--, buildPythonPackage
--, cherrypy
--, fetchPypi
--, filelock
--, msgpack
--, pdm-backend
--, pytestCheckHook
--, pythonOlder
--, redis
--, requests
--}:
--
--buildPythonPackage rec {
--  pname = "cacheyou";
--  version = "23.3";
--  format = "pyproject";
--
--  disabled = pythonOlder "3.7";
--
--  __darwinAllowLocalNetworking = true;
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-fkCPFfSXj+oiR3NLMIYh919/4Wm0YWeVGccuioXWHV0=";
--  };
--
--  nativeBuildInputs = [
--    pdm-backend
--  ];
--
--  propagatedBuildInputs = [
--    msgpack
--    requests
--  ];
--
--  passthru.optional-dependencies = {
--    filecache = [
--      filelock
--    ];
--    redis = [
--      redis
--    ];
--  };
--
--  nativeCheckInputs = [
--    cherrypy
--    pytestCheckHook
--  ] ++ passthru.optional-dependencies.filecache;
--
--  pythonImportsCheck = [
--    "cacheyou"
--  ];
--
--  meta = {
--    description = "The httplib2 caching algorithms packaged up for use with requests";
--    homepage = "https://github.com/frostming/cacheyou";
--    changelog = "https://github.com/frostming/cacheyou/releases/tag/${version}";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ natsukium ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index fc1cd2d4a174..5fe0e98b9a2d 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -76,6 +76,7 @@ mapAliases ({
-   buildbot-pkg = throw "buildbot-pkg has been removed, it's only internally used in buildbot"; # added 2022-04-07
-   bt_proximity = bt-proximity; # added 2021-07-02
-   BTrees = btrees; # added 2023-02-19
-+  cacheyou = throw "cacheyou has been removed, as it was no longer used for the only consumer pdm"; # added 2023-12-21
-   carrot = throw "carrot has been removed, as its development was discontinued in 2012"; # added 2022-01-18
-   cchardet = faust-cchardet; # added 2023-03-02
-   class-registry = phx-class-registry; # added 2021-10-05
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b7e146431297..523b28ba3ac8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1759,8 +1759,6 @@ self: super: with self; {
- 
-   cachey = callPackage ../development/python-modules/cachey { };
- 
--  cacheyou = callPackage ../development/python-modules/cacheyou { };
--
-   cachier = callPackage ../development/python-modules/cachier { };
- 
-   cachy = callPackage ../development/python-modules/cachy { };
+Diff: https://github.com/nmslib/hnswlib/compare/refs/tags/v0.7.0...v0.8.0
+
+Changelog: https://github.com/nmslib/hnswlib/releases/tag/refs/tags/v0.8.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275772
+base-commit: d6863cbcbbb80e71cecfc03356db1cda38919523

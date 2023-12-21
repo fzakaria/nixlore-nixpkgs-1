@@ -1,24 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.slackclient: 3.26.0 -> 3.26.1
-Date: Thu, 21 Dec 2023 21:37:33 +0000
-Message-ID: <275899.c1866963026@nixpkgs.nixlore.dev>
-In-Reply-To: <275899@nixpkgs.nixlore.dev>
-References: <275899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] wasmtime: 15.0.1 -> 16.0.0
+Date: Thu, 21 Dec 2023 21:44:22 +0000
+Message-ID: <275888.r1793709150@nixpkgs.nixlore.dev>
+In-Reply-To: <275888@nixpkgs.nixlore.dev>
+References: <275888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275899#issuecomment-1866963026
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275888#pullrequestreview-1793709150
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
-
-- opsdroid
-- opsdroid.dist
-- python310Packages.slackclient
-- python310Packages.slackclient.dist
-- python311Packages.slackclient
-- python311Packages.slackclient.dist
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>

@@ -1,142 +1,162 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] lib.attrsets.filterAttrsRecursiveBottomUp: init
-Date: Thu, 21 Dec 2023 01:08:08 +0000
-Message-ID: <275753.patch.0a94eb3569ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] treewide: Use filterAttrsRecursiveBottomUp
+Date: Thu, 21 Dec 2023 01:08:09 +0000
+Message-ID: <275753.patch.46962a4f36a6@nixpkgs.nixlore.dev>
 In-Reply-To: <275753@nixpkgs.nixlore.dev>
 References: <275753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275753/commits/0a94eb3569eaa528138b4ea3d141e28fa819f67f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275753/commits/46962a4f36a6934c8875408035363c60f9ad04ad
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/attrsets.nix   | 57 ++++++++++++++++++++++++++++++++++++++++++++++
- lib/default.nix    |  2 +-
- lib/tests/misc.nix | 23 +++++++++++++++++++
- 3 files changed, 81 insertions(+), 1 deletion(-)
+For all converge . filterAttrsRecursive
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 7486e2caef00..05d1b500a13f 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -432,6 +432,10 @@ rec {
-     - If the attribute is included and its value is an attribute set itself,
-       replace it with the result of calling `filterAttrsRecursiveTopDown` on it.
+converge is a terrible function and should not be used
+---
+ nixos/modules/services/home-automation/home-assistant.nix | 2 +-
+ nixos/modules/services/monitoring/parsedmarc.nix          | 2 +-
+ nixos/modules/services/networking/syncthing.nix           | 2 +-
+ nixos/modules/services/security/kanidm.nix                | 2 +-
+ nixos/modules/services/video/frigate.nix                  | 2 +-
+ nixos/modules/services/web-apps/bookstack.nix             | 2 +-
+ nixos/modules/services/web-apps/keycloak.nix              | 2 +-
+ nixos/modules/services/web-apps/monica.nix                | 2 +-
+ nixos/modules/services/web-apps/snipe-it.nix              | 2 +-
+ nixos/tests/kanidm.nix                                    | 4 ++--
+ 10 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+index bc470576b759..7acfd8e04713 100644
+--- a/nixos/modules/services/home-automation/home-assistant.nix
++++ b/nixos/modules/services/home-automation/home-assistant.nix
+@@ -11,7 +11,7 @@ let
+   # options shown in settings.
+   # We post-process the result to add support for YAML functions, like secrets or includes, see e.g.
+   # https://www.home-assistant.io/docs/configuration/secrets/
+-  filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! elem v [ null ])) (lib.recursiveUpdate customLovelaceModulesResources (cfg.config or {}));
++  filteredConfig = lib.filterAttrsRecursiveBottomUp (_: v: v != null) (lib.recursiveUpdate customLovelaceModulesResources (cfg.config or {}));
+   configFile = pkgs.runCommandLocal "configuration.yaml" { } ''
+     cp ${format.generate "configuration.yaml" filteredConfig} $out
+     sed -i -e "s/'\!\([a-z_]\+\) \(.*\)'/\!\1 \2/;s/^\!\!/\!/;" $out
+diff --git a/nixos/modules/services/monitoring/parsedmarc.nix b/nixos/modules/services/monitoring/parsedmarc.nix
+index a146e7ab9543..5e5404cc7309 100644
+--- a/nixos/modules/services/monitoring/parsedmarc.nix
++++ b/nixos/modules/services/monitoring/parsedmarc.nix
+@@ -470,7 +470,7 @@ in
+         # lists, empty attrsets and null. This makes it possible to
+         # list interesting options in `settings` without them always
+         # ending up in the resulting config.
+-        filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! elem v [ null [] {} ])) cfg.settings;
++        filteredConfig = lib.filterAttrsRecursiveBottomUp (_: v: ! elem v [ null [] {} ]) cfg.settings;
  
-+    Compared to [`filterAttrsRecursiveBottomUp`](#function-library-lib.attrsets.filterAttrsRecursiveBottomUp):
-+    - This function allows the predicate to stop the recursion based on the value.
-+    - The result of this function can have attribute paths that don't satisfy the predicate.
-+
-     Example:
-       filterAttrsRecursiveTopDown (n: v: v != null && v != {}) {
-         foo = null;
-@@ -469,6 +473,59 @@ rec {
-       ) (attrNames set)
-     );
+         # Extract secrets (attributes set to an attrset with a
+         # "_secret" key) from the settings and generate the commands
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index e0425792431e..657bb65b88b4 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -8,7 +8,7 @@ let
+   defaultUser = "syncthing";
+   defaultGroup = defaultUser;
+   settingsFormat = pkgs.formats.json { };
+-  cleanedConfig = converge (filterAttrsRecursive (_: v: v != null && v != {})) cfg.settings;
++  cleanedConfig = filterAttrsRecursiveBottomUp (_: v: v != null && v != {}) cfg.settings;
  
-+  /*
-+    Filter an attribute set recursively by removing all attributes for which the given predicate returns `false`.
-+
-+    More precisely, for each attribute:
-+    - If the attribute value is an attribute set itself,
-+      replace it with the result of calling `filterAttrsRecursiveTopDown` on it.
-+    - Only include the attribute if the predicate returns `true` for this attribute
-+      with the potentially replaced attribute value of the previous step.
-+
-+    Compared to [`filterAttrsRecursiveTopDown`](#function-library-lib.attrsets.filterAttrsRecursiveTopDown):
-+    - This function makes all attribute paths of the result satisfy the predicate.
-+    - This function doesn't allow the predicate to stop the recursion based on the value.
-+
-+    Example:
-+      filterAttrsRecursiveBottomUp (n: v: v != null && v != {}) {
-+        foo = null;
-+        bar = {
-+          baz = null;
-+          qux = {
-+            quux = null;
-+            corge = { };
-+          };
-+        };
-+      }
-+      => { }
-+
-+    Type:
-+      filterAttrsRecursiveBottomUp :: (String -> Any -> Bool) -> AttrSet -> AttrSet
-+  */
-+  filterAttrsRecursiveBottomUp =
-+    # Predicate taking an attribute name and an attribute value, which returns `true` to include the attribute, or `false` to exclude the attribute.
-+    pred:
-+    # The attribute set to filter.
-+    attrs:
-+    listToAttrs (
-+      concatMap (name:
-+        let
-+          value = attrs.${name};
-+          newValue =
-+            if isAttrs value then
-+              filterAttrsRecursiveBottomUp pred value
-+            else
-+              value;
-+        in
-+        if pred name newValue then
-+          [
-+            (nameValuePair name newValue)
-+          ]
-+        else
-+          [ ]
-+      ) (attrNames attrs)
-+    );
-+
-    /*
-     Like [`lib.lists.foldl'`](#function-library-lib.lists.foldl-prime) but for attribute sets.
-     Iterates over every name-value pair in the given attribute set.
-diff --git a/lib/default.nix b/lib/default.nix
-index cf3069fee27e..7a264cb0b338 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -80,7 +80,7 @@ let
-       composeManyExtensions makeExtensible makeExtensibleWithCustomName;
-     inherit (self.attrsets) attrByPath hasAttrByPath setAttrByPath
-       getAttrFromPath attrVals attrValues getAttrs catAttrs filterAttrs
--      filterAttrsRecursive filterAttrsRecursiveTopDown
-+      filterAttrsRecursive filterAttrsRecursiveTopDown filterAttrsRecursiveBottomUp
-       foldlAttrs foldAttrs collect nameValuePair mapAttrs
-       mapAttrs' mapAttrsToList attrsToList concatMapAttrs mapAttrsRecursive
-       mapAttrsRecursiveCond genAttrs isDerivation toDerivation optionalAttrs
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index e03b8be04fb1..0b524fe9a4bd 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -909,6 +909,29 @@ runTests {
-     }
-   );
+   isUnixGui = (builtins.substring 0 1 cfg.guiAddress) == "/";
  
-+  testFilterAttrsRecursiveBottomUpExample = {
-+    expr = attrsets.filterAttrsRecursiveBottomUp (n: v: v != null && v != {}) {
-+      foo = null;
-+      bar = {
-+        baz = null;
-+        qux = {
-+          quux = null;
-+          corge = { };
-+        };
-+      };
-+    };
-+    expected = { };
-+  };
-+
-+  testFilterAttrsRecursiveBottomUpStrict = testingDeepThrow (
-+    attrsets.filterAttrsRecursiveBottomUp (n: v: v.keep or true) {
-+      foo = {
-+        keep = false;
-+        error = throw "This should be evaluated";
-+      };
-+    }
-+  );
-+
-   # code from the example
-   testRecursiveUpdateUntil = {
-     expr = recursiveUpdateUntil (path: l: r: path == ["foo"]) {
+diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+index c8d8f69729e9..1498f223a0b5 100644
+--- a/nixos/modules/services/security/kanidm.nix
++++ b/nixos/modules/services/security/kanidm.nix
+@@ -3,7 +3,7 @@ let
+   cfg = config.services.kanidm;
+   settingsFormat = pkgs.formats.toml { };
+   # Remove null values, so we can document optional values that don't end up in the generated TOML file.
+-  filterConfig = lib.converge (lib.filterAttrsRecursive (_: v: v != null));
++  filterConfig = lib.filterAttrsRecursiveBottomUp (_: v: v != null);
+   serverConfigFile = settingsFormat.generate "server.toml" (filterConfig cfg.serverSettings);
+   clientConfigFile = settingsFormat.generate "kanidm-config.toml" (filterConfig cfg.clientSettings);
+   unixConfigFile = settingsFormat.generate "kanidm-unixd.toml" (filterConfig cfg.unixSettings);
+diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+index 146e968780c3..6a8e2236f4f0 100644
+--- a/nixos/modules/services/video/frigate.nix
++++ b/nixos/modules/services/video/frigate.nix
+@@ -19,7 +19,7 @@ let
+ 
+   format = pkgs.formats.yaml {};
+ 
+-  filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! lib.elem v [ null ])) cfg.settings;
++  filteredConfig = lib.filterAttrsRecursiveBottomUp (_: v: v != null) cfg.settings;
+ 
+   cameraFormat = with types; submodule {
+     freeformType = format.type;
+diff --git a/nixos/modules/services/web-apps/bookstack.nix b/nixos/modules/services/web-apps/bookstack.nix
+index d846c98577c8..539f4f36fa88 100644
+--- a/nixos/modules/services/web-apps/bookstack.nix
++++ b/nixos/modules/services/web-apps/bookstack.nix
+@@ -391,7 +391,7 @@ in {
+             replace-secret ${escapeShellArgs [ (builtins.hashString "sha256" file) file "${cfg.dataDir}/.env" ]}
+           '';
+           secretReplacements = lib.concatMapStrings mkSecretReplacement secretPaths;
+-          filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! elem v [ {} null ])) cfg.config;
++          filteredConfig = lib.filterAttrsRecursiveBottomUp (_: v: ! elem v [ {} null ]) cfg.config;
+           bookstackEnv = pkgs.writeText "bookstack.env" (bookstackEnvVars filteredConfig);
+         in ''
+         # error handling
+diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
+index 6d2948913b19..c6ab5718434e 100644
+--- a/nixos/modules/services/web-apps/keycloak.nix
++++ b/nixos/modules/services/web-apps/keycloak.nix
+@@ -462,7 +462,7 @@ in
+       };
+ 
+       isSecret = v: isAttrs v && v ? _secret && isString v._secret;
+-      filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! elem v [{ } null])) cfg.settings;
++      filteredConfig = lib.filterAttrsRecursiveBottomUp (_: v: ! elem v [{ } null]) cfg.settings;
+       confFile = pkgs.writeText "keycloak.conf" (keycloakConfig filteredConfig);
+       keycloakBuild = cfg.package.override {
+         inherit confFile;
+diff --git a/nixos/modules/services/web-apps/monica.nix b/nixos/modules/services/web-apps/monica.nix
+index 2bff42f7ffa4..e994e49b664a 100644
+--- a/nixos/modules/services/web-apps/monica.nix
++++ b/nixos/modules/services/web-apps/monica.nix
+@@ -405,7 +405,7 @@ in {
+           replace-secret ${escapeShellArgs [(builtins.hashString "sha256" file) file "${cfg.dataDir}/.env"]}
+         '';
+         secretReplacements = lib.concatMapStrings mkSecretReplacement secretPaths;
+-        filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! elem v [{} null])) cfg.config;
++        filteredConfig = lib.filterAttrsRecursiveBottomUp (_: v: ! elem v [{} null]) cfg.config;
+         monicaEnv = pkgs.writeText "monica.env" (monicaEnvVars filteredConfig);
+       in ''
+         # error handling
+diff --git a/nixos/modules/services/web-apps/snipe-it.nix b/nixos/modules/services/web-apps/snipe-it.nix
+index 4fbf2bad750b..4192967d2d88 100644
+--- a/nixos/modules/services/web-apps/snipe-it.nix
++++ b/nixos/modules/services/web-apps/snipe-it.nix
+@@ -431,7 +431,7 @@ in {
+             ]}
+           '';
+           secretReplacements = lib.concatMapStrings mkSecretReplacement secretPaths;
+-          filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! elem v [ {} null ])) cfg.config;
++          filteredConfig = lib.filterAttrsRecursiveBottomUp (_: v: ! elem v [ {} null ]) cfg.config;
+           snipeITEnv = pkgs.writeText "snipeIT.env" (snipeITEnvVars filteredConfig);
+         in ''
+           # error handling
+diff --git a/nixos/tests/kanidm.nix b/nixos/tests/kanidm.nix
+index 3f5bca397740..16dd49cd08cf 100644
+--- a/nixos/tests/kanidm.nix
++++ b/nixos/tests/kanidm.nix
+@@ -58,8 +58,8 @@ import ./make-test-python.nix ({ pkgs, ... }:
+         ldapBaseDN = builtins.concatStringsSep "," (map (s: "dc=" + s) (pkgs.lib.splitString "." serverDomain));
+ 
+         # We need access to the config file in the test script.
+-        filteredConfig = pkgs.lib.converge
+-          (pkgs.lib.filterAttrsRecursive (_: v: v != null))
++        filteredConfig =
++          (pkgs.lib.filterAttrsRecursiveBottomUp (_: v: v != null))
+           nodes.server.services.kanidm.serverSettings;
+         serverConfigFile = (pkgs.formats.toml { }).generate "server.toml" filteredConfig;
+ 

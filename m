@@ -1,25 +1,28 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dnf-plugins-core: init at 4.4.3
-Date: Thu, 21 Dec 2023 17:53:47 +0000
-Message-ID: <272997.rc1434357434@nixpkgs.nixlore.dev>
-In-Reply-To: <272997.patch.168f0d503472@nixpkgs.nixlore.dev>
-References: <272997@nixpkgs.nixlore.dev> <272997.patch.168f0d503472@nixpkgs.nixlore.dev>
+Date: Thu, 21 Dec 2023 17:57:13 +0000
+Message-ID: <272997.r1793438557@nixpkgs.nixlore.dev>
+In-Reply-To: <272997@nixpkgs.nixlore.dev>
+References: <272997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272997#discussion_r1434357434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272997#pullrequestreview-1793438557
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dnf4/default.nix b/pkgs/development/python-modules/dnf4/default.nix
-> @@ -36,7 +40,8 @@ buildPythonPackage rec {
->      substituteInPlace etc/tmpfiles.d/CMakeLists.txt \
->        --replace "DESTINATION /usr/lib/tmpfiles.d" "DESTINATION $out/usr/lib/tmpfiles.d"
->      substituteInPlace dnf/const.py.in \
-> -      --replace "/etc" "$out/etc"
-> +      --replace "/etc" "$out/etc" \
+Result of `nixpkgs-review pr 272997` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think `python310Packages.dnf4/etc/bash_completion.d/dnf` should be moved to `share/bash-completion/completions/dnf`
+  6 packages built:
 
-This goes for the other packages as well
+- python310Packages.dnf4
+- python310Packages.dnf4.man
+- python310Packages.dnf4.py
+- python311Packages.dnf4
+- python311Packages.dnf4.man
+- python311Packages.dnf4.py
+
+Weird, I had to build `python3Packages.dnf-plugins-core` and `dnf4` manually. Did ofborg do a booboo?
+
+Looks mostly good to me, just a nit.

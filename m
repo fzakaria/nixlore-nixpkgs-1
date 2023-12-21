@@ -1,52 +1,46 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] modem-manager-gui: house keeping; switch to `finalAttrs` pattern
-Date: Thu, 21 Dec 2023 00:01:50 +0000
-Message-ID: <275748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] modem-manager-gui: use `finalAttrs` pattern
+Date: Thu, 21 Dec 2023 00:01:51 +0000
+Message-ID: <275748.patch.6c8b42cc9464@nixpkgs.nixlore.dev>
+In-Reply-To: <275748@nixpkgs.nixlore.dev>
+References: <275748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275748/commits/6c8b42cc9464cfacf93305714a510888609fd869
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-switch to the `finalAttrs` pattern
-swapped usages of `sha256` to `hash`
-fixed download of revision specified in `fetchFromGitLab`
-this change should come with 0 rebuilds
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/modem-manager-gui/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275748
-base-commit: d6863cbcbbb80e71cecfc03356db1cda38919523
+diff --git a/pkgs/applications/networking/modem-manager-gui/default.nix b/pkgs/applications/networking/modem-manager-gui/default.nix
+index 21748a86e81b..8f2a0b5f1f60 100644
+--- a/pkgs/applications/networking/modem-manager-gui/default.nix
++++ b/pkgs/applications/networking/modem-manager-gui/default.nix
+@@ -15,7 +15,7 @@
+ , ninja
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "modem-manager-gui";
+   version = "0.0.20";
+ 
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     domain = "salsa.debian.org";
+     owner = "debian";
+     repo = "modem-manager-gui";
+-    rev = "upstream%2F${version}";
++    rev = "upstream%2F${finalAttrs.version}";
+     sha256 = "1pjx4rbsxa7gcs628yjkwb0zqrm5xq8pkmp0cfk4flfk1ryflmgr";
+   };
+ 
+@@ -83,4 +83,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     mainProgram = "modem-manager-gui";
+   };
+-}
++})

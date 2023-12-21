@@ -1,94 +1,51 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.graphene: fix build
-Date: Thu, 21 Dec 2023 16:28:34 +0000
-Message-ID: <275856.patch.1f6fe852a6b8@nixpkgs.nixlore.dev>
-In-Reply-To: <275856@nixpkgs.nixlore.dev>
-References: <275856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildFHSEnv, steam: fix privateTmp for sddm, make privateTmp overrideable
+Date: Thu, 21 Dec 2023 16:28:37 +0000
+Message-ID: <275857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275856/commits/1f6fe852a6b8fdb4741dbf494292fc0bb1fd4e9a
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275857
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/graphene/default.nix            | 23 ++++++++++++-------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/graphene/default.nix b/pkgs/development/libraries/graphene/default.nix
-index 2972d5712cba..23b617d4a610 100644
---- a/pkgs/development/libraries/graphene/default.nix
-+++ b/pkgs/development/libraries/graphene/default.nix
-@@ -11,10 +11,13 @@
- , mutest
- , nixosTests
- , glib
-+, withDocumentation ? !stdenv.hostPlatform.isStatic
- , gtk-doc
- , docbook_xsl
- , docbook_xml_dtd_43
-+, buildPackages
- , gobject-introspection
-+, withIntrospection ? lib.meta.availableOn stdenv.hostPlatform gobject-introspection && stdenv.hostPlatform.emulatorAvailable buildPackages
- , makeWrapper
- }:
- 
-@@ -22,7 +25,8 @@ stdenv.mkDerivation rec {
-   pname = "graphene";
-   version = "1.10.8";
- 
--  outputs = [ "out" "dev" "devdoc" ]
-+  outputs = [ "out" "dev" ]
-+    ++ lib.optionals withDocumentation [ "devdoc" ]
-     ++ lib.optionals (stdenv.hostPlatform == stdenv.buildPlatform) [ "installedTests" ];
- 
-   src = fetchFromGitHub {
-@@ -51,15 +55,17 @@ stdenv.mkDerivation rec {
-   ];
- 
-   nativeBuildInputs = [
--    docbook_xml_dtd_43
--    docbook_xsl
--    gtk-doc
-     meson
-     ninja
-     pkg-config
--    gobject-introspection
-     python3
-     makeWrapper
-+  ] ++ lib.optionals withDocumentation [
-+    docbook_xml_dtd_43
-+    docbook_xsl
-+    gtk-doc
-+  ] ++ lib.optionals withIntrospection [
-+    gobject-introspection
-   ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-     mesonEmulatorHook
-   ];
-@@ -73,8 +79,8 @@ stdenv.mkDerivation rec {
-   ];
- 
-   mesonFlags = [
--    "-Dgtk_doc=true"
--    "-Dintrospection=enabled"
-+    (lib.mesonBool "gtk_doc" withDocumentation)
-+    (lib.mesonEnable "introspection" withIntrospection)
-     "-Dinstalled_test_datadir=${placeholder "installedTests"}/share"
-     "-Dinstalled_test_bindir=${placeholder "installedTests"}/libexec"
-   ] ++ lib.optionals stdenv.isAarch32 [
-@@ -87,12 +93,13 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     patchShebangs tests/gen-installed-test.py
-+  '' + lib.optionalString withIntrospection ''
-     PATH=${python3.withPackages (pp: [ pp.pygobject3 pp.tappy ])}/bin:$PATH patchShebangs tests/introspection.py
-   '';
- 
-   postFixup = let
-     introspectionPy = "${placeholder "installedTests"}/libexec/installed-tests/graphene-1.0/introspection.py";
--  in ''
-+  in lib.optionalString withIntrospection ''
-     if [ -x '${introspectionPy}' ] ; then
-       wrapProgram '${introspectionPy}' \
-         --prefix GI_TYPELIB_PATH : "$out/lib/girepository-1.0"
+Binds `XAUTHORITY` into the FHS env if it begins with `/tmp/` and `privateTmp` is true. Fixes steam on sddm + Xorg.
+
+Closes #275384.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275857
+base-commit: 5ff5eaf78033c941adc32f9b07cbc7309a57bb13

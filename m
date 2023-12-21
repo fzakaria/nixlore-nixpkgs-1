@@ -1,22 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "numkem" <numkem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qemu: add rutabaga-gfx-ffi support (aka wayland/vulkan forwarding)
-Date: Thu, 21 Dec 2023 17:02:56 +0000
-Message-ID: <275820.rc1434311823@nixpkgs.nixlore.dev>
-In-Reply-To: <275820.rc1434253205@nixpkgs.nixlore.dev>
-References: <275820@nixpkgs.nixlore.dev> <275820.rc1434253205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugrep: 4.3.6 -> 4.4.1
+Date: Thu, 21 Dec 2023 17:04:40 +0000
+Message-ID: <275741.r1793369374@nixpkgs.nixlore.dev>
+In-Reply-To: <275741@nixpkgs.nixlore.dev>
+References: <275741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275820#discussion_r1434311823
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275741#pullrequestreview-1793369374
+X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -6,6 +6,7 @@
->  , CoreServices, Cocoa, Hypervisor, rez, setfile, vmnet
->  , guestAgentSupport ? (with stdenv.hostPlatform; isLinux || isNetBSD || isOpenBSD || isSunOS || isWindows) && !toolsOnly
->  , numaSupport ? stdenv.isLinux && !stdenv.isAarch32 && !toolsOnly, numactl
-> +, waylandForwardingSupport ? stdenv.isLinux && !nixosTestRunner && !toolsOnly, rutabaga-gfx-ffi
+Approved.
 
-Me neither.  Maybe if you want to emulate a GPU but not have a window for it.
+Works for me, thanks!
+
+Reviewed-by: numkem <numkem@users.noreply.github.com>

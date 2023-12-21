@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.ms-active-directory: 1.12.1 -> 1.13.0
-Date: Thu, 21 Dec 2023 09:37:00 +0000
-Message-ID: <275719.r1792584413@nixpkgs.nixlore.dev>
-In-Reply-To: <275719@nixpkgs.nixlore.dev>
-References: <275719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: 5.2.0 -> 5.2.2
+Date: Thu, 21 Dec 2023 09:37:41 +0000
+Message-ID: <275793.c1865944716@nixpkgs.nixlore.dev>
+In-Reply-To: <275793@nixpkgs.nixlore.dev>
+References: <275793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275719#pullrequestreview-1792584413
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275793#issuecomment-1865944716
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+https://github.com/KDE/krita/compare/v5.2.0...v5.2.2

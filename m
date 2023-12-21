@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "considerate" <considerate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aacgain: use submodules, fix build, update
-Date: Thu, 21 Dec 2023 05:36:16 +0000
-Message-ID: <275682.rc1433534236@nixpkgs.nixlore.dev>
-In-Reply-To: <275682.rc1433474646@nixpkgs.nixlore.dev>
-References: <275682@nixpkgs.nixlore.dev> <275682.rc1433474646@nixpkgs.nixlore.dev>
+Subject: Re: Cannot run chown in fakeRootCommands in dockerTools.buildLayeredImage: invalid argument
+Date: Thu, 21 Dec 2023 05:38:29 +0000
+Message-ID: <275705.c1865509799@nixpkgs.nixlore.dev>
+In-Reply-To: <275705@nixpkgs.nixlore.dev>
+References: <275705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275682#discussion_r1433534236
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275705#issuecomment-1865509799
+X-GitHub-Login: considerate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/aacgain/default.nix b/pkgs/applications/audio/aacgain/default.nix
-> @@ -5,27 +5,20 @@
-> [...]
-> -, faad2
-> -, mp4v2
->  }:
->  
->  stdenv.mkDerivation rec {
->    pname = "aacgain";
-> -  version = "2.0.0";
-> +  version = "2.0.0-2022-07-12";
-
-thanks.
+I tested this a bit. I can change the permissions on the `/src` directory as long as I don't reference the unknown user `1001`.

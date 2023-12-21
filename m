@@ -1,15 +1,19 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: julia.withPackages ["DFTK"]
-Date: Thu, 21 Dec 2023 21:24:20 +0000
-Message-ID: <275802.c1866946356@nixpkgs.nixlore.dev>
-In-Reply-To: <275802@nixpkgs.nixlore.dev>
-References: <275802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.39.0 -> 1.39.1
+Date: Thu, 21 Dec 2023 21:24:40 +0000
+Message-ID: <275874.r1793691091@nixpkgs.nixlore.dev>
+In-Reply-To: <275874@nixpkgs.nixlore.dev>
+References: <275874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275802#issuecomment-1866946356
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275874#pullrequestreview-1793691091
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report! I'll take a look.
+Approved.
+
+LGTM
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

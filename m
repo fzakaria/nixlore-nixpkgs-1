@@ -1,48 +1,50 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] snakemake-interface-executor-plugins: init at 8.1.3
-Date: Thu, 21 Dec 2023 19:34:00 +0000
-Message-ID: <275882.patch.919027873867@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] snakemake-interface-storage-plugins: init at 3.0.0
+Date: Thu, 21 Dec 2023 19:34:01 +0000
+Message-ID: <275882.patch.39ee2523bf5f@nixpkgs.nixlore.dev>
 In-Reply-To: <275882@nixpkgs.nixlore.dev>
 References: <275882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275882/commits/919027873867dfe443e0813c16e0f4ac8c7a538a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275882/commits/39ee2523bf5f5364e4482b8018f39e41bc5eafcc
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 40 +++++++++++++++++++
+ .../default.nix                               | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/snakemake-interface-executor-plugins/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/snakemake-interface-storage-plugins/default.nix
 
-diff --git a/pkgs/development/python-modules/snakemake-interface-executor-plugins/default.nix b/pkgs/development/python-modules/snakemake-interface-executor-plugins/default.nix
+diff --git a/pkgs/development/python-modules/snakemake-interface-storage-plugins/default.nix b/pkgs/development/python-modules/snakemake-interface-storage-plugins/default.nix
 new file mode 100644
-index 000000000000..358fdd614163
+index 000000000000..3d37ec8471ec
 --- /dev/null
-+++ b/pkgs/development/python-modules/snakemake-interface-executor-plugins/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/snakemake-interface-storage-plugins/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, poetry-core
-+, argparse-dataclass
-+, throttler
++, reretry
 +, snakemake-interface-common
++, throttler
++, wrapt
++, snakemake
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "snakemake-interface-executor-plugins";
-+  version = "8.1.3";
++  pname = "snakemake-interface-storage-plugins";
++  version = "3.0.0";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
 +    owner = "snakemake";
 +    repo = pname;
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-QBLdqhR6WrO/zT0Ux5xcUtr5HbrDy91qiWuSjAA5c3E=";
++    hash = "sha256-MinqSMpBlp3pCgQxorkMdrJuO0GExJsO02kg2/mGsFw=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -50,29 +52,30 @@ index 000000000000..358fdd614163
 +  ];
 +
 +  propagatedBuildInputs = [
-+    argparse-dataclass
-+    throttler
++    reretry
 +    snakemake-interface-common
++    throttler
++    wrapt
 +  ];
 +
-+  pythonImportsCheck = [ "snakemake_interface_executor_plugins" ];
++  pythonImportsCheck = [ "snakemake_interface_storage_plugins" ];
 +
 +  meta = with lib; {
-+    description = "This package provides a stable interface for interactions between Snakemake and its executor plugins";
-+    homepage = "https://github.com/snakemake/snakemake-interface-executor-plugins";
++    description = "This package provides a stable interface for interactions between Snakemake and its storage plugins";
++    homepage = "https://github.com/snakemake/snakemake-interface-storage-plugins";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ veprbl ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b8d23ec0f7e9..9b915428fd74 100644
+index 9b915428fd74..e539bdce460c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13278,6 +13278,8 @@ self: super: with self; {
+@@ -13280,6 +13280,8 @@ self: super: with self; {
  
-   snakemake-interface-common = callPackage ../development/python-modules/snakemake-interface-common { };
+   snakemake-interface-executor-plugins = callPackage ../development/python-modules/snakemake-interface-executor-plugins { };
  
-+  snakemake-interface-executor-plugins = callPackage ../development/python-modules/snakemake-interface-executor-plugins { };
++  snakemake-interface-storage-plugins = callPackage ../development/python-modules/snakemake-interface-storage-plugins { };
 +
    snakebite = callPackage ../development/python-modules/snakebite { };
  

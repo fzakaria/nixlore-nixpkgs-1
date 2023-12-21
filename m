@@ -1,27 +1,24 @@
-From: "Sixstring982" <Sixstring982@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.minttea: init at 0.0.1
-Date: Thu, 21 Dec 2023 22:43:30 +0000
-Message-ID: <275721.rc1434568346@nixpkgs.nixlore.dev>
-In-Reply-To: <275721.rc1434516987@nixpkgs.nixlore.dev>
-References: <275721@nixpkgs.nixlore.dev> <275721.rc1434516987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: assert that only one of the *Support arguments is true
+Date: Thu, 21 Dec 2023 22:44:09 +0000
+Message-ID: <275807.rc1434568633@nixpkgs.nixlore.dev>
+In-Reply-To: <275807.patch.ded8563fb360@nixpkgs.nixlore.dev>
+References: <275807@nixpkgs.nixlore.dev> <275807.patch.ded8563fb360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275721#discussion_r1434568346
-X-GitHub-Login: Sixstring982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275807#discussion_r1434568633
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/minttea/default.nix b/pkgs/development/ocaml-modules/minttea/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/leostera/minttea/releases/download/${version}/minttea-${version}.tbz";
-> +    hash = "sha256-+4nVeYKx2A2i2nll/PbStcEa+Dvxd0T7e/KsdJqY4bI=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    mdx
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -22,6 +22,10 @@
+>  , pkg-config
+>  }:
+>  
+> +assert lib.assertMsg
+> +  (lib.count lib.id [openclSupport openblasSupport rocmSupport] == 1)
+> +  "When calling llama-cpp exactly one of the options openclSupport, openblasSupport and rocmSupport should be true!";
 
-OK, I removed `mdx`. Looks like I can build without it!
+nitpick: I think the wording could be improved: `llama-cpp: exactly one  of openclSupport, openblasSupport and rocmSupport should be enabled`

@@ -1,29 +1,41 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aacgain: use submodules, fix build, update
-Date: Thu, 21 Dec 2023 04:30:44 +0000
-Message-ID: <275682.rc1433474646@nixpkgs.nixlore.dev>
-In-Reply-To: <275682.patch.a8629016228e@nixpkgs.nixlore.dev>
-References: <275682@nixpkgs.nixlore.dev> <275682.patch.a8629016228e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cirq-core: 1.2.0 -> 1.3.0
+Date: Thu, 21 Dec 2023 04:34:47 +0000
+Message-ID: <275664.c1865462816@nixpkgs.nixlore.dev>
+In-Reply-To: <275664@nixpkgs.nixlore.dev>
+References: <275664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275682#discussion_r1433474646
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275664#issuecomment-1865462816
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/aacgain/default.nix b/pkgs/applications/audio/aacgain/default.nix
-> @@ -5,27 +5,20 @@
-> [...]
-> -, faad2
-> -, mp4v2
->  }:
->  
->  stdenv.mkDerivation rec {
->    pname = "aacgain";
-> -  version = "2.0.0";
-> +  version = "2.0.0-2022-07-12";
+Result of `nixpkgs-review pr 275664` at 267f6589 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  version = "2.0.0-unstable-2022-07-12";
-```
+  6 packages failed to build:
+
+- python310Packages.cirq
+- python310Packages.cirq-ft <https://gist.github.com/natsukium/7fa91ca63ece055e2d5aae772eac433c>
+- python310Packages.cirq-google <https://gist.github.com/natsukium/216a08d8c0a75bd5b53474b1a36a7ee6>
+- python311Packages.cirq
+- python311Packages.cirq-ft <https://gist.github.com/natsukium/951d15def1885a861fcbd9c03a88458a>
+- python311Packages.cirq-google <https://gist.github.com/natsukium/5cb1722d21288c2da3422b381ef1839b>
+
+  14 packages built successfully:
+
+- python310Packages.cirq-aqt
+- python310Packages.cirq-core
+- python310Packages.cirq-ionq
+- python310Packages.cirq-pasqal
+- python310Packages.cirq-rigetti
+- python310Packages.cirq-web
+- python310Packages.stim
+- python311Packages.cirq-aqt
+- python311Packages.cirq-core
+- python311Packages.cirq-ionq
+- python311Packages.cirq-pasqal
+- python311Packages.cirq-rigetti
+- python311Packages.cirq-web
+- python311Packages.stim

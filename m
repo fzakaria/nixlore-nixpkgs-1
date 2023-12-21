@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.podman: 4.8.0.post1 -> 4.8.1
-Date: Thu, 21 Dec 2023 18:07:58 +0000
-Message-ID: <275870.patch.9943f17e0da8@nixpkgs.nixlore.dev>
-In-Reply-To: <275870@nixpkgs.nixlore.dev>
-References: <275870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `lib.converge`: Deprecate
+Date: Thu, 21 Dec 2023 18:20:52 +0000
+Message-ID: <275760.c1866742463@nixpkgs.nixlore.dev>
+In-Reply-To: <275760@nixpkgs.nixlore.dev>
+References: <275760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275870/commits/9943f17e0da860a291e4e5d9d86557a3235254a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275760#issuecomment-1866742463
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/podman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The function is not obsolete - just bad.
 
-diff --git a/pkgs/development/python-modules/podman/default.nix b/pkgs/development/python-modules/podman/default.nix
-index 9624f322a74e..a76e6559b69e 100644
---- a/pkgs/development/python-modules/podman/default.nix
-+++ b/pkgs/development/python-modules/podman/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "podman";
--  version = "4.8.0.post1";
-+  version = "4.8.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "containers";
-     repo = "podman-py";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-d7rNXqYeeDHilzNc1jcIWq7rNcYZCvlf9ipu1m3oFfw=";
-+    hash = "sha256-KecYH3fUaWNXx6WQ0NFmEm8o4OkOyYfSHIAh2p+Am1k=";
-   };
- 
-   nativeBuildInputs = [
+All instances of this function being used in Nixpkgs have a better solution. So the function is not just bad by itself, it also leads to poor code being written with it. And this extends to third-party code: In a quick search I couldn't find any good uses for it. I think that's very good grounds for deprecating a function..
+
+And, in the off chance that it _did_ actually have a good use case, we can still bring it back, or find a better replacement, but then with an _actual_ use case. And that's what I'm doing with `filterAttrsRecursiveBottomUp`.
+
+Really, `converge` should never have been added, and indeed, the original reason for it being added (see https://github.com/nixos/nixpkgs/commit/67b1265fb3d38ead5a57fee838405a2d997777c2) is being addressed in this PR by using `builtins.genericClosure` instead.

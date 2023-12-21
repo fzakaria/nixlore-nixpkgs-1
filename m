@@ -1,15 +1,15 @@
-From: "yannham" <yannham@users.noreply.github.com>
+From: "Sporesirius" <Sporesirius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] auto-patchelf: add support for __structuredAttrs
-Date: Thu, 21 Dec 2023 14:27:19 +0000
-Message-ID: <272752.c1866363418@nixpkgs.nixlore.dev>
-In-Reply-To: <272752@nixpkgs.nixlore.dev>
-References: <272752@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_alsa-ucm-conf:_apply_patch_to_fix_SplitPCM:_Dev?= =?utf-8?q?ice_argument_may_not_b=E2=80=A6?=
+Date: Thu, 21 Dec 2023 14:33:50 +0000
+Message-ID: <272991.c1866376999@nixpkgs.nixlore.dev>
+In-Reply-To: <272991@nixpkgs.nixlore.dev>
+References: <272991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272752#issuecomment-1866363418
-X-GitHub-Login: yannham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272991#issuecomment-1866376999
+X-GitHub-Login: Sporesirius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil done in the last commit (update via force push). This test looks more solid :slightly_smiling_face: and indeed the test fails if I add the path with spaces when `__structureAttrs` is set to `false`.
+Hi @SuperSandro2000, can you please review this PR.

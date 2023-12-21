@@ -1,51 +1,56 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "arthsmn" <arth.sh@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flowtime: fix build
-Date: Thu, 21 Dec 2023 22:15:50 +0000
-Message-ID: <275906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flowtime: fix build
+Date: Thu, 21 Dec 2023 22:15:51 +0000
+Message-ID: <275906.patch.cf436245785d@nixpkgs.nixlore.dev>
+In-Reply-To: <275906@nixpkgs.nixlore.dev>
+References: <275906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275906/commits/cf436245785d651423c0d54ceb62484abedf8100
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This reverts some parts of [an older PR](https://github.com/NixOS/nixpkgs/pull/272124) that made the app unusable, as well as adding a dependency.
-
-Fixes: https://github.com/NixOS/nixpkgs/pull/272124#issuecomment-1866926457
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/flowtime/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275906
-base-commit: 30cd89625c46c801946da2c5d249dc5c0cb37da5
+diff --git a/pkgs/applications/misc/flowtime/default.nix b/pkgs/applications/misc/flowtime/default.nix
+index f2c80a35beb6..6637cb878191 100644
+--- a/pkgs/applications/misc/flowtime/default.nix
++++ b/pkgs/applications/misc/flowtime/default.nix
+@@ -5,12 +5,14 @@
+ , meson
+ , ninja
+ , wrapGAppsHook4
++, gst_all_1
+ , libadwaita
+ , libxml2
+ , desktop-file-utils
+ , pkg-config
+ , libportal-gtk4
+ , blueprint-compiler
++, appstream-glib
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -32,13 +34,17 @@ stdenv.mkDerivation rec {
+     pkg-config
+     vala
+     wrapGAppsHook4
++    appstream-glib
+   ];
+ 
+   buildInputs = [
+     libadwaita
+     libxml2
+     libportal-gtk4
+-  ];
++  ] ++ (with gst_all_1; [
++    gstreamer
++    gst-plugins-base
++  ]);
+ 
+   meta = with lib; {
+     description = "Get what motivates you done, without losing concentration";

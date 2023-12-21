@@ -1,55 +1,131 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] neondb: init at 4459
-Date: Thu, 21 Dec 2023 18:56:28 +0000
-Message-ID: <275877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] neondb: init at 9129
+Date: Thu, 21 Dec 2023 18:56:29 +0000
+Message-ID: <275877.patch.c9380bc2a1bf@nixpkgs.nixlore.dev>
+In-Reply-To: <275877@nixpkgs.nixlore.dev>
+References: <275877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275877/commits/c9380bc2a1bf9b0edb5ba609ae2087ba57cb4ad4
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Neon is a serverless open-source alternative to AWS Aurora Postgres. It separates storage and compute and substitutes the PostgreSQL storage layer by redistributing data across a cluster of nodes.
-
-https://neon.tech/
-
-Note that neondb will not work with standard postgresql included in nixpkgs, neondb-specific postgres fork and extensions will be added in further PRs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 Fixes: https://github.com/NixOS/nixpkgs/issues/256202
-
 ---
+ pkgs/by-name/ne/neondb/package.nix | 105 +++++++++++++++++++++++++++++
+ 1 file changed, 105 insertions(+)
+ create mode 100644 pkgs/by-name/ne/neondb/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275877
-base-commit: b0db7f491d2cc2f578eee685d2f2fb37f7e58b9e
+diff --git a/pkgs/by-name/ne/neondb/package.nix b/pkgs/by-name/ne/neondb/package.nix
+new file mode 100644
+index 000000000000..0d5804e91ced
+--- /dev/null
++++ b/pkgs/by-name/ne/neondb/package.nix
+@@ -0,0 +1,105 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  stdenv,
++  symlinkJoin,
++
++  pkg-config,
++  protobuf,
++  postgresql_14_neon,
++  postgresql_15_neon,
++  postgresql_16_neon,
++  postgresql_17_neon,
++
++  openssl,
++}:
++
++let
++  version = "9129";
++  mergePg = name: pg: symlinkJoin { inherit name; paths = [ pg pg.dev pg.pg_config ]; };
++  pg14 = mergePg "pg-neon-v14" postgresql_14_neon;
++  pg15 = mergePg "pg-neon-v15" postgresql_15_neon;
++  pg16 = mergePg "pg-neon-v16" postgresql_16_neon;
++  pg17 = mergePg "pg-neon-v17" postgresql_17_neon;
++in
++
++rustPlatform.buildRustPackage {
++  pname = "neondb";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "neondatabase";
++    repo = "neon";
++    rev = "release-${version}";
++    hash = "sha256-n5o4mHs6JJHTDTY0TnzRg3lKpSQKzYEe1nIXFGkRJJw=";
++  };
++
++  cargoHash = "sha256-C9EatnwZr+QjIzGa44bZPjMJptKLrpjCL2ZXJ+jpAeU=";
++
++  # walproposer wants only postgresql_16, and generates some platform-dependent
++  # code, based on platforms ABI. I have no idea how to make it work with crosscompilation.
++  #
++  # postgres-ffi generates code for v14, v15 and v16, I think we don't need all of them,
++  # but in the time being we have dependency on 3 of them. Upstream changes are needed.
++  # Generated code should be platform-independent, bindgen emits isize for size_t etc,
++  # and postgres functions are the same between platforms.
++  #
++  # walproposer also wants to see libpgport.a at libs/walproposer-lib path for some reason.
++  postPatch = ''
++    mkdir pg_install
++    ln -s ${pg14} pg_install/v14
++    ln -s ${pg15} pg_install/v15
++    ln -s ${pg16} pg_install/v16
++    ln -s ${pg17} pg_install/v17
++    mkdir -p pg_install/build/walproposer-lib
++    ln -s ${pg17}/lib/lib{walproposer,pg{common,port}}.a pg_install/build/walproposer-lib/
++  '';
++
++  nativeBuildInputs = [
++    pkg-config
++    protobuf
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    openssl
++  ];
++  cargoBuildFlags = [
++    "--bin"
++    "pg_sni_router"
++    "--bin"
++    "proxy"
++    "--bin"
++    "pageserver"
++    "--bin"
++    "pagectl"
++    "--bin"
++    "safekeeper"
++    "--bin"
++    "storage_broker"
++    "--bin"
++    "storage_controller"
++    "--bin"
++    "storage_scrubber"
++    "--bin"
++    "storcon_cli"
++    "--bin"
++    "pagectl"
++    "--bin"
++    "compute_ctl"
++  ];
++
++  # Required setup is too complicated.
++  doCheck = false;
++
++  meta = {
++    homepage = "https://neon.tech/";
++    description = "Neon is a serverless open-source alternative to AWS Aurora Postgres. It separates storage and compute and substitutes the PostgreSQL storage layer by redistributing data across a cluster of nodes.";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ lach ];
++    platforms = lib.platforms.unix;
++
++    broken = stdenv.buildPlatform != stdenv.hostPlatform;
++  };
++}

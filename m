@@ -1,72 +1,57 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/21] python311Packages.jupyter-client: 8.3.1 -> 8.6.0
-Date: Thu, 21 Dec 2023 10:42:11 +0000
-Message-ID: <275799.patch.ba29c2752d64@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/21] python311Packages.jupyter-client: refactor
+Date: Thu, 21 Dec 2023 10:42:12 +0000
+Message-ID: <275799.patch.c532e6af27e9@nixpkgs.nixlore.dev>
 In-Reply-To: <275799@nixpkgs.nixlore.dev>
 References: <275799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275799/commits/ba29c2752d64a391872d040968218caa7fe12399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275799/commits/c532e6af27e9b2977a18d7b3984bdb6dd02921fc
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jupyter-client/default.nix      | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+ .../python-modules/jupyter-client/default.nix        | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/jupyter-client/default.nix b/pkgs/development/python-modules/jupyter-client/default.nix
-index 014b67cb4b46..70aef6848eb6 100644
+index 70aef6848eb6..ad428c1c8a95 100644
 --- a/pkgs/development/python-modules/jupyter-client/default.nix
 +++ b/pkgs/development/python-modules/jupyter-client/default.nix
-@@ -1,28 +1,24 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, entrypoints
- , jupyter-core
- , hatchling
--, nest-asyncio
- , python-dateutil
- , pyzmq
- , tornado
- , traitlets
--, isPyPy
--, py
- , pythonOlder
- , importlib-metadata
+@@ -12,12 +12,13 @@
  }:
  
  buildPythonPackage rec {
-   pname = "jupyter_client";
--  version = "8.3.1";
--  format = "pyproject";
-+  version = "8.6.0";
-+  pyproject = true;
+-  pname = "jupyter_client";
++  pname = "jupyter-client";
+   version = "8.6.0";
+   pyproject = true;
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-YClLLVuGk1bIk/V7God+plENYNRc9LOAV/FnLYVpmsk=";
-+    hash = "sha256-BkIkS7g7R2SuYNB+AQ4V8OLSdexOkYqPe4D7vvPKYMc=";
+-    inherit pname version;
++    pname = "jupyter_client";
++    inherit version;
+     hash = "sha256-BkIkS7g7R2SuYNB+AQ4V8OLSdexOkYqPe4D7vvPKYMc=";
    };
  
-   nativeBuildInputs = [
-@@ -30,16 +26,14 @@ buildPythonPackage rec {
+@@ -35,12 +36,17 @@ buildPythonPackage rec {
+     importlib-metadata
    ];
  
-   propagatedBuildInputs = [
--    entrypoints
-     jupyter-core
--    nest-asyncio
-     python-dateutil
-     pyzmq
-     tornado
-     traitlets
-   ] ++ lib.optionals (pythonOlder "3.10") [
-     importlib-metadata
--  ] ++ lib.optional isPyPy py;
++  pythonImportsCheck = [
++    "jupyter_client"
 +  ];
- 
++
    # Circular dependency with ipykernel
    doCheck = false;
+ 
+   meta = {
+     description = "Jupyter protocol implementation and client libraries";
+-    homepage = "https://jupyter.org/";
++    homepage = "https://github.com/jupyter/jupyter_client";
++    changelog = "https://github.com/jupyter/jupyter_client/blob/v${version}/CHANGELOG.md";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ fridh ];
+   };

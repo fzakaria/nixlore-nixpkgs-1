@@ -1,17 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal: fix build when doCheck = false
-Date: Thu, 21 Dec 2023 20:30:27 +0000
-Message-ID: <275867.r1793637279@nixpkgs.nixlore.dev>
-In-Reply-To: <275867@nixpkgs.nixlore.dev>
-References: <275867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pyairvisual: 2023.11.0 -> 2023.12.0
+Date: Thu, 21 Dec 2023 20:31:33 +0000
+Message-ID: <275886.c1866893507@nixpkgs.nixlore.dev>
+In-Reply-To: <275886@nixpkgs.nixlore.dev>
+References: <275886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275867#pullrequestreview-1793637279
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275886#issuecomment-1866893507
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 275886` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is expected, `doCheck` disabled running tests but Meson has no idea they will not run. If you want to make `doCheck = false` work, you should also disable building/configuring tests.
+  4 packages built:
+
+- python310Packages.pyairvisual
+- python310Packages.pyairvisual.dist
+- python311Packages.pyairvisual
+- python311Packages.pyairvisual.dist

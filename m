@@ -1,23 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore: 4.1.1 -> 4.2.0
-Date: Thu, 21 Dec 2023 10:49:07 +0000
-Message-ID: <275257.c1866042339@nixpkgs.nixlore.dev>
-In-Reply-To: <275257@nixpkgs.nixlore.dev>
-References: <275257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nlohmann_json_schema_validator: init at 2.3.0
+Date: Thu, 21 Dec 2023 11:13:48 +0000
+Message-ID: <275224.rc1433931850@nixpkgs.nixlore.dev>
+In-Reply-To: <275224.patch.f6b24b3b68df@nixpkgs.nixlore.dev>
+References: <275224@nixpkgs.nixlore.dev> <275224.patch.f6b24b3b68df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275257#issuecomment-1866042339
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275224#discussion_r1433931850
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We haven't had any further progress with using system libraries since 4.1.1 right? Otherwise, seems to run fine for me.
+> diff --git a/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix b/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    hash = "sha256-Ybr5dNmjBBPTYPvgorJ6t2+zvAjxYQISWXJmgUVHBVE=";
+> +  };
+> +
+> +  buildInputs = [ nlohmann_json ];
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  meta = {
+> +    description = "JSON schema validator for JSON for Modern C++ ";
 
-I had progress with some of the bundled libraries, and I suggested a PR upstream at:
-
-https://github.com/musescore/MuseScore/pull/19795
-
-However, upstream doesn't seem to care much about it... Do we want to pull my patch to our distribution? I'm not sure... I will note I tested my patch with the Nixpkgs build.
-
-I'm still fighting in fixing the nixosTest... It's a matter of hitting the right keys inside the VM.
+```suggestion
+    description = "JSON schema validator for JSON for Modern C++";
+```

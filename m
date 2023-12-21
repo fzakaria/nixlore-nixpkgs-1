@@ -1,17 +1,15 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sql-proxy: 2.7.2 -> 2.8.1
-Date: Thu, 21 Dec 2023 08:52:26 +0000
-Message-ID: <274471.r1792502863@nixpkgs.nixlore.dev>
-In-Reply-To: <274471@nixpkgs.nixlore.dev>
-References: <274471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eos-installer: 5.0.2 -> 5.1.0
+Date: Thu, 21 Dec 2023 15:00:50 +0000
+Message-ID: <274544.merged.1703170850@nixpkgs.nixlore.dev>
+In-Reply-To: <274544@nixpkgs.nixlore.dev>
+References: <274544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274471#pullrequestreview-1792502863
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274544
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: totoroot <totoroot@users.noreply.github.com>
+Merged into master as 61db89f44d68c4d183a62c051fbdbbc9d0aa3b42.

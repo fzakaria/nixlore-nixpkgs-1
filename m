@@ -1,54 +1,46 @@
-From: "philipp-baumann" <philipp-baumann@users.noreply.github.com>
+From: "Philipp Baumann" <baumann-philipp@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] soci: fix darwin build
-Date: Thu, 21 Dec 2023 19:39:04 +0000
-Message-ID: <275884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] soci: fix darwin build
+Date: Thu, 21 Dec 2023 19:39:05 +0000
+Message-ID: <275884.patch.c1a504fbdb0f@nixpkgs.nixlore.dev>
+In-Reply-To: <275884@nixpkgs.nixlore.dev>
+References: <275884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275884/commits/c1a504fbdb0fbee5d6f3fb3a73830b30d818e287
 X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is a draft PR to fix current `soci` in nixpkgs for `aarch64-darwin`, which currently fails, with this message. I found this issue while working on a local branch to fix [nixpkgs rstudio](https://github.com/NixOS/nixpkgs/blob/54aac082a4d9bb5bbc5c4e899603abfb76a3f6d6/pkgs/applications/editors/rstudio/default.nix#L102) for the same architecture. Please note this is my first PR. Happy to adapt according to your tips :-)
-```sh
-ld: file not found: /System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos for architecture arm64
-clang-16: error: linker command failed with exit code 1 (use -v to see invocation)
-```
-## Things done
-
-- added `darwin.apple_sdk_11_0.frameworks` to `nativeBuildInputs`.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
 ---
+ pkgs/development/libraries/soci/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275884
-base-commit: 96fe49217bf246ace225d30671ff8fb8412ceaff
+diff --git a/pkgs/development/libraries/soci/default.nix b/pkgs/development/libraries/soci/default.nix
+index 154924922ad0..007a4fbaf7bf 100644
+--- a/pkgs/development/libraries/soci/default.nix
++++ b/pkgs/development/libraries/soci/default.nix
+@@ -4,9 +4,12 @@
+ , sqlite
+ , postgresql
+ , boost
++, darwin
+ , lib, stdenv
+ }:
+-
++let
++  inherit (darwin.apple_sdk_11_0.frameworks) Kerberos;
++in
+ stdenv.mkDerivation rec {
+   pname = "soci";
+   version = "4.0.2";
+@@ -34,6 +37,8 @@ stdenv.mkDerivation rec {
+     sqlite
+     postgresql
+     boost
++  ] ++ lib.optionals stdenv.isDarwin [
++    Kerberos
+   ];
+ 
+   meta = with lib; {

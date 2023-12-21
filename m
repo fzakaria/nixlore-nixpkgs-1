@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aseprite: 1.3 -> 1.3.2
-Date: Thu, 21 Dec 2023 00:18:11 +0000
-Message-ID: <273896.merged.1703117891@nixpkgs.nixlore.dev>
-In-Reply-To: <273896@nixpkgs.nixlore.dev>
-References: <273896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel_6: Fix empty bzlmod lock file
+Date: Thu, 21 Dec 2023 00:41:28 +0000
+Message-ID: <273774.r1791953299@nixpkgs.nixlore.dev>
+In-Reply-To: <273774@nixpkgs.nixlore.dev>
+References: <273774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273896
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273774#pullrequestreview-1791953299
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7976f22c685f9c6e28be644806f0f1901813203.
+Approved.
+
+Reviewed-by: uri-canva <uri-canva@users.noreply.github.com>

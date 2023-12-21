@@ -1,131 +1,99 @@
 From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] neondb: init at 9129
-Date: Thu, 21 Dec 2023 18:56:29 +0000
-Message-ID: <275877.patch.c9380bc2a1bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos.formats: add arguments format
+Date: Thu, 21 Dec 2023 18:56:30 +0000
+Message-ID: <275877.patch.f83aa8681cc8@nixpkgs.nixlore.dev>
 In-Reply-To: <275877@nixpkgs.nixlore.dev>
 References: <275877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275877/commits/c9380bc2a1bf9b0edb5ba609ae2087ba57cb4ad4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275877/commits/f83aa8681cc8c8181dd3a3445573bdebdbc1eb3c
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/256202
 ---
- pkgs/by-name/ne/neondb/package.nix | 105 +++++++++++++++++++++++++++++
- 1 file changed, 105 insertions(+)
- create mode 100644 pkgs/by-name/ne/neondb/package.nix
+ lib/generators.nix        | 42 +++++++++++++++++++++++++++++++++++++--
+ pkgs/pkgs-lib/formats.nix | 18 +++++++++++++++++
+ 2 files changed, 58 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ne/neondb/package.nix b/pkgs/by-name/ne/neondb/package.nix
-new file mode 100644
-index 000000000000..0d5804e91ced
---- /dev/null
-+++ b/pkgs/by-name/ne/neondb/package.nix
-@@ -0,0 +1,105 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  stdenv,
-+  symlinkJoin,
+diff --git a/lib/generators.nix b/lib/generators.nix
+index d20abb6264ab..3a98c5edabbb 100644
+--- a/lib/generators.nix
++++ b/lib/generators.nix
+@@ -902,8 +902,46 @@ rec {
+     _type = "lua-inline";
+     inherit expr;
+   };
+-}
+-// {
 +
-+  pkg-config,
-+  protobuf,
-+  postgresql_14_neon,
-+  postgresql_15_neon,
-+  postgresql_16_neon,
-+  postgresql_17_neon,
++  ## -- SHELL ARGUMENT GENERATORS --
 +
-+  openssl,
-+}:
++  mkShellArgument = {prefix ? "--", sep ? " ", enablePrefix? "", disablePrefix ? null, ...}: k: v:
++    let
++      err = t: v: abort
++        ("generators.mkShellArguments: " +
++         "${t} not supported: ${toPretty {} v}");
++    in if isInt v then "${prefix}${k}${sep}${toString v}"
++    else if lib.isDerivation v then "${prefix}${k}${sep}${toString v}"
++    else if lib.isString v then "${prefix}${k}${sep}${v}"
++    else if lib.isBool v then (
++      if disablePrefix == null then "${prefix}${k}${sep}${if v then "true" else "false"}"
++      else "${prefix}${if v then enablePrefix else disablePrefix}${k}"
++    )
++    else if null == v then ""
++    else if isAttrs v then err "attrsets" v
++    else if isFunction v then err "functions" v
++    else if isFloat v then floatToString v
++    else err "this value is" (toString v);
 +
-+let
-+  version = "9129";
-+  mergePg = name: pg: symlinkJoin { inherit name; paths = [ pg pg.dev pg.pg_config ]; };
-+  pg14 = mergePg "pg-neon-v14" postgresql_14_neon;
-+  pg15 = mergePg "pg-neon-v15" postgresql_15_neon;
-+  pg16 = mergePg "pg-neon-v16" postgresql_16_neon;
-+  pg17 = mergePg "pg-neon-v17" postgresql_17_neon;
-+in
-+
-+rustPlatform.buildRustPackage {
-+  pname = "neondb";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "neondatabase";
-+    repo = "neon";
-+    rev = "release-${version}";
-+    hash = "sha256-n5o4mHs6JJHTDTY0TnzRg3lKpSQKzYEe1nIXFGkRJJw=";
++  /* Generate a bash arguments line, where every argument is prefixed with prefix,
++   * arguments will be delimited by argSep, and every argument consists of key k and value v, separated
++   * by sep.
++   *
++   * If disablePrefix is null, then boolean values will be passed literally:
++   * mkShellArguments {} { arg = true; }
++   * > --arg true
++   *
++   * If not, then true argument will be passed literally, and false will be prefixed:
++   * mkShellArguments {} { a = true; b = false, disablePrefix = "disable-" }
++   * > --a --disable-b
++   */
++  mkShellArguments = {argSep ? " ", ...} @ opts:
++  let mkArgument' = k: v:
++    if lib.isList v then (map (mkShellArgument opts k) v)
++    else [(mkShellArgument opts k v)];
++  in attrs:
++    concatStringsSep argSep (lib.concatLists (mapAttrsToList (mkArgument') attrs));
++} // {
+   /**
+     Generates JSON from an arbitrary (non-function) value.
+     For more information see the documentation of the builtin.
+diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+index a38b92f9444f..0809ecbb29e4 100644
+--- a/pkgs/pkgs-lib/formats.nix
++++ b/pkgs/pkgs-lib/formats.nix
+@@ -1110,4 +1110,22 @@ optionalAttrs allowAliases aliases
+       generate = name: value: jsonFormat.generate name (mapAttrs (_: transform) value);
+     };
+ 
++  # It doesn't require any of pkgs, but still uses nix module type system.
++  shellArgs = opts: {
++    type = let
++      singleValue = [
++        bool
++        float
++        int
++        path
++        str
++      ];
++      valueType = oneOf (singleValue ++ [
++        (listOf (oneOf singleValue))
++      ]) // {
++        description = "Shell argument value";
++      };
++    in attrsOf valueType;
++    generateSystemd = attrs: lib.generators.mkShellArguments (opts // {argSep = "\\\n";}) attrs;
 +  };
-+
-+  cargoHash = "sha256-C9EatnwZr+QjIzGa44bZPjMJptKLrpjCL2ZXJ+jpAeU=";
-+
-+  # walproposer wants only postgresql_16, and generates some platform-dependent
-+  # code, based on platforms ABI. I have no idea how to make it work with crosscompilation.
-+  #
-+  # postgres-ffi generates code for v14, v15 and v16, I think we don't need all of them,
-+  # but in the time being we have dependency on 3 of them. Upstream changes are needed.
-+  # Generated code should be platform-independent, bindgen emits isize for size_t etc,
-+  # and postgres functions are the same between platforms.
-+  #
-+  # walproposer also wants to see libpgport.a at libs/walproposer-lib path for some reason.
-+  postPatch = ''
-+    mkdir pg_install
-+    ln -s ${pg14} pg_install/v14
-+    ln -s ${pg15} pg_install/v15
-+    ln -s ${pg16} pg_install/v16
-+    ln -s ${pg17} pg_install/v17
-+    mkdir -p pg_install/build/walproposer-lib
-+    ln -s ${pg17}/lib/lib{walproposer,pg{common,port}}.a pg_install/build/walproposer-lib/
-+  '';
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    protobuf
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ];
-+  cargoBuildFlags = [
-+    "--bin"
-+    "pg_sni_router"
-+    "--bin"
-+    "proxy"
-+    "--bin"
-+    "pageserver"
-+    "--bin"
-+    "pagectl"
-+    "--bin"
-+    "safekeeper"
-+    "--bin"
-+    "storage_broker"
-+    "--bin"
-+    "storage_controller"
-+    "--bin"
-+    "storage_scrubber"
-+    "--bin"
-+    "storcon_cli"
-+    "--bin"
-+    "pagectl"
-+    "--bin"
-+    "compute_ctl"
-+  ];
-+
-+  # Required setup is too complicated.
-+  doCheck = false;
-+
-+  meta = {
-+    homepage = "https://neon.tech/";
-+    description = "Neon is a serverless open-source alternative to AWS Aurora Postgres. It separates storage and compute and substitutes the PostgreSQL storage layer by redistributing data across a cluster of nodes.";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ lach ];
-+    platforms = lib.platforms.unix;
-+
-+    broken = stdenv.buildPlatform != stdenv.hostPlatform;
-+  };
-+}
+ }

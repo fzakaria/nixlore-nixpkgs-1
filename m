@@ -1,36 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aacgain: use submodules, fix build, update
-Date: Thu, 21 Dec 2023 06:25:08 +0000
-Message-ID: <275682.c1865595283@nixpkgs.nixlore.dev>
-In-Reply-To: <275682@nixpkgs.nixlore.dev>
-References: <275682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modem-manager-gui: house keeping; switch to `finalAttrs` pattern
+Date: Thu, 21 Dec 2023 06:45:18 +0000
+Message-ID: <275748.r1792311992@nixpkgs.nixlore.dev>
+In-Reply-To: <275748@nixpkgs.nixlore.dev>
+References: <275748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275682#issuecomment-1865595283
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275748#pullrequestreview-1792311992
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275682` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  10 packages built:
-
-- aacgain
-- beets
-- beets-unstable
-- beets-unstable.dist
-- beets-unstable.doc
-- beets-unstable.man
-- beets.dist
-- beets.doc
-- beets.man
-- libsForQt5.soundkonverter
-
----
-
-Result of `nixpkgs-review pr 275682` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- aacgain
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

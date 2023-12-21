@@ -1,34 +1,32 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] linux_6_1: 6.1.68 -> 6.1.69
+Subject: [PATCH 1/1] linkerd_stable: 2.14.6 -> 2.14.7
 Date: Thu, 21 Dec 2023 02:05:55 +0000
-Message-ID: <275758.patch.c1dbde1d2ff2@nixpkgs.nixlore.dev>
-In-Reply-To: <275758@nixpkgs.nixlore.dev>
-References: <275758@nixpkgs.nixlore.dev>
+Message-ID: <275759.patch.7ae4918c7dc1@nixpkgs.nixlore.dev>
+In-Reply-To: <275759@nixpkgs.nixlore.dev>
+References: <275759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275758/commits/c1dbde1d2ff221c9300614310603cf4c1f2eccd4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275759/commits/7ae4918c7dc1511f6b74e710ba0fb8a203198465
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0e0566d0be5e54590414fb1ddd22919e236580ac)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ pkgs/applications/networking/cluster/linkerd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index d11a0b2d6574..bddd68d46ae4 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -8,8 +8,8 @@
-         "hash": "sha256:1dfbbydmayfj9npx3z0g38p574pmcx3qgs49dv0npigl48wd9yvq"
-     },
-     "6.1": {
--        "version": "6.1.68",
--        "hash": "sha256:1qc4cwqlfni9i6mzh6arghdsd842hp9lb7s832dxw1p261mg4prn"
-+        "version": "6.1.69",
-+        "hash": "sha256:0hdm28k49kmy9r96hckps0bvvaq9m06l72n8ih305rccs6a2cgby"
-     },
-     "5.15": {
-         "version": "5.15.144",
+diff --git a/pkgs/applications/networking/cluster/linkerd/default.nix b/pkgs/applications/networking/cluster/linkerd/default.nix
+index 09c0fc69ed88..49697b777141 100644
+--- a/pkgs/applications/networking/cluster/linkerd/default.nix
++++ b/pkgs/applications/networking/cluster/linkerd/default.nix
+@@ -2,7 +2,7 @@
+ 
+ (callPackage ./generic.nix { }) {
+   channel = "stable";
+-  version = "2.14.6";
+-  sha256 = "0q0c2gd7d7ws4v4lqql6l3l68g5kjypfmcc0vwyy0xx68z8sxm75";
++  version = "2.14.7";
++  sha256 = "0mrnyb98h4614aa3i3ki3gz3rsp60qy038phgmp3x9s0gq11bd23";
+   vendorHash = "sha256-bGl8IZppwLDS6cRO4HmflwIOhH3rOhE/9slJATe+onI=";
+ }

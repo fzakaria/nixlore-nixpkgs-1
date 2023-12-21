@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] `pkgs/by-name`: Enable gradual migration checks and add `run-local.sh`
-Date: Thu, 21 Dec 2023 20:06:09 +0000
-Message-ID: <274591.rc1434475464@nixpkgs.nixlore.dev>
-In-Reply-To: <274591.rc1434415794@nixpkgs.nixlore.dev>
-References: <274591@nixpkgs.nixlore.dev> <274591.rc1434415794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigal: 2.3 -> 2.4
+Date: Thu, 21 Dec 2023 20:45:21 +0000
+Message-ID: <274590.c1866907838@nixpkgs.nixlore.dev>
+In-Reply-To: <274590@nixpkgs.nixlore.dev>
+References: <274590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274591#discussion_r1434475464
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274590#issuecomment-1866907838
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/README.md b/pkgs/by-name/README.md
-> @@ -112,12 +112,11 @@ There's some limitations as to which packages can be defined using this structur
-> [...]
-> -The tool can be run locally using
-> +You can locally emulate the CI check using
->  
-> -```bash
-> -nix-build -A tests.nixpkgs-check-by-name
-> -result/bin/nixpkgs-check-by-name .
->  ```
-> +$ ./pkgs/test/nixpkgs-check-by-name/scripts/run-local.sh master
-
-Sounds like a symlink cost nothing here?
+cc @NixOS/darwin-maintainers for the failing darwin builds

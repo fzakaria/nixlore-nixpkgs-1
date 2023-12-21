@@ -1,21 +1,19 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flutter: 3.13.8 -> 3.16.4
-Date: Thu, 21 Dec 2023 10:15:23 +0000
-Message-ID: <275522.c1865996417@nixpkgs.nixlore.dev>
-In-Reply-To: <275522@nixpkgs.nixlore.dev>
-References: <275522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.gspread: 5.12.1 -> 5.12.3
+Date: Thu, 21 Dec 2023 10:20:00 +0000
+Message-ID: <275545.r1792672349@nixpkgs.nixlore.dev>
+In-Reply-To: <275545@nixpkgs.nixlore.dev>
+References: <275545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275522#issuecomment-1865996417
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275545#pullrequestreview-1792672349
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 275522` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 6 packages failed to build:
-> 4 packages built:
-> 
-> Flutter works for me. But I guess these applications need an update or something.. I'll try to find fixes
+Approved.
 
-Don't really know how, but maybe we can pin them to the old flutter version to wait for their update, which could take a while?
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

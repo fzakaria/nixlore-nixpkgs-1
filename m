@@ -1,15 +1,23 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
-Date: Wed, 20 Dec 2023 16:29:40 +0000
-Message-ID: <265783.c1864782359@nixpkgs.nixlore.dev>
-In-Reply-To: <265783@nixpkgs.nixlore.dev>
-References: <265783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catboost: adding option to build R library
+Date: Thu, 21 Dec 2023 18:56:14 +0000
+Message-ID: <265989.rc1434406033@nixpkgs.nixlore.dev>
+In-Reply-To: <265989.rc1385671837@nixpkgs.nixlore.dev>
+References: <265989@nixpkgs.nixlore.dev> <265989.rc1385671837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#issuecomment-1864782359
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265989#discussion_r1434406033
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`master` is going to become `nixos-unstable` before long, however. You'll presumably run into the same problem then.
+> diff --git a/pkgs/development/libraries/catboost/default.nix b/pkgs/development/libraries/catboost/default.nix
+> @@ -79,24 +108,45 @@ stdenv.mkDerivation (finalAttrs: {
+>    cmakeFlags = [
+>      "-DCMAKE_BINARY_DIR=$out"
+>      "-DCMAKE_POSITION_INDEPENDENT_CODE=on"
+> -    "-DCATBOOST_COMPONENTS=app;libs${lib.optionalString pythonSupport ";python-package"}"
+> +    "-DCATBOOST_COMPONENTS=app;libs${lib.optionalString pythonSupport ";python-package"}${lib.optionalString rLibrary ";R-package"}"
+
+Added, thanks

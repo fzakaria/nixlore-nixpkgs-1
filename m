@@ -1,17 +1,15 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libnvme: 1.6 -> 1.7.1; nvme-cli: 2.6 -> 2.7
-Date: Thu, 21 Dec 2023 16:06:29 +0000
-Message-ID: <275436.r1793266347@nixpkgs.nixlore.dev>
-In-Reply-To: <275436@nixpkgs.nixlore.dev>
-References: <275436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flutter: 3.13.8 -> 3.16.4
+Date: Thu, 21 Dec 2023 16:09:42 +0000
+Message-ID: <275522.closed.1703174982@nixpkgs.nixlore.dev>
+In-Reply-To: <275522@nixpkgs.nixlore.dev>
+References: <275522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275436#pullrequestreview-1793266347
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275522
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fogti <fogti@users.noreply.github.com>
+Closed without merging.

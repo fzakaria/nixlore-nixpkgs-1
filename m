@@ -1,38 +1,30 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deepin.deepin-kwin: 5.25.11 -> 5.25.12
-Date: Thu, 21 Dec 2023 14:31:30 +0000
-Message-ID: <275827.patch.5434aa5cbda4@nixpkgs.nixlore.dev>
-In-Reply-To: <275827@nixpkgs.nixlore.dev>
-References: <275827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: init at 0.14.171
+Date: Thu, 21 Dec 2023 14:32:00 +0000
+Message-ID: <275556.rc1434149371@nixpkgs.nixlore.dev>
+In-Reply-To: <275556.rc1434136234@nixpkgs.nixlore.dev>
+References: <275556@nixpkgs.nixlore.dev> <275556.rc1434136234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275827/commits/5434aa5cbda482aa26c8375e13566852df868ddc
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275556#discussion_r1434149371
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/deepin/core/deepin-kwin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ti/tigerbeetle/package.nix b/pkgs/by-name/ti/tigerbeetle/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  version = "0.14.171";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "tigerbeetle";
+> +    repo = "tigerbeetle";
+> +    rev = "refs/tags/${finalAttrs.version}";
+> +    hash = "sha256-llcAR1xWNhbG27ph757ivK1ReU0RYB7amiZzkFchGGY=";
+> +    leaveDotGit = true;
 
-diff --git a/pkgs/desktops/deepin/core/deepin-kwin/default.nix b/pkgs/desktops/deepin/core/deepin-kwin/default.nix
-index 03e40357317c..9767646d5a1a 100644
---- a/pkgs/desktops/deepin/core/deepin-kwin/default.nix
-+++ b/pkgs/desktops/deepin/core/deepin-kwin/default.nix
-@@ -36,13 +36,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "deepin-kwin";
--  version = "5.25.11";
-+  version = "5.25.12";
- 
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
-     repo = pname;
-     rev = version;
--    hash = "sha256-J92T1hsRmmtkjF9OPsrikRtd7bQSEG88UOYu+BHUSx0=";
-+    hash = "sha256-NSBjRLFGiCw/OM29bBToFdPm9TKv6kJwLsB+ngwRQLU=";
-   };
- 
-   patches = [
+Thank you for the review, that makes total sense now that I think about it. tigerbeetle's build process wants to figure out a git commit to include in the binary purely for debugging purposes, and `leaveDotGit` was my attempt to play nice with it.
+I'm now forcing the commit to be a string of zeroes, since I don't really want to introduce too much maintenance overhead with a custom updater script.
+
+I'm resolving this, feel free to reopen with another comment if you'd like to see any other change.

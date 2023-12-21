@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "rck" <rck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 3.118.27 -> 3.119.3
-Date: Thu, 21 Dec 2023 04:58:04 +0000
-Message-ID: <273231.merged.1703134684@nixpkgs.nixlore.dev>
-In-Reply-To: <273231@nixpkgs.nixlore.dev>
-References: <273231@nixpkgs.nixlore.dev>
+Subject: Re: android-udev-rules in 23.11 generates lots of warnings in journal (fix included)
+Date: Thu, 21 Dec 2023 08:11:05 +0000
+Message-ID: <273520.c1865831164@nixpkgs.nixlore.dev>
+In-Reply-To: <273520@nixpkgs.nixlore.dev>
+References: <273520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273231
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273520#issuecomment-1865831164
+X-GitHub-Login: rck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6863cbcbbb80e71cecfc03356db1cda38919523.
+fixend in fa2183f4fb5d717314660625866143fb1e27e756

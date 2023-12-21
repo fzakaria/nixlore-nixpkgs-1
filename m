@@ -1,15 +1,27 @@
-From: "Gabryx64" <Gabryx64@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Window Maker visual bugs
-Date: Thu, 21 Dec 2023 07:27:25 +0000
-Message-ID: <273971.c1865749181@nixpkgs.nixlore.dev>
-In-Reply-To: <273971@nixpkgs.nixlore.dev>
-References: <273971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] peertube: 5.2.1 -> 6.0.3
+Date: Thu, 21 Dec 2023 07:38:42 +0000
+Message-ID: <273769.rc1433662673@nixpkgs.nixlore.dev>
+In-Reply-To: <273769.rc1428884283@nixpkgs.nixlore.dev>
+References: <273769@nixpkgs.nixlore.dev> <273769.rc1428884283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273971#issuecomment-1865749181
-X-GitHub-Login: Gabryx64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273769#discussion_r1433662673
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still after updating the bug persists.
+> diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
+> @@ -17,78 +18,92 @@ let
+> [...]
+> +  yarnOfflineCacheAppsRunner = fetchYarnDeps {
+> +    yarnLock = "${src}/apps/peertube-runner/yarn.lock";
+> +    hash = "sha256-9w3aLuiLs7SU00YwuE0ixfiD77gCakXT4YeRpfsgGz1=";
+> +  };
+> +
+> +  outputs = [ "out" "cli" "runner" ];
+> +
+> +  nativeBuildInputs = [ brotli prefetch-yarn-deps jq nodePackages.npm which yarn ];
+
+Ok, return.

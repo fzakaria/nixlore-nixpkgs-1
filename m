@@ -1,66 +1,62 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/21] python311Packages.jupyter-ydoc: 1.1.1 -> 2.0.0
-Date: Thu, 21 Dec 2023 10:42:20 +0000
-Message-ID: <275799.patch.3143bef3e17e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/21] python311Packages.jupyterlab-pygments: 0.2.2 -> 0.3.0
+Date: Thu, 21 Dec 2023 10:42:21 +0000
+Message-ID: <275799.patch.0e7d83300501@nixpkgs.nixlore.dev>
 In-Reply-To: <275799@nixpkgs.nixlore.dev>
 References: <275799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275799/commits/3143bef3e17e48e2d61deaf43fc9b4870e87e6cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275799/commits/0e7d83300501eae14928b69be0001ab1d45a52e8
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyter-server/jupyter_ydoc/blob/v2.0.0/CHANGELOG.md
 ---
- .../python-modules/jupyter-ydoc/default.nix       | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ .../jupyterlab-pygments/default.nix           | 27 ++++++++++++++++---
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-ydoc/default.nix b/pkgs/development/python-modules/jupyter-ydoc/default.nix
-index 03dae2dfa9ff..e9088bea9586 100644
---- a/pkgs/development/python-modules/jupyter-ydoc/default.nix
-+++ b/pkgs/development/python-modules/jupyter-ydoc/default.nix
-@@ -1,9 +1,11 @@
- { lib
- , buildPythonPackage
- , fetchPypi
+diff --git a/pkgs/development/python-modules/jupyterlab-pygments/default.nix b/pkgs/development/python-modules/jupyterlab-pygments/default.nix
+index a31f0de42e6f..e139402004c4 100644
+--- a/pkgs/development/python-modules/jupyterlab-pygments/default.nix
++++ b/pkgs/development/python-modules/jupyterlab-pygments/default.nix
+@@ -1,16 +1,35 @@
+-{ lib, buildPythonPackage, fetchPypi, pygments, jupyter-packaging }:
++{ lib
++, buildPythonPackage
++, fetchPypi
 +, pythonOlder
- , hatch-nodejs-version
- , hatchling
--, y-py
-+, importlib-metadata
-+, pycrdt
- , pytestCheckHook
- , websockets
- , ypy-websocket
-@@ -11,14 +13,15 @@
++, hatch-jupyter-builder
++, hatch-nodejs-version
++, hatchling
++, pygments
++}:
  
  buildPythonPackage rec {
-   pname = "jupyter-ydoc";
--  version = "1.1.1";
-+  version = "2.0.0";
+   pname = "jupyterlab_pygments";
+-  version = "0.2.2";
++  version = "0.3.0";
 +  pyproject = true;
- 
--  format = "pyproject";
-+  disabled = pythonOlder "3.7";
++
++  disabled = pythonOlder "3.8";
  
    src = fetchPypi {
-     pname = "jupyter_ydoc";
-     inherit version;
--    hash = "sha256-APizOm59VcvhK5G4emqGtnPikz13w6EmG7qLJHU2Rd0=";
-+    hash = "sha256-m7P00yfUdZfZQwNY3z1ZeViZUhyg61DHmcAjbvTcF30=";
+     inherit pname version;
+-    hash = "sha256-dAXX/eYIGdkFqfqM6J5M2DDjGM2tIqADD3qQHacFWF0=";
++    hash = "sha256-chrKTZApJSsRz6nRheW1r01Udyu4By+bcDb0FwBU010=";
    };
  
++  # jupyterlab is not necessary since we get the source from pypi
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace '"jupyterlab>=4.0.0,<5",' ""
++  '';
++
    nativeBuildInputs = [
-@@ -27,7 +30,9 @@ buildPythonPackage rec {
+-    jupyter-packaging
++    hatch-jupyter-builder
++    hatch-nodejs-version
++    hatchling
    ];
  
-   propagatedBuildInputs = [
--    y-py
-+    pycrdt
-+  ] ++ lib.optionals (pythonOlder "3.10") [
-+    importlib-metadata
-   ];
- 
-   pythonImportsCheck = [ "jupyter_ydoc" ];
+   # no tests exist on upstream repo

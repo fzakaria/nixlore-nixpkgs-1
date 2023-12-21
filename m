@@ -1,136 +1,49 @@
-From: "Yaroslav Bolyukin" <iam@lach.pw>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] neondb-pg-ext: draft
-Date: Thu, 21 Dec 2023 18:56:33 +0000
-Message-ID: <275877.patch.26eb1a28f92d@nixpkgs.nixlore.dev>
-In-Reply-To: <275877@nixpkgs.nixlore.dev>
-References: <275877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [23.05] libsass: add patch for CVE-2022-26592, CVE-2022-43357 & CVE-2022-43358
+Date: Thu, 21 Dec 2023 19:08:02 +0000
+Message-ID: <275878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275877/commits/26eb1a28f92ddee719a632f7cf345e2d09ef06a7
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275878
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neondb-pg-ext/package.nix | 111 ++++++++++++++++++++++
- 1 file changed, 111 insertions(+)
- create mode 100644 pkgs/by-name/ne/neondb-pg-ext/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ne/neondb-pg-ext/package.nix b/pkgs/by-name/ne/neondb-pg-ext/package.nix
-new file mode 100644
-index 000000000000..bf215d4d020a
---- /dev/null
-+++ b/pkgs/by-name/ne/neondb-pg-ext/package.nix
-@@ -0,0 +1,111 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  cargo,
-+  rustc,
-+  pkg-config,
-+  protobuf,
-+  llvmPackages,
-+  curl,
-+  openssl,
-+  postgresql_17_neon,
-+  postgresql_neon ? postgresql_17_neon,
-+}:
-+
-+let
-+  version = "9129";
-+  src = fetchFromGitHub {
-+    owner = "neondatabase";
-+    repo = "neon";
-+    rev = "release-${version}";
-+    hash = "sha256-n5o4mHs6JJHTDTY0TnzRg3lKpSQKzYEe1nIXFGkRJJw=";
-+  };
-+  pgConfig = "${postgresql_neon.pg_config}/bin/pg_config";
-+  clangBin = lib.getExe' llvmPackages.clang "clang";
-+in
-+
-+stdenv.mkDerivation {
-+  pname = "neondb-pg-ext-${lib.versions.major postgresql_neon.version}";
-+  inherit version src;
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit src;
-+    hash = "sha256-C9EatnwZr+QjIzGa44bZPjMJptKLrpjCL2ZXJ+jpAeU=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    cargo
-+    rustc
-+    rustPlatform.bindgenHook
-+    pkg-config
-+    protobuf
-+  ];
-+
-+  buildInputs = [
-+    postgresql_neon
-+    curl
-+    openssl
-+  ];
-+
-+  # Make clang available for cc-rs without overriding stdenv's CC
-+  postPatch = ''
-+    mkdir -p .bin
-+    ln -s ${clangBin} .bin/clang
-+    ln -s ${clangBin} .bin/clang++
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    export PATH="$PWD/.bin:$PATH"
-+    for ext in neon neon_rmgr neon_utils neon_test_utils neon_walredo; do
-+      make -C pgxn/$ext \
-+        PG_CONFIG=${pgConfig} \
-+        NEON_CARGO_ARTIFACT_TARGET_DIR=$PWD/target/release \
-+        CARGO_PROFILE=--release
-+    done
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    export PATH="$PWD/.bin:$PATH"
-+    for ext in neon neon_rmgr neon_utils neon_test_utils neon_walredo; do
-+      make -C pgxn/$ext \
-+        PG_CONFIG=${pgConfig} \
-+        NEON_CARGO_ARTIFACT_TARGET_DIR=$PWD/target/release \
-+        install DESTDIR=$out
-+    done
-+
-+    if [[ -d "$out${postgresql_neon}" ]]; then
-+      cp -alt "$out" "$out${postgresql_neon}"/*
-+      rm -r "$out${postgresql_neon}"
-+    fi
-+    if [[ -d "$out${postgresql_neon.dev}" ]]; then
-+      cp -alt "$out" "$out${postgresql_neon.dev}"/*
-+      rm -r "$out${postgresql_neon.dev}"
-+    fi
-+    if [[ -d "$out${postgresql_neon.lib}" ]]; then
-+      cp -alt "$out" "$out${postgresql_neon.lib}"/*
-+      rm -r "$out${postgresql_neon.lib}"
-+    fi
-+    if [[ -d "$out/nix/store" ]]; then
-+      rmdir --ignore-fail-on-non-empty "$out/nix/store" "$out/nix" || true
-+    fi
-+    runHook postInstall
-+  '';
-+
-+  doCheck = false;
-+
-+  meta = {
-+    homepage = "https://neon.tech/";
-+    description = "PostgreSQL extensions for Neon serverless database";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ lach ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+Backport of #274726
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275878
+base-commit: 91311204742af05c5d552261ec990aaba41e9265

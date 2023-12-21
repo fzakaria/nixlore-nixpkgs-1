@@ -1,15 +1,32 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "emeinhardt" <emeinhardt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atomic-swap: 0.4.2 -> 0.4.3
-Date: Thu, 21 Dec 2023 17:10:02 +0000
-Message-ID: <275832.merged.1703178602@nixpkgs.nixlore.dev>
-In-Reply-To: <275832@nixpkgs.nixlore.dev>
-References: <275832@nixpkgs.nixlore.dev>
+Subject: Package request: approxmc
+Date: Thu, 21 Dec 2023 17:16:43 +0000
+Message-ID: <275864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275832
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275864
+X-GitHub-Login: emeinhardt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ff5eaf78033c941adc32f9b07cbc7309a57bb13.
+**Project description**
+
+`approxmc` is an approximate model counter for CNF formulas.
+
+**Metadata**
+
+* homepage URL: https://github.com/meelgroup/approxmc
+* source URL: https://github.com/meelgroup/approxmc
+* license: mit
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/275864

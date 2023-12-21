@@ -1,26 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnisharp-roslyn: 1.39.10 -> 1.39.11
-Date: Thu, 21 Dec 2023 10:18:03 +0000
-Message-ID: <275597.c1866000049@nixpkgs.nixlore.dev>
-In-Reply-To: <275597@nixpkgs.nixlore.dev>
-References: <275597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-direnv: respect configured nix package
+Date: Thu, 21 Dec 2023 10:18:09 +0000
+Message-ID: <275591.merged.1703153889@nixpkgs.nixlore.dev>
+In-Reply-To: <275591@nixpkgs.nixlore.dev>
+References: <275591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275597#issuecomment-1866000049
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275591
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not an expert as well 😅 and it fails for me with a different error, not sure why:
-```
-Succesfully restored project
-Writing lockfile...
-jq: parse error: Invalid numeric literal at line 1, column 7
-```
-
-I executed this with `--keep-sources` and I see that `deps.nix` is empty.
-`excluded_list` contains some packages `106`, `nuget_pkgs` downloaded a lot of stuff: `2598 directories, 6267 files`, src is populated...
-
-Edit: ah, so jq fails from within `nuget-to-nix` tool here: `nuget-to-nix "$tmp/nuget_pkgs" "$tmp/excluded_list" >> "$tmpFile"`.
-Not sure which line though, whether it's before xq or after. Not sure as well why you have a different error 🤔
+Merged into master as 3fcdbd3029ce6bba03db186dcd8312febe29947b.

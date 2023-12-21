@@ -1,312 +1,142 @@
 From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos.services.neondb module TODO
-Date: Thu, 21 Dec 2023 18:56:31 +0000
-Message-ID: <275877.patch.d577a2fdb580@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] postgresql_{14..17}_neon: init
+Date: Thu, 21 Dec 2023 18:56:32 +0000
+Message-ID: <275877.patch.16fea9f5d8a3@nixpkgs.nixlore.dev>
 In-Reply-To: <275877@nixpkgs.nixlore.dev>
 References: <275877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275877/commits/d577a2fdb580516c3ae484d6d360e8bab5932ee9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275877/commits/16fea9f5d8a3e074ead027c4a2ee90cebede78e8
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix               |   1 +
- nixos/modules/services/databases/neondb.nix | 183 ++++++++++++++++++++
- nixos/tests/all-tests.nix                   |   1 +
- nixos/tests/neondb.nix                      |  70 ++++++++
- 4 files changed, 255 insertions(+)
- create mode 100644 nixos/modules/services/databases/neondb.nix
- create mode 100644 nixos/tests/neondb.nix
+ pkgs/servers/sql/postgresql/14_neon.nix | 19 +++++++++++++++++++
+ pkgs/servers/sql/postgresql/15_neon.nix | 19 +++++++++++++++++++
+ pkgs/servers/sql/postgresql/16_neon.nix | 19 +++++++++++++++++++
+ pkgs/servers/sql/postgresql/17_neon.nix | 19 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  5 +++++
+ 5 files changed, 81 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/14_neon.nix
+ create mode 100644 pkgs/servers/sql/postgresql/15_neon.nix
+ create mode 100644 pkgs/servers/sql/postgresql/16_neon.nix
+ create mode 100644 pkgs/servers/sql/postgresql/17_neon.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 1ffc2a70a7fe..42c8cbc6cab7 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -552,6 +552,7 @@
-   ./services/databases/mongodb.nix
-   ./services/databases/mysql.nix
-   ./services/databases/neo4j.nix
-+  ./services/databases/neondb.nix
-   ./services/databases/openldap.nix
-   ./services/databases/opentsdb.nix
-   ./services/databases/pgbouncer.nix
-diff --git a/nixos/modules/services/databases/neondb.nix b/nixos/modules/services/databases/neondb.nix
+diff --git a/pkgs/servers/sql/postgresql/14_neon.nix b/pkgs/servers/sql/postgresql/14_neon.nix
 new file mode 100644
-index 000000000000..ab8a590ad556
+index 000000000000..fa5ca5e07fc0
 --- /dev/null
-+++ b/nixos/modules/services/databases/neondb.nix
-@@ -0,0 +1,183 @@
-+{
-+  lib,
-+  pkgs,
-+  config,
-+  ...
-+}:
-+with lib; let
-+  cfg = config.services.neondb;
-+  settingsFormat = pkgs.formats.toml {};
-+  argumentsFormat = pkgs.formats.shellArgs {disablePrefix = "disable-";};
-+  pageserverOpts = {config, ...}: {
-+    options = let
-+      name = config._module.args.name;
-+    in {
-+      settings = mkOption {
-+        description = ''
-+          Pageserver settings, converted and passed as TOML config file.
-+          Overriden by `configFile`.
-+
-+          For available params, see: <https://github.com/neondatabase/neon/blob/master/docs/settings.md>
-+        '';
-+        type = types.submodule {
-+          freeformType = settingsFormat.type;
-+        };
-+      };
-+      configFile = mkOption {
-+        description = ''
-+          Pageserver config file.
-+          Overrides any values set using `settings`.
-+        '';
-+        type = types.path;
-+        default =
-+          settingsFormat.generate
-+          "pageserver-${name}.toml"
-+          config.settings;
-+        defaultText = literalMD "TOML file generated from {option}`services.neondb.pageservers.<pageserver>.settings`";
-+      };
-+    };
++++ b/pkgs/servers/sql/postgresql/14_neon.nix
+@@ -0,0 +1,19 @@
++let
++  neonRev = "2155cb165d05f617eb2c8ad7e43367189b627703";
++  base = import ./generic.nix {
++    version = "14.18";
++    rev = neonRev;
++    hash = "";
 +  };
-+  safekeeperOpts = {...}: {
-+    options = {
-+      settings = mkOption {
-+        description = ''
-+          Safekeeper settings, passed as arguments
-+        '';
-+        type = types.submodule {
-+          freeformType = argumentsFormat.type;
-+        };
-+      };
-+    };
++in
++{ self, ... }@args:
++(base (args // { jitSupport = false; })).overrideAttrs (prev: {
++  pname = "postgresql-neon";
++  src = self.fetchFromGitHub {
++    owner = "neondatabase";
++    repo = "postgres";
++    rev = neonRev;
++    hash = "sha256-bPAHFkkNB0J9fimYJ2RYflN1zOGsAcOD0VHGfMEex7g=";
 +  };
-+  generatePageserverUnit = name: pageserver:
-+    let
-+      identityFile = settingsFormat.generate "identity-${name}.toml" {
-+        id = pageserver.settings.id;
-+      };
-+    in {
-+      name = "neondb-pageserver@${name}";
-+      value = {
-+        wantedBy = ["multi-user.target"];
-+        serviceConfig = {
-+          ExecStartPre = [
-+            "${pkgs.coreutils}/bin/ln -sf ${pageserver.configFile} ./pageserver.toml"
-+            "${pkgs.coreutils}/bin/ln -sf ${identityFile} ./identity.toml"
-+          ];
-+        };
-+        overrideStrategy = "asDropin";
-+      };
-+    };
-+  generateSafekeeperUnit = name: safekeeper: {
-+    name = "neondb-safekeeper@${name}";
-+    value = {
-+      wantedBy = ["multi-user.target"];
-+      serviceConfig = {
-+        ExecStart = ''
-+          ${cfg.package}/bin/safekeeper -D . \
-+            ${argumentsFormat.generateSystemd safekeeper.settings}
-+        '';
-+      };
-+      overrideStrategy = "asDropin";
-+    };
-+  };
-+in {
-+  options.services.neondb = {
-+    dataDir = mkOption {
-+      description = ''
-+        Default parent directory for all neondb components.
-+      '';
-+      type = types.path;
-+      default = "/var/lib/neondb";
-+    };
-+    pageservers = mkOption {
-+      description = "Neondb pageservers.";
-+      default = {};
-+      type = with types; attrsOf (submodule pageserverOpts);
-+    };
-+    safekeepers = mkOption {
-+      description = "Neondb safekeepers.";
-+      default = {};
-+      type = with types; attrsOf (submodule safekeeperOpts);
-+    };
-+    storageController = {
-+      enable = mkEnableOption "NeonDB Storage Controller";
-+      settings = mkOption {
-+        description = ''
-+          Storage controller settings, passed as CLI arguments.
-+        '';
-+        type = types.submodule {
-+          freeformType = argumentsFormat.type;
-+        };
-+        default = {};
-+      };
-+    };
-+    package = mkPackageOption pkgs "neondb" {};
-+    storageBrokerListenAddr = mkOption {
-+      description = "Listen address for the storage broker.";
-+      type = types.str;
-+      default = "127.0.0.1:50051";
-+    };
-+  };
-+  config = mkIf (cfg.pageservers != {} || cfg.safekeepers != {} || cfg.storageController.enable) {
-+    systemd.services =
-+      {
-+        "neondb-pageserver@" = {
-+          description = "NeonDB Pageserver %I";
-+          after = ["network.target"];
-+          serviceConfig = {
-+            ExecStart = "${cfg.package}/bin/pageserver -D .";
-+            StateDirectory = "neondb/pageserver/%i";
-+            WorkingDirectory = "/var/lib/neondb/pageserver/%i";
-+            DynamicUser = true;
-+            Restart = "on-failure";
-+            RestartSec = 5;
-+          };
-+        };
-+        "neondb-safekeeper@" = {
-+          description = "NeonDB Safekeeper %I";
-+          after = ["network.target"];
-+          serviceConfig = {
-+            StateDirectory = "neondb/safekeeper/%i";
-+            WorkingDirectory = "/var/lib/neondb/safekeeper/%i";
-+            DynamicUser = true;
-+            Restart = "on-failure";
-+            RestartSec = 5;
-+          };
-+        };
-+        "neondb-storage-broker" = {
-+          description = "NeonDB Storage Broker";
-+          after = ["network.target"];
-+          wantedBy = ["multi-user.target"];
-+          serviceConfig = {
-+            ExecStart = "${cfg.package}/bin/storage_broker --listen-addr ${cfg.storageBrokerListenAddr}";
-+            StateDirectory = "neondb/storage-broker";
-+            WorkingDirectory = "/var/lib/neondb/storage-broker";
-+            DynamicUser = true;
-+            Restart = "on-failure";
-+            RestartSec = 5;
-+          };
-+        };
-+      }
-+      // (mapAttrs' generatePageserverUnit cfg.pageservers)
-+      // (mapAttrs' generateSafekeeperUnit cfg.safekeepers)
-+      // optionalAttrs cfg.storageController.enable {
-+        "neondb-storage-controller" = {
-+          description = "NeonDB Storage Controller";
-+          after = ["network.target" "postgresql.service"];
-+          requires = ["postgresql.service"];
-+          wantedBy = ["multi-user.target"];
-+          serviceConfig = {
-+            ExecStart = ''
-+              ${cfg.package}/bin/storage_controller \
-+                ${argumentsFormat.generateSystemd cfg.storageController.settings}
-+            '';
-+            StateDirectory = "neondb/storage-controller";
-+            WorkingDirectory = "/var/lib/neondb/storage-controller";
-+            DynamicUser = true;
-+            Restart = "on-failure";
-+            RestartSec = 5;
-+          };
-+        };
-+      };
-+  };
-+}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index a5752e5fd0aa..49571b3aadbe 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1132,6 +1132,7 @@ in
-   nebula.connectivity = runTest ./nebula/connectivity.nix;
-   nebula.reload = runTest ./nebula/reload.nix;
-   neo4j = runTest ./neo4j.nix;
-+  neondb = handleTest ./neondb.nix { };
-   netbird = runTest ./netbird.nix;
-   netbox-upgrade = runTest ./web-apps/netbox-upgrade.nix;
-   netbox_4_4 = handleTest ./web-apps/netbox/default.nix { netbox = pkgs.netbox_4_4; };
-diff --git a/nixos/tests/neondb.nix b/nixos/tests/neondb.nix
-new file mode 100644
-index 000000000000..661090c78b3f
---- /dev/null
-+++ b/nixos/tests/neondb.nix
-@@ -0,0 +1,70 @@
-+import ./make-test-python.nix ({pkgs, lib, ...}: {
-+  name = "neondb";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [lach];
-+  };
-+
-+  nodes.machine = {pkgs, ...}: {
-+    services.postgresql = {
-+      enable = true;
-+      enableTCPIP = true;
-+      ensureDatabases = ["neondb"];
-+      ensureUsers = [{
-+        name = "neondb";
-+        ensureDBOwnership = true;
-+      }];
-+      authentication = ''
-+        hostssl neondb neondb 127.0.0.1/32 trust
-+      '';
-+      settings = {
-+        ssl = true;
-+        ssl_cert_file = "/var/lib/postgresql/server.crt";
-+        ssl_key_file = "/var/lib/postgresql/server.key";
-+      };
-+    };
-+    systemd.services.postgresql.preStart = lib.mkBefore ''
-+      if [ ! -f /var/lib/postgresql/server.key ]; then
-+        ${pkgs.openssl}/bin/openssl req -new -x509 -days 365 -nodes \
-+          -out /var/lib/postgresql/server.crt \
-+          -keyout /var/lib/postgresql/server.key \
-+          -subj "/CN=localhost"
-+        chmod 600 /var/lib/postgresql/server.key
-+      fi
-+    '';
-+
-+    services.neondb = {
-+      storageController = {
-+        enable = true;
-+        settings = {
-+          listen = "127.0.0.1:1234";
-+          dev = true;
-+          database-url = "postgresql://neondb@127.0.0.1/neondb";
-+        };
-+      };
-+      pageservers.test.settings = {
-+        id = 1;
-+        control_plane_api = "http://127.0.0.1:1234/upcall/v1";
-+        remote_storage = {
-+          local_path = "/var/lib/neondb/pageserver/test/remote_storage";
-+        };
-+      };
-+      safekeepers.test.settings = {
-+        id = 1;
-+        listen-pg = "127.0.0.1:5454";
-+        listen-http = "127.0.0.1:7676";
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    machine.wait_for_unit("postgresql")
-+    machine.wait_for_unit("neondb-storage-broker")
-+    machine.wait_for_unit("neondb-storage-controller")
-+    machine.wait_for_unit("neondb-pageserver@test")
-+    machine.wait_for_unit("neondb-safekeeper@test")
-+
-+    machine.succeed("curl -sf http://127.0.0.1:1234/status")
-+    machine.succeed("curl -sf http://127.0.0.1:9898/v1/status")
-+    machine.succeed("curl -sf http://127.0.0.1:7676/v1/status")
-+  '';
++  doInstallCheck = false;
 +})
+diff --git a/pkgs/servers/sql/postgresql/15_neon.nix b/pkgs/servers/sql/postgresql/15_neon.nix
+new file mode 100644
+index 000000000000..b5c47d54e1ba
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/15_neon.nix
+@@ -0,0 +1,19 @@
++let
++  neonRev = "2aaab3bb4a13557aae05bb2ae0ef0a132d0c4f85";
++  base = import ./generic.nix {
++    version = "15.13";
++    rev = neonRev;
++    hash = "";
++  };
++in
++{ self, ... }@args:
++(base (args // { jitSupport = false; })).overrideAttrs (prev: {
++  pname = "postgresql-neon";
++  src = self.fetchFromGitHub {
++    owner = "neondatabase";
++    repo = "postgres";
++    rev = neonRev;
++    hash = "sha256-E+a7OsB7doDqGs9dwWhmD+fO1dgYB1nDvB33EDGl7gc=";
++  };
++  doInstallCheck = false;
++})
+diff --git a/pkgs/servers/sql/postgresql/16_neon.nix b/pkgs/servers/sql/postgresql/16_neon.nix
+new file mode 100644
+index 000000000000..ae4f4abaa68a
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/16_neon.nix
+@@ -0,0 +1,19 @@
++let
++  neonRev = "a42351fcd41ea01edede1daed65f651e838988fc";
++  base = import ./generic.nix {
++    version = "16.9";
++    rev = neonRev;
++    hash = "";
++  };
++in
++{ self, ... }@args:
++(base (args // { jitSupport = false; })).overrideAttrs (prev: {
++  pname = "postgresql-neon";
++  src = self.fetchFromGitHub {
++    owner = "neondatabase";
++    repo = "postgres";
++    rev = neonRev;
++    hash = "sha256-G1FsFBeVFxUotk4b6oAYPz/DCjXCnirXQBZA77eaeIg=";
++  };
++  doInstallCheck = false;
++})
+diff --git a/pkgs/servers/sql/postgresql/17_neon.nix b/pkgs/servers/sql/postgresql/17_neon.nix
+new file mode 100644
+index 000000000000..424810108a3d
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/17_neon.nix
+@@ -0,0 +1,19 @@
++let
++  neonRev = "1e01fcea2a6b38180021aa83e0051d95286d9096";
++  base = import ./generic.nix {
++    version = "17.5";
++    rev = neonRev;
++    hash = "";
++  };
++in
++{ self, ... }@args:
++(base (args // { jitSupport = false; })).overrideAttrs (prev: {
++  pname = "postgresql-neon";
++  src = self.fetchFromGitHub {
++    owner = "neondatabase";
++    repo = "postgres";
++    rev = neonRev;
++    hash = "sha256-/IjOnB8PUYpwqTmPPXhihSulIZsUf7uBx8HXSIlArM0=";
++  };
++  doInstallCheck = false;
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 06c2f88e70c7..3b87f0f0858b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7584,6 +7584,11 @@ with pkgs;
+     postgresql_19
+     ;
+ 
++  postgresql_14_neon = import ../servers/sql/postgresql/14_neon.nix { self = pkgs; };
++  postgresql_15_neon = import ../servers/sql/postgresql/15_neon.nix { self = pkgs; };
++  postgresql_16_neon = import ../servers/sql/postgresql/16_neon.nix { self = pkgs; };
++  postgresql_17_neon = import ../servers/sql/postgresql/17_neon.nix { self = pkgs; };
++
+   inherit (postgresqlJitVersions)
+     postgresql_14_jit
+     postgresql_15_jit

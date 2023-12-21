@@ -1,19 +1,27 @@
-From: "kuruczgy" <kuruczgy@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-instafix: init at 0.2.1
-Date: Thu, 21 Dec 2023 07:42:47 +0000
-Message-ID: <275402.c1865788338@nixpkgs.nixlore.dev>
-In-Reply-To: <275402@nixpkgs.nixlore.dev>
-References: <275402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] obs-studio: 29.1.3 -> 30.0.2
+Date: Thu, 21 Dec 2023 08:09:08 +0000
+Message-ID: <275544.rc1433691768@nixpkgs.nixlore.dev>
+In-Reply-To: <275544@nixpkgs.nixlore.dev>
+References: <275544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275402#issuecomment-1865788338
-X-GitHub-Login: kuruczgy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275544#discussion_r1433691768
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you talk a bit about this particular git-fixup project ([link](https://github.com/quodlibetor/git-fixup))? It is made mostly by a single author, with the last commit from more than a year ago. Contrast this with https://github.com/keis/git-fixup, which seems to be receiving semi-regular updates, with multiple contributors.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -15960,6 +15960,15 @@
+> [...]
+> +    name = "Leo Liu";
+> +    email = "467195537@qq.com";
+> +    github = "running-grass";
+> +    githubId = 17241154;
+> +    keys = [{
+> +      fingerprint = "5156 0FAB FF32 83EC BC8C  EA13 9344 3660 9397 0138";
+> +    }];
+> +  };
 
-I would propose either
-- switching to https://github.com/keis/git-fixup unless you depend on some specific feature of this rust version,
-- or renaming this to something else, so that if someone in the future wants to package https://github.com/keis/git-fixup, it can get the `git-fixup` name.
+this should be it's own commit called `maintainers: add running-grass`.

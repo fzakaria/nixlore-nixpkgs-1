@@ -1,19 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.peft: 0.6.2 -> 0.7.1
-Date: Thu, 21 Dec 2023 22:40:41 +0000
-Message-ID: <275862.r1793753794@nixpkgs.nixlore.dev>
-In-Reply-To: <275862@nixpkgs.nixlore.dev>
-References: <275862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] wasmtime: 15.0.1 -> 16.0.0
+Date: Thu, 21 Dec 2023 22:41:26 +0000
+Message-ID: <275888.r1793754269@nixpkgs.nixlore.dev>
+In-Reply-To: <275888@nixpkgs.nixlore.dev>
+References: <275888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275862#pullrequestreview-1793753794
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275888#pullrequestreview-1793754269
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Not yet tested extensively, but looks fine to me, no obvious concerns in the changelogs.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>

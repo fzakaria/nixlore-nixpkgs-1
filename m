@@ -1,21 +1,19 @@
-From: "akohlmey" <akohlmey@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Updates for LAMMPS package description
-Date: Thu, 21 Dec 2023 21:17:37 +0000
-Message-ID: <275897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parsec: 150_90c -> 150-91a
+Date: Thu, 21 Dec 2023 21:17:59 +0000
+Message-ID: <275894.c1866940976@nixpkgs.nixlore.dev>
+In-Reply-To: <275894@nixpkgs.nixlore.dev>
+References: <275894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275897
-X-GitHub-Login: akohlmey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275894#issuecomment-1866940976
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With reference to
-https://github.com/NixOS/nixpkgs/blob/30cd89625c46c801946da2c5d249dc5c0cb37da5/pkgs/applications/science/molecular-dynamics/lammps/default.nix#L111
-please consider the following updates:
+Result of `nixpkgs-review pr 275894` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- The LAMMPS homepages is at https://www.lammps.org
-- The LAMMPS license is GPL-2.0  *not* GPL-2.0 or later.
+  1 package built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/275897
+- parsec-bin

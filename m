@@ -1,51 +1,70 @@
-From: "kuruczgy" <kuruczgy@users.noreply.github.com>
+From: =?utf-8?q?Gy=C3=B6rgy_Kurucz?= <me@kuruczgy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kmscube: unstable-2018-06-17 -> unstable-2023-09-25
-Date: Thu, 21 Dec 2023 07:09:51 +0000
-Message-ID: <275777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kmscube: unstable-2018-06-17 -> unstable-2023-09-25
+Date: Thu, 21 Dec 2023 07:09:52 +0000
+Message-ID: <275777.patch.5f110fc3716d@nixpkgs.nixlore.dev>
+In-Reply-To: <275777@nixpkgs.nixlore.dev>
+References: <275777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275777/commits/5f110fc3716df83ace8a5596522962d5e6ecbe1a
 X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A lot of new features were added to kmscube since 2018. A new program called "textuator" has also been added, that supposedly helps with texture layout debugging.
-
-## Description of changes
-
-Commits since the last version: https://gitlab.freedesktop.org/mesa/kmscube/-/compare/9dcce71e603616ee7a54707e932f962cdf8fb20a...96d63eb59e34c647cda1cbb489265f8c536ae055
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+A lot of new features were added to kmscube since 2018. A new program
+called "textuator" has also been added, that supposedly helps with
+texture layout debugging.
 ---
+ pkgs/os-specific/linux/kmscube/default.nix | 35 +++++++++++-----------
+ 1 file changed, 18 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275777
-base-commit: 38bbf09b10659db891af01288bd99a5e8e8d7861
+diff --git a/pkgs/os-specific/linux/kmscube/default.nix b/pkgs/os-specific/linux/kmscube/default.nix
+index b9da37901700..a416e2aa14bd 100644
+--- a/pkgs/os-specific/linux/kmscube/default.nix
++++ b/pkgs/os-specific/linux/kmscube/default.nix
+@@ -1,26 +1,27 @@
+-{ lib, stdenv, fetchgit, fetchpatch, autoreconfHook, libdrm, libX11, libGL, mesa, pkg-config }:
++{ lib, stdenv, fetchFromGitLab, meson, ninja, libdrm, libX11, libGL, mesa, pkg-config, gst_all_1 }:
+ 
+ stdenv.mkDerivation {
+   pname = "kmscube";
+-  version = "unstable-2018-06-17";
++  version = "unstable-2023-09-25";
+ 
+-  src = fetchgit {
+-    url = "git://anongit.freedesktop.org/mesa/kmscube";
+-    rev = "9dcce71e603616ee7a54707e932f962cdf8fb20a";
+-    sha256 = "1q5b5yvyfj3127385mp1bfmcbnpnbdswdk8gspp7g4541xk4k933";
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "mesa";
++    repo = "kmscube";
++    rev = "96d63eb59e34c647cda1cbb489265f8c536ae055";
++    hash = "sha256-kpnn4JBNvwatrcCF/RGk/fQ7qiKD26iLBr9ovDmAKBo=";
+   };
+ 
+-  patches = [
+-    # Pull upstream patch for -fno-common toolchains.
+-    (fetchpatch {
+-      name = "fno-common.patch";
+-      url = "https://gitlab.freedesktop.org/mesa/kmscube/-/commit/908ef39864442c0807954af5d3f88a3da1a6f8a5.patch";
+-      sha256 = "1gxn3b50mvjlc25234839v5z29r8fd9di4176a3yx4gbsz8cc5vi";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+-  buildInputs = [ libdrm libX11 libGL mesa ];
++  nativeBuildInputs = [ meson pkg-config ninja ];
++  buildInputs = [
++    libdrm
++    libX11
++    libGL
++    mesa
++  ] ++ (with gst_all_1; [
++    gstreamer
++    gst-plugins-base
++  ]);
+ 
+   meta = with lib; {
+     description = "Example OpenGL app using KMS/GBM";

@@ -1,21 +1,44 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia.withPackages: add thomasjm as maintainer
-Date: Thu, 21 Dec 2023 23:15:52 +0000
-Message-ID: <275911.c1867041763@nixpkgs.nixlore.dev>
-In-Reply-To: <275911@nixpkgs.nixlore.dev>
-References: <275911@nixpkgs.nixlore.dev>
+Subject: Build failure: stig
+Date: Thu, 21 Dec 2023 23:17:52 +0000
+Message-ID: <275914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275911#issuecomment-1867041763
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275914
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To each of the ~5 different versions like `1.9.nix`, `1.9-bin.nix`, etc.? I can do that if you prefer.
+### Steps To Reproduce
 
-Yes
+Steps to reproduce the behavior:
+1. build *stig*
 
-> (I wonder if there could be a Julia team in `team-list.nix`?)
+### Build log
 
-Sure, we can do this later.
+```
+error: asynctest-0.13.0 not supported for interpreter python3.11
+```
+
+### Additional context
+
+I got this when switching from 23.05 to 23.11
+
+### Notify maintainers
+
+@doronbehar 
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.67, NixOS, 23.11 (Tapir), 23.11.2130.d65bceaee0fb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11, nixos-hardware, nixos-unstable"`
+ - channels(ao): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/275914

@@ -1,28 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Sporesirius" <Sporesirius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dnf-plugins-core: init at 4.4.3
-Date: Thu, 21 Dec 2023 17:57:13 +0000
-Message-ID: <272997.r1793438557@nixpkgs.nixlore.dev>
-In-Reply-To: <272997@nixpkgs.nixlore.dev>
-References: <272997@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_alsa-ucm-conf:_apply_patch_to_fix_SplitPCM:_Dev?= =?utf-8?q?ice_argument_may_not_b=E2=80=A6?=
+Date: Thu, 21 Dec 2023 20:21:19 +0000
+Message-ID: <272991.c1866883844@nixpkgs.nixlore.dev>
+In-Reply-To: <272991@nixpkgs.nixlore.dev>
+References: <272991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272997#pullrequestreview-1793438557
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272991#issuecomment-1866883844
+X-GitHub-Login: Sporesirius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272997` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- python310Packages.dnf4
-- python310Packages.dnf4.man
-- python310Packages.dnf4.py
-- python311Packages.dnf4
-- python311Packages.dnf4.man
-- python311Packages.dnf4.py
-
-Weird, I had to build `python3Packages.dnf-plugins-core` and `dnf4` manually. Did ofborg do a booboo?
-
-Looks mostly good to me, just a nit.
+@oddlama I tried to follow CONTRIBUTING.md to rebase to staging. Can you check if this is okay?

@@ -1,36 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: 8.1.3 -> 8.2.0
-Date: Thu, 21 Dec 2023 12:36:02 +0000
-Message-ID: <275813.patch.d9ad104f8501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 8.1.3 -> 8.2.0
+Date: Thu, 21 Dec 2023 12:36:45 +0000
+Message-ID: <275813.c1866175392@nixpkgs.nixlore.dev>
 In-Reply-To: <275813@nixpkgs.nixlore.dev>
 References: <275813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275813/commits/d9ad104f8501395d2833dd0f7b9fdfc148c90cd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275813#issuecomment-1866175392
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/qemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 1dc000c3f41e..5adec725a226 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -53,11 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString hostCpuOnly "-host-cpu-only"
-     + lib.optionalString nixosTestRunner "-for-vm-tests"
-     + lib.optionalString toolsOnly "-utils";
--  version = "8.1.3";
-+  version = "8.2.0";
- 
-   src = fetchurl {
-     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Q8wXaAQQVYb3T5A5jzTp+FeH3/QA07ZA2B93efviZbs=";
-+    hash = "sha256-vwDS+hIBDfiwrekzcd71jmMssypr/cX1oP+Oah+xvzI=";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ]
+This version adds experimental support for wayland passthru (not yet enabled due to missing dependencies)

@@ -1,51 +1,54 @@
-From: "someplaceguy" <someplaceguy@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib2geom: disable broken test on all platforms
-Date: Thu, 21 Dec 2023 17:42:52 +0000
-Message-ID: <275868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib2geom: disable broken test on all platforms
+Date: Thu, 21 Dec 2023 17:42:53 +0000
+Message-ID: <275868.patch.727d475f37ea@nixpkgs.nixlore.dev>
+In-Reply-To: <275868@nixpkgs.nixlore.dev>
+References: <275868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275868/commits/727d475f37eaceb83ac72b6625e28c613194c3b7
 X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The test failed on x86-64 with -march=znver1, but upstream says the test is broken in general: https://gitlab.com/inkscape/lib2geom/-/issues/63#note_1526186398
-
-cc @jtojnar
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It failed on x86-64 with -march=znver1, but upstream says the test
+is broken in general.
 ---
+ .../libraries/lib2geom/default.nix            | 23 +++++++++----------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275868
-base-commit: d387afbd968fbad6cb81636027565b5556a2a831
+diff --git a/pkgs/development/libraries/lib2geom/default.nix b/pkgs/development/libraries/lib2geom/default.nix
+index e0db2b76f19e..279394d7b64d 100644
+--- a/pkgs/development/libraries/lib2geom/default.nix
++++ b/pkgs/development/libraries/lib2geom/default.nix
+@@ -76,18 +76,17 @@ stdenv.mkDerivation rec {
+ 
+   # TODO: Update cmake hook to make it simpler to selectively disable cmake tests: #113829
+   checkPhase = let
+-    disabledTests =
+-      lib.optionals stdenv.isAarch64 [
+-        # Broken on all platforms, test just accidentally passes on some.
+-        # https://gitlab.com/inkscape/lib2geom/-/issues/63
+-        "elliptical-arc-test"
+-      ]
+-      ++ lib.optionals stdenv.hostPlatform.isMusl [
+-        # Fails due to rounding differences
+-        # https://gitlab.com/inkscape/lib2geom/-/issues/70
+-        "circle-test"
+-      ]
+-      ;
++    disabledTests = [
++      # Broken on all platforms, test just accidentally passes on some.
++      # https://gitlab.com/inkscape/lib2geom/-/issues/63
++      "elliptical-arc-test"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isMusl [
++      # Fails due to rounding differences
++      # https://gitlab.com/inkscape/lib2geom/-/issues/70
++      "circle-test"
++    ]
++    ;
+   in ''
+     runHook preCheck
+     ctest --output-on-failure -E '^${lib.concatStringsSep "|" disabledTests}$'

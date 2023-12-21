@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-kwin: 5.25.11 -> 5.25.12
-Date: Thu, 21 Dec 2023 14:59:07 +0000
-Message-ID: <275827.c1866428427@nixpkgs.nixlore.dev>
-In-Reply-To: <275827@nixpkgs.nixlore.dev>
-References: <275827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.libao: fix build
+Date: Thu, 21 Dec 2023 14:59:45 +0000
+Message-ID: <275676.c1866429727@nixpkgs.nixlore.dev>
+In-Reply-To: <275676@nixpkgs.nixlore.dev>
+References: <275676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275827#issuecomment-1866428427
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275676#issuecomment-1866429727
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test deepin
+@OfBorg build libao pkgsStatic.libao

@@ -1,111 +1,114 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] `filterAttrsRecursive` improvements, `filterAttrsRecursiveTopDown` and `filterAttrsRecursiveBottomUp`
-Date: Thu, 21 Dec 2023 01:08:05 +0000
-Message-ID: <275753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lib.attrsets.recursiveFilterAttrs: Improve documentation and add tests
+Date: Thu, 21 Dec 2023 01:08:06 +0000
+Message-ID: <275753.patch.8cf93701eb5c@nixpkgs.nixlore.dev>
+In-Reply-To: <275753@nixpkgs.nixlore.dev>
+References: <275753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275753/commits/8cf93701eb5cb47e4b4be9f0c523d4250fbcaaee
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Context
-
-Especially with [RFC 42](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md), there's sometimes a desired to filter both `null` and `{}` values, such that you end up with none in the result.
-
-Unfortunately a `lib.filterAttrsRecursive (_: v: v != null && v != {})` doesn't work:
-```nix
-nix-repl> :p filterAttrsRecursive (_: v: v != null && v != {}) {
-            foo.bar = null;                                      
-          }                                                      
-{ foo = { }; }
-```
-Instead what has somewhat established itself is to (ab)use `converge` to iteratively call `filterAttrsRecursive` as many times as is necessary for the result to not change anymore:
-```nix
-nix-repl> :p converge (filterAttrsRecursive (_: v: v != null && v != {})) {
-            foo.bar = null;                                                 
-          }                                                                 
-{ }
-```
-This _works_, but it's inefficient, because it recurses into the value many times.
-
-## Description of changes
-
-To address this, this PR introduces a variant of `filterAttrsRecursive` that has the expected behavior`:
-```nix
-nix-repl> :p filterAttrsRecursiveBottomUp (_: v: v != null && v != {}) {  
-            foo.bar = null;                                               
-          }                                                               
-{ }
-```
-Furthermore, the previous `filterAttrsRecursive` gets aliased to `filterAttrsRecursiveTopDown`
-
-And finally, all instances of `converge . filterAttrsRecursive` are replaced with `filterAttrsRecursiveBottomUp`, bringing us a step closer towards deprecating `converge`
-
-## Things done
-
-- [x] Tests
-- [x] Documentation
-- [x] Checked that all changed modules still evaluate to the same using
-  ```
-  $ nix-instantiate nixos --arg configuration ./configuration.nix -A system --show-trace
-  ```
-  configuration.nix```nix
-  {
-    boot.loader.grub.device = "nodev";
-    fileSystems."/".device = "/devst";
-    system.stateVersion = "23.11";
-  
-    services.home-assistant.enable = true;
-    services.home-assistant.config = {};
-  
-    services.parsedmarc.enable = true;
-    services.parsedmarc = {
-      provision = {
-        localMail = {
-          enable = true;
-          hostname = "monitoring.example.com";
-        };
-        geoIp = false;
-      };
-      # Needed because the module has a bug..
-      settings.smtp.to = [];
-    };
-  
-    services.syncthing.enable = true;
-    services.kanidm.enableClient = true;
-    services.kanidm.clientSettings.uri = "";
-    services.frigate.enable = true;
-    services.frigate.hostname = "";
-    services.frigate.settings.cameras = {};
-    services.bookstack.enable = true;
-    services.bookstack.appKeyFile = "/";
-    services.keycloak.enable = true;
-    services.keycloak.settings.hostname = "";
-    services.keycloak.database.passwordFile = "/";
-    services.monica.enable = true;
-    services.monica.hostname = "monica";
-    services.monica.appKeyFile = "/";
-    services.snipe-it.enable = true;
-    services.snipe-it.hostName = "snipe";
-    services.snipe-it.appKeyFile = "/";
-  
-    nixpkgs.config.permittedInsecurePackages = [
-      "openssl-1.1.1w"
-    ];
-    nixpkgs.config.allowUnfree = true;
-  }
-  ```
 ---
+ lib/attrsets.nix   | 31 ++++++++++++++++++++++++-------
+ lib/tests/misc.nix | 32 ++++++++++++++++++++++++++++++++
+ 2 files changed, 56 insertions(+), 7 deletions(-)
 
-This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275753
-base-commit: 1d3f8479825293b6a4c661d72870c66fa9a0d4a4
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 99b686918453..16b5bf5c7043 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -419,16 +419,33 @@ rec {
+     set:
+     listToAttrs (concatMap (name: let v = set.${name}; in if pred name v then [(nameValuePair name v)] else []) (attrNames set));
+ 
++  /*
++    Filter an attribute set recursively by removing all attributes for which the given predicate returns `false`.
+ 
+-  /* Filter an attribute set recursively by removing all attributes for
+-     which the given predicate return false.
++    More precisely, for each attribute:
++    - Only include the attribute if the predicate returns `true` for this attribute.
++    - If the attribute is included and its value is an attribute set itself,
++      replace it with the result of calling `filterAttrsRecursive` on it.
+ 
+-     Example:
+-       filterAttrsRecursive (n: v: v != null) { foo = { bar = null; }; }
+-       => { foo = {}; }
++    Example:
++      filterAttrsRecursive (n: v: v != null && v != {}) {
++        foo = null;
++        bar = {
++          baz = null;
++          qux = {
++            quux = null;
++            corge = { };
++          };
++        };
++      }
++      => {
++        bar = {
++          qux = { };
++        };
++      }
+ 
+-     Type:
+-       filterAttrsRecursive :: (String -> Any -> Bool) -> AttrSet -> AttrSet
++    Type:
++      filterAttrsRecursive :: (String -> Any -> Bool) -> AttrSet -> AttrSet
+   */
+   filterAttrsRecursive =
+     # Predicate taking an attribute name and an attribute value, which returns `true` to include the attribute, or `false` to exclude the attribute.
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index cf7fa9f2e284..7d848adf67c4 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -25,6 +25,7 @@ let
+     expected = true;
+   };
+   testingDeepThrow = expr: testingThrow (builtins.deepSeq expr expr);
++  testingDeepEval = expr: testingEval (builtins.deepSeq expr expr);
+ 
+   testSanitizeDerivationName = { name, expected }:
+   let
+@@ -877,6 +878,37 @@ runTests {
+       expected = foldl' mergeAttrs { } list;
+     };
+ 
++  testFilterAttrsRecursiveExample = {
++    expr = attrsets.filterAttrsRecursive (n: v: v != null && v != {}) {
++      foo = null;
++      bar = {
++        baz = null;
++        qux = {
++          quux = null;
++          corge = { };
++        };
++      };
++    };
++    expected = {
++      bar = {
++        qux = { };
++      };
++    };
++  };
++
++  testFilterAttrsRecursiveLazy = testingDeepEval (
++    attrsets.filterAttrsRecursive (n: v: v.keep or true) {
++      foo = {
++        keep = false;
++        error = throw "This should not be evaluated";
++      };
++      bar.baz = {
++        keep = false;
++        error = throw "This should not be evaluated";
++      };
++    }
++  );
++
+   # code from the example
+   testRecursiveUpdateUntil = {
+     expr = recursiveUpdateUntil (path: l: r: path == ["foo"]) {

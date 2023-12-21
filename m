@@ -1,88 +1,29 @@
-From: "Dennis Wuitz" <dennish@wuitz.de>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-markdownx: init at 4.0.7
-Date: Thu, 21 Dec 2023 23:27:10 +0000
-Message-ID: <275915.patch.6cdf7b80ebf8@nixpkgs.nixlore.dev>
-In-Reply-To: <275915@nixpkgs.nixlore.dev>
-References: <275915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Test `pkgs/by-name` ratchet check and remove unneeded definition in `all-packages.nix`
+Date: Thu, 21 Dec 2023 23:30:53 +0000
+Message-ID: <275916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275915/commits/6cdf7b80ebf89c8326df96e8c0ba765f09ca3ccb
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275916
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../django-markdownx/default.nix              | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-markdownx/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/django-markdownx/default.nix b/pkgs/development/python-modules/django-markdownx/default.nix
-new file mode 100644
-index 000000000000..e6275ee50441
---- /dev/null
-+++ b/pkgs/development/python-modules/django-markdownx/default.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, buildPythonPackage
-+, django
-+, fetchFromGitHub
-+, markdown
-+, pillow
-+, pythonOlder
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "django-markdownx";
-+  version = "4.0.7";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "neutronX";
-+    repo = "django-markdownx";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-FZPUlogVd3FMGeH1vfKHA3tXVps0ET+UCQJflpiV2lE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    django
-+    markdown
-+    pillow
-+  ];
-+
-+  # tests only executeable in vagrant
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "markdownx"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Comprehensive Markdown plugin built for Django";
-+    homepage = "https://github.com/neutronX/django-markdownx/";
-+    changelog = "https://github.com/neutronX/django-markdownx/releases/tag/v${version}";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ derdennisop ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 02fb6a00b055..6e660c012629 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3083,6 +3083,8 @@ self: super: with self; {
- 
-   django-markup = callPackage ../development/python-modules/django-markup { };
- 
-+  django-markdownx = callPackage ../development/python-modules/django-markdownx { };
-+
-   django-model-utils = callPackage ../development/python-modules/django-model-utils { };
- 
-   django-modelcluster = callPackage ../development/python-modules/django-modelcluster { };
+This PR does two things:
+- It tests the new [ratchet check](https://github.com/NixOS/nixpkgs/tree/master/pkgs/test/nixpkgs-check-by-name#ratchet-checks) for `pkgs/by-name`, which disallows _new_ manual definitions of the form `callPackage ../by-name/... { }` (note the empty attribute set)
+  - This is done with an initial commit that adds such a definition. CI should fail
+- After confirming CI fails, and only for the new attribute, a commit is force pushed to remove the only existing attribute that uses such a definition. CI allows this, but future PR's won't be able to re-add it again.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275916
+base-commit: 02b3c06b1ce6b2fb2af10d99e5c2e99a7cc6bf94

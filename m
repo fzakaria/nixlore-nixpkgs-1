@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.ocifs: 1.3.0 -> 1.3.1
-Date: Thu, 21 Dec 2023 20:37:32 +0000
-Message-ID: <275794.r1793644379@nixpkgs.nixlore.dev>
-In-Reply-To: <275794@nixpkgs.nixlore.dev>
-References: <275794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal: fix build when doCheck = false
+Date: Thu, 21 Dec 2023 20:38:04 +0000
+Message-ID: <275867.c1866901022@nixpkgs.nixlore.dev>
+In-Reply-To: <275867@nixpkgs.nixlore.dev>
+References: <275867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275794#pullrequestreview-1793644379
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275867#issuecomment-1866901022
+X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@jtojnar How do I disable building tests?
 
-Change looks good to me.
+I know nothing about meson and the `meson` section in the `nixpkgs` manual doesn't mention anything about disabling the building of tests.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Would removing the `"-Dinstalled-tests=true"` flag when `doCheck = false` do that or is something else needed?

@@ -1,15 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zotero: change platforms to x86_64-linux only
-Date: Thu, 21 Dec 2023 15:49:24 +0000
-Message-ID: <275819.c1866536280@nixpkgs.nixlore.dev>
-In-Reply-To: <275819@nixpkgs.nixlore.dev>
-References: <275819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restman: init at 0.3
+Date: Thu, 21 Dec 2023 15:50:34 +0000
+Message-ID: <275812.r1793235873@nixpkgs.nixlore.dev>
+In-Reply-To: <275812@nixpkgs.nixlore.dev>
+References: <275812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275819#issuecomment-1866536280
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275812#pullrequestreview-1793235873
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #201454, too.
+Approved.
+
+Reviewed-by: Lurkki14 <Lurkki14@users.noreply.github.com>

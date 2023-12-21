@@ -1,50 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.oracledb: refactor
-Date: Thu, 21 Dec 2023 14:03:36 +0000
-Message-ID: <275823.patch.33e277b41590@nixpkgs.nixlore.dev>
-In-Reply-To: <275823@nixpkgs.nixlore.dev>
-References: <275823@nixpkgs.nixlore.dev>
+Subject: Re: Cannot run chown in fakeRootCommands in dockerTools.buildLayeredImage: invalid argument
+Date: Thu, 21 Dec 2023 14:04:40 +0000
+Message-ID: <275705.c1866317351@nixpkgs.nixlore.dev>
+In-Reply-To: <275705@nixpkgs.nixlore.dev>
+References: <275705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275823/commits/33e277b41590a1ed0ec87f89a598b846bcca5fe8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275705#issuecomment-1866317351
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oracledb/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+As you can see here the chown becomes a no-op:
 
-diff --git a/pkgs/development/python-modules/oracledb/default.nix b/pkgs/development/python-modules/oracledb/default.nix
-index b1b567ea6e11..f5cb156932d2 100644
---- a/pkgs/development/python-modules/oracledb/default.nix
-+++ b/pkgs/development/python-modules/oracledb/default.nix
-@@ -4,14 +4,16 @@
- , cython_3
- , fetchPypi
- , pythonOlder
-+, setuptools
-+, wheel
- }:
- 
- buildPythonPackage rec {
-   pname = "oracledb";
-   version = "2.0.0";
--  format = "setuptools";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -20,6 +22,8 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     cython_3
-+    setuptools
-+    wheel
-   ];
- 
-   propagatedBuildInputs = [
+```
+/tmp/funny-hawking-n9XKkE
+% ls -la a
+.rw-r--r-- joerg users 0 B now  a
+
+/tmp/funny-hawking-n9XKkE
+% , fakeroot chown 1001 a
+
+/tmp/funny-hawking-n9XKkE
+% ls -la a
+.rw-r--r-- joerg users 0 B 14 seconds ago  a
+```
+
+If you would suggest to delete those chown commands, they do not have any effect. We replaced fakeroot and proot with just proot, since proot also can set the uid/gid to root and the combination was breaking things. You can still prepend fakeroot manually but except if you rely on third-party scripts to run without errors.

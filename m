@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flowtime: fix build
-Date: Thu, 21 Dec 2023 22:21:04 +0000
-Message-ID: <275906.c1867002398@nixpkgs.nixlore.dev>
-In-Reply-To: <275906@nixpkgs.nixlore.dev>
-References: <275906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: 3.13.8 -> 3.16.4
+Date: Thu, 21 Dec 2023 22:32:52 +0000
+Message-ID: <275853.closed.1703197972@nixpkgs.nixlore.dev>
+In-Reply-To: <275853@nixpkgs.nixlore.dev>
+References: <275853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275906#issuecomment-1867002398
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275853
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3137
+Closed without merging.

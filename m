@@ -1,27 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aacgain: Use vendored version of `faad2`
-Date: Thu, 21 Dec 2023 06:16:44 +0000
-Message-ID: <274745.rc1433585936@nixpkgs.nixlore.dev>
-In-Reply-To: <274745.rc1428975955@nixpkgs.nixlore.dev>
-References: <274745@nixpkgs.nixlore.dev> <274745.rc1428975955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonobus: 1.7.0 -> 1.7.2
+Date: Thu, 21 Dec 2023 07:03:17 +0000
+Message-ID: <274919.rc1433628424@nixpkgs.nixlore.dev>
+In-Reply-To: <274919.patch.17156e1cf3dc@nixpkgs.nixlore.dev>
+References: <274919@nixpkgs.nixlore.dev> <274919.patch.17156e1cf3dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274745#discussion_r1433585936
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274919#discussion_r1433628424
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/aacgain/default.nix b/pkgs/applications/audio/aacgain/default.nix
-> @@ -1,27 +1,26 @@
-> [...]
->      rev = version;
-> -    sha256 = "sha256-9Y23Zh7q3oB4ha17Fpm1Hu2+wtQOA1llj6WDUAO2ARU=";
-> +    hash = "sha256-842+ueBSrTRs/e14d2LUd+uFi2qgJOYv+dswpC0lgIo=";
->    };
+> diff --git a/pkgs/applications/audio/sonobus/default.nix b/pkgs/applications/audio/sonobus/default.nix
+> @@ -56,6 +56,15 @@ stdenv.mkDerivation rec {
+>      libXrandr
+>    ];
 >  
->    postPatch = ''
-> -    cp -R ${faad2.src}/* 3rdparty/faad2
-> +    rm -rf 3rdparty/mp4v2/*
+> +  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isLinux "-rpath ${lib.makeLibraryPath ([
 
-FWIW: i did add the patches needed to build with the updated faad2 package https://github.com/NixOS/nixpkgs/compare/master...a-n-n-a-l-e-e:nixpkgs:aacgain-updated-libs but it seemed like an unnecessary maintenance burden with zero upside as the libs must be statically linked so aacgain can use interfaces that are not exported in the shared libs.
+I've read discussion in previous MR, and I am still not sure why this is necessary, if it is, then maybe runtimeDependecies no longer necessary ?

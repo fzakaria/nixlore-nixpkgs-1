@@ -1,43 +1,66 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] python311Packages.jupyter-server-terminals: 0.4.4 -> 0.5.0
-Date: Thu, 21 Dec 2023 10:42:19 +0000
-Message-ID: <275799.patch.7bdcb95c87f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] python311Packages.jupyter-ydoc: 1.1.1 -> 2.0.0
+Date: Thu, 21 Dec 2023 10:42:20 +0000
+Message-ID: <275799.patch.3143bef3e17e@nixpkgs.nixlore.dev>
 In-Reply-To: <275799@nixpkgs.nixlore.dev>
 References: <275799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275799/commits/7bdcb95c87f7ff4f43fd67946c5d963754298772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275799/commits/3143bef3e17e48e2d61deaf43fc9b4870e87e6cf
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jupyter-server/jupyter_server_terminals/compare/refs/tags/v0.4.4...v0.5.0
-
-Changelog: https://github.com/jupyter-server/jupyter_server_terminals/releases/tag/v0.5.0
+Changelog: https://github.com/jupyter-server/jupyter_ydoc/blob/v2.0.0/CHANGELOG.md
 ---
- .../python-modules/jupyter-server-terminals/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/jupyter-ydoc/default.nix       | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-server-terminals/default.nix b/pkgs/development/python-modules/jupyter-server-terminals/default.nix
-index 584b7fb634b0..5eb3456c3d62 100644
---- a/pkgs/development/python-modules/jupyter-server-terminals/default.nix
-+++ b/pkgs/development/python-modules/jupyter-server-terminals/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/jupyter-ydoc/default.nix b/pkgs/development/python-modules/jupyter-ydoc/default.nix
+index 03dae2dfa9ff..e9088bea9586 100644
+--- a/pkgs/development/python-modules/jupyter-ydoc/default.nix
++++ b/pkgs/development/python-modules/jupyter-ydoc/default.nix
+@@ -1,9 +1,11 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, pythonOlder
+ , hatch-nodejs-version
+ , hatchling
+-, y-py
++, importlib-metadata
++, pycrdt
+ , pytestCheckHook
+ , websockets
+ , ypy-websocket
+@@ -11,14 +13,15 @@
  
- let self = buildPythonPackage rec {
-   pname = "jupyter-server-terminals";
--  version = "0.4.4";
--  format = "pyproject";
-+  version = "0.5.0";
+ buildPythonPackage rec {
+   pname = "jupyter-ydoc";
+-  version = "1.1.1";
++  version = "2.0.0";
 +  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "jupyter-server";
-     repo = "jupyter_server_terminals";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-F1lpg4ASw3ImvhC8XA8Ya4qpcbGY6fg8PYJt8sJj4cs=";
-+    hash = "sha256-RT4rBSSDuIr3d8+hmbiF7rMn94Yr7ekocWeXww0tKlA=";
+-  format = "pyproject";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     pname = "jupyter_ydoc";
+     inherit version;
+-    hash = "sha256-APizOm59VcvhK5G4emqGtnPikz13w6EmG7qLJHU2Rd0=";
++    hash = "sha256-m7P00yfUdZfZQwNY3z1ZeViZUhyg61DHmcAjbvTcF30=";
    };
  
    nativeBuildInputs = [
+@@ -27,7 +30,9 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    y-py
++    pycrdt
++  ] ++ lib.optionals (pythonOlder "3.10") [
++    importlib-metadata
+   ];
+ 
+   pythonImportsCheck = [ "jupyter_ydoc" ];

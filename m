@@ -1,22 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: stdenv on riscv64-linux: bootstrap-tools needs updating
-Date: Thu, 21 Dec 2023 15:40:43 +0000
-Message-ID: <275848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restman: init at 0.3
+Date: Thu, 21 Dec 2023 15:43:31 +0000
+Message-ID: <275812.rc1434230289@nixpkgs.nixlore.dev>
+In-Reply-To: <275812.rc1434220067@nixpkgs.nixlore.dev>
+References: <275812@nixpkgs.nixlore.dev> <275812.rc1434220067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275848
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275812#discussion_r1434230289
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(this is a copy of [the message I sent on #stdenv:nixos.org](https://matrix.to/#/%23stdenv%3Anixos.org/%24z7I1Wl4iI_ZRCEVy_PnOWeF0I9S8w9pPTw_21ZHjHd4?via=matrix.org&via=kde.org&via=matrix.mit.edu&via=nixos.dev))
+> diff --git a/pkgs/by-name/re/restman/package.nix b/pkgs/by-name/re/restman/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +      version = "restman version ${version}";
+> +      command = "restman --version";
+> +    };
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "A sleek CLI for streamlined RESTful API testing and management. ";
+> +    homepage = "https://github.com/blampe/goat";
 
-`stdenv` is currently broken for riscv64-linux in staging due to the 5-year-old assembler in the bootstrap tarball not supporting the vector extension. I built a new one (`freshBootstrapTools.build` on 5a09cb4b393d58f9ed0d9ca1555016a8543c2ac8) and verified that it fixes the issue.
-
-@lovesegfault  I [was told](https://matrix.to/#/%23riscv%3Anixos.org/%24ViH1-25_TiLNUaxXaeppFoYhA4xvaCbIfTl6CRaTtzM?via=nixos.org&via=matrix.org&via=nixos.dev) by @RaitoBezarius to ping you for upload on tarballs.nixos.org
-
-Related: #253713
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/275848
+yes was from something else i was packaging at the time, fixed in https://github.com/NixOS/nixpkgs/pull/275812/commits/830e8978142303839e8c9155978685842b7ab8dc

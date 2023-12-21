@@ -1,19 +1,22 @@
-From: "selfuryon" <selfuryon@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crossplane-cli: 1.14.3 -> 1.14.5
-Date: Thu, 21 Dec 2023 12:10:02 +0000
-Message-ID: <274712.r1792843429@nixpkgs.nixlore.dev>
-In-Reply-To: <274712@nixpkgs.nixlore.dev>
-References: <274712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak-pip-generator: init at unstable-2023-11-27
+Date: Thu, 21 Dec 2023 12:10:03 +0000
+Message-ID: <274751.rc1433989879@nixpkgs.nixlore.dev>
+In-Reply-To: <274751.rc1429315579@nixpkgs.nixlore.dev>
+References: <274751@nixpkgs.nixlore.dev> <274751.rc1429315579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274712#pullrequestreview-1792843429
-X-GitHub-Login: selfuryon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274751#discussion_r1433989879
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8187,6 +8187,8 @@ with pkgs;
+>      binutils = binutils-unwrapped;
+>    };
+>  
+> +  flatpak-pip-generator = callPackage ../development/tools/flatpak-pip-generator { };
 
-LGTM
-
-Reviewed-by: selfuryon <selfuryon@users.noreply.github.com>
+but neatly sorting it into one of the categories in `pkgs` is nicer?

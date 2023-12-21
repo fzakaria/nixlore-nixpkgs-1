@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyiqvia: 2023.10.0 -> 2023.12.0
-Date: Thu, 21 Dec 2023 22:57:57 +0000
-Message-ID: <275909.patch.f2449d80e4e2@nixpkgs.nixlore.dev>
-In-Reply-To: <275909@nixpkgs.nixlore.dev>
-References: <275909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildFHSEnv, steam: fix privateTmp for sddm, make privateTmp overrideable
+Date: Thu, 21 Dec 2023 22:59:34 +0000
+Message-ID: <275857.c1867031286@nixpkgs.nixlore.dev>
+In-Reply-To: <275857@nixpkgs.nixlore.dev>
+References: <275857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275909/commits/f2449d80e4e256eb1c258c1bf57cda28736a3ca5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275857#issuecomment-1867031286
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyiqvia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/python-modules/pyiqvia/default.nix b/pkgs/development/python-modules/pyiqvia/default.nix
-index de604737ace6..1c3669bc1aa7 100644
---- a/pkgs/development/python-modules/pyiqvia/default.nix
-+++ b/pkgs/development/python-modules/pyiqvia/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyiqvia";
--  version = "2023.10.0";
-+  version = "2023.12.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "bachya";
-     repo = "pyiqvia";
-     rev = "refs/tags/${version}";
--    hash = "sha256-8eTa2h+1QOL0T13+lg2OzvaQv6CYYKkviQb4J5KPsvM=";
-+    hash = "sha256-qq6UQUz60WkmWqdmExlSQT3wapaHJr8DeH1eVrTOnpQ=";
-   };
- 
-   nativeBuildInputs = [
+https://discourse.nixos.org/t/steam-fails-to-start-on-i3-wm/37053/4

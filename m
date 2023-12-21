@@ -1,37 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_openmpi_4.1.6_=E2=86=92_5.0.1?=
-Date: Thu, 21 Dec 2023 09:27:47 +0000
-Message-ID: <275792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terrapin-scanner: 1.0.3 -> 1.1.0
+Date: Thu, 21 Dec 2023 09:28:05 +0000
+Message-ID: <275722.merged.1703150885@nixpkgs.nixlore.dev>
+In-Reply-To: <275722@nixpkgs.nixlore.dev>
+References: <275722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275792
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275722
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: openmpi
-- Latest released version: 5.0.1
-- Current version on the unstable channel: 4.1.6
-- Current version on the stable/release channel: 4.1.6
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@markuskowa
-
-Changelog: https://docs.open-mpi.org/en/v5.0.x/news/news-v5.0.x.html
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/275792
+Merged into master as 6adef17cfb68121a6e52c36f5930ddb31cf504b3.

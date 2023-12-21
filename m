@@ -1,20 +1,80 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] parlatype: 3.1 -> 4.0
-Date: Thu, 21 Dec 2023 19:32:56 +0000
-Message-ID: <275881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parlatype: 3.1 -> 4.0
+Date: Thu, 21 Dec 2023 19:32:57 +0000
+Message-ID: <275881.patch.56c4b3cfd856@nixpkgs.nixlore.dev>
+In-Reply-To: <275881@nixpkgs.nixlore.dev>
+References: <275881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275881/commits/56c4b3cfd8564082f5436e7df0e0b562ba44269f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #273795.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 48a47a63596200a62eb633e08d534a3420f426ce)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/275881
-base-commit: 17e08e7803ec5e5c4971461e46e2cbee517d4cb1
+ pkgs/applications/audio/parlatype/default.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/audio/parlatype/default.nix b/pkgs/applications/audio/parlatype/default.nix
+index 6aa92a3a99fa..23fb4380a2e5 100644
+--- a/pkgs/applications/audio/parlatype/default.nix
++++ b/pkgs/applications/audio/parlatype/default.nix
+@@ -2,14 +2,11 @@
+ , stdenv
+ , fetchFromGitHub
+ , appstream-glib
+-, dbus
+ , desktop-file-utils
+ , gettext
+ , glib
+-, gobject-introspection
+-, gsettings-desktop-schemas
+ , gst_all_1
+-, gtk3
++, gtk4
+ , hicolor-icon-theme
+ , isocodes
+ , itstool
+@@ -23,20 +20,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "parlatype";
+-  version = "3.1";
++  version = "4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gkarsay";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1a4xlsbszb50vnz1g7kf7hl7aywp7s7xaravkcx13csn0a7l3x45";
++    sha256 = "1iyjxss6sgc9gx6ij30zz97bl31qix8pxklzn4kknh1b0j7hhbwq";
+   };
+ 
+   nativeBuildInputs = [
+     appstream-glib
+     desktop-file-utils
+     gettext
+-    gobject-introspection
+     itstool
+     libxml2
+     meson
+@@ -47,16 +43,14 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    dbus
+     glib
+-    gsettings-desktop-schemas
+     gst_all_1.gst-libav
+     gst_all_1.gst-plugins-bad
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good
+     gst_all_1.gst-plugins-ugly
+     gst_all_1.gstreamer
+-    gtk3
++    gtk4
+     hicolor-icon-theme
+     isocodes
+   ];

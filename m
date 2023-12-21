@@ -1,19 +1,29 @@
-From: "n3oney" <n3oney@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo,rustc: 1.74.0 -> 1.74.1
-Date: Wed, 20 Dec 2023 22:18:25 +0000
-Message-ID: <272969.c1865218588@nixpkgs.nixlore.dev>
-In-Reply-To: <272969@nixpkgs.nixlore.dev>
-References: <272969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dnf-plugins-core: init at 4.4.3
+Date: Thu, 21 Dec 2023 10:52:19 +0000
+Message-ID: <272997.rc1433908521@nixpkgs.nixlore.dev>
+In-Reply-To: <272997.patch.64365bbfced4@nixpkgs.nixlore.dev>
+References: <272997@nixpkgs.nixlore.dev> <272997.patch.64365bbfced4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272969#issuecomment-1865218588
-X-GitHub-Login: n3oney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272997#discussion_r1433908521
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [rust-lang/rust#117976](https://github.com/rust-lang/rust/issues/117976)
-> 
-> This update fixes a breaking bug in rustc that causes internal compiler errors on previously valid, stable code. I am currently unable to build some of my projects with 1.74.0.
+> diff --git a/pkgs/development/python-modules/dnf-plugins-core/default.nix b/pkgs/development/python-modules/dnf-plugins-core/default.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +  '';
+> +
+> +  pythonImportsCheck = [
+> +    # This is the python module imported by dnf4 when plugins are loaded.
+> +    "dnfpluginscore"
+> +  ];
+> +
+> +  # Don's use symbolic links so argv[0] is set to the correct value.
 
-I've had the same experience - I couldn't compile the Asahi GPU drivers (in Rust)
+```suggestion
+  # Don't use symbolic links so argv[0] is set to the correct value.
+```

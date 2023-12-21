@@ -1,19 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] code-server: restore and bump (4.16.1 -> 4.19.1)
-Date: Thu, 21 Dec 2023 20:05:17 +0000
-Message-ID: <275429.c1866866883@nixpkgs.nixlore.dev>
-In-Reply-To: <275429@nixpkgs.nixlore.dev>
-References: <275429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnustep: replace custom builder with hooks
+Date: Thu, 21 Dec 2023 20:05:26 +0000
+Message-ID: <275111.rc1434472204@nixpkgs.nixlore.dev>
+In-Reply-To: <275111.rc1434293134@nixpkgs.nixlore.dev>
+References: <275111@nixpkgs.nixlore.dev> <275111.rc1434293134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275429#issuecomment-1866866883
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275111#discussion_r1434472204
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @code-asher We had to remove code-server in #264358 because we didn't get any feedback from you at the time in #259181. Are you still OK into maintaining it?
-> 
-> Yeah I am OK with this, sorry about not getting it updated earlier. Thank you for taking care of it!
+> diff --git a/pkgs/desktops/gnustep/back/default.nix b/pkgs/desktops/gnustep/back/default.nix
+> @@ -9,18 +10,19 @@
+>  , libXmu
+>  }:
+>  
+> -gsmakeDerivation rec {
+> +mkDerivation (self: {
 
-Cool ! Let's try to avoid this situation next time and be proactive then :)
+As in, it's unnecessary because at this point all it still does is add meta attrs?

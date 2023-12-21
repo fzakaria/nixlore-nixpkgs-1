@@ -1,42 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 3.1.40 -> 3.1.41
-Date: Thu, 21 Dec 2023 09:56:41 +0000
-Message-ID: <275795.patch.42943c067991@nixpkgs.nixlore.dev>
-In-Reply-To: <275795@nixpkgs.nixlore.dev>
-References: <275795@nixpkgs.nixlore.dev>
+Subject: Re: sqitchPg does not work on NixOS 23.11
+Date: Thu, 21 Dec 2023 09:58:59 +0000
+Message-ID: <275647.c1865974023@nixpkgs.nixlore.dev>
+In-Reply-To: <275647@nixpkgs.nixlore.dev>
+References: <275647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275795/commits/42943c067991946d570666d50211a6aba6f9a826
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275647#issuecomment-1865974023
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.1.40...3.1.41
+> This seems like an impurity
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.1.41
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+That made me think and perform a test. When I restart my machine and login as `root` directly, there is no problem with running `sqitch --version`.
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index cddd059fdd61..bc04b05bd7af 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
--  version = "3.1.40";
-+  version = "3.1.41";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
-     rev = "refs/tags/${version}";
--    hash = "sha256-KnkaE40NVcZAM9U/WmifM9D7xOTRV1Mi7lFIh/r4WJQ=";
-+    hash = "sha256-weW4nCBnuMPq888lUG4V/luUi+z4kZ52jUnv6yks45Y=";
-   };
- 
-   patches = [
+I also noticed something odd in the output of `nix-shell -p nix-info --run "nix-info -m"`. I have migrated my machine and home-manager to NixOS 23.11 or so I believe:
+
+```bash
+[me@mymachine:~]$ sudo nix-channel --list
+nixos https://channels.nixos.org/nixos-23.11
+
+[me@mymachine:~]$ nix-channel --list
+home-manager https://github.com/nix-community/home-manager/archive/release-23.11.tar.gz
+```
+
+Yet, the output of `nix-shell -p nix-info --run "nix-info -m"` shows:
+```
+- channels(me): `"home-manager-23.05.tar.gz"`
+```

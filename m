@@ -1,110 +1,97 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/21] python311Packages.pycrdt-websocket: init at 0.12.5
-Date: Thu, 21 Dec 2023 10:42:14 +0000
-Message-ID: <275799.patch.577ebe7d5f8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/21] python311Packages.jupyter-collaboration: 1.2.0 -> 2.0.0
+Date: Thu, 21 Dec 2023 10:42:15 +0000
+Message-ID: <275799.patch.aedba3263273@nixpkgs.nixlore.dev>
 In-Reply-To: <275799@nixpkgs.nixlore.dev>
 References: <275799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275799/commits/577ebe7d5f8ff42a5cbe2f12188d153f37ca46f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275799/commits/aedba3263273ffc1650036bcf268e32222a3951a
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/jupyterlab/jupyter_collaboration/blob/v2.0.0/CHANGELOG.md
 ---
- .../pycrdt-websocket/default.nix              | 71 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/python-modules/pycrdt-websocket/default.nix
+ .../jupyter-collaboration/default.nix         | 24 +++++++++----------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycrdt-websocket/default.nix b/pkgs/development/python-modules/pycrdt-websocket/default.nix
-new file mode 100644
-index 000000000000..7e3bbb6edcdf
---- /dev/null
-+++ b/pkgs/development/python-modules/pycrdt-websocket/default.nix
-@@ -0,0 +1,71 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, hatchling
-+, aiosqlite
-+, anyio
-+, channels
-+, pycrdt
-+, pytest-asyncio
-+, pytestCheckHook
-+, uvicorn
+diff --git a/pkgs/development/python-modules/jupyter-collaboration/default.nix b/pkgs/development/python-modules/jupyter-collaboration/default.nix
+index 6c2842eb6d0c..3f935605c059 100644
+--- a/pkgs/development/python-modules/jupyter-collaboration/default.nix
++++ b/pkgs/development/python-modules/jupyter-collaboration/default.nix
+@@ -5,29 +5,29 @@
+ , hatch-jupyter-builder
+ , hatch-nodejs-version
+ , hatchling
+-, pythonRelaxDepsHook
++, jsonschema
+ , jupyter-events
+ , jupyter-server
+ , jupyter-server-fileid
+ , jupyter-ydoc
+ , jupyterlab
+-, ypy-websocket
+-, pytest-asyncio
++, pycrdt-websocket
+ , pytest-jupyter
+ , pytestCheckHook
 +, websockets
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pycrdt-websocket";
-+  version = "0.12.5";
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "jupyter-collaboration";
+-  version = "1.2.0";
+-  format = "pyproject";
++  version = "2.0.0";
 +  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "jupyter-server";
-+    repo = "pycrdt-websocket";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-dTjWujRMYpg8XZ0OkEG49OLIAPj8qnZl+W7713NKVaA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  propagatedBuildInputs = [
-+    aiosqlite
-+    anyio
-+    pycrdt
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    django = [
-+      channels
-+    ];
-+  };
-+
-+  pythonImportsCheck = [
-+    "pycrdt_websocket"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+    uvicorn
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     pname = "jupyter_collaboration";
+     inherit version;
+-    hash = "sha256-qhcCPAgHlBwt+Lt8NdDa+ZPhNNotCvNtz9WQx6OHvOc=";
++    hash = "sha256-7tIdCXcEXwdPgO5HxnjAlPGcgVZ2AtUKethYqxiplY8=";
+   };
+ 
+   postPatch = ''
+@@ -39,25 +39,21 @@ buildPythonPackage rec {
+     hatch-nodejs-version
+     hatchling
+     jupyterlab
+-    pythonRelaxDepsHook
+-  ];
+-
+-  pythonRelaxDeps = [
+-    "ypy-websocket"
+   ];
+ 
+   propagatedBuildInputs = [
++    jsonschema
+     jupyter-events
+     jupyter-server
+     jupyter-server-fileid
+     jupyter-ydoc
+-    ypy-websocket
++    pycrdt-websocket
+   ];
+ 
+   nativeCheckInputs = [
+-    pytest-asyncio
+     pytest-jupyter
+     pytestCheckHook
 +    websockets
-+  ];
-+
-+  disabledTestPaths = [
-+    # requires nodejs and installed js modules
-+    "tests/test_pycrdt_yjs.py"
-+  ];
-+
+   ];
+ 
+   pythonImportsCheck = [
+@@ -72,6 +68,8 @@ buildPythonPackage rec {
+     export HOME=$TEMP
+   '';
+ 
 +  __darwinAllowLocalNetworking = true;
 +
-+  meta = with lib; {
-+    description = "WebSocket Connector for pycrdt";
-+    homepage = "https://github.com/jupyter-server/pycrdt-websocket";
-+    changelog = "https://github.com/jupyter-server/pycrdt-websocket/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = teams.jupyter.members;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 69ba22855759..dd4325af8064 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9343,6 +9343,8 @@ self: super: with self; {
- 
-   pycrdt = callPackage ../development/python-modules/pycrdt { };
- 
-+  pycrdt-websocket = callPackage ../development/python-modules/pycrdt-websocket { };
-+
-   pyfibaro = callPackage ../development/python-modules/pyfibaro { };
- 
-   pyfireservicerota = callPackage ../development/python-modules/pyfireservicerota { };
+   meta = with lib; {
+     description = "JupyterLab Extension enabling Real-Time Collaboration";
+     homepage = "https://github.com/jupyterlab/jupyter_collaboration";

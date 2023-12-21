@@ -1,17 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-direnv: respect configured nix package
-Date: Thu, 21 Dec 2023 08:10:50 +0000
-Message-ID: <275591.r1792431036@nixpkgs.nixlore.dev>
-In-Reply-To: <275591@nixpkgs.nixlore.dev>
-References: <275591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyenphase: 1.14.3 -> 1.15.1
+Date: Thu, 21 Dec 2023 08:11:17 +0000
+Message-ID: <275727.merged.1703146277@nixpkgs.nixlore.dev>
+In-Reply-To: <275727@nixpkgs.nixlore.dev>
+References: <275727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275591#pullrequestreview-1792431036
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275727
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Merged into master as 727d299488bfecbe60a933f3edf86536df86692a.

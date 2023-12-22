@@ -1,19 +1,19 @@
-From: "PassiveLemon" <lemonl3mn@protonmail.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alvr: init at 20.6.1
-Date: Fri, 22 Dec 2023 00:33:25 +0000
-Message-ID: <275926.patch.88c6cd03fc92@nixpkgs.nixlore.dev>
-In-Reply-To: <275926@nixpkgs.nixlore.dev>
-References: <275926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] files-cli: init at 2.12.14
+Date: Fri, 22 Dec 2023 00:35:41 +0000
+Message-ID: <275925.c1867087736@nixpkgs.nixlore.dev>
+In-Reply-To: <275925@nixpkgs.nixlore.dev>
+References: <275925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275926/commits/88c6cd03fc92cf05ffe739f617638354cb27a723
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275925#issuecomment-1867087736
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Result of `nixpkgs-review pr 275925` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
----
-[nixlore: this commit changes 39246 files, too many to show as a patch.]
+  1 package built:
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/88c6cd03fc92cf05ffe739f617638354cb27a723.patch
+- files-cli

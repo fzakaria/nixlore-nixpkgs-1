@@ -1,17 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tuxedo-rs: 0.2.3 -> 0.3.0
-Date: Fri, 22 Dec 2023 11:30:31 +0000
-Message-ID: <268559.r1794359473@nixpkgs.nixlore.dev>
+Date: Fri, 22 Dec 2023 11:36:02 +0000
+Message-ID: <268559.c1867582583@nixpkgs.nixlore.dev>
 In-Reply-To: <268559@nixpkgs.nixlore.dev>
 References: <268559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268559#pullrequestreview-1794359473
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268559#issuecomment-1867582583
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: blitz <blitz@users.noreply.github.com>
+@blitz @xaverdh shall I add you to the maintainers list so you get notified on future PRs?

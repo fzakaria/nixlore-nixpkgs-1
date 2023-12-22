@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flake: allow specifying the lib argument to nixosSystem
-Date: Fri, 22 Dec 2023 13:27:12 +0000
-Message-ID: <273942.c1867688553@nixpkgs.nixlore.dev>
-In-Reply-To: <273942@nixpkgs.nixlore.dev>
-References: <273942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_{16,17,git}: reenable LLVMgold plugin
+Date: Fri, 22 Dec 2023 13:27:36 +0000
+Message-ID: <273788.r1794482844@nixpkgs.nixlore.dev>
+In-Reply-To: <273788@nixpkgs.nixlore.dev>
+References: <273788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273942#issuecomment-1867688553
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273788#pullrequestreview-1794482844
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/custom-lib-attributes-suddenly-missing-after-nix-flake-update/36937/4
+The change looks good to me.
+
+I built clang-17 with this change and it fixes thinlto.
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>

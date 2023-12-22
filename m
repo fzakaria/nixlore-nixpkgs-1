@@ -1,17 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyradios: 2.0.0 -> 2.1.0
-Date: Fri, 22 Dec 2023 15:25:30 +0000
-Message-ID: <275954.r1794632691@nixpkgs.nixlore.dev>
-In-Reply-To: <275954@nixpkgs.nixlore.dev>
-References: <275954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pypinyin: 0.49.0 -> 0.50.0
+Date: Fri, 22 Dec 2023 15:26:16 +0000
+Message-ID: <275952.r1794633554@nixpkgs.nixlore.dev>
+In-Reply-To: <275952@nixpkgs.nixlore.dev>
+References: <275952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275954#pullrequestreview-1794632691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275952#pullrequestreview-1794633554
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-`requests` has been replaced by `httpx`
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

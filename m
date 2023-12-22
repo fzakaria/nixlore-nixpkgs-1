@@ -1,67 +1,20 @@
-From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeswitch: 1.10.10 -> 1.10.11
-Date: Fri, 22 Dec 2023 20:12:01 +0000
-Message-ID: <276126.patch.21acf7c055ab@nixpkgs.nixlore.dev>
-In-Reply-To: <276126@nixpkgs.nixlore.dev>
-References: <276126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] gpac: mark with knownVulnerabilities
+Date: Fri, 22 Dec 2023 20:12:46 +0000
+Message-ID: <276127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276126/commits/21acf7c055ab7750ea22b406a3ed07012f20baeb
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276127
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sip/freeswitch/default.nix | 20 +++-----------------
- 1 file changed, 3 insertions(+), 17 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #274059.
 
-diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
-index 55721a38cd8b..8174e85c3a43 100644
---- a/pkgs/servers/sip/freeswitch/default.nix
-+++ b/pkgs/servers/sip/freeswitch/default.nix
-@@ -104,12 +104,12 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "freeswitch";
--  version = "1.10.10";
-+  version = "1.10.11";
-   src = fetchFromGitHub {
-     owner = "signalwire";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-3Mm/hbMwnlwbtiOFlODtKItVyj34O3beZDlV8YoJmts=";
-+    hash = "sha256-LzGqrXzPED3PoCDnrwUmmSQsvlAucYo2gTkwFausM7A=";
-   };
- 
-   postPatch = ''
-@@ -126,20 +126,6 @@ stdenv.mkDerivation rec {
-     done
-   '';
- 
--  ## TODO Validate with the next upstream release
--  patches = [
--    (fetchpatch {
--       name = "CVE-2023-44488.patch";
--       url = "https://github.com/signalwire/freeswitch/commit/f1fb05214e4f427dcf922f531431ab649cf0622b.patch";
--       hash = "sha256-6GMebE6O2EBx60NE2LSRVljaiLm9T4zTrkIpwGvaB08=";
--     })
--    (fetchpatch {
--       name = "CVE-2023-5217.patch";
--       url = "https://github.com/signalwire/freeswitch/commit/6f9e72c585265d8def8a613b36cd4f524c201980.patch";
--       hash = "sha256-l64mBpyq/TzRM78n73kbuD0UNsk5zIH5QNJlMKdPfr4=";
--     })
--  ];
--
-   strictDeps = true;
-   nativeBuildInputs = [ pkg-config autoreconfHook perl which yasm ];
-   buildInputs = [
-@@ -181,7 +167,7 @@ stdenv.mkDerivation rec {
-     description = "Cross-Platform Scalable FREE Multi-Protocol Soft Switch";
-     homepage = "https://freeswitch.org/";
-     license = lib.licenses.mpl11;
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = with lib.maintainers; [ mikaelfangel ];
-     platforms = with lib.platforms; unix;
-     broken = stdenv.isDarwin;
-   };
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276127
+base-commit: d554402150285ec5567922e60d78c3c5e5c964aa

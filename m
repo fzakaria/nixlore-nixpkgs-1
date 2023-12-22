@@ -1,23 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kismet: fix cross compilation
-Date: Fri, 22 Dec 2023 15:38:26 +0000
-Message-ID: <276038.rc1435168983@nixpkgs.nixlore.dev>
-In-Reply-To: <276038.patch.898c9a7ce6a9@nixpkgs.nixlore.dev>
-References: <276038@nixpkgs.nixlore.dev> <276038.patch.898c9a7ce6a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pscale: 0.174.0 -> 0.175.0
+Date: Fri, 22 Dec 2023 15:39:31 +0000
+Message-ID: <275989.merged.1703259571@nixpkgs.nixlore.dev>
+In-Reply-To: <275989@nixpkgs.nixlore.dev>
+References: <275989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276038#discussion_r1435168983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275989
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sniffers/kismet/default.nix b/pkgs/applications/networking/sniffers/kismet/default.nix
-> @@ -39,6 +39,10 @@ stdenv.mkDerivation rec {
->        --replace "-m 4550" ""
->    '';
->  
-> +  preConfigure = ''
-> +    export PATH=${pkg-config}/bin/:$PATH
-
-This adds the `hostPlatform` `pkgs-config` to `PATH`, which (is most cases) is not runnable on `buildPlatform`.
+Merged into master as b79ea2195706c51e8b3510bc847691293f4bfb92.

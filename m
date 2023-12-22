@@ -1,53 +1,112 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cryptowatch-desktop: remove from nixpkgs
-Date: Fri, 22 Dec 2023 02:36:45 +0000
-Message-ID: <275945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cryptowatch-desktop: remove
+Date: Fri, 22 Dec 2023 02:36:46 +0000
+Message-ID: <275945.patch.f00208148de5@nixpkgs.nixlore.dev>
+In-Reply-To: <275945@nixpkgs.nixlore.dev>
+References: <275945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275945/commits/f00208148de5ea9440e0bcf8a6cf852cbe88f635
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-closes https://github.com/NixOS/nixpkgs/issues/275941
-
-Cryptowatch has been sunset and there aren't any archives available, users with subscriptions have been refunded and are advised to use their parent companies offering 'Kraken Pro'.
-
-https://blog.kraken.com/product/cryptowatch-to-sunset-kraken-pro-to-integrate-cryptowatch-features
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../finance/cryptowatch/default.nix           | 60 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 62 deletions(-)
+ delete mode 100644 pkgs/applications/finance/cryptowatch/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275945
-base-commit: ca93cf6cb3cabb81b448c999c5ba6cd0c356cd4c
+diff --git a/pkgs/applications/finance/cryptowatch/default.nix b/pkgs/applications/finance/cryptowatch/default.nix
+deleted file mode 100644
+index 08c260c8b867..000000000000
+--- a/pkgs/applications/finance/cryptowatch/default.nix
++++ /dev/null
+@@ -1,60 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchurl
+-, autoPatchelfHook
+-, wrapGAppsHook
+-, dbus
+-, libGL
+-, libX11
+-, libXcursor
+-, libXi
+-, libXrandr
+-, udev
+-, unzip
+-, alsa-lib
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "cryptowatch-desktop";
+-  version = "0.7.1";
+-
+-  src = fetchurl {
+-    url = "https://cryptowat.ch/desktop/download/linux/${version}";
+-    hash = "sha256-ccyHfjp00CgQH+3SiDWx9yE1skOj0RWxnBomHWY/IaU=";
+-  };
+-
+-  unpackPhase = "unzip $src";
+-
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-    wrapGAppsHook
+-    unzip
+-  ];
+-
+-  buildInputs = [
+-    dbus
+-    udev
+-    alsa-lib
+-  ];
+-
+-  sourceRoot = ".";
+-
+-  installPhase = ''
+-    install -m755 -D cryptowatch_desktop $out/bin/cryptowatch_desktop
+-  '';
+-
+-  preFixup = ''
+-    gappsWrapperArgs+=(
+-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL libX11 libXcursor libXrandr libXi ]}"
+-    )
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://cryptowat.ch";
+-    description = "Application for visualising real-time cryptocurrency market data";
+-    platforms = platforms.linux;
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ livnev kashw2 ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index f033921cde5d..75c58cc5dba4 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -151,6 +151,7 @@ mapAliases ({
+   composable_kernel = throw "'composable_kernel' has been replaced with 'rocmPackages.composable_kernel'"; # Added 2023-10-08
+   cpp-ipfs-api = cpp-ipfs-http-client; # Project has been renamed. Added 2022-05-15
+   crispyDoom = crispy-doom; # Added 2023-05-01
++  cryptowatch-desktop = throw "Cryptowatch Desktop was sunset on September 30th 2023 and has been removed from nixpkgs"; # Added 2023-12-22
+   clash = throw "'clash' has been removed, upstream gone. Consider using 'clash-meta' instead."; # added 2023-11-10
+   clasp = clingo; # added 2022-12-22
+   claws-mail-gtk3 = claws-mail; # Added 2021-07-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a4281dd11145..62278f6d5d76 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -590,8 +590,6 @@ with pkgs;
+ 
+   crow-translate = libsForQt5.callPackage ../applications/misc/crow-translate { };
+ 
+-  cryptowatch-desktop = callPackage ../applications/finance/cryptowatch { };
+-
+   dae = callPackage ../tools/networking/dae { };
+ 
+   darling = callPackage ../applications/emulators/darling { };

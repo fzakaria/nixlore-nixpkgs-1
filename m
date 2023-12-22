@@ -1,25 +1,15 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xdg-desktop-portal: fix build when doCheck = false
-Date: Fri, 22 Dec 2023 21:33:46 +0000
-Message-ID: <275867.rc1435355397@nixpkgs.nixlore.dev>
-In-Reply-To: <275867.patch.7834eaf50c2d@nixpkgs.nixlore.dev>
-References: <275867@nixpkgs.nixlore.dev> <275867.patch.7834eaf50c2d@nixpkgs.nixlore.dev>
+Date: Fri, 22 Dec 2023 21:34:06 +0000
+Message-ID: <275867.r1795205861@nixpkgs.nixlore.dev>
+In-Reply-To: <275867@nixpkgs.nixlore.dev>
+References: <275867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275867#discussion_r1435355397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275867#pullrequestreview-1795205861
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-> @@ -29,7 +29,7 @@
->  , enableGeoLocation ? true
->  }:
->  
-> -stdenv.mkDerivation (finalAttrs: {
-> +stdenv.mkDerivation (finalAttrs: rec {
-
-```suggestion
-stdenv.mkDerivation (finalAttrs: {
-```
+Changes requested.

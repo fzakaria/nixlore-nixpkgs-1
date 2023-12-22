@@ -1,15 +1,23 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam crashes when opened
-Date: Fri, 22 Dec 2023 04:13:00 +0000
-Message-ID: <275384.c1867217732@nixpkgs.nixlore.dev>
-In-Reply-To: <275384@nixpkgs.nixlore.dev>
-References: <275384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnustep: replace custom builder with hooks
+Date: Fri, 22 Dec 2023 04:47:14 +0000
+Message-ID: <275111.rc1434721309@nixpkgs.nixlore.dev>
+In-Reply-To: <275111.rc1434293134@nixpkgs.nixlore.dev>
+References: <275111@nixpkgs.nixlore.dev> <275111.rc1434293134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275384#issuecomment-1867217732
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275111#discussion_r1434721309
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I apologize for the confusion that I could've caused, @jjpe. I should've mentioned that I have both `ALLOW_UNFREE=1` and `experimental-features` enabled in my flakes setup. Your command should work for everyone without the prerequisites that I'd mentioned.
+> diff --git a/pkgs/desktops/gnustep/back/default.nix b/pkgs/desktops/gnustep/back/default.nix
+> @@ -9,18 +10,19 @@
+>  , libXmu
+>  }:
+>  
+> -gsmakeDerivation rec {
+> +mkDerivation (self: {
+
+Yes.

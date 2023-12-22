@@ -1,19 +1,25 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tmux-sessionizer: 0.2.3 -> 0.3.0
-Date: Fri, 22 Dec 2023 11:33:01 +0000
-Message-ID: <276032.c1867579895@nixpkgs.nixlore.dev>
-In-Reply-To: <276032@nixpkgs.nixlore.dev>
-References: <276032@nixpkgs.nixlore.dev>
+Subject: Introduce `appimageTools.wrap` and deprecate `appimageTools.wrapType1` and `appimageTools.wrapType2`
+Date: Fri, 22 Dec 2023 11:33:05 +0000
+Message-ID: <276034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276032#issuecomment-1867579895
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276034
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 276032` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+In #276029 I documented that `wrapType1` and `wrapType2` are the same due to a PR merged in early 2020. Similarly, there used to be a `extractType1` and `extractType2` functions, but in another PR from early 2020 they were deprecated, and a `extract` function was created instead.
 
-  1 package built:
+This never happened with `wrapType1` and `wrapType2`, so we're stuck using either for what is essentially just a `wrap`. We could introduce a `wrap` function to do the same here.
 
-- tmux-sessionizer
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276034

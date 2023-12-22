@@ -1,15 +1,15 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] parsec-bin: 150-90c -> 150-91a
-Date: Fri, 22 Dec 2023 09:38:46 +0000
-Message-ID: <266745.c1867461909@nixpkgs.nixlore.dev>
+Date: Fri, 22 Dec 2023 09:38:51 +0000
+Message-ID: <266745.merged.1703237931@nixpkgs.nixlore.dev>
 In-Reply-To: <266745@nixpkgs.nixlore.dev>
 References: <266745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266745#issuecomment-1867461909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266745
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Interpreting the link above as implicit approval by @arcnmx. Please explicitly agree going forward to make things clearer/get things merged quicker.)
+Merged into master as b885dbbe43ebb7c6869c92a486f620375b08ae42.

@@ -1,18 +1,18 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.openai: 1.5.0 -> 1.6.0
-Date: Fri, 22 Dec 2023 16:57:27 +0000
-Message-ID: <275816.c1867895839@nixpkgs.nixlore.dev>
+Date: Fri, 22 Dec 2023 16:59:47 +0000
+Message-ID: <275816.c1867897845@nixpkgs.nixlore.dev>
 In-Reply-To: <275816@nixpkgs.nixlore.dev>
 References: <275816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275816#issuecomment-1867895839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275816#issuecomment-1867897845
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275816` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 275816` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   4 packages marked as broken and skipped:
 

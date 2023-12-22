@@ -1,17 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.vt-py: 0.17.5 -> 0.18.0
-Date: Fri, 22 Dec 2023 15:16:45 +0000
-Message-ID: <276008.r1794622961@nixpkgs.nixlore.dev>
-In-Reply-To: <276008@nixpkgs.nixlore.dev>
-References: <276008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.1.41 -> 3.1.42
+Date: Fri, 22 Dec 2023 15:16:51 +0000
+Message-ID: <276005.r1794623070@nixpkgs.nixlore.dev>
+In-Reply-To: <276005@nixpkgs.nixlore.dev>
+References: <276005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276008#pullrequestreview-1794622961
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276005#pullrequestreview-1794623070
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,22 +1,36 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.optuna: 3.4.0 -> 3.5.0
-Date: Fri, 22 Dec 2023 00:37:40 +0000
-Message-ID: <275773.rc1434614056@nixpkgs.nixlore.dev>
-In-Reply-To: <275773.rc1433618259@nixpkgs.nixlore.dev>
-References: <275773@nixpkgs.nixlore.dev> <275773.rc1433618259@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_oculante_0.7.7_=E2=86=92_0.8.6?=
+Date: Fri, 22 Dec 2023 00:37:42 +0000
+Message-ID: <275927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275773#discussion_r1434614056
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275927
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/optuna/default.nix b/pkgs/development/python-modules/optuna/default.nix
-> @@ -77,7 +77,6 @@ buildPythonPackage rec {
->        catboost
->        cma
->        distributed
-> -      fastai
+- Package name: oculante
+- Latest released version: 0.8.6
 
-good catch, thanks.
+- Current version on the unstable channel: 0.7.7
+- Current version on the stable/release channel: 0.7.7
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@dit7ya @figsoda
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/275927

@@ -1,50 +1,43 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plymouth: unstable-2023-06-17 -> 23.356.9
-Date: Fri, 22 Dec 2023 11:44:41 +0000
-Message-ID: <276035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plymouth: unstable-2023-06-17 -> 23.356.9
+Date: Fri, 22 Dec 2023 11:44:42 +0000
+Message-ID: <276035.patch.22214acb5990@nixpkgs.nixlore.dev>
+In-Reply-To: <276035@nixpkgs.nixlore.dev>
+References: <276035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276035/commits/22214acb5990a661ad52f3b995bce547de989c76
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://gitlab.freedesktop.org/plymouth/plymouth/-/releases/23.51.283
-https://gitlab.freedesktop.org/plymouth/plymouth/-/releases/23.356.9
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://gitlab.freedesktop.org/plymouth/plymouth/-/compare/unstable-2023-06-17...23.356.9
 ---
+ pkgs/os-specific/linux/plymouth/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276035
-base-commit: ea8bb2df93b9b8db2619328e690da962eaf99862
+diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
+index d5d46e5de7ed..deee6ad2b68d 100644
+--- a/pkgs/os-specific/linux/plymouth/default.nix
++++ b/pkgs/os-specific/linux/plymouth/default.nix
+@@ -20,7 +20,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "plymouth";
+-  version = "unstable-2023-06-17";
++  version = "23.356.9";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -28,8 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
+     domain = "gitlab.freedesktop.org";
+     owner = "plymouth";
+     repo = "plymouth";
+-    rev = "b1d5aa9d2a6033bba52cf63643e5878f8a9b68a0";
+-    hash = "sha256-8DXcwt8CZTni5Ma+I63LzNejlIB0Cr1ATA7Nl3z9z6I=";
++    rev = finalAttrs.version;
++    hash = "sha256-71QMhQqWpa4FID9vPEL2QuOaGxuk7+sXKRynCa1n2tw=";
+   };
+ 
+   patches = [

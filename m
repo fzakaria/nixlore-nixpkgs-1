@@ -1,28 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigerbeetle: init at 0.14.171
-Date: Fri, 22 Dec 2023 11:34:21 +0000
-Message-ID: <275556.rc1434982428@nixpkgs.nixlore.dev>
-In-Reply-To: <275556.patch.b706fece0120@nixpkgs.nixlore.dev>
-References: <275556@nixpkgs.nixlore.dev> <275556.patch.b706fece0120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-markdownx: init at 4.0.7
+Date: Fri, 22 Dec 2023 11:35:10 +0000
+Message-ID: <275915.rc1434982953@nixpkgs.nixlore.dev>
+In-Reply-To: <275915.patch.6cdf7b80ebf8@nixpkgs.nixlore.dev>
+References: <275915@nixpkgs.nixlore.dev> <275915.patch.6cdf7b80ebf8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275556#discussion_r1434982428
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275915#discussion_r1434982953
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tigerbeetle/package.nix b/pkgs/by-name/ti/tigerbeetle/package.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/development/python-modules/django-markdownx/default.nix b/pkgs/development/python-modules/django-markdownx/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +      command = "tigerbeetle version";
-> +    };
-> +    updateScript = nix-update-script { };
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-FZPUlogVd3FMGeH1vfKHA3tXVps0ET+UCQJflpiV2lE=";
 > +  };
 > +
-> +  meta = {
-> +    homepage = "https://tigerbeetle.com/";
-> +    description = "The distributed financial transactions database designed for mission critical safety and performance.";
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace "install_requires=get_requirements()," ""
+> +  '';
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
-description must be short and not end with any punctuation. something like "distributed financial transaction database" seems ample to me. there is a `longDescription` field to add more stuff.
+Why do we need to remove this line?

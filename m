@@ -1,40 +1,40 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] gst_all_1.gst-editing-services: 1.22.7 -> 1.22.8
-Date: Fri, 22 Dec 2023 15:58:14 +0000
-Message-ID: <276074.patch.efb9517701c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] python311Packages.gst-python: 1.22.7 -> 1.22.8
+Date: Fri, 22 Dec 2023 15:58:15 +0000
+Message-ID: <276074.patch.8bf40f427761@nixpkgs.nixlore.dev>
 In-Reply-To: <276074@nixpkgs.nixlore.dev>
 References: <276074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276074/commits/efb9517701c82ef3f37a5d15f128c7591ff6fa3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276074/commits/8bf40f427761a3a75dcdaf2f79793c13493f06d8
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/ges/default.nix | 4 ++--
+ pkgs/development/python-modules/gst-python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
-index 764bd78c083a..317fc4e53728 100644
---- a/pkgs/development/libraries/gstreamer/ges/default.nix
-+++ b/pkgs/development/libraries/gstreamer/ges/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
+index 16f99016fed3..e8d286b9cb72 100644
+--- a/pkgs/development/python-modules/gst-python/default.nix
++++ b/pkgs/development/python-modules/gst-python/default.nix
+@@ -14,7 +14,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "gst-editing-services";
+ buildPythonPackage rec {
+   pname = "gst-python";
 -  version = "1.22.7";
 +  version = "1.22.8";
  
-   outputs = [
-     "out"
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+   format = "other";
+ 
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
  
    src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-/sVqLDeiU80EjSiNTH7abv8ZECKwnbl14HosEF0bUh4=";
-+    hash = "sha256-0dXnXhkOsL4/1JQJ5Bo6qOaM+03qpzU0iFVGdJVs0d8=";
+     url = "${meta.homepage}/src/gst-python/${pname}-${version}.tar.xz";
+-    hash = "sha256-HvjfdggBL6RpMpeZyVDsCHc3ptq60wA8IwZYtYxxAXI=";
++    hash = "sha256-1cuPFEBUoqEQ5mcr1RLksV1bG42YecGSuXI1Ne+3C48=";
    };
  
-   nativeBuildInputs = [
+   # Python 2.x is not supported.

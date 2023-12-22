@@ -1,17 +1,17 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wallust: 2.7.1 -> 2.8.0
-Date: Fri, 22 Dec 2023 12:59:55 +0000
-Message-ID: <275959.r1794449628@nixpkgs.nixlore.dev>
+Date: Fri, 22 Dec 2023 13:01:57 +0000
+Message-ID: <275959.c1867661931@nixpkgs.nixlore.dev>
 In-Reply-To: <275959@nixpkgs.nixlore.dev>
 References: <275959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275959#pullrequestreview-1794449628
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275959#issuecomment-1867661931
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: onemoresuza <onemoresuza@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1333

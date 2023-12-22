@@ -1,36 +1,20 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_jasmin-compiler:_2023.06.1_=E2=86=92_2023.06.2?=
-Date: Fri, 22 Dec 2023 14:47:33 +0000
-Message-ID: <276063.patch.c99a13140da4@nixpkgs.nixlore.dev>
-In-Reply-To: <276063@nixpkgs.nixlore.dev>
-References: <276063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] netbird: 0.24.4 -> 0.25.2
+Date: Fri, 22 Dec 2023 14:50:29 +0000
+Message-ID: <276064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276063/commits/c99a13140da40ee13ce85a69a1ac42bd5e077b54
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276064
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/jasmin-compiler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #275708.
 
-diff --git a/pkgs/development/compilers/jasmin-compiler/default.nix b/pkgs/development/compilers/jasmin-compiler/default.nix
-index 7bb0d3742a97..dcb2bf87692f 100644
---- a/pkgs/development/compilers/jasmin-compiler/default.nix
-+++ b/pkgs/development/compilers/jasmin-compiler/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jasmin-compiler";
--  version = "2023.06.1";
-+  version = "2023.06.2";
- 
-   src = fetchurl {
-     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${version}/jasmin-compiler-v${version}.tar.bz2";
--    hash = "sha256-3+eIR8wkBlcUQVDsugHo/rHNHbE2vpE9gutp55kRY4Y=";
-+    hash = "sha256-I3+MP2Q7ENOdQdvvCqcyD+I8ImF6c+9HQDpY6QUWuY8=";
-   };
- 
-   sourceRoot = "jasmin-compiler-v${version}/compiler";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276064
+base-commit: d554402150285ec5567922e60d78c3c5e5c964aa

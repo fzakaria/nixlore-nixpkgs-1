@@ -1,50 +1,49 @@
-From: "someplaceguy" <someplaceguy@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fstar: build with dune
-Date: Fri, 22 Dec 2023 12:41:56 +0000
-Message-ID: <275924.c1867643424@nixpkgs.nixlore.dev>
-In-Reply-To: <275924@nixpkgs.nixlore.dev>
-References: <275924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkosi: add always required runtime dependencies
+Date: Fri, 22 Dec 2023 12:44:49 +0000
+Message-ID: <276044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275924#issuecomment-1867643424
-X-GitHub-Login: someplaceguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276044
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pnmadelaine Thanks for fixing this!
+## Description of changes
 
-I've just tried this PR and F* builds correctly for me and seems to work fine.
+Adding runtime dependencies that are always required to run mkosi.
 
-However, I am running into one issue. I have a tiny F* program which gets extracted to OCaml and builds fine when using PR #275889 but fails to build with this PR unless I apply the following patch to my program's `default.nix`:
+## Things done
 
-```diff
-diff --git a/default.nix b/default.nix
-index 7a8e9c7..49b7c49 100644
---- a/default.nix
-+++ b/default.nix
-@@ -25,6 +25,18 @@ stdenv.mkDerivation {
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-   nativeBuildInputs = with ocamlPackages; [ findlib fstar ocaml ocamlbuild tup z3_4_8_5 ];
+---
 
-+  buildInputs = with ocamlPackages; [
-+    batteries
-+    menhirLib
-+    pprint
-+    process
-+    ppx_deriving
-+    ppx_deriving_yojson
-+    sedlex
-+    stdint
-+    zarith
-+  ];
-+
-   installPhase = ''
-     mkdir -p $out/bin
-```
+Add a :+1: [reaction] to [pull requests you find important].
 
-The issue is that `fstar.lib` requires those libraries (but my program doesn't, or at least, not directly).
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-This is normally fixed by moving these libraries in the `fstarDune` derivation from `buildInputs` to `propagatedBuildInputs` so that downstream derivations don't have to declare these dependencies manually.
-
-However, since in this case the `fstarDune` derivation is not the actual derivation that gets exported to `all-packages.nix`, it might be slightly more awkward. I think it would require not only moving those libraries to `propagatedBuildInputs` in `fstarDune`, but it would also require adding `fstarDune` to the `buildInputs` of the main `fstar` derivation as well, I think...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276044
+base-commit: 0ae28209f1213ad3a70b825d7fff26ce7e374aad

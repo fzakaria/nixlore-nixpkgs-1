@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "crabdancing" <crabdancing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd: 0.23.14 -> 0.23.15
-Date: Fri, 22 Dec 2023 05:11:58 +0000
-Message-ID: <275973.patch.1545ace6349b@nixpkgs.nixlore.dev>
-In-Reply-To: <275973@nixpkgs.nixlore.dev>
-References: <275973@nixpkgs.nixlore.dev>
+Subject: Re: Feature request: Allow overriding ollama's llama-cpp version
+Date: Fri, 22 Dec 2023 05:14:01 +0000
+Message-ID: <275930.c1867249472@nixpkgs.nixlore.dev>
+In-Reply-To: <275930@nixpkgs.nixlore.dev>
+References: <275930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275973/commits/1545ace6349b38177e82c5d04f0e1038faf52361
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275930#issuecomment-1867249472
+X-GitHub-Login: crabdancing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mpd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I... thought it could not, but now that you mention it, I should try that! :P
 
-diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-index 11ea7716c630..285f2b83578c 100644
---- a/pkgs/servers/mpd/default.nix
-+++ b/pkgs/servers/mpd/default.nix
-@@ -117,13 +117,13 @@ let
- 
-     in stdenv.mkDerivation rec {
-       pname = "mpd";
--      version = "0.23.14";
-+      version = "0.23.15";
- 
-       src = fetchFromGitHub {
-         owner  = "MusicPlayerDaemon";
-         repo   = "MPD";
-         rev    = "v${version}";
--        sha256 = "sha256-S71PXj+XTGsp5aJXH+82D7tdemfA6cnLBWT/fDmb8oA=";
-+        sha256 = "sha256-QURq7ysSsxmBOtoBlPTPWiloXQpjEdxnM0L1fLwXfpw=";
-       };
- 
-       buildInputs = [
+Sorry, I haven't worked with overrides much.

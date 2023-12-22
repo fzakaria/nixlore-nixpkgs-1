@@ -1,25 +1,31 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Introduce `appimageTools.wrap` and deprecate `appimageTools.wrapType1` and `appimageTools.wrapType2`
-Date: Fri, 22 Dec 2023 11:33:05 +0000
-Message-ID: <276034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-markdownx: init at 4.0.7
+Date: Fri, 22 Dec 2023 11:34:17 +0000
+Message-ID: <275915.rc1434982373@nixpkgs.nixlore.dev>
+In-Reply-To: <275915.patch.6cdf7b80ebf8@nixpkgs.nixlore.dev>
+References: <275915@nixpkgs.nixlore.dev> <275915.patch.6cdf7b80ebf8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276034
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275915#discussion_r1434982373
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In #276029 I documented that `wrapType1` and `wrapType2` are the same due to a PR merged in early 2020. Similarly, there used to be a `extractType1` and `extractType2` functions, but in another PR from early 2020 they were deprecated, and a `extract` function was created instead.
+> diff --git a/pkgs/development/python-modules/django-markdownx/default.nix b/pkgs/development/python-modules/django-markdownx/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +, python
+> +, pythonOlder
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "django-markdownx";
+> +  version = "4.0.7";
+> +  format = "setuptools";
 
-This never happened with `wrapType1` and `wrapType2`, so we're stuck using either for what is essentially just a `wrap`. We could introduce a `wrap` function to do the same here.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/276034
+```suggestion
+  pyproject = true;
+```
+Could you please use `pyproject = true` instead?
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters-buildpythonpackage-parameters

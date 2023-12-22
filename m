@@ -1,44 +1,58 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/cinnamon: Unbreak sessionPath option
-Date: Fri, 22 Dec 2023 14:21:15 +0000
-Message-ID: <276060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/cinnamon: Unbreak sessionPath option
+Date: Fri, 22 Dec 2023 14:21:16 +0000
+Message-ID: <276060.patch.1ec293c59903@nixpkgs.nixlore.dev>
+In-Reply-To: <276060@nixpkgs.nixlore.dev>
+References: <276060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276060/commits/1ec293c59903e96f1fb39667211ba0ac64868077
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like `XDG_CURRENT_DESKTOP` is not set when we run these lines, (and `XDG_CURRENT_DESKTOP` is `X-Cinnamon` not `Cinnamon`)...
-
-Helps https://github.com/NixOS/nixpkgs/issues/276028
-
-~~*Actually I have the impression that `XDG_SESSION_DESKTOP` [is not standardized by freedesktop.org](https://gitlab.gnome.org/GNOME/gtk/-/issues/1224#note_270915), but I am not sure if we actually have better solution here, or probably we just don't check desktops like the GNOME module*~~ We are now actually copy pasting from the GNOME module so this is no longer an issue :clown_face:
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It looks like XDG_CURRENT_DESKTOP is not set when we run these lines,
+and sessionCommands does not seem to work when using GDM and Cinnamon wayland.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/276060
-base-commit: ee63fd6a4985e668a523e1270487de4e7b7af9e1
+ .../x11/desktop-managers/cinnamon.nix         | 27 +++++++++----------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+index e9cadf219468..f5a6c05865c4 100644
+--- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
++++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+@@ -79,20 +79,19 @@ in
+           package = mkDefault pkgs.cinnamon.mint-cursor-themes;
+         };
+       };
+-      services.xserver.displayManager.sessionCommands = ''
+-        if test "$XDG_CURRENT_DESKTOP" = "Cinnamon"; then
+-            true
+-            ${concatMapStrings (p: ''
+-              if [ -d "${p}/share/gsettings-schemas/${p.name}" ]; then
+-                export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}${p}/share/gsettings-schemas/${p.name}
+-              fi
+-
+-              if [ -d "${p}/lib/girepository-1.0" ]; then
+-                export GI_TYPELIB_PATH=$GI_TYPELIB_PATH''${GI_TYPELIB_PATH:+:}${p}/lib/girepository-1.0
+-                export LD_LIBRARY_PATH=$LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:}${p}/lib
+-              fi
+-            '') cfg.sessionPath}
+-        fi
++
++      # Have to take care of GDM + Cinnamon on Wayland users
++      environment.extraInit = ''
++        ${concatMapStrings (p: ''
++          if [ -d "${p}/share/gsettings-schemas/${p.name}" ]; then
++            export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}${p}/share/gsettings-schemas/${p.name}
++          fi
++
++          if [ -d "${p}/lib/girepository-1.0" ]; then
++            export GI_TYPELIB_PATH=$GI_TYPELIB_PATH''${GI_TYPELIB_PATH:+:}${p}/lib/girepository-1.0
++            export LD_LIBRARY_PATH=$LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:}${p}/lib
++          fi
++        '') cfg.sessionPath}
+       '';
+ 
+       # Default services

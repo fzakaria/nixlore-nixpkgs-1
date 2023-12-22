@@ -1,15 +1,15 @@
-From: "shanesveller" <shanesveller@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir_1_16: init at 1.16.0
-Date: Fri, 22 Dec 2023 20:37:00 +0000
-Message-ID: <276085.c1868053472@nixpkgs.nixlore.dev>
-In-Reply-To: <276085@nixpkgs.nixlore.dev>
-References: <276085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] gst_all_1.*,python3Packages.gst-python: 1.22.7 -> 1.22.8
+Date: Fri, 22 Dec 2023 20:41:29 +0000
+Message-ID: <276074.merged.1703277689@nixpkgs.nixlore.dev>
+In-Reply-To: <276074@nixpkgs.nixlore.dev>
+References: <276074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276085#issuecomment-1868053472
-X-GitHub-Login: shanesveller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276074
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada sorry for the manual ping but the PR didn't get any auto assigned reviewers, can you please help nominate one or review it when your time permits?
+Merged into staging-next as 6f58d5fc20f9352140e5b0db08499f9639423fcb.

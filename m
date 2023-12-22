@@ -1,27 +1,17 @@
-From: "philipp-baumann" <philipp-baumann@users.noreply.github.com>
+From: "linyinfeng" <linyinfeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soci: fix darwin build
-Date: Fri, 22 Dec 2023 08:13:31 +0000
-Message-ID: <275884.rc1434824615@nixpkgs.nixlore.dev>
-In-Reply-To: <275884.rc1434662987@nixpkgs.nixlore.dev>
-References: <275884@nixpkgs.nixlore.dev> <275884.rc1434662987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] backblaze-b2: add missing dependency setuptools
+Date: Fri, 22 Dec 2023 08:16:10 +0000
+Message-ID: <275980.c1867375095@nixpkgs.nixlore.dev>
+In-Reply-To: <275980@nixpkgs.nixlore.dev>
+References: <275980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275884#discussion_r1434824615
-X-GitHub-Login: philipp-baumann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275980#issuecomment-1867375095
+X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/soci/default.nix b/pkgs/development/libraries/soci/default.nix
-> @@ -29,7 +30,13 @@ stdenv.mkDerivation rec {
-> [...]
-> -  nativeBuildInputs = [ cmake ];
-> +  nativeBuildInputs = [
-> +    cmake
-> +  ] ++ lib.optionals stdenv.isDarwin (
-> +    (with darwin.apple_sdk_11_0.frameworks; [
-> +      Kerberos
-> +    ])
-> +  );
+> @linyinfeng should we add testers.versionTest ?
 
-thanks! sorry didn't realize I got logged out from GitHub and could not accept. Hence made [17ba915](https://github.com/NixOS/nixpkgs/pull/275884/commits/17ba91535836c1fa7877dd7997ca163329e907b9).
+I think it is a good idea. I have added a version test in <https://github.com/NixOS/nixpkgs/commit/a0d47c41cc1c85877c56088aaaeb5d5268ec70b9>.

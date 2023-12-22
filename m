@@ -1,52 +1,54 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broot: fix darwin build
-Date: Fri, 22 Dec 2023 11:16:22 +0000
-Message-ID: <276030.patch.682cc2dd5924@nixpkgs.nixlore.dev>
-In-Reply-To: <276030@nixpkgs.nixlore.dev>
-References: <276030@nixpkgs.nixlore.dev>
+Subject: kitty: single-instance not properly working
+Date: Fri, 22 Dec 2023 11:18:31 +0000
+Message-ID: <276031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276030/commits/682cc2dd592462a9337cb9de4e63de494db9e135
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276031
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/broot/default.nix | 2 ++
- pkgs/top-level/all-packages.nix   | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+### Describe the bug
+Kitty with the --single-instance or -1 isn't opening with KDE Plasma keyboard shortcut.
 
-diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-index 1b5f53385d51..9053ca87fd78 100644
---- a/pkgs/tools/misc/broot/default.nix
-+++ b/pkgs/tools/misc/broot/default.nix
-@@ -8,6 +8,7 @@
- , libgit2
- , oniguruma
- , libiconv
-+, Foundation
- , Security
- , xorg
- , zlib
-@@ -35,6 +36,7 @@ rustPlatform.buildRustPackage rec {
-   ];
- 
-   buildInputs = [ libgit2 oniguruma xorg.libxcb ] ++ lib.optionals stdenv.isDarwin [
-+    Foundation
-     libiconv
-     Security
-     zlib
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e7d5a28efd76..ee3ca2d518f7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4524,7 +4524,7 @@ with pkgs;
-   };
- 
-   broot = callPackage ../tools/misc/broot {
--    inherit (darwin.apple_sdk.frameworks) Security;
-+    inherit (darwin.apple_sdk.frameworks) Foundation Security;
-   };
- 
-   bruteforce-luks = callPackage ../tools/security/bruteforce-luks { };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Copy the .desktop for kitty to ~/.local/share/applications.
+3. Change Exec to be `kitty -1`.
+4. Set a shortcut to kitty, eg. Meta+Return.
+5. Open the first kitty window with the shortcut.
+6. Try opening a second window with the shortcut, it just doesn't open anything.
+
+### Expected behavior
+Kitty should open and attach itself to the first window.
+
+### Additional context
+It doesn't matter if it is -1 or --single-instance, and the behavior was the same in 23.05. Also, launching via the menu doesn't have this problem.
+
+### Notify maintainers
+
+@tex @rvolosatovs @Luflosi @adamcstephens @kashw2
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.7, NixOS, 24.05 (Uakari), 24.05.20231219.54aac08`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/50bgi74d890mpkp90w1jwc5g0dw4dccr-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276031

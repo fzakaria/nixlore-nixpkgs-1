@@ -1,53 +1,96 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monitoring-plugins: 2.3.0 -> 2.3.5
-Date: Fri, 22 Dec 2023 17:48:36 +0000
-Message-ID: <276091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monitoring-plugins: 2.3.0 -> 2.3.5
+Date: Fri, 22 Dec 2023 17:48:37 +0000
+Message-ID: <276091.patch.769b8d7efc51@nixpkgs.nixlore.dev>
+In-Reply-To: <276091@nixpkgs.nixlore.dev>
+References: <276091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276091/commits/769b8d7efc518a509cb7dddad7557ee6baa1dd55
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fixes the ping plugin with recent versions of ping
-
-I intend to backport this change, as otherwise the ping plugins always fails on 23.11. Admittedly this is not without risk, I quickly found a regression in 2.3.5 (which is fixed in this PR by backporting an unreleased commit).
-
-tested by using this package in my instance of nagios.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/monitoring/plugins/default.nix | 36 +++++++++++----------
+ 1 file changed, 19 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276091
-base-commit: 250be87c164a89590eabd950564addc7db571ffe
+diff --git a/pkgs/servers/monitoring/plugins/default.nix b/pkgs/servers/monitoring/plugins/default.nix
+index 6f3d8c5ffd89..ae0db59d0b32 100644
+--- a/pkgs/servers/monitoring/plugins/default.nix
++++ b/pkgs/servers/monitoring/plugins/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, writeShellScript
++, fetchpatch
+ , autoreconfHook
+ , pkg-config
+ , runCommand
+@@ -40,25 +40,33 @@ let
+     mkdir -p $out/bin
+     ln -s /run/wrappers/bin/sendmail $out/bin/mailq
+   '';
+-
+-  # For unknown reasons the installer tries executing $out/share and fails so
+-  # we create it and remove it again later.
+-  share = writeShellScript "share" ''
+-    exit 0
+-  '';
+-
+ in
+ stdenv.mkDerivation rec {
+   pname = "monitoring-plugins";
+-  version = "2.3.0";
++  version = "2.3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "monitoring-plugins";
+     repo = "monitoring-plugins";
+-    rev = "v" + lib.versions.majorMinor version;
+-    sha256 = "sha256-yLhHOSrPFRjW701aOL8LPe4OnuJxL6f+dTxNqm0evIg=";
++    rev = "v${version}";
++    sha256 = "sha256-J9fzlxIpujoG7diSRscFhmEV9HpBOxFTJSmGGFjAzcM=";
+   };
+ 
++  patches = [
++    # fix build (makefile cannot produce -lcrypto)
++    # remove on next release
++    (fetchpatch {
++      url = "https://github.com/monitoring-plugins/monitoring-plugins/commit/bad156676894a2755c8b76519a11cdd2037e5cd6.patch";
++      hash = "sha256-aI/sX04KXe968SwdS8ZamNtgdNbHtho5cDsDaA+cjZY=";
++    })
++    # fix check_smtp with --starttls https://github.com/monitoring-plugins/monitoring-plugins/pull/1952
++    # remove on next release
++    (fetchpatch {
++      url = "https://github.com/monitoring-plugins/monitoring-plugins/commit/2eea6bb2a04bbfb169bac5f0f7c319f998e8ab87.patch";
++      hash = "sha256-CyVD340+zOxuxRRPmtowD3DFFRB1Q7+AANzul9HqwBI=";
++    })
++  ];
++
+   # TODO: Awful hack. Grrr...
+   # Anyway the check that configure performs to figure out the ping
+   # syntax is totally impure, because it runs an actual ping to
+@@ -78,8 +86,6 @@ stdenv.mkDerivation rec {
+       --with-ping-command='${lib.getBin unixtools.ping}/bin/ping -4 -n -U -w %d -c %d %s'
+       --with-ping6-command='${lib.getBin unixtools.ping}/bin/ping -6 -n -U -w %d -c %d %s'
+     )
+-
+-    install -Dm555 ${share} $out/share
+   '';
+ 
+   configureFlags = [
+@@ -107,10 +113,6 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  postInstall = ''
+-    rm $out/share
+-  '';
+-
+   meta = with lib; {
+     description = "Official monitoring plugins for Nagios/Icinga/Sensu and others";
+     homepage = "https://www.monitoring-plugins.org";

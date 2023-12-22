@@ -1,15 +1,29 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.05] {ungoogled-,}chromium,chromedriver: 120.0.6099.71/109 -> 120.0.6099.109/129
-Date: Fri, 22 Dec 2023 21:59:41 +0000
-Message-ID: <276053.merged.1703282381@nixpkgs.nixlore.dev>
-In-Reply-To: <276053@nixpkgs.nixlore.dev>
-References: <276053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soci: fix darwin build
+Date: Fri, 22 Dec 2023 22:01:17 +0000
+Message-ID: <275884.rc1435363384@nixpkgs.nixlore.dev>
+In-Reply-To: <275884.patch.c1a504fbdb0f@nixpkgs.nixlore.dev>
+References: <275884@nixpkgs.nixlore.dev> <275884.patch.c1a504fbdb0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276053
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275884#discussion_r1435363384
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 3fb86013d28a64acf876f24e4cd4349cd1d8fe1e.
+> diff --git a/pkgs/development/libraries/soci/default.nix b/pkgs/development/libraries/soci/default.nix
+> @@ -1,12 +1,17 @@
+> [...]
+>  , boost
+>  , lib, stdenv
+>  }:
+> -
+> +let
+> +  input_darwin_kerberos = builtins.attrValues {
+> +    inherit (darwin.apple_sdk_11_0.frameworks) Kerberos;
+> +  };
+
+```suggestion
+  inherit (darwin.apple_sdk_11_0.frameworks) Kerberos;
+```

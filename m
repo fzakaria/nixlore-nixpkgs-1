@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] epson-escpr2: use rpm & cpio instead of busybox
-Date: Fri, 22 Dec 2023 10:52:37 +0000
-Message-ID: <275735.merged.1703242357@nixpkgs.nixlore.dev>
-In-Reply-To: <275735@nixpkgs.nixlore.dev>
-References: <275735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] linux_xanmod, linux_xanmod_latest: 2023-12-20
+Date: Fri, 22 Dec 2023 10:53:59 +0000
+Message-ID: <275876.merged.1703242439@nixpkgs.nixlore.dev>
+In-Reply-To: <275876@nixpkgs.nixlore.dev>
+References: <275876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275735
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275876
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as f0c2dbe3ee20681c9295cdab3459f740346f11e3.
+Merged into release-23.11 as df3e6d6131d5f5df9b9524c7f4c39bfce7add927.

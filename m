@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/dnsmasq: Add documentation
-Date: Fri, 22 Dec 2023 20:41:00 +0000
-Message-ID: <275902.rc1435338235@nixpkgs.nixlore.dev>
-In-Reply-To: <275902.patch.da61f0320fc5@nixpkgs.nixlore.dev>
-References: <275902@nixpkgs.nixlore.dev> <275902.patch.da61f0320fc5@nixpkgs.nixlore.dev>
+Date: Fri, 22 Dec 2023 20:43:56 +0000
+Message-ID: <275902.rc1435339270@nixpkgs.nixlore.dev>
+In-Reply-To: <275902.rc1435338235@nixpkgs.nixlore.dev>
+References: <275902@nixpkgs.nixlore.dev> <275902.rc1435338235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275902#discussion_r1435338235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275902#discussion_r1435339270
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +}
 > +```
 
-```suggestion
-\```
-## References
-
-- Upstream website: https://dnsmasq.org/
-- Manpage: https://dnsmasq.org/docs/dnsmasq-man.html 
-- FAQ: https://dnsmasq.org/docs/FAQ
-```
+The extra slash is because Github is bugged

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onetun: 0.3.5 -> 0.3.6
-Date: Fri, 22 Dec 2023 15:40:29 +0000
-Message-ID: <275988.merged.1703259629@nixpkgs.nixlore.dev>
-In-Reply-To: <275988@nixpkgs.nixlore.dev>
-References: <275988@nixpkgs.nixlore.dev>
+Subject: Re: kitty: single-instance not properly working
+Date: Fri, 22 Dec 2023 15:41:09 +0000
+Message-ID: <276031.c1867827185@nixpkgs.nixlore.dev>
+In-Reply-To: <276031@nixpkgs.nixlore.dev>
+References: <276031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275988
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276031#issuecomment-1867827185
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a044974a8bd4be1d147e74c249a1d02708f47b7.
+I don't currently have a NixOS system to try this on but why do you need to copy the .desktop file? Can't you just add kitty to `environment.systemPackages`?

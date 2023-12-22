@@ -1,40 +1,40 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] gst_all_1.gstreamer: 1.22.7 -> 1.22.8
-Date: Fri, 22 Dec 2023 15:58:05 +0000
-Message-ID: <276074.patch.4170b8819130@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] gst_all_1.gst-plugins-base: 1.22.7 -> 1.22.8
+Date: Fri, 22 Dec 2023 15:58:06 +0000
+Message-ID: <276074.patch.c82bdc727277@nixpkgs.nixlore.dev>
 In-Reply-To: <276074@nixpkgs.nixlore.dev>
 References: <276074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276074/commits/4170b881913001198dc3f7b06550511fde4d73ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276074/commits/c82bdc72727718f3bcbb744d977720bdc2a579c2
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/core/default.nix | 4 ++--
+ pkgs/development/libraries/gstreamer/base/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
-index 6a44f3e01a27..9979184b089a 100644
---- a/pkgs/development/libraries/gstreamer/core/default.nix
-+++ b/pkgs/development/libraries/gstreamer/core/default.nix
-@@ -24,7 +24,7 @@
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+index e87555fef57b..c68693681ee1 100644
+--- a/pkgs/development/libraries/gstreamer/base/default.nix
++++ b/pkgs/development/libraries/gstreamer/base/default.nix
+@@ -45,7 +45,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gstreamer";
+   pname = "gst-plugins-base";
 -  version = "1.22.7";
 +  version = "1.22.8";
  
-   outputs = [
-     "bin"
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+   outputs = [ "out" "dev" ];
+ 
+@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
      inherit (finalAttrs) pname version;
    in fetchurl {
      url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-AeQsY1Kga9+kRW5ksGq32YxcSHolVXx2FVRjHL2mQhc=";
-+    hash = "sha256-rU49sXcRObHbF7Gvp8BdsIOuAQC9TaJEtx8WLczkG/w=";
+-    hash = "sha256-YlGeDY+Wnr9iqaeZby0j792jMCF6Y19KMsC/HHFXdGg=";
++    hash = "sha256-62eS5cc8be+5FZw26m5LeKL4r2USZ4tL07AsjS1JKs8=";
    };
  
-   depsBuildBuild = [
+   strictDeps = true;

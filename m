@@ -1,80 +1,55 @@
-From: "Shane Sveller" <shane@sveller.dev>
+From: "jooooscha" <jooooscha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elixir_1_16: init at 1.16.0
-Date: Fri, 22 Dec 2023 17:19:12 +0000
-Message-ID: <276085.patch.45f724601681@nixpkgs.nixlore.dev>
-In-Reply-To: <276085@nixpkgs.nixlore.dev>
-References: <276085@nixpkgs.nixlore.dev>
+Subject: Keyboard layout not set after updating to 23.11
+Date: Fri, 22 Dec 2023 17:20:32 +0000
+Message-ID: <276086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276085/commits/45f724601681ffb71672e159b1e90877a15feeae
-X-GitHub-Login: shanesveller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276086
+X-GitHub-Login: jooooscha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://elixir-lang.org/blog/2023/12/22/elixir-v1-16-0-released/
-https://github.com/elixir-lang/elixir/blob/v1.16.0/CHANGELOG.md#changelog-for-elixir-v116
----
- pkgs/development/beam-modules/default.nix     | 5 +++++
- pkgs/development/interpreters/elixir/1.16.nix | 8 ++++++++
- pkgs/top-level/all-packages.nix               | 2 +-
- pkgs/top-level/beam-packages.nix              | 2 +-
- 4 files changed, 15 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/interpreters/elixir/1.16.nix
+### Describe the bug
 
-diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
-index b7b2cc9c7dcf..791f596be416 100644
---- a/pkgs/development/beam-modules/default.nix
-+++ b/pkgs/development/beam-modules/default.nix
-@@ -45,6 +45,11 @@ let
-       # BEAM-based languages.
-       elixir = elixir_1_15;
- 
-+      elixir_1_16 = lib'.callElixir ../interpreters/elixir/1.16.nix {
-+        inherit erlang;
-+        debugInfo = true;
-+      };
-+
-       elixir_1_15 = lib'.callElixir ../interpreters/elixir/1.15.nix {
-         inherit erlang;
-         debugInfo = true;
-diff --git a/pkgs/development/interpreters/elixir/1.16.nix b/pkgs/development/interpreters/elixir/1.16.nix
-new file mode 100644
-index 000000000000..8a320eae7bb2
---- /dev/null
-+++ b/pkgs/development/interpreters/elixir/1.16.nix
-@@ -0,0 +1,8 @@
-+{ mkDerivation }:
-+mkDerivation {
-+  version = "1.16.0";
-+  sha256 = "sha256-nM3TpX18zdjDAFkljsAqwKx/1AQmwDMIQCeL75etTQc=";
-+  # https://hexdocs.pm/elixir/1.16.0/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
-+  minimumOTPVersion = "24";
-+  escriptPath = "lib/elixir/scripts/generate_app.escript";
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 251218ab9faa..a11786c171de 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17632,7 +17632,7 @@ with pkgs;
-   inherit (beam.interpreters)
-     erlang erlang_26 erlang_25 erlang_24
-     erlang_odbc erlang_javac erlang_odbc_javac
--    elixir elixir_1_15 elixir_1_14 elixir_1_13 elixir_1_12 elixir_1_11 elixir_1_10
-+    elixir elixir_1_16 elixir_1_15 elixir_1_14 elixir_1_13 elixir_1_12 elixir_1_11 elixir_1_10
-     elixir-ls;
- 
-   erlang_nox = beam_nox.interpreters.erlang;
-diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
-index 62ab2a63ae74..13c72324f9d6 100644
---- a/pkgs/top-level/beam-packages.nix
-+++ b/pkgs/top-level/beam-packages.nix
-@@ -85,7 +85,7 @@ in
-     # access for example elixir built with different version of Erlang, use
-     # `beam.packages.erlang_24.elixir`.
-     inherit (self.packages.erlang)
--      elixir elixir_1_15 elixir_1_14 elixir_1_13 elixir_1_12 elixir_1_11 elixir_1_10 elixir-ls lfe lfe_2_1;
-+      elixir elixir_1_16 elixir_1_15 elixir_1_14 elixir_1_13 elixir_1_12 elixir_1_11 elixir_1_10 elixir-ls lfe lfe_2_1;
-   } // interpretersAliases;
- 
-   # Helper function to generate package set with a specific Erlang version.
+After updating my flake inputs of nixpkgs to use the 23.11 branch, my keyboard layout (de) is not set after reboot.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Update inputs to 23.11
+2. set `services.xserver.xkb.layout = "de"`
+3. issue `nixos-rebuild switch --flake ...`
+4. reboot
+5. keyboard layout is set to us and not to de
+
+### Expected behavior
+
+keyboard layout set to selected layout. In my case "de"
+
+### Additional context
+
+I checked that the `/etc/X11/xorg.conf.d/00-keyboard.conf` file is written, but appearently not read.
+I am not too deep into the X11 configs, therefore I don't have any clue where to start debugging.
+
+Additionaly, I tried using the same kernel as I have in my last working config (6.6.0), but no change.
+
+### Notify maintainers
+
+As the file is, as far as I can tell, written correctly, I am not sure which part of nixpkgs is faulty.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+![image](https://github.com/NixOS/nixpkgs/assets/57965027/2df45391-942c-49d0-9ed1-10bf45ac7315)
+
+(Sorry, for the screenshot, I started the system in a vbox and could find out how to mirror the clip board. However, I did have the same error on real hardware, so the vm is not the cause of the issue)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276086

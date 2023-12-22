@@ -1,41 +1,49 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "graysonhead" <graysonhead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] python311Packages.gst-python: 1.22.7 -> 1.22.8
-Date: Fri, 22 Dec 2023 20:42:29 +0000
-Message-ID: <276134.patch.526607c2123d@nixpkgs.nixlore.dev>
-In-Reply-To: <276134@nixpkgs.nixlore.dev>
-References: <276134@nixpkgs.nixlore.dev>
+Subject: teamspeak_client Hotkey Binding not working
+Date: Fri, 22 Dec 2023 20:42:51 +0000
+Message-ID: <276136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276134/commits/526607c2123dc870ee7b5818464c9383d24b0e96
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276136
+X-GitHub-Login: graysonhead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8bf40f427761a3a75dcdaf2f79793c13493f06d8)
----
- pkgs/development/python-modules/gst-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Teamspeak3 Works for the most part, but you cannot bind hotkeys for push to talk. Normally in TS3 installs there is a `hotkey_helper` utility used by the client in `/usr/lib/teamspeak`, but it seems to be missing from the Nix derivation output. 
 
-diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
-index 16f99016fed3..e8d286b9cb72 100644
---- a/pkgs/development/python-modules/gst-python/default.nix
-+++ b/pkgs/development/python-modules/gst-python/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "gst-python";
--  version = "1.22.7";
-+  version = "1.22.8";
- 
-   format = "other";
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
- 
-   src = fetchurl {
-     url = "${meta.homepage}/src/gst-python/${pname}-${version}.tar.xz";
--    hash = "sha256-HvjfdggBL6RpMpeZyVDsCHc3ptq60wA8IwZYtYxxAXI=";
-+    hash = "sha256-1cuPFEBUoqEQ5mcr1RLksV1bG42YecGSuXI1Ne+3C48=";
-   };
- 
-   # Python 2.x is not supported.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install teamspeak_client 
+2. Try to bind hotkey
+3. Mouse buttons are recognized, but keyboard keys are not
+
+### Expected behavior
+You should be able to bind any hotkey
+
+### Notify maintainers
+@MarcWeber 
+@Atemu 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.69, NixOS, 23.11 (Tapir), 23.11.20231220.d65bcea`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276136

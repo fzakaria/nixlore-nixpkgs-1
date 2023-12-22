@@ -1,65 +1,104 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] cudaPackages.backendStdenv.cc: gccForLibs
-Date: Fri, 22 Dec 2023 02:48:02 +0000
-Message-ID: <275947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] cudaPackages: drop dangling cudatoolkit/extension.nix
+Date: Fri, 22 Dec 2023 02:48:03 +0000
+Message-ID: <275947.patch.223283c66b43@nixpkgs.nixlore.dev>
+In-Reply-To: <275947@nixpkgs.nixlore.dev>
+References: <275947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275947/commits/223283c66b431a937dc41c760f08067336c9c113
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In relation to https://github.com/NixOS/nixpkgs/issues/226165
-
-Based on:
-
-> [wip] hacks to let cc-wrapper allow us to specify a different gccLibs…
-> …/libstdc++ for the given `cc`
->
-> (cherry picked from commit dc6a8f9f7912363577e11520bafa040c0db14359)
-
-The actual changes to the cc-wrapper were omitted when cherry-picking because 2946b819c209f has introduced something potentially equivalent. I haven't had an in-dept look yet
-
-I also want to try pointing `cuda_nvcc` directly at the compatible gcc, either via the `setupCudaHook`, or using the `nvcc.profile` if I get https://github.com/NixOS/nixpkgs/pull/275922 through first. Then we can start removing the `backendStdenv`
-
-Accidentally, fixes the tensorflow failure caused by staging-next - we'll probably have more of those in the future
-
-CC @NixOS/cuda-maintainers @rrbutani
-Maybe CC https://github.com/NixOS/nixpkgs/pull/192459
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/cudatoolkit/extension.nix       | 79 -------------------
+ 1 file changed, 79 deletions(-)
+ delete mode 100644 pkgs/development/compilers/cudatoolkit/extension.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275947
-base-commit: 032116f435e2cca412917a42e6f52a26c1e116a4
+diff --git a/pkgs/development/compilers/cudatoolkit/extension.nix b/pkgs/development/compilers/cudatoolkit/extension.nix
+deleted file mode 100644
+index 016675fa0701..000000000000
+--- a/pkgs/development/compilers/cudatoolkit/extension.nix
++++ /dev/null
+@@ -1,79 +0,0 @@
+-final: prev: let
+-  ### Cuda Toolkit
+-
+-  # Function to build the class cudatoolkit package
+-  buildCudaToolkitPackage = final.callPackage ./common.nix;
+-
+-  # Version info for the classic cudatoolkit packages that contain everything that is in redist.
+-  cudatoolkitVersions = final.lib.importTOML ./versions.toml;
+-
+-  finalVersion = cudatoolkitVersions.${final.cudaVersion};
+-
+-  # Exposed as cudaPackages.backendStdenv.
+-  # This is what nvcc uses as a backend,
+-  # and it has to be an officially supported one (e.g. gcc11 for cuda11).
+-  #
+-  # It, however, propagates current stdenv's libstdc++ to avoid "GLIBCXX_* not found errors"
+-  # when linked with other C++ libraries.
+-  # E.g. for cudaPackages_11_8 we use gcc11 with gcc12's libstdc++
+-  # Cf. https://github.com/NixOS/nixpkgs/pull/218265 for context
+-  backendStdenv = final.callPackage ./stdenv.nix {
+-    # We use buildPackages (= pkgsBuildHost) because we look for a gcc that
+-    # runs on our build platform, and that produces executables for the host
+-    # platform (= platform on which we deploy and run the downstream packages).
+-    # The target platform of buildPackages.gcc is our host platform, so its
+-    # .lib output should be the libstdc++ we want to be writing in the runpaths
+-    # Cf. https://github.com/NixOS/nixpkgs/pull/225661#discussion_r1164564576
+-    nixpkgsCompatibleLibstdcxx = final.pkgs.buildPackages.gcc.cc.lib;
+-    nvccCompatibleCC = final.pkgs.buildPackages."${finalVersion.gcc}".cc;
+-  };
+-
+-  ### Add classic cudatoolkit package
+-  cudatoolkit =
+-    let
+-      attrs = builtins.removeAttrs finalVersion [ "gcc" ];
+-      attrs' = attrs // { inherit backendStdenv; };
+-    in
+-    buildCudaToolkitPackage attrs';
+-
+-  cudaFlags = final.callPackage ./flags.nix {};
+-
+-  # Internal hook, used by cudatoolkit and cuda redist packages
+-  # to accommodate automatic CUDAToolkit_ROOT construction
+-  markForCudatoolkitRootHook = (final.callPackage
+-    ({ makeSetupHook }:
+-      makeSetupHook
+-        { name = "mark-for-cudatoolkit-root-hook"; }
+-        ./hooks/mark-for-cudatoolkit-root-hook.sh)
+-    { });
+-
+-  # Currently propagated by cuda_nvcc or cudatoolkit, rather than used directly
+-  setupCudaHook = (final.callPackage
+-    ({ makeSetupHook, backendStdenv }:
+-      makeSetupHook
+-        {
+-          name = "setup-cuda-hook";
+-
+-          substitutions.setupCudaHook = placeholder "out";
+-
+-          # Point NVCC at a compatible compiler
+-          substitutions.ccRoot = "${backendStdenv.cc}";
+-
+-          # Required in addition to ccRoot as otherwise bin/gcc is looked up
+-          # when building CMakeCUDACompilerId.cu
+-          substitutions.ccFullPath = "${backendStdenv.cc}/bin/${backendStdenv.cc.targetPrefix}c++";
+-        }
+-        ./hooks/setup-cuda-hook.sh)
+-    { });
+-
+-in
+-{
+-  inherit
+-    backendStdenv
+-    cudatoolkit
+-    cudaFlags
+-    markForCudatoolkitRootHook
+-    setupCudaHook;
+-
+-    saxpy = final.callPackage ./saxpy { };
+-}

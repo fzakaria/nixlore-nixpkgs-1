@@ -1,17 +1,29 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kitty: single-instance not properly working
-Date: Fri, 22 Dec 2023 22:38:12 +0000
-Message-ID: <276031.c1868111130@nixpkgs.nixlore.dev>
-In-Reply-To: <276031@nixpkgs.nixlore.dev>
-References: <276031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ovn/ovn-lts: init at 23.09.1/22.03.5, openvswitch*: improve checks
+Date: Fri, 22 Dec 2023 22:47:16 +0000
+Message-ID: <275850.rc1435374511@nixpkgs.nixlore.dev>
+In-Reply-To: <275850.rc1435360222@nixpkgs.nixlore.dev>
+References: <275850@nixpkgs.nixlore.dev> <275850.rc1435360222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276031#issuecomment-1868111130
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275850#discussion_r1435374511
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't currently have a NixOS system to try this on but why do you need to copy the .desktop file? Can't you just add kitty to `environment.systemPackages`?
+> diff --git a/pkgs/by-name/ov/ovn/generic.nix b/pkgs/by-name/ov/ovn/generic.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +    libcap_ng
+> +    numactl
+> +    openssl
+> +    unbound
+> +    xdp-tools
+> +  ];
+> +
+> +  # need to build the ovs submodule first
 
-Because I need to add the `-1` flag. Btw I'm using the kitty home-manager module, that is how it is installed, although my home-manager is using userPkgs and globalPkgs.
+It needs a copy of the source and a build output. The installed output we generate from ovs is not sufficient for the latter. I’ve explored a few different options including using the ovs src or even creating an extra artifact from the ovs build. What sold me on using the submodule is issues matching the expected version. Even the LTS build assumes a much newer ovs than the ovs LTS, which surprised me. 
+
+I can revisit if desired, but using the submodule will always ensure we are building it with the same ovs rev they are.

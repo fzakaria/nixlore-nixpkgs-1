@@ -1,24 +1,19 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: disable automatic advertise of HTTP/3 protocol support
-Date: Fri, 22 Dec 2023 21:17:53 +0000
-Message-ID: <275484.rc1435350433@nixpkgs.nixlore.dev>
-In-Reply-To: <275484.patch.2fb0b52c5072@nixpkgs.nixlore.dev>
-References: <275484@nixpkgs.nixlore.dev> <275484.patch.2fb0b52c5072@nixpkgs.nixlore.dev>
+Date: Fri, 22 Dec 2023 21:25:00 +0000
+Message-ID: <275484.r1795170795@nixpkgs.nixlore.dev>
+In-Reply-To: <275484@nixpkgs.nixlore.dev>
+References: <275484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275484#discussion_r1435350433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275484#pullrequestreview-1795170795
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -44,6 +44,19 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
->  - `mkosi` was updated to v19. Parts of the user interface have changed. Consult the
->    [release notes](https://github.com/systemd/mkosi/releases/tag/v19) for a list of changes.
->  
-> +- Now need manually add advertise the availability of HTTP/3 to the Nginx web-server.
+Thank you for clarifying the need for this change.
 
-```suggestion
-- `services.nginx` will no longer advertise HTTP/3 availability automatically. This must now be manually added, preferably to each location block.
-```
+This seems to be the only use of `add_header`, so LGTM. Just some grammar/phrasing nits.
+
+I'd love a follow-up PR that introduces an option like `services.nginx.virtualHosts.<name>.extraLocationConfig`, whose content is added to all `services.nginx.virtualHosts.<name>.locations.*.extraConfig`. Then the `add_header Alt-Svc 'h3=":$server_port"; ma=86400';` could safely be added there.

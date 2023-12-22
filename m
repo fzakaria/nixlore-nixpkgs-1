@@ -1,15 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procps: enable 8bit support, thereby fix #275220
-Date: Fri, 22 Dec 2023 13:52:33 +0000
-Message-ID: <275266.c1867713263@nixpkgs.nixlore.dev>
-In-Reply-To: <275266@nixpkgs.nixlore.dev>
-References: <275266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml-server: 1.2023.12 -> 1.2023.13
+Date: Fri, 22 Dec 2023 14:27:19 +0000
+Message-ID: <275067.merged.1703255239@nixpkgs.nixlore.dev>
+In-Reply-To: <275067@nixpkgs.nixlore.dev>
+References: <275067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275266#issuecomment-1867713263
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275067
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries, thank you for your work in tending to pull requests and caring for linking pull requests to issues :-)
+Merged into master as 1299c3102f332fc77a27d0f1fb7c938f9f7582fe.

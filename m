@@ -1,15 +1,15 @@
-From: "zopieux" <zopieux@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llama-cpp
-Date: Fri, 22 Dec 2023 14:13:42 +0000
-Message-ID: <272569.c1867735344@nixpkgs.nixlore.dev>
-In-Reply-To: <272569@nixpkgs.nixlore.dev>
-References: <272569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mininet: fix enabling the module & installing the Python package at the same time
+Date: Fri, 22 Dec 2023 18:15:10 +0000
+Message-ID: <272718.c1867955653@nixpkgs.nixlore.dev>
+In-Reply-To: <272718@nixpkgs.nixlore.dev>
+References: <272718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272569#issuecomment-1867735344
-X-GitHub-Login: zopieux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272718#issuecomment-1867955653
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tangent: thanks @SomeoneSerge for your contributions on improving the CUDA landscape in the nix ecosystem. You seem to be distilling a lot of good practices and guidelines around CUDA packaging in various GitHub issue comments that sadly won't get any visibility once closed. Please consider adding this knowledge to the manual, which currently is [very dry in terms of examples](https://nixos.org/manual/nixpkgs/unstable/#cuda). Cheers! :+1:
+thanks for this. Dont hesitate to swap me out and take maintainership if you use it.

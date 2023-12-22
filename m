@@ -1,19 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuxedo-rs: 0.2.3 -> 0.3.0
-Date: Fri, 22 Dec 2023 17:18:29 +0000
-Message-ID: <268559.r1794761526@nixpkgs.nixlore.dev>
-In-Reply-To: <268559@nixpkgs.nixlore.dev>
-References: <268559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overskride: init at 0.5.6
+Date: Fri, 22 Dec 2023 22:45:09 +0000
+Message-ID: <269055.c1868113991@nixpkgs.nixlore.dev>
+In-Reply-To: <269055@nixpkgs.nixlore.dev>
+References: <269055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268559#pullrequestreview-1794761526
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269055#issuecomment-1868113991
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for adding me!
-
-Reviewed-by: xaverdh <xaverdh@users.noreply.github.com>
+via https://github.com/kaii-lb/overskride/issues/10 i see there is some prior art here: https://github.com/NixOS/nixpkgs/commit/3b904efd1d15a640ad80baa85c371b19616533ab

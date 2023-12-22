@@ -1,30 +1,20 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] littlefs-fuse: mark as broken on darwin
-Date: Fri, 22 Dec 2023 05:01:12 +0000
-Message-ID: <275970.patch.aed12d391ad9@nixpkgs.nixlore.dev>
-In-Reply-To: <275970@nixpkgs.nixlore.dev>
-References: <275970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] Golang docs: remove "-s" and "-w" from the ldflags example
+Date: Fri, 22 Dec 2023 05:04:36 +0000
+Message-ID: <275971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275970/commits/aed12d391ad9fa5a280d4a295f6a84a4801f162e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275971
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/littlefs-fuse/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-23.11`, triggered by a label in #274503.
 
-diff --git a/pkgs/by-name/li/littlefs-fuse/package.nix b/pkgs/by-name/li/littlefs-fuse/package.nix
-index 5eb2a265d004..f5534e8191ef 100644
---- a/pkgs/by-name/li/littlefs-fuse/package.nix
-+++ b/pkgs/by-name/li/littlefs-fuse/package.nix
-@@ -23,5 +23,7 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ ehmry ];
-     mainProgram = "littlefs-fuse";
-     inherit (fuse.meta) platforms;
-+    # fatal error: 'linux/fs.h' file not found
-+    broken = stdenv.isDarwin;
-   };
- }
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/275971
+base-commit: 0b3d618173114c64ab666f557504d6982665d328

@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "shanesveller" <shanesveller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] j: 904-beta-c -> 9.5.1
-Date: Fri, 22 Dec 2023 20:36:13 +0000
-Message-ID: <276087.r1795031765@nixpkgs.nixlore.dev>
-In-Reply-To: <276087@nixpkgs.nixlore.dev>
-References: <276087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir_1_16: init at 1.16.0
+Date: Fri, 22 Dec 2023 20:37:00 +0000
+Message-ID: <276085.c1868053472@nixpkgs.nixlore.dev>
+In-Reply-To: <276085@nixpkgs.nixlore.dev>
+References: <276085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276087#pullrequestreview-1795031765
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276085#issuecomment-1868053472
+X-GitHub-Login: shanesveller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@happysalada sorry for the manual ping but the PR didn't get any auto assigned reviewers, can you please help nominate one or review it when your time permits?

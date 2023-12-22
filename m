@@ -1,17 +1,17 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "graysonhead" <graysonhead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ustream-ssl-wolfssl: add missing openssl dependency
-Date: Fri, 22 Dec 2023 21:24:41 +0000
-Message-ID: <276145.c1868078139@nixpkgs.nixlore.dev>
-In-Reply-To: <276145@nixpkgs.nixlore.dev>
-References: <276145@nixpkgs.nixlore.dev>
+Subject: Re: teamspeak_client Hotkey Binding not working
+Date: Fri, 22 Dec 2023 21:25:52 +0000
+Message-ID: <276136.c1868078683@nixpkgs.nixlore.dev>
+In-Reply-To: <276136@nixpkgs.nixlore.dev>
+References: <276136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276145#issuecomment-1868078139
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276136#issuecomment-1868078683
+X-GitHub-Login: graysonhead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz @mkg20001
+The issue is reproducible on both x11 and Wayland.
 
-I haven´t yet had to perform a similar modification to a derivation that is parameterized to such a degree. Do you think the `lib.hasPrefix "wolfssl" ssl_implementation.pname` check is adequate here in order to detect whether `ustream-ssl` is built against `wolfssl` or not? Is there maybe a better way to do this?
+(Although I did just realize its probably running in xwayland when I run it in a Wayland environment actually.)

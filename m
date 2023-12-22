@@ -1,45 +1,42 @@
 From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] tmux-sessionizer: replace `rec` with `let.. in`
-Date: Fri, 22 Dec 2023 11:26:13 +0000
-Message-ID: <276032.patch.cbc34bb5812a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] tmux-sessionizer: add passthru.tests.version
+Date: Fri, 22 Dec 2023 11:26:14 +0000
+Message-ID: <276032.patch.fea79f43d336@nixpkgs.nixlore.dev>
 In-Reply-To: <276032@nixpkgs.nixlore.dev>
 References: <276032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276032/commits/cbc34bb5812a9a43090c7ae2076264caa11c975d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276032/commits/fea79f43d33645ebb180577979a173d2e1208a08
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/tmux-sessionizer/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/tmux-sessionizer/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/tools/misc/tmux-sessionizer/default.nix b/pkgs/tools/misc/tmux-sessionizer/default.nix
-index ded86b2fff81..e92c0feb8122 100644
+index e92c0feb8122..a9aa41a9d992 100644
 --- a/pkgs/tools/misc/tmux-sessionizer/default.nix
 +++ b/pkgs/tools/misc/tmux-sessionizer/default.nix
-@@ -5,15 +5,18 @@
+@@ -5,6 +5,8 @@
  , openssl
  , pkg-config
  , Security
--}:
-+}: let
++, testers
++, tmux-sessionizer
+ }: let
  
--rustPlatform.buildRustPackage rec {
--  pname = "tmux-sessionizer";
-+  name = "tmux-sessionizer";
-   version = "0.3.0";
+   name = "tmux-sessionizer";
+@@ -23,6 +25,10 @@ in rustPlatform.buildRustPackage {
  
-+in rustPlatform.buildRustPackage {
-+  pname = name;
-+  inherit version;
+   cargoHash = "sha256-lZi72OJ+AnnLxf/zxwAERfy1oW8dE8bGF8hFwwrUXqE=";
+ 
++  passthru.tests.version = testers.testVersion {
++    package = tmux-sessionizer;
++  };
 +
-   src = fetchFromGitHub {
-     owner = "jrmoulton";
--    repo = pname;
-+    repo = name;
-     rev = "v${version}";
-     hash = "sha256-ZascTDIV9MqPPtK0CHSXUW5gIk/zjRhUB0xATcu7ICM=";
-   };
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
+ 

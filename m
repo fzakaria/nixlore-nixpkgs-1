@@ -1,29 +1,17 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyload-ng: add 'meta.mainProgram'
-Date: Fri, 22 Dec 2023 23:01:30 +0000
-Message-ID: <276160.patch.94eabe3b3e9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyload-ng: add 'meta.mainProgram'
+Date: Fri, 22 Dec 2023 23:05:45 +0000
+Message-ID: <276160.c1868120976@nixpkgs.nixlore.dev>
 In-Reply-To: <276160@nixpkgs.nixlore.dev>
 References: <276160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276160/commits/94eabe3b3e9f9513c66ccf2dd9cdd57527115ebb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276160#issuecomment-1868120976
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/pyload-ng/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+@ruby0b pinging you on this PR, as I couldn't find a better way to contact you. How did you configure the webui to change the user/password?
 
-diff --git a/pkgs/applications/networking/pyload-ng/default.nix b/pkgs/applications/networking/pyload-ng/default.nix
-index f0bb06802070..4ead723f76e1 100644
---- a/pkgs/applications/networking/pyload-ng/default.nix
-+++ b/pkgs/applications/networking/pyload-ng/default.nix
-@@ -50,5 +50,6 @@ python3.pkgs.buildPythonApplication rec {
-     homepage = "https://github.com/pyload/pyload";
-     license = licenses.agpl3Plus;
-     maintainers = with maintainers; [ ruby0b ];
-+    mainProgram = "pyload";
-   };
- }
+If you've got Matrix, or another way of contacting you, please reach out outside of GitHub (you can find my contact info on my profile) so that I can pick your brain :-)

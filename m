@@ -1,50 +1,34 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: Add withBootloader to ukify assertion
-Date: Fri, 22 Dec 2023 01:41:32 +0000
-Message-ID: <275937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: Add withBootloader to ukify assertion
+Date: Fri, 22 Dec 2023 01:41:33 +0000
+Message-ID: <275937.patch.5d14747fdc30@nixpkgs.nixlore.dev>
+In-Reply-To: <275937@nixpkgs.nixlore.dev>
+References: <275937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275937/commits/5d14747fdc3032a92d0d686d574f8da856eacb09
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Systemd fails to build with `withUkify` set to true unless `withBootloader` is also set to true. Amend the existing assertion to also ensure `withBootloader` is true.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Systemd fails to build with `withUkify` set to true unless
+`withBootloader` is also set to true. Amend the existing assertion to
+also ensure `withBootloader` is true.
 ---
+ pkgs/os-specific/linux/systemd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275937
-base-commit: bfbfb344598544058481e254b9f0f174d05b5e6a
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index cb3f0dd1bedc..f57e4039d203 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -153,7 +153,7 @@ assert withImportd -> withCompression;
+ assert withCoredump -> withCompression;
+ assert withHomed -> withCryptsetup;
+ assert withHomed -> withPam;
+-assert withUkify -> withEfi;
++assert withUkify -> (withEfi && withBootloader);
+ assert withRepart -> withCryptsetup;
+ assert withBootloader -> withEfi;
+ # passwdqc is not packaged in nixpkgs yet, if you want to fix this, please submit a PR.

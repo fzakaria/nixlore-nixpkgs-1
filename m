@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leptosfmt: 0.1.17 -> 0.1.18
-Date: Fri, 22 Dec 2023 20:54:45 +0000
-Message-ID: <276140.patch.e942ceb6906b@nixpkgs.nixlore.dev>
-In-Reply-To: <276140@nixpkgs.nixlore.dev>
-References: <276140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.8.3 -> 3.8.4
+Date: Fri, 22 Dec 2023 20:54:49 +0000
+Message-ID: <276104.c1868063037@nixpkgs.nixlore.dev>
+In-Reply-To: <276104@nixpkgs.nixlore.dev>
+References: <276104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276140/commits/e942ceb6906b30869fc975bb900bd6955784358d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276104#issuecomment-1868063037
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/leptosfmt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Maybe we should add a parameter to the configuration?
 
-diff --git a/pkgs/development/tools/rust/leptosfmt/default.nix b/pkgs/development/tools/rust/leptosfmt/default.nix
-index 7756e6f4f91c..2730453d2ae2 100644
---- a/pkgs/development/tools/rust/leptosfmt/default.nix
-+++ b/pkgs/development/tools/rust/leptosfmt/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "leptosfmt";
--  version = "0.1.17";
-+  version = "0.1.18";
- 
-   src = fetchFromGitHub {
-     owner = "bram209";
-     repo = "leptosfmt";
-     rev = version;
--    hash = "sha256-LZOB0HF6Chs1BxRPqQnMQrjk2CbFR2UoVQl+W32R9yI=";
-+    hash = "sha256-bNfTZgcru7PJR/9AcaOmW0E8QwdiXcuP7MWXcDPXGso=";
-   };
- 
--  cargoHash = "sha256-9io8cSKwBONw8epPw5foa+/ur4VvvjQrOcj5Hse3oJ4=";
-+  cargoHash = "sha256-NQYIq9Wc2mtUGeS3Iv2e0nfQkvcX6hOxZ6FHVcHD5cs=";
- 
-   meta = with lib; {
-     description = "A formatter for the leptos view! macro";
+The current NixOS `postfix` module has, as far as I know and as I am using it, only "top-level" `.config`, `.submissionOptions`, and `submissionsOptions` options. Adding some special feature flag only results in messed up configs, I am afraid.
+Furthermore, with Postfix 3.9, `smtpd_forbid_bare_newline` should [default to `yes`](https://www.postfix.org/postconf.5.html#smtpd_forbid_bare_newline).

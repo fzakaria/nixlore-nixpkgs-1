@@ -1,49 +1,67 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcviewer: init at 1.37-unreleased
-Date: Fri, 22 Dec 2023 18:40:07 +0000
-Message-ID: <276100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcviewer: init at 1.37-unreleased
+Date: Fri, 22 Dec 2023 18:40:08 +0000
+Message-ID: <276100.patch.80a0f81246ae@nixpkgs.nixlore.dev>
+In-Reply-To: <276100@nixpkgs.nixlore.dev>
+References: <276100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276100/commits/80a0f81246ae45b68a5f626edf9da97a58b0c1d1
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Version 1.36 was released 4 years ago so we opt for a more recent, unreleased version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gc/gcviewer/package.nix | 41 ++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/gc/gcviewer/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276100
-base-commit: 66bda599f409f9834c6fd6abc602e452a5c16b61
+diff --git a/pkgs/by-name/gc/gcviewer/package.nix b/pkgs/by-name/gc/gcviewer/package.nix
+new file mode 100644
+index 000000000000..07befec2edc8
+--- /dev/null
++++ b/pkgs/by-name/gc/gcviewer/package.nix
+@@ -0,0 +1,41 @@
++{ lib, fetchFromGitHub, git, maven, makeWrapper, temurin-jre-bin-17 }:
++let
++  jre = temurin-jre-bin-17;
++in
++maven.buildMavenPackage {
++  pname = "GCViewer";
++  version = "1.37-unreleased";
++  src = fetchFromGitHub {
++    owner = "chewiebug";
++    repo = "GCViewer";
++    rev = "af97692884ac918ccbdf7a123fa698460a1d397e";
++    hash = "sha256-o4TPerkcu1Um701IHqqRQr/eCjm+WUCbI0uZBlhCBis=";
++  }
++;
++  buildOffline = true;
++
++  mvnFetchExtraArgs = { buildInputs = [git]; };
++
++  mvnParameters = "-Dmaven.test.skip=true";
++
++  nativeBuildInputs = [ git makeWrapper ];
++
++  installPhase = ''
++    mkdir -p $out/bin $out/share
++    jarfile=$(cd target && echo *.jar)
++    install -Dm644 "target/$jarfile" $out/share/
++    makeWrapper ${jre}/bin/java $out/bin/gcviewer \
++      --add-flags "-jar $out/share/$jarfile"
++  '';
++
++  mvnHash = "sha256-EpnpPNbTVFp2+iaisFG9VNkbMf5DuylO+YM2RIWfB8A=";
++
++  meta = with lib; {
++    description = "Analyse Java garbage collection log files";
++    homepage = "https://github.com/chewiebug/GCViewer";
++    license = licenses.lgpl2;
++    maintainers = teams.deshaw.members;
++    mainProgram = "gcviewer";
++  };
++}
++

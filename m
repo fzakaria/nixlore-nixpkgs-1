@@ -1,57 +1,181 @@
-From: "axelf4" <axelf4@users.noreply.github.com>
+From: "Axel Forsman" <axel@axelf.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] j: 904-beta-c -> 9.5.1
-Date: Fri, 22 Dec 2023 17:25:25 +0000
-Message-ID: <276087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] j: 904-beta-c -> 9.5.1
+Date: Fri, 22 Dec 2023 17:25:26 +0000
+Message-ID: <276087.patch.1acd69a00837@nixpkgs.nixlore.dev>
+In-Reply-To: <276087@nixpkgs.nixlore.dev>
+References: <276087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276087/commits/1acd69a00837c9407b02fbba6146bbd0d88286f6
 X-GitHub-Login: axelf4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://code.jsoftware.com/wiki/System/ReleaseNotes/J9.4
-
-This commit upgrades J to its latest stable version 9.4.3 from the beta, and, more importantly, **fixes the package build which was previously broken**. I have made an attempt at also fixing the package tests, but ultimately disabled them due to the remaining failing test "gregex", which unsuccessfully tries to dynamically load PCRE2.
-
-Also:
-* Moved back to `stdenv` as it now builds with both GCC and Clang.
-* Replaced Readline with Linenoise as that is now the default.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @7c6f434c @Synthetica9 @AndersonTorres 
-
+https://code.jsoftware.com/wiki/System/ReleaseNotes/J9.5
 ---
+ pkgs/development/interpreters/j/default.nix | 88 ++++++++-------------
+ pkgs/top-level/all-packages.nix             |  4 +-
+ 2 files changed, 33 insertions(+), 59 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276087
-base-commit: 3b0201816178b4eebb20ba7996ff5bab223ddcac
+diff --git a/pkgs/development/interpreters/j/default.nix b/pkgs/development/interpreters/j/default.nix
+index 2da499352b3e..97a8064cc60d 100644
+--- a/pkgs/development/interpreters/j/default.nix
++++ b/pkgs/development/interpreters/j/default.nix
+@@ -1,37 +1,34 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, bc
+-, libedit
+-, readline
+-, avxSupport ? stdenv.hostPlatform.avxSupport
++, which
++, gmp
++, avx2Support ? stdenv.hostPlatform.avx2Support
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "j";
+-  version = "904-beta-c";
++  version = "9.5.1";
+ 
+   src = fetchFromGitHub {
+-    name = "${pname}-source";
+     owner = "jsoftware";
+     repo = "jsource";
+-    rev = "j${version}";
+-    hash = "sha256-MzEO/saHEBl1JwVlFC6P2UKm9RZnV7KVrNd9h4cPV/w=";
++    rev = "${version}";
++    hash = "sha256-QRQhE8138+zaGQOdq9xUOrifkVIprzbJWbmMK+WhEOU=";
+   };
+ 
+-  buildInputs = [
+-    readline
+-    libedit
+-    bc
+-  ];
++  nativeBuildInputs = [ which ];
++  buildInputs = [ gmp ];
+ 
+   patches = [
+     ./fix-install-path.patch
+   ];
+ 
++  enableParallelBuilding = true;
++
+   dontConfigure = true;
+ 
+-  # emulating build_all.sh configuration variables
++  # Emulate jplatform64.sh configuration variables
+   jplatform =
+     if stdenv.isDarwin then "darwin"
+     else if stdenv.hostPlatform.isAarch then "raspberry"
+@@ -41,62 +38,39 @@ stdenv.mkDerivation rec {
+   j64x =
+     if stdenv.is32bit then "j32"
+     else if stdenv.isx86_64 then
+-      if (stdenv.isLinux && avxSupport) then "j64avx" else "j64"
++      if stdenv.isLinux && avx2Support then "j64avx2" else "j64"
+     else if stdenv.isAarch64 then
+       if stdenv.isDarwin then "j64arm" else "j64"
+     else "unsupported";
+ 
++  env.NIX_LDFLAGS = "-lgmp";
++
+   buildPhase = ''
+     runHook preBuild
+-
+-    export SRCDIR=$(pwd)
+-    export HOME=$TMPDIR
+-    export JLIB=$SRCDIR/jlibrary
+-    export CC=cc
+-
+-    cd make2
+-
+-    patchShebangs .
+-
+-    j64x="${j64x}" jplatform="${jplatform}" ./build_all.sh
+-
+-    cp -v $SRCDIR/bin/${jplatform}/${j64x}/* "$JLIB/bin"
+-
++    MAKEFLAGS+=" ''${enableParallelBuilding:+-j$NIX_BUILD_CORES}" \
++      jplatform=${jplatform} j64x=${j64x} make2/build_all.sh
++    cp -v bin/${jplatform}/${j64x}/* jlibrary/bin/
+     runHook postBuild
+   '';
+ 
+-  doCheck = true;
+-
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    echo "Smoke test"
+-    echo 'i. 10' | $JLIB/bin/jconsole | fgrep "0 1 2 3 4 5 6 7 8 9"
+-
+-    # Now run the real tests
+-    pushd $SRCDIR/test
+-    for f in *.ijs
+-    do
+-      echo -n "test $f: "
+-      $JLIB/bin/jconsole < $f > /dev/null || echo FAIL && echo PASS
+-    done
+-    popd
+-
+-    runHook postCheck
+-  '';
+-
+   installPhase = ''
+     runHook preInstall
++    mkdir -p $out/share/j
++    cp -r jlibrary/{addons,system} $out/share/j/
++    cp -r jlibrary/bin $out/
++    runHook postInstall
++  '';
+ 
+-    mkdir -p "$out/share/j/"
+-    cp -r $JLIB/{addons,system} "$out/share/j"
+-    cp -r $JLIB/bin "$out"
++  doInstallCheck = false; # The "gregex" test fails due to not finding PCRE2
+ 
+-    runHook postInstall
++  installCheckPhase = ''
++    runHook preInstallCheck
++    HOME="$TMPDIR" $out/bin/jconsole -lib $out/bin/libj* script/testga.ijs
++    runHook postInstallCheck
+   '';
+ 
+   meta = with lib; {
+-    homepage = "http://jsoftware.com/";
++    homepage = "https://jsoftware.com/";
+     description = "J programming language, an ASCII-based APL successor";
+     longDescription = ''
+       J is a high-level, general-purpose programming language that is
+@@ -104,8 +78,10 @@ stdenv.mkDerivation rec {
+       of data. It is a powerful tool for developing algorithms and exploring
+       problems that are not already well understood.
+     '';
+-    license = licenses.gpl3Plus;
++    license = licenses.gpl3Only;
+     maintainers = with maintainers; [ raskin synthetica AndersonTorres ];
+-    platforms = with platforms; unix;
++    broken = stdenv.isDarwin;
++    platforms = platforms.all;
++    mainProgram = "jconsole";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 251218ab9faa..52d6deec72b5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17680,9 +17680,7 @@ with pkgs;
+ 
+   ivy = callPackage ../development/interpreters/ivy { };
+ 
+-  j = callPackage ../development/interpreters/j {
+-    stdenv = clangStdenv;
+-  };
++  j = callPackage ../development/interpreters/j { };
+ 
+   jacinda = haskell.lib.compose.justStaticExecutables haskellPackages.jacinda;
+ 

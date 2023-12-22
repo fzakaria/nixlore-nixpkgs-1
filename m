@@ -1,12 +1,12 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] chromium: 120.0.6099.109 -> 120.0.6099.129
-Date: Fri, 22 Dec 2023 01:54:05 +0000
-Message-ID: <275940.patch.027ec17c0132@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ungoogled-chromium: 120.0.6099.109-1 -> 120.0.6099.129-1
+Date: Fri, 22 Dec 2023 01:54:06 +0000
+Message-ID: <275940.patch.8d36d9384e15@nixpkgs.nixlore.dev>
 In-Reply-To: <275940@nixpkgs.nixlore.dev>
 References: <275940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275940/commits/027ec17c01327a7db9ef1d4946f9294cf22b9c50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275940/commits/8d36d9384e1572902d4da64f01ad5fa5164a6dfb
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,15 +20,21 @@ for CVE-2023-7024 exists in the wild.
 CVEs:
 CVE-2023-7024
 ---
- .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 9c9e0457b2e8..4a807c93235a 100644
+index 4a807c93235a..eadcefe71bdc 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,9 +15,9 @@
+@@ -28,12 +28,12 @@
          version = "2023-10-23";
+       };
+       ungoogled-patches = {
+-        hash = "sha256-wiW1w+HVPpEjROuE3yhYuGiZSwI8z5+k1CFnVZ0HtME=";
+-        rev = "120.0.6099.109-1";
++        hash = "sha256-kVhAa/+RnYEGy7McysqHsb3ysPIILnxGXe6BTLbioQk=";
++        rev = "120.0.6099.129-1";
        };
      };
 -    hash = "sha256-Zbo8xvOfvJVkjdqBaApK6hekmuRKHuYWRBTZTpqcOSM=";
@@ -38,5 +44,4 @@ index 9c9e0457b2e8..4a807c93235a 100644
 +    hash_deb_amd64 = "sha256-0FB1gTbsjqFRy0ocE0w5ACtD9kSJ5AMnxg+qBxqCulc=";
 +    version = "120.0.6099.129";
    };
-   ungoogled-chromium = {
-     deps = {
+ }

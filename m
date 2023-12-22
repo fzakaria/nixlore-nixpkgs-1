@@ -1,15 +1,17 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Remove GTK2 from a typical plasma installation
-Date: Thu, 21 Dec 2023 17:10:05 +0000
-Message-ID: <270266.c1866662365@nixpkgs.nixlore.dev>
+Date: Fri, 22 Dec 2023 02:01:45 +0000
+Message-ID: <270266.c1867137850@nixpkgs.nixlore.dev>
 In-Reply-To: <270266@nixpkgs.nixlore.dev>
 References: <270266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270266#issuecomment-1866662365
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270266#issuecomment-1867137850
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey I'm using gtk2 pinentry too :<
+You can enable it again, by setting the programs.gnupg.agent.pinentryFlavor option.
+
+GTK2 is deprecated since almost exactly 3 years now https://blog.gtk.org/2020/12/16/gtk-4-0/

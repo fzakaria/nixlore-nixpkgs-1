@@ -1,42 +1,25 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: cryptowatch-desktop
-Date: Fri, 22 Dec 2023 01:56:14 +0000
-Message-ID: <275941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flowtime: fix build
+Date: Fri, 22 Dec 2023 02:08:36 +0000
+Message-ID: <275906.r1793866207@nixpkgs.nixlore.dev>
+In-Reply-To: <275906@nixpkgs.nixlore.dev>
+References: <275906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275941
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275906#pullrequestreview-1793866207
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Approved.
 
-Steps to reproduce the behavior:
-1. build cryptowatch-desktop
+Result of `nixpkgs-review pr 275906` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Build log
+  1 package built:
 
+- flowtime
 
+Also manually tested binary on ```nixpkgs-review``` environment, works without gstreamer issue.
 
-### Additional context
-
-download url redirects to a blog
-
-### Notify maintainers
-
-@kashw2 
-
-### Metadata
-
-
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/275941
+Reviewed-by: pokon548 <pokon548@users.noreply.github.com>

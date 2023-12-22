@@ -1,17 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel_6: Fix empty bzlmod lock file
-Date: Fri, 22 Dec 2023 16:05:59 +0000
-Message-ID: <273774.c1867851090@nixpkgs.nixlore.dev>
-In-Reply-To: <273774@nixpkgs.nixlore.dev>
-References: <273774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obconf: clean up, prepare for libxml-2.12.x
+Date: Fri, 22 Dec 2023 16:07:13 +0000
+Message-ID: <273983.c1867852214@nixpkgs.nixlore.dev>
+In-Reply-To: <273983@nixpkgs.nixlore.dev>
+References: <273983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273774#issuecomment-1867851090
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273983#issuecomment-1867852214
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's the execlog parser though, not bazel itself, so maybe we can just stop building it.
-
-:+1:  I added a commit which skips this step on darwin.
+No longer needed with #274550.

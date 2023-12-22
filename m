@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] ocamlPackages.janestreet: use 0.16.0 tag rather than 0.16 branch
-Date: Fri, 22 Dec 2023 10:35:19 +0000
-Message-ID: <276023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.janestreet: use 0.16.0 tag rather than 0.16 branch
+Date: Fri, 22 Dec 2023 10:35:20 +0000
+Message-ID: <276023.patch.a0a6fd1fd631@nixpkgs.nixlore.dev>
+In-Reply-To: <276023@nixpkgs.nixlore.dev>
+References: <276023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276023/commits/a0a6fd1fd631e30bb43ff5e193d4ee90a6e60e55
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #275483.
+Otherwise, we will run into hash mismatches due to the 0.16 branch
+updating to 0.16.1, etc.
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 05bed2a65ed67533ff3658c36ade585809b02a81)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/276023
-base-commit: 0b3d618173114c64ab666f557504d6982665d328
+ pkgs/development/ocaml-modules/janestreet/janePackage_0_16.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage_0_16.nix b/pkgs/development/ocaml-modules/janestreet/janePackage_0_16.nix
+index 061fed447466..c1b2ed2a9139 100644
+--- a/pkgs/development/ocaml-modules/janestreet/janePackage_0_16.nix
++++ b/pkgs/development/ocaml-modules/janestreet/janePackage_0_16.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, buildDunePackage, defaultVersion ? "0.16" }:
++{ lib, fetchFromGitHub, buildDunePackage, defaultVersion ? "0.16.0" }:
+ 
+ { pname
+ , version ? defaultVersion

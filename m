@@ -1,47 +1,76 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nvidia-texture-tools: refactor, migrate to by-name
-Date: Fri, 22 Dec 2023 23:36:20 +0000
-Message-ID: <276168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nvidia-texture-tools: refactor
+Date: Fri, 22 Dec 2023 23:36:21 +0000
+Message-ID: <276168.patch.c41ccd9ea58f@nixpkgs.nixlore.dev>
+In-Reply-To: <276168@nixpkgs.nixlore.dev>
+References: <276168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276168/commits/c41ccd9ea58fbd42f94b210fffdd6133da49070b
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../nvidia-texture-tools/default.nix          | 26 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276168
-base-commit: 22ea4c79f1b3858fb1bff1b39f2c59ebe7a20877
+diff --git a/pkgs/development/libraries/nvidia-texture-tools/default.nix b/pkgs/development/libraries/nvidia-texture-tools/default.nix
+index 3a907a6ba79d..0caa6277b5a9 100644
+--- a/pkgs/development/libraries/nvidia-texture-tools/default.nix
++++ b/pkgs/development/libraries/nvidia-texture-tools/default.nix
+@@ -1,20 +1,20 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, fetchpatch }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++}:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "nvidia-texture-tools";
+-  version = "unstable-2020-12-21";
++  version = "2.1.2-unstable-2020-12-21";
+ 
+   src = fetchFromGitHub {
+     owner = "castano";
+     repo = "nvidia-texture-tools";
+     rev = "aeddd65f81d36d8cb7b169b469ef25156666077e";
+-    sha256 = "sha256-BYNm8CxPQbfmnnzNmOQ2Dc8HSyO8mkqzYsBZ5T80398=";
++    hash = "sha256-BYNm8CxPQbfmnnzNmOQ2Dc8HSyO8mkqzYsBZ5T80398=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
+-
+-  outputs = [ "out" "dev" "lib" ];
+-
+   postPatch = ''
+     # Make a recently added pure virtual function just virtual,
+     # to keep compatibility.
+@@ -25,8 +25,14 @@ stdenv.mkDerivation rec {
+     sed -i '/libsquish/d;/CMP_Core/d' extern/CMakeLists.txt
+   '';
+ 
++  outputs = [ "out" "dev" "lib" ];
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
+   cmakeFlags = [
+-    "-DNVTT_SHARED=TRUE"
++    (lib.cmakeBool "NVTT_SHARED" true)
+   ];
+ 
+   postInstall = ''
+@@ -38,7 +44,7 @@ stdenv.mkDerivation rec {
+     description = "A set of cuda-enabled texture tools and compressors";
+     homepage = "https://github.com/castano/nvidia-texture-tools";
+     license = licenses.mit;
+-    platforms = platforms.unix;
+     maintainers = with maintainers; [ wegank ];
++    platforms = platforms.unix;
+   };
+ }

@@ -1,25 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "philipp-baumann" <philipp-baumann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cudaPackages: replace the FHS paths in pkg-config files
-Date: Fri, 22 Dec 2023 21:12:51 +0000
-Message-ID: <275921.rc1435348918@nixpkgs.nixlore.dev>
-In-Reply-To: <275921.rc1435324643@nixpkgs.nixlore.dev>
-References: <275921@nixpkgs.nixlore.dev> <275921.rc1435324643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soci: fix darwin build
+Date: Fri, 22 Dec 2023 21:18:41 +0000
+Message-ID: <275884.c1868075159@nixpkgs.nixlore.dev>
+In-Reply-To: <275884@nixpkgs.nixlore.dev>
+References: <275884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275921#discussion_r1435348918
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275884#issuecomment-1868075159
+X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
-> @@ -63,7 +77,9 @@ attrsets.filterAttrs (attr: _: (builtins.hasAttr attr prev)) {
->      oldAttrs: {
->        propagatedBuildInputs = [final.setupCudaHook];
->  
-> -      meta = (oldAttrs.meta or {}) // {
-> +      allowFHSReferences = true;
+Result of `nixpkgs-review` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It's only used to disable this: https://github.com/NixOS/nixpkgs/blob/684ca4d96e6447cf6eb0ceb23128bb975cfd7a00/pkgs/development/cuda-modules/generic-builders/manifest.nix#L226-L232
+  1 package built:
 
-I'm not sure about documenting things we might want to delete, but I guess I should elaborate that the reason we disable the check for nvcc is that the binaries themselves (nvcc and cicc) contain matches
+- soci

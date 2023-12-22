@@ -1,32 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elixir: 1.15.7 -> 1.16.0
-Date: Fri, 22 Dec 2023 19:13:49 +0000
-Message-ID: <276111.patch.ee834fc3be62@nixpkgs.nixlore.dev>
-In-Reply-To: <276111@nixpkgs.nixlore.dev>
-References: <276111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Various eval fixes with `allowAliases = false`
+Date: Fri, 22 Dec 2023 19:14:59 +0000
+Message-ID: <276112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276111/commits/ee834fc3be620c564dc6d393a0818bc4f0fa3d4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276112
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/elixir/1.15.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/interpreters/elixir/1.15.nix b/pkgs/development/interpreters/elixir/1.15.nix
-index fe11d552a837..7e25b28552f2 100644
---- a/pkgs/development/interpreters/elixir/1.15.nix
-+++ b/pkgs/development/interpreters/elixir/1.15.nix
-@@ -1,7 +1,7 @@
- { mkDerivation }:
- mkDerivation {
--  version = "1.15.7";
--  sha256 = "sha256-6GfZycylh+sHIuiQk/GQr1pRQRY1uBycSQdsVJ0J13k=";
-+  version = "1.16.0";
-+  sha256 = "sha256-nM3TpX18zdjDAFkljsAqwKx/1AQmwDMIQCeL75etTQc=";
-   # https://hexdocs.pm/elixir/1.15.0/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
-   minimumOTPVersion = "24";
-   escriptPath = "lib/elixir/scripts/generate_app.escript";
+This fixes evaluation of various attributes with `allowAliases = false`, sometimes by removing them if they shouldn't exist at all with `allowAliases = false`:
+
+- chia
+- chia-dev-tools
+- chia-plotter
+- dotnet-sdk_2
+- dotnet-sdk_3
+- dotnet-sdk_5
+- gofumpt
+- gruvbox-plus-icons
+- mod_wsgi
+- nextcloud25
+- nextcloud25Packages
+- nix-repl
+- teams
+- wtk
+
+## Things done
+
+- Tested evaluation of these attributes with `nix-instantiate --eval --arg config '{ allowAliases = false; }' -A <attr>`. They either don't exist or succeed
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276112
+base-commit: 66bda599f409f9834c6fd6abc602e452a5c16b61

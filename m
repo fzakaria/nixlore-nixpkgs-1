@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki: 1.40.1 -> 1.41.0
-Date: Fri, 22 Dec 2023 23:46:07 +0000
-Message-ID: <275972.r1795352110@nixpkgs.nixlore.dev>
-In-Reply-To: <275972@nixpkgs.nixlore.dev>
-References: <275972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal: fix build when doCheck = false
+Date: Fri, 22 Dec 2023 23:56:19 +0000
+Message-ID: <275867.r1795354505@nixpkgs.nixlore.dev>
+In-Reply-To: <275867@nixpkgs.nixlore.dev>
+References: <275867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275972#pullrequestreview-1795352110
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275867#pullrequestreview-1795354505
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Builds with the override now, approving.
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

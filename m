@@ -1,47 +1,92 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] supertux-editor: remove
-Date: Fri, 22 Dec 2023 08:09:55 +0000
-Message-ID: <276001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] supertux-editor: remove
+Date: Fri, 22 Dec 2023 08:09:56 +0000
+Message-ID: <276001.patch.4ad34dbd2248@nixpkgs.nixlore.dev>
+In-Reply-To: <276001@nixpkgs.nixlore.dev>
+References: <276001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276001/commits/4ad34dbd224832420292aa20a205c4d9d21cea3d
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/supertux-editor/default.nix       | 40 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 42 deletions(-)
+ delete mode 100644 pkgs/applications/editors/supertux-editor/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276001
-base-commit: 17bb289ca09b682106756d17770b07c5fd8ccff0
+diff --git a/pkgs/applications/editors/supertux-editor/default.nix b/pkgs/applications/editors/supertux-editor/default.nix
+deleted file mode 100644
+index 6888cebec2d0..000000000000
+--- a/pkgs/applications/editors/supertux-editor/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, mono, gtk-sharp-2_0, pkg-config, makeWrapper, gnome2, gtk2 }:
+-stdenv.mkDerivation {
+-  version = "unstable-2014-08-20";
+-  pname = "supertux-editor";
+-
+-  src = fetchFromGitHub {
+-    owner = "SuperTux";
+-    repo = "supertux-editor";
+-    rev = "0c666e8ccc7daf9e9720fe79abd63f8fa979c5e5";
+-    sha256 = "08y5haclgxvcii3hpdvn1ah8qd0f3n8xgxxs8zryj02b8n7cz3vx";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config makeWrapper ];
+-  buildInputs = [ mono gtk-sharp-2_0 gnome2.libglade gtk2 ];
+-
+-  installPhase = ''
+-    mkdir -p $out/bin $out/lib/supertux-editor
+-    cp *.{dll,dll.config,exe} $out/lib/supertux-editor
+-    makeWrapper "${mono}/bin/mono" $out/bin/supertux-editor \
+-      --add-flags "$out/lib/supertux-editor/supertux-editor.exe" \
+-      --prefix MONO_GAC_PREFIX : ${gtk-sharp-2_0} \
+-      --suffix LD_LIBRARY_PATH : $(echo $NIX_LDFLAGS | sed 's/ -L/:/g;s/ -rpath /:/g;s/-rpath //')
+-
+-    makeWrapper "${mono}/bin/mono" $out/bin/supertux-editor-debug \
+-      --add-flags "--debug $out/lib/supertux-editor/supertux-editor.exe" \
+-      --prefix MONO_GAC_PREFIX : ${gtk-sharp-2_0} \
+-      --suffix LD_LIBRARY_PATH : $(echo $NIX_LDFLAGS | sed 's/ -L/:/g;s/ -rpath /:/g;s/-rpath //')
+-  '';
+-
+-  # Always needed on Mono, otherwise nothing runs
+-  dontStrip = true;
+-
+-  meta = with lib; {
+-    description = "Level editor for SuperTux";
+-    homepage = "https://github.com/SuperTux/supertux-editor";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index fda5e08859f5..69ee72a90323 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -923,6 +923,7 @@ mapAliases ({
+   starboard-octant-plugin = throw "starboard-octant-plugin has been dropped due to needing octant which is archived"; # Added 2023-09-29
+   steam-run-native = steam-run; # added 2022-02-21
+   sumneko-lua-language-server = lua-language-server; # Added 2023-02-07
++  supertux-editor = throw "'supertux-editor' has been removed, as it was broken and unmaintained"; # Added 2023-12-22
+   swift-im = throw "swift-im has been removed as it is unmaintained and depends on deprecated Python 2 / Qt WebKit"; # Added 2023-01-06
+   swtpm-tpm2 = swtpm; # Added 2021-02-26
+   syncthing-cli = syncthing; # Added 2021-04-06
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 62278f6d5d76..dcbb95c93a72 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13578,8 +13578,6 @@ with pkgs;
+ 
+   supertag = callPackage ../tools/filesystems/supertag { };
+ 
+-  supertux-editor = callPackage ../applications/editors/supertux-editor { };
+-
+   svgbob = callPackage ../tools/graphics/svgbob { };
+ 
+   svgcleaner = callPackage ../tools/graphics/svgcleaner { };

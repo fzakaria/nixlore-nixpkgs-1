@@ -1,59 +1,62 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "FlafyDev" <flafyarazi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] flutter: Add update script and fix version
-Date: Fri, 22 Dec 2023 13:22:00 +0000
-Message-ID: <276050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] flutter: Add version json file
+Date: Fri, 22 Dec 2023 13:22:01 +0000
+Message-ID: <276050.patch.dc1bb8caba28@nixpkgs.nixlore.dev>
+In-Reply-To: <276050@nixpkgs.nixlore.dev>
+References: <276050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050/commits/dc1bb8caba2863b75aab0f48db2a16a9e2429a37
 X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Needed for flutter doctor and flutter --version
 
-This PR adds an update script that updates nixpkgs for a new version of flutter.
-This PR also:
-- fixes `flutter doctor` and `flutter --version` not reporting the correct version by adding a `flutter.version.json` file.
-- modifies the structure for the Flutter package in Nixpkgs for multiple Flutter versions.
-- updates flutter from 3.13.8 to 3.16.7
-
-Fixes #272977
-
-@NixOS/flutter
-@mkg20001
-@maximoffua
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sergii Maksymov <ua.maximoff@gmail.com>
 ---
+ pkgs/development/compilers/flutter/flutter.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276050
-base-commit: f17437c384a96be5ea09ac71887219ac88970407
+diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
+index 1e68a3b02a9e..c78589997b43 100644
+--- a/pkgs/development/compilers/flutter/flutter.nix
++++ b/pkgs/development/compilers/flutter/flutter.nix
+@@ -11,6 +11,7 @@
+ , darwin
+ , git
+ , which
++, jq
+ }:
+ 
+ let
+@@ -27,7 +28,7 @@ let
+       inherit src patches version;
+ 
+       buildInputs = [ git ];
+-      nativeBuildInputs = [ makeWrapper ]
++      nativeBuildInputs = [ makeWrapper jq ]
+         ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.DarwinTools ];
+ 
+       preConfigure = ''
+@@ -67,6 +68,19 @@ let
+         ln -s '${tools.pubcache}/package_config.json' packages/flutter_tools/.dart_tool/package_config.json
+ 
+         echo -n "${version}" > version
++        cat <<EOF > bin/cache/flutter.version.json
++        {
++          "devToolsVersion": "$(cat "${dart}/bin/resources/devtools/version.json" | jq -r .version)",
++          "flutterVersion": "${version}",
++          "frameworkVersion": "${version}",
++          "channel": "stable",
++          "repositoryUrl": "https://github.com/flutter/flutter.git",
++          "frameworkRevision": "nixpkgs000000000000000000000000000000000",
++          "frameworkCommitDate": "1970-01-01 00:00:00",
++          "engineRevision": "${engineVersion}",
++          "dartSdkVersion": "${dart.version}"
++        }
++        EOF
+       '';
+ 
+       installPhase = ''

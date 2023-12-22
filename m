@@ -1,56 +1,53 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] cudaPackages.cuda_nvcc: use gcc from pkgsHostTarget
-Date: Fri, 22 Dec 2023 02:48:07 +0000
-Message-ID: <275947.patch.c45e1b6459b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] stdenvAdapters.useLibsFrom: init
+Date: Fri, 22 Dec 2023 02:48:08 +0000
+Message-ID: <275947.patch.e6e279913c70@nixpkgs.nixlore.dev>
 In-Reply-To: <275947@nixpkgs.nixlore.dev>
 References: <275947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275947/commits/c45e1b6459b90142c78c38cdc44b7e865cf4dcec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275947/commits/e6e279913c70268c149dbee9f20ffc215fcb037c
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i.e. with the same offsets as nvcc itself
 ---
- .../cuda-modules/cuda/overrides.nix           | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ pkgs/stdenv/adapters.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
-index e40d58736e8b..d6068456e4dc 100644
---- a/pkgs/development/cuda-modules/cuda/overrides.nix
-+++ b/pkgs/development/cuda-modules/cuda/overrides.nix
-@@ -85,7 +85,20 @@ attrsets.filterAttrs (attr: _: (builtins.hasAttr attr prev)) {
-   );
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 463fd7e4847d..84d3258949eb 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -237,6 +237,30 @@ rec {
+       });
+     });
  
-   cuda_nvcc = prev.cuda_nvcc.overrideAttrs (
--    oldAttrs: {
-+    oldAttrs:
++  useLibsFrom = modelStdenv: targetStdenv:
 +    let
-+      # This replicates the logic in backend-stdenv.nix, except the stdenv uses
-+      # buildPackages and we use pkgsHostTarget.
-+      ccForLibs-wrapper = final.pkgs.stdenv.cc;
-+      gccMajorVersion = final.nvccCompatibilities.${cudaVersion}.gccMaxMajorVersion;
-+      cc = final.pkgs.wrapCCWith {
-+        cc = final.pkgs."gcc${gccMajorVersion}".cc;
++      ccForLibs = modelStdenv.cc.cc;
++      cc = pkgs.wrapCCWith {
++        /* NOTE: cc.cc is the unwrapped compiler. Should we respect the old
++         * wrapper instead? */
++        cc = targetStdenv.cc.cc;
++
++        /* NOTE(originally by rrbutani):
++         * Normally the `useCcForLibs`/`gccForLibs` mechanism is used to get a
++         * clang based `cc` to use `libstdc++` (from gcc).
++         *
++         * Here we (ab)use it to use a `libstdc++` from a different `gcc` than our
++         * `cc`.
++         *
++         * Note that this does not inhibit our `cc`'s lib dir from being added to
++         * cflags/ldflags (see `cc_solib` in `cc-wrapper`) but this is okay: our
++         * `gccForLibs`'s paths should take precedence. */
 +        useCcForLibs = true;
-+        gccForLibs = ccForLibs-wrapper.cc;
++        gccForLibs = ccForLibs;
 +      };
-+      cxxStdlibDir = ccForLibs-wrapper.cxxStdlib.solib;
 +    in
-+    {
- 
-       outputs = oldAttrs.outputs ++ lists.optionals (!(builtins.elem "lib" oldAttrs.outputs)) [ "lib" ];
- 
-@@ -119,8 +132,8 @@ attrsets.filterAttrs (attr: _: (builtins.hasAttr attr prev)) {
-           cat << EOF >> bin/nvcc.profile
- 
-           # Fix a compatible backend compiler
--          PATH += ${lib.getBin final.backendStdenv.cc}/bin:
--          LIBRARIES += "-L${lib.getLib final.backendStdenv.nixpkgsCompatibleLibstdcxx}/lib"
-+          PATH += ${lib.getBin cc}/bin:
-+          LIBRARIES += "-L${cxxStdlibDir}/lib"
- 
-           # Expose the split-out nvvm
-           LIBRARIES =+ -L''${!outputBin}/nvvm/lib
++    overrideCC targetStdenv cc;
++
+   useMoldLinker = stdenv: let
+     bintools = stdenv.cc.bintools.override {
+       extraBuildCommands = ''

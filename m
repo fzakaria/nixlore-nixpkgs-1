@@ -1,86 +1,49 @@
-From: "Winston R. Milling" <Winston@Milli.ng>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3s_1_29: init at 1.29.0
-Date: Fri, 22 Dec 2023 14:57:59 +0000
-Message-ID: <276067.patch.d31efc291a7d@nixpkgs.nixlore.dev>
-In-Reply-To: <276067@nixpkgs.nixlore.dev>
-References: <276067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Libmpdclient updates
+Date: Fri, 22 Dec 2023 15:02:33 +0000
+Message-ID: <276068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276067/commits/d31efc291a7d97c46dedc7aa3b6a348bcff67859
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276068
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/k3s/1_29/chart-versions.nix | 10 ++++++++++
- .../networking/cluster/k3s/1_29/versions.nix       | 14 ++++++++++++++
- .../networking/cluster/k3s/default.nix             |  5 +++++
- pkgs/top-level/all-packages.nix                    |  2 ++
- 4 files changed, 31 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/k3s/1_29/chart-versions.nix
- create mode 100644 pkgs/applications/networking/cluster/k3s/1_29/versions.nix
+## Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/k3s/1_29/chart-versions.nix b/pkgs/applications/networking/cluster/k3s/1_29/chart-versions.nix
-new file mode 100644
-index 000000000000..1acca4d0e101
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/k3s/1_29/chart-versions.nix
-@@ -0,0 +1,10 @@
-+{
-+    traefik-crd  = {
-+        url = "https://k3s.io/k3s-charts/assets/traefik-crd/traefik-crd-25.0.2+up25.0.0.tgz";
-+        sha256 = "0jygzsn5pxzf7423x5iqfffgx5xvm7c7hfck46y7vpv1fdkiipcq";
-+    };
-+    traefik = {
-+        url = "https://k3s.io/k3s-charts/assets/traefik/traefik-25.0.2+up25.0.0.tgz";
-+        sha256 = "1g9n19lnqdkmbbr3rnbwc854awha0kqqfwyxanyx1lg5ww8ldp89";
-+    };
-+}
-diff --git a/pkgs/applications/networking/cluster/k3s/1_29/versions.nix b/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
-new file mode 100644
-index 000000000000..00bc1476306d
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
-@@ -0,0 +1,14 @@
-+{
-+  k3sVersion = "1.29.0+k3s1";
-+  k3sCommit = "3190a5faa28d7a0d428c756d67adcab7eb11e6a5";
-+  k3sRepoSha256 = "1g75a7kz9nnv0vagzhggkw0zqigykimdwsmibgssa8vyjpg7idda";
-+  k3sVendorHash = "sha256-iHmPVjYR/ZLH9UZ5yNEApyuGQsEwtxVbQw7Pu7WrpaQ=";
-+  chartVersions = import ./chart-versions.nix;
-+  k3sRootVersion = "0.12.2";
-+  k3sRootSha256 = "1gjynvr350qni5mskgm7pcc7alss4gms4jmkiv453vs8mmma9c9k";
-+  k3sCNIVersion = "1.3.0-k3s1";
-+  k3sCNISha256 = "0zma9g4wvdnhs9igs03xlx15bk2nq56j73zns9xgqmfiixd9c9av";
-+  containerdVersion = "1.7.11-k3s2";
-+  containerdSha256 = "0279sil02wz7310xhrgmdbc0r2qibj9lafy0i9k24jdrh74icmib";
-+  criCtlVersion = "1.29.0-k3s1";
-+}
-diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
-index 9611f3770e09..934f5a3691cd 100644
---- a/pkgs/applications/networking/cluster/k3s/default.nix
-+++ b/pkgs/applications/networking/cluster/k3s/default.nix
-@@ -25,4 +25,9 @@ in
-   k3s_1_28 = common ((import ./1_28/versions.nix) // {
-     updateScript = [ ./update-script.sh "28" ];
-   }) extraArgs;
-+
-+  # 1_29 can be built with the same builder as 1_26
-+  k3s_1_29 = common ((import ./1_29/versions.nix) // {
-+    updateScript = [ ./update-script.sh "29" ];
-+  }) extraArgs;
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ffe6bf488f88..9a4587d05707 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33013,6 +33013,8 @@ with pkgs;
-   inherit (callPackage ../applications/networking/cluster/k3s {
-     buildGoModule = buildGo120Module;
-   }) k3s_1_26 k3s_1_27 k3s_1_28;
-+  inherit (callPackage ../applications/networking/cluster/k3s { }) k3s_1_29;
-+
-   k3s = k3s_1_27;
- 
-   k3sup = callPackage ../applications/networking/cluster/k3sup { };
+Picking https://github.com/NixOS/nixpkgs/pull/275968 and expanding it
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276068
+base-commit: ec29a551e84f4b60911e7924df73d323cdd74ce7

@@ -1,23 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soci: fix darwin build
-Date: Fri, 22 Dec 2023 20:02:01 +0000
-Message-ID: <275884.rc1435320107@nixpkgs.nixlore.dev>
-In-Reply-To: <275884.rc1434998053@nixpkgs.nixlore.dev>
-References: <275884@nixpkgs.nixlore.dev> <275884.rc1434998053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cudaPackages: replace the FHS paths in pkg-config files
+Date: Fri, 22 Dec 2023 20:02:49 +0000
+Message-ID: <275921.rc1435320831@nixpkgs.nixlore.dev>
+In-Reply-To: <275921.patch.5d6136a53eea@nixpkgs.nixlore.dev>
+References: <275921@nixpkgs.nixlore.dev> <275921.patch.5d6136a53eea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275884#discussion_r1435320107
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275921#discussion_r1435320831
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/soci/default.nix b/pkgs/development/libraries/soci/default.nix
-> @@ -33,7 +33,9 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [
->      cmake
->    ] ++ lib.optionals stdenv.isDarwin (
-> -    darwin.apple_sdk_11_0.frameworks.Kerberos
-> +    builtins.attrValues {
+> diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
+> @@ -63,7 +77,9 @@ attrsets.filterAttrs (attr: _: (builtins.hasAttr attr prev)) {
+>      oldAttrs: {
+>        propagatedBuildInputs = [final.setupCudaHook];
+>  
+> -      meta = (oldAttrs.meta or {}) // {
+> +      allowFHSReferences = true;
+> +
+> +      meta = (oldAttrs.meta or { }) // {
 
-I think it's more common in nixpkgs to put `inherit (darwin.apple_sdk_11_0.frameworks) Kerberos;` before `stdenv.mkDerivation` and to call `Kerberos` here. Also, this should go to `buildInputs`, as they're frameworks native to host platform instead of build platform.
+this diff appears irrelevant

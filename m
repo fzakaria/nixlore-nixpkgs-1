@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediawiki: 1.40.1 -> 1.41.0
-Date: Fri, 22 Dec 2023 05:05:52 +0000
-Message-ID: <275972.patch.a096d7904b6e@nixpkgs.nixlore.dev>
-In-Reply-To: <275972@nixpkgs.nixlore.dev>
-References: <275972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxcfs: 4.0.12 -> 5.0.4
+Date: Fri, 22 Dec 2023 05:09:15 +0000
+Message-ID: <275895.r1793978111@nixpkgs.nixlore.dev>
+In-Reply-To: <275895@nixpkgs.nixlore.dev>
+References: <275895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275972/commits/a096d7904b6e584e7db0ab7b5f5712ca4fdbf301
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275895#pullrequestreview-1793978111
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/mediawiki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/web-apps/mediawiki/default.nix b/pkgs/servers/web-apps/mediawiki/default.nix
-index 8ba18acf9cac..23f0e6c2153c 100644
---- a/pkgs/servers/web-apps/mediawiki/default.nix
-+++ b/pkgs/servers/web-apps/mediawiki/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "mediawiki";
--  version = "1.40.1";
-+  version = "1.41.0";
- 
-   src = fetchurl {
-     url = "https://releases.wikimedia.org/mediawiki/${lib.versions.majorMinor version}/mediawiki-${version}.tar.gz";
--    hash = "sha256-4F1BneQMatAxRaygfgjPmV0coWZ9l3k7tzlw4sEbCgQ=";
-+    hash = "sha256-84Qrcqp6JYiPHsYyMj3YkEF3OaEg2VHEhfhQ4MzLQhs=";
-   };
- 
-   postPatch = ''
+Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>

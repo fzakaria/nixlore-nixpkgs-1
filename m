@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcl: minor cleanup & fix darwin build
-Date: Fri, 22 Dec 2023 02:41:16 +0000
-Message-ID: <275314.merged.1703212876@nixpkgs.nixlore.dev>
-In-Reply-To: <275314@nixpkgs.nixlore.dev>
-References: <275314@nixpkgs.nixlore.dev>
+Subject: Re: Steam crashes when opened
+Date: Fri, 22 Dec 2023 04:13:00 +0000
+Message-ID: <275384.c1867217732@nixpkgs.nixlore.dev>
+In-Reply-To: <275384@nixpkgs.nixlore.dev>
+References: <275384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275314
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275384#issuecomment-1867217732
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca93cf6cb3cabb81b448c999c5ba6cd0c356cd4c.
+I apologize for the confusion that I could've caused, @jjpe. I should've mentioned that I have both `ALLOW_UNFREE=1` and `experimental-features` enabled in my flakes setup. Your command should work for everyone without the prerequisites that I'd mentioned.

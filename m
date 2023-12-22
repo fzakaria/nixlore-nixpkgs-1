@@ -1,23 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kismet: fix cross compilation
-Date: Fri, 22 Dec 2023 20:09:03 +0000
-Message-ID: <276038.rc1435325813@nixpkgs.nixlore.dev>
-In-Reply-To: <276038.rc1435168983@nixpkgs.nixlore.dev>
-References: <276038@nixpkgs.nixlore.dev> <276038.rc1435168983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnsmasq: Add documentation
+Date: Fri, 22 Dec 2023 20:38:36 +0000
+Message-ID: <275902.rc1435337351@nixpkgs.nixlore.dev>
+In-Reply-To: <275902.patch.da61f0320fc5@nixpkgs.nixlore.dev>
+References: <275902@nixpkgs.nixlore.dev> <275902.patch.da61f0320fc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276038#discussion_r1435325813
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275902#discussion_r1435337351
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sniffers/kismet/default.nix b/pkgs/applications/networking/sniffers/kismet/default.nix
-> @@ -39,6 +39,10 @@ stdenv.mkDerivation rec {
->        --replace "-m 4550" ""
->    '';
->  
-> +  preConfigure = ''
-> +    export PATH=${pkg-config}/bin/:$PATH
+> diff --git a/nixos/modules/services/networking/dnsmasq.md b/nixos/modules/services/networking/dnsmasq.md
+> @@ -0,0 +1,58 @@
+> +# Dnsmasq {#module-services-networking-dnsmasq}
+> +
+> +*Upstream documentation*: <https://dnsmasq.org/>
 
-A proper fix is to replace all hardcoded references to `pkg-config` with `$PKG_CONFIG`, which points to the pkg-config binary (something like `aarch64-unknown-linux-gnu-pkg-config`) of the correct host/target platforms.
+A better idea is to move this to the end:
+
+```suggestion
+```

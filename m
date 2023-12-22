@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.s3fs: 2023.12.1 -> 2023.12.2
-Date: Fri, 22 Dec 2023 15:12:05 +0000
-Message-ID: <276037.merged.1703257925@nixpkgs.nixlore.dev>
-In-Reply-To: <276037@nixpkgs.nixlore.dev>
-References: <276037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tmux-sessionizer: 0.2.3 -> 0.3.0
+Date: Fri, 22 Dec 2023 15:12:21 +0000
+Message-ID: <276032.rc1435148955@nixpkgs.nixlore.dev>
+In-Reply-To: <276032.patch.fea79f43d336@nixpkgs.nixlore.dev>
+References: <276032@nixpkgs.nixlore.dev> <276032.patch.fea79f43d336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276037
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276032#discussion_r1435148955
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f093f926c34156daf5d8c19017fc4f77a5f33e4.
+> diff --git a/pkgs/tools/misc/tmux-sessionizer/default.nix b/pkgs/tools/misc/tmux-sessionizer/default.nix
+> @@ -5,20 +5,32 @@
+> [...]
+>  , pkg-config
+>  , Security
+> -}:
+> +, testers
+> +, tmux-sessionizer
+> +}: let
+>  
+> -rustPlatform.buildRustPackage rec {
+
+When migrating from rec, a function with finalAttrs seems to be preferred over let-in, see the hello package for example: https://github.com/gepbird/nixpkgs/blob/master/pkgs/by-name/he/hello/package.nix

@@ -1,66 +1,31 @@
-From: "ipoupaille" <ipoupaille@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cnijfilter_2_80 : filter crash
-Date: Fri, 22 Dec 2023 20:09:11 +0000
-Message-ID: <276125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] j: 904-beta-c -> 9.5.1
+Date: Fri, 22 Dec 2023 20:10:27 +0000
+Message-ID: <276087.rc1435326323@nixpkgs.nixlore.dev>
+In-Reply-To: <276087.patch.1acd69a00837@nixpkgs.nixlore.dev>
+References: <276087@nixpkgs.nixlore.dev> <276087.patch.1acd69a00837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276125
-X-GitHub-Login: ipoupaille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276087#discussion_r1435326323
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Have a canon pixma mp210
-2. Have nixos-23.11 installed (with gnome)
-3. Install cnijfilter_2_80
-4. Try to print
+> diff --git a/pkgs/development/interpreters/j/default.nix b/pkgs/development/interpreters/j/default.nix
+> @@ -41,62 +37,38 @@ stdenv.mkDerivation rec {
+> [...]
+> -
+> -    patchShebangs .
+> -
+> -    j64x="${j64x}" jplatform="${jplatform}" ./build_all.sh
+> -
+> -    cp -v $SRCDIR/bin/${jplatform}/${j64x}/* "$JLIB/bin"
+> -
+> +    NIX_LDFLAGS="$NIX_LDFLAGS -lgmp" jplatform=${jplatform} j64x=${j64x} \
 
-The print filter crash
+Move `NIX_LDFLAGS` outside:
 
-### Notify maintainers
-@jerith666
-
-```console
-[user@system:~]$ journalctl -r
-systemd-coredump[4715]: [🡕] Process 4708 (pstocanonij) of user 36 dumped core.
-                                                 
-                                                 Module libcap.so.2 without build-id.
-                                                 Module libffi.so.8 without build-id.
-                                                 Module libsystemd.so.0 without build-id.
-                                                 Module libgmp.so.10 without build-id.
-                                                 Module libhogweed.so.6 without build-id.
-                                                 Module libnettle.so.8 without build-id.
-                                                 Module libtasn1.so.6 without build-id.
-                                                 Module libunistring.so.5 without build-id.
-                                                 Module libidn2.so.0 without build-id.
-                                                 Module libp11-kit.so.0 without build-id.
-                                                 Module libdbus-1.so.3 without build-id.
-                                                 Module libssp.so.0 without build-id.
-                                                 Module libz.so.1 without build-id.
-                                                 Module libgnutls.so.30 without build-id.
-                                                 Module libavahi-client.so.3 without build-id.
-                                                 Module libavahi-common.so.3 without build-id.
-                                                 Module libcups.so.2 without build-id.
-                                                 Module libpopt.so.0 without build-id.
-                                                 Module pstocanonij without build-id.
-                                                 Stack trace of thread 4708:
-                                                 #0  0x00000000f7ef65b9 __kernel_vsyscall (linux-gate.so.1 + 0x5b9)
-                                                 #1  0x00000000f7c8ce17 __pthread_kill_implementation (libc.so.6 + 0x8ce17)
-                                                 #2  0x00000000f7c3a5c5 raise (libc.so.6 + 0x3a5c5)
-                                                 #3  0x00000000f7c222d2 abort (libc.so.6 + 0x222d2)
-                                                 #4  0x00000000f7c23355 __libc_message.cold (libc.so.6 + 0x23355)
-                                                 #5  0x00000000f7d376f1 __fortify_fail (libc.so.6 + 0x1376f1)
-                                                 #6  0x00000000f7d370dd __chk_fail (libc.so.6 + 0x1370dd)
-                                                 #7  0x000000000804a3ef make_filter_param_list (pstocanonij + 0x23ef)
-                                                 #8  0x000000000804a5ec make_filter_param_line (pstocanonij + 0x25ec)
-                                                 #9  0x000000000804b1cf make_cmd_param.constprop.0 (pstocanonij + 0x31cf)
-                                                 #10 0x0000000008049443 main (pstocanonij + 0x1443)
-                                                 #11 0x00000000f7c23be9 __libc_start_call_main (libc.so.6 + 0x23be9)
-                                                 #12 0x00000000f7c23cac __libc_start_main@@GLIBC_2.34 (libc.so.6 + 0x23cac)
-                                                 #13 0x000000000804982c _start (pstocanonij + 0x182c)
-                                                 ELF object binary architecture: Intel 80386
+```nix
+env.NIX_LDFLAGS = "-lgmp";
 ```
-I do not know how I can debug this.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/276125

@@ -1,15 +1,17 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] wamr: 1.2.3 -> 1.3.0
-Date: Fri, 22 Dec 2023 15:26:56 +0000
-Message-ID: <274072.closed.1703258816@nixpkgs.nixlore.dev>
-In-Reply-To: <274072@nixpkgs.nixlore.dev>
-References: <274072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpac: mark with knownVulnerabilities
+Date: Fri, 22 Dec 2023 20:12:02 +0000
+Message-ID: <274059.r1795035253@nixpkgs.nixlore.dev>
+In-Reply-To: <274059@nixpkgs.nixlore.dev>
+References: <274059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274072
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274059#pullrequestreview-1795035253
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

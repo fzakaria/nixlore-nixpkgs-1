@@ -1,55 +1,27 @@
-From: "Rodney Lorrimar" <dev@rodney.id.au>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.warp: enable tests and fix eval error
-Date: Fri, 22 Dec 2023 08:40:07 +0000
-Message-ID: <276009.patch.a6e59fff33eb@nixpkgs.nixlore.dev>
-In-Reply-To: <276009@nixpkgs.nixlore.dev>
-References: <276009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] backblaze-b2: add missing dependency setuptools
+Date: Fri, 22 Dec 2023 08:44:53 +0000
+Message-ID: <275980.rc1434849456@nixpkgs.nixlore.dev>
+In-Reply-To: <275980.patch.5ab79e192eee@nixpkgs.nixlore.dev>
+References: <275980@nixpkgs.nixlore.dev> <275980.patch.5ab79e192eee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276009/commits/a6e59fff33ebb2556633db4ef17150f848dfdbbd
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275980#discussion_r1434849456
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 3 ---
- pkgs/development/haskell-modules/configuration-nix.nix       | 4 +++-
- 2 files changed, 3 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/tools/backblaze-b2/default.nix b/pkgs/development/tools/backblaze-b2/default.nix
+> @@ -75,6 +76,15 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> 
+> +  passthru.tests.version = (testers.testVersion {
+> +    package = backblaze-b2;
+> +    command = "backblaze-b2 version --short";
+> +  }).overrideAttrs (old: {
+> +    # workaround the error: Permission denied: '/homeless-shelter'
+> +    # backblaze-b2 fails to create a 'b2' directory under the XDG config path
+> +    HOME = "/tmp";
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index 79f19bd2411d..0f77e21634e3 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -265,9 +265,6 @@ self: super: {
-     })];
-   }) super.ConfigFile;
- 
--  # The curl executable is required for withApplication tests.
--  warp_3_3_29 = addTestToolDepend pkgs.curl super.warp_3_3_29;
--
-   # The NCG backend for aarch64 generates invalid jumps in some situations,
-   # the workaround on 9.6 is to revert to the LLVM backend (which is used
-   # for these sorts of situations even on 9.2 and 9.4).
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index b3fd585843a1..03f065d632e9 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -394,7 +394,6 @@ self: super: builtins.intersectAttrs super {
-   socket = dontCheck super.socket;
-   stackage = dontCheck super.stackage;                  # http://hydra.cryp.to/build/501867/nixlog/1/raw
-   textocat-api = dontCheck super.textocat-api;          # http://hydra.cryp.to/build/887011/log/raw
--  warp = dontCheck super.warp;                          # http://hydra.cryp.to/build/501073/nixlog/5/raw
-   wreq = dontCheck super.wreq;                          # http://hydra.cryp.to/build/501895/nixlog/1/raw
-   wreq-sb = dontCheck super.wreq-sb;                    # http://hydra.cryp.to/build/783948/log/raw
-   wuss = dontCheck super.wuss;                          # http://hydra.cryp.to/build/875964/nixlog/2/raw
-@@ -414,6 +413,9 @@ self: super: builtins.intersectAttrs super {
-   mustache = dontCheck super.mustache;
-   arch-web = dontCheck super.arch-web;
- 
-+  # The curl executable is required for withApplication tests.
-+  warp = addTestToolDepend pkgs.curl super.warp;
-+
-   # Test suite requires running a database server. Testing is done upstream.
-   hasql = dontCheck super.hasql;
-   hasql-dynamic-statements = dontCheck super.hasql-dynamic-statements;
+this works fine,also can be `$(mktemp -d)`

@@ -1,41 +1,39 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] gst_all_1.gst-plugins-base: 1.22.7 -> 1.22.8
-Date: Fri, 22 Dec 2023 20:42:04 +0000
-Message-ID: <276133.patch.e84244b17aa7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] gst_all_1.gst-plugins-good: 1.22.7 -> 1.22.8
+Date: Fri, 22 Dec 2023 20:42:05 +0000
+Message-ID: <276133.patch.c893656ed92c@nixpkgs.nixlore.dev>
 In-Reply-To: <276133@nixpkgs.nixlore.dev>
 References: <276133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276133/commits/e84244b17aa740f304580a2cccfc5f7fd1b37bfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276133/commits/c893656ed92cba274c83ebff9605951fd7d6069d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c82bdc72727718f3bcbb744d977720bdc2a579c2)
+(cherry picked from commit 563bfbdd452b16e7fd976d225c081a9382c05e70)
 ---
- pkgs/development/libraries/gstreamer/base/default.nix | 4 ++--
+ pkgs/development/libraries/gstreamer/good/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
-index 39bb410c7480..b7f231164651 100644
---- a/pkgs/development/libraries/gstreamer/base/default.nix
-+++ b/pkgs/development/libraries/gstreamer/base/default.nix
-@@ -45,7 +45,7 @@
+diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+index f54cf526ef8a..4308c08d9b81 100644
+--- a/pkgs/development/libraries/gstreamer/good/default.nix
++++ b/pkgs/development/libraries/gstreamer/good/default.nix
+@@ -53,13 +53,13 @@ assert raspiCameraSupport -> (stdenv.isLinux && stdenv.isAarch64);
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gst-plugins-base";
+ stdenv.mkDerivation rec {
+   pname = "gst-plugins-good";
 -  version = "1.22.7";
 +  version = "1.22.8";
  
    outputs = [ "out" "dev" ];
  
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version;
-   in fetchurl {
+   src = fetchurl {
      url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-YlGeDY+Wnr9iqaeZby0j792jMCF6Y19KMsC/HHFXdGg=";
-+    hash = "sha256-62eS5cc8be+5FZw26m5LeKL4r2USZ4tL07AsjS1JKs8=";
+-    hash = "sha256-ttsOGOOYtSZlt83OMBw0qHUEg9X0+6we3p+AsDdDzRU=";
++    hash = "sha256-4wW58H9SdDykgdoKTgx2w179YK2vGwaU6zuwIeITfjk=";
    };
  
    strictDeps = true;

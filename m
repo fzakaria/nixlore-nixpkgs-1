@@ -1,40 +1,57 @@
-From: "FlafyDev" <flafyarazi@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] localsend: Lock to flutter 3.13
-Date: Fri, 22 Dec 2023 13:22:09 +0000
-Message-ID: <276050.patch.f68d55bc9595@nixpkgs.nixlore.dev>
-In-Reply-To: <276050@nixpkgs.nixlore.dev>
-References: <276050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {ungoogled-,}chromium,chromedriver: 120.0.6099.71/109 -> 120.0.6099.109/129
+Date: Fri, 22 Dec 2023 13:22:23 +0000
+Message-ID: <275940.r1794477092@nixpkgs.nixlore.dev>
+In-Reply-To: <275940@nixpkgs.nixlore.dev>
+References: <275940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050/commits/f68d55bc959527fd7d8ae3e0130e2e9169e62086
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275940#pullrequestreview-1794477092
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/localsend/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/localsend/default.nix b/pkgs/applications/networking/localsend/default.nix
-index c5a6d5f3f913..c5a3a4c9cda5 100644
---- a/pkgs/applications/networking/localsend/default.nix
-+++ b/pkgs/applications/networking/localsend/default.nix
-@@ -2,7 +2,7 @@
- , stdenv
- , fetchurl
- , fetchFromGitHub
--, flutter
-+, flutter313
- , makeDesktopItem
- , pkg-config
- , libayatana-appindicator
-@@ -13,7 +13,7 @@ let
-   pname = "localsend";
-   version = "1.12.0";
- 
--  linux = flutter.buildFlutterApplication {
-+  linux = flutter313.buildFlutterApplication {
-     inherit pname version;
- 
-     src = fetchFromGitHub {
+Result of `nixpkgs-review pr 275940` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- sharedown
+- sitespeed-io
+
+  21 packages built:
+
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- google-chrome
+- mermaid-cli
+- mermaid-filter
+- netflix
+- percollate
+- playwright-test
+- puppeteer-cli
+- python310Packages.pytest-playwright
+- python310Packages.pytest-playwright.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- selendroid
+- selenium-server-standalone
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vhs
+- wayback
+
+---
+```bash
+# git describe --abbrev=40
+24.05-pre-10702-gbfbfb344598544058481e254b9f0f174d05b5e6a
+# nix-build nixos/tests/chromium.nix -A ungoogled -A stable
+/nix/store/7w4pqsm2gcc2cjd9yhgvrmsk2dmx9qbr-vm-test-run-chromium-ungoogled
+/nix/store/705ff6xdynjzzn8mwr8pizji4b22c58w-vm-test-run-chromium-stable
+```
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>

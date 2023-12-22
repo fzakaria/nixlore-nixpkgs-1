@@ -1,53 +1,65 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paralus-cli: init at 0.1.4
-Date: Fri, 22 Dec 2023 00:02:33 +0000
-Message-ID: <275920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paralus-cli: init at 0.1.4
+Date: Fri, 22 Dec 2023 00:02:34 +0000
+Message-ID: <275920.patch.a67650269a03@nixpkgs.nixlore.dev>
+In-Reply-To: <275920@nixpkgs.nixlore.dev>
+References: <275920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275920/commits/a67650269a036a3a6ae17be1c5e5fb85e736db57
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://www.paralus.io/
-https://github.com/paralus/cli
-https://github.com/paralus/cli/releases/tag/v0.1.4
-
-Command Line Interface tool for Paralus
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/paralus-cli/package.nix | 40 +++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/pa/paralus-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/275920
-base-commit: 02b3c06b1ce6b2fb2af10d99e5c2e99a7cc6bf94
+diff --git a/pkgs/by-name/pa/paralus-cli/package.nix b/pkgs/by-name/pa/paralus-cli/package.nix
+new file mode 100644
+index 000000000000..1b0c5cf14a3a
+--- /dev/null
++++ b/pkgs/by-name/pa/paralus-cli/package.nix
+@@ -0,0 +1,40 @@
++{ lib
++, fetchFromGitHub
++, buildGoModule
++, paralus-cli
++, testers
++}:
++
++buildGoModule rec {
++  pname = "paralus-cli";
++  version = "0.1.4";
++
++  src = fetchFromGitHub {
++    repo = "cli";
++    owner = "paralus";
++    rev = "v${version}";
++    hash = "sha256-2lTT53VTvwcxYSn9koLKMIc7pmAdrOmeuBvAHjMkqu0=";
++  };
++
++  vendorHash = "sha256-M4ur9V2HP/bxG4LzM4xoGdzd4l54pc8pjWiT5GQ3X04=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${version}"
++    "-X main.buildNum=${version}"
++  ];
++
++  meta = with lib; {
++    description = "Command Line Interface tool for Paralus";
++    longDescription = ''
++      Paralus is a free, open source tool that enables controlled, audited access to Kubernetes infrastructure.
++      It comes with just-in-time service account creation and user-level credential management that integrates
++      with your RBAC and SSO. Ships as a GUI, API, and CLI.
++    '';
++    homepage = "https://www.paralus.io/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ kashw2 ];
++    mainProgram = "paralus";
++  };
++}

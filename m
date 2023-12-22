@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obconf: clean up, prepare for libxml-2.12.x
-Date: Fri, 22 Dec 2023 16:07:13 +0000
-Message-ID: <273983.closed.1703261233@nixpkgs.nixlore.dev>
-In-Reply-To: <273983@nixpkgs.nixlore.dev>
-References: <273983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckstation: unstable-2023-09-30 -> unstable-2023-12-04
+Date: Fri, 22 Dec 2023 20:44:56 +0000
+Message-ID: <273855.r1795106759@nixpkgs.nixlore.dev>
+In-Reply-To: <273855@nixpkgs.nixlore.dev>
+References: <273855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273983
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273855#pullrequestreview-1795106759
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

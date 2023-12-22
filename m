@@ -1,30 +1,30 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] gst_all_1.gst-plugins-good: 1.22.7 -> 1.22.8
-Date: Fri, 22 Dec 2023 20:42:05 +0000
-Message-ID: <276133.patch.c893656ed92c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] gst_all_1.gst-plugins-bad: 1.22.7 -> 1.22.8
+Date: Fri, 22 Dec 2023 20:42:06 +0000
+Message-ID: <276133.patch.017377f15c1f@nixpkgs.nixlore.dev>
 In-Reply-To: <276133@nixpkgs.nixlore.dev>
 References: <276133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276133/commits/c893656ed92cba274c83ebff9605951fd7d6069d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276133/commits/017377f15c1f518bb5c116fb699071806d57536d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 563bfbdd452b16e7fd976d225c081a9382c05e70)
+(cherry picked from commit 7c6ca28ba7c8063a0d5c02d50dc1d6da3ef6d1ab)
 ---
- pkgs/development/libraries/gstreamer/good/default.nix | 4 ++--
+ pkgs/development/libraries/gstreamer/bad/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-index f54cf526ef8a..4308c08d9b81 100644
---- a/pkgs/development/libraries/gstreamer/good/default.nix
-+++ b/pkgs/development/libraries/gstreamer/good/default.nix
-@@ -53,13 +53,13 @@ assert raspiCameraSupport -> (stdenv.isLinux && stdenv.isAarch64);
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index ac8acc51d0cc..73a4572107e4 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -107,13 +107,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gst-plugins-good";
+   pname = "gst-plugins-bad";
 -  version = "1.22.7";
 +  version = "1.22.8";
  
@@ -32,8 +32,8 @@ index f54cf526ef8a..4308c08d9b81 100644
  
    src = fetchurl {
      url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-ttsOGOOYtSZlt83OMBw0qHUEg9X0+6we3p+AsDdDzRU=";
-+    hash = "sha256-4wW58H9SdDykgdoKTgx2w179YK2vGwaU6zuwIeITfjk=";
+-    hash = "sha256-xxb43/qPrD+2RpQa8cbscv/wWgRRMTEb8tBJ/ch7zi4=";
++    hash = "sha256-RYeD+CNgaJkePilu3Wccjt24vm+skzwcLhUDRihk6g8=";
    };
  
-   strictDeps = true;
+   patches = [

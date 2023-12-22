@@ -1,47 +1,42 @@
-From: "networkException" <git@nwex.de>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ungoogled-chromium: 120.0.6099.109-1 -> 120.0.6099.129-1
-Date: Fri, 22 Dec 2023 01:54:06 +0000
-Message-ID: <275940.patch.8d36d9384e15@nixpkgs.nixlore.dev>
-In-Reply-To: <275940@nixpkgs.nixlore.dev>
-References: <275940@nixpkgs.nixlore.dev>
+Subject: Build failure: cryptowatch-desktop
+Date: Fri, 22 Dec 2023 01:56:14 +0000
+Message-ID: <275941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275940/commits/8d36d9384e1572902d4da64f01ad5fa5164a6dfb
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275941
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2023/12/stable-channel-update-for-desktop_20.html
+### Steps To Reproduce
 
-This update includes 1 security fix. Google is aware that an exploit
-for CVE-2023-7024 exists in the wild.
+Steps to reproduce the behavior:
+1. build cryptowatch-desktop
 
-CVEs:
-CVE-2023-7024
+### Build log
+
+
+
+### Additional context
+
+download url redirects to a blog
+
+### Notify maintainers
+
+@kashw2 
+
+### Metadata
+
+
+
 ---
- .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 4a807c93235a..eadcefe71bdc 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -28,12 +28,12 @@
-         version = "2023-10-23";
-       };
-       ungoogled-patches = {
--        hash = "sha256-wiW1w+HVPpEjROuE3yhYuGiZSwI8z5+k1CFnVZ0HtME=";
--        rev = "120.0.6099.109-1";
-+        hash = "sha256-kVhAa/+RnYEGy7McysqHsb3ysPIILnxGXe6BTLbioQk=";
-+        rev = "120.0.6099.129-1";
-       };
-     };
--    hash = "sha256-Zbo8xvOfvJVkjdqBaApK6hekmuRKHuYWRBTZTpqcOSM=";
--    hash_deb_amd64 = "sha256-ScFJQB9fY1cWHtFO8GpQ8yuCLaO1AvyAV5lbnqSrPCs=";
--    version = "120.0.6099.109";
-+    hash = "sha256-+T2TOLwIwFxVDae7MFDZrjREGF+3Zx2xt/Dlu7uZggc=";
-+    hash_deb_amd64 = "sha256-0FB1gTbsjqFRy0ocE0w5ACtD9kSJ5AMnxg+qBxqCulc=";
-+    version = "120.0.6099.129";
-   };
- }
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/275941

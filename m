@@ -1,23 +1,19 @@
-From: "selfuryon" <selfuryon@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nim: update nim1 v1.6.14 -> v1.6.18 and nim2 v2.0.0 -> v2.0.2
-Date: Fri, 22 Dec 2023 23:42:05 +0000
-Message-ID: <276161.rc1435394554@nixpkgs.nixlore.dev>
-In-Reply-To: <276161.patch.1623bdca4f17@nixpkgs.nixlore.dev>
-References: <276161@nixpkgs.nixlore.dev> <276161.patch.1623bdca4f17@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: 1.15.7 -> 1.16.0
+Date: Fri, 22 Dec 2023 23:42:34 +0000
+Message-ID: <276111.r1795351396@nixpkgs.nixlore.dev>
+In-Reply-To: <276111@nixpkgs.nixlore.dev>
+References: <276111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276161#discussion_r1435394554
-X-GitHub-Login: selfuryon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276111#pullrequestreview-1795351396
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -513,7 +506,7 @@ self: super: {
->        };
->      in
->      super.fruzzy.overrideAttrs (old: {
-> -      buildInputs = [ nim ];
-> +      buildInputs = [ nim1 ];
+Changes requested.
 
-This is the core change, all other changes are just formatting via `nixpkgs-fmt`, but I can revert them if needed
+What a lovely robot-thought, but version `1.16` is, alas, not part of the `1.15.x` family of releases.
+
+This PR should be closed in favor of https://github.com/NixOS/nixpkgs/pull/276085 unless that'll somehow happen automatically eventually.

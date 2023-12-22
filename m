@@ -1,29 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fstl: 0.9.4 -> 0.10.0
-Date: Tue, 19 Dec 2023 06:33:25 +0000
-Message-ID: <264257.rc1430977741@nixpkgs.nixlore.dev>
-In-Reply-To: <264257.patch.a4cf0ccd5126@nixpkgs.nixlore.dev>
-References: <264257@nixpkgs.nixlore.dev> <264257.patch.a4cf0ccd5126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: Init at unstable-2023-10-31
+Date: Fri, 22 Dec 2023 21:25:49 +0000
+Message-ID: <264517.rc1435352952@nixpkgs.nixlore.dev>
+In-Reply-To: <264517.patch.36cb7ec2ce77@nixpkgs.nixlore.dev>
+References: <264517@nixpkgs.nixlore.dev> <264517.patch.36cb7ec2ce77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264257#discussion_r1430977741
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264517#discussion_r1435352952
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/fstl/default.nix b/pkgs/applications/graphics/fstl/default.nix
-> @@ -1,34 +1,30 @@
+> diff --git a/pkgs/applications/window-managers/niri/default.nix b/pkgs/applications/window-managers/niri/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> -  '';
-> -
-> -  preBuild = ''
-> -    qmake qt/fstl.pro
-> -  '';
-> +  nativeBuildInputs = [ cmake ];
->  
->    postInstall = lib.optionalString stdenv.isDarwin ''
+> +, seatd
+> +, udev
+> +, wayland
+> +, libinput
+> +, mesa
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-```suggestion
-  installPhase = lib.optionalString stdenv.isDarwin ''
-```
+`rec` here could be removed.

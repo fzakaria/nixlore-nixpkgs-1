@@ -1,24 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison-ucm: 0.5.11 -> 0.5.12
-Date: Fri, 22 Dec 2023 15:05:14 +0000
-Message-ID: <275904.c1867791118@nixpkgs.nixlore.dev>
-In-Reply-To: <275904@nixpkgs.nixlore.dev>
-References: <275904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tmux-sessionizer: 0.2.3 -> 0.3.0
+Date: Fri, 22 Dec 2023 15:06:49 +0000
+Message-ID: <276032.rc1435145005@nixpkgs.nixlore.dev>
+In-Reply-To: <276032.patch.fea79f43d336@nixpkgs.nixlore.dev>
+References: <276032@nixpkgs.nixlore.dev> <276032.patch.fea79f43d336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275904#issuecomment-1867791118
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276032#discussion_r1435145005
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/tools/misc/tmux-sessionizer/default.nix b/pkgs/tools/misc/tmux-sessionizer/default.nix
+> @@ -5,20 +5,32 @@
+> [...]
+> +, tmux-sessionizer
+> +}: let
+>  
+> -rustPlatform.buildRustPackage rec {
+> -  pname = "tmux-sessionizer";
+> -  version = "0.2.3";
+> +  name = "tmux-sessionizer";
+> +  version = "0.3.0";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-275904-to-release-23.11 origin/release-23.11
-cd .worktree/backport-275904-to-release-23.11
-git switch --create backport-275904-to-release-23.11
-git cherry-pick -x d5eed2ee80c145ac171825459065c7e259e278df
+Don't specify the version number multiple times
+```suggestion
+  inherit version;
 ```

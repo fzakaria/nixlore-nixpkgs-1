@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unison-ucm: 0.5.11 -> 0.5.12
-Date: Fri, 22 Dec 2023 15:04:25 +0000
-Message-ID: <275904.r1794609196@nixpkgs.nixlore.dev>
+Date: Fri, 22 Dec 2023 15:04:31 +0000
+Message-ID: <275904.merged.1703257471@nixpkgs.nixlore.dev>
 In-Reply-To: <275904@nixpkgs.nixlore.dev>
 References: <275904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275904#pullrequestreview-1794609196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275904
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as f1f52ce5834518a5578b7dc0053d9e221c877a65.

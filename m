@@ -1,46 +1,23 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: libsecret
-Date: Fri, 22 Dec 2023 11:53:51 +0000
-Message-ID: <276036@nixpkgs.nixlore.dev>
+Subject: Re: cinnamon: gpaste-reloaded applet not working
+Date: Fri, 22 Dec 2023 11:54:12 +0000
+Message-ID: <276028.c1867598816@nixpkgs.nixlore.dev>
+In-Reply-To: <276028@nixpkgs.nixlore.dev>
+References: <276028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276036
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276028#issuecomment-1867598816
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> Adding     `services.xserver.desktopManager.cinnamon.sessionPath = [ pkgs.gnome.gpaste ];` did not fix the issue
 
-Steps to reproduce the behavior:
-1. build libsecret
-https://hydra.nixos.org/build/244430651
+Hmmm, does not really use any of the spices applets, ~~might take me a while to actually test~~ testing now. Does sessionPath actually work right now? e.g.
 
-### Build log
+https://github.com/NixOS/nixpkgs/blob/afadc52e8084f5d072115ca19ace1f6e662897a1/nixos/modules/services/x11/desktop-managers/cinnamon.nix#L83
 
-https://hydra.nixos.org/build/244430651/nixlog/1
+I wonder if it should be... `X-Cinnamon`...
 
-### Additional context
-
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@bobby285271 @hedning @jtojnar @dasj19 @amaxine @lovek323 @7c6f434c
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/276036
+probably also right click the bottom panel - Looking glass to launch Melange, and check what `imports.gi.GIRepository.Repository.get_search_path()` is

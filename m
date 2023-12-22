@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] flutter: Add update script and fix version
-Date: Fri, 22 Dec 2023 16:00:01 +0000
-Message-ID: <276050.c1867845014@nixpkgs.nixlore.dev>
-In-Reply-To: <276050@nixpkgs.nixlore.dev>
-References: <276050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] orca-slicer: init at 1.8.1
+Date: Fri, 22 Dec 2023 16:05:55 +0000
+Message-ID: <275638.c1867851042@nixpkgs.nixlore.dev>
+In-Reply-To: <275638@nixpkgs.nixlore.dev>
+References: <275638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050#issuecomment-1867845014
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275638#issuecomment-1867851042
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3139
+Any progress with re-doing it with overrides?

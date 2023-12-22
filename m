@@ -1,43 +1,27 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ustream-ssl-wolfssl: add missing openssl dependency
-Date: Fri, 22 Dec 2023 21:21:04 +0000
-Message-ID: <276145.c1868076409@nixpkgs.nixlore.dev>
-In-Reply-To: <276145@nixpkgs.nixlore.dev>
-References: <276145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Various eval fixes with `allowAliases = false`
+Date: Fri, 22 Dec 2023 21:22:55 +0000
+Message-ID: <276112.rc1435351916@nixpkgs.nixlore.dev>
+In-Reply-To: <276112.patch.1470c52c18d1@nixpkgs.nixlore.dev>
+References: <276112@nixpkgs.nixlore.dev> <276112.patch.1470c52c18d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276145#issuecomment-1868076409
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276112#discussion_r1435351916
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Example of a Hydra job that is failing because of this issue: https://hydra.nixos.org/build/242943226
-Hydra log: https://hydra.nixos.org/build/242943226/nixlog/4
+> diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+> @@ -42,18 +42,6 @@ let
+> [...]
+> -        services.nextcloud.package = pkgs.nextcloud26;
+> -
+> -    in your NixOS config.
+> -
+> -    WARNING: if you were on Nextcloud 24 you have to upgrade to Nextcloud 25
+> -    first on 23.05 because Nextcloud doesn't support upgrades across multiple major versions!
+> -  '';
+> -
 
-Relevant log excerpt:
-```
--- Build files have been written to: /build/ustream-ssl-498f6e2/build
-cmake: enabled parallel building
-cmake: enabled parallel installing
-Running phase: buildPhase
-build flags: -j2 SHELL=/nix/store/l34lhs5k16k8pydj2rjq70pqxz86kd3f-bash-5.2-p21/bin/bash
-[ 25%] Building C object CMakeFiles/ustream-ssl.dir/ustream-io-openssl.c.o
-[ 25%] Building C object CMakeFiles/ustream-ssl.dir/ustream-ssl.c.o
-In file included from /build/ustream-ssl-498f6e2/ustream-io-openssl.c:24:
-/build/ustream-ssl-498f6e2/openssl_bio_compat.h:4:10: fatal error: openssl/opensslv.h: No such file or directory
-    4 | #include <openssl/opensslv.h>
-      |          ^~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-make[2]: *** [CMakeFiles/ustream-ssl.dir/build.make:90: CMakeFiles/ustream-ssl.dir/ustream-io-openssl.c.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-In file included from /build/ustream-ssl-498f6e2/ustream-internal.h:27,
-                 from /build/ustream-ssl-498f6e2/ustream-ssl.c:25:
-/build/ustream-ssl-498f6e2/ustream-openssl.h:26:10: fatal error: openssl/ssl.h: No such file or directory
-   26 | #include <openssl/ssl.h>
-      |          ^~~~~~~~~~~~~~~
-compilation terminated.
-make[2]: *** [CMakeFiles/ustream-ssl.dir/build.make:76: CMakeFiles/ustream-ssl.dir/ustream-ssl.c.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/ustream-ssl.dir/all] Error 2
-make: *** [Makefile:136: all] Error 2
-```
+This is still fairly recent. Can we not remove this?

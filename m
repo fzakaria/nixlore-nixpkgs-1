@@ -1,17 +1,17 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ryzen_smu: init at 0.1.5, ryzen_monitor_ng: init at 2.0.5
-Date: Thu, 21 Dec 2023 18:48:50 +0000
-Message-ID: <271342.c1866784190@nixpkgs.nixlore.dev>
-In-Reply-To: <271342@nixpkgs.nixlore.dev>
-References: <271342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] appimageTools.wrapAppImage: remove version from `pname`
+Date: Fri, 22 Dec 2023 11:21:46 +0000
+Message-ID: <271071.c1867569478@nixpkgs.nixlore.dev>
+In-Reply-To: <271071@nixpkgs.nixlore.dev>
+References: <271071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#issuecomment-1866784190
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271071#issuecomment-1867569478
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on multi AMD processors, results here: https://gitlab.com/leogx9r/ryzen_smu/-/merge_requests/12#note_1704774029
+This looks like a great improvement and would like to see it merged. From my quick look at the changes they look good, but I explicitly didn't think about potential breakages because I'm assuming they'll be fixed in #273719 
 
-TLDR: Each processor has different issues, and no one processor has all the features working properly.
+I found this PR because I'm documenting some stuff related to `appimageTools` in #276029, and this PR would change some text there, so I'll keep an eye on it to update the docs accordingly.

@@ -1,21 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-compass: 1.40.4 -> 1.41.0
-Date: Fri, 22 Dec 2023 07:35:06 +0000
-Message-ID: <275362.r1794083731@nixpkgs.nixlore.dev>
-In-Reply-To: <275362@nixpkgs.nixlore.dev>
-References: <275362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: 1.4.0 -> 1.5.0
+Date: Fri, 22 Dec 2023 08:48:01 +0000
+Message-ID: <275523.merged.1703234881@nixpkgs.nixlore.dev>
+In-Reply-To: <275523@nixpkgs.nixlore.dev>
+References: <275523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275362#pullrequestreview-1794083731
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275523
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Did not tested but diff and ofborg LGTM.
-
-Thanks bot.
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+Merged into master as 6847dc7e542e2147bf89b65648be8560cf1a316f.

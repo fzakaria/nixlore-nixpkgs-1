@@ -1,17 +1,21 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kitty: single-instance not properly working
-Date: Fri, 22 Dec 2023 12:31:35 +0000
-Message-ID: <276031.c1867633540@nixpkgs.nixlore.dev>
-In-Reply-To: <276031@nixpkgs.nixlore.dev>
-References: <276031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-helper: fix build on aarch64
+Date: Fri, 22 Dec 2023 12:38:12 +0000
+Message-ID: <275907.c1867639887@nixpkgs.nixlore.dev>
+In-Reply-To: <275907@nixpkgs.nixlore.dev>
+References: <275907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276031#issuecomment-1867633540
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275907#issuecomment-1867639887
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you reproduce by launching these from the terminal? If so, please provide relevant log output. 
+Result of `nixpkgs-review pr 275907` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
- I use single instance daily on xmonad and river.
+  3 packages built:
+
+- heroic
+- heroic-unwrapped
+- vulkan-helper

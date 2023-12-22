@@ -1,40 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pytorch-metric-learning: 2.3.0 -> 2.4.1
-Date: Fri, 22 Dec 2023 08:17:18 +0000
-Message-ID: <276002.patch.64215248e2a4@nixpkgs.nixlore.dev>
-In-Reply-To: <276002@nixpkgs.nixlore.dev>
-References: <276002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] julia.withPackages: update registry to fix missing hash for FiniteDiff.jl
+Date: Fri, 22 Dec 2023 08:19:53 +0000
+Message-ID: <276003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276002/commits/64215248e2a4ac58d62cc2f3d54cdded34b4d6df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276003
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytorch-metric-learning/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pytorch-metric-learning/default.nix b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
-index ef2aaf634d2c..0ef7e51d2c38 100644
---- a/pkgs/development/python-modules/pytorch-metric-learning/default.nix
-+++ b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname   = "pytorch-metric-learning";
--  version = "2.3.0";
-+  version = "2.4.1";
-   format = "setuptools";
- 
-   disabled = isPy27;
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "KevinMusgrave";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-eDQQPIyUUEkvpXjWAcyljlFgVlu9is4fPPUTudP7NF4=";
-+    hash = "sha256-LftT/ATrvEkVJPS63LSN/7vCsHhobm6xk8hFEa+wrzE=";
-   };
- 
-   propagatedBuildInputs = [
+This fixes #275802 by picking up an updated augmented registry. The previous one had failed to prefetch hashes for the `FiniteDiff.jl` package, which was needed by `DFTK.jl`.
+
+This also adds an improved error message to point users to the source of missing hash problems.
+
+CC @kilianar 
+
+## Things done
+
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276003
+base-commit: 17bb289ca09b682106756d17770b07c5fd8ccff0

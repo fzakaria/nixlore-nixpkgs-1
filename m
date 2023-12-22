@@ -1,37 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.python-crfsuite: 0.9.9 -> 0.9.10
-Date: Fri, 22 Dec 2023 07:20:31 +0000
-Message-ID: <275993.patch.19fc97a88871@nixpkgs.nixlore.dev>
-In-Reply-To: <275993@nixpkgs.nixlore.dev>
-References: <275993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkerd_stable: 2.14.6 -> 2.14.7
+Date: Fri, 22 Dec 2023 07:21:24 +0000
+Message-ID: <275759.r1794071704@nixpkgs.nixlore.dev>
+In-Reply-To: <275759@nixpkgs.nixlore.dev>
+References: <275759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275993/commits/19fc97a88871286bb5f0444eb5837c72c3dae052
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275759#pullrequestreview-1794071704
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-crfsuite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/python-crfsuite/default.nix b/pkgs/development/python-modules/python-crfsuite/default.nix
-index 2efaa484fd74..34ed7eba301e 100644
---- a/pkgs/development/python-modules/python-crfsuite/default.nix
-+++ b/pkgs/development/python-modules/python-crfsuite/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "python-crfsuite";
--  version = "0.9.9";
-+  version = "0.9.10";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-yqYmHWlVRmdW+Ya3/PvU/VBiKWPjvbXMGAwSnGKzp20=";
-+    hash = "sha256-84UkYx4rUzNB8Q8sd2iScNxuzVmFSV3M96o3sQRbwuU=";
-   };
- 
-   preCheck = ''
+Diff and ofborg LGTM.
+
+Thanks bot.
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>

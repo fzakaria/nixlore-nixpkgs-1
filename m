@@ -1,47 +1,139 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grumphp: 2.1.0 -> 2.4.0
-Date: Fri, 22 Dec 2023 08:58:09 +0000
-Message-ID: <276011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php.packages.grumphp: 2.1.0 -> 2.4.0
+Date: Fri, 22 Dec 2023 08:58:10 +0000
+Message-ID: <276011.patch.5023c10cbf09@nixpkgs.nixlore.dev>
+In-Reply-To: <276011@nixpkgs.nixlore.dev>
+References: <276011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276011/commits/5023c10cbf0938fd7c4bc178e08b69471e83eeca
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../php-packages/grumphp/composer-json.patch  | 27 --------------
+ .../php-packages/grumphp/composer-lock.patch  | 24 -------------
+ .../php-packages/grumphp/default.nix          | 36 ++++---------------
+ 3 files changed, 7 insertions(+), 80 deletions(-)
+ delete mode 100644 pkgs/development/php-packages/grumphp/composer-json.patch
+ delete mode 100644 pkgs/development/php-packages/grumphp/composer-lock.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
+diff --git a/pkgs/development/php-packages/grumphp/composer-json.patch b/pkgs/development/php-packages/grumphp/composer-json.patch
+deleted file mode 100644
+index 7fd7441612cc..000000000000
+--- a/pkgs/development/php-packages/grumphp/composer-json.patch
++++ /dev/null
+@@ -1,27 +0,0 @@
+-From 2f53794374e0d32e1f322202c6668655792f745d Mon Sep 17 00:00:00 2001
+-From: Pol Dellaiera <pol.dellaiera@protonmail.com>
+-Date: Sat, 21 Oct 2023 16:46:59 +0200
+-Subject: [PATCH] composer.json
+-
+----
+- composer.json | 5 +-
+- 1 file changed, 4 insertion(+), 1 deletion(-)
+-
+-diff --git i/composer.json w/composer.json
+-index 6ac54420..69b75a51 100644
+---- i/composer.json
+-+++ w/composer.json
+-@@ -96,7 +96,10 @@
+-         "bin/grumphp"
+-     ],
+-     "config": {
+--        "sort-packages": true
+-+        "sort-packages": true,
+-+        "platform": {
+-+            "php": "8.1"
+-+        }
+-     },
+-     "extra": {
+-         "class": "GrumPHP\\Composer\\GrumPHPPlugin"
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/276011
-base-commit: 3eb3e297c3f4c320d6efba5e68edbfba36954b02
+-2.42.0
+diff --git a/pkgs/development/php-packages/grumphp/composer-lock.patch b/pkgs/development/php-packages/grumphp/composer-lock.patch
+deleted file mode 100644
+index 2fc801557c4f..000000000000
+--- a/pkgs/development/php-packages/grumphp/composer-lock.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+-From 2f53794374e0d32e1f322202c6668655792f745d Mon Sep 17 00:00:00 2001
+-From: Pol Dellaiera <pol.dellaiera@protonmail.com>
+-Date: Sat, 21 Oct 2023 16:46:59 +0200
+-Subject: [PATCH] composer.lock
+-
+----
+- phar.composer.lock | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/phar.composer.lock b/phar.composer.lock
+-index 96b692c3..a8cb2a87 100644
+---- a/phar.composer.lock
+-+++ b/phar.composer.lock
+-@@ -4,7 +4,7 @@
+-         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+-         "This file is @generated automatically"
+-     ],
+--    "content-hash": "8a069c630e6ddbc4475db9a992430539",
+-+    "content-hash": "0474062650b24a22c63007631cf35f1e",
+-     "packages": [
+-         {
+-             "name": "amphp/amp",
+---
+-2.42.0
+diff --git a/pkgs/development/php-packages/grumphp/default.nix b/pkgs/development/php-packages/grumphp/default.nix
+index 62608a21acac..4e3795e425e3 100644
+--- a/pkgs/development/php-packages/grumphp/default.nix
++++ b/pkgs/development/php-packages/grumphp/default.nix
+@@ -1,42 +1,20 @@
+-{ fetchFromGitHub, stdenvNoCC, lib, php }:
++{ fetchFromGitHub
++, lib
++, php
++}:
+ 
+ php.buildComposerProject (finalAttrs: {
+   pname = "grumphp";
+-  version = "2.1.0";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "phpro";
+     repo = "grumphp";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-RVgreCspdz+A6mdE2H4i8ajmdH8AZ9BOIw2OqLw7HfI=";
++    hash = "sha256-htddnBQ6VkVlZ+d5UYu2kyzrbfACRCZRdYtdGGaZ+FE=";
+   };
+ 
+-  patches = [
+-    ./composer-json.patch
+-  ];
+-
+-  composerLock = stdenvNoCC.mkDerivation (finalComposerLockAttrs: {
+-    name = "grumphp-composer-lock";
+-
+-    src = fetchFromGitHub {
+-      owner = "phpro";
+-      repo = "grumphp-shim";
+-      rev = "v${finalAttrs.version}";
+-      hash = "sha256-JxgRd0p/o3ouZ4MPke8cHqvAPuepY8ax0wx4t8+2dME=";
+-    };
+-
+-    patches = [
+-      ./composer-lock.patch
+-    ];
+-
+-    installPhase = ''
+-      runHook preInstall
+-      cp phar.composer.lock $out
+-      runHook postInstall
+-    '';
+-  });
+-
+-  vendorHash = "sha256-yefamPAzIabDCzZ9ghKq9iPH7AoCdgCCQ8PKrUN9ifQ=";
++  vendorHash = "sha256-UJsWZ5dYW8sEft/i122x7bJJ33TVjEp5CU65rW/tHhk=";
+ 
+   meta = {
+     changelog = "https://github.com/phpro/grumphp/releases/tag/v${finalAttrs.version}";

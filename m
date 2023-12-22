@@ -1,15 +1,17 @@
-From: "Sporesirius" <Sporesirius@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_alsa-ucm-conf:_apply_patch_to_fix_SplitPCM:_Dev?= =?utf-8?q?ice_argument_may_not_b=E2=80=A6?=
-Date: Thu, 21 Dec 2023 20:21:19 +0000
-Message-ID: <272991.c1866883844@nixpkgs.nixlore.dev>
-In-Reply-To: <272991@nixpkgs.nixlore.dev>
-References: <272991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] auto-patchelf: add support for __structuredAttrs
+Date: Fri, 22 Dec 2023 00:09:51 +0000
+Message-ID: <272752.c1867072184@nixpkgs.nixlore.dev>
+In-Reply-To: <272752@nixpkgs.nixlore.dev>
+References: <272752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272991#issuecomment-1866883844
-X-GitHub-Login: Sporesirius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272752#issuecomment-1867072184
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oddlama I tried to follow CONTRIBUTING.md to rebase to staging. Can you check if this is okay?
+OfBorg failure (https://gist.github.com/GrahamcOfBorg/06df46e68204b4ce5b6d11e05b9fe30f) is unrelated and caused by the python package `aioconsole`.
+
+Thank you @yannham for writing the test cases and dragging this over the finish line!

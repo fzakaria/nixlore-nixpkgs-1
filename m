@@ -1,28 +1,42 @@
-From: "mgdelacroix" <mgdelacroix@users.noreply.github.com>
+From: "Miguel de la Cruz" <miguel@mcrx.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] livekit: 1.5.1 -> 1.5.2
-Date: Fri, 22 Dec 2023 12:20:01 +0000
-Message-ID: <276040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] livekit: 1.5.1 -> 1.5.2
+Date: Fri, 22 Dec 2023 12:20:02 +0000
+Message-ID: <276040.patch.91df2cb6dc58@nixpkgs.nixlore.dev>
+In-Reply-To: <276040@nixpkgs.nixlore.dev>
+References: <276040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276040/commits/91df2cb6dc58a5c99e9e1c10dfe96eadfb92743b
 X-GitHub-Login: mgdelacroix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Updates livekit to `v1.5.2`. [Changelog available here](https://github.com/livekit/livekit/releases/tag/v1.5.2)
-
-## Things done
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/276040
-base-commit: 264102ace7db13bf3450d7ac29b204bf0ff0c97d
+ pkgs/by-name/li/livekit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/livekit/package.nix b/pkgs/by-name/li/livekit/package.nix
+index 54cdfbcf25f8..ed14e56b1809 100644
+--- a/pkgs/by-name/li/livekit/package.nix
++++ b/pkgs/by-name/li/livekit/package.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "livekit";
+-  version = "1.5.1";
++  version = "1.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "livekit";
+     repo = "livekit";
+     rev = "v${version}";
+-    hash = "sha256-3KRES/2mGO6b1ZZEGx29Yu5wgEG4NOJ7/J0xPvQiNWk=";
++    hash = "sha256-Z1N6iYXd3HswRJql3YZMot5fdkdFFbJuxyGDgLsbtQI=";
+   };
+ 
+-  vendorHash = "sha256-5wByIkMs3321u4/2vPpsZ/L5zlcgrZo0b+NjeMR1RWE=";
++  vendorHash = "sha256-O0rlezMdhoRHdK37BGKW3CHLpYfkFC1d83o5u54LQ8k=";
+ 
+   subPackages = [ "cmd/server" ];
+ 

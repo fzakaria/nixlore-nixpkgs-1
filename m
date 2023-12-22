@@ -1,17 +1,15 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: 1.7.5004 -> 1.7.5318
-Date: Fri, 22 Dec 2023 07:53:38 +0000
-Message-ID: <273330.c1867355115@nixpkgs.nixlore.dev>
-In-Reply-To: <273330@nixpkgs.nixlore.dev>
-References: <273330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.llama-index: init at 0.9.13
+Date: Fri, 22 Dec 2023 14:35:38 +0000
+Message-ID: <273251.c1867757186@nixpkgs.nixlore.dev>
+In-Reply-To: <273251@nixpkgs.nixlore.dev>
+References: <273251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273330#issuecomment-1867355115
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273251#issuecomment-1867757186
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested it locally, could however not test with wayland.
-
-Thank you very much for your great work! :+1:
+For the maintainers list, please use the same commit message format as previous commits to that file, same as suggested by @quantenzitrone

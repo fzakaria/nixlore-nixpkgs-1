@@ -1,37 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shell_gpt: 0.9.4 -> 1.0.1
-Date: Sat, 23 Dec 2023 09:19:23 +0000
-Message-ID: <276252.patch.53d74984fc3c@nixpkgs.nixlore.dev>
-In-Reply-To: <276252@nixpkgs.nixlore.dev>
-References: <276252@nixpkgs.nixlore.dev>
+Subject: media-downloader: requires mutagen module to embed thumbnail
+Date: Sat, 23 Dec 2023 09:23:19 +0000
+Message-ID: <276253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276252/commits/53d74984fc3ce2dd4a27b18ca4771510120af40a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276253
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/llm/shell_gpt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+`media-downloader` cannot embed thumbnail.
 
-diff --git a/pkgs/tools/llm/shell_gpt/default.nix b/pkgs/tools/llm/shell_gpt/default.nix
-index eca521ba5769..ed3f27633e81 100644
---- a/pkgs/tools/llm/shell_gpt/default.nix
-+++ b/pkgs/tools/llm/shell_gpt/default.nix
-@@ -6,12 +6,12 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "shell_gpt";
--  version = "0.9.4";
-+  version = "1.0.1";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-R4rhATuM0VL/N5+dXf3r9bF2/AVEcQhB2J4KYnxdHbk=";
-+    sha256 = "sha256-/rBD2n5IZzSeC5dmVQRZY8UrzUOkAEVHp8KwIfV1hec=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install `media-downloader`
+2. enter URL: `https://yewtu.be/watch?v=5YWRREgi8dA` for example
+3. download option: `-f bestaudio -x --embed-thumbnail`
+
+### Expected behavior
+Video/audio can be embedded with thumbnail.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+```
+ERROR: Postprocessing: module mutagen was not found. Please install using `python -m pip install mutagen`
+[media-downloader] Download Failed(ErrorCode=1)
+```
+
+### Notify maintainers
+
+@zendo 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.4, NixOS, 24.05 (Uakari), 24.05pre556224.2c7f3c0fb7c0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(hervyqa): `""`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276253

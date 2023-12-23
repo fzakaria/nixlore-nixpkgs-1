@@ -1,40 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] star-history: 1.0.15 -> 1.0.16
-Date: Sat, 23 Dec 2023 13:01:00 +0000
-Message-ID: <276298.patch.297f945b8e2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] star-history: fix build on darwin
+Date: Sat, 23 Dec 2023 13:01:01 +0000
+Message-ID: <276298.patch.b2f2fbc612d9@nixpkgs.nixlore.dev>
 In-Reply-To: <276298@nixpkgs.nixlore.dev>
 References: <276298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276298/commits/297f945b8e2ca5ba333bafcf1c4c07e9070f8e48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276298/commits/b2f2fbc612d9ee32886f3207935738f5b6c04ecd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/star-history/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/star-history/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix          | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/tools/misc/star-history/default.nix b/pkgs/tools/misc/star-history/default.nix
-index 113280617cb0..0e59def7b7ae 100644
+index 0e59def7b7ae..3395cacf4ef3 100644
 --- a/pkgs/tools/misc/star-history/default.nix
 +++ b/pkgs/tools/misc/star-history/default.nix
-@@ -9,14 +9,14 @@
+@@ -1,10 +1,10 @@
+ { lib
+ , rustPlatform
++, darwin
+ , fetchCrate
+ , pkg-config
+ , openssl
+ , stdenv
+-, Security
+ }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "star-history";
--  version = "1.0.15";
-+  version = "1.0.16";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-9/r01j/47rbgmXQy9qVOeY1E3LDMe9A/1SOB2l9zpJU=";
-+    sha256 = "sha256-ChUZf8aohDOmNKPgn9+i0NNZ4rKJsXQPK6IMqWf0NQc=";
-   };
- 
--  cargoSha256 = "sha256-kUpGBtgircX8/fACed4WO7rHTCah+3BFuQQV/A5pivg=";
-+  cargoHash = "sha256-RsBWmEe4D+m3hxE1ryQ5aZb2uDax519qjQoIK7xStPw=";
- 
+@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage rec {
    nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [
+-    Security
++    darwin.apple_sdk.frameworks.SystemConfiguration
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 620228dba2b7..b96c37b0cba9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30003,9 +30003,7 @@ with pkgs;
+ 
+   stdmanpages = callPackage ../data/documentation/std-man-pages { };
+ 
+-  star-history = callPackage ../tools/misc/star-history {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
++  star-history = callPackage ../tools/misc/star-history { };
+ 
+   starfetch = callPackage ../tools/misc/starfetch { };
  

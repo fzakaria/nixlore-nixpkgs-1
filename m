@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pharo: 10.0.8 -> 10.0.9
-Date: Sat, 23 Dec 2023 07:28:44 +0000
-Message-ID: <275934.r1795409633@nixpkgs.nixlore.dev>
-In-Reply-To: <275934@nixpkgs.nixlore.dev>
-References: <275934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawiki: 1.40.1 -> 1.41.0
+Date: Sat, 23 Dec 2023 07:46:07 +0000
+Message-ID: <275972.merged.1703317567@nixpkgs.nixlore.dev>
+In-Reply-To: <275972@nixpkgs.nixlore.dev>
+References: <275972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275934#pullrequestreview-1795409633
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275972
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks, LGTM ! Nice work.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as dbc07904cdf726d5625266a079fb5f8a5fc174e2.

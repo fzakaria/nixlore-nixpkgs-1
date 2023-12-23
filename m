@@ -1,57 +1,60 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.postgis: build minimal gdal version
-Date: Sat, 23 Dec 2023 17:52:39 +0000
-Message-ID: <276348.patch.afc2f0f7bcd0@nixpkgs.nixlore.dev>
-In-Reply-To: <276348@nixpkgs.nixlore.dev>
-References: <276348@nixpkgs.nixlore.dev>
+Subject: Graphite Theme does not apply in XFCE environment
+Date: Sat, 23 Dec 2023 17:53:53 +0000
+Message-ID: <276349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276348/commits/afc2f0f7bcd067b75e9c849ab978a741f8a9038b
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276349
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change is reducing closure size from 1.5G to
-544M.
----
- nixos/tests/postgis.nix                     | 1 +
- pkgs/servers/sql/postgresql/ext/postgis.nix | 6 +++++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+### Describe the bug
+I'm using flakes to deploy a configuration in NixOS consisting of XFCE as desktop environment and Graphite as theme.
 
-diff --git a/nixos/tests/postgis.nix b/nixos/tests/postgis.nix
-index 09c738b938ba..dacf4e576c07 100644
---- a/nixos/tests/postgis.nix
-+++ b/nixos/tests/postgis.nix
-@@ -24,6 +24,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-     master.wait_for_unit("postgresql")
-     master.sleep(10)  # Hopefully this is long enough!!
-     master.succeed("sudo -u postgres psql -c 'CREATE EXTENSION postgis;'")
-+    master.succeed("sudo -u postgres psql -c 'CREATE EXTENSION postgis_raster;'")
-     master.succeed("sudo -u postgres psql -c 'CREATE EXTENSION postgis_topology;'")
-   '';
- })
-diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-index fe6319d44f20..65541730d296 100644
---- a/pkgs/servers/sql/postgresql/ext/postgis.nix
-+++ b/pkgs/servers/sql/postgresql/ext/postgis.nix
-@@ -5,7 +5,7 @@
- , postgresql
- , geos
- , proj
--, gdal
-+, gdalMinimal
- , json_c
- , pkg-config
- , file
-@@ -14,6 +14,10 @@
- , pcre2
- , nixosTests
- }:
-+
-+let
-+  gdal = gdalMinimal;
-+in
- stdenv.mkDerivation rec {
-   pname = "postgis";
-   version = "3.4.1";
+The configuration can be found in https://github.com/Athena-OS/athena-nix
+
+and the configuration can be deployed by:
+```
+sudo nixos-rebuild switch --flake 'github:Athena-OS/athena-nix#xfce'
+```
+The `xfce` configuration should install also Graphite Theme as specified [here](https://github.com/Athena-OS/athena-nix/blob/main/modules/themes/graphite/default.nix) but after the deployment, Graphite Theme is not applied.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. In NixOS, run `sudo nixos-rebuild switch --flake 'github:Athena-OS/athena-nix#xfce'`
+2. Check on a GTK window if the theme is changed
+
+### Expected behavior
+Theme applied correctly.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@romildo
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.68, NixOS, 24.05 (Uakari), 24.05.20231219.54aac08`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276349

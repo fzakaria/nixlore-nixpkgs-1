@@ -1,49 +1,45 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.awslambdaric: pin to `autoconf-2.71`
-Date: Sat, 23 Dec 2023 17:10:33 +0000
-Message-ID: <276343.patch.24f0289b18ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] firebird: pin to `autoconf-2.71`
+Date: Sat, 23 Dec 2023 17:10:34 +0000
+Message-ID: <276343.patch.7684034cd99d@nixpkgs.nixlore.dev>
 In-Reply-To: <276343@nixpkgs.nixlore.dev>
 References: <276343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276343/commits/24f0289b18ed4e0b32b3e55ddbcf87d93692f278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276343/commits/7684034cd99d49da0dbb90853c1c5df6f4a94aa8
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `python3Packages.awslambdaric` fails the build
-against `autoconf-2.72` as:
+Without the change `firebird` builds fail against `autconf-2.72` as:
 
-    python3.11-awslambdaric> checking curl version... 7.83.1
-    python3.11-awslambdaric> ./configure: line 6673: syntax error near unexpected token `;;'
-    python3.11-awslambdaric> ./configure: line 6673: ` ;;'
+    checking for cc_r... gcc
+    ./configure: line 5894: syntax error near unexpected token `;;'
+    ./configure: line 5894: `printf "%s\n" "$as_me: WARNING: --with-system-editline specified, not found. Using bundled editline" >&2;} ;;'
 
-`python3Packages.awslambdaric` embeds tarballs of external dependencies
-and is a bit tricky to patch. Let's pin it to a working version.
+Upstream switched to `cmake` for new releases. Let's pin older ones to
+`autoconf-2.71`.
 ---
- pkgs/development/python-modules/awslambdaric/default.nix | 4 ++--
+ pkgs/servers/firebird/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awslambdaric/default.nix b/pkgs/development/python-modules/awslambdaric/default.nix
-index 3e20875ac15d..788148d5e441 100644
---- a/pkgs/development/python-modules/awslambdaric/default.nix
-+++ b/pkgs/development/python-modules/awslambdaric/default.nix
-@@ -5,7 +5,7 @@
- , fetchpatch
- , isPy27
- , pytestCheckHook
--, autoconf
-+, autoconf271
- , automake
- , cmake
- , gcc
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
+index e49f683da877..7e7387819ab0 100644
+--- a/pkgs/servers/firebird/default.nix
++++ b/pkgs/servers/firebird/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, libedit, autoreconfHook, zlib, unzip, libtommath, libtomcrypt, icu, superServer ? false }:
++{ lib, stdenv, fetchFromGitHub, libedit, autoreconfHook271, zlib, unzip, libtommath, libtomcrypt, icu, superServer ? false }:
  
-   propagatedBuildInputs = [ simplejson ];
+ let base = {
+   pname = "firebird";
+@@ -13,7 +13,7 @@ let base = {
+     maintainers = with maintainers; [ marcweber ];
+   };
  
--  nativeBuildInputs = [ autoconf automake cmake libtool perl setuptools ];
-+  nativeBuildInputs = [ autoconf271 automake cmake libtool perl setuptools ];
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [ autoreconfHook271 ];
  
-   buildInputs = [ gcc ];
+   buildInputs = [ libedit icu ];
  

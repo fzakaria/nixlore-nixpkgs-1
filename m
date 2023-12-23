@@ -1,49 +1,171 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-openvpn-exporter: remove
-Date: Sat, 23 Dec 2023 01:15:24 +0000
-Message-ID: <276177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-openvpn-exporter: remove
+Date: Sat, 23 Dec 2023 01:15:25 +0000
+Message-ID: <276177.patch.096f6d6c00a3@nixpkgs.nixlore.dev>
+In-Reply-To: <276177@nixpkgs.nixlore.dev>
+References: <276177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276177/commits/096f6d6c00a33a5565ffdee6094691eda0d6ab15
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-prometheus-openvpn-exporter is broken and unmaintained.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../monitoring/prometheus/exporters.nix       |  1 -
+ .../prometheus/exporters/openvpn.nix          | 39 -------------------
+ nixos/tests/prometheus-exporters.nix          | 25 ------------
+ .../prometheus/openvpn-exporter.nix           | 23 -----------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  1 -
+ 6 files changed, 1 insertion(+), 89 deletions(-)
+ delete mode 100644 nixos/modules/services/monitoring/prometheus/exporters/openvpn.nix
+ delete mode 100644 pkgs/servers/monitoring/prometheus/openvpn-exporter.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276177
-base-commit: 7efa39690a5cf4c2f9a2ec2584b1eabad9a5a26f
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index 39abd293b2d1..0a5687a7efa4 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -60,7 +60,6 @@ let
+     "node"
+     "nut"
+     "openldap"
+-    "openvpn"
+     "pgbouncer"
+     "php-fpm"
+     "pihole"
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/openvpn.nix b/nixos/modules/services/monitoring/prometheus/exporters/openvpn.nix
+deleted file mode 100644
+index 5b54dad99805..000000000000
+--- a/nixos/modules/services/monitoring/prometheus/exporters/openvpn.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ config, pkgs, lib, ... }:
+-
+-with lib;
+-
+-let
+-  cfg = config.services.prometheus.exporters.openvpn;
+-in {
+-  port = 9176;
+-  extraOpts = {
+-    statusPaths = mkOption {
+-      type = types.listOf types.str;
+-      description = lib.mdDoc ''
+-        Paths to OpenVPN status files. Please configure the OpenVPN option
+-        `status` accordingly.
+-      '';
+-    };
+-    telemetryPath = mkOption {
+-      type = types.str;
+-      default = "/metrics";
+-      description = lib.mdDoc ''
+-        Path under which to expose metrics.
+-      '';
+-    };
+-  };
+-
+-  serviceOpts = {
+-    serviceConfig = {
+-      PrivateDevices = true;
+-      ProtectKernelModules = true;
+-      NoNewPrivileges = true;
+-      ExecStart = ''
+-        ${pkgs.prometheus-openvpn-exporter}/bin/openvpn_exporter \
+-          -openvpn.status_paths "${concatStringsSep "," cfg.statusPaths}" \
+-          -web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
+-          -web.telemetry-path ${cfg.telemetryPath}
+-      '';
+-    };
+-  };
+-}
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 14c0cc0e1d85..15ba8bdbd5f4 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -957,31 +957,6 @@ let
+       '';
+     };
+ 
+-    openvpn = {
+-      exporterConfig = {
+-        enable = true;
+-        group = "openvpn";
+-        statusPaths = [ "/run/openvpn-test" ];
+-      };
+-      metricProvider = {
+-        users.groups.openvpn = { };
+-        services.openvpn.servers.test = {
+-          config = ''
+-            dev tun
+-            status /run/openvpn-test
+-            status-version 3
+-          '';
+-          up = "chmod g+r /run/openvpn-test";
+-        };
+-        systemd.services."openvpn-test".serviceConfig.Group = "openvpn";
+-      };
+-      exporterTest = ''
+-        wait_for_unit("openvpn-test.service")
+-        wait_for_unit("prometheus-openvpn-exporter.service")
+-        succeed("curl -sSf http://localhost:9176/metrics | grep 'openvpn_up{.*} 1'")
+-      '';
+-    };
+-
+     pgbouncer = {
+       exporterConfig = {
+         enable = true;
+diff --git a/pkgs/servers/monitoring/prometheus/openvpn-exporter.nix b/pkgs/servers/monitoring/prometheus/openvpn-exporter.nix
+deleted file mode 100644
+index 635ca0936b77..000000000000
+--- a/pkgs/servers/monitoring/prometheus/openvpn-exporter.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
+-
+-buildGoModule rec {
+-  pname = "openvpn_exporter-unstable";
+-  version = "0.3.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "kumina";
+-    repo = "openvpn_exporter";
+-    rev = "v${version}";
+-    hash = "sha256-tIB4yujZj36APGAe4doKF4YlEUnieeC8bTV+FFKxpJI=";
+-  };
+-
+-  vendorHash = "sha256-urxzQU0bBS49mBg2jm6jHNZA3MTS3DlQY7D5Fa0F/Mk=";
+-
+-  meta = with lib; {
+-    inherit (src.meta) homepage;
+-    description = "Prometheus exporter for OpenVPN";
+-    broken = true;
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index fda5e08859f5..a99908ce1fbc 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -755,6 +755,7 @@ mapAliases ({
+   probe-rs-cli = throw "probe-rs-cli is now part of the probe-rs package"; # Added 2023-07-03
+   processing3 = throw "'processing3' has been renamed to/replaced by 'processing'"; # Converted to throw 2023-09-10
+   prometheus-dmarc-exporter = dmarc-metrics-exporter; # added 2022-05-31
++  prometheus-openvpn-exporter = throw "'prometheus-openvpn-exporter' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-12-23
+   prometheus-speedtest-exporter = throw "prometheus-speedtest-exporter was removed as unmaintained"; # Added 2023-07-31
+   protobuf3_17 = throw "protobuf3_17 does not receive updates anymore and has been removed"; # Added 2023-05-21
+   protobuf3_19 = throw "protobuf3_19 does not receive updates anymore and has been removed"; # Added 2023-10-01
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 62278f6d5d76..9399b44f3b98 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27212,7 +27212,6 @@ with pkgs;
+   };
+   prometheus-nut-exporter = callPackage ../servers/monitoring/prometheus/nut-exporter.nix { };
+   prometheus-openldap-exporter = callPackage ../servers/monitoring/prometheus/openldap-exporter.nix { } ;
+-  prometheus-openvpn-exporter = callPackage ../servers/monitoring/prometheus/openvpn-exporter.nix { };
+   prometheus-pgbouncer-exporter = callPackage ../servers/monitoring/prometheus/pgbouncer-exporter.nix { };
+   prometheus-php-fpm-exporter = callPackage ../servers/monitoring/prometheus/php-fpm-exporter.nix { };
+   prometheus-pihole-exporter = callPackage ../servers/monitoring/prometheus/pihole-exporter.nix {  };

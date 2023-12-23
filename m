@@ -1,27 +1,17 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam/u2f: implement RFC0042
-Date: Sat, 23 Dec 2023 17:34:49 +0000
-Message-ID: <276106.rc1435660680@nixpkgs.nixlore.dev>
-In-Reply-To: <276106.rc1435656026@nixpkgs.nixlore.dev>
-References: <276106@nixpkgs.nixlore.dev> <276106.rc1435656026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-helper: unstable-2023-09-16 -> unstable-2023-12-22
+Date: Sat, 23 Dec 2023 17:38:09 +0000
+Message-ID: <276262.r1795458868@nixpkgs.nixlore.dev>
+In-Reply-To: <276262@nixpkgs.nixlore.dev>
+References: <276262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276106#discussion_r1435660680
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276262#pullrequestreview-1795458868
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -1200,33 +1152,106 @@ in
-> [...]
-> +          Options to pass to the PAM module.
->  
-> -          If you set this option to `true`,
-> -          `cue` option is added to `pam-u2f`
-> -          module and reminder message will be displayed.
-> +          Boolean values render just the key if true, and nothing if false.
-> +          Null values are ignored.
-> +          All other values are rendered as key-value pairs.
+Approved.
 
-I've thought about this too, will do.
+Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>

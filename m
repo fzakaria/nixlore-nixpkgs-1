@@ -1,15 +1,19 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] In-kernel Rust on Linux (Optional) (2nd Attempt)
-Date: Sat, 23 Dec 2023 09:23:43 +0000
-Message-ID: <272029.c1868250963@nixpkgs.nixlore.dev>
-In-Reply-To: <272029@nixpkgs.nixlore.dev>
-References: <272029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer-tools: mention PulseAudio+PipeWire instead of ALSA+PulseAudio in generated config
+Date: Sat, 23 Dec 2023 10:05:42 +0000
+Message-ID: <271668.r1795422746@nixpkgs.nixlore.dev>
+In-Reply-To: <271668@nixpkgs.nixlore.dev>
+References: <271668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272029#issuecomment-1868250963
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271668#pullrequestreview-1795422746
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm probably not going to be able to work on this for the next few weeks, because I'm traveling. 🏝️ If anyone has time to push this forwt, that would be great!
+Approved.
+
+It makes sense
+
+Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>

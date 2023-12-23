@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datasette: 0.64.5 -> 0.64.6
-Date: Sat, 23 Dec 2023 19:22:13 +0000
-Message-ID: <276358.patch.132d6f7fd479@nixpkgs.nixlore.dev>
-In-Reply-To: <276358@nixpkgs.nixlore.dev>
-References: <276358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ustream-ssl-wolfssl: add missing openssl dependency
+Date: Sat, 23 Dec 2023 19:30:06 +0000
+Message-ID: <276145.c1868356718@nixpkgs.nixlore.dev>
+In-Reply-To: <276145@nixpkgs.nixlore.dev>
+References: <276145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276358/commits/132d6f7fd479c5f1e967445497724762b129d431
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276145#issuecomment-1868356718
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datasette/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> my gut tells me that ustream-ssl needing openssl when built against wolfssl is an implementation detail a larger scope shouldn't really be concerned about, and adding the argument basically distributes this logic over more files.
 
-diff --git a/pkgs/development/python-modules/datasette/default.nix b/pkgs/development/python-modules/datasette/default.nix
-index e5d169b6d3cc..b89d5bbd06ee 100644
---- a/pkgs/development/python-modules/datasette/default.nix
-+++ b/pkgs/development/python-modules/datasette/default.nix
-@@ -29,7 +29,7 @@
- 
- buildPythonPackage rec {
-   pname = "datasette";
--  version = "0.64.5";
-+  version = "0.64.6";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     owner = "simonw";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-cCzvltq3DFbfRp0gO8RQxGUwBtYJcJoeYHIz06FA7vM=";
-+    hash = "sha256-chU0AFaVfkJMRwraX/Ky0e6/g3ZSZ2efNIJ15veqFmg=";
-   };
- 
-   postPatch = ''
+we already put that logic into another file (with ssl_implementation = wolfssl; instead of using "useWolfssl" as a flag on the package) so going with the additional argument sounds like the logical thing to do

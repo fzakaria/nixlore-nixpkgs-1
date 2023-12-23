@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.11] brave: 1.61.101 -> 1.61.109
-Date: Sat, 23 Dec 2023 11:01:16 +0000
-Message-ID: <276274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] brave: add buckley310 to maintainers
+Date: Sat, 23 Dec 2023 11:01:17 +0000
+Message-ID: <276274.patch.7afdf516499a@nixpkgs.nixlore.dev>
+In-Reply-To: <276274@nixpkgs.nixlore.dev>
+References: <276274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276274/commits/7afdf516499a8de705705a9e2e92862ab309fe32
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #275875.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 5f053b3720f0dba50b0c14f85e9775800e1cedb4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/276274
-base-commit: 29dffc4ac97f28ed5b5035dfd9db17db0ffa1e3d
+ pkgs/applications/networking/browsers/brave/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index b8dd53383c98..7956930b2d1a 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -205,7 +205,7 @@ stdenv.mkDerivation rec {
+     '';
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.mpl20;
+-    maintainers = with maintainers; [ uskudnik rht jefflabonte nasirhm ];
++    maintainers = with maintainers; [ uskudnik rht jefflabonte nasirhm buckley310 ];
+     platforms = [ "x86_64-linux" ];
+   };
+ }

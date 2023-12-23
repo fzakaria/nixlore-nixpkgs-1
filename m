@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seqkit: 2.6.0 -> 2.6.1
-Date: Sat, 23 Dec 2023 08:21:11 +0000
-Message-ID: <276240.patch.02ddd820f8b7@nixpkgs.nixlore.dev>
-In-Reply-To: <276240@nixpkgs.nixlore.dev>
-References: <276240@nixpkgs.nixlore.dev>
+Subject: xfig: lines not visible while drawing them
+Date: Sat, 23 Dec 2023 08:21:55 +0000
+Message-ID: <276241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276240/commits/02ddd820f8b7076c3a3656daeefc8717e6008206
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276241
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/seqkit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+After I upgraded to nixos-23.11 I have several issues with `xfig`. For example when I try to draw a polygon, the segments are not visible while drawing, making it very difficult to draw anything.
+Also, when I group objects, the corners of the bounding box are not visible anymore. This makes it very difficult to select them for any operation.
 
-diff --git a/pkgs/applications/science/biology/seqkit/default.nix b/pkgs/applications/science/biology/seqkit/default.nix
-index 3c6ac4545442..7d1778867921 100644
---- a/pkgs/applications/science/biology/seqkit/default.nix
-+++ b/pkgs/applications/science/biology/seqkit/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "seqkit";
--  version = "2.6.0";
-+  version = "2.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "shenwei356";
-     repo = "seqkit";
-     rev = "v${version}";
--    sha256 = "sha256-ahCLPYRRH6xIRFhgpjvnw7G1AIOfrkzLKPA8t9+k9gg=";
-+    sha256 = "sha256-zdn5jyb8mQ8CXHu3bHpZ7+c6K6lwoSLnmhMspMeDzy0=";
-   };
- 
--  vendorHash = "sha256-OpLLJdwEW7UnMKr6r8+EDUlpiahfa5k9AkBqcd+SE5k=";
-+  vendorHash = "sha256-iVsLJ7UcUVTg14yEdThb6HBx6XutG0m+S9OW4iiFPUE=";
- 
-   meta = with lib; {
-     description = "cross-platform and ultrafast toolkit for FASTA/Q file manipulation";
+I suspect this is not an issue of `xfig` per se. I've tried compiling previous versions of `xfig` that I did use in the past without problems, and they now show the same problem.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install `xfig`
+2. try to draw a polygon
+
+### Expected behavior
+The normal behavior is to see polygon segments while drawing with one end following the mouse.
+
+### Screenshots
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@LeSuisse
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.68, NixOS, 23.11 (Tapir), 23.11.2130.d65bceaee0fb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(beffa): `""`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276241

@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.6.7-zen1 -> 6.6.8-zen1 ; linuxKernel.kernels.linux_lqx: 6.6.7-lqx1 -> 6.6.8-lqx1
-Date: Sat, 23 Dec 2023 12:31:39 +0000
-Message-ID: <276149.merged.1703334699@nixpkgs.nixlore.dev>
-In-Reply-To: <276149@nixpkgs.nixlore.dev>
-References: <276149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esbuild: 0.19.9 -> 0.19.10
+Date: Sat, 23 Dec 2023 12:33:03 +0000
+Message-ID: <276229.merged.1703334783@nixpkgs.nixlore.dev>
+In-Reply-To: <276229@nixpkgs.nixlore.dev>
+References: <276229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276149
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276229
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ec5d787263b45e38cfc1f77df86d2b97406969f.
+Merged into master as ec1355ab48fc4787c91d493d9f0c2fbea16ca0e7.

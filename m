@@ -1,17 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ustream-ssl-wolfssl: add missing openssl dependency
-Date: Sat, 23 Dec 2023 20:19:25 +0000
-Message-ID: <276145.r1795472222@nixpkgs.nixlore.dev>
-In-Reply-To: <276145@nixpkgs.nixlore.dev>
-References: <276145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.26.4 -> 1.26.5
+Date: Sat, 23 Dec 2023 20:19:27 +0000
+Message-ID: <276346.merged.1703362767@nixpkgs.nixlore.dev>
+In-Reply-To: <276346@nixpkgs.nixlore.dev>
+References: <276346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276145#pullrequestreview-1795472222
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276346
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
+Merged into master as 32bc4a1b232a39fe3ad06a4cb7209ef92bd13ce9.

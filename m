@@ -1,22 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update unstructured
-Date: Sat, 23 Dec 2023 10:32:52 +0000
-Message-ID: <276268.c1868264402@nixpkgs.nixlore.dev>
-In-Reply-To: <276268@nixpkgs.nixlore.dev>
-References: <276268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-helper: unstable-2023-09-16 -> unstable-2023-12-22
+Date: Sat, 23 Dec 2023 10:33:15 +0000
+Message-ID: <276262.r1795425074@nixpkgs.nixlore.dev>
+In-Reply-To: <276262@nixpkgs.nixlore.dev>
+References: <276262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276268#issuecomment-1868264402
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276262#pullrequestreview-1795425074
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 276268` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python310Packages.unstructured
-- python310Packages.unstructured.dist
-- python311Packages.unstructured
-- python311Packages.unstructured.dist
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

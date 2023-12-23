@@ -1,21 +1,23 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] orca-slicer: init at 1.8.1
-Date: Sat, 23 Dec 2023 19:08:24 +0000
-Message-ID: <275638.c1868353306@nixpkgs.nixlore.dev>
-In-Reply-To: <275638@nixpkgs.nixlore.dev>
-References: <275638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.intl: icu64 -> icu73
+Date: Sat, 23 Dec 2023 19:11:46 +0000
+Message-ID: <276054.rc1435682217@nixpkgs.nixlore.dev>
+In-Reply-To: <276054.patch.33a1b6e587ff@nixpkgs.nixlore.dev>
+References: <276054@nixpkgs.nixlore.dev> <276054.patch.33a1b6e587ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275638#issuecomment-1868353306
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276054#discussion_r1435682217
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Any progress with re-doing it with overrides?
-> 
-> I'm sorry but I haven't been able to adapt the prusa-slicer package as I'm confused by all those versions and patches that get applied. If anyone wants to pick this up, let me know if I can help test otherwise I'll continue using the flake or the less elegant package submitted here
-> 
-> This was my latest try that build, but the override is not applied correctly: https://gist.github.com/pinpox/75699f3c3468c4171ba4b244912fd1c9
+> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+> @@ -420,7 +420,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+>          }
+>          {
+>            name = "intl";
+> -          buildInputs = [ icu64 ];
+> +          buildInputs = [ icu73 ];
 
-You don’t need to use `prusa-slicer`, just reference it and its relationship to `super-slicer` as the approach you should take to packaging this. This should be a file in the same directory as `bambu-studio` that simply overrides `bambu-studio`.
+What about switching to just `icu`. So it would be always up to date. wdym @drupol

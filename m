@@ -1,13 +1,13 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] image/repart: build image with buildPackages
-Date: Sat, 23 Dec 2023 20:40:53 +0000
-Message-ID: <275283.rc1435701460@nixpkgs.nixlore.dev>
+Date: Sat, 23 Dec 2023 20:45:15 +0000
+Message-ID: <275283.rc1435702415@nixpkgs.nixlore.dev>
 In-Reply-To: <275283.rc1435696158@nixpkgs.nixlore.dev>
 References: <275283@nixpkgs.nixlore.dev> <275283.rc1435696158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275283#discussion_r1435701460
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275283#discussion_r1435702415
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      # platform's systemd, allowing for cross-compiled systems to work.
 > +      default = [ "buildPackages" "systemd" ];
 
-I don't think so, since we have the package option it gets passed to image-repart.nix directly, removing any splicing that would have been done for the `systemd` argument
+Ok, I'll take your word for it.

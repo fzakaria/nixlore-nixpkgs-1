@@ -1,23 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos-provided systemd hardening options are prone to cause problems for downstream users
-Date: Fri, 22 Dec 2023 20:02:16 +0000
-Message-ID: <270637.c1868032222@nixpkgs.nixlore.dev>
-In-Reply-To: <270637@nixpkgs.nixlore.dev>
-References: <270637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Perlless Activation
+Date: Sat, 23 Dec 2023 16:51:37 +0000
+Message-ID: <270727.rc1435650894@nixpkgs.nixlore.dev>
+In-Reply-To: <270727.patch.3df9c5ef3e7a@nixpkgs.nixlore.dev>
+References: <270727@nixpkgs.nixlore.dev> <270727.patch.3df9c5ef3e7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270637#issuecomment-1868032222
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1435650894
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anything fs related could be merged in with `// reccomendedFsHardeningFlags`. With this paradigm, yours would be `allTheFlags // { butNotThisOne = false; }`.
+> diff --git a/nixos/doc/manual/configuration/profiles/perlless.section.md b/nixos/doc/manual/configuration/profiles/perlless.section.md
+> @@ -0,0 +1,11 @@
+> +# Perlless {#sec-perlless}
+> +
+> +::: {.warning}
+> +If you enable this profile, you will NOT be able to switch to a new
 
-This would make adding anything new to allTheFlags a major undertaking and potentially breaking a lot of services. We do not have tests for everything and it is not possible to test all the functions. eg regressions like https://github.com/NixOS/nixpkgs/pull/179444 could be triggered by new hardening options.
-
-Also we shouldn't merge attrs but instead leverage the module system.
-
-> Instead of [requiring end users to learn and use `lib.mkForce`](https://github.com/NixOS/nixpkgs/pull/267319#discussion_r1407499929)
-
-lib.mkForce should be basic knowledge how to use the module system. If you get an error message with conflicting values, then this already written in the error message.
+What should be done instead?

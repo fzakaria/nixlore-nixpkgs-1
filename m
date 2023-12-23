@@ -1,15 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] xfce.xfce4-docklike-plugin: init at 0.4.1
-Date: Sat, 23 Dec 2023 19:16:52 +0000
-Message-ID: <276357.c1868354596@nixpkgs.nixlore.dev>
-In-Reply-To: <276357@nixpkgs.nixlore.dev>
-References: <276357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentabletdriver: 0.6.3.0 -> 0.6.4.0
+Date: Sat, 23 Dec 2023 19:18:15 +0000
+Message-ID: <276287.r1795466874@nixpkgs.nixlore.dev>
+In-Reply-To: <276287@nixpkgs.nixlore.dev>
+References: <276287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276357#issuecomment-1868354596
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276287#pullrequestreview-1795466874
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+LGTM.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

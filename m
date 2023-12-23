@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kitty: single-instance not properly working
-Date: Sat, 23 Dec 2023 13:31:03 +0000
-Message-ID: <276031.c1868295448@nixpkgs.nixlore.dev>
-In-Reply-To: <276031@nixpkgs.nixlore.dev>
-References: <276031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conmon: 2.1.9 -> 2.1.10
+Date: Sat, 23 Dec 2023 13:37:58 +0000
+Message-ID: <275611.merged.1703338678@nixpkgs.nixlore.dev>
+In-Reply-To: <275611@nixpkgs.nixlore.dev>
+References: <275611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276031#issuecomment-1868295448
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275611
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this works everywhere but a shortcut, I’m unsure how we can proceed here. It seems unlikely this is a kitty bug and more likely a bug elsewhere in your environment or maybe Plasma itself.
+Merged into master as f75138f3fc6c1a28b249f5ab163de96f489d464b.

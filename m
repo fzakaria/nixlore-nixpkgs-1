@@ -1,37 +1,54 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lomiri.hfd-service: Fix accountsservice interface linking
-Date: Sat, 23 Dec 2023 08:57:41 +0000
-Message-ID: <276248.patch.0c90ac55d14a@nixpkgs.nixlore.dev>
-In-Reply-To: <276248@nixpkgs.nixlore.dev>
-References: <276248@nixpkgs.nixlore.dev>
+Subject: GDM login screen doesn't show the cog wheel
+Date: Sat, 23 Dec 2023 08:59:20 +0000
+Message-ID: <276249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276248/commits/0c90ac55d14af608b00091f35fa22e62af6fb4fe
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276249
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/lomiri/services/hfd-service/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+### Describe the bug
+The GDM login screen doesn't show the cog wheel. As a consequence my Gnome session always starts in Wayland, and I'm unable to select X11.
 
-diff --git a/pkgs/desktops/lomiri/services/hfd-service/default.nix b/pkgs/desktops/lomiri/services/hfd-service/default.nix
-index cffedb0af623..e9ae4a0fe2db 100644
---- a/pkgs/desktops/lomiri/services/hfd-service/default.nix
-+++ b/pkgs/desktops/lomiri/services/hfd-service/default.nix
-@@ -31,10 +31,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # Queries pkg-config via pkg_get_variable, can't override prefix
-     substituteInPlace init/CMakeLists.txt \
--      --replace "\''${SYSTEMD_SYSTEM_DIR}" "$out/lib/systemd/system"
-+      --replace 'pkg_get_variable(SYSTEMD_SYSTEM_DIR systemd systemdsystemunitdir)' 'set(SYSTEMD_SYSTEM_DIR ''${CMAKE_INSTALL_PREFIX}/lib/systemd/system)'
-     substituteInPlace CMakeLists.txt \
--      --replace 'pkg_get_variable(AS_INTERFACES_DIR accountsservice interfacesdir)' 'set(AS_INTERFACES_DIR "''${CMAKE_INSTALL_DATADIR}/accountsservice/interfaces")' \
--      --replace 'DESTINATION ''${DBUS_INTERFACES_DIR}' 'DESTINATION ${placeholder "out"}/''${DBUS_INTERFACES_DIR}'
-+      --replace 'pkg_get_variable(AS_INTERFACES_DIR accountsservice interfacesdir)' 'set(AS_INTERFACES_DIR "''${CMAKE_INSTALL_FULL_DATADIR}/accountsservice/interfaces")' \
-+      --replace '../../dbus-1/interfaces' "\''${CMAKE_INSTALL_PREFIX}/\''${DBUS_INTERFACES_DIR}" \
-+      --replace 'DESTINATION ''${DBUS_INTERFACES_DIR}' 'DESTINATION ''${CMAKE_INSTALL_PREFIX}/''${DBUS_INTERFACES_DIR}'
-     substituteInPlace src/CMakeLists.txt \
-       --replace "\''${DBUS_INTERFACES_DIR}/org.freedesktop.Accounts.xml" '${accountsservice}/share/dbus-1/interfaces/org.freedesktop.Accounts.xml'
-   '';
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. set `services.xserver.desktopManager.gnome.enable = true;  services.xserver.displayManager.gdm.enable = true;` in your NixOS `configuration.nix`file
+2. re-boot
+
+### Expected behavior
+Usually I was seeing the cog wheel at the bottom right of the screen, allowing me to select either Gnome on Wayland or on X11.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@jtojnar
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.68, NixOS, 23.11 (Tapir), 23.11.2130.d65bceaee0fb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(beffa): `""`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276249

@@ -1,45 +1,44 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] firebird: pin to `autoconf-2.71`
-Date: Sat, 23 Dec 2023 17:10:34 +0000
-Message-ID: <276343.patch.7684034cd99d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] autoconf: 2.71 -> 2.72
+Date: Sat, 23 Dec 2023 17:10:35 +0000
+Message-ID: <276343.patch.62abc91b9fa2@nixpkgs.nixlore.dev>
 In-Reply-To: <276343@nixpkgs.nixlore.dev>
 References: <276343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276343/commits/7684034cd99d49da0dbb90853c1c5df6f4a94aa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276343/commits/62abc91b9fa2bd651bb7bb0a7f7fecb9285130c0
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `firebird` builds fail against `autconf-2.72` as:
-
-    checking for cc_r... gcc
-    ./configure: line 5894: syntax error near unexpected token `;;'
-    ./configure: line 5894: `printf "%s\n" "$as_me: WARNING: --with-system-editline specified, not found. Using bundled editline" >&2;} ;;'
-
-Upstream switched to `cmake` for new releases. Let's pin older ones to
-`autoconf-2.71`.
+Changes: https://lists.gnu.org/archive/html/info-gnu/2023-12/msg00002.html
 ---
- pkgs/servers/firebird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/misc/autoconf/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
-index e49f683da877..7e7387819ab0 100644
---- a/pkgs/servers/firebird/default.nix
-+++ b/pkgs/servers/firebird/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, libedit, autoreconfHook, zlib, unzip, libtommath, libtomcrypt, icu, superServer ? false }:
-+{ lib, stdenv, fetchFromGitHub, libedit, autoreconfHook271, zlib, unzip, libtommath, libtomcrypt, icu, superServer ? false }:
+diff --git a/pkgs/development/tools/misc/autoconf/default.nix b/pkgs/development/tools/misc/autoconf/default.nix
+index 1fcb819bd4b7..8039e36a4f20 100644
+--- a/pkgs/development/tools/misc/autoconf/default.nix
++++ b/pkgs/development/tools/misc/autoconf/default.nix
+@@ -7,18 +7,13 @@
  
- let base = {
-   pname = "firebird";
-@@ -13,7 +13,7 @@ let base = {
-     maintainers = with maintainers; [ marcweber ];
+ stdenv.mkDerivation rec {
+   pname = "autoconf";
+-  version = "2.71";
++  version = "2.72";
+   outputs = [ "out" "doc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnu/autoconf/autoconf-${version}.tar.xz";
+-    sha256 = "197sl23irn6s9pd54rxj5vcp5y8dv65jb9yfqgr2g56cxg7q6k7i";
++    hash = "sha256-uohcExlXjWyU1G6bDc60AUyq/iSQ5Deg28o/JwoiP1o=";
    };
+-  patches = [
+-    # fix stale autom4te cache race condition:
+-    #  https://savannah.gnu.org/support/index.php?110521
+-    ./2.71-fix-race.patch
+-  ];
  
--  nativeBuildInputs = [ autoreconfHook ];
-+  nativeBuildInputs = [ autoreconfHook271 ];
- 
-   buildInputs = [ libedit icu ];
- 
+   strictDeps = true;
+   nativeBuildInputs = [ m4 perl texinfo ];

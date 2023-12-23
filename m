@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unittest-cpp: fix 'Version:' field in .pc file
-Date: Sat, 23 Dec 2023 13:21:16 +0000
-Message-ID: <275245.merged.1703337676@nixpkgs.nixlore.dev>
-In-Reply-To: <275245@nixpkgs.nixlore.dev>
-References: <275245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nlohmann_json_schema_validator: init at 2.3.0
+Date: Sat, 23 Dec 2023 13:25:46 +0000
+Message-ID: <275224.rc1435602776@nixpkgs.nixlore.dev>
+In-Reply-To: <275224.rc1435165611@nixpkgs.nixlore.dev>
+References: <275224@nixpkgs.nixlore.dev> <275224.rc1435165611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275245
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275224#discussion_r1435602776
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2062f08e0146db34a3c9831ba7b0615585fe8f10.
+> diff --git a/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix b/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "JSON schema validator for JSON for Modern C++";
+> +    homepage = "https://github.com/pboettch/json-schema-validator";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ br337 ];
+> +    platforms = lib.platforms.all;
+> +  };
+
+Unless there is a clear binary the package provides which is the one users expect to be run, i oppose setting `mainProgram`. In such cases one is expected to use `lib.getExe'` or `nix shell PKG -c binary ...`.

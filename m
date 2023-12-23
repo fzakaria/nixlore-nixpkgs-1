@@ -1,15 +1,23 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xflr5: use fetchsvn instead of fetchzip
-Date: Sat, 23 Dec 2023 12:43:37 +0000
-Message-ID: <275710.merged.1703335417@nixpkgs.nixlore.dev>
-In-Reply-To: <275710@nixpkgs.nixlore.dev>
-References: <275710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] omnisharp-roslyn: 1.39.10 -> 1.39.11
+Date: Sat, 23 Dec 2023 12:48:57 +0000
+Message-ID: <275597.rc1435593885@nixpkgs.nixlore.dev>
+In-Reply-To: <275597.rc1435590347@nixpkgs.nixlore.dev>
+References: <275597@nixpkgs.nixlore.dev> <275597.rc1435590347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275710
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275597#discussion_r1435593885
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7821df52c091c7683e12c7ecd9488aee12673a0.
+> diff --git a/pkgs/development/tools/omnisharp-roslyn/default.nix b/pkgs/development/tools/omnisharp-roslyn/default.nix
+> @@ -62,7 +62,7 @@ let finalPackage = buildDotnetModule rec {
+>            send_error "timeout!\n"
+>            exit 1
+>          }
+> -        expect ".NET Core SDK ${if sdk ? version then sdk.version else sdk_6_0.version}"
+> +        expect ".NET Core SDK ${if sdk ? version then sdk.version else sdk_8_0.version}"
+
+This is called 4 times to test against 6/7/8/no-sdk and `sdk` here is the one we're testing.

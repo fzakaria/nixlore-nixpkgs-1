@@ -1,22 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cachix-watch-store: allow to set a signing key
-Date: Sat, 23 Dec 2023 16:09:34 +0000
-Message-ID: <276294.rc1435641040@nixpkgs.nixlore.dev>
-In-Reply-To: <276294.patch.25e5dfd14258@nixpkgs.nixlore.dev>
-References: <276294@nixpkgs.nixlore.dev> <276294.patch.25e5dfd14258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanata: specify linux-dev as a list
+Date: Sat, 23 Dec 2023 16:10:47 +0000
+Message-ID: <276180.c1868322979@nixpkgs.nixlore.dev>
+In-Reply-To: <276180@nixpkgs.nixlore.dev>
+References: <276180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276294#discussion_r1435641040
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276180#issuecomment-1868322979
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/cachix-watch-store.nix b/nixos/modules/services/system/cachix-watch-store.nix
-> @@ -80,6 +89,7 @@ in
->          in
->          ''
->            export CACHIX_AUTH_TOKEN="$(<"$CREDENTIALS_DIRECTORY/cachix-token")"
-> +          export CACHIX_SIGNING_KEY="$(<"$CREDENTIALS_DIRECTORY/signing-key")"
-
-same here
+@ofborg eval

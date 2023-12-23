@@ -1,15 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scaleway-cli: 2.25.0 -> 2.26.0
-Date: Sat, 23 Dec 2023 23:00:38 +0000
-Message-ID: <276227.closed.1703372438@nixpkgs.nixlore.dev>
-In-Reply-To: <276227@nixpkgs.nixlore.dev>
-References: <276227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentabletdriver: 0.6.3.0 -> 0.6.4.0
+Date: Sat, 23 Dec 2023 23:01:42 +0000
+Message-ID: <276287.merged.1703372502@nixpkgs.nixlore.dev>
+In-Reply-To: <276287@nixpkgs.nixlore.dev>
+References: <276287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276227
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276287
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7480c980f7d3cc93d9b3870b5278f7dd1c3bd5a3.

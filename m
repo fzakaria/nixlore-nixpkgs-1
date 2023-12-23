@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strongswanNM: 5.9.12 -> 5.9.13
-Date: Sat, 23 Dec 2023 15:33:20 +0000
-Message-ID: <276329.patch.574d6d954e7e@nixpkgs.nixlore.dev>
-In-Reply-To: <276329@nixpkgs.nixlore.dev>
-References: <276329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cinnamon: Unbreak sessionPath option
+Date: Sat, 23 Dec 2023 15:35:11 +0000
+Message-ID: <276060.c1868316736@nixpkgs.nixlore.dev>
+In-Reply-To: <276060@nixpkgs.nixlore.dev>
+References: <276060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276329/commits/574d6d954e7ebe13c2965fd49daa4cee19fdc88e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276060#issuecomment-1868316736
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/strongswan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Okay, I can again reproduce this :upside_down_face: , looks like this is still GDM + Cinnamon Wayland issue 
 
-diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
-index a2094802712c..8974e1b152af 100644
---- a/pkgs/tools/networking/strongswan/default.nix
-+++ b/pkgs/tools/networking/strongswan/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "strongswan";
--  version = "5.9.12"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
-+  version = "5.9.13"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
- 
-   src = fetchFromGitHub {
-     owner = "strongswan";
-     repo = "strongswan";
-     rev = version;
--    hash = "sha256-0s6I+ukA5XFAC0aJFKl9hjHDml2gMzXDn977EDxsZZ4=";
-+    hash = "sha256-uI7Ibdx6I+gd83KJ24ERmpJSMNIbsk10PszdLxpcXcQ=";
-   };
- 
-   dontPatchELF = true;
+So https://gitlab.gnome.org/GNOME/gdm/-/issues/770 suggests that probably cinnamon-session needs fix, trying to make fixes now

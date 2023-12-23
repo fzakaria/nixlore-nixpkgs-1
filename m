@@ -1,17 +1,17 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] wolfssl: 5.6.4 -> 5.6.6
-Date: Sat, 23 Dec 2023 10:11:58 +0000
-Message-ID: <276169.r1795423353@nixpkgs.nixlore.dev>
-In-Reply-To: <276169@nixpkgs.nixlore.dev>
-References: <276169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir_1_16: init at 1.16.0
+Date: Sat, 23 Dec 2023 10:14:11 +0000
+Message-ID: <276085.c1868260850@nixpkgs.nixlore.dev>
+In-Reply-To: <276085@nixpkgs.nixlore.dev>
+References: <276085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276169#pullrequestreview-1795423353
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276085#issuecomment-1868260850
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vifino <vifino@users.noreply.github.com>
+@shanesveller feel free to ping @NixOS/beam for anything elixir or erlang related !
+I think the update is pretty obviously non problematic, so I'll go ahead and merge.
+Thank you for your contribution!

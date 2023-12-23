@@ -1,59 +1,50 @@
-From: "binarycat" <binarycat@envs.net>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emacsclient-commands: init at unstable-2023-09-22
-Date: Sat, 23 Dec 2023 21:22:03 +0000
-Message-ID: <276376.patch.34d44e4c8fe4@nixpkgs.nixlore.dev>
-In-Reply-To: <276376@nixpkgs.nixlore.dev>
-References: <276376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/gpaste: also add to cinnamon session path + fix sessionPath
+Date: Sat, 23 Dec 2023 21:24:05 +0000
+Message-ID: <276377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276376/commits/34d44e4c8fe4ea740645931ce118187c2f6d13f9
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276377
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../em/emacsclient-commands/package.nix       | 34 +++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/em/emacsclient-commands/package.nix
+- cinnamon.cinnamon-session: add patch for login shell
+- nixos/gpaste: also add to cinnamon session path - fixes #276028
 
-diff --git a/pkgs/by-name/em/emacsclient-commands/package.nix b/pkgs/by-name/em/emacsclient-commands/package.nix
-new file mode 100644
-index 000000000000..8bc939fc32eb
---- /dev/null
-+++ b/pkgs/by-name/em/emacsclient-commands/package.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, fetchFromGitHub
-+, buildGoModule
-+, gnumake
-+}:
-+
-+buildGoModule {
-+  pname = "emacsclient-commands";
-+  version = "unstable-2023-09-22";
-+
-+  src = fetchFromGitHub {
-+    owner = "szermatt";
-+    repo = "emacsclient-commands";
-+    rev = "8f5c8a877794ed51f8225036e36fd5ce272b17f3";
-+    hash = "sha256-OlcB5VqWYdl0wz1y8nmG6Xgdf5IPOUQ31UG1TDxQAis=";
-+  };
-+
-+  vendorHash = "sha256-8oREed2Igz5UvUTDdOFwW5wQQy3H8Xj8epxo6gqnZFA=";
-+
-+  buildInputs = [ gnumake ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    DESTDIR=$out/ make install
-+    runHook postBuild
-+  '';
-+
-+  meta = with lib; {
-+    description = "A collection of small shell utilities that connect to a local Emacs server";
-+    homepage = "https://github.com/szermatt/emacsclient-commands";
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [ binarycat ];
-+  };
-+}
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276377
+base-commit: b141712299da1e5b5a91b5d738e8cd36f2a9edcf

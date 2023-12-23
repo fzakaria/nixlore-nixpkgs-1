@@ -1,19 +1,36 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentabletdriver: 0.6.3.0 -> 0.6.4.0
-Date: Sat, 23 Dec 2023 21:39:46 +0000
-Message-ID: <276287.c1868374363@nixpkgs.nixlore.dev>
-In-Reply-To: <276287@nixpkgs.nixlore.dev>
-References: <276287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sqltrie: 0.9.0 -> 0.11.0
+Date: Sat, 23 Dec 2023 21:45:15 +0000
+Message-ID: <276373.c1868375300@nixpkgs.nixlore.dev>
+In-Reply-To: <276373@nixpkgs.nixlore.dev>
+References: <276373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276287#issuecomment-1868374363
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276373#issuecomment-1868375300
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Pushed some fixes, it seems in my machine for some reason the hash was different (maybe they re-released, maybe GitHub changed the hashes silently like it does sometimes).
-> 
-> After removing `leaveDotGit = true`, I forgot to invalidate the hash. I feel like since I changed something in `fetchFromGithub`, it should've redownloaded the repo and told me the hashes don't match.
+Result of `nixpkgs-review pr 276373` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sadly the fetchers are not really smart, so if you say "this is the hash" and there is something that matches this hash inside your Nix store, Nix will just believe in you.
+  18 packages built:
+
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- python310Packages.dvc
+- python310Packages.dvc-data
+- python310Packages.dvc-data.dist
+- python310Packages.dvc.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python310Packages.sqltrie
+- python310Packages.sqltrie.dist
+- python311Packages.dvc-data
+- python311Packages.dvc-data.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.sqltrie
+- python311Packages.sqltrie.dist

@@ -1,40 +1,15 @@
-From: "happysalada" <raphael@megzari.com>
+From: "ipoupaille" <ipoupaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.openllm-core: 0.4.22 -> 0.4.41
-Date: Sat, 23 Dec 2023 13:50:19 +0000
-Message-ID: <276308.patch.72c55ce6a6c9@nixpkgs.nixlore.dev>
-In-Reply-To: <276308@nixpkgs.nixlore.dev>
-References: <276308@nixpkgs.nixlore.dev>
+Subject: Re: cnijfilter_2_80 : filter crash
+Date: Sat, 23 Dec 2023 13:51:21 +0000
+Message-ID: <276125.closed.1703339481@nixpkgs.nixlore.dev>
+In-Reply-To: <276125@nixpkgs.nixlore.dev>
+References: <276125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276308/commits/72c55ce6a6c9eb9d0b23b71a79af4153f7c4d554
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276125
+X-GitHub-Login: ipoupaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/openllm-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/openllm-core/default.nix b/pkgs/development/python-modules/openllm-core/default.nix
-index ab39bf6c11b9..b18017e10d18 100644
---- a/pkgs/development/python-modules/openllm-core/default.nix
-+++ b/pkgs/development/python-modules/openllm-core/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "openllm-core";
--  version = "0.4.22";
-+  version = "0.4.41";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "bentoml";
-     repo = "OpenLLM";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Hgwc4rneY0d7KZHuBIWRpndLksts5DTvaYuwZOO4sdI=";
-+    hash = "sha256-9mr6sw4/h5cYSmo1CDT2SKq4NVz1ZcoyqnYOwhlfaiQ=";
-   };
- 
-   sourceRoot = "source/openllm-core";
+Closed.

@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] annotator: init at 1.2.1
-Date: Sat, 23 Dec 2023 00:30:27 +0000
-Message-ID: <275407.r1795360622@nixpkgs.nixlore.dev>
-In-Reply-To: <275407@nixpkgs.nixlore.dev>
-References: <275407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wagtail: relax django-taggit dependency
+Date: Sat, 23 Dec 2023 01:12:11 +0000
+Message-ID: <275356.r1795366128@nixpkgs.nixlore.dev>
+In-Reply-To: <275356@nixpkgs.nixlore.dev>
+References: <275356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275407#pullrequestreview-1795360622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275356#pullrequestreview-1795366128
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

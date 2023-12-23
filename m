@@ -1,15 +1,20 @@
-From: "rjpcasalino" <rjpcasalino@users.noreply.github.com>
+From: "ipoupaille" <ipoupaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pushup: init at 0.2
-Date: Sat, 23 Dec 2023 19:57:11 +0000
-Message-ID: <276158.c1868360535@nixpkgs.nixlore.dev>
-In-Reply-To: <276158@nixpkgs.nixlore.dev>
-References: <276158@nixpkgs.nixlore.dev>
+Subject: Duperemove 0.14 crash with abort
+Date: Sat, 23 Dec 2023 20:01:16 +0000
+Message-ID: <276360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276158#issuecomment-1868360535
-X-GitHub-Login: rjpcasalino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276360
+X-GitHub-Login: ipoupaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree w/ @AndersonTorres about these comments but they are not a showstopper for me; also thanks for that example about "bad interactions"&#8212;much appreciated
+The bug is corrected in version 0.14.1 :
+https://github.com/markfasheh/duperemove/issues/329
+
+@bluescreen303
+@thoughtpolice
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276360

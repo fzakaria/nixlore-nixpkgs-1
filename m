@@ -1,15 +1,23 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cudaPackages.cuda_nvcc: patch nvcc.profile
-Date: Sat, 23 Dec 2023 13:17:22 +0000
-Message-ID: <275922.merged.1703337442@nixpkgs.nixlore.dev>
-In-Reply-To: <275922@nixpkgs.nixlore.dev>
-References: <275922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] omnisharp-roslyn: 1.39.10 -> 1.39.11
+Date: Sat, 23 Dec 2023 13:19:49 +0000
+Message-ID: <275597.rc1435601253@nixpkgs.nixlore.dev>
+In-Reply-To: <275597.rc1435590347@nixpkgs.nixlore.dev>
+References: <275597@nixpkgs.nixlore.dev> <275597.rc1435590347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275597#discussion_r1435601253
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fc12bc705326f04e14862f93202d4e649ea267d.
+> diff --git a/pkgs/development/tools/omnisharp-roslyn/default.nix b/pkgs/development/tools/omnisharp-roslyn/default.nix
+> @@ -62,7 +62,7 @@ let finalPackage = buildDotnetModule rec {
+>            send_error "timeout!\n"
+>            exit 1
+>          }
+> -        expect ".NET Core SDK ${if sdk ? version then sdk.version else sdk_6_0.version}"
+> +        expect ".NET Core SDK ${if sdk ? version then sdk.version else sdk_8_0.version}"
+
+Sorry, I'm not sure I understand. But syntax-wise I think the two expressions should amount to the same thing

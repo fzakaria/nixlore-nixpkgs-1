@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "caplod" <caplod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brave: 1.61.101 -> 1.61.109
-Date: Sat, 23 Dec 2023 11:01:17 +0000
-Message-ID: <275875.c1868269212@nixpkgs.nixlore.dev>
-In-Reply-To: <275875@nixpkgs.nixlore.dev>
-References: <275875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql-backup: fix error when db name contains a dot
+Date: Sat, 23 Dec 2023 11:05:36 +0000
+Message-ID: <275594.c1868270084@nixpkgs.nixlore.dev>
+In-Reply-To: <275594@nixpkgs.nixlore.dev>
+References: <275594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275875#issuecomment-1868269212
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275594#issuecomment-1868270084
+X-GitHub-Login: caplod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #276274
+is there anything I need to do to get this accepted?

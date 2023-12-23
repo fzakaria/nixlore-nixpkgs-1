@@ -1,99 +1,78 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.birch: init at 0.0.35
-Date: Sat, 23 Dec 2023 13:16:45 +0000
-Message-ID: <276303.patch.05a38203248f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.cachier: 2.2.1 -> 2.2.2
+Date: Sat, 23 Dec 2023 13:16:46 +0000
+Message-ID: <276303.patch.4b868c2df260@nixpkgs.nixlore.dev>
 In-Reply-To: <276303@nixpkgs.nixlore.dev>
 References: <276303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276303/commits/05a38203248f0be2a64810fba28d9afa65b97e48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276303/commits/4b868c2df260baf5c1831dfd8a2a5c3da9152bcf
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+diff: https://github.com/python-cachier/cachier/compare/v2.2.1...v2.2.2
 ---
- .../python-modules/birch/default.nix          | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/birch/default.nix
+ .../python-modules/cachier/default.nix         | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/birch/default.nix b/pkgs/development/python-modules/birch/default.nix
-new file mode 100644
-index 000000000000..3afd6d3df06a
---- /dev/null
-+++ b/pkgs/development/python-modules/birch/default.nix
-@@ -0,0 +1,60 @@
-+{ lib
-+, buildPythonPackage
+diff --git a/pkgs/development/python-modules/cachier/default.nix b/pkgs/development/python-modules/cachier/default.nix
+index 2a1fe461d51c..28159a16454c 100644
+--- a/pkgs/development/python-modules/cachier/default.nix
++++ b/pkgs/development/python-modules/cachier/default.nix
+@@ -1,29 +1,31 @@
+ { lib
+ , buildPythonPackage
+ , pythonOlder
+-, fetchPypi
 +, fetchFromGitHub
-+, setuptools
-+, strct
-+, pytestCheckHook
-+, pyyaml
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "birch";
-+  version = "0.0.35";
+ , pythonRelaxDepsHook
+ , setuptools
+ , watchdog
+ , portalocker
+-, pathtools
+ , pytestCheckHook
+ , pymongo
+ , dnspython
+ , pymongo-inmemory
+ , pandas
++, birch
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "cachier";
+-  version = "2.2.1";
+-  format = "setuptools";
++  version = "2.2.2";
 +  pyproject = true;
-+
+ 
+   disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-nm98LT87Z7yErKvIqMp93OEX9TDojqqtItgryHgSQJQ=";
 +  src = fetchFromGitHub {
-+    owner = "shaypal5";
-+    repo = "birch";
++    owner = "python-cachier";
++    repo = "cachier";
 +    rev = "v${version}";
-+    hash = "sha256-KdQZzQJvJ+logpcLQfaqqEEZJ/9VmNTQX/a4v0oBC98=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pytest.ini \
-+      --replace  \
-+        "--cov" \
-+        "#--cov"
-+  '';
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    strct
-+  ];
-+
-+  pythonImportsCheck = [
-+    "birch"
-+    "birch.casters"
-+    "birch.exceptions"
-+    "birch.paths"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pyyaml
-+  ];
-+
-+  preCheck = ''
-+    export HOME="$(mktemp -d)"
-+  '';
-+
-+
-+  meta = with lib; {
-+    description = "Simple hierarchical configuration for Python packages";
-+    homepage = "https://github.com/shaypal5/birch";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ pbsds ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 41004672a5b0..09735cf830a5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1476,6 +1476,8 @@ self: super: with self; {
++    hash = "sha256-zUZqT4SIwZRqhRS/wHIzIYVULnp5aYcytCQd17T0D/4=";
+   };
  
-   bip32 = callPackage ../development/python-modules/bip32 { };
+   pythonRemoveDeps = [ "setuptools" ];
+@@ -36,7 +38,6 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     watchdog
+     portalocker
+-    pathtools
+   ];
  
-+  birch = callPackage ../development/python-modules/birch { };
-+
-   bitarray = callPackage ../development/python-modules/bitarray { };
+   preCheck = ''
+@@ -52,6 +53,7 @@ buildPythonPackage rec {
+     dnspython
+     pymongo-inmemory
+     pandas
++    birch
+   ];
  
-   bitbox02 = callPackage ../development/python-modules/bitbox02 { };
+   disabledTests = [

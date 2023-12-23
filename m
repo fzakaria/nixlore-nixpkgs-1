@@ -1,32 +1,32 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] tty-clock: change license to bsd3
-Date: Sat, 23 Dec 2023 13:16:10 +0000
-Message-ID: <276302.patch.4711e8868124@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] tinyxml: change license to zlib
+Date: Sat, 23 Dec 2023 13:16:11 +0000
+Message-ID: <276302.patch.3b388c963bff@nixpkgs.nixlore.dev>
 In-Reply-To: <276302@nixpkgs.nixlore.dev>
 References: <276302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276302/commits/4711e8868124ad860cea902b8ab6e3223e78a9e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276302/commits/3b388c963bff85c26a0b3d3c15f6685a9e3cf5b9
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-found at https://github.com/xorg62/tty-clock/blob/master/LICENSE
+found at https://sourceforge.net/projects/tinyxml/ in license section
 ---
- pkgs/tools/misc/tty-clock/default.nix | 2 +-
+ pkgs/development/libraries/tinyxml/2.6.2.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/tty-clock/default.nix b/pkgs/tools/misc/tty-clock/default.nix
-index 32701caa64de..0abb0c668be0 100644
---- a/pkgs/tools/misc/tty-clock/default.nix
-+++ b/pkgs/tools/misc/tty-clock/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     broken = stdenv.isDarwin;
-     homepage = "https://github.com/xorg62/tty-clock";
--    license = licenses.free;
-+    license = licenses.bsd3;
-     description = "Digital clock in ncurses";
-     platforms = platforms.all;
-     maintainers = [ maintainers.koral ];
+diff --git a/pkgs/development/libraries/tinyxml/2.6.2.nix b/pkgs/development/libraries/tinyxml/2.6.2.nix
+index ebfd8e5670ff..bff932f43096 100644
+--- a/pkgs/development/libraries/tinyxml/2.6.2.nix
++++ b/pkgs/development/libraries/tinyxml/2.6.2.nix
+@@ -74,7 +74,7 @@ in stdenv.mkDerivation {
+   meta = {
+     description = "Simple, small, C++ XML parser that can be easily integrating into other programs";
+     homepage = "http://www.grinninglizard.com/tinyxml/index.html";
+-    license = lib.licenses.free;
++    license = lib.licenses.zlib;
+     platforms = lib.platforms.unix;
+   };
+ }

@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] autoconf: 2.71 -> 2.72
-Date: Sat, 23 Dec 2023 18:24:39 +0000
-Message-ID: <276343.c1868346530@nixpkgs.nixlore.dev>
-In-Reply-To: <276343@nixpkgs.nixlore.dev>
-References: <276343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] licensure: Init at 0.3.2
+Date: Sat, 23 Dec 2023 18:28:09 +0000
+Message-ID: <276339.c1868347084@nixpkgs.nixlore.dev>
+In-Reply-To: <276339@nixpkgs.nixlore.dev>
+References: <276339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276343#issuecomment-1868346530
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276339#issuecomment-1868347084
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filed https://savannah.gnu.org/support/index.php?110990 to ask if `autoconf`'s behaviour is expected here.
+The commit message should be `licensure: init at 0.3.2`

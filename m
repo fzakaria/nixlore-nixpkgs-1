@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glide-media-player: init at 0.6.1
-Date: Sat, 23 Dec 2023 02:36:28 +0000
-Message-ID: <275391.rc1435443431@nixpkgs.nixlore.dev>
+Date: Sat, 23 Dec 2023 06:02:45 +0000
+Message-ID: <275391.rc1435495055@nixpkgs.nixlore.dev>
 In-Reply-To: <275391.rc1435388715@nixpkgs.nixlore.dev>
 References: <275391@nixpkgs.nixlore.dev> <275391.rc1435388715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275391#discussion_r1435443431
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275391#discussion_r1435495055
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    }")
 > +  '';
 
-this was also already explained previously in this PR, https://github.com/NixOS/nixpkgs/pull/275391#discussion_r1435222327 and you made a similar comment in another PR which i also explained it to you https://github.com/NixOS/nixpkgs/pull/271975#discussion_r1418055980
+> Can you rather change this in gst-plugins-good and target staging? Using LD_LIBRARY_PATH is generally a bad solution and should be avoided as much as possible
 
-regardless, getting gstreamer to work out of the box would be nice.
+I have no idea... I don't really use this kind of feature and I'm not very familiar with gstreamer.

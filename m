@@ -1,56 +1,37 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lomiri.hfd-service: Fix accountsservice interface linking
-Date: Sat, 23 Dec 2023 08:57:40 +0000
-Message-ID: <276248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lomiri.hfd-service: Fix accountsservice interface linking
+Date: Sat, 23 Dec 2023 08:57:41 +0000
+Message-ID: <276248.patch.0c90ac55d14a@nixpkgs.nixlore.dev>
+In-Reply-To: <276248@nixpkgs.nixlore.dev>
+References: <276248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276248/commits/0c90ac55d14af608b00091f35fa22e62af6fb4fe
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes the following (sadly not considered critical enough to error out) install issue:
-```
--- Installing: /nix/store/q3qbrjgw2fp4dm2pm61w1955yacw7qvj-hfd-service-0.2.1/etc/dbus-1/interfaces/com.lomiri.hfd.AccountsService.Settings.xml
--- Installing: /nix/store/q3qbrjgw2fp4dm2pm61w1955yacw7qvj-hfd-service-0.2.1/share/accountsservice/interfaces
--- Symlinking: share/accountsservice/interfaces/com.lomiri.hfd.AccountsService.Settings.xml
-CMake Error: failed to create symbolic link 'share/accountsservice/interfaces/com.lomiri.hfd.AccountsService.Settings.xml': No such file or directory
-```
-Plus an unrelated-but-small change to how we deal with the wrong `SYSTEMD_SYSTEM_DIR`, based on how I plan to / already handle this kind of issue in other derivations.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/lomiri/services/hfd-service/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276248
-base-commit: 55e16f5456f0b80126915ad551299e92bc4f4fa8
+diff --git a/pkgs/desktops/lomiri/services/hfd-service/default.nix b/pkgs/desktops/lomiri/services/hfd-service/default.nix
+index cffedb0af623..e9ae4a0fe2db 100644
+--- a/pkgs/desktops/lomiri/services/hfd-service/default.nix
++++ b/pkgs/desktops/lomiri/services/hfd-service/default.nix
+@@ -31,10 +31,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # Queries pkg-config via pkg_get_variable, can't override prefix
+     substituteInPlace init/CMakeLists.txt \
+-      --replace "\''${SYSTEMD_SYSTEM_DIR}" "$out/lib/systemd/system"
++      --replace 'pkg_get_variable(SYSTEMD_SYSTEM_DIR systemd systemdsystemunitdir)' 'set(SYSTEMD_SYSTEM_DIR ''${CMAKE_INSTALL_PREFIX}/lib/systemd/system)'
+     substituteInPlace CMakeLists.txt \
+-      --replace 'pkg_get_variable(AS_INTERFACES_DIR accountsservice interfacesdir)' 'set(AS_INTERFACES_DIR "''${CMAKE_INSTALL_DATADIR}/accountsservice/interfaces")' \
+-      --replace 'DESTINATION ''${DBUS_INTERFACES_DIR}' 'DESTINATION ${placeholder "out"}/''${DBUS_INTERFACES_DIR}'
++      --replace 'pkg_get_variable(AS_INTERFACES_DIR accountsservice interfacesdir)' 'set(AS_INTERFACES_DIR "''${CMAKE_INSTALL_FULL_DATADIR}/accountsservice/interfaces")' \
++      --replace '../../dbus-1/interfaces' "\''${CMAKE_INSTALL_PREFIX}/\''${DBUS_INTERFACES_DIR}" \
++      --replace 'DESTINATION ''${DBUS_INTERFACES_DIR}' 'DESTINATION ''${CMAKE_INSTALL_PREFIX}/''${DBUS_INTERFACES_DIR}'
+     substituteInPlace src/CMakeLists.txt \
+       --replace "\''${DBUS_INTERFACES_DIR}/org.freedesktop.Accounts.xml" '${accountsservice}/share/dbus-1/interfaces/org.freedesktop.Accounts.xml'
+   '';

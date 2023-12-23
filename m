@@ -1,17 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.18.20 -> 9.18.21
-Date: Sat, 23 Dec 2023 13:28:19 +0000
-Message-ID: <275800.r1795438703@nixpkgs.nixlore.dev>
-In-Reply-To: <275800@nixpkgs.nixlore.dev>
-References: <275800@nixpkgs.nixlore.dev>
+Subject: Re: kitty: single-instance not properly working
+Date: Sat, 23 Dec 2023 13:31:03 +0000
+Message-ID: <276031.c1868295448@nixpkgs.nixlore.dev>
+In-Reply-To: <276031@nixpkgs.nixlore.dev>
+References: <276031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275800#pullrequestreview-1795438703
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276031#issuecomment-1868295448
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+Since this works everywhere but a shortcut, I’m unsure how we can proceed here. It seems unlikely this is a kitty bug and more likely a bug elsewhere in your environment or maybe Plasma itself.

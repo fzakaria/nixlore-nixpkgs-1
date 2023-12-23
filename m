@@ -1,17 +1,15 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raft-cowsql: 0.18.2 -> 0.18.3
-Date: Sat, 23 Dec 2023 05:32:13 +0000
-Message-ID: <276194.r1795401391@nixpkgs.nixlore.dev>
-In-Reply-To: <276194@nixpkgs.nixlore.dev>
-References: <276194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resvg: 0.36.0 -> 0.37.0
+Date: Sat, 23 Dec 2023 05:40:01 +0000
+Message-ID: <276204.merged.1703310001@nixpkgs.nixlore.dev>
+In-Reply-To: <276204@nixpkgs.nixlore.dev>
+References: <276204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276194#pullrequestreview-1795401391
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276204
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>
+Merged into master as 07259c3444ae83a5b5b2216f6b84eac6c751997f.

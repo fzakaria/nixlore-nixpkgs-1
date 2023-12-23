@@ -1,17 +1,29 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir_1_16: init at 1.16.0
-Date: Sat, 23 Dec 2023 14:04:02 +0000
-Message-ID: <276085.c1868300893@nixpkgs.nixlore.dev>
-In-Reply-To: <276085@nixpkgs.nixlore.dev>
-References: <276085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.kqueue: init at 0.3.0
+Date: Sat, 23 Dec 2023 14:06:43 +0000
+Message-ID: <276109.rc1435613021@nixpkgs.nixlore.dev>
+In-Reply-To: <276109.patch.b3cfda8184b1@nixpkgs.nixlore.dev>
+References: <276109@nixpkgs.nixlore.dev> <276109.patch.b3cfda8184b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276085#issuecomment-1868300893
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276109#discussion_r1435613021
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Per https://hexdocs.pm/elixir/1.16.0/compatibility-and-deprecations.html , upstream support for 1.10 and 1.11 has been dropped but are still declared here in nixpkgs. Should I remove those as well?
+> diff --git a/pkgs/development/ocaml-modules/kqueue/default.nix b/pkgs/development/ocaml-modules/kqueue/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    hash = "sha256-MKRCyN6q9euTEgHIhldGGH8FwuLblWYNG+SiCMWBP6Y=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    dune-configurator
+> +    ppx_expect
+> +    ppx_optcomp
+> +  ];
 
-Yes, if upstream has dropped support than we should as well.
+None of these libraries need to be propagated (i.e., use `buildInputs` in place of `propagatedBuildInputs`).
+
+Moreover, `ppx_expect` belongs to `checkInputs`.

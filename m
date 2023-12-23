@@ -1,17 +1,20 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django-mdeditor: init at 0.1.20
-Date: Sat, 23 Dec 2023 00:01:06 +0000
-Message-ID: <276162.r1795355335@nixpkgs.nixlore.dev>
-In-Reply-To: <276162@nixpkgs.nixlore.dev>
-References: <276162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] wolfssl: 5.6.4 -> 5.6.6
+Date: Sat, 23 Dec 2023 00:17:02 +0000
+Message-ID: <276169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276162#pullrequestreview-1795355335
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276169
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-23.11`, triggered by a label in #275527.
 
-maintainer is missing. everything else looks good to me
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276169
+base-commit: 1d2703291de6b232a1176bce4a5301d112df49f3

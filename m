@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pharo: 10.0.8 -> 10.0.9
-Date: Sat, 23 Dec 2023 07:17:40 +0000
-Message-ID: <275934.rc1435512522@nixpkgs.nixlore.dev>
-In-Reply-To: <275934.patch.8fec2c0ae763@nixpkgs.nixlore.dev>
-References: <275934@nixpkgs.nixlore.dev> <275934.patch.8fec2c0ae763@nixpkgs.nixlore.dev>
+Date: Sat, 23 Dec 2023 07:25:21 +0000
+Message-ID: <275934.rc1435514439@nixpkgs.nixlore.dev>
+In-Reply-To: <275934.rc1435512522@nixpkgs.nixlore.dev>
+References: <275934@nixpkgs.nixlore.dev> <275934.rc1435512522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275934#discussion_r1435512522
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275934#discussion_r1435514439
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      platforms = lib.platforms.linux;
 > +      mainProgram = "pharo";
 
-Please keep attributes sorted alphabetically
+Sorted.

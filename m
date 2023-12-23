@@ -1,32 +1,32 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] tinyxml: change license to zlib
-Date: Sat, 23 Dec 2023 13:16:11 +0000
-Message-ID: <276302.patch.3b388c963bff@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] taskopen: change license to gpl2Plus
+Date: Sat, 23 Dec 2023 13:16:12 +0000
+Message-ID: <276302.patch.88c08be88ffd@nixpkgs.nixlore.dev>
 In-Reply-To: <276302@nixpkgs.nixlore.dev>
 References: <276302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276302/commits/3b388c963bff85c26a0b3d3c15f6685a9e3cf5b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276302/commits/88c08be88ffd6266451c3a547122aa55f31a2576
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-found at https://sourceforge.net/projects/tinyxml/ in license section
+found at https://github.com/jschlatow/taskopen/blob/master/LICENSE
 ---
- pkgs/development/libraries/tinyxml/2.6.2.nix | 2 +-
+ pkgs/applications/misc/taskopen/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/tinyxml/2.6.2.nix b/pkgs/development/libraries/tinyxml/2.6.2.nix
-index ebfd8e5670ff..bff932f43096 100644
---- a/pkgs/development/libraries/tinyxml/2.6.2.nix
-+++ b/pkgs/development/libraries/tinyxml/2.6.2.nix
-@@ -74,7 +74,7 @@ in stdenv.mkDerivation {
-   meta = {
-     description = "Simple, small, C++ XML parser that can be easily integrating into other programs";
-     homepage = "http://www.grinninglizard.com/tinyxml/index.html";
--    license = lib.licenses.free;
-+    license = lib.licenses.zlib;
-     platforms = lib.platforms.unix;
+diff --git a/pkgs/applications/misc/taskopen/default.nix b/pkgs/applications/misc/taskopen/default.nix
+index 88050d2f449d..54361a0fbbd5 100644
+--- a/pkgs/applications/misc/taskopen/default.nix
++++ b/pkgs/applications/misc/taskopen/default.nix
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+     description = "Script for taking notes and open urls with taskwarrior";
+     homepage = "https://github.com/ValiValpas/taskopen";
+     platforms = platforms.linux;
+-    license = licenses.free;
++    license = licenses.gpl2Plus;
+     maintainers = [ maintainers.winpat ];
    };
  }

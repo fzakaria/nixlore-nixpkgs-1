@@ -1,150 +1,49 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "soispha" <soispha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] roxterm: refactor
-Date: Sat, 23 Dec 2023 16:44:29 +0000
-Message-ID: <276338.patch.c78d30f97f80@nixpkgs.nixlore.dev>
-In-Reply-To: <276338@nixpkgs.nixlore.dev>
-References: <276338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] licensure: Init at 0.3.2
+Date: Sat, 23 Dec 2023 16:46:42 +0000
+Message-ID: <276339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276338/commits/c78d30f97f809ef0e5c32fa67eb8c3c6f8ccd373
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276339
+X-GitHub-Login: soispha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Input list elements separated once per line
-- finalAttrs design pattern
-- meta updates:
-  - changelog
-  - description
-  - longDescription
-  - mainProgram
-- adopted by AndersonTorres
----
- pkgs/by-name/ro/roxterm/package.nix | 101 ++++++++++++++++++++++------
- 1 file changed, 80 insertions(+), 21 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ro/roxterm/package.nix b/pkgs/by-name/ro/roxterm/package.nix
-index 6b34c779ba2e..8b4f2e79c2be 100644
---- a/pkgs/by-name/ro/roxterm/package.nix
-+++ b/pkgs/by-name/ro/roxterm/package.nix
-@@ -1,39 +1,98 @@
--{ at-spi2-core, cmake, dbus, dbus-glib, docbook_xsl, libepoxy, fetchFromGitHub
--, glib, gtk3, harfbuzz, libXdmcp, libXtst, libpthreadstubs
--, libselinux, libsepol, libtasn1, libxkbcommon, libxslt, p11-kit, pcre2
--, pkg-config, lib, stdenv, util-linuxMinimal, vte, wrapGAppsHook, xmlto, nixosTests
-+{
-+  at-spi2-core
-+, cmake
-+, dbus
-+, dbus-glib
-+, docbook_xsl
-+, fetchFromGitHub
-+, glib
-+, gtk3
-+, harfbuzz
-+, lib
-+, libXdmcp
-+, libXtst
-+, libepoxy
-+, libpthreadstubs
-+, libselinux
-+, libsepol
-+, libtasn1
-+, libxkbcommon
-+, libxslt
-+, nixosTests
-+, p11-kit
-+, pcre2
-+, pkg-config
-+, stdenv
-+, util-linuxMinimal
-+, vte
-+, wrapGAppsHook
-+, xmlto
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "roxterm";
-   version = "3.14.3";
- 
-   src = fetchFromGitHub {
-     owner = "realh";
-     repo = "roxterm";
--    rev = version;
--    sha256 = "sha256-NSOGq3rN+9X4WA8Q0gMbZ9spO/dbZkzeo4zEno/Kgcs=";
-+    rev = finalAttrs.version;
-+    hash = "sha256-NSOGq3rN+9X4WA8Q0gMbZ9spO/dbZkzeo4zEno/Kgcs=";
-   };
- 
--  nativeBuildInputs = [ cmake pkg-config wrapGAppsHook libxslt ];
-+  nativeBuildInputs = [
-+    cmake
-+    libxslt
-+    pkg-config
-+    wrapGAppsHook
-+  ];
- 
--  buildInputs =
--    [ gtk3 dbus dbus-glib vte pcre2 harfbuzz libpthreadstubs libXdmcp
--      util-linuxMinimal glib docbook_xsl xmlto libselinux
--      libsepol libxkbcommon libepoxy at-spi2-core libXtst libtasn1 p11-kit
--    ];
-+  buildInputs = [
-+    at-spi2-core
-+    dbus
-+    dbus-glib
-+    docbook_xsl
-+    glib
-+    gtk3
-+    harfbuzz
-+    libXdmcp
-+    libXtst
-+    libepoxy
-+    libpthreadstubs
-+    libselinux
-+    libsepol
-+    libtasn1
-+    libxkbcommon
-+    p11-kit
-+    pcre2
-+    util-linuxMinimal
-+    vte
-+    xmlto
-+  ];
- 
-   passthru.tests.test = nixosTests.terminal-emulators.roxterm;
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/realh/roxterm";
--    license = licenses.gpl3;
--    description = "Tabbed, VTE-based terminal emulator";
-+    description = " A highly configurable terminal emulator";
-     longDescription = ''
--      Tabbed, VTE-based terminal emulator. Similar to gnome-terminal without
--      the dependencies on Gnome.
-+      ROXTerm is a terminal emulator intended to provide similar features to
-+      gnome-terminal, based on the same VTE library. It was originally designed
-+      to have a smaller footprint and quicker start-up time by not using the
-+      Gnome libraries and by using a separate applet to provide the
-+      configuration GUI, but thanks to all the features it's acquired over the
-+      years ROXTerm can probably now be accused of bloat. However, it is more
-+      configurable than gnome-terminal and aimed more at "power" users who make
-+      heavy use of terminals.
-+
-+      It still supports the ROX desktop application layout it was named after,
-+      but can also be installed in a more conventional manner for use in other
-+      desktop environments.
-     '';
--    maintainers = with maintainers; [ ];
--    platforms = platforms.linux;
-+    changelog = "https://github.com/realh/roxterm/blob/${finalAttrs.src.rev}/debian/changelog";
-+    license = with lib.licenses; [ gpl2Plus gpl3Plus lgpl3Plus ];
-+    mainProgram = "roxterm";
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = lib.platforms.linux;
-   };
--}
-+})
+[licensure](https://github.com/chasinglogic/licensure) is a rust based tool used to automatically generate license headers for your source code files.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276339
+base-commit: 8f3c9dec12d8eafaa09de23e7f737d95eaf640ff

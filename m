@@ -1,15 +1,25 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: update the appimageTools section content and examples
-Date: Sat, 23 Dec 2023 10:36:25 +0000
-Message-ID: <276029.merged.1703327785@nixpkgs.nixlore.dev>
-In-Reply-To: <276029@nixpkgs.nixlore.dev>
-References: <276029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brave: 1.61.101 -> 1.61.109
+Date: Sat, 23 Dec 2023 11:00:26 +0000
+Message-ID: <275875.r1795427165@nixpkgs.nixlore.dev>
+In-Reply-To: <275875@nixpkgs.nixlore.dev>
+References: <275875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276029
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275875#pullrequestreview-1795427165
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e525be5a078d47c9162963de7991042f096c4ed8.
+Approved.
+
+Looks okay, browsed a few pages did not see any issue.
+
+Result of `nixpkgs-review pr 275875` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- brave
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

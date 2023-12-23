@@ -1,19 +1,15 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runelite: 2.6.11 -> 2.6.12
-Date: Sat, 23 Dec 2023 22:40:26 +0000
-Message-ID: <276216.r1795504282@nixpkgs.nixlore.dev>
-In-Reply-To: <276216@nixpkgs.nixlore.dev>
-References: <276216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaleway-cli: 2.25.0 -> 2.26.0
+Date: Sat, 23 Dec 2023 22:40:32 +0000
+Message-ID: <276227.c1868382592@nixpkgs.nixlore.dev>
+In-Reply-To: <276227@nixpkgs.nixlore.dev>
+References: <276227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276216#pullrequestreview-1795504282
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276227#issuecomment-1868382592
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The upstream diff is just a macos JVM update and a comment fix, no functional changes for us.
-
-Reviewed-by: majiru <majiru@users.noreply.github.com>
+Closing as https://github.com/NixOS/nixpkgs/pull/276378 could be merged instead

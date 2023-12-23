@@ -1,49 +1,87 @@
-From: "winston" <hey@winston.sh>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yabai: 6.0.1 -> 6.0.2
-Date: Sat, 23 Dec 2023 21:46:56 +0000
-Message-ID: <276384.patch.308f38826e60@nixpkgs.nixlore.dev>
-In-Reply-To: <276384@nixpkgs.nixlore.dev>
-References: <276384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wlroots: 0.17.0 -> 0.17.1
+Date: Sat, 23 Dec 2023 21:48:05 +0000
+Message-ID: <276322.r1795498889@nixpkgs.nixlore.dev>
+In-Reply-To: <276322@nixpkgs.nixlore.dev>
+References: <276322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276384/commits/308f38826e60ee864a249e3ae7aecd02674bfedb
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276322#pullrequestreview-1795498889
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/yabai/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
-index 417d25400a47..fd63ee56d98f 100644
---- a/pkgs/os-specific/darwin/yabai/default.nix
-+++ b/pkgs/os-specific/darwin/yabai/default.nix
-@@ -17,7 +17,7 @@
- 
- let
-   pname = "yabai";
--  version = "6.0.1";
-+  version = "6.0.2";
- 
-   test-version = testers.testVersion {
-     package = yabai;
-@@ -53,7 +53,7 @@ in
- 
-     src = fetchzip {
-       url = "https://github.com/koekeishiya/yabai/releases/download/v${version}/yabai-v${version}.tar.gz";
--      hash = "sha256-CXkGVoJcGSkooxe7eIhwaM6FkOI45NVw5jdLJAzgFBM=";
-+      hash = "sha256-aFM0rtHrHsLEziDWhRwqeCy70dSAOAX4HDpqHqvnoWs=";
-     };
- 
-     nativeBuildInputs = [
-@@ -89,7 +89,7 @@ in
-       owner = "koekeishiya";
-       repo = "yabai";
-       rev = "v${version}";
--      hash = "sha256-u+MkGd/rkT1RVkzC2IcAcFM9eClFdj3WBFnftUVwkwc=";
-+      hash = "sha256-VI7Gu5Y50Ed65ZUrseMXwmW/iovlRbAJGlPD7Ooajqw=";
-     };
- 
-     nativeBuildInputs = [
+Result of `nixpkgs-review pr 276322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- python310Packages.qtile-extras
+- python310Packages.qtile-extras.dist
+- python311Packages.qtile-extras
+- python311Packages.qtile-extras.dist
+
+  57 packages built:
+
+- bottles
+- bottles-unwrapped
+- cage
+- cagebreak
+- dwl
+- dwl.man
+- gamescope
+- gamescope.lib
+- grimblast
+- hdrop
+- hikari
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprpicker
+- hyprshot
+- labwc
+- labwc.man
+- nwg-panel
+- nwg-panel.dist
+- phoc
+- phosh
+- phosh-mobile-settings
+- python310Packages.pywlroots
+- python310Packages.pywlroots.dist
+- python310Packages.qtile
+- python310Packages.qtile.dist
+- python311Packages.pywlroots
+- python311Packages.pywlroots.dist
+- python311Packages.qtile
+- python311Packages.qtile.dist
+- qtile
+- river
+- rivercarro
+- sway
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- sway-unwrapped
+- swayfx
+- swayfx-unwrapped
+- tinywl
+- waybar
+- waybox
+- wayfire
+- wayfirePlugins.wayfire-plugins-extra
+- wayfirePlugins.wcm
+- wayfirePlugins.wf-shell
+- wio
+- wlprop
+- wlroots (wlroots_0_17)
+- wlroots.examples (wlroots_0_17.examples)
+- wlroots_0_15
+- wlroots_0_15.examples
+- wlroots_0_16
+- wlroots_0_16.examples
+- xdg-desktop-portal-hyprland
+
+qtile-extras fail on master too
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

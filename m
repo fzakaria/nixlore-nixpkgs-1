@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] invidtui: 0.3.6 -> 0.3.7
-Date: Sat, 23 Dec 2023 21:30:01 +0000
-Message-ID: <276379.patch.7f8d624c1c46@nixpkgs.nixlore.dev>
-In-Reply-To: <276379@nixpkgs.nixlore.dev>
-References: <276379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentabletdriver: 0.6.3.0 -> 0.6.4.0
+Date: Sat, 23 Dec 2023 21:30:04 +0000
+Message-ID: <276287.c1868373184@nixpkgs.nixlore.dev>
+In-Reply-To: <276287@nixpkgs.nixlore.dev>
+References: <276287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276379/commits/7f8d624c1c46423f27c8282dbae89d896028548f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276287#issuecomment-1868373184
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/invidtui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 276287` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/in/invidtui/package.nix b/pkgs/by-name/in/invidtui/package.nix
-index bf92bfbedc64..a0def40e132c 100644
---- a/pkgs/by-name/in/invidtui/package.nix
-+++ b/pkgs/by-name/in/invidtui/package.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "invidtui";
--  version = "0.3.6";
-+  version = "0.3.7";
- 
-   src = fetchFromGitHub {
-     owner = "darkhz";
-     repo = "invidtui";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-zUr0zrIJPpqhHvL7PFFN7cgcgBXV+WHO/eRes7+HzxM=";
-+    hash = "sha256-bzstO6xaVdu7u1vBgwUjnJ9CEep0UHT73FbybBRd8y8=";
-   };
- 
--  vendorHash = "sha256-cKvY3/3N3SESBVol7Af3M3mJaPwxLzd/rKN8P+qh7sY=";
-+  vendorHash = "sha256-F0Iyy8H6ZRYiAlMdYGQS2p2hFN9ICmfTiRP/F9kpW7c=";
- 
-   doCheck = true;
- 
+  1 package built:
+
+- opentabletdriver

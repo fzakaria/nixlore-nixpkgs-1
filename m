@@ -1,46 +1,15 @@
-From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwjs: 0.82.0 -> 0.83.0
-Date: Sat, 23 Dec 2023 23:34:31 +0000
-Message-ID: <276397.patch.83078b0c86ce@nixpkgs.nixlore.dev>
-In-Reply-To: <276397@nixpkgs.nixlore.dev>
-References: <276397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] wolfssl: 5.6.4 -> 5.6.6
+Date: Sat, 23 Dec 2023 23:35:13 +0000
+Message-ID: <276169.c1868389584@nixpkgs.nixlore.dev>
+In-Reply-To: <276169@nixpkgs.nixlore.dev>
+References: <276169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276397/commits/83078b0c86cee197644a983deeedb5a08a6fb790
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276169#issuecomment-1868389584
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/nwjs/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/tools/nwjs/default.nix b/pkgs/development/tools/nwjs/default.nix
-index f88dc1f3f905..752ec8b70188 100644
---- a/pkgs/development/tools/nwjs/default.nix
-+++ b/pkgs/development/tools/nwjs/default.nix
-@@ -85,7 +85,7 @@ let
-     extraOutputsToInstall = [ "lib" "out" ];
-   };
- 
--  version = "0.82.0";
-+  version = "0.83.0";
- in
- stdenv.mkDerivation {
-   pname = "nwjs";
-@@ -96,10 +96,10 @@ stdenv.mkDerivation {
-     in fetchurl {
-       url = "https://dl.nwjs.io/v${version}/nwjs-${flavor}v${version}-linux-${bits}.tar.gz";
-       hash = {
--        "sdk-ia32" = "sha256-aIRnZDslOhoD5F0coX43VNFWGEImPU5oq9Roc4jYfsY=";
--        "sdk-x64" = "sha256-rKbnNAq9AVjSUjTipYze2VHiVi0RnZZsdQj1725DPd0=";
--        "ia32" = "sha256-pA53+A+EtS7m6026jPlC3vFxb2iheS4peDJFNkQAf/s=";
--        "x64" = "sha256-hRih8o8hBbYBEes3Z62PSMIC720SLRa3t2rL/5LaJAE=";
-+        "sdk-ia32" = "sha256-Sps0XFOnnJIkDRPI+PJSjseF8cyaYvXXs4ZeVI8mcm8=";
-+        "sdk-x64" = "sha256-qsNPfmDQK/BZzMTlX9MDaV7KZsU32YQ1B/Qh/EHIZrQ=";
-+        "ia32" = "sha256-99+EU4Kg8lH8facRmIl2SV3GyWUw46rGYpso5QSP//k=";
-+        "x64" = "sha256-y0oBVvVguRDe391EsQs6qYqkTRPzUfm50m6NDOZh+7o=";
-       }."${flavor + bits}";
-     };
- 
+No, I just didn't get a chance to `nixpkgs-review` this and feel we should be testing backports to stable branches _more_ thoroughly than unstable merges. It would also be helpful if we all commented what we've tested so we can avoid getting sloppy.

@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kops: 1.28.1 -> 1.28.2
-Date: Sat, 23 Dec 2023 17:07:59 +0000
-Message-ID: <276138.c1868333072@nixpkgs.nixlore.dev>
-In-Reply-To: <276138@nixpkgs.nixlore.dev>
-References: <276138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] wolfssl: 5.6.4 -> 5.6.6
+Date: Sat, 23 Dec 2023 17:08:04 +0000
+Message-ID: <276169.merged.1703351284@nixpkgs.nixlore.dev>
+In-Reply-To: <276169@nixpkgs.nixlore.dev>
+References: <276169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276138#issuecomment-1868333072
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276169
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addressed in #276139
+Merged into release-23.11 as c7131d6c1c3c65bdb9349bd31b6d2573b02de331.

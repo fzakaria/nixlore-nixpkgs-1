@@ -1,40 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.xmlschema: 2.5.0 -> 2.5.1
-Date: Sat, 23 Dec 2023 02:12:34 +0000
-Message-ID: <276181.patch.899052e95048@nixpkgs.nixlore.dev>
-In-Reply-To: <276181@nixpkgs.nixlore.dev>
-References: <276181@nixpkgs.nixlore.dev>
+Subject: Documentation: `systemd.network.networks.<name>.DHCP` must be yes/no
+Date: Sat, 23 Dec 2023 02:16:00 +0000
+Message-ID: <276182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276181/commits/899052e95048999ee5f7e5ad10e1f80972d48479
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276182
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xmlschema/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Problem
 
-diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
-index a8e595e49792..c0100480870a 100644
---- a/pkgs/development/python-modules/xmlschema/default.nix
-+++ b/pkgs/development/python-modules/xmlschema/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "xmlschema";
--  version = "2.5.0";
-+  version = "2.5.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "sissaschool";
-     repo = "xmlschema";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ETWD+i0VJbmfSHFvOsRkuzScKZdEyr6It3+U5Q7cQbQ=";
-+    hash = "sha256-qUc67KdCcnPZszgUiET9T8vpmI1QoM95vzLPAU+4lnI=";
-   };
- 
-   propagatedBuildInputs = [
+Setting `<name>.DHCP` or `<name>.networkConfig.DHCP` to `true` or `"true"` results in error. While other options can be set to `true`/`false` normally.
+
+The document only describes it as `null or string`, it's entirely unclear what strings it expects, and it's also inconsistent.
+
+## Proposal
+
+make the DHCP option accept `true`/`false`, or update documentation
+
+## Checklist
+
+- [ ] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [ ] checked [open documentation issues] for possible duplicates
+- [ ] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276182

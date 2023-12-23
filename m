@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.gnome-nibbles:_3.38.3_=E2=86=92_4.0.1?=
-Date: Sat, 23 Dec 2023 16:32:40 +0000
-Message-ID: <274833.merged.1703349160@nixpkgs.nixlore.dev>
-In-Reply-To: <274833@nixpkgs.nixlore.dev>
-References: <274833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bochs: 2.7 -> 2.7-unstable-2023-12-16
+Date: Sat, 23 Dec 2023 16:47:31 +0000
+Message-ID: <275054.c1868329458@nixpkgs.nixlore.dev>
+In-Reply-To: <275054@nixpkgs.nixlore.dev>
+References: <275054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274833
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275054#issuecomment-1868329458
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 574ac1e631d07266871b2330b9f4e210b4dfcddc.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3141

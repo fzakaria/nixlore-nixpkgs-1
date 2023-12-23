@@ -1,47 +1,48 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.strct: init at 0.0.32
-Date: Sat, 23 Dec 2023 13:16:44 +0000
-Message-ID: <276303.patch.809b19d7cb81@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.birch: init at 0.0.35
+Date: Sat, 23 Dec 2023 13:16:45 +0000
+Message-ID: <276303.patch.05a38203248f@nixpkgs.nixlore.dev>
 In-Reply-To: <276303@nixpkgs.nixlore.dev>
 References: <276303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276303/commits/809b19d7cb813970117f3991526f7d0a167e85fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276303/commits/05a38203248f0be2a64810fba28d9afa65b97e48
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/strct/default.nix          | 52 +++++++++++++++++++
+ .../python-modules/birch/default.nix          | 60 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/strct/default.nix
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/birch/default.nix
 
-diff --git a/pkgs/development/python-modules/strct/default.nix b/pkgs/development/python-modules/strct/default.nix
+diff --git a/pkgs/development/python-modules/birch/default.nix b/pkgs/development/python-modules/birch/default.nix
 new file mode 100644
-index 000000000000..7244002d4169
+index 000000000000..3afd6d3df06a
 --- /dev/null
-+++ b/pkgs/development/python-modules/strct/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/birch/default.nix
+@@ -0,0 +1,60 @@
 +{ lib
-+, fetchFromGitHub
 +, buildPythonPackage
++, fetchFromGitHub
 +, setuptools
++, strct
 +, pytestCheckHook
-+, sortedcontainers
++, pyyaml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "strct";
-+  version = "0.0.32";
++  pname = "birch";
++  version = "0.0.35";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "shaypal5";
-+    repo = "strct";
++    repo = "birch";
 +    rev = "v${version}";
-+    hash = "sha256-ctafvdfSOdp7tlCUYg7d5XTXR1qBcWvOVtGtNUnhYIw=";
++    hash = "sha256-KdQZzQJvJ+logpcLQfaqqEEZJ/9VmNTQX/a4v0oBC98=";
 +  };
 +
 +  postPatch = ''
@@ -55,37 +56,44 @@ index 000000000000..7244002d4169
 +    setuptools
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    sortedcontainers
++  propagatedBuildInputs = [
++    strct
 +  ];
 +
 +  pythonImportsCheck = [
-+    "strct"
-+    "strct.dicts"
-+    "strct.hash"
-+    "strct.lists"
-+    "strct.sets"
-+    "strct.sortedlists"
++    "birch"
++    "birch.casters"
++    "birch.exceptions"
++    "birch.paths"
 +  ];
 +
++  nativeCheckInputs = [
++    pytestCheckHook
++    pyyaml
++  ];
++
++  preCheck = ''
++    export HOME="$(mktemp -d)"
++  '';
++
++
 +  meta = with lib; {
-+    description = "A small pure-python package for data structure related utility functions";
-+    homepage = "https://github.com/shaypal5/strct";
++    description = "Simple hierarchical configuration for Python packages";
++    homepage = "https://github.com/shaypal5/birch";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ pbsds ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9cc0aec97ed1..41004672a5b0 100644
+index 41004672a5b0..09735cf830a5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13738,6 +13738,8 @@ self: super: with self; {
+@@ -1476,6 +1476,8 @@ self: super: with self; {
  
-   strawberry-graphql = callPackage ../development/python-modules/strawberry-graphql { };
+   bip32 = callPackage ../development/python-modules/bip32 { };
  
-+  strct = callPackage ../development/python-modules/strct { };
++  birch = callPackage ../development/python-modules/birch { };
 +
-   streamdeck = callPackage ../development/python-modules/streamdeck { };
+   bitarray = callPackage ../development/python-modules/bitarray { };
  
-   streaming-form-data = callPackage ../development/python-modules/streaming-form-data { };
+   bitbox02 = callPackage ../development/python-modules/bitbox02 { };

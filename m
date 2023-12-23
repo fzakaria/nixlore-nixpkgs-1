@@ -1,27 +1,15 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] obs-studio: 29.1.3 -> 30.0.2
-Date: Sat, 23 Dec 2023 00:25:16 +0000
-Message-ID: <275544.rc1435407883@nixpkgs.nixlore.dev>
-In-Reply-To: <275544.rc1433691768@nixpkgs.nixlore.dev>
-References: <275544@nixpkgs.nixlore.dev> <275544.rc1433691768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lilypond-with-fonts: fix build of some fonts and font permissions
+Date: Sat, 23 Dec 2023 00:29:42 +0000
+Message-ID: <275300.merged.1703291382@nixpkgs.nixlore.dev>
+In-Reply-To: <275300@nixpkgs.nixlore.dev>
+References: <275300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275544#discussion_r1435407883
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275300
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -15960,6 +15960,15 @@
-> [...]
-> +    name = "Leo Liu";
-> +    email = "467195537@qq.com";
-> +    github = "running-grass";
-> +    githubId = 17241154;
-> +    keys = [{
-> +      fingerprint = "5156 0FAB FF32 83EC BC8C  EA13 9344 3660 9397 0138";
-> +    }];
-> +  };
-
-Done; thanks for catching this!
+Merged into master as 301b2a730b8367341fb1fb633a754432dab5c78a.

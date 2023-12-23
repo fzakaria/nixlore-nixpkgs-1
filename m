@@ -1,42 +1,49 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] scaleway-cli: 2.25.0 -> 2.26.0
-Date: Sat, 23 Dec 2023 21:28:56 +0000
-Message-ID: <276378.patch.4b41bb45ca1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] scaleway-cli: re-enabled `checkPhase`
+Date: Sat, 23 Dec 2023 21:28:57 +0000
+Message-ID: <276378.patch.6a64808fc877@nixpkgs.nixlore.dev>
 In-Reply-To: <276378@nixpkgs.nixlore.dev>
 References: <276378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276378/commits/4b41bb45ca1f63259c4cfa20bdb4db93184eda8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276378/commits/6a64808fc877bb901aceca2143a9e4cbb8995dcc
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/scaleway-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/admin/scaleway-cli/default.nix | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/admin/scaleway-cli/default.nix b/pkgs/tools/admin/scaleway-cli/default.nix
-index b27c95793ca2..4b1b4ae8f1fa 100644
+index 4b1b4ae8f1fa..55ded4e067b2 100644
 --- a/pkgs/tools/admin/scaleway-cli/default.nix
 +++ b/pkgs/tools/admin/scaleway-cli/default.nix
-@@ -2,16 +2,16 @@
+@@ -23,8 +23,24 @@ buildGoModule rec {
+     "-X main.BuildDate=unknown"
+   ];
  
- buildGoModule rec {
-   pname = "scaleway-cli";
--  version = "2.25.0";
-+  version = "2.26.0";
+-  # some tests require network access to scaleway's API, failing when sandboxed
+-  doCheck = false;
++  doCheck = true;
++
++  # Some tests require access to scaleway's API, failing when sandboxed
++  preCheck = ''
++    substituteInPlace internal/core/bootstrap_test.go \
++      --replace "TestInterruptError" "SkipInterruptError"
++    substituteInPlace internal/e2e/errors_test.go \
++      --replace "TestStandardErrors" "SkipStandardErrors"
++    substituteInPlace internal/e2e/human_test.go \
++      --replace "TestTestCommand" "SkipTestCommand" \
++      --replace "TestHumanCreate" "SkipHumanCreate" \
++      --replace "TestHumanList" "SkipHumanList" \
++      --replace "TestHumanUpdate" "SkipHumanUpdate" \
++      --replace "TestHumanGet" "SkipHumanGet" \
++      --replace "TestHumanDelete" "SkipHumanDelete"
++    substituteInPlace internal/e2e/sdk_errors_test.go \
++      --replace "TestSdkStandardErrors" "SkipSdkStandardErrors"
++  '';
  
-   src = fetchFromGitHub {
-     owner = "scaleway";
-     repo = "scaleway-cli";
-     rev = "v${version}";
--    sha256 = "sha256-wx/247ZNbdNdRiGLTfCig1JAjmXZX0aCHbOgelzMcyw=";
-+    sha256 = "sha256-RfXNwuynlELT7gVWjlhjaX5nKuBJM+v6eAD/JCuRyck=";
-   };
- 
--  vendorHash = "sha256-FftJsXM9sexRqBKrIeTdWh5Z0eYIK3acDNtptqqILD8=";
-+  vendorHash = "sha256-hBfEQtuBkU2fKoCd78dpp+I19lTOycItqjlcA6KByLY=";
- 
-   ldflags = [
-     "-w"
+   meta = with lib; {
+     description = "Interact with Scaleway API from the command line";

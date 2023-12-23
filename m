@@ -1,15 +1,15 @@
-From: "jbgosselin" <jbgosselin@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytest-recording: 0.13.0 -> 0.13.1
-Date: Sat, 23 Dec 2023 00:46:22 +0000
-Message-ID: <275992.r1795362767@nixpkgs.nixlore.dev>
-In-Reply-To: <275992@nixpkgs.nixlore.dev>
-References: <275992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktlint: 1.0.1 -> 1.1.0
+Date: Sat, 23 Dec 2023 01:24:27 +0000
+Message-ID: <275575.c1868163273@nixpkgs.nixlore.dev>
+In-Reply-To: <275575@nixpkgs.nixlore.dev>
+References: <275575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275992#pullrequestreview-1795362767
-X-GitHub-Login: jbgosselin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275575#issuecomment-1868163273
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checking why pytrend doesn't build
+Tested, ✅

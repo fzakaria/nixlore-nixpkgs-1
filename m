@@ -1,36 +1,21 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnijfilter_2_80: disable fortify3 hardening
-Date: Sat, 23 Dec 2023 13:07:20 +0000
-Message-ID: <276300.patch.d4c1c32dc51c@nixpkgs.nixlore.dev>
-In-Reply-To: <276300@nixpkgs.nixlore.dev>
-References: <276300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cinnamon: Unbreak sessionPath option
+Date: Sat, 23 Dec 2023 13:07:25 +0000
+Message-ID: <276060.c1868291253@nixpkgs.nixlore.dev>
+In-Reply-To: <276060@nixpkgs.nixlore.dev>
+References: <276060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276300/commits/d4c1c32dc51cecccc7a90b266e6d760e35d7728e
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276060#issuecomment-1868291253
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the cups filter crashes with hardening
+Okay, I don't have ideas this time,
 
-Fixes https://github.com/NixOS/nixpkgs/issues/276125
----
- pkgs/misc/cups/drivers/cnijfilter_2_80/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+probably we should check if the applet knows these variables, try edit `~/.local/share/cinnamon/applets/gpaste-reloaded@feuerfuchs.eu/applet.js`, and apply the following patch
 
-diff --git a/pkgs/misc/cups/drivers/cnijfilter_2_80/default.nix b/pkgs/misc/cups/drivers/cnijfilter_2_80/default.nix
-index 2b7e416eafef..1a573c032e7f 100644
---- a/pkgs/misc/cups/drivers/cnijfilter_2_80/default.nix
-+++ b/pkgs/misc/cups/drivers/cnijfilter_2_80/default.nix
-@@ -100,6 +100,10 @@ stdenv.mkDerivation {
-      them, it undoes the --set-rpath.  this prevents that. */
-   dontPatchELF = true;
- 
-+  # fortify hardening makes the filter crash
-+  # https://github.com/NixOS/nixpkgs/issues/276125
-+  hardeningDisable = [ "fortify3" ];
-+
-   meta = with lib; {
-     description = "Canon InkJet printer drivers for the iP5400, MP520, MP210, MP140, iP3500, and MP610 series.  (MP520 drivers also work for MX700.)";
-     homepage = "http://support-asia.canon-asia.com/content/EN/0100084101.html";
+https://github.com/bobby285271/cinnamon-spices-applets/commit/d0482e11b7d536344aaa0e5e8e924071093df9a0
+
+and restart cinnamon / re-add the applet and see what journal says?

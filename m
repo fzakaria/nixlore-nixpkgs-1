@@ -1,49 +1,99 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lilypond, denemo: migrate to guile 3
-Date: Sat, 23 Dec 2023 00:57:50 +0000
-Message-ID: <276174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lilypond, denemo: migrate to guile 3
+Date: Sat, 23 Dec 2023 00:57:51 +0000
+Message-ID: <276174.patch.eb928bae9523@nixpkgs.nixlore.dev>
+In-Reply-To: <276174@nixpkgs.nixlore.dev>
+References: <276174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276174/commits/eb928bae95237e22a07d6c4891d76ea73c29fd48
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Lilypond 2.24.3 and Denemo 2.6.9 support Guile 3. Since Denemo is still at 2.6.0 in nixpkgs, an upstream patch is fetched and modified for the migration to Guile 3.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2405.section.md   |  2 ++
+ pkgs/applications/audio/denemo/default.nix    | 22 ++++++++++++++++---
+ pkgs/misc/lilypond/default.nix                |  4 ++--
+ 3 files changed, 23 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276174
-base-commit: 1d60c664eaf797ac026b06120063450c2214676d
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index b347992031d9..0e43e03f51a2 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -111,6 +111,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - `libass` now uses the native CoreText backend on Darwin, which may fix subtitle rendering issues with `mpv`, `ffmpeg`, etc.
+ 
++- [Lilypond](https://lilypond.org/index.html) and [Denemo](https://www.denemo.org) are now compiled with Guile 3.0.
++
+ - The following options of the Nextcloud module were moved into [`services.nextcloud.extraOptions`](#opt-services.nextcloud.extraOptions) and renamed to match the name from Nextcloud's `config.php`:
+   - `logLevel` -> [`loglevel`](#opt-services.nextcloud.extraOptions.loglevel),
+   - `logType` -> [`log_type`](#opt-services.nextcloud.extraOptions.log_type),
+diff --git a/pkgs/applications/audio/denemo/default.nix b/pkgs/applications/audio/denemo/default.nix
+index 80018ecc395b..ed4460a28322 100644
+--- a/pkgs/applications/audio/denemo/default.nix
++++ b/pkgs/applications/audio/denemo/default.nix
+@@ -1,7 +1,8 @@
+-{ lib, stdenv, fetchurl, pkg-config
+-, libjack2, gettext, intltool, guile_2_2, lilypond
++{ lib, stdenv, fetchurl, fetchpatch, pkg-config
++, libjack2, gettext, intltool, guile, lilypond
+ , glib, libxml2, librsvg, libsndfile, aubio
+ , gtk3, gtksourceview, evince, fluidsynth, rubberband
++, autoreconfHook, gtk-doc
+ , portaudio, portmidi, fftw, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+@@ -13,8 +14,21 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-S+WXDGmEf5fx+HYnXJdE5QNOfJg7EqEEX7IMI2SUtV0=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "allow-guile-3.patch";
++      url = "https://git.savannah.gnu.org/cgit/denemo.git/patch/?id=9de1c65e56a021925af532bb55336b0ce86d3084";
++      postFetch = ''
++        substituteInPlace $out \
++          --replace "2.6.8" "2.6.0" \
++          --replace "2.6.9" "2.6.0"
++      '';
++      hash = "sha256-Jj33k/KgvZgKG43MuLgjb4A2KNkm/z9ytzGKcXMAOI4=";
++    })
++  ];
++
+   buildInputs = [
+-    libjack2 guile_2_2 lilypond glib libxml2 librsvg libsndfile
++    libjack2 guile lilypond glib libxml2 librsvg libsndfile
+     aubio gtk3 gtksourceview evince fluidsynth rubberband portaudio fftw portmidi
+   ];
+ 
+@@ -25,6 +39,8 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [
++    autoreconfHook
++    gtk-doc
+     wrapGAppsHook
+     intltool
+     gettext
+diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
+index c85f956e1a8b..5fa5e75a637d 100644
+--- a/pkgs/misc/lilypond/default.nix
++++ b/pkgs/misc/lilypond/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, ghostscript, gyre-fonts, texinfo, imagemagick, texi2html, guile_2_2
++{ stdenv, lib, fetchurl, ghostscript, gyre-fonts, texinfo, imagemagick, texi2html, guile
+ , python3, gettext, flex, perl, bison, pkg-config, autoreconfHook, dblatex
+ , fontconfig, freetype, pango, fontforge, help2man, zip, netpbm, groff
+ , freefont_ttf, makeFontsConf
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoreconfHook bison flex makeWrapper pkg-config ];
+ 
+   buildInputs =
+-    [ ghostscript texinfo imagemagick texi2html guile_2_2 dblatex tex zip netpbm
++    [ ghostscript texinfo imagemagick texi2html guile dblatex tex zip netpbm
+       python3 gettext perl fontconfig freetype pango
+       fontforge help2man groff t1utils boehmgc rsync
+     ];

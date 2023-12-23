@@ -1,20 +1,19 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jazz2: 2.3.0 -> 2.4.0
-Date: Sat, 23 Dec 2023 21:37:40 +0000
-Message-ID: <276380.r1795497262@nixpkgs.nixlore.dev>
-In-Reply-To: <276380@nixpkgs.nixlore.dev>
-References: <276380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scaleway-cli: 2.25.0 -> 2.26.0; re-enabled tests, configured `installCheckPhase`
+Date: Sat, 23 Dec 2023 21:39:07 +0000
+Message-ID: <276378.c1868374267@nixpkgs.nixlore.dev>
+In-Reply-To: <276378@nixpkgs.nixlore.dev>
+References: <276378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276380#pullrequestreview-1795497262
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276378#issuecomment-1868374267
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 276378` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Works for me.
-![image](https://github.com/NixOS/nixpkgs/assets/44725111/160d0a4c-f599-43ee-84bc-db08f6e185b2)
+  1 package built:
 
-Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>
+- scaleway-cli

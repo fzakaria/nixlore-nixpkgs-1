@@ -1,17 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] scaleway-cli: 2.25.0 -> 2.26.0; re-enabled tests, configured `installCheckPhase`
-Date: Sat, 23 Dec 2023 23:50:05 +0000
-Message-ID: <276378.r1795507392@nixpkgs.nixlore.dev>
-In-Reply-To: <276378@nixpkgs.nixlore.dev>
-References: <276378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwjs: 0.82.0 -> 0.83.0
+Date: Sat, 23 Dec 2023 23:51:09 +0000
+Message-ID: <276393.r1795507439@nixpkgs.nixlore.dev>
+In-Reply-To: <276393@nixpkgs.nixlore.dev>
+References: <276393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276378#pullrequestreview-1795507392
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276393#pullrequestreview-1795507439
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+All hashes must be updated.

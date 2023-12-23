@@ -1,40 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.botocore-stubs: 1.34.2 -> 1.34.7
-Date: Sat, 23 Dec 2023 22:02:38 +0000
-Message-ID: <276386.patch.56e3155a0c9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mypy-boto3: improve output
+Date: Sat, 23 Dec 2023 22:02:39 +0000
+Message-ID: <276386.patch.f55dff344508@nixpkgs.nixlore.dev>
 In-Reply-To: <276386@nixpkgs.nixlore.dev>
 References: <276386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276386/commits/56e3155a0c9f59506b84c35a32ba5ddaf51482c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276386/commits/f55dff344508dc1ec2b35bf826697cf480f1afe8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mypy-boto3/update.sh | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
-index 088782775d61..4a6eb3aa9950 100644
---- a/pkgs/development/python-modules/botocore-stubs/default.nix
-+++ b/pkgs/development/python-modules/botocore-stubs/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3/update.sh b/pkgs/development/python-modules/mypy-boto3/update.sh
+index 94e99120f5c1..09ed48adc825 100644
+--- a/pkgs/development/python-modules/mypy-boto3/update.sh
++++ b/pkgs/development/python-modules/mypy-boto3/update.sh
+@@ -5,7 +5,7 @@ set -eu -o pipefail
  
- buildPythonPackage rec {
-   pname = "botocore-stubs";
--  version = "1.34.2";
-+  version = "1.34.7";
-   format = "pyproject";
+ source_file=pkgs/development/python-modules/mypy-boto3/default.nix
  
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "botocore_stubs";
-     inherit version;
--    hash = "sha256-+2DKdWGyqdHdq9xe65YRKy+Xjd+mopS74x0r/1pOZYo=";
-+    hash = "sha256-iPbp3F0ZeZ9KWBO/aTMezo8ze6zziLO5YV+lfAXtJDs=";
-   };
+-version="1.33.0"
++version="1.34.0"
  
-   nativeBuildInputs = [
+ nix-update python311Packages.botocore-stubs --commit --build
+ 
+@@ -142,7 +142,7 @@ packages=(
+   mypy-boto3-frauddetector
+   mypy-boto3-fsx
+   mypy-boto3-gamelift
+-  mypy-boto3-gamesparks
++#  mypy-boto3-gamesparks
+   mypy-boto3-glacier
+   mypy-boto3-globalaccelerator
+   mypy-boto3-glue
+@@ -212,7 +212,7 @@ packages=(
+   mypy-boto3-lookoutvision
+   mypy-boto3-m2
+   mypy-boto3-machinelearning
+-  mypy-boto3-macie
++  #mypy-boto3-macie
+   mypy-boto3-macie2
+   mypy-boto3-managedblockchain
+   mypy-boto3-managedblockchain-query
+@@ -376,9 +376,11 @@ for package in "${packages[@]}"; do
+   awk -i inplace -v package="$package" -v new_version="$version" -v new_sha256="$sri_hash" '
+     $1 == package {
+       $5 = "\"" new_version "\"";
+-      $6 = "\"" new_sha256 "\"";
++      $6 = "\"" new_sha256 "\";";
+     }
+     {print}
+   ' $source_file
+ 
+ done
++
++nixpkgs-fmt $source_file

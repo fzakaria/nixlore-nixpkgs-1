@@ -1,27 +1,22 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Perlless Activation
-Date: Sat, 23 Dec 2023 20:56:12 +0000
-Message-ID: <270727.rc1435704391@nixpkgs.nixlore.dev>
-In-Reply-To: <270727.rc1435671728@nixpkgs.nixlore.dev>
-References: <270727@nixpkgs.nixlore.dev> <270727.rc1435671728@nixpkgs.nixlore.dev>
+Date: Sat, 23 Dec 2023 22:12:16 +0000
+Message-ID: <270727.rc1435720652@nixpkgs.nixlore.dev>
+In-Reply-To: <270727.rc1435650894@nixpkgs.nixlore.dev>
+References: <270727@nixpkgs.nixlore.dev> <270727.rc1435650894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1435704391
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1435720652
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -8,7 +8,21 @@ In addition to numerous new and upgraded packages, this release has the followin
-> [...]
-> +  groups are created with systemd-sysusers instead of with a custom perl script.
+> diff --git a/nixos/doc/manual/configuration/profiles/perlless.section.md b/nixos/doc/manual/configuration/profiles/perlless.section.md
+> @@ -0,0 +1,11 @@
+> +# Perlless {#sec-perlless}
 > +
-> +- A new option `system.etc.overlay.enable` was added. If enabled, `/etc` is
-> +  mounted via an overlayfs instead of being created by a custom perl script.
-> +
-> +- It is now possible to have a completely perlless system (i.e. a system
-> +  without perl). Previously, the NixOS activation depended on two perl scripts
-> +  which can now replaced via an opt-in mechanism. To make your system perlless,
+> +::: {.warning}
+> +If you enable this profile, you will NOT be able to switch to a new
 
-missing them word "be"
+Right now, the only thing you can do is replace the entire system from "outside" the running system. This could be accomplished via partition based A/B updates (e.g. via systemd-sysupdate) or by copying Nix store paths.

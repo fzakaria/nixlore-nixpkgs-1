@@ -1,36 +1,37 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.grpcio: 1.59.3 -> 1.60.0
-Date: Sat, 23 Dec 2023 15:38:50 +0000
-Message-ID: <276331.patch.bfc6ce4a2215@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.grpcio-tools: 1.59.3 -> 1.60.0
+Date: Sat, 23 Dec 2023 15:38:51 +0000
+Message-ID: <276331.patch.a1c10f3e0cd9@nixpkgs.nixlore.dev>
 In-Reply-To: <276331@nixpkgs.nixlore.dev>
 References: <276331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276331/commits/bfc6ce4a2215cec0c1f6a8c78775822831da1ef6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276331/commits/a1c10f3e0cd9e2bde96cbdcbddd330b2003845c1
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/grpcio/default.nix | 4 ++--
+ pkgs/development/python-modules/grpcio-tools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
-index a003d4659d60..77be060cfd2d 100644
---- a/pkgs/development/python-modules/grpcio/default.nix
-+++ b/pkgs/development/python-modules/grpcio/default.nix
-@@ -18,11 +18,11 @@
+diff --git a/pkgs/development/python-modules/grpcio-tools/default.nix b/pkgs/development/python-modules/grpcio-tools/default.nix
+index 9c808eb8d718..2ab692a2c715 100644
+--- a/pkgs/development/python-modules/grpcio-tools/default.nix
++++ b/pkgs/development/python-modules/grpcio-tools/default.nix
+@@ -2,12 +2,12 @@
+ 
  buildPythonPackage rec {
-   pname = "grpcio";
-   format = "setuptools";
+   pname = "grpcio-tools";
 -  version = "1.59.3";
 +  version = "1.60.0";
+   format = "setuptools";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-eAD5lWinSgbr3M1BndG25jm0d9yvbad+pwL4+xTOX4A=";
-+    hash = "sha256-IZkWWhr/tmaqJK3wyXQ2aG0KYbxfwRPAN3Aft8f865Y=";
+-    hash = "sha256-zRYKxCgc0a53osiAN3p3KDSTQLTJHiQoUDe1fBjp9lE=";
++    hash = "sha256-7TBJk0AijXM/9p/PSmZZDteSH5TrWiv2kiWLEoC52sc=";
    };
  
-   outputs = [ "out" "dev" ];
+   postPatch = ''

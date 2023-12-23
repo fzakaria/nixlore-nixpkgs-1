@@ -1,15 +1,21 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.unstructured: 0.11.2 -> 0.11.6
-Date: Sat, 23 Dec 2023 10:26:43 +0000
-Message-ID: <276156.closed.1703327203@nixpkgs.nixlore.dev>
-In-Reply-To: <276156@nixpkgs.nixlore.dev>
-References: <276156@nixpkgs.nixlore.dev>
+Subject: Package request: HopToDesk (Remote Desktop App)
+Date: Sat, 23 Dec 2023 10:28:37 +0000
+Message-ID: <276269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276156
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276269
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please add a package for HopToDesk
+https://www.hoptodesk.com/
+
+**HopToDesk** is an opensource remote desktop app similar to **TeamViewer** and **Anydesk**.
+
+A ***.deb** package for **(debian/ubuntu)** already exists.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276269

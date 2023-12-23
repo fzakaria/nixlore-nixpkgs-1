@@ -1,15 +1,17 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glfw: add missing substitutions in wayland-minecraft edition
-Date: Sat, 23 Dec 2023 10:55:15 +0000
-Message-ID: <276228.c1868268169@nixpkgs.nixlore.dev>
-In-Reply-To: <276228@nixpkgs.nixlore.dev>
-References: <276228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aspell: 0.60.8 -> 0.60.8.1
+Date: Sat, 23 Dec 2023 10:55:18 +0000
+Message-ID: <276129.r1795426756@nixpkgs.nixlore.dev>
+In-Reply-To: <276129@nixpkgs.nixlore.dev>
+References: <276129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276228#issuecomment-1868268169
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276129#pullrequestreview-1795426756
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Scrumplex I see you +1'd the PR, if you can submit an approval through the review UI it'll help the nixpkgs maintainer easily know that this is good to merge.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

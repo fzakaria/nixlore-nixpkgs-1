@@ -1,15 +1,25 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsass: mark knownVulnerabilities CVE-2022-26592, CVE-2022-43357 & CVE-2022-43358
-Date: Sat, 16 Dec 2023 13:34:23 +0000
-Message-ID: <264177.closed.1702733663@nixpkgs.nixlore.dev>
-In-Reply-To: <264177@nixpkgs.nixlore.dev>
-References: <264177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cadzinho: init at 0.4.1
+Date: Sat, 23 Dec 2023 10:40:19 +0000
+Message-ID: <264056.r1795425585@nixpkgs.nixlore.dev>
+In-Reply-To: <264056@nixpkgs.nixlore.dev>
+References: <264056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264177
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264056#pullrequestreview-1795425585
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Program seems to work fine.
+
+Result of `nixpkgs-review pr 264056` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cadzinho
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

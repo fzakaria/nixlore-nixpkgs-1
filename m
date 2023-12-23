@@ -1,49 +1,39 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "Jacob Moody" <moody@posixcafe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] drawterm: unstable-2023-09-03 -> unstable-2023-12-23 & nixos tests
-Date: Sat, 23 Dec 2023 21:59:34 +0000
-Message-ID: <276385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] drawterm: unstable-2023-09-03 -> unstable-2023-12-23
+Date: Sat, 23 Dec 2023 21:59:35 +0000
+Message-ID: <276385.patch.54670895d39d@nixpkgs.nixlore.dev>
+In-Reply-To: <276385@nixpkgs.nixlore.dev>
+References: <276385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276385/commits/54670895d39de400393807c0a710e8b2376221ff
 X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR includes some basic nixos tests for drawterm. These check for just basic functionality of rendering and keyboard input as there is currently no server we could run from nixos to connect to. In doing this I found a small bug with running drawterm in cage, pushed a change for that and updated the version used here so that the tests pass.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/drawterm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276385
-base-commit: de378a96cd98766c657909554b4d54d690ec8f1c
+diff --git a/pkgs/tools/admin/drawterm/default.nix b/pkgs/tools/admin/drawterm/default.nix
+index 632da8db0a2b..ad839b495172 100644
+--- a/pkgs/tools/admin/drawterm/default.nix
++++ b/pkgs/tools/admin/drawterm/default.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "drawterm";
+-  version = "unstable-2023-09-03";
++  version = "unstable-2023-12-23";
+ 
+   src = fetchFrom9Front {
+     owner = "plan9front";
+     repo = "drawterm";
+-    rev = "c4ea4d299aa1bbbcc972c04adf06c18245ce7674";
+-    hash = "sha256-Tp3yZb1nteOlz/KhydFdjBrj3OrY20s/Ltfk/EBrIyk=";
++    rev = "f9ae0c837bf8351037689f1985c1a52c1570ba30";
++    hash = "sha256-wJWMdD9OmGybIwgBNJ8LxxV21L4SaV22OxAILsDWG3U=";
+   };
+ 
+   enableParallelBuilding = true;

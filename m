@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lilypond-with-fonts: fix build of some fonts and font permissions
-Date: Sat, 23 Dec 2023 00:29:42 +0000
-Message-ID: <275300.merged.1703291382@nixpkgs.nixlore.dev>
-In-Reply-To: <275300@nixpkgs.nixlore.dev>
-References: <275300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] annotator: init at 1.2.1
+Date: Sat, 23 Dec 2023 00:30:27 +0000
+Message-ID: <275407.r1795360622@nixpkgs.nixlore.dev>
+In-Reply-To: <275407@nixpkgs.nixlore.dev>
+References: <275407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275300
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275407#pullrequestreview-1795360622
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 301b2a730b8367341fb1fb633a754432dab5c78a.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,49 +1,125 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Roxterm: update and adopt
-Date: Sat, 23 Dec 2023 16:44:26 +0000
-Message-ID: <276338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] roxterm: migrate to by-name
+Date: Sat, 23 Dec 2023 16:44:27 +0000
+Message-ID: <276338.patch.de65ce18194c@nixpkgs.nixlore.dev>
+In-Reply-To: <276338@nixpkgs.nixlore.dev>
+References: <276338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276338/commits/de65ce18194c6643835506c9eb88068e158b85d9
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Picking https://github.com/NixOS/nixpkgs/pull/276212 and https://github.com/NixOS/nixpkgs/pull/277584
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../terminal-emulators/roxterm/default.nix    | 39 -------------------
+ pkgs/by-name/ro/roxterm/package.nix           | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 39 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/applications/terminal-emulators/roxterm/default.nix
+ create mode 100644 pkgs/by-name/ro/roxterm/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276338
-base-commit: fb9e0d394d195aadad0fadc0b44a7ab30633c764
+diff --git a/pkgs/applications/terminal-emulators/roxterm/default.nix b/pkgs/applications/terminal-emulators/roxterm/default.nix
+deleted file mode 100644
+index e39b61499e19..000000000000
+--- a/pkgs/applications/terminal-emulators/roxterm/default.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ at-spi2-core, cmake, dbus, dbus-glib, docbook_xsl, libepoxy, fetchFromGitHub
+-, glib, gtk3, harfbuzz, libXdmcp, libXtst, libpthreadstubs
+-, libselinux, libsepol, libtasn1, libxkbcommon, libxslt, p11-kit, pcre2
+-, pkg-config, lib, stdenv, util-linuxMinimal, vte, wrapGAppsHook, xmlto, nixosTests
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "roxterm";
+-  version = "3.14.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "realh";
+-    repo = "roxterm";
+-    rev = version;
+-    sha256 = "sha256-LBxVZ5Az0vGalbQd437of5a3aoZH51v6OKTfndHkkiM=";
+-  };
+-
+-  nativeBuildInputs = [ cmake pkg-config wrapGAppsHook libxslt ];
+-
+-  buildInputs =
+-    [ gtk3 dbus dbus-glib vte pcre2 harfbuzz libpthreadstubs libXdmcp
+-      util-linuxMinimal glib docbook_xsl xmlto libselinux
+-      libsepol libxkbcommon libepoxy at-spi2-core libXtst libtasn1 p11-kit
+-    ];
+-
+-  passthru.tests.test = nixosTests.terminal-emulators.roxterm;
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/realh/roxterm";
+-    license = licenses.gpl3;
+-    description = "Tabbed, VTE-based terminal emulator";
+-    longDescription = ''
+-      Tabbed, VTE-based terminal emulator. Similar to gnome-terminal without
+-      the dependencies on Gnome.
+-    '';
+-    maintainers = with maintainers; [ ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/ro/roxterm/package.nix b/pkgs/by-name/ro/roxterm/package.nix
+new file mode 100644
+index 000000000000..e39b61499e19
+--- /dev/null
++++ b/pkgs/by-name/ro/roxterm/package.nix
+@@ -0,0 +1,39 @@
++{ at-spi2-core, cmake, dbus, dbus-glib, docbook_xsl, libepoxy, fetchFromGitHub
++, glib, gtk3, harfbuzz, libXdmcp, libXtst, libpthreadstubs
++, libselinux, libsepol, libtasn1, libxkbcommon, libxslt, p11-kit, pcre2
++, pkg-config, lib, stdenv, util-linuxMinimal, vte, wrapGAppsHook, xmlto, nixosTests
++}:
++
++stdenv.mkDerivation rec {
++  pname = "roxterm";
++  version = "3.14.2";
++
++  src = fetchFromGitHub {
++    owner = "realh";
++    repo = "roxterm";
++    rev = version;
++    sha256 = "sha256-LBxVZ5Az0vGalbQd437of5a3aoZH51v6OKTfndHkkiM=";
++  };
++
++  nativeBuildInputs = [ cmake pkg-config wrapGAppsHook libxslt ];
++
++  buildInputs =
++    [ gtk3 dbus dbus-glib vte pcre2 harfbuzz libpthreadstubs libXdmcp
++      util-linuxMinimal glib docbook_xsl xmlto libselinux
++      libsepol libxkbcommon libepoxy at-spi2-core libXtst libtasn1 p11-kit
++    ];
++
++  passthru.tests.test = nixosTests.terminal-emulators.roxterm;
++
++  meta = with lib; {
++    homepage = "https://github.com/realh/roxterm";
++    license = licenses.gpl3;
++    description = "Tabbed, VTE-based terminal emulator";
++    longDescription = ''
++      Tabbed, VTE-based terminal emulator. Similar to gnome-terminal without
++      the dependencies on Gnome.
++    '';
++    maintainers = with maintainers; [ ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 863e7e076bda..bdc22b3b2eca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3100,8 +3100,6 @@ with pkgs;
+ 
+   mrxvt = callPackage ../applications/terminal-emulators/mrxvt { };
+ 
+-  roxterm = callPackage ../applications/terminal-emulators/roxterm { };
+-
+   rxvt = callPackage ../applications/terminal-emulators/rxvt { };
+ 
+   rxvt-unicode = callPackage ../applications/terminal-emulators/rxvt-unicode/wrapper.nix { };

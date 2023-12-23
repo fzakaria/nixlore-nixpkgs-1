@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.kqueue: init at 0.3.0
-Date: Sat, 23 Dec 2023 20:41:57 +0000
-Message-ID: <276109.merged.1703364117@nixpkgs.nixlore.dev>
-In-Reply-To: <276109@nixpkgs.nixlore.dev>
-References: <276109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ustream-ssl-wolfssl: add missing openssl dependency
+Date: Sat, 23 Dec 2023 20:45:21 +0000
+Message-ID: <276145.merged.1703364321@nixpkgs.nixlore.dev>
+In-Reply-To: <276145@nixpkgs.nixlore.dev>
+References: <276145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276109
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276145
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 691d59c589e7b7012c07152eb33e4bcbf02cbc94.
+Merged into master as fff184fd24e7b14d664dd9df8be9d28acd05a1e9.

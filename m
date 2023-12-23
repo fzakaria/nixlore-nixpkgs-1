@@ -1,48 +1,103 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bundler: 2.4.22 -> 2.5.3
-Date: Sat, 23 Dec 2023 18:12:25 +0000
-Message-ID: <276353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ruby.rubygems: 3.4.22 -> 3.5.3
+Date: Sat, 23 Dec 2023 18:12:26 +0000
+Message-ID: <276353.patch.5136d413f595@nixpkgs.nixlore.dev>
+In-Reply-To: <276353@nixpkgs.nixlore.dev>
+References: <276353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276353/commits/5136d413f5958343caa8859e41be27b9a3172746
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/rubygems/rubygems/blob/bundler-v2.5.3/bundler/CHANGELOG.md
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/rubygems/rubygems/blob/v3.5.3/CHANGELOG.md
 ---
+ pkgs/development/interpreters/ruby/default.nix       |  1 -
+ .../rubygems/0002-binaries-with-env-shebang.patch    | 12 ++++++------
+ .../rubygems/0003-gem-install-default-to-user.patch  | 10 +++++-----
+ .../interpreters/ruby/rubygems/default.nix           |  4 ++--
+ 4 files changed, 13 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276353
-base-commit: 896288f91726380145e111f838189fd2aabb3c57
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 2269ff2b61c1..d390a52b7543 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -148,7 +148,6 @@ let
+         postUnpack = opString rubygemsSupport ''
+           rm -rf $sourceRoot/{lib,test}/rubygems*
+           cp -r ${rubygems}/lib/rubygems* $sourceRoot/lib
+-          cp -r ${rubygems}/test/rubygems $sourceRoot/test
+         '';
+ 
+         postPatch = ''
+diff --git a/pkgs/development/interpreters/ruby/rubygems/0002-binaries-with-env-shebang.patch b/pkgs/development/interpreters/ruby/rubygems/0002-binaries-with-env-shebang.patch
+index 6b7b20934877..fef2c558e246 100644
+--- a/pkgs/development/interpreters/ruby/rubygems/0002-binaries-with-env-shebang.patch
++++ b/pkgs/development/interpreters/ruby/rubygems/0002-binaries-with-env-shebang.patch
+@@ -14,15 +14,15 @@ diff --git a/lib/rubygems/dependency_installer.rb b/lib/rubygems/dependency_inst
+ index 34620860..00ab31d9 100644
+ --- a/lib/rubygems/dependency_installer.rb
+ +++ b/lib/rubygems/dependency_installer.rb
+-@@ -18,7 +18,7 @@ class Gem::DependencyInstaller
++@@ -17,7 +17,7 @@ class Gem::DependencyInstaller
+    extend Gem::Deprecate
+  
+    DEFAULT_OPTIONS = { # :nodoc:
+--    :env_shebang => false,
+-+    :env_shebang => true,
+-     :document => %w[ri],
+-     :domain => :both, # HACK dup
+-     :force => false,
++-    env_shebang: false,
+++    env_shebang: true,
++     document: %w[ri],
++     domain: :both, # HACK: dup
++     force: false,
+ -- 
+ 2.21.0
+ 
+diff --git a/pkgs/development/interpreters/ruby/rubygems/0003-gem-install-default-to-user.patch b/pkgs/development/interpreters/ruby/rubygems/0003-gem-install-default-to-user.patch
+index 138d432c8203..e155ff27b916 100644
+--- a/pkgs/development/interpreters/ruby/rubygems/0003-gem-install-default-to-user.patch
++++ b/pkgs/development/interpreters/ruby/rubygems/0003-gem-install-default-to-user.patch
+@@ -12,15 +12,15 @@ diff --git a/lib/rubygems/path_support.rb b/lib/rubygems/path_support.rb
+ index ed680d65..749b9ea6 100644
+ --- a/lib/rubygems/path_support.rb
+ +++ b/lib/rubygems/path_support.rb
+-@@ -23,7 +23,7 @@ class Gem::PathSupport
++@@ -24,7 +24,7 @@ class Gem::PathSupport
+    # hashtable, or defaults to ENV, the system environment.
+    #
+    def initialize(env)
+--    @home = env["GEM_HOME"] || Gem.default_dir
+-+    @home = env["GEM_HOME"] || Gem.user_dir
++-    @home = normalize_home_dir(env["GEM_HOME"] || Gem.default_dir)
+++    @home = normalize_home_dir(env["GEM_HOME"] || Gem.user_dir || Gem.default_dir)
++     @path = split_gem_path env["GEM_PATH"], @home
+  
+-     if File::ALT_SEPARATOR
+-       @home = @home.gsub(File::ALT_SEPARATOR, File::SEPARATOR)
++     @spec_cache_dir = env["GEM_SPEC_CACHE"] || Gem.default_spec_cache_dir
+ -- 
+ 2.21.0
+ 
+diff --git a/pkgs/development/interpreters/ruby/rubygems/default.nix b/pkgs/development/interpreters/ruby/rubygems/default.nix
+index 8e9e35dae59a..95a6fb077eb1 100644
+--- a/pkgs/development/interpreters/ruby/rubygems/default.nix
++++ b/pkgs/development/interpreters/ruby/rubygems/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rubygems";
+-  version = "3.4.22";
++  version = "3.5.3";
+ 
+   src = fetchurl {
+     url = "https://rubygems.org/rubygems/rubygems-${version}.tgz";
+-    hash = "sha256-gD+nd3bRHT0btWOCZhbIERJEJeAzGtH9mDxBRARqYVY=";
++    hash = "sha256-8xFe6AgJkvJXwBYbgR4HsBLyAXXtiTSfsayYl33cXJw=";
+   };
+ 
+   patches = [

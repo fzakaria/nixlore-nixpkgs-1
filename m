@@ -1,15 +1,17 @@
-From: "Sporesirius" <Sporesirius@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_alsa-ucm-conf:_apply_patch_to_fix_SplitPCM:_Dev?= =?utf-8?q?ice_argument_may_not_b=E2=80=A6?=
-Date: Sat, 23 Dec 2023 14:16:02 +0000
-Message-ID: <272991.c1868303302@nixpkgs.nixlore.dev>
-In-Reply-To: <272991@nixpkgs.nixlore.dev>
-References: <272991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpi-imager: 1.8.3 -> 1.8.4
+Date: Sat, 23 Dec 2023 15:35:38 +0000
+Message-ID: <272659.r1795448739@nixpkgs.nixlore.dev>
+In-Reply-To: <272659@nixpkgs.nixlore.dev>
+References: <272659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272991#issuecomment-1868303302
-X-GitHub-Login: Sporesirius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272659#pullrequestreview-1795448739
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I squashed the commits. Hope it's good now.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lact: 0.5.0 -> 0.5.3
-Date: Sat, 23 Dec 2023 21:32:02 +0000
-Message-ID: <276383.patch.bc19782e3f91@nixpkgs.nixlore.dev>
-In-Reply-To: <276383@nixpkgs.nixlore.dev>
-References: <276383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentabletdriver: 0.6.3.0 -> 0.6.4.0
+Date: Sat, 23 Dec 2023 21:36:18 +0000
+Message-ID: <276287.c1868373913@nixpkgs.nixlore.dev>
+In-Reply-To: <276287@nixpkgs.nixlore.dev>
+References: <276287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276383/commits/bc19782e3f918bd05a3afe10a6e3a1357350711b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276287#issuecomment-1868373913
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/lact/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Pushed some fixes, it seems in my machine for some reason the hash was different (maybe they re-released, maybe GitHub changed the hashes silently like it does sometimes).
 
-diff --git a/pkgs/tools/system/lact/default.nix b/pkgs/tools/system/lact/default.nix
-index 16ce41007ea7..c694b96d85f5 100644
---- a/pkgs/tools/system/lact/default.nix
-+++ b/pkgs/tools/system/lact/default.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lact";
--  version = "0.5.0";
-+  version = "0.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "ilya-zlobintsev";
-     repo = "LACT";
-     rev = "v${version}";
--    hash = "sha256-B3YAlEKELbHGIQ8AIvortYZsHY6wsuaFxm9lC9Uh+Zg=";
-+    hash = "sha256-Ts2byWYn1MwQCJPQfwTxezsa/fnwlgVOZyNDUXWgZ0s=";
-   };
- 
--  cargoHash = "sha256-MbE6OrYJGPoQPQggxa9dssx8Nc6/5w53V58E1yLLeq0=";
-+  cargoHash = "sha256-7zGZu3q2CF/xzWjbicEb/JOt6pXEC2Skg7eR2syvUmY=";
- 
-   nativeBuildInputs = [
-     blueprint-compiler
+After removing `leaveDotGit = true`, I forgot to invalidate the hash. I feel like since I changed something in `fetchFromGithub`, it should've redownloaded the repo and told me the hashes don't match.

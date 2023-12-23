@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kitty: single-instance not properly working
-Date: Sat, 23 Dec 2023 13:56:46 +0000
-Message-ID: <276031.closed.1703339806@nixpkgs.nixlore.dev>
-In-Reply-To: <276031@nixpkgs.nixlore.dev>
-References: <276031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] python311Packages: jupyter related packages updates
+Date: Sat, 23 Dec 2023 14:11:32 +0000
+Message-ID: <275799.r1795442292@nixpkgs.nixlore.dev>
+In-Reply-To: <275799@nixpkgs.nixlore.dev>
+References: <275799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276031
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275799#pullrequestreview-1795442292
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>

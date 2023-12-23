@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "ryanorendorff" <ryanorendorff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] agdaPackages.standard-library: 1.7.3 -> 2.0
-Date: Sat, 23 Dec 2023 20:27:56 +0000
-Message-ID: <273765.c1868365122@nixpkgs.nixlore.dev>
+Date: Sat, 23 Dec 2023 20:44:34 +0000
+Message-ID: <273765.c1868367314@nixpkgs.nixlore.dev>
 In-Reply-To: <273765@nixpkgs.nixlore.dev>
 References: <273765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273765#issuecomment-1868365122
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273765#issuecomment-1868367314
+X-GitHub-Login: ryanorendorff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm HEAD builds. Are you planning to make a new release or should we bump to HEAD?
+Just pushed tag `v0.5.0` (which is `HEAD`), so if that could be used that would be great. Thanks!

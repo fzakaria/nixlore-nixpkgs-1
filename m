@@ -1,46 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roadrunner: 2023.3.4 -> 2023.3.8
-Date: Sat, 23 Dec 2023 05:06:58 +0000
-Message-ID: <276211.patch.249c093d2ee0@nixpkgs.nixlore.dev>
-In-Reply-To: <276211@nixpkgs.nixlore.dev>
-References: <276211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s2n-tls: 1.4.0 -> 1.4.1
+Date: Sat, 23 Dec 2023 05:30:21 +0000
+Message-ID: <276122.r1795401263@nixpkgs.nixlore.dev>
+In-Reply-To: <276122@nixpkgs.nixlore.dev>
+References: <276122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276211/commits/249c093d2ee0b6b5890458ef60eb437c80099cca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276122#pullrequestreview-1795401263
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/roadrunner/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/roadrunner/default.nix b/pkgs/servers/roadrunner/default.nix
-index 25f34346285e..de632ad763ac 100644
---- a/pkgs/servers/roadrunner/default.nix
-+++ b/pkgs/servers/roadrunner/default.nix
-@@ -6,12 +6,12 @@
- 
- buildGoModule rec {
-   pname = "roadrunner";
--  version = "2023.3.4";
-+  version = "2023.3.8";
-   src = fetchFromGitHub {
-     repo = "roadrunner";
-     owner = "roadrunner-server";
-     rev = "v${version}";
--    hash = "sha256-khG0T88TR7hg9OO7E9eCGTB3q3c5r94nANSZ1J6vCj0=";
-+    hash = "sha256-wz7heYKiLJKfIYZhzxKAZX7oM4iFTAmvmokjcjxj6PY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -44,7 +44,7 @@ buildGoModule rec {
-       --replace "127.0.0.1:0" "127.0.0.1:55554"
-   '';
- 
--  vendorHash = "sha256-UP+a47EALxFTxMl9yxinF4QiifQXAgAZ6ZOt9ebhlDc=";
-+  vendorHash = "sha256-ODjgELnT47jyvATMOtfc3RkhHaHc0kpVbz47kNM0lZU=";
- 
-   meta = {
-     changelog = "https://github.com/roadrunner-server/roadrunner/blob/v${version}/CHANGELOG.md";
+Reviewed-by: marsam <marsam@users.noreply.github.com>

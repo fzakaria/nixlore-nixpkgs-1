@@ -1,13 +1,13 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] omnisharp-roslyn: 1.39.10 -> 1.39.11
-Date: Sat, 23 Dec 2023 13:23:16 +0000
-Message-ID: <275597.rc1435602067@nixpkgs.nixlore.dev>
+Date: Sat, 23 Dec 2023 13:25:04 +0000
+Message-ID: <275597.rc1435602603@nixpkgs.nixlore.dev>
 In-Reply-To: <275597.rc1435590347@nixpkgs.nixlore.dev>
 References: <275597@nixpkgs.nixlore.dev> <275597.rc1435590347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275597#discussion_r1435602067
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275597#discussion_r1435602603
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        expect ".NET Core SDK ${if sdk ? version then sdk.version else sdk_6_0.version}"
 > +        expect ".NET Core SDK ${if sdk ? version then sdk.version else sdk_8_0.version}"
 
-Maybe I misunderstood you.  What do you propose changing it to exactly?
+`if sdk ? version then sdk.version else sdk_8_0.version` = `sdk.version or sdk_8_0.version` = the sdk's attribute "version" if (sdk is an attrset and) it exists, otherwise sdk_8_0's attribute version

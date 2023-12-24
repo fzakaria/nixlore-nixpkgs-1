@@ -1,15 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthingtray-minimal: 1.4.9 -> 1.4.11
-Date: Sun, 24 Dec 2023 11:48:47 +0000
-Message-ID: <276450.closed.1703418527@nixpkgs.nixlore.dev>
-In-Reply-To: <276450@nixpkgs.nixlore.dev>
-References: <276450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-sliding-sync: rename, init dendrite
+Date: Sun, 24 Dec 2023 11:49:31 +0000
+Message-ID: <276407.rc1435811725@nixpkgs.nixlore.dev>
+In-Reply-To: <276407@nixpkgs.nixlore.dev>
+References: <276407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276450
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276407#discussion_r1435811725
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -59,6 +59,10 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  - `services.avahi.nssmdns` got split into `services.avahi.nssmdns4` and `services.avahi.nssmdns6` which enable the mDNS NSS switch for IPv4 and IPv6 respectively.
+>    Since most mDNS responders only register IPv4 addresses, most users want to keep the IPv6 support disabled to avoid long timeouts.
+>  
+> +- `services.matrix-synapse.sliding-sync` is renamed to `services.matrix-sliding-sync`.
+> +   neither the nixos module nor the sliding-sync implementation is synapse
+
+It depends on the synapse database. How is that not Synapse specific?

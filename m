@@ -1,15 +1,44 @@
-From: "fd" <fd@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] Merge pull request #274249 from NixOS/backport-272925-to-release-23.11
-Date: Sun, 24 Dec 2023 17:56:41 +0000
-Message-ID: <276513.patch.dff64d4ba6e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] slurm: 23.02.6.1 -> 23.02.7.1
+Date: Sun, 24 Dec 2023 17:56:42 +0000
+Message-ID: <276513.patch.3f5c88111afa@nixpkgs.nixlore.dev>
 In-Reply-To: <276513@nixpkgs.nixlore.dev>
 References: <276513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/dff64d4ba6e9dc3f0a4ef8737f372a528d5bc8d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/3f5c88111afab42e23320903df1d67741ec764c9
 X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit dff64d4ba6e9dc3f0a4ef8737f372a528d5bc8d1 is a merge and has no patch of its own.]
+Fixes CVE-2023-49935, CVE-2023-49936, CVE-2023-49937, CVE-2023-49938,
+      CVE-2023-49933
+
+(cherry picked from commit 9ec60b1f5ff68dd15916b1f3f325aadadd8e57af)
+---
+ pkgs/servers/computing/slurm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
+index fe8f95ecdf36..21fd28f29923 100644
+--- a/pkgs/servers/computing/slurm/default.nix
++++ b/pkgs/servers/computing/slurm/default.nix
+@@ -14,7 +14,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "slurm";
+-  version = "23.02.6.1";
++  version = "23.02.7.1";
+ 
+   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
+   # because the latter does not keep older releases.
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     repo = "slurm";
+     # The release tags use - instead of .
+     rev = "${pname}-${builtins.replaceStrings ["."] ["-"] version}";
+-    sha256 = "sha256-azgGM4qfS0xtUaiGfXtu8MNYdgpZRUfx+zBgAAlmt6g=";
++    sha256 = "sha256-0u96KnEahx7noA8vQEkC1f+hv4d3NGPmnof9G7bA7Oc=";
+   };
+ 
+   outputs = [ "out" "dev" ];

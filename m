@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python310Packages.cloudpathlib: 0.16.0 -> 0.17.0
-Date: Sun, 24 Dec 2023 11:16:35 +0000
-Message-ID: <276453.patch.511bef06d620@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python310Packages.pyngrok: 7.0.3 -> 7.0.4
+Date: Sun, 24 Dec 2023 11:16:36 +0000
+Message-ID: <276453.patch.591e213a90fd@nixpkgs.nixlore.dev>
 In-Reply-To: <276453@nixpkgs.nixlore.dev>
 References: <276453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/511bef06d62072666a64dcaf9b5d5ed6e8f5df3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/591e213a90fdf50683a912109d39b736f6f1b374
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cloudpathlib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyngrok/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cloudpathlib/default.nix b/pkgs/development/python-modules/cloudpathlib/default.nix
-index ae22d4bcafbf..b76de3717bf4 100644
---- a/pkgs/development/python-modules/cloudpathlib/default.nix
-+++ b/pkgs/development/python-modules/cloudpathlib/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/pyngrok/default.nix b/pkgs/development/python-modules/pyngrok/default.nix
+index 0038db89f6cc..e5c027171813 100644
+--- a/pkgs/development/python-modules/pyngrok/default.nix
++++ b/pkgs/development/python-modules/pyngrok/default.nix
+@@ -7,14 +7,14 @@
  
  buildPythonPackage rec {
-   pname = "cloudpathlib";
--  version = "0.16.0";
-+  version = "0.17.0";
-   pyproject = true;
+   pname = "pyngrok";
+-  version = "7.0.3";
++  version = "7.0.4";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.7";
-@@ -29,8 +29,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "drivendataorg";
-     repo = "cloudpathlib";
--    rev = "v${version}";
--    hash = "sha256-d4CbzPy3H5HQ4YmSRCRMEYaTpwB7F0Bznd26aKWiHTA=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-rj8v4EUMPdB5zmbP4VQli2H6GjDor3BHaA95GwoKS5E=";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-RNi0ivQKsLb/JD9+vdJYGf5HDC6BmeNdseR2OU8v1uY=";
++    hash = "sha256-VEIsGjVFx5Q7G2cKtMYQY7Te1TpFUZYZJRZvRMAwSS8=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [

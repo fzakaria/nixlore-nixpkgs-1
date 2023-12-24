@@ -1,15 +1,47 @@
-From: "fd" <fd@users.noreply.github.com>
+From: "SharzyL" <me@sharzy.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] Merge pull request #274585 from NixOS/backport-274001-to-release-23.11
-Date: Sun, 24 Dec 2023 17:57:23 +0000
-Message-ID: <276513.patch.b002a56557f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] inter: 3.19 -> 4.0
+Date: Sun, 24 Dec 2023 17:57:24 +0000
+Message-ID: <276513.patch.871b1cbf5cf5@nixpkgs.nixlore.dev>
 In-Reply-To: <276513@nixpkgs.nixlore.dev>
 References: <276513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/b002a56557f64a25f5f1d3d828b6963fbacd95cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/871b1cbf5cf5d5154e2770ed3913492d2cc78098
 X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b002a56557f64a25f5f1d3d828b6963fbacd95cb is a merge and has no patch of its own.]
+(cherry picked from commit c6a430429776cf591042557a4a117b485d55ebb2)
+---
+ pkgs/data/fonts/inter/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/data/fonts/inter/default.nix b/pkgs/data/fonts/inter/default.nix
+index 46ab699fd398..0cbf67902f1c 100644
+--- a/pkgs/data/fonts/inter/default.nix
++++ b/pkgs/data/fonts/inter/default.nix
+@@ -2,19 +2,19 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "inter";
+-  version = "3.19";
++  version = "4.0";
+ 
+   src = fetchzip {
+     url = "https://github.com/rsms/inter/releases/download/v${version}/Inter-${version}.zip";
+     stripRoot = false;
+-    hash = "sha256-6kUQUTFtxiJEU6sYC6HzMwm1H4wvaKIoxoY3F6GJJa8=";
++    hash = "sha256-hFK7xFJt69n+98+juWgMvt+zeB9nDkc8nsR8vohrFIc=";
+   };
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/share/fonts/opentype
+-    cp */*.otf $out/share/fonts/opentype
++    mkdir -p $out/share/fonts/truetype
++    cp Inter.ttc InterVariable*.ttf $out/share/fonts/truetype
+ 
+     runHook postInstall
+   '';

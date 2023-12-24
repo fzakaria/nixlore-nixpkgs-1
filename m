@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] earlybird: 3.16.0 -> 4.0.0
-Date: Sun, 24 Dec 2023 22:29:58 +0000
-Message-ID: <276272.merged.1703456998@nixpkgs.nixlore.dev>
-In-Reply-To: <276272@nixpkgs.nixlore.dev>
-References: <276272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubent: 0.7.0 -> 0.7.1
+Date: Sun, 24 Dec 2023 22:31:09 +0000
+Message-ID: <276388.merged.1703457069@nixpkgs.nixlore.dev>
+In-Reply-To: <276388@nixpkgs.nixlore.dev>
+References: <276388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276388
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5522bc57401f5b338aad59c95c068789511f9528.
+Merged into master as c30059a2fa7279e035705eda4fc6e97972107c4f.

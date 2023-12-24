@@ -1,63 +1,185 @@
 From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pyload-ng: add declarative configuration patch
-Date: Sun, 24 Dec 2023 21:33:53 +0000
-Message-ID: <276547.patch.0ccbca274630@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/pyload: init
+Date: Sun, 24 Dec 2023 21:33:54 +0000
+Message-ID: <276547.patch.70d0a6e54786@nixpkgs.nixlore.dev>
 In-Reply-To: <276547@nixpkgs.nixlore.dev>
 References: <276547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276547/commits/0ccbca2746300e182ed5b8a72753535556ff9f14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276547/commits/70d0a6e54786994fb41f66796e20aff224028faa
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, their configuration file is a home-grown format, and not
-easy to parse through the usual UNIX tools.
-
-So introduce this patch to make it possible to modify various
-configuration options easily from the systemd service definition.
 ---
- .../pyload-ng/declarative-env-config.patch     | 18 ++++++++++++++++++
- .../networking/pyload-ng/default.nix           |  3 +++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/applications/networking/pyload-ng/declarative-env-config.patch
+ nixos/modules/module-list.nix                |   1 +
+ nixos/modules/services/networking/pyload.nix | 147 +++++++++++++++++++
+ 2 files changed, 148 insertions(+)
+ create mode 100644 nixos/modules/services/networking/pyload.nix
 
-diff --git a/pkgs/applications/networking/pyload-ng/declarative-env-config.patch b/pkgs/applications/networking/pyload-ng/declarative-env-config.patch
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index e6fffd4716de..13a06be5e2a5 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1056,6 +1056,7 @@
+   ./services/networking/openvpn.nix
+   ./services/networking/ostinato.nix
+   ./services/networking/owamp.nix
++  ./services/networking/pyload.nix
+   ./services/networking/pdns-recursor.nix
+   ./services/networking/pdnsd.nix
+   ./services/networking/peroxide.nix
+diff --git a/nixos/modules/services/networking/pyload.nix b/nixos/modules/services/networking/pyload.nix
 new file mode 100644
-index 000000000000..42f89ee485cb
+index 000000000000..f2b85499d4dd
 --- /dev/null
-+++ b/pkgs/applications/networking/pyload-ng/declarative-env-config.patch
-@@ -0,0 +1,18 @@
-+diff --git a/src/pyload/core/__init__.py b/src/pyload/core/__init__.py
-+index 4324fc700..5d915a85e 100644
-+--- a/src/pyload/core/__init__.py
-++++ b/src/pyload/core/__init__.py
-+@@ -128,6 +128,13 @@ class Core:
-+         else:
-+             self._debug = max(0, int(debug))
++++ b/nixos/modules/services/networking/pyload.nix
+@@ -0,0 +1,147 @@
++{ config, lib, pkgs, utils, ... }:
++let
++  cfg = config.services.pyload;
 +
-++        # Allow setting any option declaratively, for the NixOS module
-++        for env, value in os.environ.items():
-++            if not env.startswith("PYLOAD__"):
-++                continue
-++            section, opt = env.removeprefix("PYLOAD__").lower().split("__")
-++            self.config.set(section, opt, value)
-++
-+         # If no argument set, read storage dir from config file,
-+         # otherwise save setting to config dir
-+         if storagedir is None:
-diff --git a/pkgs/applications/networking/pyload-ng/default.nix b/pkgs/applications/networking/pyload-ng/default.nix
-index aa2a0bd592e4..eb0b6af94efe 100644
---- a/pkgs/applications/networking/pyload-ng/default.nix
-+++ b/pkgs/applications/networking/pyload-ng/default.nix
-@@ -13,6 +13,9 @@ python3.pkgs.buildPythonApplication rec {
-   patches = [
-     # Makes it possible to change the default username/password in the module
-     ./declarative-default-user.patch
-+    # Makes it possible to change the configuration through environment variables
-+    # in the NixOS module (aimed mostly at listen address/port)
-+    ./declarative-env-config.patch
-   ];
- 
-   postPatch = ''
++  stateDir = "/var/lib/pyload";
++in
++{
++  meta.maintainers = with lib.maintainers; [ ambroisie ];
++
++  options = with lib; {
++    services.pyload = {
++      enable = mkEnableOption "pyLoad download manager";
++
++      package = mkPackageOption pkgs "pyLoad" { default = [ "pyload-ng" ]; };
++
++      listenAddress = mkOption {
++        type = types.str;
++        default = "localhost";
++        example = "0.0.0.0";
++        description = "Address to listen on for the web UI.";
++      };
++
++      port = mkOption {
++        type = types.port;
++        default = 8000;
++        example = 9876;
++        description = "Port to listen on for the web UI.";
++      };
++
++      downloadDirectory = mkOption {
++        type = types.path;
++        default = "${stateDir}/downloads";
++        example = "/mnt/downloads";
++        description = "Directory to store downloads.";
++      };
++
++      credentialsFile = mkOption {
++        type = with types; nullOr path;
++        default = null;
++        example = "/run/secrets/pyload-credentials.env";
++        description = ''
++          File containing {env}`PYLOAD_DEFAULT_USERNAME` and
++          {env}`PYLOAD_DEFAULT_PASSWORD` in the format of an `EnvironmentFile=`,
++          as described by {manpage}`systemd.exec(5)`.
++
++          If not given, they default to the username/password combo of
++          pyload/pyload.
++        '';
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    systemd.tmpfiles.settings.pyload = {
++      ${cfg.downloadDirectory}.d = { };
++    };
++
++    systemd.services.pyload = {
++      description = "pyLoad download manager";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++
++      # NOTE: unlike what the documentation says, it looks like `HOME` is not
++      # defined with this service definition...
++      # Since pyload tries to do the equivalent of `cd ~`, it needs to be able
++      # to resolve $HOME, which fails when `RootDirectory` is set.
++      # FIXME: check if `SetLoginEnvironment` fixes this issue in version 255
++      environment = {
++        HOME = stateDir;
++        PYLOAD__WEBUI__HOST = cfg.listenAddress;
++        PYLOAD__WEBUI__PORT = builtins.toString cfg.port;
++      };
++
++      serviceConfig = {
++        ExecStart = utils.escapeSystemdExecArgs [
++          (lib.getExe cfg.package)
++          "--userdir"
++          "${stateDir}/config"
++          "--storagedir"
++          cfg.downloadDirectory
++        ];
++
++        User = "pyload";
++        Group = "pyload";
++        DynamicUser = true;
++
++        EnvironmentFile = lib.optional (cfg.credentialsFile != null) cfg.credentialsFile;
++
++        StateDirectory = "pyload";
++        WorkingDirectory = stateDir;
++        RuntimeDirectory = "pyload";
++        RuntimeDirectoryMode = "0700";
++        RootDirectory = "/run/pyload";
++        BindReadOnlyPaths = [
++          builtins.storeDir # Needed to run the python interpreter
++        ];
++        BindPaths = [
++          cfg.downloadDirectory
++        ];
++
++        # Hardening options
++        LockPersonality = true;
++        NoNewPrivileges = true;
++        PrivateDevices = true;
++        PrivateMounts = true;
++        PrivateTmp = true;
++        PrivateUsers = true;
++        ProcSubset = "pid";
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectSystem = "strict";
++        RemoveIPC = true;
++        RestrictAddressFamilies = "AF_INET AF_INET6 AF_UNIX";
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [ "@system-service" "~@resources" "~@privileged" ];
++        UMask = "0002";
++        CapabilityBoundingSet = [
++          "~CAP_BLOCK_SUSPEND"
++          "~CAP_BPF"
++          "~CAP_CHOWN"
++          "~CAP_IPC_LOCK"
++          "~CAP_KILL"
++          "~CAP_LEASE"
++          "~CAP_LINUX_IMMUTABLE"
++          "~CAP_NET_ADMIN"
++          "~CAP_SYS_ADMIN"
++          "~CAP_SYS_BOOT"
++          "~CAP_SYS_CHROOT"
++          "~CAP_SYS_NICE"
++          "~CAP_SYS_PACCT"
++          "~CAP_SYS_PTRACE"
++          "~CAP_SYS_RESOURCE"
++          "~CAP_SYS_TTY_CONFIG"
++        ];
++      };
++    };
++  };
++}

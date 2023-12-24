@@ -1,60 +1,76 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] nixos/borgbackup: replace activationScript via tmpfiles
-Date: Sun, 24 Dec 2023 11:17:57 +0000
-Message-ID: <276453.patch.8eaf89cd8819@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] nixos/ipa: replace activationScript
+Date: Sun, 24 Dec 2023 11:17:58 +0000
+Message-ID: <276453.patch.c237163d92a4@nixpkgs.nixlore.dev>
 In-Reply-To: <276453@nixpkgs.nixlore.dev>
 References: <276453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/8eaf89cd8819ae685ef486bb6042918b8f1d679a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/c237163d92a4ceb43864ba9dc40ca5b6cd6cc499
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Replaced with a dedicated systemd service.
 ---
- nixos/modules/services/backup/borgbackup.nix | 23 ++++++++------------
- 1 file changed, 9 insertions(+), 14 deletions(-)
+ nixos/modules/security/ipa.nix | 46 ++++++++++++++++++++--------------
+ 1 file changed, 27 insertions(+), 19 deletions(-)
 
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index 393fe83f493f..6f4455d3be60 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -143,20 +143,15 @@ let
-   };
+diff --git a/nixos/modules/security/ipa.nix b/nixos/modules/security/ipa.nix
+index 69a670cd5e4a..49226ec38199 100644
+--- a/nixos/modules/security/ipa.nix
++++ b/nixos/modules/security/ipa.nix
+@@ -181,25 +181,33 @@ in {
+       '';
+     };
  
-   # Paths listed in ReadWritePaths must exist before service is started
--  mkActivationScript = name: cfg:
-+  mkTmpfiles = name: cfg:
-     let
--      install = "install -o ${cfg.user} -g ${cfg.group}";
--    in
--      nameValuePair "borgbackup-job-${name}" (stringAfter [ "users" ] (''
--        # Ensure that the home directory already exists
--        # We can't assert createHome == true because that's not the case for root
--        cd "${config.users.users.${cfg.user}.home}"
--        # Create each directory separately to prevent root owned parent dirs
--        ${install} -d .config .config/borg
--        ${install} -d .cache .cache/borg
--      '' + optionalString (isLocalPath cfg.repo && !cfg.removableDevice) ''
--        ${install} -d ${escapeShellArg cfg.repo}
--      ''));
-+      settings = { inherit (cfg) user group; };
-+    in lib.nameValuePair "borgbackup-job-${name}" ({
-+      "${config.users.users."${cfg.user}".home}/.config/borg".d = settings;
-+      "${config.users.users."${cfg.user}".home}/.cache/borg".d = settings;
-+    } // optionalAttrs (isLocalPath cfg.repo && !cfg.removableDevice) {
-+      "${cfg.repo}".d = settings;
-+    });
+-    system.activationScripts.ipa = stringAfter ["etc"] ''
+-      # libcurl requires a hard copy of the certificate
+-      if ! ${pkgs.diffutils}/bin/diff ${cfg.certificate} /etc/ipa/ca.crt > /dev/null 2>&1; then
+-        rm -f /etc/ipa/ca.crt
+-        cp ${cfg.certificate} /etc/ipa/ca.crt
+-      fi
+-
+-      if [ ! -f /etc/krb5.keytab ]; then
+-        cat <<EOF
+-
+-          In order to complete FreeIPA integration, please join the domain by completing the following steps:
+-          1. Authenticate as an IPA user authorized to join new hosts, e.g. kinit admin@${cfg.realm}
+-          2. Join the domain and obtain the keytab file: ipa-join
+-          3. Install the keytab file: sudo install -m 600 krb5.keytab /etc/
+-          4. Restart sssd systemd service: sudo systemctl restart sssd
+-
+-      EOF
+-      fi
+-    '';
++    systemd.services."ipa-activation" = {
++      wantedBy = [ "sysinit.target" ];
++      before = [ "sysinit.target" "shutdown.target" ];
++      conflicts = [ "shutdown.target" ];
++      unitConfig.DefaultDependencies = false;
++      serviceConfig.Type = "oneshot";
++      serviceConfig.RemainAfterExit = true;
++      script = ''
++        # libcurl requires a hard copy of the certificate
++        if ! ${pkgs.diffutils}/bin/diff ${cfg.certificate} /etc/ipa/ca.crt > /dev/null 2>&1; then
++          rm -f /etc/ipa/ca.crt
++          cp ${cfg.certificate} /etc/ipa/ca.crt
++        fi
++
++        if [ ! -f /etc/krb5.keytab ]; then
++          cat <<EOF
++
++            In order to complete FreeIPA integration, please join the domain by completing the following steps:
++            1. Authenticate as an IPA user authorized to join new hosts, e.g. kinit admin@${cfg.realm}
++            2. Join the domain and obtain the keytab file: ipa-join
++            3. Install the keytab file: sudo install -m 600 krb5.keytab /etc/
++            4. Restart sssd systemd service: sudo systemctl restart sssd
++
++        EOF
++        fi
++      '';
++    };
  
-   mkPassAssertion = name: cfg: {
-     assertion = with cfg.encryption;
-@@ -760,7 +755,7 @@ in {
-         ++ mapAttrsToList mkSourceAssertions jobs
-         ++ mapAttrsToList mkRemovableDeviceAssertions jobs;
- 
--      system.activationScripts = mapAttrs' mkActivationScript jobs;
-+      systemd.tmpfiles.settings = mapAttrs' mkTmpfiles jobs;
- 
-       systemd.services =
-         # A job named "foo" is mapped to systemd.services.borgbackup-job-foo
+     services.sssd.config = ''
+       [domain/${cfg.domain}]

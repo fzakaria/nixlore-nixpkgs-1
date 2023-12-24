@@ -1,19 +1,17 @@
-From: "ony" <ony@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pipewire Microphone detected but no Sound recieved
-Date: Sat, 23 Dec 2023 23:17:58 +0000
-Message-ID: <271847.c1868387663@nixpkgs.nixlore.dev>
-In-Reply-To: <271847@nixpkgs.nixlore.dev>
-References: <271847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hareThirdParty.hare-toml: init at 0.1.0
+Date: Sun, 24 Dec 2023 13:03:51 +0000
+Message-ID: <271761.c1868512486@nixpkgs.nixlore.dev>
+In-Reply-To: <271761@nixpkgs.nixlore.dev>
+References: <271761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271847#issuecomment-1868387663
-X-GitHub-Login: ony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271761#issuecomment-1868512486
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(maybe off-topic)
-I have similar log output in `journalctl` when I try `pw-play`. I get no sound played from it (direct Pipewire client).
-On the other hand when I try to play with `paplay` (via PulseAudio) it works normally despite going through Pipewire also.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Update: there is also https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/3422 . In short user-enabled modules keep direct links to old store paths. After removing symlinks links and restarting `pipewire`/`pipewire-pulse` it seems like playing works again.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1337

@@ -1,144 +1,49 @@
-From: "Brian Leung" <leungbk@posteo.net>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] melpa: toss patches, and instead adjust to upstream breakages
-Date: Sun, 24 Dec 2023 00:20:33 +0000
-Message-ID: <276401.patch.cb364ed852a7@nixpkgs.nixlore.dev>
-In-Reply-To: <276401@nixpkgs.nixlore.dev>
-References: <276401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.virt-firmware: add setuptools to propagatedBuildInputs
+Date: Sun, 24 Dec 2023 00:28:45 +0000
+Message-ID: <276402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276401/commits/cb364ed852a7faddb8179fa5742e6c0eddb6fb1e
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276402
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/emacs/melpa.nix            |  6 +--
- pkgs/build-support/emacs/melpa2nix.el         | 17 +++-----
- .../emacs/package-build-dont-use-mtime.patch  | 40 -------------------
- .../package-build-lm-package-requires.patch   | 22 ----------
- 4 files changed, 8 insertions(+), 77 deletions(-)
- delete mode 100644 pkgs/build-support/emacs/package-build-dont-use-mtime.patch
- delete mode 100644 pkgs/build-support/emacs/package-build-lm-package-requires.patch
+Needed for pkg_resources
 
-diff --git a/pkgs/build-support/emacs/melpa.nix b/pkgs/build-support/emacs/melpa.nix
-index 2fb22aee911e..a882145c3f3d 100644
---- a/pkgs/build-support/emacs/melpa.nix
-+++ b/pkgs/build-support/emacs/melpa.nix
-@@ -40,12 +40,10 @@ import ./generic.nix { inherit lib stdenv emacs texinfo writeText gcc; } ({
-     src = fetchFromGitHub {
-       owner = "melpa";
-       repo = "package-build";
--      rev = "c3c535e93d9dc92acd21ebc4b15016b5c3b90e7d";
--      sha256 = "17z0wbqdd6fspbj43yq8biff6wfggk74xgnaf1xx6ynsp1i74is5";
-+      rev = "c48aa078c01b4f07b804270c4583a0a58ffea1c0";
-+      sha256 = "sha256-MzPj375upIiYXdQR+wWXv3A1zMqbSrZlH0taLuxx/1M=";
-     };
- 
--    patches = [ ./package-build-dont-use-mtime.patch ./package-build-lm-package-requires.patch ];
--
-     dontConfigure = true;
-     dontBuild = true;
- 
-diff --git a/pkgs/build-support/emacs/melpa2nix.el b/pkgs/build-support/emacs/melpa2nix.el
-index 72667dea652c..6064b0edc4ea 100644
---- a/pkgs/build-support/emacs/melpa2nix.el
-+++ b/pkgs/build-support/emacs/melpa2nix.el
-@@ -12,17 +12,12 @@
- (setq large-file-warning-threshold nil)
- 
- (defun melpa2nix-build-package-1 (rcp version commit)
--  (let ((source-dir (package-recipe--working-tree rcp)))
--    (unwind-protect
--        (let ((files (package-build-expand-files-spec rcp t)))
--          (cond
--           ((= (length files) 1)
--            (package-build--build-single-file-package
--             rcp version commit files source-dir))
--           ((> (length files) 1)
--            (package-build--build-multi-file-package
--             rcp version commit files source-dir))
--           (t (error "Unable to find files matching recipe patterns")))))))
-+  (oset rcp version version)
-+  (oset rcp commit commit)
-+  (oset rcp time 0)
-+  (let ((package-build-checkout-function #'ignore)
-+        (package-build-cleanup-function #'ignore))
-+    (package-build--package rcp)))
- 
- (defun melpa2nix-build-package ()
-   (if (not noninteractive)
-diff --git a/pkgs/build-support/emacs/package-build-dont-use-mtime.patch b/pkgs/build-support/emacs/package-build-dont-use-mtime.patch
-deleted file mode 100644
-index fe94de57a300..000000000000
---- a/pkgs/build-support/emacs/package-build-dont-use-mtime.patch
-+++ /dev/null
-@@ -1,40 +0,0 @@
--diff --git a/package-build.el b/package-build.el
--index e572045..9eb0f82 100644
----- a/package-build.el
--+++ b/package-build.el
--@@ -415,7 +415,7 @@ (defun package-build--write-pkg-file (desc dir)
--       (princ ";; Local Variables:\n;; no-byte-compile: t\n;; End:\n"
--              (current-buffer)))))
-- 
---(defun package-build--create-tar (name version directory mtime)
--+(defun package-build--create-tar (name version directory)
--   "Create a tar file containing the contents of VERSION of package NAME.
-- DIRECTORY is a temporary directory that contains the directory
-- that is put in the tarball.  MTIME is used as the modification
--@@ -434,7 +434,7 @@ (defun package-build--create-tar (name version directory mtime)
--        ;; prevent a reproducable tarball as described at
--        ;; https://reproducible-builds.org/docs/archives.
--        "--sort=name"
---       (format "--mtime=@%d" mtime)
--+       "--mtime=@0"
--        "--owner=0" "--group=0" "--numeric-owner"
--        "--pax-option=exthdr.name=%d/PaxHeaders/%f,delete=atime,delete=ctime"))
--     (when (and package-build-verbose noninteractive)
--@@ -848,12 +848,11 @@ (defun package-build--build-multi-file-package (rcp version commit files source-
--                            (package-build--desc-from-library
--                             name version commit files 'tar)
--                            (error "%s[-pkg].el matching package name is missing"
---                                  name))))
---               (mtime (package-build--get-commit-time rcp commit)))
--+                                  name)))))
--           (package-build--copy-package-files files source-dir target)
--           (package-build--write-pkg-file desc target)
--           (package-build--generate-info-files files source-dir target)
---          (package-build--create-tar name version tmp-dir mtime)
--+          (package-build--create-tar name version tmp-dir)
--           (package-build--write-pkg-readme name files source-dir)
--           (package-build--write-archive-entry desc))
--       (delete-directory tmp-dir t nil))))
---- 
--2.37.2
--
-diff --git a/pkgs/build-support/emacs/package-build-lm-package-requires.patch b/pkgs/build-support/emacs/package-build-lm-package-requires.patch
-deleted file mode 100644
-index 8b9127bb8328..000000000000
---- a/pkgs/build-support/emacs/package-build-lm-package-requires.patch
-+++ /dev/null
-@@ -1,22 +0,0 @@
--diff --git a/package-build.el b/package-build.el
--index e572045..32affb2 100644
----- a/package-build.el
--+++ b/package-build.el
--@@ -553,9 +553,11 @@ still be renamed."
--                         nil t)
--                        (match-string-no-properties 1)))
--                 "No description available.")
---            (when-let ((require-lines (lm-header-multiline "package-requires")))
---              (package--prepare-dependencies
---               (package-read-from-string (mapconcat #'identity require-lines " "))))
--+            (if (fboundp 'lm-package-requires)
--+                (lm-package-requires)
--+              (when-let ((require-lines (lm-header-multiline "package-requires")))
--+                (package--prepare-dependencies
--+                 (package-read-from-string (mapconcat #'identity require-lines " ")))))
--             :kind       (or type 'single)
--             :url        (lm-homepage)
--             :keywords   (lm-keywords-list)
---- 
--2.42.0
--
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276402
+base-commit: 0fe31382c0756f500b0cc6ddc7c1965afd28a983

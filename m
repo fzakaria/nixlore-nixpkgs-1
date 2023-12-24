@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] timeshift: 23.12.1 -> 23.12.2
-Date: Sun, 24 Dec 2023 11:17:15 +0000
-Message-ID: <276453.patch.2bebdc7870ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] cinnamon.warpinator: 1.8.1 -> 1.8.2
+Date: Sun, 24 Dec 2023 11:17:16 +0000
+Message-ID: <276453.patch.a670d0bcdf73@nixpkgs.nixlore.dev>
 In-Reply-To: <276453@nixpkgs.nixlore.dev>
 References: <276453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/2bebdc7870ea013d40d33b9b83881eee35fafe70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/a670d0bcdf73630cfa239c5f1207b72efd605394
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/timeshift/compare/23.12.1...23.12.2
+https://github.com/linuxmint/warpinator/compare/1.8.1...1.8.2
 ---
- pkgs/applications/backup/timeshift/unwrapped.nix | 4 ++--
+ pkgs/desktops/cinnamon/warpinator/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
-index b41ca774cf96..bcf6ff6af721 100644
---- a/pkgs/applications/backup/timeshift/unwrapped.nix
-+++ b/pkgs/applications/backup/timeshift/unwrapped.nix
-@@ -17,13 +17,13 @@
- 
+diff --git a/pkgs/desktops/cinnamon/warpinator/default.nix b/pkgs/desktops/cinnamon/warpinator/default.nix
+index 4ccb373d0666..0539075ca51d 100644
+--- a/pkgs/desktops/cinnamon/warpinator/default.nix
++++ b/pkgs/desktops/cinnamon/warpinator/default.nix
+@@ -36,13 +36,13 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "timeshift";
--  version = "23.12.1";
-+  version = "23.12.2";
+   pname = "warpinator";
+-  version = "1.8.1";
++  version = "1.8.2";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "timeshift";
+     repo = pname;
      rev = version;
--    sha256 = "uesedEXPfvI/mRs8BiNkv8B2vVxmtTSaIvlQIsajkVg=";
-+    sha256 = "xeO1/YQGRTCCGMRPr6Dqb9+89lP24fPBDBJpvtcr2X0=";
+-    hash = "sha256-dxbs2Qq1Ix04yIA587tntLJ3W/pnA0wTiQ4BB5GCTR0=";
++    hash = "sha256-wBln4YqjZ8aI3D4Arwa7UgDKxNPSlC5fRZtjanTHl4Q=";
    };
  
-   patches = [
+   nativeBuildInputs = [

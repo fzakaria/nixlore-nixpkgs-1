@@ -1,41 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] cinnamon.muffin: 6.0.0 -> 6.0.1
-Date: Sun, 24 Dec 2023 11:17:21 +0000
-Message-ID: <276453.patch.55c36fe3d49a@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] cinnamon.cinnamon-common: 6.0.2 -> 6.0.3
+Date: Sun, 24 Dec 2023 11:17:22 +0000
+Message-ID: <276453.patch.71cf4b8a19f8@nixpkgs.nixlore.dev>
 In-Reply-To: <276453@nixpkgs.nixlore.dev>
 References: <276453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/55c36fe3d49a14a445254ab94e4cfcb00e3a9baf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/71cf4b8a19f88256a82e3a29951388cf5afd65cb
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/muffin/compare/6.0.0...6.0.1
+https://github.com/linuxmint/cinnamon/compare/6.0.2...6.0.3
 ---
- pkgs/desktops/cinnamon/muffin/default.nix | 4 ++--
+ pkgs/desktops/cinnamon/cinnamon-common/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/muffin/default.nix b/pkgs/desktops/cinnamon/muffin/default.nix
-index 98ee19c27e78..893ddf065333 100644
---- a/pkgs/desktops/cinnamon/muffin/default.nix
-+++ b/pkgs/desktops/cinnamon/muffin/default.nix
-@@ -40,7 +40,7 @@
- 
+diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+index 2d3d3be5092f..2f6f2f77ba4c 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+@@ -71,13 +71,13 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "muffin";
--  version = "6.0.0";
-+  version = "6.0.1";
+   pname = "cinnamon-common";
+-  version = "6.0.2";
++  version = "6.0.3";
  
-   outputs = [ "out" "dev" "man" ];
- 
-@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = pname;
+     repo = "cinnamon";
      rev = version;
--    hash = "sha256-17B2C3SW9smTgLBBGJc9LwFpXoP9WidZEGgI2hbJTH8=";
-+    hash = "sha256-yd23naaPIa6xrdf7ipOvVZKqkr7/CMxNqDZ3CQ2QH+Y=";
+-    hash = "sha256-/kjl/0Qdro6H3fMfs1dA0Zf/GT5Z4s6kK4vB+EBKw0g=";
++    hash = "sha256-8Y+WUnNQ4p/JeUR4q6Ti6HdoN5bghXs6XJsuWGY66S4=";
    };
  
    patches = [

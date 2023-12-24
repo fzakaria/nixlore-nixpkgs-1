@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symengine: 0.11.1 -> 0.11.2
-Date: Sun, 24 Dec 2023 10:53:05 +0000
-Message-ID: <276447.patch.f886a0cb6b5a@nixpkgs.nixlore.dev>
-In-Reply-To: <276447@nixpkgs.nixlore.dev>
-References: <276447@nixpkgs.nixlore.dev>
+Subject: Re: Graphite Theme does not apply in XFCE environment
+Date: Sun, 24 Dec 2023 10:57:04 +0000
+Message-ID: <276349.c1868489005@nixpkgs.nixlore.dev>
+In-Reply-To: <276349@nixpkgs.nixlore.dev>
+References: <276349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276447/commits/f886a0cb6b5a2cad1dbf5273920a5b097f2bbe97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276349#issuecomment-1868489005
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/symengine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yes I restarted. I noted it applies correctly on Thunar if I am on GNOME (as shown in the images above), but not if I am in XFCE... Maybe should I use xfconf settings? Is it possible to deploy by .nix file with home-manager the following xfconf settings? Maybe they could solve the issue in XFCE:
+```
+    xfconf-query -c xsettings -p /Net/ThemeName -s "$theme_name"
+    xfconf-query -c xsettings -p /Net/IconThemeName -s "$icon_theme"
+    xfconf-query -c xsettings -p /Gtk/CursorThemeName -s "$cursor_theme"
+    xfconf-query -c xfwm4 -p /general/theme -s "Everblush-xfwm"
 
-diff --git a/pkgs/development/libraries/symengine/default.nix b/pkgs/development/libraries/symengine/default.nix
-index 16c1e461ec5e..cc08b7ff3c2e 100644
---- a/pkgs/development/libraries/symengine/default.nix
-+++ b/pkgs/development/libraries/symengine/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "symengine";
--  version = "0.11.1";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "symengine";
-     repo = "symengine";
-     rev = "v${version}";
--    hash = "sha256-TB6wZnPZ16k8N8r0F6x+363zlTCJbM4HsKLvMZy1uYA=";
-+    hash = "sha256-CwVDpDbx00r7Fys+5r1n0m/E86zTx1i4ti5JCcVp20g=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+    # Iterate through the monitors and set the wallpaper
+    for x in $(xfconf-query -c xfce4-desktop -lv | grep last-image | awk '{print $1}'); do xfconf-query -c xfce4-desktop -p $x -s $background_theme; done
+```

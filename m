@@ -1,19 +1,22 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] athens: refactor, add version test
-Date: Sun, 24 Dec 2023 09:26:01 +0000
-Message-ID: <276421.r1795543755@nixpkgs.nixlore.dev>
-In-Reply-To: <276421@nixpkgs.nixlore.dev>
-References: <276421@nixpkgs.nixlore.dev>
+Subject: Re: Graphite Theme does not apply in XFCE environment
+Date: Sun, 24 Dec 2023 09:30:54 +0000
+Message-ID: <276349.c1868473545@nixpkgs.nixlore.dev>
+In-Reply-To: <276349@nixpkgs.nixlore.dev>
+References: <276349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276421#pullrequestreview-1795543755
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276349#issuecomment-1868473545
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Is there a way to set GTK themes with no home-manager?
 
-LGTM
-
-Reviewed-by: malt3 <malt3@users.noreply.github.com>
+A forced but not recommended method is to use `GTK_THEME`. You can also try adding in /etc/gtk-3.0/settings.ini:
+```ini
+[Settings]
+gtk-theme-name = <Your theme>
+```
+But I'm not sure if that works.

@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uncrustify: 0.78.0 -> 0.78.1
-Date: Sun, 24 Dec 2023 20:37:26 +0000
-Message-ID: <276537.patch.496a2e0794fe@nixpkgs.nixlore.dev>
-In-Reply-To: <276537@nixpkgs.nixlore.dev>
-References: <276537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/roundcube: update nginx configuration
+Date: Sun, 24 Dec 2023 20:37:43 +0000
+Message-ID: <276496.rc1435876960@nixpkgs.nixlore.dev>
+In-Reply-To: <276496.rc1435867031@nixpkgs.nixlore.dev>
+References: <276496@nixpkgs.nixlore.dev> <276496.rc1435867031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276537/commits/496a2e0794fe699cdce5f111c6da2d41c4d75ed0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276496#discussion_r1435876960
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/uncrustify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
+> @@ -8,6 +8,11 @@ let
+>    localDB = cfg.database.host == "localhost";
+>    user = cfg.database.username;
+>    phpWithPspell = pkgs.php81.withExtensions ({ enabled, all }: [ all.pspell ] ++ enabled);
+> +  nginxCommonHeaders = lib.optionalString config.services.nginx.virtualHosts.${cfg.hostName}.forceSSL ''
+> +    add_header Strict-Transport-Security 'max-age=63072000; includeSubDomains';
+> +  '' + lib.optionalString (config.services.nginx.virtualHosts.${cfg.hostName}.quic && config.services.nginx.virtualHosts.${cfg.hostName}.http3) ''
+> +    add_header Alt-Svc 'h3=":$server_port"; ma=604800';
 
-diff --git a/pkgs/development/tools/misc/uncrustify/default.nix b/pkgs/development/tools/misc/uncrustify/default.nix
-index 0929aa5286b0..d57010a4bad3 100644
---- a/pkgs/development/tools/misc/uncrustify/default.nix
-+++ b/pkgs/development/tools/misc/uncrustify/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "uncrustify";
--  version = "0.78.0";
-+  version = "0.78.1";
- 
-   src = fetchFromGitHub {
-     owner = "uncrustify";
-     repo = "uncrustify";
-     rev = "uncrustify-${version}";
--    sha256 = "sha256-wuwZFTa8XGMN3dlpdaMYiKvyS3DJMUgqRgaDtj/s7vI=";
-+    sha256 = "sha256-L+YEVZC7sIDYuCM3xpSfZLjA3B8XsW5hi+zV2NEgXTs=";
-   };
- 
-   nativeBuildInputs = [ cmake python3 ];
+Please provide this context next time :) 
+
+However, I still think this is something to be sorted out upstream.
+Again, this will be super-inconsistent if some modules set the proper headers and others don't (and there _will_ be modules that behave inconsistently if every module needs to implement that on its own). ALso, if you learn that the quic/http3 options are sufficient for this header and then you define a custom vhost in your deployment, you'll wonder why it doesn't work.
+
+This is something to be sorted out inside the nginx module for the same reason why TLS (including ACME) is implemented inside nginx and not in every single module that also provides an nginx vhost.

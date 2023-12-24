@@ -1,15 +1,15 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traceroute: 2.1.3 -> 2.1.5
-Date: Sun, 24 Dec 2023 16:07:46 +0000
-Message-ID: <276480.c1868549563@nixpkgs.nixlore.dev>
-In-Reply-To: <276480@nixpkgs.nixlore.dev>
-References: <276480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.webdataset: 0.2.79 -> 0.2.86
+Date: Sun, 24 Dec 2023 16:09:27 +0000
+Message-ID: <276173.merged.1703434167@nixpkgs.nixlore.dev>
+In-Reply-To: <276173@nixpkgs.nixlore.dev>
+References: <276173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276480#issuecomment-1868549563
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276173
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me :+1: .
+Merged into master as d077ace0b6b30b22d7ed4ebd72d0f229bf7634c4.

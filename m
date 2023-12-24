@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/48] terraform-providers.newrelic: 3.27.7 -> 3.28.1
-Date: Sun, 24 Dec 2023 12:15:11 +0000
-Message-ID: <276462.patch.951051420863@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/48] terraform-providers.mongodbatlas: 1.13.1 -> 1.14.0
+Date: Sun, 24 Dec 2023 12:15:12 +0000
+Message-ID: <276462.patch.08bfd87f975b@nixpkgs.nixlore.dev>
 In-Reply-To: <276462@nixpkgs.nixlore.dev>
 References: <276462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276462/commits/9510514208633830ebba57769c56525a1ea9961e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276462/commits/08bfd87f975bb7ed523c2fc1597d5f4cd852c445
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 792098064628..7cea61cac464 100644
+index 7cea61cac464..ec34affab1f7 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -790,13 +790,13 @@
-     "vendorHash": null
+@@ -763,13 +763,13 @@
+     "vendorHash": "sha256-aIIkj0KpkIR+CsgPk4NCfhG7BMKaAQZy/49unQx4nWQ="
    },
-   "newrelic": {
--    "hash": "sha256-6SwAieZc7Qe8r+olZUUV46myax/M57t4VfWDrXMK8Hk=",
-+    "hash": "sha256-dRO12NFsZnRxbKBo7B0wK2C5HHBVA0iIdCU+sYzuSqA=",
-     "homepage": "https://registry.terraform.io/providers/newrelic/newrelic",
-     "owner": "newrelic",
-     "repo": "terraform-provider-newrelic",
--    "rev": "v3.27.7",
-+    "rev": "v3.28.1",
+   "mongodbatlas": {
+-    "hash": "sha256-+aofX4YNHB30h20k3XvVqvzOSqg/cirFx8s7jH5cfiY=",
++    "hash": "sha256-49DqsvrRw0Md9fJS3GVvSKJOQAMcL494fjuuOPf/u7k=",
+     "homepage": "https://registry.terraform.io/providers/mongodb/mongodbatlas",
+     "owner": "mongodb",
+     "repo": "terraform-provider-mongodbatlas",
+-    "rev": "v1.13.1",
++    "rev": "v1.14.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-9+AcCcAX/oEnljMCuJQ9B/aRkAB/074r4G/XWnLv/KU="
-+    "vendorHash": "sha256-mcw5BfZLmSidhkJz/NonraE77HonthI6WUwRfammM/g="
+-    "vendorHash": "sha256-khnctPCKKExkVkyFTQ+5EsJf7aFVFtPC5NeFenIjlQo="
++    "vendorHash": "sha256-ySk+zivqynxdOIVtwzRJ31U2u8rxMJLXRxZw2rmtoaM="
    },
-   "nomad": {
-     "hash": "sha256-urxTfyBv/vuX3Xowca625aNEsU4sxkmd24tis2YjR3Y=",
+   "namecheap": {
+     "hash": "sha256-NqY3dELdpYahbdK7wpTJ9BMTIesUpwOvISbArDOPj/4=",

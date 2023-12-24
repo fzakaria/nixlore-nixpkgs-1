@@ -1,52 +1,20 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/nvidia: update the obsolete references to hardware.opengl
-Date: Sun, 24 Dec 2023 22:18:08 +0000
-Message-ID: <276558.patch.49c8d09829c0@nixpkgs.nixlore.dev>
-In-Reply-To: <276558@nixpkgs.nixlore.dev>
-References: <276558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.11] shadow: 4.14.1 -> 4.14.2
+Date: Sun, 24 Dec 2023 22:33:30 +0000
+Message-ID: <276559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276558/commits/49c8d09829c02ae204e09185d4636066b28c9f61
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276559
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/video/nvidia.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `staging-23.11`, triggered by a label in #264349.
 
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 3b983f768f91..24c045615667 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -286,11 +286,11 @@ in {
-           KERNEL=="nvidia_uvm", RUN+="${pkgs.runtimeShell} -c 'mknod -m 666 /dev/nvidia-uvm c $$(grep nvidia-uvm /proc/devices | cut -d \  -f 1) 0'"
-           KERNEL=="nvidia_uvm", RUN+="${pkgs.runtimeShell} -c 'mknod -m 666 /dev/nvidia-uvm-tools c $$(grep nvidia-uvm /proc/devices | cut -d \  -f 1) 1'"
-         '';
--        hardware.opengl = {
--          extraPackages = [
-+        hardware.impure-drivers = {
-+          packages = [
-             nvidia_x11.out
-           ];
--          extraPackages32 = [
-+          packages32 = [
-             nvidia_x11.lib32
-           ];
-         };
-@@ -453,11 +453,11 @@ in {
-           "egl/egl_external_platform.d".source = "/run/opengl-driver/share/egl/egl_external_platform.d/";
-         };
- 
--        hardware.opengl = {
--          extraPackages = [
-+        hardware.impure-drivers = {
-+          packages = [
-             pkgs.nvidia-vaapi-driver
-           ];
--          extraPackages32 = [
-+          packages32 = [
-             pkgs.pkgsi686Linux.nvidia-vaapi-driver
-           ];
-         };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276559
+base-commit: a5cc404b1ae23d656ed3ad314766e66f646bdc67

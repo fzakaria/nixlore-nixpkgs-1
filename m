@@ -1,86 +1,49 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eurofurence: init at 2000-04-21
-Date: Sun, 24 Dec 2023 11:13:21 +0000
-Message-ID: <276452.patch.8baa29aec48e@nixpkgs.nixlore.dev>
-In-Reply-To: <276452@nixpkgs.nixlore.dev>
-References: <276452@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] netop: init at 0.1.4
+Date: Sun, 24 Dec 2023 11:16:31 +0000
+Message-ID: <276453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276452/commits/8baa29aec48e1523e883a63bb0692d026b497817
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Collection of free san-serif fonts.
+## Description of changes
 
-https://web.archive.org/web/20200131023120/http://eurofurence.net/eurofurence.html
+A BPF based network traffic monitor for Linux, written in Rust.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/eu/eurofurence/package.nix | 58 +++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/eu/eurofurence/package.nix
 
-diff --git a/pkgs/by-name/eu/eurofurence/package.nix b/pkgs/by-name/eu/eurofurence/package.nix
-new file mode 100644
-index 000000000000..132c13cee755
---- /dev/null
-+++ b/pkgs/by-name/eu/eurofurence/package.nix
-@@ -0,0 +1,58 @@
-+{ lib, stdenvNoCC, fetchzip }:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "eurofurence";
-+  version = "2000-04-21";
-+
-+  srcs = map ({ url, hash }:
-+    fetchzip {
-+      name = builtins.baseNameOf url;
-+      stripRoot = false;
-+      inherit url hash;
-+    }) [
-+      {
-+        url =
-+          "https://web.archive.org/web/20200131023120/http://eurofurence.net/eurof_tt.zip";
-+        hash = "sha256-Al4tT2/qV9/K5le/OctybxgPcNMVDJi0OPr2EUBk8cE=";
-+      }
-+      {
-+        url =
-+          "https://web.archive.org/web/20200130083325/http://eurofurence.net/eurofctt.zip";
-+        hash = "sha256-ZF0Neysp0+TQgNAN+2IrfR/7dn043rSq6S3NHJ3gLUI=";
-+      }
-+      {
-+        url =
-+          "https://web.archive.org/web/20200206093756/http://eurofurence.net/monof_tt.zip";
-+        hash = "sha256-Kvcsp/0LzHhwPudP1qWLxhaiJ5/su1k7FBuV9XPKIGs=";
-+      }
-+      {
-+        url =
-+          "https://web.archive.org/web/20200206171841/http://eurofurence.net/pagebxtt.zip";
-+        hash = "sha256-CvKhzvxSQqdEHihQBfCSu1QgjzKn38DWaONdz5BpM4M=";
-+      }
-+      {
-+        url =
-+          "https://web.archive.org/web/20190812003003/http://eurofurence.net/unifurtt.zip";
-+        hash = "sha256-n9xnzJi8wvK6oCVQUQnQ1X9jW6WgyMKKIiDsT4j2Aas=";
-+      }
-+    ];
-+
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    for src in $srcs; do
-+      install -D $src/*.ttf -t $out/share/fonts/truetype
-+      install -D $src/*.txt -t $out/share/doc/$name
-+    done
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage =
-+      "https://web.archive.org/web/20200131023120/http://eurofurence.net/eurofurence.html";
-+    description = "Family of geometric rounded sans serif fonts";
-+    maintainers = with lib.maintainers; [ ehmry ];
-+    license = lib.licenses.free;
-+  };
-+}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276453
+base-commit: 3cb442f49442e3dc76ecc661fbe236362396da8e

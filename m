@@ -1,49 +1,41 @@
-From: "networkException" <git@nwex.de>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] ungoogled-chromium: 120.0.6099.71-1 -> 120.0.6099.109-1
-Date: Sun, 24 Dec 2023 17:56:44 +0000
-Message-ID: <276513.patch.70aad23fcfe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] hardened kernel: remove obsolete 4.14 section
+Date: Sun, 24 Dec 2023 17:56:45 +0000
+Message-ID: <276513.patch.f90e8065af74@nixpkgs.nixlore.dev>
 In-Reply-To: <276513@nixpkgs.nixlore.dev>
 References: <276513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/70aad23fcfe33139424e8de02e81683143b386ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/f90e8065af74cb043dc3ce97cac5ccba8ffe0aed
 X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2023/12/stable-channel-update-for-desktop_12.html
+Already removed from our tree and nowhere exposed, so no need to keep it
+here.
 
-This update includes 9 security fixes.
-
-CVEs:
-CVE-2023-6702 CVE-2023-6703 CVE-2023-6704 CVE-2023-6705 CVE-2023-6706
-CVE-2023-6707
-
-(cherry picked from commit 3644340b6e470140386de27e5789354e0ea0fbf1)
+(cherry picked from commit 5f6dbf8d6fe8a6a6f81487869ae52540b63bdf34)
 ---
- .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 948f731d23f0..011d36562e1b 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -28,12 +28,12 @@
-         version = "2023-10-23";
-       };
-       ungoogled-patches = {
--        hash = "sha256-S0Kt9M21zyjIozJuyy4kBDt07kJxXBR7SoNzdvf0iPI=";
--        rev = "120.0.6099.71-1";
-+        hash = "sha256-wiW1w+HVPpEjROuE3yhYuGiZSwI8z5+k1CFnVZ0HtME=";
-+        rev = "120.0.6099.109-1";
-       };
-     };
--    hash = "sha256-2IYdIhe299Fn5gtmLKxqIPqTYYEpCJqbXh3Vx8zN9Uo=";
--    hash_deb_amd64 = "sha256-xHwBLIU1QoDM0swG2DzRJ7BY9ESiqOrm4SwvK0mfIZc=";
--    version = "120.0.6099.71";
-+    hash = "sha256-Zbo8xvOfvJVkjdqBaApK6hekmuRKHuYWRBTZTpqcOSM=";
-+    hash_deb_amd64 = "sha256-ScFJQB9fY1cWHtFO8GpQ8yuCLaO1AvyAV5lbnqSrPCs=";
-+    version = "120.0.6099.109";
-   };
- }
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index 1c626f18bb50..c10c3e8286ff 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -1,14 +1,4 @@
+ {
+-    "4.14": {
+-        "patch": {
+-            "extra": "-hardened1",
+-            "name": "linux-hardened-4.14.333-hardened1.patch",
+-            "sha256": "18pz0g5k3iw6npsp6msyl33ci3jsnw6zv87pagz9scvzgxnsy68h",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.333-hardened1/linux-hardened-4.14.333-hardened1.patch"
+-        },
+-        "sha256": "0j5nrankrhi56qzmyjg1pznqx1zgk5f7cfa154smjbn3zlm7lcv6",
+-        "version": "4.14.333"
+-    },
+     "4.19": {
+         "patch": {
+             "extra": "-hardened1",

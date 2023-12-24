@@ -1,15 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-direnv: 3.0.1 -> 3.0.3
-Date: Sun, 24 Dec 2023 20:16:23 +0000
-Message-ID: <275580.merged.1703448983@nixpkgs.nixlore.dev>
-In-Reply-To: <275580@nixpkgs.nixlore.dev>
-References: <275580@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages: nixpkgs-review broken by evaluation dependencies
+Date: Sun, 24 Dec 2023 20:19:04 +0000
+Message-ID: <275939.c1868587692@nixpkgs.nixlore.dev>
+In-Reply-To: <275939@nixpkgs.nixlore.dev>
+References: <275939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275580
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275939#issuecomment-1868587692
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 470305582d2117f494ebd245d5cdba817e02ed14.
+Smaller repro:
+```
+nix-repl> pkgs = import <nixpkgs> { config = { cudaSupport = true; cudaCapabilities = [ "8.6" ]; cudaEnableForwardCompat = false; allowBroken = true; allowUnfree = true; }; }
+nix-repl> builtins.attrNames pkgs.cudaPackages_10
+(same error)
+```
+The reason this happens is that https://github.com/NixOS/nixpkgs/blob/5c31bdf411156ef06cd876c86ce8126e499f69c0/pkgs/development/cuda-modules/flags.nix#L92-L94 only contains capabilities up to `7.5`

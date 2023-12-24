@@ -1,36 +1,39 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] perlPackages.SpreadsheetParseExcel: 0.65 -> 0.66
-Date: Sun, 24 Dec 2023 11:17:14 +0000
-Message-ID: <276453.patch.1d01e7870405@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] timeshift: 23.12.1 -> 23.12.2
+Date: Sun, 24 Dec 2023 11:17:15 +0000
+Message-ID: <276453.patch.2bebdc7870ea@nixpkgs.nixlore.dev>
 In-Reply-To: <276453@nixpkgs.nixlore.dev>
 References: <276453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/1d01e787040506b02faa2f5d9b9dbfaa99afaeda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/2bebdc7870ea013d40d33b9b83881eee35fafe70
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/linuxmint/timeshift/compare/23.12.1...23.12.2
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/backup/timeshift/unwrapped.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7669bf2db61e..0c2464cb071c 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -22693,10 +22693,10 @@ with self; {
+diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
+index b41ca774cf96..bcf6ff6af721 100644
+--- a/pkgs/applications/backup/timeshift/unwrapped.nix
++++ b/pkgs/applications/backup/timeshift/unwrapped.nix
+@@ -17,13 +17,13 @@
  
-   SpreadsheetParseExcel = buildPerlPackage {
-     pname = "Spreadsheet-ParseExcel";
--    version = "0.65";
-+    version = "0.66";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DO/DOUGW/Spreadsheet-ParseExcel-0.65.tar.gz";
--      hash = "sha256-bsTLQpvVjYFkD+EhFvQ1xG9R/xBAxo8JzIt2gcFnW+w=";
-+      url = "mirror://cpan/authors/id/J/JM/JMCNAMARA/Spreadsheet-ParseExcel-0.66.tar.gz";
-+      hash = "sha256-v9dqz7qYhgHcBRvac7S7JfaDmgBt2WC2p0AcJJJF9ls=";
-     };
-     propagatedBuildInputs = [ CryptRC4 DigestPerlMD5 IOStringy OLEStorage_Lite ];
-     meta = {
+ stdenv.mkDerivation rec {
+   pname = "timeshift";
+-  version = "23.12.1";
++  version = "23.12.2";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "timeshift";
+     rev = version;
+-    sha256 = "uesedEXPfvI/mRs8BiNkv8B2vVxmtTSaIvlQIsajkVg=";
++    sha256 = "xeO1/YQGRTCCGMRPr6Dqb9+89lP24fPBDBJpvtcr2X0=";
+   };
+ 
+   patches = [

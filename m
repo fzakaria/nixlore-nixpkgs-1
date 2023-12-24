@@ -1,141 +1,189 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gofumpt: move to by-name
-Date: Sun, 24 Dec 2023 10:12:48 +0000
-Message-ID: <276438.patch.491de309168c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dumpasn1: move to by-name
+Date: Sun, 24 Dec 2023 10:12:49 +0000
+Message-ID: <276438.patch.fbf45df55a9a@nixpkgs.nixlore.dev>
 In-Reply-To: <276438@nixpkgs.nixlore.dev>
 References: <276438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276438/commits/491de309168c26963042d4d61c8e9ac172684409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276438/commits/fbf45df55a9a0eff020744f3c5ae03319b630c43
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/gofumpt/package.nix        | 47 ++++++++++++++++++++++
- pkgs/development/tools/gofumpt/default.nix | 47 ----------------------
- pkgs/top-level/all-packages.nix            |  2 -
- 3 files changed, 47 insertions(+), 49 deletions(-)
- create mode 100644 pkgs/by-name/go/gofumpt/package.nix
- delete mode 100644 pkgs/development/tools/gofumpt/default.nix
+ pkgs/by-name/du/dumpasn1/configpath.patch     | 28 +++++++++++++++
+ pkgs/by-name/du/dumpasn1/package.nix          | 35 +++++++++++++++++++
+ pkgs/tools/security/dumpasn1/configpath.patch | 28 ---------------
+ pkgs/tools/security/dumpasn1/default.nix      | 35 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 5 files changed, 63 insertions(+), 65 deletions(-)
+ create mode 100644 pkgs/by-name/du/dumpasn1/configpath.patch
+ create mode 100644 pkgs/by-name/du/dumpasn1/package.nix
+ delete mode 100644 pkgs/tools/security/dumpasn1/configpath.patch
+ delete mode 100644 pkgs/tools/security/dumpasn1/default.nix
 
-diff --git a/pkgs/by-name/go/gofumpt/package.nix b/pkgs/by-name/go/gofumpt/package.nix
+diff --git a/pkgs/by-name/du/dumpasn1/configpath.patch b/pkgs/by-name/du/dumpasn1/configpath.patch
 new file mode 100644
-index 000000000000..0949c1ff9dd6
+index 000000000000..4578faafc350
 --- /dev/null
-+++ b/pkgs/by-name/go/gofumpt/package.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, nix-update-script
-+, testVersion
-+, gofumpt
-+}:
++++ b/pkgs/by-name/du/dumpasn1/configpath.patch
+@@ -0,0 +1,28 @@
++From ab8bd63b32b963ddc7346a2dabfd39fba8bfba72 Mon Sep 17 00:00:00 2001
++From: Paul Meyer <49727155+katexochen@users.noreply.github.com>
++Date: Sun, 13 Aug 2023 14:13:21 +0200
++Subject: [PATCH] make config path injectable during build
 +
-+buildGoModule rec {
-+  pname = "gofumpt";
-+  version = "0.5.0";
++This way a config path can be added to the list during build by
++defining the makro.
++
++Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
++---
++ dumpasn1.c | 4 ++++
++ 1 file changed, 4 insertions(+)
++
++diff --git a/dumpasn1.c b/dumpasn1.c
++index e7bf268..94f1582 100644
++--- a/dumpasn1.c
+++++ b/dumpasn1.c
++@@ -451,6 +451,10 @@ static const char *configPaths[] = {
++ 	/* General environment-based paths */
++ 	"$DUMPASN1_PATH/",
++ 
+++  #ifdef DUMPASN1_CONFIG_PATH
+++	DUMPASN1_CONFIG_PATH,
+++  #endif /* DUMPASN1_CONFIG_PATH */
+++
++ 	NULL
++ 	};
++ #endif /* OS-specific search paths */
+diff --git a/pkgs/by-name/du/dumpasn1/package.nix b/pkgs/by-name/du/dumpasn1/package.nix
+new file mode 100644
+index 000000000000..030d73a447be
+--- /dev/null
++++ b/pkgs/by-name/du/dumpasn1/package.nix
+@@ -0,0 +1,35 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dumpasn1";
++  version = "20230207.0.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "mvdan";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-3buGLgxAaAIwLXWLpX+K7VRx47DuvUI4W8vw4TuXSts=";
++    owner = "katexochen";
++    repo = "dumpasn1";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-r40czSLdjCYbt73zK7exCoP/kMq6+pyJfz9LKJLLaXM=";
 +  };
 +
-+  vendorHash = "sha256-W0WKEQgOIFloWsB4E1RTICVKVlj9ChGSpo92X+bjNEk=";
++  CFLAGS = ''-DDUMPASN1_CONFIG_PATH='"$(out)/etc/"' '';
 +
-+  CGO_ENABLED = "0";
++  makeFlags = [ "prefix=$(out)" ];
 +
-+  ldflags = "-s -w -X main.version=v${version}";
-+
-+  checkFlags = [
-+    # Requires network access (Error: module lookup disabled by GOPROXY=off).
-+    "-skip=^TestScript/diagnose$"
++  patches = [
++    # Allow adding a config file path during build via makro.
++    # Used to add the store path of the included config file through CFLAGS.
++    # This won't be merged upstream.
++    ./configpath.patch
 +  ];
 +
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = testVersion {
-+      package = gofumpt;
-+      version = "v${version}";
-+    };
-+  };
-+
 +  meta = with lib; {
-+    description = "A stricter gofmt";
-+    homepage = "https://github.com/mvdan/gofumpt";
-+    changelog = "https://github.com/mvdan/gofumpt/releases/tag/v${version}";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ rvolosatovs katexochen ];
-+    mainProgram = "gofumpt";
++    description = "Display and debug ASN.1 data";
++    homepage = "https://github.com/katexochen/dumpasn1";
++    license = licenses.bsd2;
++    mainProgram = "dumpasn1";
++    maintainers = with maintainers; [ katexochen ];
++    platforms = platforms.linux ++ platforms.darwin;
 +  };
-+}
-diff --git a/pkgs/development/tools/gofumpt/default.nix b/pkgs/development/tools/gofumpt/default.nix
++})
+diff --git a/pkgs/tools/security/dumpasn1/configpath.patch b/pkgs/tools/security/dumpasn1/configpath.patch
 deleted file mode 100644
-index 0949c1ff9dd6..000000000000
---- a/pkgs/development/tools/gofumpt/default.nix
+index 4578faafc350..000000000000
+--- a/pkgs/tools/security/dumpasn1/configpath.patch
 +++ /dev/null
-@@ -1,47 +0,0 @@
--{ lib
--, buildGoModule
--, fetchFromGitHub
--, nix-update-script
--, testVersion
--, gofumpt
--}:
+@@ -1,28 +0,0 @@
+-From ab8bd63b32b963ddc7346a2dabfd39fba8bfba72 Mon Sep 17 00:00:00 2001
+-From: Paul Meyer <49727155+katexochen@users.noreply.github.com>
+-Date: Sun, 13 Aug 2023 14:13:21 +0200
+-Subject: [PATCH] make config path injectable during build
 -
--buildGoModule rec {
--  pname = "gofumpt";
--  version = "0.5.0";
+-This way a config path can be added to the list during build by
+-defining the makro.
+-
+-Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
+----
+- dumpasn1.c | 4 ++++
+- 1 file changed, 4 insertions(+)
+-
+-diff --git a/dumpasn1.c b/dumpasn1.c
+-index e7bf268..94f1582 100644
+---- a/dumpasn1.c
+-+++ b/dumpasn1.c
+-@@ -451,6 +451,10 @@ static const char *configPaths[] = {
+- 	/* General environment-based paths */
+- 	"$DUMPASN1_PATH/",
+- 
+-+  #ifdef DUMPASN1_CONFIG_PATH
+-+	DUMPASN1_CONFIG_PATH,
+-+  #endif /* DUMPASN1_CONFIG_PATH */
+-+
+- 	NULL
+- 	};
+- #endif /* OS-specific search paths */
+diff --git a/pkgs/tools/security/dumpasn1/default.nix b/pkgs/tools/security/dumpasn1/default.nix
+deleted file mode 100644
+index 030d73a447be..000000000000
+--- a/pkgs/tools/security/dumpasn1/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-}:
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "dumpasn1";
+-  version = "20230207.0.0";
 -
 -  src = fetchFromGitHub {
--    owner = "mvdan";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-3buGLgxAaAIwLXWLpX+K7VRx47DuvUI4W8vw4TuXSts=";
+-    owner = "katexochen";
+-    repo = "dumpasn1";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-r40czSLdjCYbt73zK7exCoP/kMq6+pyJfz9LKJLLaXM=";
 -  };
 -
--  vendorHash = "sha256-W0WKEQgOIFloWsB4E1RTICVKVlj9ChGSpo92X+bjNEk=";
+-  CFLAGS = ''-DDUMPASN1_CONFIG_PATH='"$(out)/etc/"' '';
 -
--  CGO_ENABLED = "0";
+-  makeFlags = [ "prefix=$(out)" ];
 -
--  ldflags = "-s -w -X main.version=v${version}";
--
--  checkFlags = [
--    # Requires network access (Error: module lookup disabled by GOPROXY=off).
--    "-skip=^TestScript/diagnose$"
+-  patches = [
+-    # Allow adding a config file path during build via makro.
+-    # Used to add the store path of the included config file through CFLAGS.
+-    # This won't be merged upstream.
+-    ./configpath.patch
 -  ];
 -
--  passthru = {
--    updateScript = nix-update-script { };
--    tests.version = testVersion {
--      package = gofumpt;
--      version = "v${version}";
--    };
--  };
--
 -  meta = with lib; {
--    description = "A stricter gofmt";
--    homepage = "https://github.com/mvdan/gofumpt";
--    changelog = "https://github.com/mvdan/gofumpt/releases/tag/v${version}";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ rvolosatovs katexochen ];
--    mainProgram = "gofumpt";
+-    description = "Display and debug ASN.1 data";
+-    homepage = "https://github.com/katexochen/dumpasn1";
+-    license = licenses.bsd2;
+-    mainProgram = "dumpasn1";
+-    maintainers = with maintainers; [ katexochen ];
+-    platforms = platforms.linux ++ platforms.darwin;
 -  };
--}
+-})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3609d5da2ac2..a10cd09828ad 100644
+index a10cd09828ad..e7457fc68f61 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -28443,8 +28443,6 @@ with pkgs;
+@@ -7700,8 +7700,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
  
-   go-callvis = callPackage ../development/tools/go-callvis { };
- 
--  gofumpt = callPackage ../development/tools/gofumpt { };
+-  dumpasn1 = callPackage ../tools/security/dumpasn1 { };
 -
-   gotags = callPackage ../development/tools/gotags { };
+   dumptorrent = callPackage ../tools/misc/dumptorrent { };
  
-   go-task = callPackage ../development/tools/go-task { };
+   duo-unix = callPackage ../tools/security/duo-unix { };

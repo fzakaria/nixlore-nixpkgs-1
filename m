@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-markdownx: init at 4.0.7
-Date: Sun, 24 Dec 2023 09:12:43 +0000
-Message-ID: <275915.merged.1703409163@nixpkgs.nixlore.dev>
-In-Reply-To: <275915@nixpkgs.nixlore.dev>
-References: <275915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-appearance: 1.1.6 -> 1.1.8
+Date: Sun, 24 Dec 2023 09:19:02 +0000
+Message-ID: <275826.c1868471492@nixpkgs.nixlore.dev>
+In-Reply-To: <275826@nixpkgs.nixlore.dev>
+References: <275826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275915
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275826#issuecomment-1868471492
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db1b6cc5d60993c05a54b02433852ee024408c3a.
+https://github.com/NixOS/nixpkgs/pull/272406

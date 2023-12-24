@@ -1,49 +1,72 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "Anna Aurora" <anna@annaaurora.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] colstr: init at 1.0.0
-Date: Sun, 24 Dec 2023 15:28:57 +0000
-Message-ID: <276491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] colstr: init at 1.0.0
+Date: Sun, 24 Dec 2023 15:28:58 +0000
+Message-ID: <276491.patch.3522351939a8@nixpkgs.nixlore.dev>
+In-Reply-To: <276491@nixpkgs.nixlore.dev>
+References: <276491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276491/commits/3522351939a888a23c92d60c2a540a27f0b75cad
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added colstr package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Donovan Glover <donovan@dglover.co>
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 ---
+ pkgs/by-name/co/colstr/package.nix | 45 ++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/co/colstr/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276491
-base-commit: 2796277f0aea3a0d3dcc4d8e08180905aedfe2e4
+diff --git a/pkgs/by-name/co/colstr/package.nix b/pkgs/by-name/co/colstr/package.nix
+new file mode 100644
+index 000000000000..a1ea23668277
+--- /dev/null
++++ b/pkgs/by-name/co/colstr/package.nix
+@@ -0,0 +1,45 @@
++{ lib
++, stdenv
++, fetchFromGitea
++, nix-update-script
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "colstr";
++  version = "1.0.0";
++
++  src = fetchFromGitea {
++    domain = "git.sleeping.town";
++    owner = "wonder";
++    repo = "colstr";
++    rev = finalAttrs.version;
++    hash = "sha256-0V2S/yYu5L7qxkT4Zf18x9+cHoPMztFmgSywpxF8QqA=";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++
++    eval ${stdenv.cc.targetPrefix}c++ main.cpp
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 a.out $out/bin/colstr
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "Deterministically output each input argument in a color assigned to it";
++    homepage = "https://git.sleeping.town/wonder/colstr";
++    license = with licenses; [ cc0 ];
++    maintainers = with maintainers; [ annaaurora ];
++    mainProgram = "colstr";
++    platforms = platforms.all;
++  };
++})

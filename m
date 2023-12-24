@@ -1,43 +1,32 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] Merge pull request #272581 from nh2/nebula-1.8.0
-Date: Sun, 24 Dec 2023 17:55:48 +0000
-Message-ID: <276513.patch.16bbea2858a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] Merge pull request #273878 from numinit/nebula-startup-race
+Date: Sun, 24 Dec 2023 17:55:49 +0000
+Message-ID: <276513.patch.4aa97a81bc3c@nixpkgs.nixlore.dev>
 In-Reply-To: <276513@nixpkgs.nixlore.dev>
 References: <276513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/16bbea2858a6699b361cc3bc0e1cfc4dcc970ffa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/4aa97a81bc3cba1fec3d9dfbddfa61b5acaa2a1e
 X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nebula: 1.7.2 -> 1.8.0
+nixos/nebula: wait for start notification to prevent startup race
 ---
- pkgs/tools/networking/nebula/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/networking/nebula.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/nebula/default.nix b/pkgs/tools/networking/nebula/default.nix
-index 4147adf50749..1f474fccfd31 100644
---- a/pkgs/tools/networking/nebula/default.nix
-+++ b/pkgs/tools/networking/nebula/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "nebula";
--  version = "1.7.2";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "slackhq";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-/kEXrcMFnrnnD+6754EDoOvn4czh0rJGEjlXkmCzb1w=";
-+    hash = "sha256-9WlccDDTChw3N+alN9l3ABLBywBLMoxDUyDgtNkXsTg=";
-   };
- 
--  vendorHash = "sha256-VZzSdl8R1y7rCF2vz7e+5nAkb3wlJymNWCXwZZUvg4A=";
-+  vendorHash = "sha256-QeRmIgN0UuX6CYopTS2IUwduEHn9NIhHsdPQN//eK2Y=";
- 
-   subPackages = [ "cmd/nebula" "cmd/nebula-cert" ];
- 
+diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
+index e1a8c6740f57..38e657d04437 100644
+--- a/nixos/modules/services/networking/nebula.nix
++++ b/nixos/modules/services/networking/nebula.nix
+@@ -201,7 +201,7 @@ in
+             before = [ "sshd.service" ];
+             wantedBy = [ "multi-user.target" ];
+             serviceConfig = {
+-              Type = "simple";
++              Type = "notify";
+               Restart = "always";
+               ExecStart = "${netCfg.package}/bin/nebula -config ${configFile}";
+               UMask = "0027";

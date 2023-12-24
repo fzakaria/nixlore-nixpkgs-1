@@ -1,15 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains: Add Minecraft plugins
-Date: Sun, 24 Dec 2023 03:58:19 +0000
-Message-ID: <274006.c1868426479@nixpkgs.nixlore.dev>
-In-Reply-To: <274006@nixpkgs.nixlore.dev>
-References: <274006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 1.3.22 -> 1.4.1
+Date: Sun, 24 Dec 2023 12:16:23 +0000
+Message-ID: <273932.c1868503071@nixpkgs.nixlore.dev>
+In-Reply-To: <273932@nixpkgs.nixlore.dev>
+References: <273932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274006#issuecomment-1868426479
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273932#issuecomment-1868503071
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issues I was running into when testing should be solved by #275418
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3144

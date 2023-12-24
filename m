@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tun2socks: 2.5.1 -> 2.5.2
-Date: Sun, 24 Dec 2023 16:30:30 +0000
-Message-ID: <276500.merged.1703435430@nixpkgs.nixlore.dev>
-In-Reply-To: <276500@nixpkgs.nixlore.dev>
-References: <276500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite3-to-mysql: 2.1.1 -> 2.1.6
+Date: Sun, 24 Dec 2023 16:32:02 +0000
+Message-ID: <276476.c1868553764@nixpkgs.nixlore.dev>
+In-Reply-To: <276476@nixpkgs.nixlore.dev>
+References: <276476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276500
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276476#issuecomment-1868553764
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffa859d8048388564984368f5f88b84e34fe178b.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 276476` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- sqlite3-to-mysql
+- sqlite3-to-mysql.dist

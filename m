@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-12-20
-Date: Sun, 24 Dec 2023 19:42:11 +0000
-Message-ID: <275620.c1868582705@nixpkgs.nixlore.dev>
-In-Reply-To: <275620@nixpkgs.nixlore.dev>
-References: <275620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-direnv: 3.0.1 -> 3.0.3
+Date: Sun, 24 Dec 2023 20:16:23 +0000
+Message-ID: <275580.merged.1703448983@nixpkgs.nixlore.dev>
+In-Reply-To: <275580@nixpkgs.nixlore.dev>
+References: <275580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275620#issuecomment-1868582705
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275580
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libei fix: https://github.com/NixOS/nixpkgs/pull/276529
+Merged into master as 470305582d2117f494ebd245d5cdba817e02ed14.

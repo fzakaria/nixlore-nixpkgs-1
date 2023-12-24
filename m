@@ -1,49 +1,90 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python311Packages.cle: 9.2.81 -> 9.2.82
-Date: Sun, 24 Dec 2023 11:17:01 +0000
-Message-ID: <276453.patch.1617ced44d85@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python311Packages.binary2strings: init at 0.1.13
+Date: Sun, 24 Dec 2023 11:17:02 +0000
+Message-ID: <276453.patch.d7050d4b260a@nixpkgs.nixlore.dev>
 In-Reply-To: <276453@nixpkgs.nixlore.dev>
 References: <276453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/1617ced44d85eba7f70bf6088ab59f0cf8656c46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/d7050d4b260ac2dfb8d88d61e63af1079bd58dfd
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/cle/compare/refs/tags/v9.2.81...v9.2.82
----
- pkgs/development/python-modules/cle/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Module to extract Ascii, Utf8, and Unicode strings from binary data
 
-diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-index e6906ffe103b..1ae119f8404a 100644
---- a/pkgs/development/python-modules/cle/default.nix
-+++ b/pkgs/development/python-modules/cle/default.nix
-@@ -16,14 +16,14 @@
+https://github.com/glmcdona/binary2strings
+---
+ .../python-modules/binary2strings/default.nix | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/binary2strings/default.nix
+
+diff --git a/pkgs/development/python-modules/binary2strings/default.nix b/pkgs/development/python-modules/binary2strings/default.nix
+new file mode 100644
+index 000000000000..c122b67886da
+--- /dev/null
++++ b/pkgs/development/python-modules/binary2strings/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pybind11
++, pytestCheckHook
++, pythonOlder
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "binary2strings";
++  version = "0.1.13";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "glmcdona";
++    repo = "binary2strings";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-3UPT0PdnPAhOu3J2vU5NxE3f4Nb1zwuX3hJiy87nLD0=";
++  };
++
++  nativeBuildInputs = [
++    pybind11
++    setuptools
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "binary2strings"
++  ];
++
++  pytestFlagsArray = [
++    "tests/test.py"
++  ];
++
++  meta = with lib; {
++    description = "Module to extract Ascii, Utf8, and Unicode strings from binary data";
++    homepage = "https://github.com/glmcdona/binary2strings";
++    changelog = "https://github.com/glmcdona/binary2strings/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9d9ef083e4c0..c78899049ea3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1456,6 +1456,8 @@ self: super: with self; {
  
- let
-   # The binaries are following the argr projects release cycle
--  version = "9.2.81";
-+  version = "9.2.82";
+   binary = callPackage ../development/python-modules/binary { };
  
-   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
-   binaries = fetchFromGitHub {
-     owner = "angr";
-     repo = "binaries";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-42J6uBM5Ek1uv5gc4ZwtWpVgUdS3Sd4Y+ge2hkG8QTA=";
-+    hash = "sha256-fUp0nS4ILU90uvROH3qNy3kYrpt7yHzbCG5TE/0BqKU=";
-   };
++  binary2strings = callPackage ../development/python-modules/binary2strings { };
++
+   binaryornot = callPackage ../development/python-modules/binaryornot { };
  
- in
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     owner = "angr";
-     repo = "cle";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-NS3yi5Ysu0s5PcqnLYOUYI0qpfOX4/E/UDmReX7aNGM=";
-+    hash = "sha256-wzRHYgnZPLDgcf1IlXxY2a52mbeImejj/F8DUAuB1VU=";
-   };
- 
-   nativeBuildInputs = [
+   bincopy = callPackage ../development/python-modules/bincopy { };

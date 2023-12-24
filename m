@@ -1,15 +1,48 @@
-From: "fd" <fd@users.noreply.github.com>
+From: "Sander" <hey@sandydoo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] Merge pull request #272065 from NixOS/backport-271950-to-release-23.11
-Date: Sun, 24 Dec 2023 17:56:12 +0000
-Message-ID: <276513.patch.0b3a8d962aa1@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] wrangler: fix darwin build
+Date: Sun, 24 Dec 2023 17:56:13 +0000
+Message-ID: <276513.patch.76df4e2c0c1b@nixpkgs.nixlore.dev>
 In-Reply-To: <276513@nixpkgs.nixlore.dev>
 References: <276513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/0b3a8d962aa1fd654fd5a57dbe2f28b3c7481466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/76df4e2c0c1b443646d252890f052d907fc50e65
 X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0b3a8d962aa1fd654fd5a57dbe2f28b3c7481466 is a merge and has no patch of its own.]
+---
+ pkgs/development/node-packages/overrides.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
+index ec978b6c301e..4f874b6ffcec 100644
+--- a/pkgs/development/node-packages/overrides.nix
++++ b/pkgs/development/node-packages/overrides.nix
+@@ -420,6 +420,15 @@ final: prev: {
+ 
+   wrangler = prev.wrangler.override (oldAttrs:
+     let
++      workerd = {
++        name = "workerd";
++        packageName = "workerd";
++        version = "1.20231030.0";
++        src = fetchurl {
++          url = "https://registry.npmjs.org/workerd/-/workerd-1.20231030.0.tgz";
++          sha512 = "36r129nzz4caz8i44blbbd2isfgypn6jdbprggif8vzy1pbj7zndrn2mq19hkrppxnfpp0zrg8rj3zls7zib9vniimw8zzmvpwrcm7q";
++        };
++      };
+       linuxWorkerd = {
+         name = "_at_cloudflare_slash_workerd-linux-64";
+         packageName = "@cloudflare/workerd-linux-64";
+@@ -469,7 +478,8 @@ final: prev: {
+         # patch elf is trying to patch binary for sunos
+         rm -r $out/lib/node_modules/wrangler/node_modules/@esbuild/sunos-x64
+       '';
+-      dependencies = oldAttrs.dependencies
++      dependencies = builtins.filter (d: d.packageName != "workerd") oldAttrs.dependencies
++        ++ [ workerd ]
+         ++ lib.optional (stdenv.isLinux && stdenv.isx86_64) linuxWorkerd
+         ++ lib.optional (stdenv.isLinux && stdenv.isAarch64) linuxWorkerdArm
+         ++ lib.optional (stdenv.isDarwin && stdenv.isx86_64) darwinWorkerd

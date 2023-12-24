@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runelite: 2.6.11 -> 2.6.12
-Date: Sun, 24 Dec 2023 07:53:50 +0000
-Message-ID: <276216.merged.1703404430@nixpkgs.nixlore.dev>
-In-Reply-To: <276216@nixpkgs.nixlore.dev>
-References: <276216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: remove jtbx from maintainers
+Date: Sun, 24 Dec 2023 07:53:52 +0000
+Message-ID: <276405.r1795532514@nixpkgs.nixlore.dev>
+In-Reply-To: <276405@nixpkgs.nixlore.dev>
+References: <276405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276216
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276405#pullrequestreview-1795532514
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa954096d4c10533a7d709ccb3736621f3a20297.
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

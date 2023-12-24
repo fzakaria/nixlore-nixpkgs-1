@@ -1,36 +1,48 @@
-From: "Tyler Vick" <tyler@tylervick.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] maintainers: add tylervick
-Date: Sun, 24 Dec 2023 11:17:31 +0000
-Message-ID: <276453.patch.895f2e4217ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] guacamole-client: fix `tests` attribute eval
+Date: Sun, 24 Dec 2023 11:17:32 +0000
+Message-ID: <276453.patch.589eb5586e3b@nixpkgs.nixlore.dev>
 In-Reply-To: <276453@nixpkgs.nixlore.dev>
 References: <276453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/895f2e4217adc8394550ca5a47753c354da21850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/589eb5586e3bcf523c9bab775a105965a92f52e0
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Without the change `tests` eval fails as:
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3faa46db67a5..d274e79238f1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18994,6 +18994,13 @@
-     matrix = "@ty:tjll.net";
-     name = "Tyler Langlois";
-   };
-+  tylervick = {
-+    email = "nix@tylervick.com";
-+    github = "tylervick";
-+    githubId = 1395852;
-+    name = "Tyler Vick";
-+    matrix = "@tylervick:matrix.org";
-+  };
-   tymscar = {
-     email = "oscar@tymscar.com";
-     github = "tymscar";
+    $ nix build --no-link -f. guacamole-client.tests
+    error: attribute 'guacamole-client' missing
+
+`guacamole-client` test was removed in a4e7f5011d86f966d
+"nixos/tests: remove reference to non-existent test"
+---
+ pkgs/servers/guacamole-client/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/servers/guacamole-client/default.nix b/pkgs/servers/guacamole-client/default.nix
+index db10f2851df2..23c56df62a46 100644
+--- a/pkgs/servers/guacamole-client/default.nix
++++ b/pkgs/servers/guacamole-client/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenvNoCC
+ , fetchurl
+-, nixosTests
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -25,10 +24,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  passthru.tests = {
+-    inherit (nixosTests) guacamole-client;
+-  };
+-
+   meta = {
+     description = "Clientless remote desktop gateway";
+     homepage = "https://guacamole.apache.org/";

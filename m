@@ -1,59 +1,42 @@
-From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <fdschonborn@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] pmbootstrap: 2.0.0 -> 2.1.0
-Date: Sun, 24 Dec 2023 11:17:10 +0000
-Message-ID: <276453.patch.1a6efa646f14@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] cargo-semver-checks: 0.26.0 -> 0.27.0
+Date: Sun, 24 Dec 2023 11:17:11 +0000
+Message-ID: <276453.patch.d673b33f2c2e@nixpkgs.nixlore.dev>
 In-Reply-To: <276453@nixpkgs.nixlore.dev>
 References: <276453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/1a6efa646f14330586cb157775fffde96f3ecb85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/d673b33f2c2e4518b5b1b83c99126b5646c0ed88
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Federico Damián Schonborn <fdschonborn@gmail.com>
 ---
- pkgs/tools/misc/pmbootstrap/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/tools/rust/cargo-semver-checks/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/pmbootstrap/default.nix b/pkgs/tools/misc/pmbootstrap/default.nix
-index 43a803dfa3e5..6f11a2b3f3b5 100644
---- a/pkgs/tools/misc/pmbootstrap/default.nix
-+++ b/pkgs/tools/misc/pmbootstrap/default.nix
-@@ -1,21 +1,20 @@
- { stdenv, lib, git, openssl, buildPythonApplication, pytestCheckHook, ps
--, fetchPypi, fetchFromGitLab, sudo }:
-+, fetchPypi, fetchFromSourcehut, sudo }:
+diff --git a/pkgs/development/tools/rust/cargo-semver-checks/default.nix b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
+index 51e2e5d062dd..e1b2f6867e1f 100644
+--- a/pkgs/development/tools/rust/cargo-semver-checks/default.nix
++++ b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
+@@ -10,16 +10,16 @@
  
- buildPythonApplication rec {
-   pname = "pmbootstrap";
--  version = "2.0.0";
-+  version = "2.1.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-semver-checks";
+-  version = "0.26.0";
++  version = "0.27.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-nN4KUP9l3g5Q+QeWr4Fju2GiOyu2f7u94hz/VJlCYdw=";
-+    hash = "sha256-buCfQsi10LezDzYeplArmFRSc3vbjtl+FuTm/VUS2us=";
-   };
- 
--  repo = fetchFromGitLab {
--    domain = "gitlab.com";
--    owner = "postmarketOS";
-+  repo = fetchFromSourcehut {
-+    owner = "~postmarketos";
+   src = fetchFromGitHub {
+     owner = "obi1kenobi";
      repo = pname;
-     rev = version;
--    hash = "sha256-UkgCNob4nazFO8xXyosV+11Sj4yveYBfgh7aw+/6Rlg=";
-+    hash = "sha256-3GZ4PeMnG/a46WwvWPQFeYbJPp+NGU7A98QasnlMIL0=";
+     rev = "v${version}";
+-    hash = "sha256-M7ovDD9dwxVZgbggnXhe1A/hDQ8QRmY/2J6qdWU4mys=";
++    hash = "sha256-DN50syZ965MWXKg3lhEhvINeqZUtZgJNjusevf4EIUw=";
    };
  
-   pmb_test = "${repo}/test";
-@@ -45,6 +44,7 @@ buildPythonApplication rec {
-     "test_chroot_arguments"
-     "test_chroot_interactive_shell"
-     "test_chroot_interactive_shell_user"
-+    "test_chroot_mount"
-     "test_clean_worktree"
-     "test_config_user"
-     "test_cross_compile_distcc"
+-  cargoHash = "sha256-wPWSuvAmPCquwg44PsbExnDKp7xDVWIy+/1SnnCuJmE=";
++  cargoHash = "sha256-ulsU/QSSNqyZTjM77PQnr3HVUg2dS8SxHv2y6Lsvths=";
+ 
+   nativeBuildInputs = [
+     cmake

@@ -1,40 +1,15 @@
-From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
+From: "fd" <fd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] ttop: 1.2.7 -> 1.2.8
-Date: Sun, 24 Dec 2023 17:56:10 +0000
-Message-ID: <276513.patch.c99d16bd648c@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] Merge pull request #274160 from NixOS/backport-274008-to-release-23.11
+Date: Sun, 24 Dec 2023 17:56:11 +0000
+Message-ID: <276513.patch.0a7b3c727a88@nixpkgs.nixlore.dev>
 In-Reply-To: <276513@nixpkgs.nixlore.dev>
 References: <276513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/c99d16bd648c4cacb131a975b347a3f331259acb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/0a7b3c727a888ac4d1409c46fa2bffb25cb0ee90
 X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f501a4661f621d6549ecabcf50c6603aa2df71c5)
----
- pkgs/tools/system/ttop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/system/ttop/default.nix b/pkgs/tools/system/ttop/default.nix
-index 694964daf9c3..2bf5fde08b25 100644
---- a/pkgs/tools/system/ttop/default.nix
-+++ b/pkgs/tools/system/ttop/default.nix
-@@ -2,14 +2,14 @@
- 
- nimPackages.buildNimPackage (finalAttrs: {
-   pname = "ttop";
--  version = "1.2.7";
-+  version = "1.2.8";
-   nimBinOnly = true;
- 
-   src = fetchFromGitHub {
-     owner = "inv2004";
-     repo = "ttop";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-oPdaUqh6eN1X5kAYVvevOndkB/xnQng9QVLX9bu5P5E=";
-+    hash = "sha256-QMUrA3OjxlDa1OxptJL7T3SPDTzSwVz6zz+ueh9eovM=";
-   };
- 
-   buildInputs = with nimPackages; [ asciigraph illwill jsony parsetoml zippy ];
+[nixlore: commit 0a7b3c727a888ac4d1409c46fa2bffb25cb0ee90 is a merge and has no patch of its own.]

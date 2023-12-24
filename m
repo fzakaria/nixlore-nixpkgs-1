@@ -1,74 +1,123 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "chapa" <chapa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] criu: 3.17.1 -> 3.19
-Date: Sun, 24 Dec 2023 11:28:27 +0000
-Message-ID: <276455.patch.33b10dce256d@nixpkgs.nixlore.dev>
-In-Reply-To: <276455@nixpkgs.nixlore.dev>
-References: <276455@nixpkgs.nixlore.dev>
+Subject: Cannot extend `lib` anymore
+Date: Sun, 24 Dec 2023 11:29:44 +0000
+Message-ID: <276456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276455/commits/33b10dce256daf77c1ef6f143a68d334aeaf2cbe
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276456
+X-GitHub-Login: chapa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main change is the build fix against `gcc-13`. Otherwise build fails
-as:
+### Describe the bug
 
-    include/common/list.h:35:19: error: storing the address of local variable 'postpone' in '((struct list_head *)((char *)start + 8))[24].prev' [-Werror=dangling-pointer=]
-       35 |         new->prev = prev;
-          |         ~~~~~~~~~~^~~~~~
+It seems like #257100 introduced an error when we try to override `lib` in `lib.nixosSystem`, like so:
+```nix
+nixpkgs.lib.nixosSystem {
+  # ...
+  lib = nixpkgs.lib.extend (final: prev: {
+    # custom functions...
+  });
+}
+```
 
-Changes:
-- https://github.com/checkpoint-restore/criu/releases/tag/v3.18
-- https://github.com/checkpoint-restore/criu/releases/tag/v3.19
+It worked well until then, but now I have a `error: undefined variable 'myFunction'` when I try to use a function defined like this.
+
+Actually I'm not really sure this is a real error, maybe that's not the way to do it. If so please tell me (and maybe how this can be achieved in a better way).
+There is not much documentation about extending `lib` to be able to use custom functions in modules, I found [this post](https://www.reddit.com/r/NixOS/comments/q8ukbn/is_there_a_simple_way_to_extend_lib/) when googling it, maybe it's not something we can do ?
+
+### Steps To Reproduce
+
+1. Start a REPL with `nixpkgs/nixos-unstable` or `nixpkgs/067ac028170f2fbc2f4f7644b2503f03a670e441` (the first commit introducing the problem):
+
+```console
+[user@system:~]$ nix repl --extra-experimental-features 'flakes repl-flake' nixpkgs/nixos-unstable
+```
+
+```console
+[user@system:~]$ nix repl --extra-experimental-features 'flakes repl-flake' nixpkgs/067ac028170f2fbc2f4f7644b2503f03a670e441
+```
+
+2. Evaluate this expression:
+
+```nix
+(lib.nixosSystem {
+
+  system = "x86_64-linux";
+
+  lib = lib.extend (final: prev: (
+    with builtins; rec {
+      mkBinFrom = pkgs: pkg: bin: "${pkgs."${pkg}"}/bin/${bin}";
+      mkBin = pkgs: bin: (mkBinFrom pkgs bin bin);
+    }
+  ));
+
+  modules = [(
+    { lib, pkgs, ... }:
+    with lib; let
+      hello = mkBin pkgs "hello";
+    in {
+      environment.shellAliases = { h = "${hello}"; };
+    }
+  )];
+
+}).config.environment.shellAliases
+```
+
+### Expected behavior
+
+The output to be:
+
+```nix
+{ h = "/nix/store/sbldylj3clbkc0aqvjjzfa6slp4zdvlj-hello-2.12.1/bin/hello"; l = "ls -alh"; ll = "ls -l"; ls = "ls --color=tty"; }
+```
+
+### Actual behavior
+
+The following error occurs:
+
+```
+       error: undefined variable 'mkBin'
+
+       at «string»:15:15:
+
+           14|     with lib; let
+           15|       hello = mkBin pkgs "hello";
+             |               ^
+           16|     in {
+```
+
+### Additional context
+
+This was working fine before #257100, you can test it by opening the REPL with `nixpkgs/8d17fb2bc6a105ddf06b4e20b0ff6829f4bf8863` (the commit just before the merge):
+
+```console
+[user@system:~]$ nix repl --extra-experimental-features 'flakes repl-flake' nixpkgs/8d17fb2bc6a105ddf06b4e20b0ff6829f4bf8863
+```
+
+### Notify maintainers
+
+@Ma27 @roberth
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.68, NixOS, 23.11 (Tapir), 23.11.20231220.d65bcea`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/os-specific/linux/criu/default.nix | 24 +++---------------------
- 1 file changed, 3 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/criu/default.nix b/pkgs/os-specific/linux/criu/default.nix
-index 00d46591c136..66e3303890b0 100644
---- a/pkgs/os-specific/linux/criu/default.nix
-+++ b/pkgs/os-specific/linux/criu/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, fetchpatch, protobuf, protobufc, asciidoc, iptables
-+{ stdenv, lib, fetchFromGitHub, protobuf, protobufc, asciidoc, iptables
- , xmlto, docbook_xsl, libpaper, libnl, libcap, libnet, pkg-config, iproute2, gzip
- , which, python3, makeWrapper, docbook_xml_dtd_45, perl, nftables, libbsd, gnutar
- , buildPackages
-@@ -6,33 +6,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "criu";
--  version = "3.17.1";
-+  version = "3.19";
- 
-   src = fetchFromGitHub {
-     owner = "checkpoint-restore";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-0B0cdX5bemy4glF9iWjrQIXIqilyYcCcAN9x4Jjrwzk=";
-+    hash = "sha256-S0nxBHfm7tWmW5PhSDhSAgy1uDa0RD5GTNpMDUHKqwY=";
-   };
- 
--  patches = [
--    # Fixes redefinition of rseq headers
--    (fetchpatch {
--      url = "https://github.com/checkpoint-restore/criu/commit/1e6e826ffb7ac05f33fa123051c2fc2ddf0f68ea.patch";
--      hash = "sha256-LJjk0jQ5v5wqeprvBMpxhjLXn7v+lSPldEGgazGUM44=";
--    })
--
--    # compat fixes for glibc-2.36
--    (fetchpatch {
--      url = "https://github.com/checkpoint-restore/criu/commit/8cd5fccd6cf3d03afb5abe463134d31f54d42258.patch";
--      sha256 = "sha256-b65DdLmyIuZik0dNRuWJKUPcDFA6CKq0bi4Vd26zgS4=";
--    })
--    (fetchpatch {
--      url = "https://github.com/checkpoint-restore/criu/commit/517c0947050e63aac72f63a3bf373d76264723b9.patch";
--      sha256 = "sha256-MPZ6oILVoZ7BQEZFjUlp3RuMC7iKTKXAtrUDFqbN4T8=";
--    })
--  ];
--
-   enableParallelBuilding = true;
-   depsBuildBuild = [ protobufc buildPackages.stdenv.cc ];
-   nativeBuildInputs = [
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276456

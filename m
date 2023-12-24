@@ -1,15 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphite Theme does not apply in XFCE environment
-Date: Sun, 24 Dec 2023 15:08:13 +0000
-Message-ID: <276349.c1868538112@nixpkgs.nixlore.dev>
-In-Reply-To: <276349@nixpkgs.nixlore.dev>
-References: <276349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sphinxext-opengraph: 0.9.0 -> 0.9.1
+Date: Sun, 24 Dec 2023 15:13:00 +0000
+Message-ID: <276075.c1868539079@nixpkgs.nixlore.dev>
+In-Reply-To: <276075@nixpkgs.nixlore.dev>
+References: <276075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276349#issuecomment-1868538112
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276075#issuecomment-1868539079
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, you are correct. I applied `xfconf.settings` expression to apply Graphite.
+Duplicate of #275872.

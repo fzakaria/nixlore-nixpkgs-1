@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waydroid: 1.4.1 -> 1.4.2
-Date: Sun, 24 Dec 2023 02:36:58 +0000
-Message-ID: <276409.rc1435753997@nixpkgs.nixlore.dev>
-In-Reply-To: <276409.patch.c238335625e6@nixpkgs.nixlore.dev>
-References: <276409@nixpkgs.nixlore.dev> <276409.patch.c238335625e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: change position acmeLocation in nginx configuration
+Date: Sun, 24 Dec 2023 02:49:08 +0000
+Message-ID: <276260.c1868419160@nixpkgs.nixlore.dev>
+In-Reply-To: <276260@nixpkgs.nixlore.dev>
+References: <276260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276409#discussion_r1435753997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276260#issuecomment-1868419160
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/waydroid/default.nix b/pkgs/os-specific/linux/waydroid/default.nix
-> @@ -61,18 +69,15 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> +    ] ++ propagatedBuildInputs ++ [
->        gawk
->        kmod
->        lxc
->        util-linux
-> -      xclip
-> -    ]}"
-> +      wl-clipboard
-
-This fixes copy to clipboard in the default configuration
+Nice little change to make the nginx.conf a little bit more human readable to ease debugging.

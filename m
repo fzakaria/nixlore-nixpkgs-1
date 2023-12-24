@@ -1,35 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/48] terraform-providers.aci: 2.11.1 -> 2.12.0
+Subject: [PATCH 1/1] tempo: 2.3.0 -> 2.3.1
 Date: Sun, 24 Dec 2023 12:14:44 +0000
-Message-ID: <276462.patch.d9c878a49ed2@nixpkgs.nixlore.dev>
-In-Reply-To: <276462@nixpkgs.nixlore.dev>
-References: <276462@nixpkgs.nixlore.dev>
+Message-ID: <276463.patch.17c234b96c2d@nixpkgs.nixlore.dev>
+In-Reply-To: <276463@nixpkgs.nixlore.dev>
+References: <276463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276462/commits/d9c878a49ed2c2ceb5bc72b2435de2e0424aff65
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276463/commits/17c234b96c2de3519ecbce7bd5e3213e75da9c27
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ pkgs/servers/tracing/tempo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 6b0964adda71..62deab94b982 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1,10 +1,10 @@
- {
-   "aci": {
--    "hash": "sha256-RcMT8KD2V9JsAoQCznHpWIe+DHcTfKuW6gJlnxw9Kxo=",
-+    "hash": "sha256-8oQSliSbuSXCXFkwVca33E8g+qUP1Yf9I4n1/c6O8BA=",
-     "homepage": "https://registry.terraform.io/providers/CiscoDevNet/aci",
-     "owner": "CiscoDevNet",
-     "repo": "terraform-provider-aci",
--    "rev": "v2.11.1",
-+    "rev": "v2.12.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+diff --git a/pkgs/servers/tracing/tempo/default.nix b/pkgs/servers/tracing/tempo/default.nix
+index 9a35bf29bd88..59bd418860fa 100644
+--- a/pkgs/servers/tracing/tempo/default.nix
++++ b/pkgs/servers/tracing/tempo/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildGoModule rec {
+   pname = "tempo";
+-  version = "2.3.0";
++  version = "2.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "grafana";
+     repo = "tempo";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-vqYewQT2alW9HFYRh/Ok3jFt2a+VsfqDypNaT+mngys=";
++    hash = "sha256-U4qn4bBaVCDRQArlxXUURwjz5iPQv7R8o2+xR3PQHGc=";
+   };
+ 
+   vendorHash = null;

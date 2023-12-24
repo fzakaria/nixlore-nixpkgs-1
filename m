@@ -1,19 +1,15 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colstr: init at 1.0.0
-Date: Sun, 24 Dec 2023 17:15:50 +0000
-Message-ID: <276491.c1868561175@nixpkgs.nixlore.dev>
-In-Reply-To: <276491@nixpkgs.nixlore.dev>
-References: <276491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sudo-rs: Removed unused let-binding
+Date: Sun, 24 Dec 2023 17:17:16 +0000
+Message-ID: <276475.merged.1703438236@nixpkgs.nixlore.dev>
+In-Reply-To: <276475@nixpkgs.nixlore.dev>
+References: <276475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276491#issuecomment-1868561175
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276475
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- colstr
+Merged into master as 5f64a12a728902226210bf01d25ec6cbb9d9265b.

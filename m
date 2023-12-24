@@ -1,51 +1,173 @@
-From: "ivan770" <ivan770@users.noreply.github.com>
+From: "ivan770" <ivan@ivan770.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zola: 0.17.2 -> 0.18.0
-Date: Sun, 24 Dec 2023 03:03:10 +0000
-Message-ID: <276411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zola: 0.17.2 -> 0.18.0
+Date: Sun, 24 Dec 2023 03:03:11 +0000
+Message-ID: <276411.patch.e8cfe721c7c8@nixpkgs.nixlore.dev>
+In-Reply-To: <276411@nixpkgs.nixlore.dev>
+References: <276411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276411/commits/e8cfe721c7c872b73bb20e944744d20b49be4f38
 X-GitHub-Login: ivan770
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changes: https://github.com/getzola/zola/compare/v0.17.2...v0.18.0
-
-This PR also removes `openssl` dependency, as it's unnecessary since version [0.10.0](https://github.com/getzola/zola/blob/master/CHANGELOG.md#other-5).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/zola/default.nix | 69 -------------------------
+ pkgs/by-name/zo/zola/package.nix        | 55 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  4 --
+ 3 files changed, 55 insertions(+), 73 deletions(-)
+ delete mode 100644 pkgs/applications/misc/zola/default.nix
+ create mode 100644 pkgs/by-name/zo/zola/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276411
-base-commit: 4ed0df40ea87766dda7ca5ff7095d9dd3cbd1370
+diff --git a/pkgs/applications/misc/zola/default.nix b/pkgs/applications/misc/zola/default.nix
+deleted file mode 100644
+index 9a76eed6dff6..000000000000
+--- a/pkgs/applications/misc/zola/default.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, fetchpatch
+-, rustPlatform
+-, cmake
+-, pkg-config
+-, openssl
+-, oniguruma
+-, CoreServices
+-, installShellFiles
+-, libsass
+-, zola
+-, testers
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "zola";
+-  version = "0.17.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "getzola";
+-    repo = "zola";
+-    rev = "v${version}";
+-    hash = "sha256-br7VpxkVMZ/TgwMaFbnVMOw9RemNjur/UYnloMoDzHs=";
+-  };
+-
+-  cargoHash = "sha256-AAub8UwAvX3zNX+SM/T9biyNxFTgfqUQG/MUGfwWuno=";
+-
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2023-40274.patch";
+-      url = "https://github.com/getzola/zola/commit/fe1967fb0fe063b1cee1ad48820870ab2ecc0e5b.patch";
+-      hash = "sha256-B/SVGhVX5hAbvMhBYO+mU5+xdZXU2JyS4uKmOj+aZuI=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    installShellFiles
+-  ];
+-  buildInputs = [
+-    openssl
+-    oniguruma
+-    libsass
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    CoreServices
+-  ];
+-
+-  RUSTONIG_SYSTEM_LIBONIG = true;
+-
+-  postInstall = ''
+-    installShellCompletion --cmd zola \
+-      --bash <($out/bin/zola completion bash) \
+-      --fish <($out/bin/zola completion fish) \
+-      --zsh <($out/bin/zola completion zsh)
+-  '';
+-
+-  passthru.tests.version = testers.testVersion { package = zola; };
+-
+-  meta = with lib; {
+-    description = "A fast static site generator with everything built-in";
+-    homepage = "https://www.getzola.org/";
+-    changelog = "https://github.com/getzola/zola/raw/v${version}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ dandellion dywedir _0x4A6F ];
+-  };
+-}
+diff --git a/pkgs/by-name/zo/zola/package.nix b/pkgs/by-name/zo/zola/package.nix
+new file mode 100644
+index 000000000000..df32093d3ef3
+--- /dev/null
++++ b/pkgs/by-name/zo/zola/package.nix
+@@ -0,0 +1,55 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, pkg-config
++, oniguruma
++, darwin
++, installShellFiles
++, zola
++, testers
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "zola";
++  version = "0.18.0";
++
++  src = fetchFromGitHub {
++    owner = "getzola";
++    repo = "zola";
++    rev = "v${version}";
++    hash = "sha256-kNlFmCqWEfU2ktAMxXNKe6dmAV25voHjHYaovBYsOu8=";
++  };
++
++  cargoHash = "sha256-JWYuolHh/qdWF+i6WTgz/uDrkQ6V+SDFhEzGGkUA0E4=";
++
++  nativeBuildInputs = [
++    pkg-config
++    installShellFiles
++  ];
++
++  buildInputs = [
++    oniguruma
++  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
++    CoreServices SystemConfiguration
++  ]);
++
++  RUSTONIG_SYSTEM_LIBONIG = true;
++
++  postInstall = ''
++    installShellCompletion --cmd zola \
++      --bash <($out/bin/zola completion bash) \
++      --fish <($out/bin/zola completion fish) \
++      --zsh <($out/bin/zola completion zsh)
++  '';
++
++  passthru.tests.version = testers.testVersion { package = zola; };
++
++  meta = with lib; {
++    description = "A fast static site generator with everything built-in";
++    homepage = "https://www.getzola.org/";
++    changelog = "https://github.com/getzola/zola/raw/v${version}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dandellion dywedir _0x4A6F ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3609d5da2ac2..2d776810d31e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36965,10 +36965,6 @@ with pkgs;
+ 
+   zita-njbridge = callPackage ../applications/audio/zita-njbridge { };
+ 
+-  zola = callPackage ../applications/misc/zola {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices;
+-  };
+-
+   zoom-us = callPackage ../applications/networking/instant-messengers/zoom-us { };
+ 
+   zotero = callPackage ../applications/office/zotero { };

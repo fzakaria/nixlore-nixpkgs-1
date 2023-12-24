@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] jbig2dec cross fix
-Date: Sun, 24 Dec 2023 22:57:56 +0000
-Message-ID: <275825.merged.1703458676@nixpkgs.nixlore.dev>
-In-Reply-To: <275825@nixpkgs.nixlore.dev>
-References: <275825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-whisper-cpp: install "command"
+Date: Sun, 24 Dec 2023 23:04:55 +0000
+Message-ID: <276055.merged.1703459095@nixpkgs.nixlore.dev>
+In-Reply-To: <276055@nixpkgs.nixlore.dev>
+References: <276055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275825
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276055
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.11 as 5be0c45d7078b8439772dfb29415518e59d383c1.
+Merged into master as 39c7bef832086efcc59ee6921c374e4bdec3336a.

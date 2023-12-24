@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.openllm-core: 0.4.22 -> 0.4.41
-Date: Sun, 24 Dec 2023 05:22:03 +0000
-Message-ID: <276308.merged.1703395323@nixpkgs.nixlore.dev>
-In-Reply-To: <276308@nixpkgs.nixlore.dev>
-References: <276308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update unstructured
+Date: Sun, 24 Dec 2023 05:22:25 +0000
+Message-ID: <276268.merged.1703395345@nixpkgs.nixlore.dev>
+In-Reply-To: <276268@nixpkgs.nixlore.dev>
+References: <276268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276268
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a914dd1495015998e29e431f1f7b2473d7368b0.
+Merged into master as cb574470bb7e360016c254867f7734a95812b47f.

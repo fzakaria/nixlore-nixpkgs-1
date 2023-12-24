@@ -1,71 +1,117 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libphonenumber: included libgeocoding is not reproducible
-Date: Sun, 24 Dec 2023 10:30:05 +0000
-Message-ID: <276443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.codeium-nvim: init at 2023-12-17
+Date: Sun, 24 Dec 2023 10:31:16 +0000
+Message-ID: <276080.c1868484646@nixpkgs.nixlore.dev>
+In-Reply-To: <276080@nixpkgs.nixlore.dev>
+References: <276080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276443
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276080#issuecomment-1868484646
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building this package multiple times does not yield bit-by-bit identical
-results, complicating the detection of Continuous Integration (CI) breaches. For
-more information on this issue, visit
-[reproducible-builds.org](https://reproducible-builds.org/).
+Result of `nixpkgs-review pr 276080` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixing bit-by-bit reproducibility also has additional advantages, such as
-avoiding hard-to-reproduce bugs, making content-addressed storage more effective
-and reducing rebuilds in such systems.
+  99 packages built:
 
-### Steps To Reproduce
-
-#### 1. Build the package
-
-This step will build the package. Specific arguments are passed to the command
-to keep the build artifacts so we can compare them in case of differences.
-
-Execute the following command:
-```
-nix-build '<nixpkgs>' -A libphonenumber && nix-build '<nixpkgs>' -A libphonenumber --check --keep-failed
-```
-Or using the new command line style:
-```
-nix build nixpkgs#libphonenumber && nix build nixpkgs#libphonenumber --rebuild --keep-failed
-```
-#### 2. Compare the build artifacts
-
-If the previous command completes successfully, no differences were found and
-there's nothing to do, builds are reproducible.
-If it terminates with the error message `error: derivation '<X>' may not be
-deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
-the discrepancies between the two build outputs. You may need to add the
-`--exclude-directory-metadata recursive` option to ignore files and directories
-metadata (*e.g. timestamp*) differences.
-```
-nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
-```
-#### 3. Examine the build log
-
-To examine the build log, use:
-```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A libphonenumber)
-```
-Or with the new command line style:
-```
-nix log $(nix path-info --derivation nixpkgs#libphonenumber)
-```
-### Additional context
-
-https://reproducible.nixos.org/nixos-iso-gnome-runtime/diff/1db837c65980b8973ef239d7ea3658299519b3d934cbb13fb8e819db8b7754e9-ccaa18dbd02a444df2b3c32ad15ebbb052ad3a7d31b33905c24e636cf98c0a1a.html
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/276443
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.YouCompleteMe
+- vimPlugins.aerial-nvim
+- vimPlugins.alpha-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.bufdelete-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.chadtree
+- vimPlugins.cmp-look
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.codeium-nvim
+- vimPlugins.codeium-vim
+- vimPlugins.completion-treesitter
+- vimPlugins.conform-nvim
+- vimPlugins.copilot-lua
+- vimPlugins.coq-artifacts
+- vimPlugins.coq_nvim
+- vimPlugins.dropbar-nvim
+- vimPlugins.fidget-nvim
+- vimPlugins.flit-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.glow-nvim
+- vimPlugins.go-nvim
+- vimPlugins.gruvbox-nvim
+- vimPlugins.harpoon2
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.hotpot-nvim
+- vimPlugins.image-nvim
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.lspkind-nvim
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.modus-themes-nvim
+- vimPlugins.molten-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.nabla-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.neotest-dotnet
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-python
+- vimPlugins.nerdtree
+- vimPlugins.nightfox-nvim
+- vimPlugins.none-ls-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvim-cokeline
+- vimPlugins.nvim-colorizer-lua
+- vimPlugins.nvim-lilypond-suite
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-notify
+- vimPlugins.nvim-remote-containers
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-spider
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-parsers.apex
+- vimPlugins.nvim-treesitter-parsers.beancount
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.haskell
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.soql
+- vimPlugins.nvim-treesitter-parsers.sosl
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.tlaplus
+- vimPlugins.nvim-treesitter-parsers.vimdoc
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-web-devicons
+- vimPlugins.oil-nvim
+- vimPlugins.ollama-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.orgmode
+- vimPlugins.otter-nvim
+- vimPlugins.overseer-nvim
+- vimPlugins.playground
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.ssr
+- vimPlugins.statuscol-nvim
+- vimPlugins.tagbar
+- vimPlugins.text-case-nvim
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.unison
+- vimPlugins.vim-go
+- vimPlugins.vim-just
+- vimPlugins.vim-lsp
+- vimPlugins.vim-lsp-settings
+- vimPlugins.vim-tmux-navigator
+- vimPlugins.vimspector

@@ -1,48 +1,47 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python311Packages.ipykernel: 6.27.1 -> 6.28.0
-Date: Sun, 24 Dec 2023 11:16:53 +0000
-Message-ID: <276453.patch.f3ab94bb5702@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] popeye: 0.11.1 -> 0.11.2
+Date: Sun, 24 Dec 2023 11:16:54 +0000
+Message-ID: <276453.patch.379238fe8db6@nixpkgs.nixlore.dev>
 In-Reply-To: <276453@nixpkgs.nixlore.dev>
 References: <276453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/f3ab94bb57021665e918f92d839e9205821717f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/379238fe8db6ed34599fb8b79ae77250b90a6fd5
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ipython/ipykernel/releases/tag/v6.28.0
 ---
- pkgs/development/python-modules/ipykernel/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/popeye/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipykernel/default.nix b/pkgs/development/python-modules/ipykernel/default.nix
-index 9d32925f0ca9..d96ab023c87f 100644
---- a/pkgs/development/python-modules/ipykernel/default.nix
-+++ b/pkgs/development/python-modules/ipykernel/default.nix
-@@ -22,14 +22,14 @@
+diff --git a/pkgs/applications/networking/cluster/popeye/default.nix b/pkgs/applications/networking/cluster/popeye/default.nix
+index c65c795a173b..8e5a7e68ef56 100644
+--- a/pkgs/applications/networking/cluster/popeye/default.nix
++++ b/pkgs/applications/networking/cluster/popeye/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "ipykernel";
--  version = "6.27.1";
-+  version = "6.28.0";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "popeye";
+-  version = "0.11.1";
++  version = "0.11.2";
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fV1ZS2aQZUtNKZ7bpehy3Be7c5ao0GCcl8t7ihxgXeY=";
-+    hash = "sha256-acEUA9Jt5p3wIiWRb5FrN+pLmvQX2gqMgn+EMo2I5fM=";
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "derailed";
+     repo = "popeye";
+-    sha256 = "sha256-A1jUlEgjBoiN+NYwpyW/1eYzkCK3UuPID++fu+zGvzk=";
++    sha256 = "sha256-2mLbBvdUWGspTNeU3QJzR5NDI24njvRO2nss/Bo93W8=";
    };
  
-   # debugpy is optional, see https://github.com/ipython/ipykernel/pull/767
-@@ -68,6 +68,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "IPython Kernel for Jupyter";
-     homepage = "https://ipython.org/";
-+    changelog = "https://github.com/ipython/ipykernel/releases/tag/v${version}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ fridh ] ++ lib.teams.jupyter.members;
-   };
+   ldflags = [
+@@ -17,7 +17,7 @@ buildGoModule rec {
+     "-X github.com/derailed/popeye/cmd.commit=${version}"
+   ];
+ 
+-  vendorHash = "sha256-MEsChBBn0mixgJ7pzRoqAqup75b/mVv6k3OMmzgyLC4=";
++  vendorHash = "sha256-Vt5QwggdasVk4j2huSIneBMemi3Q0R4MgZn2yNlOH5E=";
+ 
+   doInstallCheck = true;
+   installCheckPhase = ''

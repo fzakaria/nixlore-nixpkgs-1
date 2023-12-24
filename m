@@ -1,47 +1,17 @@
-From: "SharzyL" <me@sharzy.in>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] inter: 3.19 -> 4.0
-Date: Sun, 24 Dec 2023 17:57:24 +0000
-Message-ID: <276513.patch.871b1cbf5cf5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] frozen: fix build on case insensitive filesystems.
+Date: Sun, 24 Dec 2023 17:57:30 +0000
+Message-ID: <276513.c1868567541@nixpkgs.nixlore.dev>
 In-Reply-To: <276513@nixpkgs.nixlore.dev>
 References: <276513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/871b1cbf5cf5d5154e2770ed3913492d2cc78098
-X-GitHub-Login: fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513#issuecomment-1868567541
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c6a430429776cf591042557a4a117b485d55ebb2)
----
- pkgs/data/fonts/inter/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I'm locking and closing this pull request, because through the rebase you inadvertently requested many maintainers for review, which subscribed them to update notifications, resulting in unnecessary spam inside everyone's inbox. While we can remove their review requests, we sadly cannot unsubscribe anyone.
 
-diff --git a/pkgs/data/fonts/inter/default.nix b/pkgs/data/fonts/inter/default.nix
-index 46ab699fd398..0cbf67902f1c 100644
---- a/pkgs/data/fonts/inter/default.nix
-+++ b/pkgs/data/fonts/inter/default.nix
-@@ -2,19 +2,19 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "inter";
--  version = "3.19";
-+  version = "4.0";
- 
-   src = fetchzip {
-     url = "https://github.com/rsms/inter/releases/download/v${version}/Inter-${version}.zip";
-     stripRoot = false;
--    hash = "sha256-6kUQUTFtxiJEU6sYC6HzMwm1H4wvaKIoxoY3F6GJJa8=";
-+    hash = "sha256-hFK7xFJt69n+98+juWgMvt+zeB9nDkc8nsR8vohrFIc=";
-   };
- 
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out/share/fonts/opentype
--    cp */*.otf $out/share/fonts/opentype
-+    mkdir -p $out/share/fonts/truetype
-+    cp Inter.ttc InterVariable*.ttf $out/share/fonts/truetype
- 
-     runHook postInstall
-   '';
+Please create a new pull request and for the next time remember to set your PR to draft status before rebasing. In draft status, you can preview the list of maintainers that are about to be requested for review, which allows you to sidestep this issue.

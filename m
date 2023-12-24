@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc*Binary: add missing #! patch
-Date: Sun, 24 Dec 2023 13:39:59 +0000
-Message-ID: <275210.merged.1703425199@nixpkgs.nixlore.dev>
-In-Reply-To: <275210@nixpkgs.nixlore.dev>
-References: <275210@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud28: ResourceLocator can not find a web root
+Date: Sun, 24 Dec 2023 13:50:11 +0000
+Message-ID: <275293.c1868521499@nixpkgs.nixlore.dev>
+In-Reply-To: <275293@nixpkgs.nixlore.dev>
+References: <275293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275210
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275293#issuecomment-1868521499
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1d204f975843494995b5a0d2919875da8087df55.
+Note for everyone who'd like to reproduce this as well: I managed to trigger that by switching the UI language of my account from English to something German (although I assume that it must be a language other than English to work properly).

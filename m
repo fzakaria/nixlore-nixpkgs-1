@@ -1,19 +1,19 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] tmux-sessionizer: 0.2.3 -> 0.3.0
-Date: Sun, 24 Dec 2023 13:53:47 +0000
-Message-ID: <276032.c1868522236@nixpkgs.nixlore.dev>
+Date: Sun, 24 Dec 2023 14:07:40 +0000
+Message-ID: <276032.r1795580431@nixpkgs.nixlore.dev>
 In-Reply-To: <276032@nixpkgs.nixlore.dev>
 References: <276032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276032#issuecomment-1868522236
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276032#pullrequestreview-1795580431
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 276032` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Haven't built and tested but the diff looks good
 
-- tmux-sessionizer
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

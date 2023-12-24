@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grmon: init at 0.1
-Date: Sun, 24 Dec 2023 18:43:26 +0000
-Message-ID: <273494.rc1435867040@nixpkgs.nixlore.dev>
-In-Reply-To: <273494.patch.27add5ac6fff@nixpkgs.nixlore.dev>
-References: <273494@nixpkgs.nixlore.dev> <273494.patch.27add5ac6fff@nixpkgs.nixlore.dev>
+Date: Sun, 24 Dec 2023 18:47:02 +0000
+Message-ID: <273494.rc1435867313@nixpkgs.nixlore.dev>
+In-Reply-To: <273494.rc1435867040@nixpkgs.nixlore.dev>
+References: <273494@nixpkgs.nixlore.dev> <273494.rc1435867040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273494#discussion_r1435867040
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273494#discussion_r1435867313
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "-w"
 > +    "-buildid="
 
-Shouldn't setting buildid be part of buildGoModule?
+Yes, IMO it should. I'll open a PR to add this to buildGoModule. :)

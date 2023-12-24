@@ -1,15 +1,27 @@
-From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovide: 0.11.2 -> 0.12.0
-Date: Sun, 24 Dec 2023 21:38:46 +0000
-Message-ID: <276454.c1868597794@nixpkgs.nixlore.dev>
-In-Reply-To: <276454@nixpkgs.nixlore.dev>
-References: <276454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pyload: init module
+Date: Sun, 24 Dec 2023 21:39:17 +0000
+Message-ID: <276547.rc1435882003@nixpkgs.nixlore.dev>
+In-Reply-To: <276547.patch.60518d6a5245@nixpkgs.nixlore.dev>
+References: <276547@nixpkgs.nixlore.dev> <276547.patch.60518d6a5245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276454#issuecomment-1868597794
-X-GitHub-Login: MultisampledNight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276547#discussion_r1435882003
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird! I'll try cross-compiling to aarch64-multiplatform and see if that happens too, since the log mentions about something being undefined for the arm arch.
+> diff --git a/nixos/tests/pyload.nix b/nixos/tests/pyload.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  testScript = ''
+> +    start_all()
+> +
+> +    machine.wait_for_unit("pyload.service")
+> +
+> +    with subtest("Web interface accessible locally"):
+> +        # Wait until server accepts connections
+
+Nit: useless comment.

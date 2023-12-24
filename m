@@ -1,45 +1,36 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] bitcoind-knots: remove non-working `tests` attribute
-Date: Sun, 24 Dec 2023 11:18:07 +0000
-Message-ID: <276453.patch.1b7cdacec0df@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] bazel-watcher.bazel: fix `tests` attribute evaluation
+Date: Sun, 24 Dec 2023 11:18:08 +0000
+Message-ID: <276453.patch.11fc69109a35@nixpkgs.nixlore.dev>
 In-Reply-To: <276453@nixpkgs.nixlore.dev>
 References: <276453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/1b7cdacec0dfaece7e0ac11be2b0f869f86f2013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/11fc69109a350300ce0b2e7c164148c2e39eb9e7
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `bitcoind-knots.tests` fails to evaluate:
+Without the change evaluation fails as:
 
-    $ nix build --no-link -f. bitcoind-knots.tests
-    error: attribute 'bitcoind-knots' missing
-
-           71|   passthru.tests = {
-           72|     smoke-test = nixosTests.bitcoind-knots;
-             |                  ^
-           73|   };
-
-From what I can see `nixos/tests/all-tests.nix` never had a
-`bitcoind-knots` present.
+    $ nix build --no-link -f. bazel-watcher.bazel.tests
+    error:
+       error: attribute 'optionalSttrs' missing
 ---
- pkgs/applications/blockchains/bitcoin-knots/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/tools/build-managers/bazel/bazel_5/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/blockchains/bitcoin-knots/default.nix b/pkgs/applications/blockchains/bitcoin-knots/default.nix
-index d8378f5e9f06..ace8329bb876 100644
---- a/pkgs/applications/blockchains/bitcoin-knots/default.nix
-+++ b/pkgs/applications/blockchains/bitcoin-knots/default.nix
-@@ -68,10 +68,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
+index e662c14fa399..08944413b7a0 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
+@@ -287,7 +287,7 @@ stdenv.mkDerivation rec {
+         sha256 = "1mm4awx6sa0myiz9j4hwp71rpr7yh8vihf3zm15n2ii6xb82r31k";
+       };
  
-   enableParallelBuilding = true;
- 
--  passthru.tests = {
--    smoke-test = nixosTests.bitcoind-knots;
--  };
--
-   meta = with lib; {
-     description = "A derivative of Bitcoin Core with a collection of improvements";
-     homepage = "https://bitcoinknots.org/";
+-    in (lib.optionalSttrs (!stdenv.hostPlatform.isDarwin) {
++    in (lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) {
+       # `extracted` doesn’t work on darwin
+       shebang = callPackage ../shebang-test.nix { inherit runLocal extracted bazelTest distDir; bazel = bazel_self;};
+     }) // {

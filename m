@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] cargo-semver-checks: 0.26.0 -> 0.27.0
-Date: Sun, 24 Dec 2023 11:17:11 +0000
-Message-ID: <276453.patch.d673b33f2c2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] esphome: improve error message
+Date: Sun, 24 Dec 2023 11:17:12 +0000
+Message-ID: <276453.patch.5a059f30d791@nixpkgs.nixlore.dev>
 In-Reply-To: <276453@nixpkgs.nixlore.dev>
 References: <276453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/d673b33f2c2e4518b5b1b83c99126b5646c0ed88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/5a059f30d79150863d61f70e1fa8fe3a334bbe67
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-semver-checks/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/esphome/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/rust/cargo-semver-checks/default.nix b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-index 51e2e5d062dd..e1b2f6867e1f 100644
---- a/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-+++ b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+index 489250776213..a8ab91f8f329 100644
+--- a/pkgs/tools/misc/esphome/default.nix
++++ b/pkgs/tools/misc/esphome/default.nix
+@@ -75,6 +75,7 @@ python.pkgs.buildPythonApplication rec {
+     # esptool is used in esphomeyaml/__main__.py
+     # git is used in esphomeyaml/writer.py
+     "--prefix PATH : ${lib.makeBinPath [ platformio esptool git ]}"
++    "--prefix PYTHONPATH : $PYTHONPATH" # will show better error messages
+     "--set ESPHOME_USE_SUBPROCESS ''"
+   ];
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-semver-checks";
--  version = "0.26.0";
-+  version = "0.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "obi1kenobi";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-M7ovDD9dwxVZgbggnXhe1A/hDQ8QRmY/2J6qdWU4mys=";
-+    hash = "sha256-DN50syZ965MWXKg3lhEhvINeqZUtZgJNjusevf4EIUw=";
-   };
- 
--  cargoHash = "sha256-wPWSuvAmPCquwg44PsbExnDKp7xDVWIy+/1SnnCuJmE=";
-+  cargoHash = "sha256-ulsU/QSSNqyZTjM77PQnr3HVUg2dS8SxHv2y6Lsvths=";
- 
-   nativeBuildInputs = [
-     cmake

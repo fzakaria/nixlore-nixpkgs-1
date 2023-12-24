@@ -1,19 +1,30 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayfirePlugins.windecor: init at 0.8.0
-Date: Sun, 24 Dec 2023 12:12:58 +0000
-Message-ID: <276334.r1795564264@nixpkgs.nixlore.dev>
-In-Reply-To: <276334@nixpkgs.nixlore.dev>
-References: <276334@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/48] terraform-providers: update 2023-12-24
+Date: Sun, 24 Dec 2023 12:14:43 +0000
+Message-ID: <276462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276334#pullrequestreview-1795564264
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276462
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-LGTM
+https://github.com/NixOS/nixpkgs/actions/runs/7314261565
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build opentofu.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276462
+base-commit: 1564986d9d6c1b8af6db3392e1d8849ba447f523

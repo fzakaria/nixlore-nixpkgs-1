@@ -1,15 +1,20 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] xfce.xfce4-docklike-plugin: init at 0.4.1
-Date: Sun, 24 Dec 2023 20:07:34 +0000
-Message-ID: <276357.merged.1703448454@nixpkgs.nixlore.dev>
-In-Reply-To: <276357@nixpkgs.nixlore.dev>
-References: <276357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer-bin: 2023.1221.0 -> 2023.1224.0, osu-lazer: 2023.1221.0 -> 2023.1224.0
+Date: Sun, 24 Dec 2023 20:08:21 +0000
+Message-ID: <276526.c1868586456@nixpkgs.nixlore.dev>
+In-Reply-To: <276526@nixpkgs.nixlore.dev>
+References: <276526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276357
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276526#issuecomment-1868586456
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 3128dfc824de336220e71cddc44d417bacc91fd7.
+Result of `nixpkgs-review pr 276526` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- osu-lazer
+- osu-lazer-bin

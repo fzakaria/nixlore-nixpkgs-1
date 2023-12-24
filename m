@@ -1,41 +1,33 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] matrix-synapse: build a pythonEnv out of extraPackages to include dependencies
-Date: Sun, 24 Dec 2023 17:56:20 +0000
-Message-ID: <276513.patch.dbd2f158b838@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] stdenvNoLibs: fix typo
+Date: Sun, 24 Dec 2023 17:56:21 +0000
+Message-ID: <276513.patch.ed2164a83ef1@nixpkgs.nixlore.dev>
 In-Reply-To: <276513@nixpkgs.nixlore.dev>
 References: <276513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/dbd2f158b838b347c24e6126ac14738a161b64ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/ed2164a83ef17a4237fea0573d0559342a95c69e
 X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By just appending site-packages to the extraPackages, you would get situations like
-pysaml2 being included in pythonpath, but not its dependencies like pytz and dateutils
-
-(cherry picked from commit a695ad5fb5eca79e5844c1de0a4c9f5589fcf38c)
+https://github.com/NixOS/nixpkgs/pull/122778#discussion_r1114577086
+(cherry picked from commit 55405ad9140777b5a8a4c9660d4450adfed7af13)
 ---
- pkgs/servers/matrix-synapse/wrapper.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/matrix-synapse/wrapper.nix b/pkgs/servers/matrix-synapse/wrapper.nix
-index 930142c5f55e..5b7ce47b367c 100644
---- a/pkgs/servers/matrix-synapse/wrapper.nix
-+++ b/pkgs/servers/matrix-synapse/wrapper.nix
-@@ -14,11 +14,11 @@
- let
-   extraPackages = lib.concatMap (extra: matrix-synapse-unwrapped.optional-dependencies.${extra}) (lib.unique extras);
- 
--  pluginsEnv = matrix-synapse-unwrapped.python.buildEnv.override {
--    extraLibs = plugins;
-+  pythonEnv = matrix-synapse-unwrapped.python.buildEnv.override {
-+    extraLibs = extraPackages ++ plugins;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8c8c448ba1f6..5794735b0cf6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -61,7 +61,7 @@ with pkgs;
    };
  
--  searchPath = lib.makeSearchPathOutput "lib" matrix-synapse-unwrapped.python.sitePackages (extraPackages ++ [ pluginsEnv ]);
-+  searchPath = "${pythonEnv}/${matrix-synapse-unwrapped.python.sitePackages}";
- in
- stdenv.mkDerivation {
-   name = (lib.appendToName "wrapped" matrix-synapse-unwrapped).name;
+   stdenvNoLibs =
+-    if stdenv.hostPlatform != stdenv.buildPlatform && (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isDarwin.useLLVM or false)
++    if stdenv.hostPlatform != stdenv.buildPlatform && (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.useLLVM or false)
+     then
+       # We cannot touch binutils or cc themselves, because that will cause
+       # infinite recursion. So instead, we just choose a libc based on the

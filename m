@@ -1,68 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] flare-floss: 2.3.0 -> 3.0.1
-Date: Sun, 24 Dec 2023 11:17:03 +0000
-Message-ID: <276453.patch.909bd1a610aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python310Packages.streamdeck: 0.9.4 -> 0.9.5
+Date: Sun, 24 Dec 2023 11:17:04 +0000
+Message-ID: <276453.patch.333c6cd36e37@nixpkgs.nixlore.dev>
 In-Reply-To: <276453@nixpkgs.nixlore.dev>
 References: <276453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/909bd1a610aa51b4d5a11097a569e0729cd4095a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/333c6cd36e376e8c76af10d4b6c7da07e36a2be6
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mandiant/flare-floss/compare/refs/tags/v2.3.0...v3.0.1
-
-Changelog: https://github.com/mandiant/flare-floss/releases/tag/v3.0.1
 ---
- pkgs/tools/security/flare-floss/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/streamdeck/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/flare-floss/default.nix b/pkgs/tools/security/flare-floss/default.nix
-index b049ea166108..212d0a74ebb1 100644
---- a/pkgs/tools/security/flare-floss/default.nix
-+++ b/pkgs/tools/security/flare-floss/default.nix
-@@ -5,15 +5,15 @@
+diff --git a/pkgs/development/python-modules/streamdeck/default.nix b/pkgs/development/python-modules/streamdeck/default.nix
+index 7c17ba2d49a9..6202fcdf1f79 100644
+--- a/pkgs/development/python-modules/streamdeck/default.nix
++++ b/pkgs/development/python-modules/streamdeck/default.nix
+@@ -8,12 +8,12 @@
  
- python3.pkgs.buildPythonPackage rec {
-   pname = "flare-floss";
--  version = "2.3.0";
--  format = "setuptools";
-+  version = "3.0.1";
-+  pyproject = true;
+ buildPythonPackage rec {
+   pname = "streamdeck";
+-  version = "0.9.4";
++  version = "0.9.5";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "mandiant";
-     repo = "flare-floss";
-     rev = "refs/tags/v${version}";
-     fetchSubmodules = true; # for tests
--    hash = "sha256-tOLnve5XBc3TtSgucPIddBHD0YJhsRpRduXsKrtJ/eQ=";
-+    hash = "sha256-bmOWOFqyvOvSrNTbwLqo0WMq4IAZxZ0YYaWCdCrpziU=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-aVmWbrBhZ49NfwOp23FD1dxZF+w/q26fIOVs7iQXUxo=";
++    hash = "sha256-BHliZrRFd64D+UD1xcpp2HAH4D0Z7tibawJobAMM65E=";
    };
  
-   postPatch = ''
-@@ -24,7 +24,12 @@ python3.pkgs.buildPythonPackage rec {
-       --replace 'sigs_path = os.path.join(get_default_root(), "sigs")' 'sigs_path = "'"$out"'/share/flare-floss/sigs"'
-   '';
- 
-+  nativeBuildInputs = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = with python3.pkgs; [
-+    binary2strings
-     halo
-     networkx
-     pefile
-@@ -47,6 +52,10 @@ python3.pkgs.buildPythonPackage rec {
-     cp -r floss/sigs $out/share/flare-floss/
-   '';
- 
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-   meta = with lib; {
-     description = "Automatically extract obfuscated strings from malware";
-     homepage = "https://github.com/mandiant/flare-floss";
+   patches = [

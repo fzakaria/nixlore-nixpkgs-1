@@ -1,10 +1,12 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "Brian Leung" <leungbk@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] melpa: use newer `package-build.el` to work around a breaking change in Emacs 30
-Date: Sun, 24 Dec 2023 00:20:31 +0000
-Message-ID: <276401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] melpa: Account for recent breaking change in Emacs 30
+Date: Sun, 24 Dec 2023 00:20:32 +0000
+Message-ID: <276401.patch.8178cdfd4d00@nixpkgs.nixlore.dev>
+In-Reply-To: <276401@nixpkgs.nixlore.dev>
+References: <276401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276401/commits/8178cdfd4d006ec24b9670325607f1e320eed248
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 package--prepare-dependencies has been renamed in a recent revision of
 Emacs 30.
-
--------
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/emacs/melpa.nix            |  2 +-
+ .../package-build-lm-package-requires.patch   | 22 +++++++++++++++++++
+ 2 files changed, 23 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/build-support/emacs/package-build-lm-package-requires.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276401
-base-commit: 3d36e72396373888951584c6f42233eed121fab8
+diff --git a/pkgs/build-support/emacs/melpa.nix b/pkgs/build-support/emacs/melpa.nix
+index 85bc8aa37b3a..2fb22aee911e 100644
+--- a/pkgs/build-support/emacs/melpa.nix
++++ b/pkgs/build-support/emacs/melpa.nix
+@@ -44,7 +44,7 @@ import ./generic.nix { inherit lib stdenv emacs texinfo writeText gcc; } ({
+       sha256 = "17z0wbqdd6fspbj43yq8biff6wfggk74xgnaf1xx6ynsp1i74is5";
+     };
+ 
+-    patches = [ ./package-build-dont-use-mtime.patch ];
++    patches = [ ./package-build-dont-use-mtime.patch ./package-build-lm-package-requires.patch ];
+ 
+     dontConfigure = true;
+     dontBuild = true;
+diff --git a/pkgs/build-support/emacs/package-build-lm-package-requires.patch b/pkgs/build-support/emacs/package-build-lm-package-requires.patch
+new file mode 100644
+index 000000000000..8b9127bb8328
+--- /dev/null
++++ b/pkgs/build-support/emacs/package-build-lm-package-requires.patch
+@@ -0,0 +1,22 @@
++diff --git a/package-build.el b/package-build.el
++index e572045..32affb2 100644
++--- a/package-build.el
+++++ b/package-build.el
++@@ -553,9 +553,11 @@ still be renamed."
++                         nil t)
++                        (match-string-no-properties 1)))
++                 "No description available.")
++-            (when-let ((require-lines (lm-header-multiline "package-requires")))
++-              (package--prepare-dependencies
++-               (package-read-from-string (mapconcat #'identity require-lines " "))))
+++            (if (fboundp 'lm-package-requires)
+++                (lm-package-requires)
+++              (when-let ((require-lines (lm-header-multiline "package-requires")))
+++                (package--prepare-dependencies
+++                 (package-read-from-string (mapconcat #'identity require-lines " ")))))
++             :kind       (or type 'single)
++             :url        (lm-homepage)
++             :keywords   (lm-keywords-list)
++-- 
++2.42.0
++

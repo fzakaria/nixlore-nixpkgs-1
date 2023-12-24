@@ -1,58 +1,15 @@
-From: "happysalada" <raphael@megzari.com>
+From: "fd" <fd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] zoxide: 0.9.2 -> unstable-2023-11-20 update to master to avoid usage with nushell breakage
-Date: Sun, 24 Dec 2023 17:55:46 +0000
-Message-ID: <276513.patch.8831abf9d419@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] Merge pull request #273990 from NixOS/backport-273923-to-release-23.11
+Date: Sun, 24 Dec 2023 17:55:47 +0000
+Message-ID: <276513.patch.c15f414581b4@nixpkgs.nixlore.dev>
 In-Reply-To: <276513@nixpkgs.nixlore.dev>
 References: <276513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/8831abf9d419e33645bcfda7ec7f0c5ae063d785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/c15f414581b4eb4113eed52ed303a1e62771fb6f
 X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7d1cb7dbaaa297650f3330eaf5a57a95db88ac81)
----
- pkgs/tools/misc/zoxide/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/tools/misc/zoxide/default.nix b/pkgs/tools/misc/zoxide/default.nix
-index 2489a21a1925..44863361a088 100644
---- a/pkgs/tools/misc/zoxide/default.nix
-+++ b/pkgs/tools/misc/zoxide/default.nix
-@@ -10,13 +10,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zoxide";
--  version = "0.9.2";
-+  version = "unstable-2023-11-20";
- 
-   src = fetchFromGitHub {
-     owner = "ajeetdsouza";
-     repo = "zoxide";
--    rev = "v${version}";
--    sha256 = "sha256-h/T3McaKKASwQt+0SBBxFXMnYyt+0Xl+5i8IulUAdnU=";
-+    rev = "3022cf3686b85288e6fbecb2bd23ad113fd83f3b";
-+    sha256 = "sha256-ut+/F7cQ5Xamb7T45a78i0mjqnNG9/73jPNaDLxzAx8=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
-       --replace '"fzf"' '"${fzf}/bin/fzf"'
-   '';
- 
--  cargoSha256 = "sha256-uu7zi6prnfbi4EQ0+0QcTEo/t5CIwNEQgJkIgxSk5u4=";
-+  cargoSha256 = "sha256-JRWlHwPFqNC/IIKQqRQszx4HHW1XsmROA67KmnxkmWQ=";
- 
-   postInstall = ''
-     installManPage man/man*/*
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "A fast cd command that learns your habits";
-     homepage = "https://github.com/ajeetdsouza/zoxide";
--    changelog = "https://github.com/ajeetdsouza/zoxide/raw/v${version}/CHANGELOG.md";
-+    # changelog = "https://github.com/ajeetdsouza/zoxide/raw/v${version}/CHANGELOG.md";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ ysndr cole-h SuperSandro2000 ];
-     mainProgram = "zoxide";
+[nixlore: commit c15f414581b4eb4113eed52ed303a1e62771fb6f is a merge and has no patch of its own.]

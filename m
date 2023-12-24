@@ -1,46 +1,40 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] wavm: add missing platforms
-Date: Sun, 24 Dec 2023 17:56:09 +0000
-Message-ID: <276513.patch.cc34e102e9f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] ttop: 1.2.7 -> 1.2.8
+Date: Sun, 24 Dec 2023 17:56:10 +0000
+Message-ID: <276513.patch.c99d16bd648c@nixpkgs.nixlore.dev>
 In-Reply-To: <276513@nixpkgs.nixlore.dev>
 References: <276513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/cc34e102e9f3372dc8fc2821a02a657c58b28e26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/c99d16bd648c4cacb131a975b347a3f331259acb
 X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 14447282cfbc797dace52dfd5869e867dc5692ca)
+(cherry picked from commit f501a4661f621d6549ecabcf50c6603aa2df71c5)
 ---
- pkgs/development/interpreters/wavm/default.nix | 1 +
- pkgs/top-level/all-packages.nix                | 4 +++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ pkgs/tools/system/ttop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/wavm/default.nix b/pkgs/development/interpreters/wavm/default.nix
-index a9ed260a0fd0..c4d4c4f5f2d2 100644
---- a/pkgs/development/interpreters/wavm/default.nix
-+++ b/pkgs/development/interpreters/wavm/default.nix
-@@ -22,5 +22,6 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://wavm.github.io";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ ereslibre ];
-+    platforms = platforms.unix;
+diff --git a/pkgs/tools/system/ttop/default.nix b/pkgs/tools/system/ttop/default.nix
+index 694964daf9c3..2bf5fde08b25 100644
+--- a/pkgs/tools/system/ttop/default.nix
++++ b/pkgs/tools/system/ttop/default.nix
+@@ -2,14 +2,14 @@
+ 
+ nimPackages.buildNimPackage (finalAttrs: {
+   pname = "ttop";
+-  version = "1.2.7";
++  version = "1.2.8";
+   nimBinOnly = true;
+ 
+   src = fetchFromGitHub {
+     owner = "inv2004";
+     repo = "ttop";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-oPdaUqh6eN1X5kAYVvevOndkB/xnQng9QVLX9bu5P5E=";
++    hash = "sha256-QMUrA3OjxlDa1OxptJL7T3SPDTzSwVz6zz+ueh9eovM=";
    };
- })
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 09335062d221..8c8c448ba1f6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -41444,7 +41444,9 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation SystemConfiguration Security;
-   };
  
--  wavm = callPackage ../development/interpreters/wavm { };
-+  wavm = callPackage ../development/interpreters/wavm {
-+    llvmPackages = llvmPackages_12;
-+  };
- 
-   yabasic = callPackage ../development/interpreters/yabasic { };
- 
+   buildInputs = with nimPackages; [ asciigraph illwill jsony parsetoml zippy ];

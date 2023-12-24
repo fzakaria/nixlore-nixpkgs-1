@@ -1,38 +1,50 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdns: 4.8.3 -> 4.8.4
-Date: Sun, 24 Dec 2023 22:10:29 +0000
-Message-ID: <276557.patch.f3644dff30ca@nixpkgs.nixlore.dev>
-In-Reply-To: <276557@nixpkgs.nixlore.dev>
-References: <276557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos: opengl -> impure-drivers.opengl
+Date: Sun, 24 Dec 2023 22:18:03 +0000
+Message-ID: <276558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276557/commits/f3644dff30ca442563cc7a475a8a25c41b3a6949
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276558
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://doc.powerdns.com/authoritative/changelog/4.8.html#change-4.8.4
-(cherry picked from commit 8fd9b175372360d327d21bc6b21f11903736ac28)
----
- pkgs/servers/dns/pdns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/dns/pdns/default.nix b/pkgs/servers/dns/pdns/default.nix
-index e20a7caccaef..4c379717ebe2 100644
---- a/pkgs/servers/dns/pdns/default.nix
-+++ b/pkgs/servers/dns/pdns/default.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pdns";
--  version = "4.8.3";
-+  version = "4.8.4";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-d7kRmb33GHQzRQHGfiZGnCZno3PYQjgD/mV0Fylcd7o=";
-+    hash = "sha256-f0DIy8RlDQb+Sau6eZAuurs4Q2Pau9XO8nGWSgfDZFw=";
-   };
-   # redact configure flags from version output to reduce closure size
-   patches = [ ./version.patch ];
+WIP. Following https://github.com/NixOS/nixpkgs/pull/275241 and https://github.com/NixOS/nixpkgs/pull/269475
+
+The motivation is that it's extremely confusing for the new users when instructions for enabling something like CUDA involve setting `hardware.opengl.enable` and `services.xserver.videoDrivers`. The module's new name is meant to suggest that it's there to ensure integration with the `addDriverRunpath`, and it hopefully explains why/when the module has to be enabled (when we're forced to link drivers "impurely").
+
+I think it'd also make sense to introduce an option like `hardware.impure-drivers.cuda.enable`, which would guide the user through the process of setting up the x11 or datacenter drivers (e.g. through assertions). I'd keep that for a separate PR
+
+Thoughts? @jonringer @Kiskae @NixOS/cuda-maintainers @NixOS/rocm-maintainers
+
+## Things done
+
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+  - [x] `nixosTests.quake3`
+  - [x] `nixosTests.tinywl`
+  - [ ] `nixosTests.openarena`
+  - [ ] `nixosTests.seatd`
+  - [ ] `nixosTests.cagebreak`
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276558
+base-commit: 589aab59f1e2d1916fd601603d79414b3ce9129c

@@ -1,80 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Jerry Starke" <42114389+JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python311Packages.dvc-s3: 2.23.0 -> 3.0.1
-Date: Sun, 24 Dec 2023 11:16:51 +0000
-Message-ID: <276453.patch.8ece2ddd0f2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] linuxKernel.kernels.linux_lqx: 6.6.8-lqx1 -> 6.6.8-lqx2
+Date: Sun, 24 Dec 2023 11:16:52 +0000
+Message-ID: <276453.patch.7796eaab694d@nixpkgs.nixlore.dev>
 In-Reply-To: <276453@nixpkgs.nixlore.dev>
 References: <276453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/8ece2ddd0f2bd333861629f7391a95dbbcc775ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/7796eaab694d9b20bb86c5e833f6dff3069c0e2e
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/iterative/dvc-s3/releases/tag/3.0.1
 ---
- .../python-modules/dvc-s3/default.nix         | 28 +++++++++++++------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dvc-s3/default.nix b/pkgs/development/python-modules/dvc-s3/default.nix
-index ca4fe5a810d0..a15295649d4e 100644
---- a/pkgs/development/python-modules/dvc-s3/default.nix
-+++ b/pkgs/development/python-modules/dvc-s3/default.nix
-@@ -7,36 +7,48 @@
- , flatten-dict
- , pythonRelaxDepsHook
- , s3fs
--, setuptools-scm }:
-+, setuptools-scm
-+}:
- 
- buildPythonPackage rec {
-   pname = "dvc-s3";
--  version = "2.23.0";
--  format = "setuptools";
-+  version = "3.0.1";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-HyhZj1sN70o1CTNCiroGKjaMk7tBGqPG2PRsrnm1uVc=";
-+    hash = "sha256-ax2Wsjfvu4hoF99eDPT2sbFhl30wuYtGdEonYCCkJMY=";
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index ce64711dac42..658dc4a193c3 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -12,8 +12,8 @@ let
+   # ./update-zen.py lqx
+   lqxVariant = {
+     version = "6.6.8"; #lqx
+-    suffix = "lqx1"; #lqx
+-    sha256 = "04ix6mifnwg1flk2mnjxsajg227svwazhyi8r2h6xwbg0sy80qps"; #lqx
++    suffix = "lqx2"; #lqx
++    sha256 = "1hb6g657ivpnyqw6xsd6b09kwlh4vv11wv68ydcmsd5cg6qmv2zy"; #lqx
+     isLqx = true;
    };
- 
-   # Prevent circular dependency
--  pythonRemoveDeps = [ "dvc" ];
-+  pythonRemoveDeps = [
-+    "dvc"
-+  ];
- 
-   # dvc-s3 uses boto3 directly, we add in propagatedBuildInputs
-   postPatch = ''
-     substituteInPlace setup.cfg --replace 'aiobotocore[boto3]' 'aiobotocore'
-   '';
- 
--  nativeBuildInputs = [ setuptools-scm pythonRelaxDepsHook ];
-+  nativeBuildInputs = [
-+    setuptools-scm
-+    pythonRelaxDepsHook
-+  ];
- 
-   propagatedBuildInputs = [
--    aiobotocore boto3 dvc-objects flatten-dict s3fs
-+    aiobotocore
-+    boto3
-+    dvc-objects
-+    flatten-dict s3fs
-   ];
- 
-   # Network access is needed for tests
-   doCheck = false;
- 
--  pythonImportsCheck = [ "dvc_s3" ];
-+  # Circular dependency
-+  # pythonImportsCheck = [
-+  #   "dvc_s3"
-+  # ];
- 
-   meta = with lib; {
-     description = "s3 plugin for dvc";
+   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {

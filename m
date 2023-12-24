@@ -1,21 +1,21 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovide: 0.11.2 -> 0.12.0
-Date: Sun, 24 Dec 2023 22:27:18 +0000
-Message-ID: <276454.r1795627447@nixpkgs.nixlore.dev>
-In-Reply-To: <276454@nixpkgs.nixlore.dev>
-References: <276454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttfb: 1.7.0 -> 1.9.0
+Date: Sun, 24 Dec 2023 22:29:21 +0000
+Message-ID: <276489.c1868604276@nixpkgs.nixlore.dev>
+In-Reply-To: <276489@nixpkgs.nixlore.dev>
+References: <276489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276454#pullrequestreview-1795627447
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276489#issuecomment-1868604276
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi, thanks for setting up this automatic update MR - awesome! **But** there is already an open MR: 
+https://github.com/NixOS/nixpkgs/pull/267520
 
-works fine on x86_64-linux and aarch64-linux. On aarch64-darwin the linker raises an error. But this was already the case for version 0.11.2
+openssl is not needed any longer as build dependency
 
-Thanks for updating all the dependencies.
 
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+PS: Merry Christmas 🤶

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-23.11]_mpvScripts.{blacklistE?= =?utf-8?q?xtensions,_seekTo}:_unstable-2022-10-02_=E2=86=92_2023-11-25?=
-Date: Sun, 24 Dec 2023 14:42:28 +0000
-Message-ID: <275404.merged.1703428948@nixpkgs.nixlore.dev>
-In-Reply-To: <275404@nixpkgs.nixlore.dev>
-References: <275404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql12JitPackages.tds_fdw: unstable-2023-09-28 -> unstable-2023-12-04
+Date: Sun, 24 Dec 2023 16:11:20 +0000
+Message-ID: <275086.merged.1703434280@nixpkgs.nixlore.dev>
+In-Reply-To: <275086@nixpkgs.nixlore.dev>
+References: <275086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275404
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275086
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as a7c06063c8d1d6dc6afa459d831cbb1089ca4e84.
+Merged into master as 04a5552488f9807d6911223c4549426d6420e06a.

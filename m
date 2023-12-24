@@ -1,30 +1,41 @@
-From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] chroma: set meta.mainProgram
-Date: Sun, 24 Dec 2023 17:56:19 +0000
-Message-ID: <276513.patch.befff06538a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] matrix-synapse: build a pythonEnv out of extraPackages to include dependencies
+Date: Sun, 24 Dec 2023 17:56:20 +0000
+Message-ID: <276513.patch.dbd2f158b838@nixpkgs.nixlore.dev>
 In-Reply-To: <276513@nixpkgs.nixlore.dev>
 References: <276513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/befff06538a666ced5694819f7f6e9b39e0f4e7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/dbd2f158b838b347c24e6126ac14738a161b64ca
 X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6c0a0318dc632ed475d4cbb08de3b11190bd0233)
----
- pkgs/tools/text/chroma/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+By just appending site-packages to the extraPackages, you would get situations like
+pysaml2 being included in pythonpath, but not its dependencies like pytz and dateutils
 
-diff --git a/pkgs/tools/text/chroma/default.nix b/pkgs/tools/text/chroma/default.nix
-index af5241de7a05..2b59831529db 100644
---- a/pkgs/tools/text/chroma/default.nix
-+++ b/pkgs/tools/text/chroma/default.nix
-@@ -33,5 +33,6 @@ buildGoModule rec {
-     description = "A general purpose syntax highlighter in pure Go";
-     license = licenses.mit;
-     maintainers = [ maintainers.sternenseemann ];
-+    mainProgram = "chroma";
+(cherry picked from commit a695ad5fb5eca79e5844c1de0a4c9f5589fcf38c)
+---
+ pkgs/servers/matrix-synapse/wrapper.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/wrapper.nix b/pkgs/servers/matrix-synapse/wrapper.nix
+index 930142c5f55e..5b7ce47b367c 100644
+--- a/pkgs/servers/matrix-synapse/wrapper.nix
++++ b/pkgs/servers/matrix-synapse/wrapper.nix
+@@ -14,11 +14,11 @@
+ let
+   extraPackages = lib.concatMap (extra: matrix-synapse-unwrapped.optional-dependencies.${extra}) (lib.unique extras);
+ 
+-  pluginsEnv = matrix-synapse-unwrapped.python.buildEnv.override {
+-    extraLibs = plugins;
++  pythonEnv = matrix-synapse-unwrapped.python.buildEnv.override {
++    extraLibs = extraPackages ++ plugins;
    };
- }
+ 
+-  searchPath = lib.makeSearchPathOutput "lib" matrix-synapse-unwrapped.python.sitePackages (extraPackages ++ [ pluginsEnv ]);
++  searchPath = "${pythonEnv}/${matrix-synapse-unwrapped.python.sitePackages}";
+ in
+ stdenv.mkDerivation {
+   name = (lib.appendToName "wrapped" matrix-synapse-unwrapped).name;

@@ -1,19 +1,19 @@
-From: "ralismark" <ralismark@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naev: 0.10.6 -> 0.11.0
-Date: Sun, 24 Dec 2023 10:32:05 +0000
-Message-ID: <276389.r1795552266@nixpkgs.nixlore.dev>
-In-Reply-To: <276389@nixpkgs.nixlore.dev>
-References: <276389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] k9s: 0.29.1 -> 0.30.4
+Date: Sun, 24 Dec 2023 10:32:14 +0000
+Message-ID: <276418.r1795552285@nixpkgs.nixlore.dev>
+In-Reply-To: <276418@nixpkgs.nixlore.dev>
+References: <276418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276389#pullrequestreview-1795552266
-X-GitHub-Login: ralismark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276418#pullrequestreview-1795552285
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-basic functionality working :)
+LGTM, thank you
 
-Reviewed-by: ralismark <ralismark@users.noreply.github.com>
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>

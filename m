@@ -1,15 +1,46 @@
-From: "fd" <fd@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] Merge pull request #274141 from NixOS/backport-274030-to-release-23.11
-Date: Sun, 24 Dec 2023 17:56:08 +0000
-Message-ID: <276513.patch.205443483a89@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] wavm: add missing platforms
+Date: Sun, 24 Dec 2023 17:56:09 +0000
+Message-ID: <276513.patch.cc34e102e9f3@nixpkgs.nixlore.dev>
 In-Reply-To: <276513@nixpkgs.nixlore.dev>
 References: <276513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/205443483a89d6d8b3b98e092ffcaab3c46701d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/cc34e102e9f3372dc8fc2821a02a657c58b28e26
 X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 205443483a89d6d8b3b98e092ffcaab3c46701d6 is a merge and has no patch of its own.]
+(cherry picked from commit 14447282cfbc797dace52dfd5869e867dc5692ca)
+---
+ pkgs/development/interpreters/wavm/default.nix | 1 +
+ pkgs/top-level/all-packages.nix                | 4 +++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/wavm/default.nix b/pkgs/development/interpreters/wavm/default.nix
+index a9ed260a0fd0..c4d4c4f5f2d2 100644
+--- a/pkgs/development/interpreters/wavm/default.nix
++++ b/pkgs/development/interpreters/wavm/default.nix
+@@ -22,5 +22,6 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://wavm.github.io";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ ereslibre ];
++    platforms = platforms.unix;
+   };
+ })
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 09335062d221..8c8c448ba1f6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41444,7 +41444,9 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation SystemConfiguration Security;
+   };
+ 
+-  wavm = callPackage ../development/interpreters/wavm { };
++  wavm = callPackage ../development/interpreters/wavm {
++    llvmPackages = llvmPackages_12;
++  };
+ 
+   yabasic = callPackage ../development/interpreters/yabasic { };
+ 

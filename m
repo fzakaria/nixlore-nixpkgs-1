@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: change position acmeLocation in nginx configuration
-Date: Sun, 24 Dec 2023 02:52:57 +0000
-Message-ID: <276260.r1795515957@nixpkgs.nixlore.dev>
-In-Reply-To: <276260@nixpkgs.nixlore.dev>
-References: <276260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.openllm-core: 0.4.22 -> 0.4.41
+Date: Sun, 24 Dec 2023 02:57:35 +0000
+Message-ID: <276308.c1868420052@nixpkgs.nixlore.dev>
+In-Reply-To: <276308@nixpkgs.nixlore.dev>
+References: <276308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276260#pullrequestreview-1795515957
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276308#issuecomment-1868420052
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Just deployed that on my nginx and didn't notice any regression. From my nginx config parser understanding this should also be noop.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I don't think we need to wait for bitsandbytes. This bump itself seems fine.

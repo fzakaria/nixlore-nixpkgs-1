@@ -1,48 +1,47 @@
-From: "someplaceguy" <someplaceguy@users.noreply.github.com>
+From: "fd" <fd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [23.11] Commands `w` and `who` are not showing logged-in users in tty* terminals
-Date: Sun, 24 Dec 2023 17:48:17 +0000
-Message-ID: <276512@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] frozen: fix build on case insensitive filesystems.
+Date: Sun, 24 Dec 2023 17:55:44 +0000
+Message-ID: <276513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276512
-X-GitHub-Login: someplaceguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513
+X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-On NixOS 23.11, when running the `w` or the `who` commands, users logged into tty1 (and tty2, tty3, etc) are not showing up in the output of these commands.
+## Things done
 
-Instead, the following appears on syslog when a user logs in:
-```
-authpriv.warning login[4202]: Unable to update utmp entry for <username>
-```
-The problem seems to be that `shadow` 4.14.1 contains a bug that prevents it from updating `/var/run/utmp`. I believe this issue is filed as shadow-maint/shadow#805 and `shadow` 4.14.2 should fix this issue.
-
-Since this can be a security concern, I think #264349 should be backported to 23.11.
-
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. Press Ctrl-Alt-F1 (or F2, F3, etc) to switch to a virtual console
-2. Log in as a user
-3. Run `w` and/or `who` and observe that the user/terminal combo does not appear in the list of logged in users
-
-### Expected behavior
-
-Users logged into virtual terminals should appear in the output of the `w` and `who` commands.
-
-### Notify maintainers
-
-cc @trofi @marsam
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/276512
+GitHub: https://github.com/NixOS/nixpkgs/pull/276513
+base-commit: 4cf470c97cd9d78c31610fdf0806e402a3ffb667

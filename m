@@ -1,27 +1,19 @@
-From: "averyvigolo" <averyvigolo@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnsmasq: Add documentation
-Date: Sun, 24 Dec 2023 01:13:23 +0000
-Message-ID: <275902.rc1435747976@nixpkgs.nixlore.dev>
-In-Reply-To: <275902.rc1435685121@nixpkgs.nixlore.dev>
-References: <275902@nixpkgs.nixlore.dev> <275902.rc1435685121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] orca-slicer: init at 1.8.1
+Date: Sun, 24 Dec 2023 01:55:25 +0000
+Message-ID: <275638.c1868412504@nixpkgs.nixlore.dev>
+In-Reply-To: <275638@nixpkgs.nixlore.dev>
+References: <275638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275902#discussion_r1435747976
-X-GitHub-Login: averyvigolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275638#issuecomment-1868412504
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dnsmasq.md b/nixos/modules/services/networking/dnsmasq.md
-> @@ -0,0 +1,62 @@
-> [...]
-> +The following example assumes that
-> +
-> +- you have disabled your router's integrated DHCP server, if it has one
-> +- your router's address is set in  [](#opt-networking.defaultGateway.address)
-> +- your system's Ethernet interface is `eth0`
-> +- you have configured the address(es) to forward DNS queries in [](#opt-networking.nameservers)
-> +
-> +```nix
+> Hm, I don't really understand the error nor can I reproduce it. It build fine on my machine (though it takes for ever on a notebook).
+> 
+> One thing I noticed is, the generated `result` when building with `nix-build -A orca-slicer` points to ` result -> /nix/store/jq6mrspa61ksb6b2g9v7jz46qlixrv36-bambu-studio-bar-01.08.01.57` not sure if that is a problem but it has still `bambu-slicer` in it's name
 
-Added more comments, mostly from the man page. All of these seem to be recommended, at least by the Pi-hole project. The more obscure ones are for preventing undesirable requests being sent to upstream DNS nameservers
+I wont be by a machine to have a closer look for a few weeks, perhaps someone else might be able to help (try asking on matrix if nobody else checks in here)? One other note is that you should add yourself as a maintainer. 🙂

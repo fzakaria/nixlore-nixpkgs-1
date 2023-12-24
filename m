@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hareThirdParty.hare-toml: init at 0.1.0
-Date: Sun, 24 Dec 2023 13:03:51 +0000
-Message-ID: <271761.c1868512486@nixpkgs.nixlore.dev>
-In-Reply-To: <271761@nixpkgs.nixlore.dev>
-References: <271761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] slurm: 23.02.6.1 -> 23.11.0.1
+Date: Sun, 24 Dec 2023 16:49:38 +0000
+Message-ID: <271865.c1868556723@nixpkgs.nixlore.dev>
+In-Reply-To: <271865@nixpkgs.nixlore.dev>
+References: <271865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271761#issuecomment-1868512486
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271865#issuecomment-1868556723
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> What's the difference between MAXPATHLEN and PATH_MAX? 
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1337
+PATH_MAX is the Posix compatible version.

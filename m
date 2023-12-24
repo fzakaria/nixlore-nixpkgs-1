@@ -1,15 +1,19 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovide: 0.11.2 -> 0.12.0
-Date: Sun, 24 Dec 2023 22:43:53 +0000
-Message-ID: <276454.c1868606030@nixpkgs.nixlore.dev>
-In-Reply-To: <276454@nixpkgs.nixlore.dev>
-References: <276454@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[staging-next]_libei:_fix_build,_changing:_pyth?= =?utf-8?q?on3Packages_=E2=86=92_python3.withPackages,_attr_=E2=86=92_attr?= =?utf-8?q?s?=
+Date: Sun, 24 Dec 2023 23:00:55 +0000
+Message-ID: <276529.r1795628914@nixpkgs.nixlore.dev>
+In-Reply-To: <276529@nixpkgs.nixlore.dev>
+References: <276529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276454#issuecomment-1868606030
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276529#pullrequestreview-1795628914
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v0.11.2 build logs on aarch64-darwin: https://gist.github.com/nekowinston/14333f4e8157cab2422df2b0c5685b50
+Approved.
+
+Diff LGTM, but didn't test
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>

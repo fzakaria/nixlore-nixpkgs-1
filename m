@@ -1,15 +1,15 @@
-From: "relief-melone" <relief-melone@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: epson-escpr2
-Date: Sun, 24 Dec 2023 13:30:11 +0000
-Message-ID: <275717.c1868517850@nixpkgs.nixlore.dev>
-In-Reply-To: <275717@nixpkgs.nixlore.dev>
-References: <275717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-12-20
+Date: Sun, 24 Dec 2023 13:37:19 +0000
+Message-ID: <275620.c1868519144@nixpkgs.nixlore.dev>
+In-Reply-To: <275620@nixpkgs.nixlore.dev>
+References: <275620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275717#issuecomment-1868517850
-X-GitHub-Login: relief-melone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275620#issuecomment-1868519144
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will do. Sorry for the inactivity. Christmas preparations were a bit hectic. Will update and let you know if anything goes wrong. But I guess the issue can be closed. thanks again for the help and happy holidays
+@happysalada @natsukium looks like `python311Packages.openllm-core` is broken here (even before the [merge](https://github.com/NixOS/nixpkgs/commit/8fcbb0c6ed446eb855bc5c5b84d63d004def5d10) that resolved the conflicts).

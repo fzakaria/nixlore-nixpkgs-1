@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update unstructured
-Date: Sun, 24 Dec 2023 05:22:25 +0000
-Message-ID: <276268.merged.1703395345@nixpkgs.nixlore.dev>
-In-Reply-To: <276268@nixpkgs.nixlore.dev>
-References: <276268@nixpkgs.nixlore.dev>
+Subject: Re: Graphite Theme does not apply in XFCE environment
+Date: Sun, 24 Dec 2023 05:37:21 +0000
+Message-ID: <276349.c1868437886@nixpkgs.nixlore.dev>
+In-Reply-To: <276349@nixpkgs.nixlore.dev>
+References: <276349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276268
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276349#issuecomment-1868437886
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb574470bb7e360016c254867f7734a95812b47f.
+You should use `gtk.theme.package`. Also this is related to how home-manager works, which is less relevant here.

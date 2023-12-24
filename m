@@ -1,15 +1,17 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invidtui: 0.3.6 -> 0.3.7
-Date: Sun, 24 Dec 2023 03:53:03 +0000
-Message-ID: <276379.merged.1703389983@nixpkgs.nixlore.dev>
-In-Reply-To: <276379@nixpkgs.nixlore.dev>
-References: <276379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scaleway-cli: 2.25.0 -> 2.26.0; re-enabled tests, configured `installCheckPhase`
+Date: Sun, 24 Dec 2023 03:53:44 +0000
+Message-ID: <276378.r1795518424@nixpkgs.nixlore.dev>
+In-Reply-To: <276378@nixpkgs.nixlore.dev>
+References: <276378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276378#pullrequestreview-1795518424
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9aee40da5da4163d895e592f713a44481b2cc9a1.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>

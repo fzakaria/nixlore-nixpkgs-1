@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libssh2: apply patch for CVE-2023-48795
-Date: Sun, 24 Dec 2023 16:55:49 +0000
-Message-ID: <275641.c1868557681@nixpkgs.nixlore.dev>
-In-Reply-To: <275641@nixpkgs.nixlore.dev>
-References: <275641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql12JitPackages.pgtap: 1.3.0 -> 1.3.1
+Date: Sun, 24 Dec 2023 17:59:24 +0000
+Message-ID: <275623.closed.1703440764@nixpkgs.nixlore.dev>
+In-Reply-To: <275623@nixpkgs.nixlore.dev>
+References: <275623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275641#issuecomment-1868557681
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275623
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.11`:
-- #276505
+Closed without merging.

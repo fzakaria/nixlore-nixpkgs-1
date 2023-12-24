@@ -1,21 +1,20 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-plugins: 1.2.13 -> 1.2.14
-Date: Sun, 24 Dec 2023 21:58:11 +0000
-Message-ID: <276549.r1795625680@nixpkgs.nixlore.dev>
-In-Reply-To: <276549@nixpkgs.nixlore.dev>
-References: <276549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] npmHooks.npmInstallHook: ignore rather than error for missing bin/man keys in package.json
+Date: Sun, 24 Dec 2023 21:59:16 +0000
+Message-ID: <276554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276549#pullrequestreview-1795625680
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276554
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #272495.
 
-Tested on Apple Silicon and it seems to sound nice. Also confirmed the source has the patch now.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Nit: does the plugin list in `longDescription` need updating?
-
-Reviewed-by: tpwrules <tpwrules@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276554
+base-commit: 3128dfc824de336220e71cddc44d417bacc91fd7

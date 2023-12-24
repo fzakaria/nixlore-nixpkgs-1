@@ -1,44 +1,44 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] slurm: 23.02.6.1 -> 23.02.7.1
-Date: Sun, 24 Dec 2023 17:56:42 +0000
-Message-ID: <276513.patch.3f5c88111afa@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] chromium: 120.0.6099.71 -> 120.0.6099.109
+Date: Sun, 24 Dec 2023 17:56:43 +0000
+Message-ID: <276513.patch.a8e058f89107@nixpkgs.nixlore.dev>
 In-Reply-To: <276513@nixpkgs.nixlore.dev>
 References: <276513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/3f5c88111afab42e23320903df1d67741ec764c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/a8e058f8910711a2aa39535cedf1a94df3dfddaa
 X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-49935, CVE-2023-49936, CVE-2023-49937, CVE-2023-49938,
-      CVE-2023-49933
+https://chromereleases.googleblog.com/2023/12/stable-channel-update-for-desktop_12.html
 
-(cherry picked from commit 9ec60b1f5ff68dd15916b1f3f325aadadd8e57af)
+This update includes 9 security fixes.
+
+CVEs:
+CVE-2023-6702 CVE-2023-6703 CVE-2023-6704 CVE-2023-6705 CVE-2023-6706
+CVE-2023-6707
+
+(cherry picked from commit c29d53ba0fe8ed1f43abc7baca5ad7a60b0ea699)
 ---
- pkgs/servers/computing/slurm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-index fe8f95ecdf36..21fd28f29923 100644
---- a/pkgs/servers/computing/slurm/default.nix
-+++ b/pkgs/servers/computing/slurm/default.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "slurm";
--  version = "23.02.6.1";
-+  version = "23.02.7.1";
- 
-   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
-   # because the latter does not keep older releases.
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     repo = "slurm";
-     # The release tags use - instead of .
-     rev = "${pname}-${builtins.replaceStrings ["."] ["-"] version}";
--    sha256 = "sha256-azgGM4qfS0xtUaiGfXtu8MNYdgpZRUfx+zBgAAlmt6g=";
-+    sha256 = "sha256-0u96KnEahx7noA8vQEkC1f+hv4d3NGPmnof9G7bA7Oc=";
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index f600049011a0..948f731d23f0 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -15,9 +15,9 @@
+         version = "2023-10-23";
+       };
+     };
+-    hash = "sha256-2IYdIhe299Fn5gtmLKxqIPqTYYEpCJqbXh3Vx8zN9Uo=";
+-    hash_deb_amd64 = "sha256-xHwBLIU1QoDM0swG2DzRJ7BY9ESiqOrm4SwvK0mfIZc=";
+-    version = "120.0.6099.71";
++    hash = "sha256-Zbo8xvOfvJVkjdqBaApK6hekmuRKHuYWRBTZTpqcOSM=";
++    hash_deb_amd64 = "sha256-ScFJQB9fY1cWHtFO8GpQ8yuCLaO1AvyAV5lbnqSrPCs=";
++    version = "120.0.6099.109";
    };
- 
-   outputs = [ "out" "dev" ];
+   ungoogled-chromium = {
+     deps = {

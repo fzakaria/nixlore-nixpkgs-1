@@ -1,17 +1,19 @@
-From: "charmoniumQ" <charmoniumQ@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hibernation not being automatic using a swap file
-Date: Sun, 24 Dec 2023 02:51:47 +0000
-Message-ID: <276374.c1868419403@nixpkgs.nixlore.dev>
-In-Reply-To: <276374@nixpkgs.nixlore.dev>
-References: <276374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: change position acmeLocation in nginx configuration
+Date: Sun, 24 Dec 2023 02:52:57 +0000
+Message-ID: <276260.r1795515957@nixpkgs.nixlore.dev>
+In-Reply-To: <276260@nixpkgs.nixlore.dev>
+References: <276260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276374#issuecomment-1868419403
-X-GitHub-Login: charmoniumQ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276260#pullrequestreview-1795515957
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds like a systemd issue that was fixed in v255
+Approved.
 
-https://github.com/systemd/systemd/issues/30599
+Just deployed that on my nginx and didn't notice any regression. From my nginx config parser understanding this should also be noop.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

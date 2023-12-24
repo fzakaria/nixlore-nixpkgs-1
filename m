@@ -1,48 +1,49 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] linux-rt_5_10: 5.10.201-rt98 -> 5.10.204-rt100
+Subject: [PATCH 0/1] neovide: 0.11.2 -> 0.12.0
 Date: Sun, 24 Dec 2023 11:16:41 +0000
-Message-ID: <276453.patch.0a93d4365dfc@nixpkgs.nixlore.dev>
-In-Reply-To: <276453@nixpkgs.nixlore.dev>
-References: <276453@nixpkgs.nixlore.dev>
+Message-ID: <276454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/0a93d4365dfc6079a99e56fed8ec1f36228e1a57
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276454
+X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-rt-5.10.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-index ce26a38ed069..58a1be131962 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
- 
- let
--  version = "5.10.201-rt98"; # updated by ./update-rt.sh
-+  version = "5.10.204-rt100"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -17,14 +17,14 @@ in buildLinux (args // {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
--    sha256 = "0642y6qj2d4aww6jcki81ba53pvjyfazjxgzgj8brqx8ixchdz3a";
-+    sha256 = "1vnamiyr378q52xgkg7kvpx80zck729dim77vp06a3q6n580g5gz";
-   };
- 
-   kernelPatches = let rt-patch = {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "1g7xbjsfrgins3agz9sq9ia13h5k9605gak7s14z5i4vd34y8pk8";
-+      sha256 = "1zbpkira8wf3w46586af72k43j8xkj15f0dgq86z975vl60hdk68";
-     };
-   }; in [ rt-patch ] ++ kernelPatches;
- 
+- https://github.com/neovide/neovide/releases/tag/0.12.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276454
+base-commit: 0c7f0416009d4abd7f7c4272a9211f2a8be46041

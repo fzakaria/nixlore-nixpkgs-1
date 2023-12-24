@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/48] terraform-providers.cloudamqp: 1.28.0 -> 1.29.1
-Date: Sun, 24 Dec 2023 12:14:54 +0000
-Message-ID: <276462.patch.3cb11a995d54@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/48] terraform-providers.dexidp: 0.3.2 -> 0.3.4
+Date: Sun, 24 Dec 2023 12:14:55 +0000
+Message-ID: <276462.patch.c970dd90dc7f@nixpkgs.nixlore.dev>
 In-Reply-To: <276462@nixpkgs.nixlore.dev>
 References: <276462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276462/commits/3cb11a995d548b70eef312971cddfaa5b4a7b3e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276462/commits/c970dd90dc7f6250a622ce20cde2f4ce30fa1020
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index b1518a3b8686..c6867dc9bc22 100644
+index c6867dc9bc22..866966db0e63 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -217,13 +217,13 @@
-     "vendorHash": null
+@@ -299,13 +299,13 @@
+     "vendorHash": "sha256-Jzlwdc7lndrPK7JUQ2t4htMvwHj7BAJhfN7ajuTqAtc="
    },
-   "cloudamqp": {
--    "hash": "sha256-YZUlGvhanK/xH6Qbqlw6YebBxg03lZIcQeiUc5GP51o=",
-+    "hash": "sha256-ways6qj4rwoBo0XS69aMIMlBssv4R8CFZ4l5Lsnlih0=",
-     "homepage": "https://registry.terraform.io/providers/cloudamqp/cloudamqp",
-     "owner": "cloudamqp",
-     "repo": "terraform-provider-cloudamqp",
--    "rev": "v1.28.0",
-+    "rev": "v1.29.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-dR/7rtDNj9bIRh6JMwXhWvLiAhXfrGnqS9QvfDH9eGw="
-+    "vendorHash": "sha256-+HZzsAsEJuzEZ61ARaNYC1WxI3M6UwFEf+8q3Bd/JWA="
+   "dexidp": {
+-    "hash": "sha256-Sy/xkhuNTocCoD7Nlq+pbvYiat4du4vZtOOZD2Ig3OA=",
++    "hash": "sha256-3UgiOeAGpGG2mkImPDvb24WjV2mavhY0E12j7W+SJs8=",
+     "homepage": "https://registry.terraform.io/providers/marcofranssen/dexidp",
+     "owner": "marcofranssen",
+     "repo": "terraform-provider-dexidp",
+-    "rev": "v0.3.2",
++    "rev": "v0.3.4",
+     "spdx": "MIT",
+-    "vendorHash": "sha256-8gz6tsmHHH9B3Z5H0TZRdlpCI6LhthIn7fYn8PjYPeg="
++    "vendorHash": "sha256-ejM1RmVBW3v0OStYzJTCym2ByWHJ1zzz/yWVbUiQWN0="
    },
-   "cloudflare": {
-     "hash": "sha256-KaFn0r5p7bE9kAK6g/SMyqfoF6vMWyP6bRqihW+a5a8=",
+   "dhall": {
+     "hash": "sha256-QjY5ZazQn4HiLQtdmw9X7o5tFw+27B2IISzmzMMHjHE=",

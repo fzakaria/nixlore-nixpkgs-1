@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns: 4.8.3 -> 4.8.4
-Date: Sun, 24 Dec 2023 22:10:49 +0000
-Message-ID: <275858.c1868601990@nixpkgs.nixlore.dev>
-In-Reply-To: <275858@nixpkgs.nixlore.dev>
-References: <275858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktlint: 1.0.1 -> 1.1.0
+Date: Sun, 24 Dec 2023 22:11:21 +0000
+Message-ID: <275575.merged.1703455881@nixpkgs.nixlore.dev>
+In-Reply-To: <275575@nixpkgs.nixlore.dev>
+References: <275575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275858#issuecomment-1868601990
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275575
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+Merged into master as e1c668145add7db7092c3823e61ae6f8c5ec1690.

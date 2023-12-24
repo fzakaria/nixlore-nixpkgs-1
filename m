@@ -1,49 +1,268 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go_1_22: init at 1.22rc1
-Date: Sun, 24 Dec 2023 23:14:54 +0000
-Message-ID: <276566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go_1_22: init at 1.22rc1
+Date: Sun, 24 Dec 2023 23:14:55 +0000
+Message-ID: <276566.patch.f7cd693e669f@nixpkgs.nixlore.dev>
+In-Reply-To: <276566@nixpkgs.nixlore.dev>
+References: <276566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276566/commits/f7cd693e669f92a72555450ed83d38c6db879f87
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/go/1.22.nix        | 189 ++++++++++++++++++
+ .../go/go_no_vendor_checks-1.22.patch         |  23 +++
+ pkgs/top-level/all-packages.nix               |  11 +
+ 3 files changed, 223 insertions(+)
+ create mode 100644 pkgs/development/compilers/go/1.22.nix
+ create mode 100644 pkgs/development/compilers/go/go_no_vendor_checks-1.22.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-https://tip.golang.org/doc/go1.22 Doesn't look like there is anything in the release notes that we need to address for `go_1_22`, `buildGoModule`, `buildGoPackage`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276566
-base-commit: 9051cab202f52bedd15eb5e73b464884133ba391
+diff --git a/pkgs/development/compilers/go/1.22.nix b/pkgs/development/compilers/go/1.22.nix
+new file mode 100644
+index 000000000000..6c8bd8fd5c7f
+--- /dev/null
++++ b/pkgs/development/compilers/go/1.22.nix
+@@ -0,0 +1,189 @@
++{ lib
++, stdenv
++, fetchurl
++, tzdata
++, substituteAll
++, iana-etc
++, Security
++, Foundation
++, xcbuild
++, mailcap
++, buildPackages
++, pkgsBuildTarget
++, threadsCross
++, testers
++, skopeo
++, buildGo122Module
++}:
++
++let
++  useGccGoBootstrap = stdenv.buildPlatform.isMusl;
++  goBootstrap = if useGccGoBootstrap then buildPackages.gccgo12 else buildPackages.callPackage ./bootstrap121.nix { };
++
++  skopeoTest = skopeo.override { buildGoModule = buildGo122Module; };
++
++  goarch = platform: {
++    "aarch64" = "arm64";
++    "arm" = "arm";
++    "armv5tel" = "arm";
++    "armv6l" = "arm";
++    "armv7l" = "arm";
++    "i686" = "386";
++    "mips" = "mips";
++    "mips64el" = "mips64le";
++    "mipsel" = "mipsle";
++    "powerpc64le" = "ppc64le";
++    "riscv64" = "riscv64";
++    "s390x" = "s390x";
++    "x86_64" = "amd64";
++  }.${platform.parsed.cpu.name} or (throw "Unsupported system: ${platform.parsed.cpu.name}");
++
++  # We need a target compiler which is still runnable at build time,
++  # to handle the cross-building case where build != host == target
++  targetCC = pkgsBuildTarget.targetPackages.stdenv.cc;
++
++  isCross = stdenv.buildPlatform != stdenv.targetPlatform;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "go";
++  version = "1.22rc1";
++
++  src = fetchurl {
++    url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
++    hash = "sha256-muy7jrrkG5PqJu9bAUKW+75woHYwJJwNiidd871NJuo=";
++  };
++
++  strictDeps = true;
++  buildInputs = [ ]
++    ++ lib.optionals stdenv.isLinux [ stdenv.cc.libc.out ]
++    ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
++
++  depsTargetTargetPropagated = lib.optionals stdenv.targetPlatform.isDarwin [ Foundation Security xcbuild ];
++
++  depsBuildTarget = lib.optional isCross targetCC;
++
++  depsTargetTarget = lib.optional stdenv.targetPlatform.isWindows threadsCross.package;
++
++  postPatch = ''
++    patchShebangs .
++  '';
++
++  patches = [
++    (substituteAll {
++      src = ./iana-etc-1.17.patch;
++      iana = iana-etc;
++    })
++    # Patch the mimetype database location which is missing on NixOS.
++    # but also allow static binaries built with NixOS to run outside nix
++    (substituteAll {
++      src = ./mailcap-1.17.patch;
++      inherit mailcap;
++    })
++    # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
++    # that run outside a nix server
++    (substituteAll {
++      src = ./tzdata-1.19.patch;
++      inherit tzdata;
++    })
++    ./remove-tools-1.11.patch
++    ./go_no_vendor_checks-1.22.patch
++  ];
++
++  GOOS = stdenv.targetPlatform.parsed.kernel.name;
++  GOARCH = goarch stdenv.targetPlatform;
++  # GOHOSTOS/GOHOSTARCH must match the building system, not the host system.
++  # Go will nevertheless build a for host system that we will copy over in
++  # the install phase.
++  GOHOSTOS = stdenv.buildPlatform.parsed.kernel.name;
++  GOHOSTARCH = goarch stdenv.buildPlatform;
++
++  # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
++  # to be different from CC/CXX
++  CC_FOR_TARGET =
++    if isCross then
++      "${targetCC}/bin/${targetCC.targetPrefix}cc"
++    else
++      null;
++  CXX_FOR_TARGET =
++    if isCross then
++      "${targetCC}/bin/${targetCC.targetPrefix}c++"
++    else
++      null;
++
++  GOARM = toString (lib.intersectLists [ (stdenv.hostPlatform.parsed.cpu.version or "") ] [ "5" "6" "7" ]);
++  GO386 = "softfloat"; # from Arch: don't assume sse2 on i686
++  CGO_ENABLED = 1;
++
++  GOROOT_BOOTSTRAP = if useGccGoBootstrap then goBootstrap else "${goBootstrap}/share/go";
++
++  buildPhase = ''
++    runHook preBuild
++    export GOCACHE=$TMPDIR/go-cache
++    # this is compiled into the binary
++    export GOROOT_FINAL=$out/share/go
++
++    export PATH=$(pwd)/bin:$PATH
++
++    ${lib.optionalString isCross ''
++    # Independent from host/target, CC should produce code for the building system.
++    # We only set it when cross-compiling.
++    export CC=${buildPackages.stdenv.cc}/bin/cc
++    ''}
++    ulimit -a
++
++    pushd src
++    ./make.bash
++    popd
++    runHook postBuild
++  '';
++
++  preInstall = ''
++    # Contains the wrong perl shebang when cross compiling,
++    # since it is not used for anything we can deleted as well.
++    rm src/regexp/syntax/make_perl_groups.pl
++  '' + (if (stdenv.buildPlatform.system != stdenv.hostPlatform.system) then ''
++    mv bin/*_*/* bin
++    rmdir bin/*_*
++    ${lib.optionalString (!(finalAttrs.GOHOSTARCH == finalAttrs.GOARCH && finalAttrs.GOOS == finalAttrs.GOHOSTOS)) ''
++      rm -rf pkg/${finalAttrs.GOHOSTOS}_${finalAttrs.GOHOSTARCH} pkg/tool/${finalAttrs.GOHOSTOS}_${finalAttrs.GOHOSTARCH}
++    ''}
++  '' else lib.optionalString (stdenv.hostPlatform.system != stdenv.targetPlatform.system) ''
++    rm -rf bin/*_*
++    ${lib.optionalString (!(finalAttrs.GOHOSTARCH == finalAttrs.GOARCH && finalAttrs.GOOS == finalAttrs.GOHOSTOS)) ''
++      rm -rf pkg/${finalAttrs.GOOS}_${finalAttrs.GOARCH} pkg/tool/${finalAttrs.GOOS}_${finalAttrs.GOARCH}
++    ''}
++  '');
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $GOROOT_FINAL
++    cp -a bin pkg src lib misc api doc go.env $GOROOT_FINAL
++    mkdir -p $out/bin
++    ln -s $GOROOT_FINAL/bin/* $out/bin
++    runHook postInstall
++  '';
++
++  disallowedReferences = [ goBootstrap ];
++
++  passthru = {
++    inherit goBootstrap skopeoTest;
++    tests = {
++      skopeo = testers.testVersion { package = skopeoTest; };
++      version = testers.testVersion {
++        package = finalAttrs.finalPackage;
++        command = "go version";
++        version = "go${finalAttrs.version}";
++      };
++    };
++  };
++
++  meta = with lib; {
++    changelog = "https://go.dev/doc/devel/release#go${lib.versions.majorMinor finalAttrs.version}";
++    description = "The Go Programming language";
++    homepage = "https://go.dev/";
++    license = licenses.bsd3;
++    maintainers = teams.golang.members;
++    platforms = platforms.darwin ++ platforms.linux;
++    mainProgram = "go";
++  };
++})
+diff --git a/pkgs/development/compilers/go/go_no_vendor_checks-1.22.patch b/pkgs/development/compilers/go/go_no_vendor_checks-1.22.patch
+new file mode 100644
+index 000000000000..bd545d50948f
+--- /dev/null
++++ b/pkgs/development/compilers/go/go_no_vendor_checks-1.22.patch
+@@ -0,0 +1,23 @@
++Starting from go1.14, go verifes that vendor/modules.txt matches the requirements
++and replacements listed in the main module go.mod file, and it is a hard failure if
++vendor/modules.txt is missing.
++
++Relax module consistency checks and switch back to pre go1.14 behaviour if
++vendor/modules.txt is missing regardless of go version requirement in go.mod.
++
++This has been ported from FreeBSD: https://reviews.freebsd.org/D24122
++See https://github.com/golang/go/issues/37948 for discussion.
++
++diff --git a/src/cmd/go/internal/modload/vendor.go b/src/cmd/go/internal/modload/vendor.go
++index b2cb44100e..05bf3829d5 100644
++--- a/src/cmd/go/internal/modload/vendor.go
+++++ b/src/cmd/go/internal/modload/vendor.go
++@@ -159,7 +159,7 @@ func checkVendorConsistency(indexes []*modFileIndex, modFiles []*modfile.File, m
++ 			panic(fmt.Errorf("not in workspace mode but number of indexes is %v, not 1", len(indexes)))
++ 		}
++ 		index := indexes[0]
++-		if gover.Compare(index.goVersion, "1.14") < 0 {
+++		if gover.Compare(index.goVersion, "1.14") < 0 || (os.Getenv("GO_NO_VENDOR_CHECKS") == "1" && len(vendorMeta) == 0) {
++ 			// Go versions before 1.14 did not include enough information in
++ 			// vendor/modules.txt to check for consistency.
++ 			// If we know that we're on an earlier version, relax the consistency check.
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9498eeb390a6..84b1741b2683 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25954,6 +25954,17 @@ with pkgs;
+     go = buildPackages.go_1_21;
+   };
+ 
++  # requires a newer Apple SDK
++  go_1_22 = darwin.apple_sdk_11_0.callPackage ../development/compilers/go/1.22.nix {
++    inherit (darwin.apple_sdk_11_0.frameworks) Foundation Security;
++  };
++  buildGo122Module = darwin.apple_sdk_11_0.callPackage ../build-support/go/module.nix {
++    go = buildPackages.go_1_22;
++  };
++  buildGo122Package = darwin.apple_sdk_11_0.callPackage ../build-support/go/package.nix {
++    go = buildPackages.go_1_22;
++  };
++
+   leaps = callPackage ../development/tools/leaps { };
+ 
+   ### DEVELOPMENT / JAVA MODULES

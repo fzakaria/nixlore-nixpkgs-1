@@ -1,34 +1,36 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] mutmut: fix `tests` eval
-Date: Sun, 24 Dec 2023 11:17:34 +0000
-Message-ID: <276453.patch.37a6dd16e7cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] nixosTests.allDrivers.anbox: avoid use of aliases
+Date: Sun, 24 Dec 2023 11:17:35 +0000
+Message-ID: <276453.patch.5212386a77fa@nixpkgs.nixlore.dev>
 In-Reply-To: <276453@nixpkgs.nixlore.dev>
 References: <276453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/37a6dd16e7cbf5938a8b81048e2480e05ea245c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/5212386a77fac9f9b8d0415f888b54f4194ec827
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `tests fails the eval as:
+Before the change eval of a test failed with disabled aliases as:
 
-    $ nix build --no-link -f. mutmut.tests
-    error: undefined variable 'testers'
+    $ nix build -f. nixosTests.allDrivers.anbox --arg config '{ allowAliases = false; }'
+    ...
+    error: attribute 'linuxPackages_5_15' missing
 ---
- pkgs/development/tools/mutmut/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/tests/anbox.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/mutmut/default.nix b/pkgs/development/tools/mutmut/default.nix
-index 4b40930c646d..85d981961d16 100644
---- a/pkgs/development/tools/mutmut/default.nix
-+++ b/pkgs/development/tools/mutmut/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , fetchFromGitHub
- , python3
-+, testers
- }:
+diff --git a/nixos/tests/anbox.nix b/nixos/tests/anbox.nix
+index dfd6c13d9318..a00116536db7 100644
+--- a/nixos/tests/anbox.nix
++++ b/nixos/tests/anbox.nix
+@@ -15,7 +15,7 @@
+     test-support.displayManager.auto.user = "alice";
  
- let self = with python3.pkgs; buildPythonApplication rec {
+     virtualisation.anbox.enable = true;
+-    boot.kernelPackages = pkgs.linuxPackages_5_15;
++    boot.kernelPackages = pkgs.linuxKernel.packages.linux_5_15;
+     virtualisation.memorySize = 2500;
+   };
+ 

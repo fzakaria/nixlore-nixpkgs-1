@@ -1,49 +1,108 @@
-From: "gaykitty" <gaykitty@users.noreply.github.com>
+From: "gaykitty" <126119280+gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sync_music: init at 0.5.0
-Date: Sun, 24 Dec 2023 18:04:54 +0000
-Message-ID: <276515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sync-music: init at 0.5.0
+Date: Sun, 24 Dec 2023 18:04:55 +0000
+Message-ID: <276515.patch.470a851f58b0@nixpkgs.nixlore.dev>
+In-Reply-To: <276515@nixpkgs.nixlore.dev>
+References: <276515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276515/commits/470a851f58b07f73be80283e0d42b503a6eaffaa
 X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/fetzerch/sync_music
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sy/sync-music/package.nix        | 52 +++++++++++++++++++
+ .../sy/sync-music/uppercase_mp3_tags.patch    | 23 ++++++++
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/sy/sync-music/package.nix
+ create mode 100644 pkgs/by-name/sy/sync-music/uppercase_mp3_tags.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276515
-base-commit: 941bed461ca561ec119e98ef0c7d21c55751cd43
+diff --git a/pkgs/by-name/sy/sync-music/package.nix b/pkgs/by-name/sy/sync-music/package.nix
+new file mode 100644
+index 000000000000..47a886f5c4c2
+--- /dev/null
++++ b/pkgs/by-name/sy/sync-music/package.nix
+@@ -0,0 +1,52 @@
++{ lib
++, python3Packages
++, fetchFromGitHub
++, ffmpeg
++, mutagen
++}:
++
++python3Packages.buildPythonPackage rec {
++  pname = "sync-music";
++  version = "0.5.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "fetzerch";
++    repo = "sync_music";
++    rev = "v${version}";
++    hash = "sha256-8vDSTaTQvdADTSxbfSxgCDsFbGPD5RtQGURv3LTwGXQ=";
++  };
++
++  patches = [
++    ./uppercase_mp3_tags.patch # Fixes uppercase replaygain metadat bug https://github.com/fetzerch/sync_music/pull/18
++  ];
++
++  propagatedBuildInputs = [
++    python3Packages.mutagen
++    python3Packages.pbr
++    python3Packages.setuptools
++    ffmpeg
++  ];
++
++  nativeCheckInputs = [
++    python3Packages.pytestCheckHook
++    python3Packages.tox
++    python3Packages.pytest-mock
++    ffmpeg
++  ];
++
++  # Manually set version because prb wants to get it from the git
++  # upstream repository (and we are installing from tarball instead)
++  env.PBR_VERSION = version;
++
++  setuptoolsCheckPhase = "true";
++
++  meta = with lib; {
++    description = " Sync music library to external devices";
++    homepage = "https://github.com/fetzerch/sync_music";
++    changelog = "https://github.com/fetzerch/sync_music/releases/tag/${src.rev}";
++    mainProgram = "sync_music";
++    maintainers = [ maintainers.gaykitty ];
++    license = licenses.gpl2Plus;
++  };
++}
+diff --git a/pkgs/by-name/sy/sync-music/uppercase_mp3_tags.patch b/pkgs/by-name/sy/sync-music/uppercase_mp3_tags.patch
+new file mode 100644
+index 000000000000..a837b66c4774
+--- /dev/null
++++ b/pkgs/by-name/sy/sync-music/uppercase_mp3_tags.patch
+@@ -0,0 +1,23 @@
++diff --git a/sync_music/replaygain.py b/sync_music/replaygain.py
++index 4ea2662..5dc021d 100644
++--- a/sync_music/replaygain.py
+++++ b/sync_music/replaygain.py
++@@ -62,8 +62,16 @@ class ReplayGain:
++         tag_type = "album" if album_gain else "track"
++         try:
++             if isinstance(in_file, mutagen.mp3.MP3):
++-                gain = in_file.tags[f"TXXX:replaygain_{tag_type}_gain"].text[0]
++-                peak = in_file.tags[f"TXXX:replaygain_{tag_type}_peak"].text[0]
+++                gain_tag = f"TXXX:replaygain_{tag_type}_gain"
+++                peak_tag = f"TXXX:replaygain_{tag_type}_peak"
+++                if gain_tag in in_file.tags:
+++                    gain = in_file.tags[gain_tag].text[0]
+++                else:
+++                    gain = in_file.tags[gain_tag.upper()].text[0]
+++                if peak_tag in in_file.tags:
+++                    peak = in_file.tags[peak_tag].text[0]
+++                else:
+++                    peak = in_file.tags[peak_tag.upper()].text[0]
++             elif isinstance(in_file, (mutagen.flac.FLAC, mutagen.oggvorbis.OggVorbis)):
++                 gain = in_file.tags[f"replaygain_{tag_type}_gain"][0]
++                 peak = in_file.tags[f"replaygain_{tag_type}_peak"][0]

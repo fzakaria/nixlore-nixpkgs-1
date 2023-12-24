@@ -1,15 +1,15 @@
-From: "paulsmith" <paulsmith@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pushup: init at 0.2
-Date: Sun, 24 Dec 2023 03:35:52 +0000
-Message-ID: <276158.c1868424264@nixpkgs.nixlore.dev>
-In-Reply-To: <276158@nixpkgs.nixlore.dev>
-References: <276158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidtui: 0.3.6 -> 0.3.7
+Date: Sun, 24 Dec 2023 03:53:03 +0000
+Message-ID: <276379.merged.1703389983@nixpkgs.nixlore.dev>
+In-Reply-To: <276379@nixpkgs.nixlore.dev>
+References: <276379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276158#issuecomment-1868424264
-X-GitHub-Login: paulsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276379
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rjpcasalino @Janik-Haag @AndersonTorres Thank you, appreciate you all reviewing this PR and helping me get my first Nix contribution merged!
+Merged into master as 9aee40da5da4163d895e592f713a44481b2cc9a1.

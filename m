@@ -1,49 +1,50 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <65870+suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rich-pixels: 2.1.1 -> 2.2.0
-Date: Sun, 24 Dec 2023 21:57:31 +0000
-Message-ID: <276553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rich-pixels: 2.1.1 -> 2.2.0
+Date: Sun, 24 Dec 2023 21:57:32 +0000
+Message-ID: <276553.patch.6b85a73be918@nixpkgs.nixlore.dev>
+In-Reply-To: <276553@nixpkgs.nixlore.dev>
+References: <276553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276553/commits/6b85a73be918f630e9fcacb3d063961691ef5e27
 X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Now it has a license: https://github.com/darrenburns/rich-pixels/blob/master/LICENSE
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/rich-pixels/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276553
-base-commit: fdbdb2d282c587f4eadf56d440924bc685a2e79e
+diff --git a/pkgs/development/python-modules/rich-pixels/default.nix b/pkgs/development/python-modules/rich-pixels/default.nix
+index 9e40b4b52fcf..a086065725b5 100644
+--- a/pkgs/development/python-modules/rich-pixels/default.nix
++++ b/pkgs/development/python-modules/rich-pixels/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "rich-pixels";
+-  version = "2.1.1";
++  version = "2.2.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "darrenburns";
+     repo = "rich-pixels";
+     rev = version;
+-    hash = "sha256-zI6jtEdmBAEGxyASo/6fiHdzwzoSwXN7A5x1CmYS5qc=";
++    hash = "sha256-fbpnHEfBPWLSYhgETqKbdmmzt7Lu/4oKgetjgNvv04c=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -49,9 +49,7 @@ buildPythonPackage rec {
+     description = "A Rich-compatible library for writing pixel images and ASCII art to the terminal";
+     homepage = "https://github.com/darrenburns/rich-pixels";
+     changelog = "https://github.com/darrenburns/rich-pixels/releases/tag/${src.rev}";
+-    # upstream has no license specified
+-    # https://github.com/darrenburns/rich-pixels/issues/11
+-    license = licenses.unfree;
++    license = licenses.mit;
+     maintainers = with maintainers; [ figsoda ];
+   };
+ }

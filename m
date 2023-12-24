@@ -1,59 +1,40 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] nixos/yggdrasil: replace activationScript
-Date: Sun, 24 Dec 2023 11:17:55 +0000
-Message-ID: <276453.patch.004022e6809f@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] nixos/tests/nextcloud: replace activationScript
+Date: Sun, 24 Dec 2023 11:17:56 +0000
+Message-ID: <276453.patch.e3f8b445b64e@nixpkgs.nixlore.dev>
 In-Reply-To: <276453@nixpkgs.nixlore.dev>
 References: <276453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/004022e6809f8952d5f4414320e056a919798896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276453/commits/e3f8b445b64ecfbe73a1db7d66b929bc7e152827
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace with separate service because it cannot be moved into the
-preStart of the yggdrasil service.
+Replace with a seprate systemd service
 ---
- .../modules/services/networking/yggdrasil.nix | 28 ++++++++++++-------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+ nixos/tests/nextcloud/basic.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
-index 514753687d69..9173e7eb3457 100644
---- a/nixos/modules/services/networking/yggdrasil.nix
-+++ b/nixos/modules/services/networking/yggdrasil.nix
-@@ -137,16 +137,24 @@ in
-         message = "networking.enableIPv6 must be true for yggdrasil to work";
-       }];
- 
--      system.activationScripts.yggdrasil = mkIf cfg.persistentKeys ''
--        if [ ! -e ${keysPath} ]
--        then
--          mkdir --mode=700 -p ${builtins.dirOf keysPath}
--          ${binYggdrasil} -genconf -json \
--            | ${pkgs.jq}/bin/jq \
--                'to_entries|map(select(.key|endswith("Key")))|from_entries' \
--            > ${keysPath}
--        fi
+diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
+index ab1d8353dba0..428fe0aa10db 100644
+--- a/nixos/tests/nextcloud/basic.nix
++++ b/nixos/tests/nextcloud/basic.nix
+@@ -13,10 +13,12 @@ in {
+     # The only thing the client needs to do is download a file.
+     client = { ... }: {
+       services.davfs2.enable = true;
+-      system.activationScripts.davfs2-secrets = ''
+-        echo "http://nextcloud/remote.php/dav/files/${adminuser} ${adminuser} ${adminpass}" > /tmp/davfs2-secrets
+-        chmod 600 /tmp/davfs2-secrets
 -      '';
-+      # This needs to be a separate service. The yggdrasil service fails if
-+      # this is put into its preStart.
-+      systemd.services.yggdrasil-persistent-keys = lib.mkIf cfg.persistentKeys {
-+        wantedBy = [ "multi-user.target" ];
-+        before = [ "yggdrasil.service" ];
-+        serviceConfig.Type = "oneshot";
-+        serviceConfig.RemainAfterExit = true;
-+        script = ''
-+          if [ ! -e ${keysPath} ]
-+          then
-+            mkdir --mode=700 -p ${builtins.dirOf keysPath}
-+            ${binYggdrasil} -genconf -json \
-+              | ${pkgs.jq}/bin/jq \
-+                  'to_entries|map(select(.key|endswith("Key")))|from_entries' \
-+              > ${keysPath}
-+          fi
-+        '';
++      systemd.tmpfiles.settings.nextcloud = {
++        "/tmp/davfs2-secrets"."f+" = {
++          mode = "0600";
++          argument = "http://nextcloud/remote.php/dav/files/${adminuser} ${adminuser} ${adminpass}";
++        };
 +      };
- 
-       systemd.services.yggdrasil = {
-         description = "Yggdrasil Network Service";
+       virtualisation.fileSystems = {
+         "/mnt/dav" = {
+           device = "http://nextcloud/remote.php/dav/files/${adminuser}";

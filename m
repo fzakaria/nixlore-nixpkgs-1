@@ -1,37 +1,48 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecl: 21.2.1 -> 23.9.9
-Date: Sun, 24 Dec 2023 17:14:23 +0000
-Message-ID: <276506.patch.b1f79f5d6769@nixpkgs.nixlore.dev>
-In-Reply-To: <276506@nixpkgs.nixlore.dev>
-References: <276506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu-guest: Remove hwclock workaround as it breaks xtime on VMs.
+Date: Sun, 24 Dec 2023 17:15:35 +0000
+Message-ID: <276507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276506/commits/b1f79f5d67691545ada091948604b9a478a88ab2
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276507
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ecl.common-lisp.dev/posts/ECL-2399-release.html
----
- pkgs/development/compilers/ecl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/ecl/default.nix b/pkgs/development/compilers/ecl/default.nix
-index bba1b3026362..a9a7471275e5 100644
---- a/pkgs/development/compilers/ecl/default.nix
-+++ b/pkgs/development/compilers/ecl/default.nix
-@@ -19,11 +19,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ecl";
--  version = "21.2.1";
-+  version = "23.9.9";
- 
-   src = fetchurl {
-     url = "https://common-lisp.net/project/ecl/static/files/release/ecl-${version}.tgz";
--    sha256 = "sha256-sVp13PhLj2LmhyDMqxOT+WEcB4/NOv3WOaEIbK0BCQA=";
-+    sha256 = "107q6gmxlsya4yv38r1x1axrgyyfgdrfkkz97zfp64bcrasdl6y5";
-   };
- 
-   nativeBuildInputs = [
+Remove workaround from 2014 for a hwclock bug in qemu-kvm. The workaround is interfering with the guest kernels xtime in that `timedatectl` will always return "System clock synchronized: no" with this hack. This upsets the Prometheus node exporter.
+
+I can't determine 100% whether the bug still exist. I have found no public reference for it. The [commit](https://github.com/NixOS/nixpkgs/commit/c704f6bb4e884c5c5670f08dd3f5daedd18d5772) adding the workaround sadly also has no link or other reference. However, there is a Hydra link leading to a failing installer test. This test passes with the workaround removed. So I assume that the qemu-kvm clock bug was fixed.
+
+## Things done
+
+Run a VM with this change and notice that timedatectl is now happy.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested:
+  - Run `nix-build -A nixosTests.installer.simple` as the commit from 2014 links to a failing Hydra build from the installer.
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276507
+base-commit: eb95ddc47bc00d39d69936ba20708d77aeeeb7c0

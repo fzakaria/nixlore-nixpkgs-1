@@ -1,25 +1,23 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectx: 0.9.4 -> 0.9.5
-Date: Sun, 24 Dec 2023 18:45:26 +0000
-Message-ID: <276270.r1795614656@nixpkgs.nixlore.dev>
-In-Reply-To: <276270@nixpkgs.nixlore.dev>
-References: <276270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waydroid: 1.4.1 -> 1.4.2
+Date: Sun, 24 Dec 2023 18:45:56 +0000
+Message-ID: <276409.rc1435867209@nixpkgs.nixlore.dev>
+In-Reply-To: <276409.rc1435847113@nixpkgs.nixlore.dev>
+References: <276409@nixpkgs.nixlore.dev> <276409.rc1435847113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276270#pullrequestreview-1795614656
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276409#discussion_r1435867209
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/waydroid/default.nix b/pkgs/os-specific/linux/waydroid/default.nix
+> @@ -51,7 +51,7 @@ python3Packages.buildPythonApplication rec {
+>    dontWrapGApps = true;
+>  
+>    installPhase = ''
+> -    make install PREFIX=$out USE_SYSTEMD=0
+> +    make install DESTDIR=$out PREFIX= USE_SYSTEMD=0
 
-Result of `nixpkgs-review pr 276270` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- kubectx
-
-Binary works fine.
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+Yes, PREFIX defaults to /usr which we don't want.

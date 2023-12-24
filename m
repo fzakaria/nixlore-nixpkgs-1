@@ -1,48 +1,56 @@
-From: "Sander" <hey@sandydoo.me>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] wrangler: fix darwin build
-Date: Sun, 24 Dec 2023 17:56:13 +0000
-Message-ID: <276513.patch.76df4e2c0c1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] grub: apply fixes for CVE-2023-4692 and CVE-2023-4693
+Date: Sun, 24 Dec 2023 17:56:14 +0000
+Message-ID: <276513.patch.bb5341ce49c3@nixpkgs.nixlore.dev>
 In-Reply-To: <276513@nixpkgs.nixlore.dev>
 References: <276513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/76df4e2c0c1b443646d252890f052d907fc50e65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276513/commits/bb5341ce49c31ceb85253a4cc0e02501c05c8996
 X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit d28eb7c5fb481e3c44432cc5be5728ee193d6945)
 ---
- pkgs/development/node-packages/overrides.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/grub/default.nix | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
-index ec978b6c301e..4f874b6ffcec 100644
---- a/pkgs/development/node-packages/overrides.nix
-+++ b/pkgs/development/node-packages/overrides.nix
-@@ -420,6 +420,15 @@ final: prev: {
+diff --git a/pkgs/tools/misc/grub/default.nix b/pkgs/tools/misc/grub/default.nix
+index 52ccfa8ccaaa..727c6ae073e6 100644
+--- a/pkgs/tools/misc/grub/default.nix
++++ b/pkgs/tools/misc/grub/default.nix
+@@ -91,6 +91,32 @@ stdenv.mkDerivation rec {
+       revert = true;
+       hash = "sha256-p8Kcv9d7ri4eJU6Fgqyzdj0hV5MHSe50AF02FPDJx2Y=";
+     })
++
++    # Fixes for NTFS bugs (CVE-2023-4692 and CVE-2023-4693)
++    (fetchpatch {
++      url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=43651027d24e62a7a463254165e1e46e42aecdea";
++      hash = "sha256-/oudbfL8Ph7ZsgsFUI0YIddji+7okFRG12E/rDsgvNM=";
++    })
++    (fetchpatch {
++      url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=0ed2458cc4eff6d9a9199527e2a0b6d445802f94";
++      hash = "sha256-6EhLzVapN2n62Lgo+PnB4SRvDkYWFkrKNinCvArRUXk=";
++    })
++    (fetchpatch {
++      url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=7e5f031a6a6a3decc2360a7b0c71abbe598e7354";
++      hash = "sha256-R2vmVGidm1ZFxopt/71y2816z2i/vvPrthZE52oc4CI=";
++    })
++    (fetchpatch {
++      url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=7a5a116739fa6d8a625da7d6b9272c9a2462f967";
++      hash = "sha256-T1LglEcUl9GXQjJ6Y4fKuFyFAujNRbcAb9KoNkl6jXs=";
++    })
++    (fetchpatch {
++      url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=1fe82c41e070385e273d7bb1cfb482627a3c28e8";
++      hash = "sha256-x/V7bmRaNxo8NNOUwVti59n9ST/2yTJ/blWjk3omdqE=";
++    })
++    (fetchpatch {
++      url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=e58b870ff926415e23fc386af41ff81b2f588763";
++      hash = "sha256-a0faNQafL+uRIglnILkLj64ROWxqmczQTQSu3VdklSk=";
++    })
+   ];
  
-   wrangler = prev.wrangler.override (oldAttrs:
-     let
-+      workerd = {
-+        name = "workerd";
-+        packageName = "workerd";
-+        version = "1.20231030.0";
-+        src = fetchurl {
-+          url = "https://registry.npmjs.org/workerd/-/workerd-1.20231030.0.tgz";
-+          sha512 = "36r129nzz4caz8i44blbbd2isfgypn6jdbprggif8vzy1pbj7zndrn2mq19hkrppxnfpp0zrg8rj3zls7zib9vniimw8zzmvpwrcm7q";
-+        };
-+      };
-       linuxWorkerd = {
-         name = "_at_cloudflare_slash_workerd-linux-64";
-         packageName = "@cloudflare/workerd-linux-64";
-@@ -469,7 +478,8 @@ final: prev: {
-         # patch elf is trying to patch binary for sunos
-         rm -r $out/lib/node_modules/wrangler/node_modules/@esbuild/sunos-x64
-       '';
--      dependencies = oldAttrs.dependencies
-+      dependencies = builtins.filter (d: d.packageName != "workerd") oldAttrs.dependencies
-+        ++ [ workerd ]
-         ++ lib.optional (stdenv.isLinux && stdenv.isx86_64) linuxWorkerd
-         ++ lib.optional (stdenv.isLinux && stdenv.isAarch64) linuxWorkerdArm
-         ++ lib.optional (stdenv.isDarwin && stdenv.isx86_64) darwinWorkerd
+   postPatch = if kbdcompSupport then ''

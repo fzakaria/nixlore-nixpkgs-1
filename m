@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/fetchpijul: Add cacert dependency, set impureEnvVars, and enable strictDeps
-Date: Sun, 24 Dec 2023 20:37:28 +0000
-Message-ID: <272520.c1868589807@nixpkgs.nixlore.dev>
-In-Reply-To: <272520@nixpkgs.nixlore.dev>
-References: <272520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npmHooks.npmInstallHook: ignore rather than error for missing bin/man keys in package.json
+Date: Sun, 24 Dec 2023 21:58:33 +0000
+Message-ID: <272495.merged.1703455113@nixpkgs.nixlore.dev>
+In-Reply-To: <272495@nixpkgs.nixlore.dev>
+References: <272495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272520#issuecomment-1868589807
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272495
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3145
+Merged into master as 8999c9d930c526d9f8e8761847e5ee939744590d.

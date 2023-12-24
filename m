@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typos: 1.16.24 -> 1.16.25
-Date: Sun, 24 Dec 2023 18:14:42 +0000
-Message-ID: <276518.patch.5ed9382769b4@nixpkgs.nixlore.dev>
-In-Reply-To: <276518@nixpkgs.nixlore.dev>
-References: <276518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atop: remove leftover `*.new` files before starting conversion
+Date: Sun, 24 Dec 2023 18:18:57 +0000
+Message-ID: <276318.merged.1703441937@nixpkgs.nixlore.dev>
+In-Reply-To: <276318@nixpkgs.nixlore.dev>
+References: <276318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276518/commits/5ed9382769b4d1713c5f0a673ac722b4625c3b98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276318
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/typos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/typos/default.nix b/pkgs/development/tools/typos/default.nix
-index 23fced834b9f..c1f31c07c6cc 100644
---- a/pkgs/development/tools/typos/default.nix
-+++ b/pkgs/development/tools/typos/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "typos";
--  version = "1.16.24";
-+  version = "1.16.25";
- 
-   src = fetchFromGitHub {
-     owner = "crate-ci";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-3MClDt1ttTfhD3OLXIt1OUE6JOyKcozEMn9by1WPsPw=";
-+    hash = "sha256-prmMj8tVOm9P5EKkenero4YM9ccVU3JskTiHjup0oeQ=";
-   };
- 
--  cargoHash = "sha256-P4NDgWA0+jclu0S/gQ+/pkaPE7hjBNMzG3ZQZo1ZwZ8=";
-+  cargoHash = "sha256-OBbLWsG22Rs4veQRDUgoFKcMnOKNOxK6rqBah8y3CnY=";
- 
-   meta = with lib; {
-     description = "Source code spell checker";
+Merged into master as 79fee6027b432958825b0bb83a1538314327a8a6.

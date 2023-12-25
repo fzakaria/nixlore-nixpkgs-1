@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python311Packages.openwebifpy: 3.2.7 -> 4.0.2
-Date: Mon, 25 Dec 2023 21:51:09 +0000
-Message-ID: <276786.c1869128073@nixpkgs.nixlore.dev>
-In-Reply-To: <276786@nixpkgs.nixlore.dev>
-References: <276786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] swhkd: init at unstable-2023-10-16
+Date: Mon, 25 Dec 2023 21:59:06 +0000
+Message-ID: <276788.rc1436158096@nixpkgs.nixlore.dev>
+In-Reply-To: <276788.patch.5ea522dc0c2d@nixpkgs.nixlore.dev>
+References: <276788@nixpkgs.nixlore.dev> <276788.patch.5ea522dc0c2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276786#issuecomment-1869128073
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276788#discussion_r1436158096
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 276786` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/sw/swhkd/package.nix b/pkgs/by-name/sw/swhkd/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +}:
+> +let
+> +  name = "swhkd";
+> +  version = "30f25b5bf99df5f16d91b51a7bd397c1de075085";
+> +  buildInputs = with pkgs; [ systemd ];
+> +  nativeBuildInputs = with pkgs; [ pkg-config ];
+> +in
+> +rustPlatform.buildRustPackage rec {
 
-  4 packages built:
-
-- python310Packages.openwebifpy
-- python310Packages.openwebifpy.dist
-- python311Packages.openwebifpy
-- python311Packages.openwebifpy.dist
+You can use arguments to `mkDerivation` inside argument to `fetchFromGitHub`. Using `let-in` is valid, but not how it is usually done in this case.

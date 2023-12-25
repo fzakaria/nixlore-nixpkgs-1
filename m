@@ -1,43 +1,73 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libde265: 1.0.14 -> 1.0.15
-Date: Mon, 25 Dec 2023 22:49:42 +0000
-Message-ID: <276799.patch.12bb0867e5b5@nixpkgs.nixlore.dev>
-In-Reply-To: <276799@nixpkgs.nixlore.dev>
-References: <276799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cudaPackages: eliminate exceptions
+Date: Mon, 25 Dec 2023 22:49:45 +0000
+Message-ID: <276800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276799/commits/12bb0867e5b5ac0ad1b5357ea363e0713ede187e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276800
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-49465, CVE-2023-49467 and CVE-2023-49468
+as they break common nixpkgs tools like lib.meta,
+cf. https://github.com/NixOS/nixpkgs/issues/276795
 
-https://github.com/strukturag/libde265/releases/tag/v1.0.15
-(cherry picked from commit c32a8776b07d15e491f3ba5a8ebefca718e0662d)
+@NixOS/cuda-maintainers
+
+## Description of changes
+
+Before:
+```
+Before:
+❯ nix repl --show-trace
+Welcome to Nix 2.19.2. Type :? for help.
+nix-repl> :lf nixpkgs
+nix-repl> with legacyPackages.aarch64-darwin; lib.meta.availableOn "aarch64-darwin" cudaPackages.cuda_nvcc
+...
+       … while calling 'getRedistArch'
+...
+       error: Unsupported Nix system: aarch64-darwin
+```
+After:
+```
+nix-repl> with legacyPackages.aarch64-darwin; lib.meta.availableOn "aarch64-darwin" cudaPackages.cuda_nvcc
+false
+nix-repl> with legacyPackages.x86_64-darwin; cudaPackages.cuda_nvcc.meta.unsupported  
+true
+nix-repl> with legacyPackages.x86_64-linux; cudaPackages.cuda_nvcc.meta.unsupported  
+false
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/libde265/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libde265/default.nix b/pkgs/development/libraries/libde265/default.nix
-index de366da98b96..d0e3e79b4afc 100644
---- a/pkgs/development/libraries/libde265/default.nix
-+++ b/pkgs/development/libraries/libde265/default.nix
-@@ -14,14 +14,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: rec {
--  version = "1.0.14";
-+  version = "1.0.15";
-   pname = "libde265";
- 
-   src = fetchFromGitHub {
-     owner = "strukturag";
-     repo = "libde265";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-aZRtF4wYWxi/6ORNu7yVxFFdkvJTvBwPinL5lC0Mlqg=";
-+    hash = "sha256-guiLM4RNe5O0qpeCoQUbs1Z7j0wp8iK9za2+6NIB8yY=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276800
+base-commit: 75dd68c36f458c6593c5bbb48abfd3e59bfed380

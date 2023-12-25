@@ -1,63 +1,59 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_mullvad_2023.5_=E2=86=92_2023.6?=
-Date: Mon, 25 Dec 2023 12:05:27 +0000
-Message-ID: <276694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] azure-cli: immutable command index & add extensions
+Date: Mon, 25 Dec 2023 12:07:40 +0000
+Message-ID: <276695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276694
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276695
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: mullvad
-- Latest released version: 2023.6
+## Description of changes
 
-- Current version on the unstable channel: 2023.5
-- Current version on the stable/release channel: 2023.5
+Closes https://github.com/NixOS/nixpkgs/issues/272485
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+First, this PR moves the `commandIndex.json` and `versionCheck.json` from the config dir into the derivation to make them immutable. Manipulating these json files alters the behavior of the CLI which isn't wanted for a nix pkg. It also has weird effects when installing the azure-cli on a non-NixOS system that also has the azure-cli installed from the host package manager and those files already laying around, as both tools will read and these files and might clash, especially when one uses extensions.
 
-I tried doing the update myself but ran into a build issue with the `libwg` dependency that I'm not familiar enough with Go and Nixpkgs tooling for it to resolve:
-```
-➜ nix log /nix/store/an96p3k9gkn5ik7ys309d3zn32rzmd9q-libwg-2023.6-go-modules.drv
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-Running phase: unpackPhase
-unpacking source archive /nix/store/rbb13yf2i90j9j0nar9rjl384x0p45mp-source
-source root is source/wireguard/libwg
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Running phase: buildPhase
-go: downloading golang.zx2c4.com/wireguard v0.0.0-20220703234212-c31a7b1ab478
-go: downloading golang.org/x/sys v0.0.0-20220808155132-1c4a2a72c664
-go: downloading golang.org/x/crypto v0.0.0-20220722155217-630584e8d5aa
-go: downloading golang.org/x/net v0.0.0-20220809184613-07c6da5e1ced
-go: github.com/mullvad/mullvadvpn-app/wireguard/libwg imports
-        golang.zx2c4.com/wireguard/tun imports
-        golang.zx2c4.com/wintun: missing go.sum entry for module providing package golang.zx2c4.com/wintun (imported by golang.zx2c4.com/wireguard/tun); to add:
-        go get golang.zx2c4.com/wireguard/tun@v0.0.0-20220703234212-c31a7b1ab478
-```
-I've pushed my changes from the attempt in case it's helpful: https://msfjarvis.dev/g/nixpkgs/5c5b8e3d588e
+Second, this PR enables installing the azure-cli with extensions. Azure extensions are python wheels downloaded from various endpoints. There is a constant endpoint to request the index of all extensions (in all versions). I wrote a script to query and parse this index to find the latest extension version that is compatible with the azure-cli version. The tool can also output nix. A set of extension is added in this PR, too. These are all extensions that do not have any additional dependencies/requirements. The other extensions need to be packaged manually.
+I still need to find a convenient way to automatically update the extensions, likely by recreating the extension file.
 
-**Notify maintainers**
+### Things left to do:
 
-@cole-h
+- [x] Recurse into extension attrset on evaluation (I'd love to only expose the extensions via passthru, but it doesn't seem to be possible, as `recurseIntoAttrs` will stop when encountering a derivation. I've added `azure-cli-extensions` for now.)
+- [ ] ~~Automatic extension updates~~
 
------
+## Things done
 
-Note for maintainers: Please tag this issue in your PR.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/276694
+GitHub: https://github.com/NixOS/nixpkgs/pull/276695
+base-commit: 2c76f72f143984dae8d29a73dbb88cf728dd767e

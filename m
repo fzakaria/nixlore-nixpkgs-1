@@ -1,19 +1,21 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixosTests.sourcehut: implement proper integration testing
-Date: Mon, 25 Dec 2023 15:00:49 +0000
-Message-ID: <271324.c1869018207@nixpkgs.nixlore.dev>
-In-Reply-To: <271324@nixpkgs.nixlore.dev>
-References: <271324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/switch-to-configuration: add sysinit-reactivation.target
+Date: Mon, 25 Dec 2023 23:11:04 +0000
+Message-ID: <271067.c1869147054@nixpkgs.nixlore.dev>
+In-Reply-To: <271067@nixpkgs.nixlore.dev>
+References: <271067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271324#issuecomment-1869018207
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271067#issuecomment-1869147054
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Undrafting this now.
+> It's probably not a huge issue in the end, but maybe we should at least mention this in the release notes?
 
-The core integrated functionality of a Git code forge has been tested, and going any deeper than this starts to uncover some non-fatal issues that must be addressed separately (e.g. API errors when querying the GraphQL endpoint directly). Additional tests for the rest of the services will be added once their correct base integration has been verified.
+@r-vdp I added a release note. Hope that describes the issue clearly enough.
 
-Additionally, the outcome of these tests seem to indicate that #138511 is no longer an issue.
+> Does this PR support the case when systemd-tmpfiles creates files in a filesystem location, which must be mounted first?
+
+@AleXoundOS If I understand this correctly, this is indeed a limitation of the previous system because the upstream systemd-tmpfiles unit is configured to run after local-fs.target but this is not respected right now. With the changes I propose, you can indeed order this correctly but you'd need to add the dependency to local-fs.target as described in the docs. I'd be happy to review a PR if you're interested in doing this.

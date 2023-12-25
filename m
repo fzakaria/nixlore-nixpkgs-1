@@ -1,68 +1,22 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ignite-cli: init at 28.1.0
-Date: Mon, 25 Dec 2023 08:43:23 +0000
-Message-ID: <276666.patch.2f3dee349280@nixpkgs.nixlore.dev>
-In-Reply-To: <276666@nixpkgs.nixlore.dev>
-References: <276666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-generativeai: 0.2.2 -> 0.3.2
+Date: Mon, 25 Dec 2023 08:44:01 +0000
+Message-ID: <276656.c1868860959@nixpkgs.nixlore.dev>
+In-Reply-To: <276656@nixpkgs.nixlore.dev>
+References: <276656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276666/commits/2f3dee3492801fffd9f56c6abf5cb20c31091808
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276656#issuecomment-1868860959
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ig/ignite-cli/package.nix | 43 ++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/ig/ignite-cli/package.nix
+Result of `nixpkgs-review pr 276656` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ig/ignite-cli/package.nix b/pkgs/by-name/ig/ignite-cli/package.nix
-new file mode 100644
-index 000000000000..839680bf83af
---- /dev/null
-+++ b/pkgs/by-name/ig/ignite-cli/package.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, fetchFromGitHub
-+, buildGoModule
-+, makeWrapper
-+, go
-+, buf
-+}:
-+
-+buildGoModule rec {
-+  pname = "ignite-cli";
-+  version = "28.1.0";
-+
-+  src = fetchFromGitHub {
-+    repo = "cli";
-+    owner = "ignite";
-+    rev = "v${version}";
-+    hash = "sha256-/MsBVJ3aqlNfGtktjqDKGdibbZea/bdLuQbXnP3Ag0k=";
-+  };
-+
-+  vendorHash = "sha256-VAXzwZ79TGvAoSRzjupL9XkXBn05tvaPCtRuxhls6XE=";
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  # Many tests require access to either executables, state or networking
-+  doCheck = false;
-+
-+  # Required for wrapProgram
-+  allowGoReference = true;
-+
-+  # Required for commands like `ignite version`, `ignite network` and others
-+  postFixup = ''
-+    wrapProgram $out/bin/ignite --prefix PATH : ${lib.makeBinPath [ go buf ]}
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://ignite.com/";
-+    changelog = "https://github.com/ignite/cli/releases/tag/v${version}";
-+    description = "All-in-one platform to build, launch, and maintain any crypto application on a sovereign and secured blockchain";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ kashw2 ];
-+    mainProgram = "ignite";
-+  };
-+}
+  4 packages built:
+
+- python310Packages.google-generativeai
+- python310Packages.google-generativeai.dist
+- python311Packages.google-generativeai
+- python311Packages.google-generativeai.dist

@@ -1,25 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsidplayfp: pull fix for `autoconf-2.72` pending upstream inclusion
-Date: Mon, 25 Dec 2023 11:25:28 +0000
-Message-ID: <276687.c1868938559@nixpkgs.nixlore.dev>
-In-Reply-To: <276687@nixpkgs.nixlore.dev>
-References: <276687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliases: fix typo
+Date: Mon, 25 Dec 2023 11:27:57 +0000
+Message-ID: <276561.merged.1703503677@nixpkgs.nixlore.dev>
+In-Reply-To: <276561@nixpkgs.nixlore.dev>
+References: <276561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276687#issuecomment-1868938559
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276561
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 276687` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- audacious
-- audacious-plugins
-- gjay
-- libsidplayfp
-- libsidplayfp.doc
-- qmplay2
-- sidplayfp
+Merged into master as 7ea14cb4c33be896a6bd8ca17cfbd1636aa4e2b5.

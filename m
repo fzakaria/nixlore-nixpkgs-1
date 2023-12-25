@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] swhkd: init at unstable-2023-10-16
-Date: Mon, 25 Dec 2023 22:10:29 +0000
-Message-ID: <276788.rc1436159141@nixpkgs.nixlore.dev>
-In-Reply-To: <276788.patch.5ea522dc0c2d@nixpkgs.nixlore.dev>
-References: <276788@nixpkgs.nixlore.dev> <276788.patch.5ea522dc0c2d@nixpkgs.nixlore.dev>
+Subject: Re: `sudo systemctl edit` uses GNU `nano`
+Date: Mon, 25 Dec 2023 22:10:50 +0000
+Message-ID: <276778.c1869133123@nixpkgs.nixlore.dev>
+In-Reply-To: <276778@nixpkgs.nixlore.dev>
+References: <276778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276788#discussion_r1436159141
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276778#issuecomment-1869133123
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/swhkd/package.nix b/pkgs/by-name/sw/swhkd/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  buildInputs = with pkgs; [ systemd ];
-> +  nativeBuildInputs = with pkgs; [ pkg-config ];
-> +in
-> +rustPlatform.buildRustPackage rec {
-> +  inherit name buildInputs nativeBuildInputs;
-> +  src = fetchFromGitHub {
-> +    owner = "waycrate";
-> +    repo = name;
-
-```suggestion
-    repo = "swhkd";
-```
+That's how sudo works, it doesn't preserve envvars unless told to.

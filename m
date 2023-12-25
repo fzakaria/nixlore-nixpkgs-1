@@ -1,33 +1,27 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] passage: add ma27 as maintainer
-Date: Mon, 25 Dec 2023 12:57:22 +0000
-Message-ID: <276704.patch.e663cbe65d01@nixpkgs.nixlore.dev>
-In-Reply-To: <276704@nixpkgs.nixlore.dev>
-References: <276704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmake2cmake: 1.0.5 -> 1.0.6
+Date: Mon, 25 Dec 2023 12:58:05 +0000
+Message-ID: <276679.rc1436084848@nixpkgs.nixlore.dev>
+In-Reply-To: <276679.patch.73287cb01290@nixpkgs.nixlore.dev>
+References: <276679@nixpkgs.nixlore.dev> <276679.patch.73287cb01290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276704/commits/e663cbe65d0161e7c74919831c77313cb81b5911
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276679#discussion_r1436084848
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been a long-time `pass(1)` user, but I'm trying to get rid of GPG
-personally, so this seems to be the way to go.
----
- pkgs/tools/security/passage/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/qmake2cmake/default.nix b/pkgs/tools/misc/qmake2cmake/default.nix
+> @@ -9,14 +9,15 @@
+> [...]
+> +  version = "1.0.6";
+>  
+>    src = fetchgit {
+>      url = "https://codereview.qt-project.org/qt/qmake2cmake";
+> -    rev = "v${version}";
+> -    hash = "sha256-6a1CIzHj9kmNgWN6QPNNUbiugkyfSrrIb7Fbz0ocr6o=";
+> +    # untagged release
+> +    rev = "bc52a664a5ac794000ce2bd61714cc69f7f54720";
 
-diff --git a/pkgs/tools/security/passage/default.nix b/pkgs/tools/security/passage/default.nix
-index 3fc1c3f918e7..1d6bdfa225aa 100644
---- a/pkgs/tools/security/passage/default.nix
-+++ b/pkgs/tools/security/passage/default.nix
-@@ -63,7 +63,7 @@ stdenv.mkDerivation {
-     description = "Stores, retrieves, generates, and synchronizes passwords securely";
-     homepage    = "https://github.com/FiloSottile/passage";
-     license     = licenses.gpl2Plus;
--    maintainers = with maintainers; [ kaction ];
-+    maintainers = with maintainers; [ kaction ma27 ];
-     platforms   = platforms.unix;
-     mainProgram = "passage";
- 
+Let's ping upstream to make a tag.

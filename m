@@ -1,52 +1,129 @@
-From: "running-grass" <running-grass@users.noreply.github.com>
+From: "running-grass" <hi@grass.show>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anytype: 0.36.0 -> 0.37.0
-Date: Mon, 25 Dec 2023 03:23:16 +0000
-Message-ID: <276606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anytype: 0.36.0 -> 0.37.0
+Date: Mon, 25 Dec 2023 03:23:17 +0000
+Message-ID: <276606.patch.3561a1b8934a@nixpkgs.nixlore.dev>
+In-Reply-To: <276606@nixpkgs.nixlore.dev>
+References: <276606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276606/commits/3561a1b8934aff83531761f8dacaaa67e78ba6ce
 X-GitHub-Login: running-grass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-1. update anytype's version to 0.37.0 and update build script
-2. move anytype from `all-packages.nix` to `by-name ` structure
-
-diff: https://github.com/anyproto/anytype-ts/compare/v0.36.0...v0.37.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/anytype/default.nix | 40 ---------------------
+ pkgs/by-name/an/anytype/package.nix        | 42 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 --
+ 3 files changed, 42 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/applications/misc/anytype/default.nix
+ create mode 100644 pkgs/by-name/an/anytype/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276606
-base-commit: 3103346b645995d65a30a0ef05730ddc52a2d08e
+diff --git a/pkgs/applications/misc/anytype/default.nix b/pkgs/applications/misc/anytype/default.nix
+deleted file mode 100644
+index 9e4e63ed31d7..000000000000
+--- a/pkgs/applications/misc/anytype/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{ lib, fetchurl, appimageTools, makeWrapper }:
+-
+-let
+-  pname = "anytype";
+-  version = "0.36.0";
+-  name = "Anytype-${version}";
+-  nameExecutable = pname;
+-  src = fetchurl {
+-    url = "https://github.com/anyproto/anytype-ts/releases/download/v${version}/${name}.AppImage";
+-    name = "Anytype-${version}.AppImage";
+-    sha256 = "sha256-Efoqy/izULDgd2Dc3ktVZNj9/U0vCtENm0NLr5VKQpQ=";
+-  };
+-  appimageContents = appimageTools.extractType2 { inherit name src; };
+-in
+-appimageTools.wrapType2 {
+-  inherit name src;
+-
+-  extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs)
+-    ++ [ pkgs.libsecret ];
+-
+-  extraInstallCommands = ''
+-    mv $out/bin/${name} $out/bin/${pname}
+-    source "${makeWrapper}/nix-support/setup-hook"
+-    wrapProgram $out/bin/${pname} \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+-    install -m 444 -D ${appimageContents}/anytype.desktop -t $out/share/applications
+-    substituteInPlace $out/share/applications/anytype.desktop \
+-      --replace 'Exec=AppRun' 'Exec=${pname}'
+-    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/0x0/apps/anytype.png \
+-      $out/share/icons/hicolor/512x512/apps/anytype.png
+-  '';
+-
+-  meta = with lib; {
+-    description = "P2P note-taking tool";
+-    homepage = "https://anytype.io/";
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ running-grass ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
+diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+new file mode 100644
+index 000000000000..c7c480d0ac23
+--- /dev/null
++++ b/pkgs/by-name/an/anytype/package.nix
+@@ -0,0 +1,42 @@
++{ lib, fetchurl, appimageTools, makeWrapper }:
++
++let
++  pname = "anytype";
++  version = "0.37.0";
++  name = "Anytype-${version}";
++  nameExecutable = pname;
++  src = fetchurl {
++    url = "https://github.com/anyproto/anytype-ts/releases/download/v${version}/${name}.AppImage";
++    name = "Anytype-${version}.AppImage";
++    sha256 = "sha256-Z46GTcJoaqvjVuxUP+OuxD32KM0NQISWMlv3uco5r6g=";
++  };
++  appimageContents = appimageTools.extractType2 { inherit name src; };
++in
++appimageTools.wrapType2 {
++  inherit name src;
++
++  extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs)
++    ++ [ pkgs.libsecret ];
++
++  extraInstallCommands = ''
++    mv $out/bin/${name} $out/bin/${pname}
++    source "${makeWrapper}/nix-support/setup-hook"
++    wrapProgram $out/bin/${pname} \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
++    install -m 444 -D ${appimageContents}/anytype.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/anytype.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
++    for size in 16 32 64 128 256 512 1024; do
++      install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/''${size}x''${size}/apps/anytype.png \
++        $out/share/icons/hicolor/''${size}x''${size}/apps/anytype.png
++    done
++  '';
++
++  meta = with lib; {
++    description = "P2P note-taking tool";
++    homepage = "https://anytype.io/";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ running-grass ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4a5a6f9df840..69b6f8b4f373 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30458,8 +30458,6 @@ with pkgs;
+ 
+   anytone-emu = callPackage ../applications/radio/anytone-emu { };
+ 
+-  anytype = callPackage ../applications/misc/anytype { };
+-
+   ao = libfive;
+ 
+   apache-directory-studio = callPackage ../applications/networking/apache-directory-studio { };

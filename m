@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowflake: 2.8.0 -> 2.8.1
-Date: Mon, 25 Dec 2023 13:08:58 +0000
-Message-ID: <276426.merged.1703509738@nixpkgs.nixlore.dev>
-In-Reply-To: <276426@nixpkgs.nixlore.dev>
-References: <276426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certificate-ripper: init at 2.2.0
+Date: Mon, 25 Dec 2023 13:11:11 +0000
+Message-ID: <276299.c1868979606@nixpkgs.nixlore.dev>
+In-Reply-To: <276299@nixpkgs.nixlore.dev>
+References: <276299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276426
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276299#issuecomment-1868979606
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd97449b79e94ae9286eeebbe08f0ba8718dc7c8.
+I found that it puts the files into a directory inside the home directory, so maybe I can just create a new fake $HOME directory (I have done this before in other packages). I'll try that once I get home later today.

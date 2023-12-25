@@ -1,28 +1,22 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livebook: configurable package and extraPackages
-Date: Mon, 25 Dec 2023 20:54:14 +0000
-Message-ID: <276525.c1869114895@nixpkgs.nixlore.dev>
-In-Reply-To: <276525@nixpkgs.nixlore.dev>
-References: <276525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-good: dlopen libsoup_3 with an absolute path
+Date: Mon, 25 Dec 2023 20:54:55 +0000
+Message-ID: <276408.rc1436152487@nixpkgs.nixlore.dev>
+In-Reply-To: <276408.rc1435858981@nixpkgs.nixlore.dev>
+References: <276408@nixpkgs.nixlore.dev> <276408.rc1435858981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276525#issuecomment-1869114895
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276408#discussion_r1436152487
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, I'm actually having trouble running the service at all (even without this patch). I put the example from the docs in my configuration.nix, but when I try to log in, it says that the password is invalid. Here's the configuration I'm using:
+> diff --git a/pkgs/development/libraries/gstreamer/good/extra-modules.sh b/pkgs/development/libraries/gstreamer/good/extra-modules.sh
+> @@ -0,0 +1,8 @@
+> +addGIOModulesLibPath () {
+> +    if [[ -d "$1/lib/gio/modules" && "$1" == *glib-networking* ]]
+> +    then
+> +        export GIO_EXTRA_MODULES="${GIO_EXTRA_MODULES-}${GIO_EXTRA_MODULES:+:}$1/lib/gio/modules"
 
-```nix
-  services.livebook = {
-    enableUserService = true;
-    port = 20123;
-    # See note below about security
-    environmentFile = pkgs.writeText "livebook.env" ''
-      LIVEBOOK_PASSWORD = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
-    '';
-  };
-```
-
-Any idea what could be going wrong?
+`glib-networking` is just one package providing a gio module so it does not feel right. `glib` is a better fit. But we could make a separate setup hook if we want to make it opt-in for module providers,  and propagate it from `glib-networking`.

@@ -1,36 +1,60 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.2 -> 1.34.7
-Date: Mon, 25 Dec 2023 07:49:48 +0000
-Message-ID: <276370.c1868829890@nixpkgs.nixlore.dev>
-In-Reply-To: <276370@nixpkgs.nixlore.dev>
-References: <276370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioshelly: 6.1.0 -> 7.0.0
+Date: Mon, 25 Dec 2023 07:51:16 +0000
+Message-ID: <276367.c1868830598@nixpkgs.nixlore.dev>
+In-Reply-To: <276367@nixpkgs.nixlore.dev>
+References: <276367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276370#issuecomment-1868829890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276367#issuecomment-1868830598
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 276370` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 276367` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  18 packages built:
+  35 packages marked as broken and skipped:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python310Packages.boto3-stubs
-- python310Packages.boto3-stubs.dist
-- python310Packages.botocore-stubs
-- python310Packages.botocore-stubs.dist
-- python310Packages.dsnap
-- python310Packages.dsnap.dist
-- python310Packages.types-aiobotocore
-- python310Packages.types-aiobotocore.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.dsnap
-- python311Packages.dsnap.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.ld2410_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.private_ble_device
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensirion_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.shelly
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+
+  4 packages built:
+
+- python310Packages.aioshelly
+- python310Packages.aioshelly.dist
+- python311Packages.aioshelly
+- python311Packages.aioshelly.dist

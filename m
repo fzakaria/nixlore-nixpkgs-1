@@ -1,15 +1,23 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toml-f: 0.4.1 -> 0.4.2
-Date: Mon, 25 Dec 2023 13:11:35 +0000
-Message-ID: <276474.merged.1703509895@nixpkgs.nixlore.dev>
-In-Reply-To: <276474@nixpkgs.nixlore.dev>
-References: <276474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_29: init at 1.29.0
+Date: Mon, 25 Dec 2023 13:19:23 +0000
+Message-ID: <276067.rc1436089111@nixpkgs.nixlore.dev>
+In-Reply-To: <276067.rc1436084975@nixpkgs.nixlore.dev>
+References: <276067@nixpkgs.nixlore.dev> <276067.rc1436084975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276474
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276067#discussion_r1436089111
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc01e60d97101276aeb6ddde72190fac59ab21e8.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -33015,7 +33015,7 @@ with pkgs;
+>    };
+>    inherit (callPackage ../applications/networking/cluster/k3s {
+>      buildGoModule = buildGo120Module;
+> -  }) k3s_1_26 k3s_1_27 k3s_1_28;
+> +  }) k3s_1_26 k3s_1_27 k3s_1_28 k3s_1_29;
+
+Well, fun. It built fine with 1.20 as well it seems. Will take a look this week to address it if no one else jumps on it.

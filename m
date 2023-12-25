@@ -1,50 +1,49 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frankenphp: 1.0.1 -> 1.0.2
-Date: Mon, 25 Dec 2023 21:25:06 +0000
-Message-ID: <276785.patch.afbd598e18aa@nixpkgs.nixlore.dev>
-In-Reply-To: <276785@nixpkgs.nixlore.dev>
-References: <276785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] python311Packages.openwebifpy: 3.2.7 -> 4.0.2
+Date: Mon, 25 Dec 2023 21:32:18 +0000
+Message-ID: <276786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276785/commits/afbd598e18aa97412edc67891207b55692e42dc2
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276786
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dunglas/frankenphp/compare/v1.0.1...v1.0.2
+Changelog: https://github.com/autinerd/openwebifpy/releases/tag/4.0.2
 
-Changelog: https://github.com/dunglas/frankenphp/releases/tag/v1.0.2
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/fr/frankenphp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fr/frankenphp/package.nix b/pkgs/by-name/fr/frankenphp/package.nix
-index ffe5e8d1cbf2..878b176687f4 100644
---- a/pkgs/by-name/fr/frankenphp/package.nix
-+++ b/pkgs/by-name/fr/frankenphp/package.nix
-@@ -25,13 +25,13 @@ let
-   pieBuild = stdenv.hostPlatform.isMusl;
- in buildGoModule rec {
-   pname = "frankenphp";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "dunglas";
-     repo = "frankenphp";
-     rev = "v${version}";
--    hash = "sha256-FDOD/YA1f16mykrjbgNKw3H091xTCWteZEkEknmF6uM=";
-+    hash = "sha256-iR47S52L2cMORE2MOzddFRDwlqaHAtB8dJs/UrufB0w=";
-   };
- 
-   sourceRoot = "source/caddy";
-@@ -39,7 +39,7 @@ in buildGoModule rec {
-   # frankenphp requires C code that would be removed with `go mod tidy`
-   # https://github.com/golang/go/issues/26366
-   proxyVendor = true;
--  vendorHash = "sha256-cocLeZZ037LgvfYwFD1hIOlU0XARD9G1rh8B3/hK/ZQ=";
-+  vendorHash = "sha256-ZkbhpY8+BSTSdzQGsvXUfTBdTPUvQ8tHjbnr0lYho5I=";
- 
-   buildInputs = [ phpUnwrapped ] ++ phpUnwrapped.buildInputs;
-   nativeBuildInputs = [ makeBinaryWrapper ] ++ lib.optionals stdenv.isDarwin [ pkg-config darwin.cctools darwin.autoSignDarwinBinariesHook ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276786
+base-commit: 398471532960875c70445ba658d56a2854bc9ec0

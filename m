@@ -1,19 +1,29 @@
-From: "ralismark" <ralismark@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deepfilternet: init at 0.5.6
-Date: Mon, 25 Dec 2023 00:49:09 +0000
-Message-ID: <276460.c1868630449@nixpkgs.nixlore.dev>
-In-Reply-To: <276460@nixpkgs.nixlore.dev>
-References: <276460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papermc: provide multiple versions
+Date: Mon, 25 Dec 2023 00:56:58 +0000
+Message-ID: <276292.rc1435900445@nixpkgs.nixlore.dev>
+In-Reply-To: <276292.patch.ef321a0ed68c@nixpkgs.nixlore.dev>
+References: <276292@nixpkgs.nixlore.dev> <276292.patch.ef321a0ed68c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276460#issuecomment-1868630449
-X-GitHub-Login: ralismark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276292#discussion_r1435900445
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 276460` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/games/papermc/default.nix b/pkgs/games/papermc/default.nix
+> @@ -1,50 +1,69 @@
+> [...]
+> +
+> +      src =
+> +        let
+> +          mcVersion = lib.versions.pad 3 version;
+> +          buildNum = builtins.elemAt (lib.splitVersion version) 3;
+> +        in
+> +        fetchurl {
+> +          url = "https://papermc.io/api/v2/projects/paper/versions/${mcVersion}/builds/${buildNum}/downloads/paper-${mcVersion}-${buildNum}.jar";
 
-  1 package built:
+Would it be possible to change `version` to look like `1.20.2-234` instead of `1.20.2.234`?
 
-- deepfilternet-ladspa
+That would eliminate the parsing logic, and I think it could be a easier for users (who may be confused by the extra decimal point)

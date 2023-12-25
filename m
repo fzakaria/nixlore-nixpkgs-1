@@ -1,43 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "CyberShadow" <CyberShadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pyoutbreaksnearme: 2023.10.0 -> 2023.12.0
-Date: Mon, 25 Dec 2023 08:16:17 +0000
-Message-ID: <276661.patch.186c2d34c65b@nixpkgs.nixlore.dev>
-In-Reply-To: <276661@nixpkgs.nixlore.dev>
-References: <276661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] blivet-gui: init at 2.5.0
+Date: Mon, 25 Dec 2023 08:22:34 +0000
+Message-ID: <276662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276661/commits/186c2d34c65bc34e646a1af79eff9f195012fc8f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276662
+X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bachya/pyoutbreaksnearme/compare/refs/tags/2023.10.0...2023.12.0
+## Description of changes
 
-Changelog: https://github.com/bachya/pyoutbreaksnearme/releases/tag/2023.12.0
+This adds:
+- [blivet](https://github.com/storaged-project/blivet/), a Python library for managing storage
+- [blivet-gui](https://github.com/storaged-project/blivet-gui/), a GUI using said library (something like gparted, but also supports things like LVM)
+
 ---
- pkgs/development/python-modules/pyoutbreaksnearme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyoutbreaksnearme/default.nix b/pkgs/development/python-modules/pyoutbreaksnearme/default.nix
-index 0c07a12fc1f3..5aa9352f7a4c 100644
---- a/pkgs/development/python-modules/pyoutbreaksnearme/default.nix
-+++ b/pkgs/development/python-modules/pyoutbreaksnearme/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyoutbreaksnearme";
--  version = "2023.10.0";
-+  version = "2023.12.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "bachya";
-     repo = "pyoutbreaksnearme";
-     rev = "refs/tags/${version}";
--    hash = "sha256-G+/ooNhiYOaV0kjfr8Z1d31XxRYFArQnt1oIuMQfXdY=";
-+    hash = "sha256-oR/DApOxNSSczrBeH4sytd/vasbD4rA1poW4zNoeAnU=";
-   };
- 
-   nativeBuildInputs = [
+- Fixes #214073 and #257955
+- Obsoletes #260572
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276662
+base-commit: 8f3c3f6a0355fa4793b686a3975b56cd7f88d8aa

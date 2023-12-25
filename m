@@ -1,18 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overskride: init at 0.5.6
-Date: Fri, 22 Dec 2023 23:49:36 +0000
-Message-ID: <269055.c1868134898@nixpkgs.nixlore.dev>
-In-Reply-To: <269055@nixpkgs.nixlore.dev>
-References: <269055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] sqlite: 3.41.2 -> 3.43.2
+Date: Mon, 25 Dec 2023 08:20:46 +0000
+Message-ID: <268787.c1868848180@nixpkgs.nixlore.dev>
+In-Reply-To: <268787@nixpkgs.nixlore.dev>
+References: <268787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269055#issuecomment-1868134898
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268787#issuecomment-1868848180
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Will do~~ :smile: 
-Looks like has been updated upstream...
-
-I'll leave checks disabled for now and will re-enable it when a tag with the upstream fix has been created.
+Reverted in 0a69fece9fd587e909156dc95d379734d199b552

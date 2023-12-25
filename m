@@ -1,15 +1,23 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyxel: init at 2.0.7
-Date: Mon, 25 Dec 2023 01:17:37 +0000
-Message-ID: <276354.c1868641748@nixpkgs.nixlore.dev>
-In-Reply-To: <276354@nixpkgs.nixlore.dev>
-References: <276354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waydroid: 1.4.1 -> 1.4.2
+Date: Mon, 25 Dec 2023 01:17:49 +0000
+Message-ID: <276409.rc1435903457@nixpkgs.nixlore.dev>
+In-Reply-To: <276409.rc1435847113@nixpkgs.nixlore.dev>
+References: <276409@nixpkgs.nixlore.dev> <276409.rc1435847113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276354#issuecomment-1868641748
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276409#discussion_r1435903457
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And now that all the custom `makeSetupHook` shenanigans have been removed, I could move the files back to `pkgs/by-name`
+> diff --git a/pkgs/os-specific/linux/waydroid/default.nix b/pkgs/os-specific/linux/waydroid/default.nix
+> @@ -51,7 +51,7 @@ python3Packages.buildPythonApplication rec {
+>    dontWrapGApps = true;
+>  
+>    installPhase = ''
+> -    make install PREFIX=$out USE_SYSTEMD=0
+> +    make install DESTDIR=$out PREFIX= USE_SYSTEMD=0
+
+ammended the fix

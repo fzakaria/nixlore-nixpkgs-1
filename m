@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] bitcoin: 25.1 -> 26.0
-Date: Mon, 25 Dec 2023 16:12:50 +0000
-Message-ID: <276737.merged.1703520770@nixpkgs.nixlore.dev>
-In-Reply-To: <276737@nixpkgs.nixlore.dev>
-References: <276737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.lxml: 4.9.3-3 -> 4.9.4, backport libxml 2.12 build fix
+Date: Mon, 25 Dec 2023 16:13:19 +0000
+Message-ID: <276717.merged.1703520799@nixpkgs.nixlore.dev>
+In-Reply-To: <276717@nixpkgs.nixlore.dev>
+References: <276717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276737
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276717
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as b1b7e2ffc131dd66e75a32f4200b35ab99889fc2.
+Merged into staging-next as 694164b65ebbabeaf761f2c215e739e45d3d63a9.

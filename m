@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stargazer: Implement full upstream test suite in nixosTests.stargazer
-Date: Mon, 25 Dec 2023 03:48:44 +0000
-Message-ID: <272779.c1868707004@nixpkgs.nixlore.dev>
-In-Reply-To: <272779@nixpkgs.nixlore.dev>
-References: <272779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nomad_1_7: init at 1.7.1
+Date: Mon, 25 Dec 2023 03:59:20 +0000
+Message-ID: <272973.c1868710990@nixpkgs.nixlore.dev>
+In-Reply-To: <272973@nixpkgs.nixlore.dev>
+References: <272973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272779#issuecomment-1868707004
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272973#issuecomment-1868710990
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Nomad 1.7 and up is licensed under the proprietary BSL license, https://github.com/hashicorp/nomad/blob/v1.7.0/LICENSE we must mark it proprietary
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3148
+https://github.com/NixOS/nixpkgs/pull/276613

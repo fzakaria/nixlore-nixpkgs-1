@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.xhtml2pdf: 0.2.11 -> 0.2.13
-Date: Mon, 25 Dec 2023 23:27:33 +0000
-Message-ID: <276807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.xhtml2pdf: 0.2.11 -> 0.2.13
+Date: Mon, 25 Dec 2023 23:27:34 +0000
+Message-ID: <276807.patch.fd0bc2781abb@nixpkgs.nixlore.dev>
+In-Reply-To: <276807@nixpkgs.nixlore.dev>
+References: <276807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276807/commits/fd0bc2781abb69b9a483d4be5b8eb1ae63a26fdb
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,55 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/xhtml2pdf/xhtml2pdf/compare/refs/tags/v0.2.11...v0.2.13
 
 Changelog: https://github.com/xhtml2pdf/xhtml2pdf/releases/tag/v0.2.13
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/xhtml2pdf/default.nix         | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276807
-base-commit: 952f95276f2fff2490ad033e516c4ffb22809d43
+diff --git a/pkgs/development/python-modules/xhtml2pdf/default.nix b/pkgs/development/python-modules/xhtml2pdf/default.nix
+index 931d08e12c1c..f1c0d836bf74 100644
+--- a/pkgs/development/python-modules/xhtml2pdf/default.nix
++++ b/pkgs/development/python-modules/xhtml2pdf/default.nix
+@@ -15,16 +15,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "xhtml2pdf";
+-  version = "0.2.11";
+-  format = "setuptools";
++  version = "0.2.13";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-L/HCw+O8bidtE5nDdO+cLS54m64dlJL+9Gjcye5gM+w=";
++    hash = "sha256-K7gsTLYcXmKmEQzOXrJ2kvvLzKaDkZ/NRLRc0USii5M=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -42,8 +42,15 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  disabledTests = [
++    # Tests requires network access
++    "test_document_cannot_identify_image"
++    "test_document_with_broken_image"
++  ];
++
+   pythonImportsCheck = [
+     "xhtml2pdf"
++    "xhtml2pdf.pisa"
+   ];
+ 
+   meta = with lib; {
+@@ -52,5 +59,6 @@ buildPythonPackage rec {
+     changelog = "https://github.com/xhtml2pdf/xhtml2pdf/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ ];
++    mainProgram = "xhtml2pdf";
+   };
+ }

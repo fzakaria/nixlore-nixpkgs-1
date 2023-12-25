@@ -1,36 +1,47 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] php83: 8.3.0 -> 8.3.1
-Date: Mon, 25 Dec 2023 23:02:44 +0000
-Message-ID: <276801.patch.5963e9c80d6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] phpExtensions.apcu: remove obsolete patch
+Date: Mon, 25 Dec 2023 23:02:45 +0000
+Message-ID: <276801.patch.d521e6327b70@nixpkgs.nixlore.dev>
 In-Reply-To: <276801@nixpkgs.nixlore.dev>
 References: <276801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276801/commits/5963e9c80d6fb16c58c7e3d3fce3bf5e5933816d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276801/commits/d521e6327b70de730e478db6b8c4e3ad7424b0f5
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ee3e7ac1800f08c8cdab393be0c7428b8555f298)
+(cherry picked from commit 2100a51ebdcf1373105e76f4e6b0e56f1083e53c)
 ---
- pkgs/development/interpreters/php/8.3.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/php-packages/apcu/default.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.3.nix b/pkgs/development/interpreters/php/8.3.nix
-index 6327e23504a8..942507d7d355 100644
---- a/pkgs/development/interpreters/php/8.3.nix
-+++ b/pkgs/development/interpreters/php/8.3.nix
-@@ -1,9 +1,9 @@
--{ callPackage, fetchurl, ... }@_args:
-+{ callPackage, ... }@_args:
+diff --git a/pkgs/development/php-packages/apcu/default.nix b/pkgs/development/php-packages/apcu/default.nix
+index ffb3ef3771bc..1c90d8abaff1 100644
+--- a/pkgs/development/php-packages/apcu/default.nix
++++ b/pkgs/development/php-packages/apcu/default.nix
+@@ -13,13 +13,6 @@ in buildPecl {
+     sha256 = "sha256-L4a+/kWT95a1Km+FzFNiAaBw8enU6k4ZiCFRErjj9o8=";
+   };
  
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "8.3.0";
--    hash = "sha256-3mfQgz1CsZblpm+hozL0Xilsvo6UcuklayoHHDTcXtY=";
-+    version = "8.3.1";
-+    hash = "sha256-xA+ukZf6aKUy9qBiwxba/jsExUUTa1S56tSTL8JsauE=";
-   });
- in
- base.withExtensions ({ all, ... }: with all; ([
+-  patches = lib.optionals (lib.versionAtLeast php.version "8.3") [
+-    (fetchpatch {
+-      url = "https://github.com/krakjoe/apcu/commit/c9a29161c68c0faf71046e8f03f6a90900023ded.patch";
+-      hash = "sha256-B0ZKk9TJy2+sYGs7TEX2KxUiOVawIb+RXNgToU1Fz5I=";
+-    })
+-  ];
+-
+   buildInputs = [ pcre2 ];
+   doCheck = true;
+   checkTarget = "test";
+@@ -30,8 +23,8 @@ in buildPecl {
+   meta = with lib; {
+     changelog = "https://github.com/krakjoe/apcu/releases/tag/v${version}";
+     description = "Userland cache for PHP";
+-    license = licenses.php301;
+     homepage = "https://pecl.php.net/package/APCu";
++    license = licenses.php301;
+     maintainers = teams.php.members;
+   };
+ }

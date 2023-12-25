@@ -1,23 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sielicki" <sielicki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.gitea: add extraRootConfig
-Date: Mon, 25 Dec 2023 10:38:01 +0000
-Message-ID: <276615.r1795843076@nixpkgs.nixlore.dev>
-In-Reply-To: <276615@nixpkgs.nixlore.dev>
-References: <276615@nixpkgs.nixlore.dev>
+Subject: Re: services.gitea cannot amend top-level ini values
+Date: Mon, 25 Dec 2023 10:40:51 +0000
+Message-ID: <276577.c1868920623@nixpkgs.nixlore.dev>
+In-Reply-To: <276577@nixpkgs.nixlore.dev>
+References: <276577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276615#pullrequestreview-1795843076
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276577#issuecomment-1868920623
+X-GitHub-Login: sielicki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> The entire section in the upstream documentation reads to me as if all of these keys need to be placed below [service]. Is that wrong?
 
-:-1: 
+They need to be placed in app.ini but not under service.
 
-`extraConfig` is already deprecated for the downsides outlined in RFC42, so I'm against adding another option that makes use of this anti-pattern.
+https://github.com/go-gitea/gitea/commit/64c3d55de7f3a46b4b73a119f11b2d337ca4eaa6
 
-Instead, everything should be done via settings, i.e. settings should be altered to also allow flat key/value associations (i.e. `settings.RUN_USER = cfg.user;` and then the entire file can be generated from settings)[1].
+* `!setting.Service.EnableReverseProxyEmail`
 
-[1] Assuming I understand what you're trying to achieve, I asked a question in the issue you filed before.
+versus
+
+* `req.Header.Get(setting.ReverseProxyAuthEmail)`
+
+eg: under the comment block for "General settings" [here](https://github.com/go-gitea/gitea/blob/main/custom/conf/app.example.ini)

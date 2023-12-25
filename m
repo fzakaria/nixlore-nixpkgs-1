@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django-mdeditor: init at 0.1.20
-Date: Mon, 25 Dec 2023 15:16:47 +0000
-Message-ID: <276162.merged.1703517407@nixpkgs.nixlore.dev>
-In-Reply-To: <276162@nixpkgs.nixlore.dev>
-References: <276162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: change position acmeLocation in nginx configuration
+Date: Mon, 25 Dec 2023 15:32:20 +0000
+Message-ID: <276260.r1795916905@nixpkgs.nixlore.dev>
+In-Reply-To: <276260@nixpkgs.nixlore.dev>
+References: <276260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276162
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276260#pullrequestreview-1795916905
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d56e0c6920499365a9d4c0a9b9ae9f818eb13827.
+Approved.
+
+Ah grand. Well I'm happy with the change 🙂
+
+Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>

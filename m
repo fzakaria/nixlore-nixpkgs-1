@@ -1,66 +1,23 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "aquifolly" <aquifolly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-hound: 1.4 -> 1.7.2
-Date: Mon, 25 Dec 2023 23:05:42 +0000
-Message-ID: <276803.patch.dd647021251a@nixpkgs.nixlore.dev>
-In-Reply-To: <276803@nixpkgs.nixlore.dev>
-References: <276803@nixpkgs.nixlore.dev>
+Subject: Package request: neocities
+Date: Mon, 25 Dec 2023 23:08:34 +0000
+Message-ID: <276804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276803/commits/dd647021251a01a02e5bfe1af8465eab4f5423fb
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276804
+X-GitHub-Login: aquifolly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-hound/default.nix  | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/version-management/git-hound/default.nix b/pkgs/applications/version-management/git-hound/default.nix
-index 7a135b69a2e3..86efeef1c444 100644
---- a/pkgs/applications/version-management/git-hound/default.nix
-+++ b/pkgs/applications/version-management/git-hound/default.nix
-@@ -1,20 +1,32 @@
- { buildGoModule
- , fetchFromGitHub
-+, fetchpatch
- , lib
- }:
- 
- buildGoModule rec {
-   pname = "git-hound";
--  version = "1.4";
-+  version = "1.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "tillson";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-HD5OK8HjnLDbyC/TmVI2HfBRIUCyyHTbA3JvKoeXV5E=";
-+    hash = "sha256-W+rYDyRIw4jWWO4UZkUHFq/D/7ZXM+y5vdbclk6S0ro=";
-   };
- 
--  vendorHash = null;
-+  patches = [
-+    # https://github.com/tillson/git-hound/pull/66
-+    (fetchpatch {
-+      url = "https://github.com/tillson/git-hound/commit/cd8aa19401cfdec9e4d76c1f6eb4d85928ec4b03.patch";
-+      hash = "sha256-EkdR2KkxxlMLNtKFGpxsQ/msJT5NcMF7irIUcU2WWJY=";
-+    })
-+  ];
-+
-+  # tests fail outside of nix
-+  doCheck = false;
-+
-+  vendorHash = "sha256-8teIa083oMXm0SjzMP+mGOVAel1Hbsp3TSMhdvqVbQs=";
- 
-   meta = with lib; {
-     description = "Reconnaissance tool for GitHub code search";
-@@ -26,6 +38,6 @@ buildGoModule rec {
-     homepage = "https://github.com/tillson/git-hound";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
--    broken = true; # vendor isn't reproducible with go > 1.17: nix-build -A $name.goModules --check
-+    mainProgram = "git-hound";
-   };
- }
+**Metadata**
+
+* homepage URL: https://neocities.org/cli
+* source URL: https://github.com/neocities/neocities-ruby
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276804

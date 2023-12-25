@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antora: 3.1.3 -> 3.1.5
-Date: Mon, 25 Dec 2023 15:20:19 +0000
-Message-ID: <276724.patch.da9fac8430c1@nixpkgs.nixlore.dev>
-In-Reply-To: <276724@nixpkgs.nixlore.dev>
-References: <276724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "gwyddion: mark as broken"
+Date: Mon, 25 Dec 2023 15:21:16 +0000
+Message-ID: <276716.merged.1703517676@nixpkgs.nixlore.dev>
+In-Reply-To: <276716@nixpkgs.nixlore.dev>
+References: <276716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276724/commits/da9fac8430c145c1ffcad3b3c0be2d3fe8365e51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276716
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/documentation/antora/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/documentation/antora/default.nix b/pkgs/development/tools/documentation/antora/default.nix
-index 3fbaa63316c2..9a68837714af 100644
---- a/pkgs/development/tools/documentation/antora/default.nix
-+++ b/pkgs/development/tools/documentation/antora/default.nix
-@@ -2,16 +2,16 @@
- 
- buildNpmPackage rec {
-   pname = "antora";
--  version = "3.1.3";
-+  version = "3.1.5";
- 
-   src = fetchFromGitLab {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-pOEIARvDXc40sljeyUk51DY6LuhVk7pHfrd9YF5Dsu4=";
-+    hash = "sha256-PCtYV5jPGFja26Dv4kXiaw8ITWR4xzVP/9hc45UWHeg=";
-   };
- 
--  npmDepsHash = "sha256-G1/AMwCD2OWuAkqz6zGp1lmaiCAyKIdtwqC902hkZGo=";
-+  npmDepsHash = "sha256-//426AFUoJy7phqbbLdwkJvhOzcYsIumSaeAKefFsf4=";
- 
-   # This is to stop tests from being ran, as some of them fail due to trying to query remote repositories
-   postPatch = ''
+Merged into master as 52c874987156f13ef08993618ea8bfb0531c0463.

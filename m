@@ -1,17 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "name-snrl" <name-snrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] girara: disable meson tests target on Darwin
-Date: Mon, 25 Dec 2023 05:04:38 +0000
-Message-ID: <275534.r1795704564@nixpkgs.nixlore.dev>
-In-Reply-To: <275534@nixpkgs.nixlore.dev>
-References: <275534@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_where-is-my-sddm-theme_1.5.1_=E2=86=92_1.6.?= =?utf-8?q?0?=
+Date: Mon, 25 Dec 2023 09:46:30 +0000
+Message-ID: <275434.c1868894561@nixpkgs.nixlore.dev>
+In-Reply-To: <275434@nixpkgs.nixlore.dev>
+References: <275434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275534#pullrequestreview-1795704564
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275434#issuecomment-1868894561
+X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
+#276610

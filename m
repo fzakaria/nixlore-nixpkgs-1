@@ -1,53 +1,64 @@
-From: "ivan770" <ivan770@users.noreply.github.com>
+From: "ivan770" <ivan@ivan770.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doxygen: 1.9.8 -> 1.10.0
-Date: Mon, 25 Dec 2023 17:39:09 +0000
-Message-ID: <276748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doxygen: 1.9.8 -> 1.10.0
+Date: Mon, 25 Dec 2023 17:39:10 +0000
+Message-ID: <276748.patch.0569a9280356@nixpkgs.nixlore.dev>
+In-Reply-To: <276748@nixpkgs.nixlore.dev>
+References: <276748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276748/commits/0569a9280356782250fdc45e07a2601a9429a438
 X-GitHub-Login: ivan770
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changes: https://github.com/doxygen/doxygen/compare/Release_1_9_8...Release_1_10_0
-
-`withSqlite` was removed, as Doxygen now requires SQLite to be either built from sources or linked as a system library.
-
-This update fixes non-deterministic search index generation. However, additional testing may be required for closing issues such as #230279
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/documentation/doxygen/default.nix      | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276748
-base-commit: 8298d445bc8fca11a7d4ca0a2566bea600c0e28f
+diff --git a/pkgs/development/tools/documentation/doxygen/default.nix b/pkgs/development/tools/documentation/doxygen/default.nix
+index 3b1a1fa0aa1f..ddf27b35dbd0 100644
+--- a/pkgs/development/tools/documentation/doxygen/default.nix
++++ b/pkgs/development/tools/documentation/doxygen/default.nix
+@@ -8,18 +8,18 @@
+ , qt5
+ , CoreServices
+ , libiconv
+-, withSqlite ? true, sqlite
++, sqlite
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "doxygen";
+-  version = "1.9.8";
++  version = "1.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "doxygen";
+     repo = "doxygen";
+     rev = "Release_${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    sha256 = "sha256-uQ1Fl2kmY7qmzy34NOmZCgPxVGwmqRqDvV6yEab5P4w=";
++    sha256 = "sha256-FPI5ICdn9Tne/g9SP6jAQS813AAyoDNooDR/Hyvq6R4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -29,14 +29,14 @@ stdenv.mkDerivation rec {
+     bison
+   ];
+ 
+-  buildInputs = [ libiconv ]
+-    ++ lib.optionals withSqlite [ sqlite ]
++  buildInputs = [ libiconv sqlite ]
+     ++ lib.optionals (qt5 != null) (with qt5; [ qtbase wrapQtAppsHook ])
+     ++ lib.optionals stdenv.isDarwin [ CoreServices ];
+ 
+-  cmakeFlags = [ "-DICONV_INCLUDE_DIR=${libiconv}/include" ]
+-    ++ lib.optional withSqlite "-Duse_sqlite3=ON"
+-    ++ lib.optional (qt5 != null) "-Dbuild_wizard=YES";
++  cmakeFlags = [
++    "-DICONV_INCLUDE_DIR=${libiconv}/include"
++    "-Duse_sys_sqlite3=ON"
++  ] ++ lib.optional (qt5 != null) "-Dbuild_wizard=YES";
+ 
+   env.NIX_CFLAGS_COMPILE =
+     lib.optionalString stdenv.isDarwin "-mmacosx-version-min=10.9";

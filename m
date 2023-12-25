@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 120.0.1-1 -> 121.0-1
-Date: Mon, 25 Dec 2023 20:23:18 +0000
-Message-ID: <276543.c1869107668@nixpkgs.nixlore.dev>
-In-Reply-To: <276543@nixpkgs.nixlore.dev>
-References: <276543@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: yubioath-flutter
+Date: Mon, 25 Dec 2023 20:43:24 +0000
+Message-ID: <276412.c1869112436@nixpkgs.nixlore.dev>
+In-Reply-To: <276412@nixpkgs.nixlore.dev>
+References: <276412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276543#issuecomment-1869107668
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276412#issuecomment-1869112436
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+Should be fixed with #276414

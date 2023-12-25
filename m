@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] gpac: mark with knownVulnerabilities
-Date: Mon, 25 Dec 2023 18:21:46 +0000
-Message-ID: <276127.merged.1703528506@nixpkgs.nixlore.dev>
-In-Reply-To: <276127@nixpkgs.nixlore.dev>
-References: <276127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.poll: init at 0.3.1
+Date: Mon, 25 Dec 2023 18:23:39 +0000
+Message-ID: <276114.c1869077136@nixpkgs.nixlore.dev>
+In-Reply-To: <276114@nixpkgs.nixlore.dev>
+References: <276114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276127
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276114#issuecomment-1869077136
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 0f6efdfeefc83274b36ffabc8afa11446e1f18fc.
+> > The `kqueue` input must be propagated.
+> 
+> Sounds good!
+> 
+> For future reference, how can you tell that it needs to be propagated?
+
+When you build it you can check in the META file (if I remember the name correctly) to see what packages are "required", those are needed at runtime and should be propagated.
+
+I should really write a blog post about these small tips and tricks that you pick up over time.

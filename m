@@ -1,29 +1,15 @@
-From: "KUD-00" <KUD-00@users.noreply.github.com>
+From: "gaykitty" <gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] marcel: init at 0.22.2
-Date: Sun, 24 Dec 2023 15:11:39 +0000
-Message-ID: <267461.rc1435842709@nixpkgs.nixlore.dev>
-In-Reply-To: <267461.rc1432174216@nixpkgs.nixlore.dev>
-References: <267461@nixpkgs.nixlore.dev> <267461.rc1432174216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firebird: fix coerce error
+Date: Mon, 25 Dec 2023 03:53:15 +0000
+Message-ID: <267327.c1868708672@nixpkgs.nixlore.dev>
+In-Reply-To: <267327@nixpkgs.nixlore.dev>
+References: <267327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267461#discussion_r1435842709
-X-GitHub-Login: KUD-00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267327#issuecomment-1868708672
+X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/marcel/package.nix b/pkgs/by-name/ma/marcel/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  ]);
-> +
-> +  # The tests use sudo and try to read/write $HOME/.local/share/marcel and /tmp
-> +  doCheck = false;
-> +
-> +  postFixup = ''
-> +    substituteInPlace $out/bin/marcel \
-> +        --replace python3 ${python3}/bin/python3
-
-https://github.com/NixOS/nixpkgs/pull/267461#discussion_r1396529889
-
-should i use two space indention?
+Not familiar w the module, but just based off Nix lang knowledge LGTM

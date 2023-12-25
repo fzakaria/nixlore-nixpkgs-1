@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wttrbar: 0.6.0 -> 0.7.0
-Date: Mon, 25 Dec 2023 14:38:30 +0000
-Message-ID: <276619.closed.1703515110@nixpkgs.nixlore.dev>
-In-Reply-To: <276619@nixpkgs.nixlore.dev>
-References: <276619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-xwin: 0.16.2 -> 0.16.3
+Date: Mon, 25 Dec 2023 14:42:22 +0000
+Message-ID: <276707.merged.1703515342@nixpkgs.nixlore.dev>
+In-Reply-To: <276707@nixpkgs.nixlore.dev>
+References: <276707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276619
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276707
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as fc7e2a3bd4553a96b57e8031e75aa328c8a77a90.

@@ -1,50 +1,30 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/freshrss: Stop running the updater service on system activation
-Date: Mon, 25 Dec 2023 09:01:25 +0000
-Message-ID: <276670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/freshrss: Stop running the updater service on system activation
+Date: Mon, 25 Dec 2023 09:01:26 +0000
+Message-ID: <276670.patch.0c3619835bcd@nixpkgs.nixlore.dev>
+In-Reply-To: <276670@nixpkgs.nixlore.dev>
+References: <276670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276670/commits/0c3619835bcd2b8979c3393332e9ca427c1f57f6
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-The most common reasons for deployment failures is that some site that I have in my RSS reader that may be down or not exist anymore is down and is due to be checked. And because the service for the updater is `wantedBy = ["multi-user.target"];` it activates on each activation.
-
-However, since it creates a timer it will still activate on schedule every 5 minutes.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/freshrss.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276670
-base-commit: ed1a16e8869a2bf54b9f2bb3e7a7fd48cab7d197
+diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
+index 9683730bbe1f..c8399143c37b 100644
+--- a/nixos/modules/services/web-apps/freshrss.nix
++++ b/nixos/modules/services/web-apps/freshrss.nix
+@@ -294,7 +294,6 @@ in
+       systemd.services.freshrss-updater = {
+         description = "FreshRSS feed updater";
+         after = [ "freshrss-config.service" ];
+-        wantedBy = [ "multi-user.target" ];
+         startAt = "*:0/5";
+         environment = {
+           DATA_PATH = cfg.dataDir;

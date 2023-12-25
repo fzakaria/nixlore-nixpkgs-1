@@ -1,59 +1,46 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "r3n3gad3p3arl" <r3n3gad3p3arl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ledfx: 2.0.80 -> 2.0.86
-Date: Mon, 25 Dec 2023 18:20:52 +0000
-Message-ID: <276754.patch.6b48363b57f1@nixpkgs.nixlore.dev>
-In-Reply-To: <276754@nixpkgs.nixlore.dev>
-References: <276754@nixpkgs.nixlore.dev>
+Subject: Steam games fail to launch
+Date: Mon, 25 Dec 2023 18:24:45 +0000
+Message-ID: <276755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276754/commits/6b48363b57f10147cc6f044d182ffa5a35754187
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276755
+X-GitHub-Login: r3n3gad3p3arl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ledfx/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+### Describe the bug
+When the play button is pressed, Steam will briefly act like the game is launching before stopping the process, as if you didn't even try to open a game in the first place. This has happened for every game I tried to launch. This problem has occurred previously, but it was solved by a reboot. I have tried rebooting, updating, and deleting all Steam-related files in my home folder, but nothing has fixed it so far. No errors appear and I can't find any relevant logs, but I've never had to troubleshoot Steam before.
 
-diff --git a/pkgs/applications/audio/ledfx/default.nix b/pkgs/applications/audio/ledfx/default.nix
-index 9efc5270fb22..a1a4cf3b33c6 100644
---- a/pkgs/applications/audio/ledfx/default.nix
-+++ b/pkgs/applications/audio/ledfx/default.nix
-@@ -5,18 +5,18 @@
- 
- python3.pkgs.buildPythonPackage rec {
-   pname = "ledfx";
--  version = "2.0.80";
-+  version = "2.0.86";
-   pyproject= true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vwLk3EpXqUSAwzY2oX0ZpXrmH2cT0GdYdL/Mifav6mU=";
-+    hash = "sha256-miOGMsrvK3A3SYnd+i/lqB+9GOHtO4F3RW8NkxDgFqU=";
-   };
- 
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace "'rpi-ws281x>=4.3.0; platform_system == \"Linux\"'," "" \
--      --replace "sentry-sdk==1.14.0" "sentry-sdk" \
-+      --replace "sentry-sdk==1.38.0" "sentry-sdk" \
-       --replace "~=" ">="
-   '';
- 
-@@ -32,12 +32,14 @@ python3.pkgs.buildPythonPackage rec {
-     cython
-     flux-led
-     icmplib
-+    mss
-     multidict
-     numpy
-     openrgb-python
-     paho-mqtt
-     pillow
-     psutil
-+    pybase64
-     pyserial
-     pystray
-     python-mbedtls
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open Steam
+2. Attempt to launch a game by pressing the play button
+
+### Expected behavior
+Steam launches the game after the play button is pressed.
+
+### Additional context
+Steam is installed via the `programs.steam` module.
+
+### Notify maintainers
+
+@jagajaga @jonringer @mkg20001
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.69, NixOS, 24.05 (Uakari), 24.05.20231222.6df37dc`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276755

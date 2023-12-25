@@ -1,15 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitcoin: 25.1 -> 26.0
-Date: Mon, 25 Dec 2023 16:12:11 +0000
-Message-ID: <272548.c1869041453@nixpkgs.nixlore.dev>
+Date: Mon, 25 Dec 2023 16:12:21 +0000
+Message-ID: <272548.c1869041505@nixpkgs.nixlore.dev>
 In-Reply-To: <272548@nixpkgs.nixlore.dev>
 References: <272548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272548#issuecomment-1869041453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272548#issuecomment-1869041505
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.05 with exitcode 1
+Git push to origin failed for release-23.11 with exitcode 1

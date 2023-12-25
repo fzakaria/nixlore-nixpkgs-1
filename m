@@ -1,92 +1,50 @@
 From: "taha-yassine" <taha-yassine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Inkscape throws segementation fault
-Date: Mon, 25 Dec 2023 23:43:47 +0000
-Message-ID: <276811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inkscape/textext: add missing dependency
+Date: Mon, 25 Dec 2023 23:45:36 +0000
+Message-ID: <276812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276812
 X-GitHub-Login: taha-yassine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Inkscape throws a segmentation fault in certain conditions.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create a LaTeX document test.tex with the following content:
-    ```tex
-    \documentclass{article}
-    \pagestyle{empty}
-    \begin{document}
-    $x=1+2$
-    \end{document}
-    ```
-3. Compile the file using
-    ```
-    pdflatex test.tex -interaction=nonstopmode -halt-on-error
-    ```
-5. Run Inkscape to generate the `.svg` file
-    ```
-    inkscape --export-type=svg pages=1 test.svg test.pdf
-    ```
-A segmentation fault is thrown but the file is still produced.
+Adds [python bindings for gobject-introspection](https://pypi.org/project/PyGObject/) as instructed in the [installation guide of the package](https://textext.github.io/textext/install/linux.html#install-python-gtk3-bindings-recommended).
+Partially fixes https://github.com/NixOS/nixpkgs/issues/270509. Now the extension window opens but https://github.com/NixOS/nixpkgs/issues/276811 still needs to be fixed.
 
-  Logs```
-      Emergency save activated!
-      Emergency save completed. Inkscape will close now.
-      If you can reproduce this crash, please file a bug at https://inkscape.org/report
-      with a detailed description of the steps leading to the crash, so we can fix it.
-      ** Message: 00:27:11.615: Error:
-      0# Inkscape::Application::crash_handler(int) in /nix/store/pfgw3im92g02blfxvmr2q8qrvlshq4j2-inkscape-1.3.2/bin/../lib/inkscape/libinkscape_base.so.1.3.2.0
-      1# 0x00007FFBE5375A70 in /nix/store/9y8pmvk8gdwwznmkzxa6pwyah52xy3nk-glibc-2.38-27/lib/libc.so.6
-      2# 0x00007FFBE5ECA9DA in /nix/store/b58rkvfpkhw66jj6njc5d5xw6hyywfly-gtk+3-3.24.38/lib/libgtk-3.so.0
-      3# 0x00007FFBE6215FEF in /nix/store/b58rkvfpkhw66jj6njc5d5xw6hyywfly-gtk+3-3.24.38/lib/libgtk-3.so.0
-      4# 0x00007FFBE7AC9863 in /nix/store/2if9iy5cy0bicwafllpa2aiq30v26app-glib-2.78.1/lib/libgio-2.0.so.0
-      5# 0x00007FFBE7ACA663 in /nix/store/2if9iy5cy0bicwafllpa2aiq30v26app-glib-2.78.1/lib/libgio-2.0.so.0
-      6# 0x00007FFBE7B3276C in /nix/store/2if9iy5cy0bicwafllpa2aiq30v26app-glib-2.78.1/lib/libgio-2.0.so.0
-      7# 0x00007FFBE7AC9863 in /nix/store/2if9iy5cy0bicwafllpa2aiq30v26app-glib-2.78.1/lib/libgio-2.0.so.0
-      8# 0x00007FFBE7ACA663 in /nix/store/2if9iy5cy0bicwafllpa2aiq30v26app-glib-2.78.1/lib/libgio-2.0.so.0
-      9# 0x00007FFBE7B26202 in /nix/store/2if9iy5cy0bicwafllpa2aiq30v26app-glib-2.78.1/lib/libgio-2.0.so.0
-      10# 0x00007FFBE7AC9863 in /nix/store/2if9iy5cy0bicwafllpa2aiq30v26app-glib-2.78.1/lib/libgio-2.0.so.0
-      11# 0x00007FFBE7AC9899 in /nix/store/2if9iy5cy0bicwafllpa2aiq30v26app-glib-2.78.1/lib/libgio-2.0.so.0
-      12# 0x00007FFBE78C0F8B in /nix/store/2if9iy5cy0bicwafllpa2aiq30v26app-glib-2.78.1/lib/libglib-2.0.so.0
-      13# 0x00007FFBE78C3FF7 in /nix/store/2if9iy5cy0bicwafllpa2aiq30v26app-glib-2.78.1/lib/libglib-2.0.so.0
-      14# g_main_context_iteration in /nix/store/2if9iy5cy0bicwafllpa2aiq30v26app-glib-2.78.1/lib/libglib-2.0.so.0
-      15# g_application_run in /nix/store/2if9iy5cy0bicwafllpa2aiq30v26app-glib-2.78.1/lib/libgio-2.0.so.0
-      16# main in /nix/store/pfgw3im92g02blfxvmr2q8qrvlshq4j2-inkscape-1.3.2/bin/inkscape
-      17# 0x00007FFBE535FFCE in /nix/store/9y8pmvk8gdwwznmkzxa6pwyah52xy3nk-glibc-2.38-27/lib/libc.so.6
-      18# __libc_start_main in /nix/store/9y8pmvk8gdwwznmkzxa6pwyah52xy3nk-glibc-2.38-27/lib/libc.so.6
-      19# _start in /nix/store/pfgw3im92g02blfxvmr2q8qrvlshq4j2-inkscape-1.3.2/bin/inkscape
-      zsh: segmentation fault (core dumped)  inkscape --export-type=svg --pages=1 test.
-      ```
-### Expected behavior
-Produce the file without errors.
+## Things done
 
-### Additional context
-This causes issues when trying to use certain extensions as well like Formula (builtin) and TexText (3rd party). Running the Formula extension for example results in the same segmentation fault.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-
-@jtojnar
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.67, NixOS, 23.11 (Tapir), 23.11.20231212.cf28ee2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/store/dg2g5qwvs36dhfqj9khx4sfv0klwl9f0-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/276811
+GitHub: https://github.com/NixOS/nixpkgs/pull/276812
+base-commit: 904b22f4024a67b196eda237e8b7cdd2fd4fe7ee

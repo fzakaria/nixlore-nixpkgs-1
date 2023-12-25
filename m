@@ -1,148 +1,98 @@
 From: "Vladimir Panteleev" <git@cy.md>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] blivet: init at 3.10.1
-Date: Mon, 25 Dec 2023 08:22:37 +0000
-Message-ID: <276662.patch.1813aaf111ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] blivet-gui: init at 2.5.0
+Date: Mon, 25 Dec 2023 08:22:38 +0000
+Message-ID: <276662.patch.052b26573d45@nixpkgs.nixlore.dev>
 In-Reply-To: <276662@nixpkgs.nixlore.dev>
 References: <276662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276662/commits/1813aaf111ab4db2b59b7b7fddf7bc5a2eb1e645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276662/commits/052b26573d4584cab10a1731d564ebc33674f889
 X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/blivet/default.nix         | 109 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 111 insertions(+)
- create mode 100644 pkgs/development/python-modules/blivet/default.nix
+ pkgs/by-name/bl/blivet-gui/package.nix | 73 ++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/bl/blivet-gui/package.nix
 
-diff --git a/pkgs/development/python-modules/blivet/default.nix b/pkgs/development/python-modules/blivet/default.nix
+diff --git a/pkgs/by-name/bl/blivet-gui/package.nix b/pkgs/by-name/bl/blivet-gui/package.nix
 new file mode 100644
-index 000000000000..e3ca43c8cd22
+index 000000000000..efe4fe2de785
 --- /dev/null
-+++ b/pkgs/development/python-modules/blivet/default.nix
-@@ -0,0 +1,109 @@
++++ b/pkgs/by-name/bl/blivet-gui/package.nix
+@@ -0,0 +1,73 @@
++# Notes for using this package outside of NixOS:
++# 1. --pure cannot be used (as pkexec will be used from the path,
++#    and we can't use nixpkgs polkit due to lack of setuid bit)
++# 2. You must prefix the blivet-gui command with "SHELL=/bin/bash"
++#    (otherwise your system polkit will reject the SHEL Lfrom nixpkgs).
++
 +{
 +  lib,
-+  pkgs,
-+  python,
-+  buildPythonPackage,
++  python3,
 +  fetchFromGitHub,
-+  pygobject3,
-+  libblockdev,
-+  bytesize,
-+  pyudev,
-+  dbus-python,
++  gtk3,
 +  util-linux,
-+  kmod,
-+  libndctl,
-+  nvme-cli,
-+  dosfstools,
-+  e2fsprogs,
-+  hfsprogs,
-+  xfsprogs,
-+  f2fs-tools,
-+  ntfs3g,
-+  btrfs-progs,
-+  reiserfsprogs,
-+  mdadm,
-+  lvm2,
-+  gfs2-utils,
-+  cryptsetup,
-+  multipath-tools,
-+  dracut,
-+  stratisd,
++  gobject-introspection,
++  adwaita-icon-theme,
++  hicolor-icon-theme,
++  wrapGAppsHook3,
++  pkexecPath ? "pkexec",
++  testers,
++  blivet-gui,
 +}:
 +
-+let
-+  libblockdevPython = (libblockdev.override { python3 = python; }).python;
-+in
-+buildPythonPackage rec {
-+  pname = "blivet";
-+  version = "3.10.1";
++python3.pkgs.buildPythonApplication rec {
++  pname = "blivet-gui";
++  version = "2.5.0";
 +  format = "setuptools";
 +
 +  src = fetchFromGitHub {
 +    owner = "storaged-project";
-+    repo = "blivet";
-+    rev = "blivet-${version}";
-+    hash = "sha256-Ooc63mf03ZO7zxm8s/Tm8jSQg5LWyKnHAqbyvn1UHB8=";
++    repo = "blivet-gui";
++    rev = version;
++    hash = "sha256-fKd2Vj8clZ6Q7bZipfN5umyMW2rBXMUnpAuDE70p67U=";
 +  };
 +
 +  postPatch = ''
-+    find blivet -name '*.py' | while IFS= read -r i ; do
-+      substituteInPlace "$i" \
-+        --replace \
-+          'gi.require_version("BlockDev",' \
-+          'import gi.repository
-+    gi.require_version("GIRepository", "2.0")
-+    from gi.repository import GIRepository
-+    GIRepository.Repository.prepend_search_path("${libblockdev}/lib/girepository-1.0")
-+    gi.require_version("BlockDev",'
-+    done
++    substituteInPlace blivetgui/gui_utils.py --replace-fail /usr/share $out/share
++    substituteInPlace blivet-gui --replace-fail "pkexec blivet-gui-daemon" "pkexec $out/bin/blivet-gui-daemon"
++    substituteInPlace blivet-gui --replace-fail "pkexec" "${pkexecPath}"
 +  '';
 +
-+  propagatedBuildInputs = [
-+    pygobject3
-+    libblockdevPython
-+    bytesize
-+    pyudev
-+    dbus-python
++  nativeBuildInputs = [
 +    util-linux
-+    kmod
-+    libndctl
-+    nvme-cli
-+    pkgs.systemd
-+    dosfstools
-+    e2fsprogs
-+    hfsprogs
-+    xfsprogs
-+    f2fs-tools
-+    ntfs3g
-+    btrfs-progs
-+    reiserfsprogs
-+    mdadm
-+    lvm2
-+    gfs2-utils
-+    cryptsetup
-+    multipath-tools
-+    dracut
-+    stratisd
++    gobject-introspection
++    wrapGAppsHook3
 +  ];
 +
-+  pythonImportsCheck = [ "blivet" ];
++  buildInputs = [ gtk3 ];
 +
-+  # Even unit tests require a system D-Bus.
-+  # TODO: Write a NixOS VM test?
-+  doCheck = false;
++  dependencies = [
++    python3.pkgs.blivet
++    python3.pkgs.pyparted
++    python3.pkgs.pid
++  ];
 +
-+  # Fails with: TypeError: don't know how to make test from:
-+  # <blivet.static_data.luks_data.LUKS_Data object at 0x7ffff4a34b90>
-+  dontUseSetuptoolsCheck = true;
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=(
++      ''${gappsWrapperArgs[@]}
++      --prefix XDG_DATA_DIRS : ${adwaita-icon-theme}/share
++    )
++  '';
++
++  passthru.tests.version = testers.testVersion { package = blivet-gui; };
 +
 +  meta = {
-+    description = "Python module for system storage configuration";
-+    homepage = "https://github.com/storaged-project/blivet";
-+    license = [
-+      lib.licenses.gpl2Plus
-+      lib.licenses.lgpl2Plus
-+    ];
++    description = "GUI tool for storage configuration using blivet library";
++    homepage = "https://fedoraproject.org/wiki/Blivet";
++    license = lib.licenses.gpl2Plus;
++    mainProgram = "blivet-gui";
 +    maintainers = with lib.maintainers; [ cybershadow ];
 +    platforms = lib.platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dadaea76efec..84ce5b5e84a8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1686,6 +1686,8 @@ self: super: with self; {
- 
-   blis = callPackage ../development/python-modules/blis { };
- 
-+  blivet = callPackage ../development/python-modules/blivet { };
-+
-   blobfile = callPackage ../development/python-modules/blobfile { };
- 
-   blockchain = callPackage ../development/python-modules/blockchain { };

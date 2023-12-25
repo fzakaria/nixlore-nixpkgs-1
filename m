@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-23.11] php: 8.1.27, 8.2.14, 8.3.1
-Date: Mon, 25 Dec 2023 23:02:41 +0000
-Message-ID: <276801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] php81: 8.1.26 -> 8.1.27
+Date: Mon, 25 Dec 2023 23:02:42 +0000
+Message-ID: <276801.patch.6f05dccc9628@nixpkgs.nixlore.dev>
+In-Reply-To: <276801@nixpkgs.nixlore.dev>
+References: <276801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276801/commits/6f05dccc962837b89ac867581c0280b0fa11baab
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #275887.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e028a52d6f26cc2b9aad598fd941717b1b2b125c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/276801
-base-commit: 659d2348a54c38ce05f6d05f72488a5f88f27813
+ pkgs/development/interpreters/php/8.1.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
+index 5f5be6b3d1d8..3082f8b85b62 100644
+--- a/pkgs/development/interpreters/php/8.1.nix
++++ b/pkgs/development/interpreters/php/8.1.nix
+@@ -2,10 +2,9 @@
+ 
+ let
+   base = callPackage ./generic.nix (_args // {
+-    version = "8.1.26";
+-    hash = "sha256-g73iSchKoaBDqMjQ7qCTRcLK5puXhM3wIin8kW+7nqA=";
++    version = "8.1.27";
++    hash = "sha256-oV/XPqRPLfMLB9JHhuB9GUiw6j7tC4uEVzXVANwov/E=";
+   });
+-
+ in
+ base.withExtensions ({ all, ... }: with all; ([
+   bcmath

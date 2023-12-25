@@ -1,19 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "NasaGeek" <NasaGeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saga: 9.2.0 -> 9.3.0
-Date: Mon, 25 Dec 2023 06:59:15 +0000
-Message-ID: <276420.c1868797370@nixpkgs.nixlore.dev>
-In-Reply-To: <276420@nixpkgs.nixlore.dev>
-References: <276420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supercronic: 0.2.27 -> 0.2.29
+Date: Mon, 25 Dec 2023 07:00:11 +0000
+Message-ID: <276429.r1795744096@nixpkgs.nixlore.dev>
+In-Reply-To: <276429@nixpkgs.nixlore.dev>
+References: <276429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276420#issuecomment-1868797370
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276429#pullrequestreview-1795744096
+X-GitHub-Login: NasaGeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 276420` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- saga
+Reviewed-by: NasaGeek <NasaGeek@users.noreply.github.com>

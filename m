@@ -1,38 +1,27 @@
-From: "Zane van Iperen" <zane@zanevaniperen.com>
+From: "farnoy" <farnoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcec: enable the "Linux CEC Framework".
-Date: Mon, 25 Dec 2023 10:54:40 +0000
-Message-ID: <276686.patch.f544c46984b3@nixpkgs.nixlore.dev>
-In-Reply-To: <276686@nixpkgs.nixlore.dev>
-References: <276686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_3: 3.3.0-rc1 -> 3.3.0
+Date: Mon, 25 Dec 2023 11:04:40 +0000
+Message-ID: <276648.r1795852032@nixpkgs.nixlore.dev>
+In-Reply-To: <276648@nixpkgs.nixlore.dev>
+References: <276648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276686/commits/f544c46984b35e0120b2bee731d146278d340b17
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276648#pullrequestreview-1795852032
+X-GitHub-Login: farnoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per documentation [1].
+Approved.
 
-[1]: https://github.com/Pulse-Eight/libcec/blob/master/docs/README.linux.md?plain=1#L57
----
- pkgs/development/libraries/libcec/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Builds & runs fine here
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.7-arch1-1, Arch Linux, noversion, rolling`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.19.1`
+ - nixpkgs: `/home/kuba/.nix-defexpr/channels/nixpkgs`
+```
 
-diff --git a/pkgs/development/libraries/libcec/default.nix b/pkgs/development/libraries/libcec/default.nix
-index 1d6fd44acb69..90ffcb01cf91 100644
---- a/pkgs/development/libraries/libcec/default.nix
-+++ b/pkgs/development/libraries/libcec/default.nix
-@@ -29,7 +29,11 @@ stdenv.mkDerivation rec {
-   buildInputs = [ udev libcec_platform ] ++
-     lib.optional withLibraspberrypi libraspberrypi;
- 
--  cmakeFlags = [ "-DBUILD_SHARED_LIBS=1" ];
-+  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=1"
-+  ] ++ lib.optionals stdenv.isLinux [
-+    "-DHAVE_LINUX_API=1"
-+  ];
- 
-   meta = with lib; {
-     description = "Allows you (with the right hardware) to control your device with your TV remote control using existing HDMI cabling";
+Reviewed-by: farnoy <farnoy@users.noreply.github.com>

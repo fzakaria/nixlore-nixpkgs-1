@@ -1,27 +1,23 @@
-From: "br337" <br337@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nlohmann_json_schema_validator: init at 2.3.0
-Date: Mon, 25 Dec 2023 13:27:57 +0000
-Message-ID: <275224.rc1436090927@nixpkgs.nixlore.dev>
-In-Reply-To: <275224.rc1435165611@nixpkgs.nixlore.dev>
-References: <275224@nixpkgs.nixlore.dev> <275224.rc1435165611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rust: set sourceProvenance for bootstrap binary
+Date: Mon, 25 Dec 2023 13:37:51 +0000
+Message-ID: <275214.rc1436092698@nixpkgs.nixlore.dev>
+In-Reply-To: <275214.patch.e25b2d4e377b@nixpkgs.nixlore.dev>
+References: <275214@nixpkgs.nixlore.dev> <275214.patch.e25b2d4e377b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275224#discussion_r1436090927
-X-GitHub-Login: br337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275214#discussion_r1436092698
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix b/pkgs/by-name/nl/nlohmann_json_schema_validator/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "JSON schema validator for JSON for Modern C++";
-> +    homepage = "https://github.com/pboettch/json-schema-validator";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ br337 ];
-> +    platforms = lib.platforms.all;
-> +  };
+> diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
+> @@ -71,6 +72,7 @@ rec {
+>  
+>      meta = with lib; {
+>        homepage = "http://www.rust-lang.org/";
+> +      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+>        description = "A safe, concurrent, practical language";
 
-So should I implement this change now or should I resolve the issue without further changes?
+This description is also obviously wrong.

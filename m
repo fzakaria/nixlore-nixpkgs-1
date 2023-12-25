@@ -1,38 +1,51 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: opencv4.cxxdev: deps not propagated when cudaSupport=false
-Date: Mon, 25 Dec 2023 11:45:15 +0000
-Message-ID: <276691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/languagetool: add jvm options
+Date: Mon, 25 Dec 2023 11:46:22 +0000
+Message-ID: <276692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276691
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276692
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+## Description of changes
 
-In https://github.com/NixOS/nixpkgs/pull/271078 I introduced an ugly hack meant to solve the issue that packages like `opencv4` and `python3Packages.torch` declare some dependencies public, enforcing their (cmake) consumers to know details of the flags with which they had been built. E.g. when one builds opencv with cuda support, the `OpenCVConfig.cmake` contains `find_package(CUDAToolkit REQURIED ...)`. The immediate solution to this issue is `propagatedBuildInputs` (a package using opencv doens't have to know about cuda, because opencv propagates it). CUDA being a heavy dependency we don't want to keep at runtime (e.g. in the python `withPackages` environments), the hack in https://github.com/NixOS/nixpkgs/pull/271078 introduces a new output named `cxxdev` used just for propagating the cmake dependencies. The ugly hack probably won't be required once we have https://github.com/NixOS/nixpkgs/pull/102613 or https://github.com/NixOS/nixpkgs/pull/102613
+Languagetool server can use quite a lot of memory, so it is useful to be able to pass JVM options such as `-Xmx` and others.
 
-The ugly hack works fine when the `setupCudaHook` is sourced by the derivation declaring the cxxdev output, because it propagates all the other outputs: https://github.com/NixOS/nixpkgs/blob/f388642433ce2124533ff29d683efdf3737ac632/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook.sh#L108-L117
+Also added systemd service restart on failure
 
-The ugly hack's currently broken in `opencv4` with `cudaSupport = false` because the real `dev` output isn't propagated in the non-cuda branch.
+## Things done
 
-### Steps to reproduce
-
-- `nix build github:SomeoneSerge/nixpkgs/fix/opensfm-opencv-cuda#python3Packages.opensfm` (broken)
-- `nix build -I nixpkgs=flake:github:SomeoneSerge/nixpkgs/fix/opensfm-opencv-cuda -f '<nixpkgs>' --arg config '{ cudaSupport = true; cudaCapabilities = [ "8.6" ]; cudaEnableForwardCompat = false; allowUnfree = true; }' -L python3Packages.opensfm` (works)
-
-## Technical details
-```
-❯ nix flake metadata github:SomeoneSerge/nixpkgs/fix/opensfm-opencv-cuda
-Resolved URL:  github:SomeoneSerge/nixpkgs/fix/opensfm-opencv-cuda
-Locked URL:    github:SomeoneSerge/nixpkgs/56066347c4561a3b261a59658f3b25daab68a063
-Description:   A collection of packages for the Nix package manager
-Path:          /nix/store/h3b7vp0pwkracc3zp6vzw01h51l8cq4n-source
-Revision:      56066347c4561a3b261a59658f3b25daab68a063
-Last modified: 2023-12-17 00:45:24
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/276691
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276692
+base-commit: 01383f9817013def79fee3bf64f764fddace18fa

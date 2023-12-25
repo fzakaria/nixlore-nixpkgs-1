@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ralismark" <ralismark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traceroute: 2.1.3 -> 2.1.5
-Date: Sun, 24 Dec 2023 23:58:18 +0000
-Message-ID: <276480.merged.1703462298@nixpkgs.nixlore.dev>
-In-Reply-To: <276480@nixpkgs.nixlore.dev>
-References: <276480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deepfilternet: init at 0.5.6
+Date: Mon, 25 Dec 2023 00:49:09 +0000
+Message-ID: <276460.c1868630449@nixpkgs.nixlore.dev>
+In-Reply-To: <276460@nixpkgs.nixlore.dev>
+References: <276460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276480
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276460#issuecomment-1868630449
+X-GitHub-Login: ralismark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65a62c9f75dc97714f836cae40656c254261f7a3.
+Result of `nixpkgs-review pr 276460` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- deepfilternet-ladspa

@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.05] libde265: 1.0.14 -> 1.0.15
-Date: Mon, 25 Dec 2023 23:56:50 +0000
-Message-ID: <276798.merged.1703548610@nixpkgs.nixlore.dev>
-In-Reply-To: <276798@nixpkgs.nixlore.dev>
-References: <276798@nixpkgs.nixlore.dev>
+Subject: Re: Inkscape throws segementation fault
+Date: Mon, 25 Dec 2023 23:59:12 +0000
+Message-ID: <276811.c1869157466@nixpkgs.nixlore.dev>
+In-Reply-To: <276811@nixpkgs.nixlore.dev>
+References: <276811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276798
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276811#issuecomment-1869157466
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.05 as 896dc0f9dce7bb04b58790e766adcc9913967fbc.
+This looks like a duplicate of https://github.com/NixOS/nixpkgs/issues/274240, it should be resolved by #275702

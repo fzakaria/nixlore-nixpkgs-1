@@ -1,27 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gjs: remove dependency on gtk3 when tests are disabled; nixos/no-x-libs: add gjs
-Date: Mon, 25 Dec 2023 20:43:51 +0000
-Message-ID: <276773.rc1436151323@nixpkgs.nixlore.dev>
-In-Reply-To: <276773.patch.945a05f5ab10@nixpkgs.nixlore.dev>
-References: <276773@nixpkgs.nixlore.dev> <276773.patch.945a05f5ab10@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] unison-ucm: 0.5.11 -> 0.5.12
+Date: Mon, 25 Dec 2023 20:45:34 +0000
+Message-ID: <276776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276773#discussion_r1436151323
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276776
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
-> @@ -107,12 +107,12 @@ in stdenv.mkDerivation rec {
-> [...]
-> -    installedTestsSchemaDatadir="$installedTests/share/gsettings-schemas/${pname}-${version}"
-> +    installedTestsSchemaDatadir="$installedTests/share/gsettings-schemas/gjs-${finalAttrs.version}"
->      mkdir -p "$installedTestsSchemaDatadir"
->      mv "$installedTests/share/glib-2.0" "$installedTestsSchemaDatadir"
->    '';
->  
-> -  postFixup = ''
-> +  postFixup = lib.optionalString finalAttrs.finalPackage.doCheck ''
+Bot-based backport to `release-23.11`, triggered by a label in #275904.
 
-Installed tests are orthogonal to `doCheck`.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276776
+base-commit: 659d2348a54c38ce05f6d05f72488a5f88f27813

@@ -1,12 +1,12 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libkrunfw: 3.11.0 -> 4.0.0
-Date: Mon, 25 Dec 2023 16:18:09 +0000
-Message-ID: <276738.patch.80d9a1eae525@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libkrun: 1.5.1 -> 1.7.2
+Date: Mon, 25 Dec 2023 16:18:10 +0000
+Message-ID: <276738.patch.0bafb36f0eb9@nixpkgs.nixlore.dev>
 In-Reply-To: <276738@nixpkgs.nixlore.dev>
 References: <276738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276738/commits/80d9a1eae52555aeddf880609daef52d4d4acaad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276738/commits/0bafb36f0eb98db89893b5a3d9a10d027de91bc2
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,84 +14,116 @@ Content-Transfer-Encoding: 8bit
 
 drops darwin support due to upstream no longer providing prebuilt images
 
-Diff: https://github.com/containers/libkrunfw/compare/v3.11.0...v4.0.0
+Diff: https://github.com/containers/libkrun/compare/v1.5.1...v1.7.2
 ---
- .../libraries/libkrunfw/default.nix           | 44 ++++++++++---------
- 1 file changed, 24 insertions(+), 20 deletions(-)
+ .../development/libraries/libkrun/default.nix | 46 ++++++++-----------
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 2 files changed, 19 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/development/libraries/libkrunfw/default.nix b/pkgs/development/libraries/libkrunfw/default.nix
-index 3b4bf0855d0f..f4f67db652ca 100644
---- a/pkgs/development/libraries/libkrunfw/default.nix
-+++ b/pkgs/development/libraries/libkrunfw/default.nix
-@@ -10,39 +10,44 @@
+diff --git a/pkgs/development/libraries/libkrun/default.nix b/pkgs/development/libraries/libkrun/default.nix
+index b924dc5e3907..dbee4c9a3582 100644
+--- a/pkgs/development/libraries/libkrun/default.nix
++++ b/pkgs/development/libraries/libkrun/default.nix
+@@ -1,62 +1,53 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchurl
+ , rustPlatform
+ , cargo
+ , pkg-config
+-, dtc
+ , glibc
+ , openssl
+-, libiconv
+ , libkrunfw
+ , rustc
+-, Hypervisor
  , sevVariant ? false
  }:
  
--assert sevVariant -> stdenv.isx86_64;
  stdenv.mkDerivation rec {
-   pname = "libkrunfw";
--  version = "3.11.0";
-+  version = "4.0.0";
+   pname = "libkrun";
+-  version = "1.5.1";
++  version = "1.7.2";
  
 -  src = if stdenv.isLinux then fetchFromGitHub {
 +  src = fetchFromGitHub {
      owner = "containers";
 -    repo = pname;
 -    rev = "v${version}";
--    hash = "sha256-p5z3Dc7o/Ja3K0VlOWIPc0qOIU5p+JSxWe7QiVQNkjs=";
+-    hash = "sha256-N9AkG+zkjQHNaaCVrEpMfWUN9bQNHjMA2xi5NUulF5A=";
 -  } else fetchurl {
--    url = "https://github.com/containers/libkrunfw/releases/download/v${version}/v${version}-with_macos_prebuilts.tar.gz";
--    hash = "sha256-XcdsK8L5NwMgelSMhE2YKYxaAin/3p/+GrljGGZpK5Y=";
-+    repo = "libkrunfw";
+-    url = "https://github.com/containers/libkrun/releases/download/v${version}/v${version}-with_macos_prebuilts.tar.gz";
+-    hash = "sha256-8hPbnZtDbiVdwBrtxt4nZ/QA2OFtui2VsQlaoOmWybo=";
++    repo = "libkrun";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-9oVl4mlJE7QHeehG86pbh7KdShZNUGwlnO75k/F/PQ0=";
++    hash = "sha256-cP+Pxl/9QIsoGysXTBZJ86q57cIMA7TJenMWtcOI+Y4=";
    };
  
-   kernelSrc = fetchurl {
--    url = "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.2.9.tar.xz";
--    hash = "sha256-kDRJwWTAPw50KqzJIOGFY1heB6KMbLeeD9bDZpX9Q/U=";
-+    url = "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.4.7.tar.xz";
-+    hash = "sha256-3hQ8th3Kp1bAX1b/NRRDFtgQYVgZUYoz40dU8GTEp9g=";
+   cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit src;
+-    hash = "sha256-nbtp7FP+ObVGfDOEzTt4Z7TZwcNlREczTKIAXGSflZU=";
++    inherit pname version src;
++    hash = "sha256-qVyHC015QJEt6LZ8br3H0nucYKhYGBMtyB2IBaixTqk=";
    };
  
--  preBuild = ''
-+  postPatch = ''
-     substituteInPlace Makefile \
--      --replace 'curl $(KERNEL_REMOTE) -o $(KERNEL_TARBALL)' 'ln -s $(kernelSrc) $(KERNEL_TARBALL)' \
--      --replace 'gcc' '$(CC)'
-+      --replace 'curl $(KERNEL_REMOTE) -o $(KERNEL_TARBALL)' 'ln -s $(kernelSrc) $(KERNEL_TARBALL)'
-   '';
- 
--  nativeBuildInputs = [ flex bison bc python3 python3.pkgs.pyelftools ];
--  buildInputs = lib.optionals stdenv.isLinux [ elfutils ];
-+  nativeBuildInputs = [
-+    flex
-+    bison
-+    bc
-+    python3
-+    python3.pkgs.pyelftools
-+  ];
-+
-+  buildInputs = [
-+    elfutils
+   nativeBuildInputs = [
+     rustPlatform.cargoSetupHook
+     cargo
+     rustc
+-  ] ++ lib.optional sevVariant pkg-config;
++  ] ++ lib.optionals sevVariant [
++    pkg-config
 +  ];
  
-   makeFlags = [
-     "PREFIX=${placeholder "out"}"
--    "SONAME_Darwin=-Wl,-install_name,${placeholder "out"}/lib/libkrunfw.dylib"
--  ] ++ lib.optional sevVariant "SEV=1";
+   buildInputs = [
+     (libkrunfw.override { inherit sevVariant; })
+-  ] ++ lib.optionals stdenv.isLinux [
+     glibc
+     glibc.static
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    libiconv
+-    Hypervisor
+-    dtc
+-  ] ++ lib.optional sevVariant openssl;
++  ] ++ lib.optionals sevVariant [
++    openssl
++  ];
+ 
+-  makeFlags = [ "PREFIX=${placeholder "out"}" ]
+-    ++ lib.optional sevVariant "SEV=1";
+-
+-  postFixup = lib.optionalString stdenv.isDarwin ''
+-    install_name_tool -id $out/lib/libkrun.dylib $out/lib/libkrun.${version}.dylib
+-  '';
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
 +  ] ++ lib.optionals sevVariant [
 +    "SEV=1"
 +  ];
  
-   enableParallelBuilding = true;
- 
-@@ -51,7 +56,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/containers/libkrunfw";
-     license = with licenses; [ lgpl2Only lgpl21Only ];
+   meta = with lib; {
+     description = "A dynamic library providing Virtualization-based process isolation capabilities";
+@@ -64,6 +55,5 @@ stdenv.mkDerivation rec {
+     license = licenses.asl20;
      maintainers = with maintainers; [ nickcao ];
--    platforms = [ "x86_64-linux" "aarch64-darwin" ];
+     platforms = libkrunfw.meta.platforms;
 -    sourceProvenance = with sourceTypes; lib.optionals stdenv.isDarwin [ binaryNativeCode ];
-+    platforms = [ "x86_64-linux" ];
    };
  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ffe6bf488f88..75b3b3115942 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28061,9 +28061,7 @@ with pkgs;
+ 
+   libdatachannel = callPackage ../development/libraries/libdatachannel { };
+ 
+-  libkrun = callPackage ../development/libraries/libkrun {
+-    inherit (darwin.apple_sdk.frameworks) Hypervisor;
+-  };
++  libkrun = callPackage ../development/libraries/libkrun { };
+ 
+   libkrun-sev = libkrun.override { sevVariant = true; };
+ 

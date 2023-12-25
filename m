@@ -1,23 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.poll: init at 0.3.1
-Date: Mon, 25 Dec 2023 18:23:39 +0000
-Message-ID: <276114.c1869077136@nixpkgs.nixlore.dev>
-In-Reply-To: <276114@nixpkgs.nixlore.dev>
-References: <276114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certificate-ripper: init at 2.2.0
+Date: Mon, 25 Dec 2023 18:34:32 +0000
+Message-ID: <276299.c1869080006@nixpkgs.nixlore.dev>
+In-Reply-To: <276299@nixpkgs.nixlore.dev>
+References: <276299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276114#issuecomment-1869077136
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276299#issuecomment-1869080006
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The `kqueue` input must be propagated.
-> 
-> Sounds good!
-> 
-> For future reference, how can you tell that it needs to be propagated?
+It seems like the tests are running fine on darwin as well, and it also seems to compile fine.
 
-When you build it you can check in the META file (if I remember the name correctly) to see what packages are "required", those are needed at runtime and should be propagated.
-
-I should really write a blog post about these small tips and tricks that you pick up over time.
+@Hakky54 could you please check if the darwin build(s) also run fine?

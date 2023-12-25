@@ -1,47 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] x16-emulator: 44 -> 46
-Date: Mon, 25 Dec 2023 04:23:12 +0000
-Message-ID: <276621.patch.999fcf3851f1@nixpkgs.nixlore.dev>
-In-Reply-To: <276621@nixpkgs.nixlore.dev>
-References: <276621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lirc: fix cross-compilation
+Date: Mon, 25 Dec 2023 04:24:07 +0000
+Message-ID: <276622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276621/commits/999fcf3851f141faab94567bd80347197711cdd8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276622
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/commanderx16/emulator.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/emulators/commanderx16/emulator.nix b/pkgs/applications/emulators/commanderx16/emulator.nix
-index 9da865057739..747bbb81131c 100644
---- a/pkgs/applications/emulators/commanderx16/emulator.nix
-+++ b/pkgs/applications/emulators/commanderx16/emulator.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "x16-emulator";
--  version = "44";
-+  version = "46";
- 
-   src = fetchFromGitHub {
-     owner = "X16Community";
-     repo = "x16-emulator";
-     rev = "r${finalAttrs.version}";
--    hash = "sha256-NDtfbhqGldxtvWQf/t6UnMRjI2DR7JYKbm2KFAMZhHY=";
-+    hash = "sha256-cYr6s69eua1hCFqNkcomZDK9akxBqMTIaGqOl/YX2kc=";
-   };
- 
-   postPatch = ''
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook preInstall
- 
-     install -Dm 755 -t $out/bin/ x16emu
--    install -Dm 444 -t $out/share/doc/x16-emulator/ README.md
-+    install -Dm 464 -t $out/share/doc/x16-emulator/ README.md
- 
-     runHook postInstall
-   '';
+s/pkg-config/$PREFIX-pkg-config because PKG_CONFIG= doesn't work.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/276482.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] x86_64-linux -> aarch64-multiplatform
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276622
+base-commit: 86b7775ff38a6f12529691d8bc39ffb7d219f5a2

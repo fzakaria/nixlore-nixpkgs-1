@@ -1,19 +1,19 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdsingleapplication: 1.0.0 -> 1.1.0
-Date: Mon, 25 Dec 2023 04:37:49 +0000
-Message-ID: <276118.r1795696980@nixpkgs.nixlore.dev>
-In-Reply-To: <276118@nixpkgs.nixlore.dev>
-References: <276118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saga: 9.2.0 -> 9.3.0
+Date: Mon, 25 Dec 2023 06:59:15 +0000
+Message-ID: <276420.c1868797370@nixpkgs.nixlore.dev>
+In-Reply-To: <276420@nixpkgs.nixlore.dev>
+References: <276420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276118#pullrequestreview-1795696980
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276420#issuecomment-1868797370
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 276420` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-thanks bot
+  1 package built:
 
-Reviewed-by: hellwolf <hellwolf@users.noreply.github.com>
+- saga

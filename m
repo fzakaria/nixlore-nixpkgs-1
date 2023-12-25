@@ -1,36 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CyberShadow" <CyberShadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alsa-lib: 1.2.9 -> 1.2.11
-Date: Mon, 25 Dec 2023 08:22:48 +0000
-Message-ID: <276663.patch.db05de2c35d5@nixpkgs.nixlore.dev>
-In-Reply-To: <276663@nixpkgs.nixlore.dev>
-References: <276663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] blivet-gui: init at 2.5.0
+Date: Mon, 25 Dec 2023 08:23:45 +0000
+Message-ID: <276662.rc1436011610@nixpkgs.nixlore.dev>
+In-Reply-To: <276662.patch.1813aaf111ab@nixpkgs.nixlore.dev>
+References: <276662@nixpkgs.nixlore.dev> <276662.patch.1813aaf111ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276663/commits/db05de2c35d51d480ed1b87e8ee7db31018bda37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276662#discussion_r1436011610
+X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alsa-lib/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -1735,6 +1737,8 @@ self: super: with self; {
+>  
+>    busypie = callPackage ../development/python-modules/busypie { };
+>  
+> +  bytesize = toPythonModule (pkgs.libbytesize);
 
-diff --git a/pkgs/by-name/al/alsa-lib/package.nix b/pkgs/by-name/al/alsa-lib/package.nix
-index f0eb34906073..f22f68d19cf8 100644
---- a/pkgs/by-name/al/alsa-lib/package.nix
-+++ b/pkgs/by-name/al/alsa-lib/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "alsa-lib";
--  version = "1.2.9";
-+  version = "1.2.11";
- 
-   src = fetchurl {
-     url = "mirror://alsa/lib/${finalAttrs.pname}-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-3JxkP9xMz9BXLMaFhY3UHgivtYPzBGCzF+QYgnX2FbI=";
-+    hash = "sha256-nz8vabmV+a03NZBy+8aaOoi/uggfyD6b4w4UZieVu00=";
-   };
- 
-   patches = [
+Is this OK?

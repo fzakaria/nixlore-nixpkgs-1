@@ -1,15 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] micro: init at 2.0.13
-Date: Mon, 25 Dec 2023 18:56:20 +0000
-Message-ID: <276746.c1869085770@nixpkgs.nixlore.dev>
-In-Reply-To: <276746@nixpkgs.nixlore.dev>
-References: <276746@nixpkgs.nixlore.dev>
+Subject: Re: Steam games fail to launch
+Date: Mon, 25 Dec 2023 18:58:59 +0000
+Message-ID: <276755.c1869086400@nixpkgs.nixlore.dev>
+In-Reply-To: <276755@nixpkgs.nixlore.dev>
+References: <276755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276746#issuecomment-1869085770
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276755#issuecomment-1869086400
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-micro is already [in](https://github.com/NixOS/nixpkgs/blob/fd6565d8b8aa30c679e613d596a2ae71b8d5a03a/pkgs/applications/editors/micro/default.nix) nixpkgs
+Did you do any rebuilds between rebooting and starting steam? Or are you starting steam right after logging in?

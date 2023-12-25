@@ -1,47 +1,54 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui@inbox.lv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ibus-libpinyin: 1.15.3 -> 1.15.6
-Date: Mon, 25 Dec 2023 08:59:04 +0000
-Message-ID: <276667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibus-libpinyin: 1.15.3 -> 1.15.6
+Date: Mon, 25 Dec 2023 08:59:05 +0000
+Message-ID: <276667.patch.c3b7ccb6f4fb@nixpkgs.nixlore.dev>
+In-Reply-To: <276667@nixpkgs.nixlore.dev>
+References: <276667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276667/commits/c3b7ccb6f4fb3f6660631af2a9ac9a0127973582
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../inputmethods/ibus-engines/ibus-libpinyin/default.nix  | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276667
-base-commit: ed1a16e8869a2bf54b9f2bb3e7a7fd48cab7d197
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix
+index 084f1c2dfe21..ccabc9b58444 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix
+@@ -14,19 +14,19 @@
+ , python3
+ , lua
+ , opencc
+-, libsoup
++, libsoup_3
+ , json-glib
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ibus-libpinyin";
+-  version = "1.15.3";
++  version = "1.15.6";
+ 
+   src = fetchFromGitHub {
+     owner = "libpinyin";
+     repo = "ibus-libpinyin";
+     rev = version;
+-    hash = "sha256-6M4tgIpMQul3R8xI29vyPIWX0n6YItZhdVA8vT9FIRw=";
++    hash = "sha256-cfV/VBCVtwI4qDwuU2563jMjxQqDs7VXGxkFn4w8IqM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+     db
+     lua
+     opencc
+-    libsoup
++    libsoup_3
+     json-glib
+   ];
+ 

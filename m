@@ -1,17 +1,20 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `sudo systemctl edit` uses GNU `nano`
-Date: Mon, 25 Dec 2023 22:19:54 +0000
-Message-ID: <276778.c1869135189@nixpkgs.nixlore.dev>
-In-Reply-To: <276778@nixpkgs.nixlore.dev>
-References: <276778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfce4-docklike-plugin: 0.4.1 -> 0.4.2
+Date: Mon, 25 Dec 2023 22:20:06 +0000
+Message-ID: <276733.c1869135249@nixpkgs.nixlore.dev>
+In-Reply-To: <276733@nixpkgs.nixlore.dev>
+References: <276733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276778#issuecomment-1869135189
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276733#issuecomment-1869135249
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The behaviour you see is also consistent with the manpages, see https://www.mankier.com/1/systemctl#Environment-%24SYSTEMD_EDITOR:
+Result of `nixpkgs-review pr 276733` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> If neither $SYSTEMD_EDITOR nor $EDITOR nor $VISUAL are present or if it is set to an empty string or if their execution failed, systemctl will try to execute well known editors in this order: editor(1), [nano(1)](https://www.mankier.com/1/nano), [vim(1)](https://www.mankier.com/1/vim), [vi(1)](https://www.mankier.com/1/vim).
+  2 packages built:
+
+- xfce.xfce4-docklike-plugin
+- xfce.xfce4-docklike-plugin.dev

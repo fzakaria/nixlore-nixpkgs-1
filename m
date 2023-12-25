@@ -1,67 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gjs: add option to avoid installing tests to avoid dependency on gtk3
-Date: Mon, 25 Dec 2023 20:29:24 +0000
-Message-ID: <276773.patch.945a05f5ab10@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/no-x-libs: add gjs
+Date: Mon, 25 Dec 2023 20:29:25 +0000
+Message-ID: <276773.patch.6b73be0ca5c3@nixpkgs.nixlore.dev>
 In-Reply-To: <276773@nixpkgs.nixlore.dev>
 References: <276773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276773/commits/945a05f5ab1030ec5519113d6c68af56c60aca15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276773/commits/6b73be0ca5c37221ab1ce22f087753dbc0108a45
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gjs/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ nixos/modules/config/no-x-libs.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
-index edcb29f3ccb7..ae0730873b8e 100644
---- a/pkgs/development/libraries/gjs/default.nix
-+++ b/pkgs/development/libraries/gjs/default.nix
-@@ -23,20 +23,21 @@
- , which
- , xvfb-run
- , nixosTests
-+, installTests ? true
- }:
- 
- let
-   testDeps = [
-     gtk3 atk pango.out gdk-pixbuf harfbuzz
-   ];
--in stdenv.mkDerivation rec {
-+in stdenv.mkDerivation (finalAttrs: {
-   pname = "gjs";
-   version = "1.78.0";
- 
-   outputs = [ "out" "dev" "installedTests" ];
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor finalAttrs.version}/gjs-${finalAttrs.version}.tar.xz";
-     sha256 = "sha256-+6og4JF2aIMIAPkpUWiPn8CPASlq/9XNtLNfdQvifck=";
-   };
- 
-@@ -107,12 +108,12 @@ in stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     # TODO: make the glib setup hook handle moving the schemas in other outputs.
--    installedTestsSchemaDatadir="$installedTests/share/gsettings-schemas/${pname}-${version}"
-+    installedTestsSchemaDatadir="$installedTests/share/gsettings-schemas/gjs-${finalAttrs.version}"
-     mkdir -p "$installedTestsSchemaDatadir"
-     mv "$installedTests/share/glib-2.0" "$installedTestsSchemaDatadir"
-   '';
- 
--  postFixup = ''
-+  postFixup = lib.optionalString installTests ''
-     wrapProgram "$installedTests/libexec/installed-tests/gjs/minijasmine" \
-       --prefix XDG_DATA_DIRS : "$installedTestsSchemaDatadir" \
-       --prefix GI_TYPELIB_PATH : "${lib.makeSearchPath "lib/girepository-1.0" testDeps}"
-@@ -145,4 +146,4 @@ in stdenv.mkDerivation rec {
-     maintainers = teams.gnome.members;
-     platforms = platforms.unix;
-   };
--}
-+})
+diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
+index 0f5888f5ea3b..4727e5b85ef2 100644
+--- a/nixos/modules/config/no-x-libs.nix
++++ b/nixos/modules/config/no-x-libs.nix
+@@ -35,6 +35,7 @@ with lib;
+       # dep of graphviz, libXpm is optional for Xpm support
+       gd = super.gd.override { withXorg = false; };
+       ghostscript = super.ghostscript.override { cupsSupport = false; x11Support = false; };
++      gjs = super.gjs.overrideAttrs { doCheck = false; installTests = false; }; # avoid test dependency on gtk3
+       gobject-introspection = super.gobject-introspection.override { x11Support = false; };
+       gpsd = super.gpsd.override { guiSupport = false; };
+       graphviz = super.graphviz-nox;

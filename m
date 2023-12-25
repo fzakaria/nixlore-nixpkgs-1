@@ -1,22 +1,17 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] blivet-gui: init at 2.5.0
-Date: Mon, 25 Dec 2023 15:47:01 +0000
-Message-ID: <276662.rc1436117224@nixpkgs.nixlore.dev>
-In-Reply-To: <276662.rc1436011610@nixpkgs.nixlore.dev>
-References: <276662@nixpkgs.nixlore.dev> <276662.rc1436011610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zef: 0.21.1 -> 0.21.2
+Date: Mon, 25 Dec 2023 15:47:18 +0000
+Message-ID: <276644.r1795919640@nixpkgs.nixlore.dev>
+In-Reply-To: <276644@nixpkgs.nixlore.dev>
+References: <276644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276662#discussion_r1436117224
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276644#pullrequestreview-1795919640
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -1735,6 +1737,8 @@ self: super: with self; {
->  
->    busypie = callPackage ../development/python-modules/busypie { };
->  
-> +  bytesize = toPythonModule (pkgs.libbytesize);
+Approved.
 
-It is not. Fixed.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

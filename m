@@ -1,42 +1,31 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "becknik" <becknik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: always set `-buildid=` as ldflag
-Date: Mon, 25 Dec 2023 23:15:20 +0000
-Message-ID: <276685.c1869147889@nixpkgs.nixlore.dev>
-In-Reply-To: <276685@nixpkgs.nixlore.dev>
-References: <276685@nixpkgs.nixlore.dev>
+Subject: Re: `sudo systemctl edit` uses GNU `nano`
+Date: Mon, 25 Dec 2023 23:18:53 +0000
+Message-ID: <276778.c1869148629@nixpkgs.nixlore.dev>
+In-Reply-To: <276778@nixpkgs.nixlore.dev>
+References: <276778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276685#issuecomment-1869147889
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276778#issuecomment-1869148629
+X-GitHub-Login: becknik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also set `buildid` in `buildGoPackage`.
+Okay then, thanks for your (fast) answer. I'm not that familiar with sudo.
 
-```diff
-diff --git a/pkgs/build-support/go/package.nix b/pkgs/build-support/go/package.nix
-index 7e099b76f0b7..55c8c1390b5b 100644
---- a/pkgs/build-support/go/package.nix
-+++ b/pkgs/build-support/go/package.nix
-@@ -37,6 +37,8 @@
- 
- , CGO_ENABLED ? go.CGO_ENABLED
- 
-+, ldflags ? [ ]
-+
- # needed for buildFlags{,Array} warning
- , buildFlags ? ""
- , buildFlagsArray ? ""
-@@ -91,6 +93,9 @@ let
- 
-     GOARM = toString (lib.intersectLists [(stdenv.hostPlatform.parsed.cpu.version or "")] ["5" "6" "7"]);
- 
-+    # If not set to an explicit value, set the buildid empty for reproducibility.
-+    ldflags = ldflags ++ lib.optionals (!lib.any (lib.hasPrefix "-buildid=") ldflags) [ "-buildid=" ];
-+
-     configurePhase = args.configurePhase or (''
-       runHook preConfigure
- 
+[This](https://unix.stackexchange.com/a/408419) StackExchange answer to a user with the same question has a solution. Can't we just append `Defaults:root,%wheel  env_keep += "EDITOR"` to `/etc/sudoers` to enable the pass-through of the default editor?
 
+I (as a fairly new NixOS/ Linux user) think this is something the configuration should take care of implicitly when setting a default editor.
+It should include cases where sudo is a prepended - it's just more convenient and surely won't break anything to expose this one domain-specific environment variable.
+Seems like there similar cases with the following:
+
+```shell
+$ sudo cat /etc/sudoers
+# ...
+# Keep terminfo database for root and %wheel.
+Defaults:root,%wheel env_keep+=TERMINFO_DIRS
+Defaults:root,%wheel env_keep+=TERMINFO
 ```
+
+What do you think?

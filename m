@@ -1,31 +1,51 @@
-From: "Danil Suetin" <suetin085@protonmail.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/languagetool: add restart on failure
-Date: Mon, 25 Dec 2023 11:46:24 +0000
-Message-ID: <276692.patch.571ec7031a14@nixpkgs.nixlore.dev>
-In-Reply-To: <276692@nixpkgs.nixlore.dev>
-References: <276692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/shairport-sync: fix dbus support
+Date: Mon, 25 Dec 2023 11:53:42 +0000
+Message-ID: <276693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276692/commits/571ec7031a149acf105c5b395620e3806bc8e609
-X-GitHub-Login: dani0854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276693
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Restart languageserver systemd service on fail
----
- nixos/modules/services/misc/languagetool.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Description of changes
 
-diff --git a/nixos/modules/services/misc/languagetool.nix b/nixos/modules/services/misc/languagetool.nix
-index 2db882ecb8bf..2a7e68c9053a 100644
---- a/nixos/modules/services/misc/languagetool.nix
-+++ b/nixos/modules/services/misc/languagetool.nix
-@@ -82,6 +82,7 @@ in
-         RestrictNamespaces = [ "" ];
-         SystemCallFilter = [ "@system-service" "~ @privileged" ];
-         ProtectHome = "yes";
-+        Restart = "on-failure";
-         ExecStart = ''
-           ${cfg.jrePackage}/bin/java \
-             -cp ${cfg.package}/share/languagetool-server.jar \
+Adds a policy (based off upstream's) that allows root and the configured user to own/use the main service and MPRIS interface.
+
+Note that the upstream policies cannot be directly used because we allow configuring the user.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276693
+base-commit: f388642433ce2124533ff29d683efdf3737ac632

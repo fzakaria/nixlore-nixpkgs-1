@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changie: 1.16.1 -> 1.17.0
-Date: Mon, 25 Dec 2023 14:55:47 +0000
-Message-ID: <276711.r1795910189@nixpkgs.nixlore.dev>
-In-Reply-To: <276711@nixpkgs.nixlore.dev>
-References: <276711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: add missing `meta.mainProgram`
+Date: Mon, 25 Dec 2023 15:04:23 +0000
+Message-ID: <276678.merged.1703516663@nixpkgs.nixlore.dev>
+In-Reply-To: <276678@nixpkgs.nixlore.dev>
+References: <276678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276711#pullrequestreview-1795910189
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276678
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Merged into master as 44823f6d449d3a82b58bbe3ed02c5b660f78f7bb.

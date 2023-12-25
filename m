@@ -1,56 +1,69 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "Vladimir Panteleev" <git@cy.md>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] blivet-gui: init at 2.5.0
-Date: Mon, 25 Dec 2023 08:22:34 +0000
-Message-ID: <276662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libbytesize: fix Python bindings
+Date: Mon, 25 Dec 2023 08:22:35 +0000
+Message-ID: <276662.patch.387bdb9c5e5b@nixpkgs.nixlore.dev>
+In-Reply-To: <276662@nixpkgs.nixlore.dev>
+References: <276662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276662/commits/387bdb9c5e5b712fa37525039e752fcdbf0d705b
 X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds:
-- [blivet](https://github.com/storaged-project/blivet/), a Python library for managing storage
-- [blivet-gui](https://github.com/storaged-project/blivet-gui/), a GUI using said library (something like gparted, but also supports things like LVM)
-
 ---
+ pkgs/by-name/li/libbytesize/package.nix | 12 ++++++++++--
+ pkgs/top-level/python-packages.nix      |  2 ++
+ 2 files changed, 12 insertions(+), 2 deletions(-)
 
-- Fixes #214073 and #257955
-- Obsoletes #260572
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276662
-base-commit: 8f3c3f6a0355fa4793b686a3975b56cd7f88d8aa
+diff --git a/pkgs/by-name/li/libbytesize/package.nix b/pkgs/by-name/li/libbytesize/package.nix
+index bd395682cc14..5928f4c9a7ed 100644
+--- a/pkgs/by-name/li/libbytesize/package.nix
++++ b/pkgs/by-name/li/libbytesize/package.nix
+@@ -11,7 +11,7 @@
+   mpfr,
+   pcre2,
+   pkg-config,
+-  python3,
++  python3Packages,
+   stdenv,
+ }:
+ 
+@@ -41,7 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
+     gtk-doc
+     libxslt
+     pkg-config
+-    python3
++    python3Packages.python
++    python3Packages.pythonImportsCheckHook
+   ];
+ 
+   buildInputs = [
+@@ -52,6 +53,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   strictDeps = true;
+ 
++  postInstall = ''
++    substituteInPlace $out/${python3Packages.python.sitePackages}/bytesize/bytesize.py \
++      --replace-fail 'CDLL("libbytesize.so.1")' "CDLL('$out/lib/libbytesize.so.1')"
++  '';
++
++  pythonImportsCheck = [ "bytesize" ];
++
+   meta = {
+     homepage = "https://github.com/storaged-project/libbytesize";
+     description = "Tiny library providing a C 'class' for working with arbitrary big sizes in bytes";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bb45317ec90d..dadaea76efec 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1923,6 +1923,8 @@ self: super: with self; {
+ 
+   bytecode = callPackage ../development/python-modules/bytecode { };
+ 
++  bytesize = toPythonModule (pkgs.libbytesize.override { python3Packages = self; });
++
+   bytewax = callPackage ../development/python-modules/bytewax { };
+ 
+   bz2file = callPackage ../development/python-modules/bz2file { };

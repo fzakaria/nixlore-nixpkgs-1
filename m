@@ -1,44 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkite-agent-metrics: 5.9.2 -> 5.9.3
-Date: Mon, 25 Dec 2023 11:41:27 +0000
-Message-ID: <276690.patch.6ae269357f06@nixpkgs.nixlore.dev>
-In-Reply-To: <276690@nixpkgs.nixlore.dev>
-References: <276690@nixpkgs.nixlore.dev>
+Subject: opencv4.cxxdev: deps not propagated when cudaSupport=false
+Date: Mon, 25 Dec 2023 11:45:15 +0000
+Message-ID: <276691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276690/commits/6ae269357f06bc08c054f05e09cf65a3e80678d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276691
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/buildkite-agent-metrics/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/servers/monitoring/buildkite-agent-metrics/default.nix b/pkgs/servers/monitoring/buildkite-agent-metrics/default.nix
-index 67a1218d1bd1..bf1af9e944d7 100644
---- a/pkgs/servers/monitoring/buildkite-agent-metrics/default.nix
-+++ b/pkgs/servers/monitoring/buildkite-agent-metrics/default.nix
-@@ -4,7 +4,7 @@
- }:
- buildGoModule rec {
-   pname = "buildkite-agent-metrics";
--  version = "5.9.2";
-+  version = "5.9.3";
- 
-   outputs = [ "out" "lambda" ];
- 
-@@ -12,10 +12,10 @@ buildGoModule rec {
-     owner = "buildkite";
-     repo = "buildkite-agent-metrics";
-     rev = "v${version}";
--    hash = "sha256-JYpsQUIKTlQz1VUmPfTzvgh++0p3NAoa105mvGoqgt8=";
-+    hash = "sha256-DepIptvR4i0+/45stCMErJtDeAFIDiNbhioitQ8gYBs=";
-   };
- 
--  vendorHash = "sha256-2EbZLLaddR7oWXb9H9E35foevp6gMbWfoymDf2lQuto=";
-+  vendorHash = "sha256-YEvVGtfhe/RBeuD87C2BNOFEeK40JDidX4loSLdBwhs=";
- 
-   postInstall = ''
-     mkdir -p $lambda/bin
+In https://github.com/NixOS/nixpkgs/pull/271078 I introduced an ugly hack meant to solve the issue that packages like `opencv4` and `python3Packages.torch` declare some dependencies public, enforcing their (cmake) consumers to know details of the flags with which they had been built. E.g. when one builds opencv with cuda support, the `OpenCVConfig.cmake` contains `find_package(CUDAToolkit REQURIED ...)`. The immediate solution to this issue is `propagatedBuildInputs` (a package using opencv doens't have to know about cuda, because opencv propagates it). CUDA being a heavy dependency we don't want to keep at runtime (e.g. in the python `withPackages` environments), the hack in https://github.com/NixOS/nixpkgs/pull/271078 introduces a new output named `cxxdev` used just for propagating the cmake dependencies. The ugly hack probably won't be required once we have https://github.com/NixOS/nixpkgs/pull/102613 or https://github.com/NixOS/nixpkgs/pull/102613
+
+The ugly hack works fine when the `setupCudaHook` is sourced by the derivation declaring the cxxdev output, because it propagates all the other outputs: https://github.com/NixOS/nixpkgs/blob/f388642433ce2124533ff29d683efdf3737ac632/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook.sh#L108-L117
+
+The ugly hack's currently broken in `opencv4` with `cudaSupport = false` because the real `dev` output isn't propagated in the non-cuda branch.
+
+### Steps to reproduce
+
+- `nix build github:SomeoneSerge/nixpkgs/fix/opensfm-opencv-cuda#python3Packages.opensfm` (broken)
+- `nix build -I nixpkgs=flake:github:SomeoneSerge/nixpkgs/fix/opensfm-opencv-cuda -f '<nixpkgs>' --arg config '{ cudaSupport = true; cudaCapabilities = [ "8.6" ]; cudaEnableForwardCompat = false; allowUnfree = true; }' -L python3Packages.opensfm` (works)
+
+## Technical details
+```
+❯ nix flake metadata github:SomeoneSerge/nixpkgs/fix/opensfm-opencv-cuda
+Resolved URL:  github:SomeoneSerge/nixpkgs/fix/opensfm-opencv-cuda
+Locked URL:    github:SomeoneSerge/nixpkgs/56066347c4561a3b261a59658f3b25daab68a063
+Description:   A collection of packages for the Nix package manager
+Path:          /nix/store/h3b7vp0pwkracc3zp6vzw01h51l8cq4n-source
+Revision:      56066347c4561a3b261a59658f3b25daab68a063
+Last modified: 2023-12-17 00:45:24
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276691

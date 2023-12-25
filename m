@@ -1,15 +1,38 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix home-assistant (and possibly others) dependencies on non-x86
-Date: Mon, 25 Dec 2023 09:05:36 +0000
-Message-ID: <276649.merged.1703495136@nixpkgs.nixlore.dev>
-In-Reply-To: <276649@nixpkgs.nixlore.dev>
-References: <276649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 1.17.0 -> 1.18.1
+Date: Mon, 25 Dec 2023 09:07:01 +0000
+Message-ID: <276567.r1795804937@nixpkgs.nixlore.dev>
+In-Reply-To: <276567@nixpkgs.nixlore.dev>
+References: <276567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276649
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276567#pullrequestreview-1795804937
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f92e0a3d5f8e8579d1a2fc9fc36f6c489a2a725.
+Approved.
+
+Result of `nixpkgs-review pr 276567` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built:
+
+- aba
+- celeste
+- cosmic-applets
+- cosmic-edit
+- cosmic-greeter
+- cosmic-icons
+- cosmic-panel
+- cosmic-settings
+- dogdns
+- dogdns.man
+- just
+- just.doc
+- just.man
+- kabeljau
+
+Binary works.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

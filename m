@@ -1,27 +1,27 @@
 From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django-mdeditor: init at 0.1.20
-Date: Mon, 25 Dec 2023 13:38:53 +0000
-Message-ID: <276162.rc1436092876@nixpkgs.nixlore.dev>
-In-Reply-To: <276162.rc1436053651@nixpkgs.nixlore.dev>
-References: <276162@nixpkgs.nixlore.dev> <276162.rc1436053651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] django-currentuser: init at 0.6.1
+Date: Mon, 25 Dec 2023 13:41:07 +0000
+Message-ID: <276157.rc1436093396@nixpkgs.nixlore.dev>
+In-Reply-To: <276157.patch.8ba22afa7e35@nixpkgs.nixlore.dev>
+References: <276157@nixpkgs.nixlore.dev> <276157.patch.8ba22afa7e35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276162#discussion_r1436092876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276157#discussion_r1436093396
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-mdeditor/default.nix b/pkgs/development/python-modules/django-mdeditor/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/development/python-modules/django-currentuser/default.nix b/pkgs/development/python-modules/django-currentuser/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, django
-> +}:
-> +let
-> +  version = "0.1.20";
-> +in
-> +buildPythonPackage {
+> +
+> +  nativeBuildInputs = [ hatchling ];
+> +
+> +  propagatedBuildInputs = [ django ];
+> +
+> +  # Running `python manage.py test testapp` as in `make test` fails:
+> +  # ModuleNotFoundError: No module named 'testapp'
+> +  doCheck = false;
 
-you could, I also like it more this way, but if you do it with let in it saves 8 bytes on compilation
+you can use execute django tests tests/setup.py instead

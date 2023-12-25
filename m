@@ -1,27 +1,17 @@
-From: "linyinfeng" <linyinfeng@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] backblaze-b2: add missing dependency setuptools
-Date: Mon, 25 Dec 2023 02:56:58 +0000
-Message-ID: <275980.rc1435924269@nixpkgs.nixlore.dev>
-In-Reply-To: <275980.rc1434849456@nixpkgs.nixlore.dev>
-References: <275980@nixpkgs.nixlore.dev> <275980.rc1434849456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.aiohttp-zlib-ng: 0.1.1 -> 0.1.2, python311Packages.cpufeature: init at 0.2.1
+Date: Mon, 25 Dec 2023 07:04:01 +0000
+Message-ID: <275890.c1868799904@nixpkgs.nixlore.dev>
+In-Reply-To: <275890@nixpkgs.nixlore.dev>
+References: <275890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275980#discussion_r1435924269
-X-GitHub-Login: linyinfeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275890#issuecomment-1868799904
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/backblaze-b2/default.nix b/pkgs/development/tools/backblaze-b2/default.nix
-> @@ -75,6 +76,15 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> 
-> +  passthru.tests.version = (testers.testVersion {
-> +    package = backblaze-b2;
-> +    command = "backblaze-b2 version --short";
-> +  }).overrideAttrs (old: {
-> +    # workaround the error: Permission denied: '/homeless-shelter'
-> +    # backblaze-b2 fails to create a 'b2' directory under the XDG config path
-> +    HOME = "/tmp";
+As shown on OfBorg already, this is broken on aarch64-linux.  Hydra: https://hydra.nixos.org/build/244719483
 
-I changed this to `$(mktemp -d)` as suggested.
+That broke home-assistant builds due to dependencies on `aiohttp-zlib-ng`.

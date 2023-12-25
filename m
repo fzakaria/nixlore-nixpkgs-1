@@ -1,27 +1,22 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] django-mdeditor: init at 0.1.20
-Date: Mon, 25 Dec 2023 15:15:39 +0000
-Message-ID: <276162.rc1436111899@nixpkgs.nixlore.dev>
-In-Reply-To: <276162.rc1436053651@nixpkgs.nixlore.dev>
-References: <276162@nixpkgs.nixlore.dev> <276162.rc1436053651@nixpkgs.nixlore.dev>
+Date: Mon, 25 Dec 2023 15:16:45 +0000
+Message-ID: <276162.c1869023625@nixpkgs.nixlore.dev>
+In-Reply-To: <276162@nixpkgs.nixlore.dev>
+References: <276162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276162#discussion_r1436111899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276162#issuecomment-1869023625
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-mdeditor/default.nix b/pkgs/development/python-modules/django-mdeditor/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, django
-> +}:
-> +let
-> +  version = "0.1.20";
-> +in
-> +buildPythonPackage {
+Result of `nixpkgs-review pr 276162` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-okay than its fine for me :)
+  4 packages built:
+
+- python310Packages.django-mdeditor
+- python310Packages.django-mdeditor.dist
+- python311Packages.django-mdeditor
+- python311Packages.django-mdeditor.dist

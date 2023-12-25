@@ -1,15 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_qtractor_0.9.25_=E2=86=92_0.9.38?=
-Date: Sat, 23 Dec 2023 16:19:47 +0000
-Message-ID: <264784.c1868324510@nixpkgs.nixlore.dev>
-In-Reply-To: <264784@nixpkgs.nixlore.dev>
-References: <264784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin-native: 1.9.10 -> 1.9.20
+Date: Mon, 25 Dec 2023 10:21:34 +0000
+Message-ID: <264999.closed.1703499694@nixpkgs.nixlore.dev>
+In-Reply-To: <264999@nixpkgs.nixlore.dev>
+References: <264999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264784#issuecomment-1868324510
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264999
+X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 0.9.38
+Closed without merging.

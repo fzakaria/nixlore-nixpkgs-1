@@ -1,17 +1,52 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "taha-yassine" <taha-yassine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: filter more options when listening has quic
-Date: Sun, 24 Dec 2023 21:07:11 +0000
-Message-ID: <270270.c1868593715@nixpkgs.nixlore.dev>
-In-Reply-To: <270270@nixpkgs.nixlore.dev>
-References: <270270@nixpkgs.nixlore.dev>
+Subject: Re: TexText: does not work with Inkscape
+Date: Mon, 25 Dec 2023 02:23:11 +0000
+Message-ID: <270509.c1868671712@nixpkgs.nixlore.dev>
+In-Reply-To: <270509@nixpkgs.nixlore.dev>
+References: <270509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270270#issuecomment-1868593715
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270509#issuecomment-1868671712
+X-GitHub-Login: taha-yassine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am setting it via this module https://github.com/SuperSandro2000/nixos-modules/blob/master/modules/nginx.nix#L148
+@raboof sorry for the ping again, but I just noticed that trying to launch TexText results in a ~/.config/inkscape/extension-errors.log file with this content:
+```
+Extension "Export to PDF via Scribus" failed to load because a dependency was not met.
+Dependency:
+        type: executable
+        location: path
+        string: scribus
 
-Maybe that helps you figure out why it isn't working for you.
+Extension "EPS Input" failed to load because a dependency was not met.
+Dependency:
+        type: executable
+        location: path
+        string: /nix/store/63wa96v23j67f1l4pfn0v81bpdsx1q02-ghostscript-with-X-10.02.1/bin/ps2pdf
+
+Extension "Optimized PNG" failed to load because a dependency was not met.
+Dependency:
+        type: executable
+        location: path
+        string: optipng
+
+Extension "PostScript Input" failed to load because a dependency was not met.
+Dependency:
+        type: executable
+        location: path
+        string: /nix/store/63wa96v23j67f1l4pfn0v81bpdsx1q02-ghostscript-with-X-10.02.1/bin/ps2pdf
+
+Extension "XFIG Input" failed to load because a dependency was not met.
+Dependency:
+        type: executable
+        location: path
+        string: fig2dev
+
+Extension "GIMP XCF" failed to load because a dependency was not met.
+Dependency:
+        type: executable
+        location: path
+        string: gimp
+```

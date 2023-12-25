@@ -1,23 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rust: set sourceProvenance for bootstrap binary
-Date: Mon, 25 Dec 2023 15:44:25 +0000
-Message-ID: <275214.rc1436116802@nixpkgs.nixlore.dev>
-In-Reply-To: <275214.rc1436092698@nixpkgs.nixlore.dev>
-References: <275214@nixpkgs.nixlore.dev> <275214.rc1436092698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unicorn: fix build on riscv
+Date: Mon, 25 Dec 2023 15:55:44 +0000
+Message-ID: <275084.c1869036099@nixpkgs.nixlore.dev>
+In-Reply-To: <275084@nixpkgs.nixlore.dev>
+References: <275084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275214#discussion_r1436116802
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275084#issuecomment-1869036099
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
-> @@ -71,6 +72,7 @@ rec {
->  
->      meta = with lib; {
->        homepage = "http://www.rust-lang.org/";
-> +      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
->        description = "A safe, concurrent, practical language";
-
-This is cargo, not rust.
+I added comment there: https://github.com/unicorn-engine/unicorn/issues/1840#issuecomment-1869035939 ;)

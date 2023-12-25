@@ -1,42 +1,27 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] telegram-desktop: 4.12.2 -> 4.13.1
-Date: Mon, 25 Dec 2023 23:40:25 +0000
-Message-ID: <276810.patch.e34a56026c10@nixpkgs.nixlore.dev>
-In-Reply-To: <276810@nixpkgs.nixlore.dev>
-References: <276810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gjs: remove dependency on gtk3 when tests are disabled; nixos/no-x-libs: add gjs
+Date: Mon, 25 Dec 2023 23:43:07 +0000
+Message-ID: <276773.rc1436167159@nixpkgs.nixlore.dev>
+In-Reply-To: <276773.rc1436151323@nixpkgs.nixlore.dev>
+References: <276773@nixpkgs.nixlore.dev> <276773.rc1436151323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276810/commits/e34a56026c1032ec48170b82739c0770f5d638f6
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276773#discussion_r1436167159
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v4.12.2...v4.13.1
+> diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
+> @@ -107,12 +107,12 @@ in stdenv.mkDerivation rec {
+> [...]
+> -    installedTestsSchemaDatadir="$installedTests/share/gsettings-schemas/${pname}-${version}"
+> +    installedTestsSchemaDatadir="$installedTests/share/gsettings-schemas/gjs-${finalAttrs.version}"
+>      mkdir -p "$installedTestsSchemaDatadir"
+>      mv "$installedTests/share/glib-2.0" "$installedTestsSchemaDatadir"
+>    '';
+>  
+> -  postFixup = ''
+> +  postFixup = lib.optionalString finalAttrs.finalPackage.doCheck ''
 
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v4.13.1
----
- .../instant-messengers/telegram/telegram-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index d7cf9a2d2c1e..7ec8d5686c3c 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -80,14 +80,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "telegram-desktop";
--  version = "4.12.2";
-+  version = "4.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-jIOJ7iFF2SMZOBTVzc0ECEZrkXPY060jk3fxt7kIWSg=";
-+    hash = "sha256-WhctvEmOGOxkVQUC84BcC4Td5GUEpY7dOG5La6lTv8E=";
-   };
- 
-   patches = [
+I think this is safer instead of duplicating the condition from doCheck in case someone does an overwrite which uses doCheck = false like the nox overlay.

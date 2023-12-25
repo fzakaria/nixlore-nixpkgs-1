@@ -1,35 +1,24 @@
-From: "v411e" <v411e@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: yubioath-flutter
-Date: Mon, 25 Dec 2023 17:32:50 +0000
-Message-ID: <276412.c1869063967@nixpkgs.nixlore.dev>
-In-Reply-To: <276412@nixpkgs.nixlore.dev>
-References: <276412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsclient-commands: init at unstable-2023-09-22
+Date: Mon, 25 Dec 2023 17:40:43 +0000
+Message-ID: <276376.rc1436132353@nixpkgs.nixlore.dev>
+In-Reply-To: <276376.rc1435798679@nixpkgs.nixlore.dev>
+References: <276376@nixpkgs.nixlore.dev> <276376.rc1435798679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276412#issuecomment-1869063967
-X-GitHub-Login: v411e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276376#discussion_r1436132353
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same here with localsend
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2423,6 +2423,11 @@
+>      githubId = 185443;
+>      name = "Alexey Lebedeff";
+>    };
+> +  binarycat = {
+> +      email = "binarycat@envs.net";
+> +      github = "lolbinarycat";
 
-```
-> nix log '/nix/store/72bjd7x50y8f95hsvjhnbphjk5xgcykd-localsend-1.12.0-dart-deps-list.json.drv^*'
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-Running phase: unpackPhase
-unpacking source archive /nix/store/xmirdp6khwp3caxkf1wg6pp5l2fj5rx0-source
-source root is source/app
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: configurePhase
-Resolving dependencies...
-! permission_handler_windows 0.1.2 from git https://github.com/localsend/permission_handler_windows_noop.git at fc09b7 (overridden)
-Got dependencies!
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Running phase: buildPhase
-The Flutter SDK is not available.
-```
+i didn't add it because it was described as optional, but i fixed it now.

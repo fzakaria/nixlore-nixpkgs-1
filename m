@@ -1,19 +1,19 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frozen: Fix build on case-insensitive file systems
-Date: Tue, 26 Dec 2023 15:35:51 +0000
-Message-ID: <276514.r1796440537@nixpkgs.nixlore.dev>
-In-Reply-To: <276514@nixpkgs.nixlore.dev>
-References: <276514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] k9s: 0.29.1 -> 0.30.4
+Date: Tue, 26 Dec 2023 15:42:25 +0000
+Message-ID: <276418.r1796444076@nixpkgs.nixlore.dev>
+In-Reply-To: <276418@nixpkgs.nixlore.dev>
+References: <276418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276514#pullrequestreview-1796440537
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276418#pullrequestreview-1796444076
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Built and tested on `x86_64-darwin`. ~PR title is one patch out of date, but otherwise~ all seems to be in order!
 
-Reviewed-by: thillux <thillux@users.noreply.github.com>
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

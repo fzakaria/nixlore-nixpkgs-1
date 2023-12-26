@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.mypy-boto3-*: 1.33.0 -> 1.34.0
-Date: Tue, 26 Dec 2023 08:28:41 +0000
-Message-ID: <276386.merged.1703579321@nixpkgs.nixlore.dev>
-In-Reply-To: <276386@nixpkgs.nixlore.dev>
-References: <276386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] treewide: change some generic free to specific license
+Date: Tue, 26 Dec 2023 08:30:32 +0000
+Message-ID: <276302.r1796170736@nixpkgs.nixlore.dev>
+In-Reply-To: <276302@nixpkgs.nixlore.dev>
+References: <276302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276386
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276302#pullrequestreview-1796170736
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf3a9c786c96f8513363a8a80cf53ed3b551bf6f.
+Approved.
+
+I did not review whether these packages actually have that license, but I like the changes and think they should hit master rather sooner than later.
+
+:+1: awesome job!
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

@@ -1,15 +1,16 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.gst-python: stop using meta.homepage in fetcher
-Date: Tue, 26 Dec 2023 13:43:19 +0000
-Message-ID: <276530.merged.1703598199@nixpkgs.nixlore.dev>
+Date: Tue, 26 Dec 2023 13:43:51 +0000
+Message-ID: <276530.c1869556444@nixpkgs.nixlore.dev>
 In-Reply-To: <276530@nixpkgs.nixlore.dev>
 References: <276530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276530
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276530#issuecomment-1869556444
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 723fd9137356d9910a14a8937ba8651229561b00.
+Successfully created backport PR for `staging-23.05`:
+- #276922

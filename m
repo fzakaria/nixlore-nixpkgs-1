@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] idasen: 0.10.3 -> 0.11.0
-Date: Tue, 26 Dec 2023 20:45:27 +0000
-Message-ID: <276963.patch.faee5a77c255@nixpkgs.nixlore.dev>
-In-Reply-To: <276963@nixpkgs.nixlore.dev>
-References: <276963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-term: init at unstable-2023-12-26
+Date: Tue, 26 Dec 2023 20:46:11 +0000
+Message-ID: <276959.rc1436608553@nixpkgs.nixlore.dev>
+In-Reply-To: <276959.rc1436596344@nixpkgs.nixlore.dev>
+References: <276959@nixpkgs.nixlore.dev> <276959.rc1436596344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276963/commits/faee5a77c2554209bf744d85e93da2adb0078cdd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276959#discussion_r1436608553
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/idasen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/co/cosmic-term/package.nix b/pkgs/by-name/co/cosmic-term/package.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +    }/release/cosmic-term"
+> +  ];
+> +
+> +  # LD_LIBRARY_PATH can be removed once tiny-xlib is bumped above 0.2.2
+> +  postInstall = ''
+> +    wrapProgram "$out/bin/${pname}" \
+> +      --suffix XDG_DATA_DIRS : "${cosmic-icons}/share" \
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ xorg.libX11 ]}
 
-diff --git a/pkgs/development/python-modules/idasen/default.nix b/pkgs/development/python-modules/idasen/default.nix
-index 7e9c67634976..3f28e9a6774a 100644
---- a/pkgs/development/python-modules/idasen/default.nix
-+++ b/pkgs/development/python-modules/idasen/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "idasen";
--  version = "0.10.3";
-+  version = "0.11.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "newAM";
-     repo = "idasen";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-mAczHrFEH1LEH1IEUc7ZXTWtaPBrvIdSvkUqOCupyRs=";
-+    hash = "sha256-ybM3dQhTogjhtIO5daWMXpnxUM7uWYnKONMOEx3u+58=";
-   };
- 
-   nativeBuildInputs = [
+I unset `DISPLAY` simply to test if it works under wayland. Currently without adding `wayland` and `libxkbcommon` to the `LD_LIBRARY_PATH` it will refuse to run under wayland at all. It's not ideal to have to run through Xwayland for an application that is designed to work in a Wayland-only DE.

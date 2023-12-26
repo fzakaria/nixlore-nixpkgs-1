@@ -1,46 +1,53 @@
-From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] presenterm: 0.2.1 -> 0.3.0
-Date: Tue, 26 Dec 2023 21:36:17 +0000
-Message-ID: <276974.patch.31bb86e6b0c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] presenterm: enable image support
+Date: Tue, 26 Dec 2023 21:36:18 +0000
+Message-ID: <276974.patch.b0e4a7ddf66e@nixpkgs.nixlore.dev>
 In-Reply-To: <276974@nixpkgs.nixlore.dev>
 References: <276974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276974/commits/31bb86e6b0c565f14168ef98328418e4e3cdc50e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276974/commits/b0e4a7ddf66e8fe44bf3c465432e0df397e5d254
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8de1ab61a6b089cc0fa708adc2d9361a5b46890f)
+(cherry picked from commit eab201d80de3b43d080a2a63baaf238af232ecf8)
 ---
- pkgs/by-name/pr/presenterm/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/pr/presenterm/package.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
-index 6e09e86f2059..df5342311cd1 100644
+index df5342311cd1..47440166c915 100644
 --- a/pkgs/by-name/pr/presenterm/package.nix
 +++ b/pkgs/by-name/pr/presenterm/package.nix
-@@ -2,16 +2,19 @@
+@@ -1,4 +1,8 @@
+-{ lib, fetchFromGitHub, rustPlatform }:
++{ lib
++, fetchFromGitHub
++, rustPlatform
++, libsixel
++}:
  
  rustPlatform.buildRustPackage rec {
    pname = "presenterm";
--  version = "0.2.1";
-+  version = "0.3.0";
- 
+@@ -7,12 +11,18 @@ rustPlatform.buildRustPackage rec {
    src = fetchFromGitHub {
      owner = "mfontanini";
      repo = "presenterm";
-     rev = "v${version}";
--    hash = "sha256-sXVMVU34gxZKGNye6hoyv07a7N7f6UbivA6thbSOeZA=";
-+    hash = "sha256-uwLVg/bURz2jLAQZgLujDR2Zewu5pcE9bwEBg/DQ4Iw=";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-uwLVg/bURz2jLAQZgLujDR2Zewu5pcE9bwEBg/DQ4Iw=";
    };
  
--  cargoHash = "sha256-PsDaXMws/8hEvAZwClQ4okGuryg1iKg0IBr7Xp2QYBE=";
-+  cargoHash = "sha256-tEgXqvSyScO/J/56ykCda3ERrTDQj5jCxlMEDof/fCA=";
++  buildInputs = [
++    libsixel
++  ];
 +
-+  # Skip test that currently doesn't work
-+  checkFlags = [ "--skip=execute::test::shell_code_execution" ];
+   cargoHash = "sha256-tEgXqvSyScO/J/56ykCda3ERrTDQj5jCxlMEDof/fCA=";
  
-   meta = with lib; {
-     description = "A terminal based slideshow tool";
++  buildFeatures = [ "sixel" ];
++
+   # Skip test that currently doesn't work
+   checkFlags = [ "--skip=execute::test::shell_code_execution" ];
+ 

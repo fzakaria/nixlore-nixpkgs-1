@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2023.11.6 -> 2023.12.3
-Date: Tue, 26 Dec 2023 00:11:19 +0000
-Message-ID: <276163.c1869161549@nixpkgs.nixlore.dev>
-In-Reply-To: <276163@nixpkgs.nixlore.dev>
-References: <276163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] drawterm: unstable-2023-09-03 -> unstable-2023-12-23 & nixos tests
+Date: Tue, 26 Dec 2023 00:28:15 +0000
+Message-ID: <276385.c1869166229@nixpkgs.nixlore.dev>
+In-Reply-To: <276385@nixpkgs.nixlore.dev>
+References: <276385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276163#issuecomment-1869161549
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276385#issuecomment-1869166229
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on ESP8266 and ESP32 using Arduino and ESP-iDF respectively.
+Please wait a couple of days before posting on discourse

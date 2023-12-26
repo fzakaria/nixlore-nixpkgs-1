@@ -1,23 +1,29 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_6: fix build on x86_64-darwin
-Date: Tue, 26 Dec 2023 20:18:56 +0000
-Message-ID: <276925.rc1436601114@nixpkgs.nixlore.dev>
-In-Reply-To: <276925.rc1436599228@nixpkgs.nixlore.dev>
-References: <276925@nixpkgs.nixlore.dev> <276925.rc1436599228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-term: init at unstable-2023-12-26
+Date: Tue, 26 Dec 2023 20:21:35 +0000
+Message-ID: <276959.rc1436601871@nixpkgs.nixlore.dev>
+In-Reply-To: <276959.rc1436596344@nixpkgs.nixlore.dev>
+References: <276959@nixpkgs.nixlore.dev> <276959.rc1436596344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276925#discussion_r1436601114
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276959#discussion_r1436601871
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -355,6 +355,13 @@ stdenv.mkDerivation (finalAttrs: {
->          url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/814178f92647be2411516bbb82f48532373d2554";
->          hash = "sha256-FQV9/PiarPXCm45ldtCsxGHjlrriL8DKpn1LaKJ8owI=";
->        }
-> +    )
-> +    ++ (lib.optional (stdenv.isDarwin && lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2")
+> diff --git a/pkgs/by-name/co/cosmic-term/package.nix b/pkgs/by-name/co/cosmic-term/package.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +    }/release/cosmic-term"
+> +  ];
+> +
+> +  # LD_LIBRARY_PATH can be removed once tiny-xlib is bumped above 0.2.2
+> +  postInstall = ''
+> +    wrapProgram "$out/bin/${pname}" \
+> +      --suffix XDG_DATA_DIRS : "${cosmic-icons}/share" \
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ xorg.libX11 ]}
 
-I can make it unconditional, but it will cause a ton of rebuilds on Linux. Unless staging-next hasn’t made much progress, or causing unnecessary rebuilds isn’t an issue here, would it be better to do a follow up PR against staging with to make it apply unconditionally?
+This is meant to go with cosmic-session so you would have `DISPLAY` set so I believe it is best to have it set. 
+
+EDIT: I see the issue if we don't set that. I figured it is fine since I have it like that with cosmic-edit so I didn't understand the issue to not have it.

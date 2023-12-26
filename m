@@ -1,24 +1,105 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.whois: 0.99.27 -> 0.99.3
-Date: Tue, 26 Dec 2023 10:09:56 +0000
-Message-ID: <276881.c1869430157@nixpkgs.nixlore.dev>
-In-Reply-To: <276881@nixpkgs.nixlore.dev>
-References: <276881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.usb-devices: 0.4.1 -> 0.4.5
+Date: Tue, 26 Dec 2023 10:10:20 +0000
+Message-ID: <276880.c1869430405@nixpkgs.nixlore.dev>
+In-Reply-To: <276880@nixpkgs.nixlore.dev>
+References: <276880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276881#issuecomment-1869430157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276880#issuecomment-1869430405
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 276881` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 276880` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages built:
+  87 packages built:
 
-- dnstwist
-- dnstwist.dist
-- python310Packages.whois
-- python310Packages.whois.dist
-- python311Packages.whois
-- python311Packages.whois.dist
+- home-assistant-custom-components.govee-lan
+- python310Packages.aiohomekit
+- python310Packages.aiohomekit.dist
+- python310Packages.airthings-ble
+- python310Packages.airthings-ble.dist
+- python310Packages.bleak-esphome
+- python310Packages.bleak-esphome.dist
+- python310Packages.bleak-retry-connector
+- python310Packages.bleak-retry-connector.dist
+- python310Packages.bluetooth-adapters
+- python310Packages.bluetooth-adapters.dist
+- python310Packages.bluetooth-adapters.doc
+- python310Packages.bluetooth-auto-recovery
+- python310Packages.bluetooth-auto-recovery.dist
+- python310Packages.cometblue-lite
+- python310Packages.cometblue-lite.dist
+- python310Packages.eufylife-ble-client
+- python310Packages.eufylife-ble-client.dist
+- python310Packages.govee-led-wez
+- python310Packages.govee-led-wez.dist
+- python310Packages.habluetooth
+- python310Packages.habluetooth.dist
+- python310Packages.ld2410-ble
+- python310Packages.ld2410-ble.dist
+- python310Packages.led-ble
+- python310Packages.led-ble.dist
+- python310Packages.ninebot-ble
+- python310Packages.ninebot-ble.dist
+- python310Packages.oralb-ble
+- python310Packages.oralb-ble.dist
+- python310Packages.py-dormakaba-dkey
+- python310Packages.py-dormakaba-dkey.dist
+- python310Packages.pymicrobot
+- python310Packages.pymicrobot.dist
+- python310Packages.pysnooz
+- python310Packages.pysnooz.dist
+- python310Packages.pyswitchbot
+- python310Packages.pyswitchbot.dist
+- python310Packages.usb-devices
+- python310Packages.usb-devices.dist
+- python310Packages.xiaomi-ble
+- python310Packages.xiaomi-ble.dist
+- python310Packages.yalexs-ble
+- python310Packages.yalexs-ble.dist
+- python311Packages.aiohomekit
+- python311Packages.aiohomekit.dist
+- python311Packages.airthings-ble
+- python311Packages.airthings-ble.dist
+- python311Packages.bleak-esphome
+- python311Packages.bleak-esphome.dist
+- python311Packages.bleak-retry-connector
+- python311Packages.bleak-retry-connector.dist
+- python311Packages.bluetooth-adapters
+- python311Packages.bluetooth-adapters.dist
+- python311Packages.bluetooth-adapters.doc
+- python311Packages.bluetooth-auto-recovery
+- python311Packages.bluetooth-auto-recovery.dist
+- python311Packages.cometblue-lite
+- python311Packages.cometblue-lite.dist
+- python311Packages.eufylife-ble-client
+- python311Packages.eufylife-ble-client.dist
+- python311Packages.govee-led-wez
+- python311Packages.govee-led-wez.dist
+- python311Packages.habluetooth
+- python311Packages.habluetooth.dist
+- python311Packages.ld2410-ble
+- python311Packages.ld2410-ble.dist
+- python311Packages.led-ble
+- python311Packages.led-ble.dist
+- python311Packages.ninebot-ble
+- python311Packages.ninebot-ble.dist
+- python311Packages.oralb-ble
+- python311Packages.oralb-ble.dist
+- python311Packages.py-dormakaba-dkey
+- python311Packages.py-dormakaba-dkey.dist
+- python311Packages.pymicrobot
+- python311Packages.pymicrobot.dist
+- python311Packages.pysnooz
+- python311Packages.pysnooz.dist
+- python311Packages.pyswitchbot
+- python311Packages.pyswitchbot.dist
+- python311Packages.usb-devices
+- python311Packages.usb-devices.dist
+- python311Packages.xiaomi-ble
+- python311Packages.xiaomi-ble.dist
+- python311Packages.yalexs-ble
+- python311Packages.yalexs-ble.dist

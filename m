@@ -1,40 +1,52 @@
-From: "Martino Fontana" <tinozzo123@gmail.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] legendary-gl: unstable-2023-10-14 -> 0.20.34
-Date: Tue, 26 Dec 2023 18:25:27 +0000
-Message-ID: <276952.patch.3bfb4c34e962@nixpkgs.nixlore.dev>
-In-Reply-To: <276952@nixpkgs.nixlore.dev>
-References: <276952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rare: 1.10.7 -> 1.10.11
+Date: Tue, 26 Dec 2023 18:31:59 +0000
+Message-ID: <276953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276952/commits/3bfb4c34e962326cd74af9391f0c846eefbfd9ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276953
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/derrod/legendary/compare/450784283dd49152dda6322db2fb2ef33e7c382e...0.20.34
----
- pkgs/games/legendary-gl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/RareDevs/Rare/compare/refs/tags/1.10.7...1.10.11
 
-diff --git a/pkgs/games/legendary-gl/default.nix b/pkgs/games/legendary-gl/default.nix
-index 5fce31eaa837..355002d716f1 100644
---- a/pkgs/games/legendary-gl/default.nix
-+++ b/pkgs/games/legendary-gl/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonApplication rec {
-   pname = "legendary-gl"; # Name in pypi
--  version = "unstable-2023-10-14";
-+  version = "0.20.34";
- 
-   src = fetchFromGitHub {
-     owner = "derrod";
-     repo = "legendary";
--    rev = "450784283dd49152dda6322db2fb2ef33e7c382e";
--    sha256 = "sha256-iwIaxD35tkOX6NX1SVNmN2OQACwaX/C4xnfgT5YcUvg=";
-+    rev = "56d439ed2d3d9f34e2b08fa23e627c23a487b8d6";
-+    sha256 = "sha256-yCHeeEGw+9gtRMGyIhbStxJhmSM/1Fqly7HSRDkZILQ=";
-   };
- 
-   propagatedBuildInputs = [
+## Description of changes
+
+Tested launching a game.
+(Tested without applying #276952)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276953
+base-commit: 4848569afdf2bcfeba902a25c799522d2905f73d

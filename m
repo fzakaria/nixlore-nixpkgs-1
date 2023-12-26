@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.05] postfix: 3.8.2 -> 3.8.4
-Date: Tue, 26 Dec 2023 09:00:08 +0000
-Message-ID: <276767.merged.1703581208@nixpkgs.nixlore.dev>
-In-Reply-To: <276767@nixpkgs.nixlore.dev>
-References: <276767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bento4: 1.6.0-640 -> 1.6.0-641
+Date: Tue, 26 Dec 2023 09:01:51 +0000
+Message-ID: <276848.r1796194270@nixpkgs.nixlore.dev>
+In-Reply-To: <276848@nixpkgs.nixlore.dev>
+References: <276848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276767
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276848#pullrequestreview-1796194270
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 3af9fc0ff392a79045fb467dd018f41b50fb02c4.
+Approved.
+
+tested some executables, help pages shows up, looks good
+
+Reviewed-by: makefu <makefu@users.noreply.github.com>

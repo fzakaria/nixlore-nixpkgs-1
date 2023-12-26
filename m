@@ -1,59 +1,35 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/62] nfd: 22.12 -> 24.07
-Date: Tue, 26 Dec 2023 13:38:11 +0000
-Message-ID: <276919.patch.0ed8c50a9807@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/62] bats-extras: disable test to fix bat-extras.batdiff build
+Date: Tue, 26 Dec 2023 13:38:12 +0000
+Message-ID: <276919.patch.7d37cb86ad40@nixpkgs.nixlore.dev>
 In-Reply-To: <276919@nixpkgs.nixlore.dev>
 References: <276919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/0ed8c50a9807201f4ff5495002f6bb7f466da535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/7d37cb86ad40448057e1f05b0e6ee88c47753f20
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fix #336312
 ---
- pkgs/servers/nfd/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/tools/misc/bat-extras/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/servers/nfd/default.nix b/pkgs/servers/nfd/default.nix
-index 850934f466a4..dd066fb5193b 100644
---- a/pkgs/servers/nfd/default.nix
-+++ b/pkgs/servers/nfd/default.nix
-@@ -16,18 +16,23 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nfd";
--  version = "22.12";
-+  version = "24.07";
- 
-   src = fetchFromGitHub {
-     owner = "named-data";
-     repo = lib.toUpper pname;
-     rev = "NFD-${version}";
--    hash = "sha256-epY5qtET7rsKL3KIKvxfa+wF+AGZbYs+zRhy8SnIffk=";
-+    hash = "sha256-iEI8iS0eLLVe6PkOiCHL3onYNVYVZ1ttmk/aWrBkDhg=";
-     fetchSubmodules = true;
-   };
- 
-+  postPatch = ''
-+    # These tests fail because they try to check for user/group permissions.
-+    rm tests/daemon/mgmt/general-config-section.t.cpp
-+  '';
+diff --git a/pkgs/tools/misc/bat-extras/default.nix b/pkgs/tools/misc/bat-extras/default.nix
+index 1189cca85379..c98e846b953c 100644
+--- a/pkgs/tools/misc/bat-extras/default.nix
++++ b/pkgs/tools/misc/bat-extras/default.nix
+@@ -68,6 +68,11 @@ let
+         echo "Couldn't find any library test suites"
+         exit 1
+       }
 +
-   nativeBuildInputs = [ pkg-config sphinx wafHook ];
--  buildInputs = [ libpcap ndn-cxx openssl websocketpp ] ++ lib.optional withSystemd systemd;
-+  buildInputs = [ boost179 libpcap ndn-cxx openssl websocketpp ] ++ lib.optional withSystemd systemd;
- 
-   wafConfigureFlags = [
-     "--boost-includes=${boost179.dev}/include"
-@@ -39,8 +44,7 @@ stdenv.mkDerivation rec {
-   checkPhase = ''
-     runHook preCheck
-     build/unit-tests-core
--    # build/unit-tests-daemon # 3 tests fail
--    build/unit-tests-rib
-+    build/unit-tests-daemon
-     build/unit-tests-tools
-     runHook postCheck
-   '';
++      # Skip the batdiff test because it's broken
++      # https://github.com/eth-p/bat-extras/issues/126
++      sed -i '/test:version/a skip "batdiff test is broken."' test/suite/batdiff.sh
++
+       ./test.sh --compiled $(printf -- "--suite %q\n" "''${!test_suites[@]}")
+       runHook postCheck
+     '';

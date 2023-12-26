@@ -1,21 +1,19 @@
-From: "cimm" <cimm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalingo: 1.29.1 -> 1.30.0
-Date: Tue, 26 Dec 2023 13:33:55 +0000
-Message-ID: <276226.r1796369075@nixpkgs.nixlore.dev>
-In-Reply-To: <276226@nixpkgs.nixlore.dev>
-References: <276226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidtui: 0.3.6 -> 0.3.7
+Date: Tue, 26 Dec 2023 13:35:27 +0000
+Message-ID: <276379.c1869551736@nixpkgs.nixlore.dev>
+In-Reply-To: <276379@nixpkgs.nixlore.dev>
+References: <276379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276226#pullrequestreview-1796369075
-X-GitHub-Login: cimm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276379#issuecomment-1869551736
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 276379` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks good to me!
+  1 package built:
 
-I built the new package, tested it, and everything seems to work.
-
-Reviewed-by: cimm <cimm@users.noreply.github.com>
+- invidtui

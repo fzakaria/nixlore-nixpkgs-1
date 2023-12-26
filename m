@@ -1,33 +1,27 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] linuxPackages.systemtap: 4.8 -> 5.0a
-Date: Tue, 26 Dec 2023 03:49:55 +0000
-Message-ID: <276840.patch.27a9a7ea4bf0@nixpkgs.nixlore.dev>
-In-Reply-To: <276840@nixpkgs.nixlore.dev>
-References: <276840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/systemtap: fix and test
+Date: Tue, 26 Dec 2023 03:50:36 +0000
+Message-ID: <276840.rc1436221810@nixpkgs.nixlore.dev>
+In-Reply-To: <276840.patch.1e6d7bb1daef@nixpkgs.nixlore.dev>
+References: <276840@nixpkgs.nixlore.dev> <276840.patch.1e6d7bb1daef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276840/commits/27a9a7ea4bf0704c205aac254b201a77ef8c9c2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276840#discussion_r1436221810
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/profiling/systemtap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/systemtap.nix b/nixos/tests/systemtap.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    inherit (pkgs.linuxKernel.vanillaPackages)
+> +      linux_6_1 linux_6_6
+> +    ;
+> +    inherit (pkgs.linuxKernel.packages)
+> +      linux_rt_6_1 linux_6_1_hardened
+> +      linux_libre linux_testing
+> +    ;
+> +  };
 
-diff --git a/pkgs/development/tools/profiling/systemtap/default.nix b/pkgs/development/tools/profiling/systemtap/default.nix
-index 37a11b8076e1..25bdd45e03b8 100644
---- a/pkgs/development/tools/profiling/systemtap/default.nix
-+++ b/pkgs/development/tools/profiling/systemtap/default.nix
-@@ -6,8 +6,8 @@ let
-   ## fetchgit info
-   url = "git://sourceware.org/git/systemtap.git";
-   rev = "release-${version}";
--  sha256 = "sha256-UiUMoqdfkk6mzaPGctpQW3dvOWKhNBNuScJ5BpCykVg=";
--  version = "4.8";
-+  sha256 = "sha256-2L7+k/tgI6trkstDTY4xxfFzmNDlxbCHDRKAFaERQeM=";
-+  version = "5.0a";
- 
-   inherit (kernel) stdenv;
- 
+Should we test this many kernels? Or just the default one?

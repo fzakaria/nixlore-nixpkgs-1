@@ -1,19 +1,29 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Teamviewer: missing service
-Date: Tue, 26 Dec 2023 20:10:05 +0000
-Message-ID: <276910.c1869750426@nixpkgs.nixlore.dev>
-In-Reply-To: <276910@nixpkgs.nixlore.dev>
-References: <276910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-term: init at unstable-2023-12-26
+Date: Tue, 26 Dec 2023 20:11:29 +0000
+Message-ID: <276959.rc1436598794@nixpkgs.nixlore.dev>
+In-Reply-To: <276959.rc1436596344@nixpkgs.nixlore.dev>
+References: <276959@nixpkgs.nixlore.dev> <276959.rc1436596344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276910#issuecomment-1869750426
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276959#discussion_r1436598794
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`1. install teamviewer`
-Can you give insights how you "installed" it? 
-When I was using TeamViewer some weeks ago with the respective [module](https://search.nixos.org/options?channel=23.11&show=services.teamviewer.enable&from=0&size=50&sort=relevance&type=packages&query=services.teamviewer.enable) enabled, it was working fine.
+> diff --git a/pkgs/by-name/co/cosmic-term/package.nix b/pkgs/by-name/co/cosmic-term/package.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +    }/release/cosmic-term"
+> +  ];
+> +
+> +  # LD_LIBRARY_PATH can be removed once tiny-xlib is bumped above 0.2.2
+> +  postInstall = ''
+> +    wrapProgram "$out/bin/${pname}" \
+> +      --suffix XDG_DATA_DIRS : "${cosmic-icons}/share" \
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ xorg.libX11 ]}
 
-Edit: I saw that I wrote "nix-shell and Home-Manager" installation, so you need to use the module I mentioned in the link, because it is doing the setups that you are missing.
+It builds without them is there a reason to add them?
+
+The X11 packages will need to stay there to keep it working on Xorg.

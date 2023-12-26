@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickjs-ng: init at 0.3.0
-Date: Tue, 26 Dec 2023 21:04:21 +0000
-Message-ID: <276651.merged.1703624661@nixpkgs.nixlore.dev>
-In-Reply-To: <276651@nixpkgs.nixlore.dev>
-References: <276651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-term: init at unstable-2023-12-26
+Date: Tue, 26 Dec 2023 21:04:29 +0000
+Message-ID: <276959.rc1436613169@nixpkgs.nixlore.dev>
+In-Reply-To: <276959.rc1436596344@nixpkgs.nixlore.dev>
+References: <276959@nixpkgs.nixlore.dev> <276959.rc1436596344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276651
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276959#discussion_r1436613169
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9c468dc0ac0229a59c51316e782062ad9cf5098.
+> diff --git a/pkgs/by-name/co/cosmic-term/package.nix b/pkgs/by-name/co/cosmic-term/package.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +    }/release/cosmic-term"
+> +  ];
+> +
+> +  # LD_LIBRARY_PATH can be removed once tiny-xlib is bumped above 0.2.2
+> +  postInstall = ''
+> +    wrapProgram "$out/bin/${pname}" \
+> +      --suffix XDG_DATA_DIRS : "${cosmic-icons}/share" \
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ xorg.libX11 ]}
+
+Updated it and it seems to work on X11/Xorg for me still. Does it have any issues on Wayland?

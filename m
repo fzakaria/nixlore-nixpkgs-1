@@ -1,19 +1,25 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] k9s: 0.29.1 -> 0.30.4
-Date: Tue, 26 Dec 2023 15:42:25 +0000
-Message-ID: <276418.r1796444076@nixpkgs.nixlore.dev>
-In-Reply-To: <276418@nixpkgs.nixlore.dev>
-References: <276418@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dosbox-staging on darwin
+Date: Tue, 26 Dec 2023 15:56:24 +0000
+Message-ID: <276355.c1869631154@nixpkgs.nixlore.dev>
+In-Reply-To: <276355@nixpkgs.nixlore.dev>
+References: <276355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276418#pullrequestreview-1796444076
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276355#issuecomment-1869631154
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> build dosbox-staging on darwin
 
-Built and tested on `x86_64-darwin`. ~PR title is one patch out of date, but otherwise~ all seems to be in order!
+I don't have a Darwin machine.
 
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+> Complaining that alsa-lib not available on darwin
+
+Nice. A full log would be nicer of course, but nice nonetheless.
+
+> P.S. wonder why the maintenance of this package is separated from dosbox and dosbox-x
+
+Wonder why they should be maintained by the same people.

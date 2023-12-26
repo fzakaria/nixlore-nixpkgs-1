@@ -1,44 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/62] go-toml: 2.2.2 -> 2.2.3
-Date: Tue, 26 Dec 2023 13:38:02 +0000
-Message-ID: <276919.patch.d3cb1de5abd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/62] python312Packages.opentelemetry-instrumentation-grpc: fix build
+Date: Tue, 26 Dec 2023 13:38:03 +0000
+Message-ID: <276919.patch.897646422cd1@nixpkgs.nixlore.dev>
 In-Reply-To: <276919@nixpkgs.nixlore.dev>
 References: <276919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/d3cb1de5abd3875f3bf4db5a560662b4c4eecd69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/897646422cd198a833c0f7dbe7baf335ebc1f014
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/go-toml/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../opentelemetry-instrumentation-grpc/default.nix  | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/go-toml/default.nix b/pkgs/development/tools/go-toml/default.nix
-index e2c9cded74f3..d22898102778 100644
---- a/pkgs/development/tools/go-toml/default.nix
-+++ b/pkgs/development/tools/go-toml/default.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
- }:
- let
--  version = "2.2.2";
-+  version = "2.2.3";
- in
- buildGoModule {
-   pname = "go-toml";
-@@ -14,10 +14,10 @@ buildGoModule {
-     owner = "pelletier";
-     repo = "go-toml";
-     rev = "v${version}";
--    sha256 = "sha256-Z17977v2qMdf/e6iHEuRyCuC//HeFF8tkLt2P8Z/NT4=";
-+    sha256 = "sha256-+l89SvJ/4SxVItys1ROLOv2hZ5euU1MF21Yn0siQHUM=";
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix
+index 6dc01accb96d..9cf347c046ac 100644
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   buildPythonPackage,
++  fetchpatch2,
+   pythonOlder,
+   hatchling,
+   opentelemetry-api,
+@@ -20,6 +21,16 @@ buildPythonPackage {
+ 
+   disabled = pythonOlder "3.8";
+ 
++  patches = [
++    (fetchpatch2 {
++      name = "grpcio-compatibility.patch";
++      url = "https://github.com/open-telemetry/opentelemetry-python-contrib/commit/1c8d8ef5368c15d27c0973ce80787fd94c7b3176.patch";
++      includes = [ "src/opentelemetry/instrumentation/grpc/grpcext/_interceptor.py" ];
++      stripLen = 2;
++      hash = "sha256-FH/VubT93kwh7nWQyPfECTIayMqWIjQYSEY5TER+4vY=";
++    })
++  ];
++
+   sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-grpc";
+ 
+   build-system = [ hatchling ];
+@@ -53,7 +64,5 @@ buildPythonPackage {
+   meta = opentelemetry-instrumentation.meta // {
+     homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-grpc";
+     description = "OpenTelemetry Instrumentation for grpc";
+-    # https://github.com/open-telemetry/opentelemetry-python-contrib/issues/2483
+-    broken = lib.versionAtLeast grpcio.version "1.63";
    };
- 
--  vendorHash = "sha256-4t/ft3XTfc7yrsFVMSfjdCur8QULho3NI2ym6gqjexI=";
-+  vendorHash = "sha256-YkOcpzn5AKFMDWUYbKY8DzGMiIMSyaDfexFmXv5HNQI=";
- 
-   excludedPackages = [
-     "cmd/gotoml-test-decoder"
+ }

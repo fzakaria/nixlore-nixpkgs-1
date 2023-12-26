@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eksctl: 0.165.0 -> 0.167.0
-Date: Tue, 26 Dec 2023 02:50:36 +0000
-Message-ID: <276834.patch.251c448e7859@nixpkgs.nixlore.dev>
-In-Reply-To: <276834@nixpkgs.nixlore.dev>
-References: <276834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cudart: stubs: add the libcuda.so.1 soname
+Date: Tue, 26 Dec 2023 03:05:37 +0000
+Message-ID: <276780.c1869218250@nixpkgs.nixlore.dev>
+In-Reply-To: <276780@nixpkgs.nixlore.dev>
+References: <276780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276834/commits/251c448e7859d1ff36f2dc603ba94a2eaf12e733
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276780#issuecomment-1869218250
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ek/eksctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ek/eksctl/package.nix b/pkgs/by-name/ek/eksctl/package.nix
-index 5f9099537c36..98b53645a622 100644
---- a/pkgs/by-name/ek/eksctl/package.nix
-+++ b/pkgs/by-name/ek/eksctl/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "eksctl";
--  version = "0.165.0";
-+  version = "0.167.0";
- 
-   src = fetchFromGitHub {
-     owner = "weaveworks";
-     repo = pname;
-     rev = version;
--    hash = "sha256-Gx8HobnE7qAfX79ZSLaN8fki+TQYz6XLyxnoSpvFOyk=";
-+    hash = "sha256-8CxXfjYN9i2AxuKeYmmYN0TQROGkurfmzbqU+aOMbTY=";
-   };
- 
--  vendorHash = "sha256-niULedV/9r3PFI69AenGfk3oCTvKE/h6edjW5sgHg3Q=";
-+  vendorHash = "sha256-cuLzn0OZ5VC+RWGsJ8DCdJN8wm0DrsjH55K/cnyuqB8=";
- 
-   doCheck = false;
- 
+Ofborg happy and this is innocuous enough, I'm going to self-merge and unblock other stuff

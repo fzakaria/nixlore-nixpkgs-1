@@ -1,15 +1,30 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigerbeetle: init at 0.14.171
-Date: Tue, 26 Dec 2023 18:17:10 +0000
-Message-ID: <275556.merged.1703614630@nixpkgs.nixlore.dev>
-In-Reply-To: <275556@nixpkgs.nixlore.dev>
-References: <275556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goat-cli: init at 1.1.0
+Date: Tue, 26 Dec 2023 20:09:42 +0000
+Message-ID: <275801.rc1436598249@nixpkgs.nixlore.dev>
+In-Reply-To: <275801.patch.f45ee9917f0a@nixpkgs.nixlore.dev>
+References: <275801@nixpkgs.nixlore.dev> <275801.patch.f45ee9917f0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275556
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275801#discussion_r1436598249
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c146d861ce5013cdb76d7468d7f14618c997f43e.
+> diff --git a/pkgs/by-name/go/goat-cli/package.nix b/pkgs/by-name/go/goat-cli/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    ./mock-fix.patch
+> +  ];
+> +
+> +  # Checks currently fail because of an issue with github.com/studio-b12/goat/mocks
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "An integration testing tool for HTTP APIs uisng a simple script language.";
+
+The dot at the end should be removed (:
+```suggestion
+    description = "An integration testing tool for HTTP APIs uisng a simple script language";
+```

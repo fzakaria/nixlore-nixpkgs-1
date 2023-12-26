@@ -1,24 +1,21 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "cimm" <cimm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsclient-commands: init at unstable-2023-09-22
-Date: Tue, 26 Dec 2023 13:24:42 +0000
-Message-ID: <276376.rc1436457550@nixpkgs.nixlore.dev>
-In-Reply-To: <276376.rc1435798679@nixpkgs.nixlore.dev>
-References: <276376@nixpkgs.nixlore.dev> <276376.rc1435798679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalingo: 1.29.1 -> 1.30.0
+Date: Tue, 26 Dec 2023 13:33:55 +0000
+Message-ID: <276226.r1796369075@nixpkgs.nixlore.dev>
+In-Reply-To: <276226@nixpkgs.nixlore.dev>
+References: <276226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276376#discussion_r1436457550
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276226#pullrequestreview-1796369075
+X-GitHub-Login: cimm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2423,6 +2423,11 @@
->      githubId = 185443;
->      name = "Alexey Lebedeff";
->    };
-> +  binarycat = {
-> +      email = "binarycat@envs.net";
-> +      github = "lolbinarycat";
+Approved.
 
-Understandable. As I see it, it is optional together with the `github` field, so *if* you set `github` you also need to set `githubId`.
+Looks good to me!
+
+I built the new package, tested it, and everything seems to work.
+
+Reviewed-by: cimm <cimm@users.noreply.github.com>

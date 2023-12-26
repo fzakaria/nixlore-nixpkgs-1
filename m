@@ -1,49 +1,56 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [23.11] changedetection-io: 0.45.3 -> 0.45.9
-Date: Tue, 26 Dec 2023 21:20:02 +0000
-Message-ID: <276971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] changedetection-io: 0.45.3 -> 0.45.7.3
+Date: Tue, 26 Dec 2023 21:20:03 +0000
+Message-ID: <276971.patch.74c91f078c54@nixpkgs.nixlore.dev>
+In-Reply-To: <276971@nixpkgs.nixlore.dev>
+References: <276971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276971/commits/74c91f078c544f4550d5ccdb5c74183b3a66bcf3
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backports: #264062, #271272 and #275744
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit a43f8ce903571709b3e9964b3c4c2a2d7b7797e6)
 ---
+ .../web-apps/changedetection-io/default.nix        | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276971
-base-commit: c2f319bf379eedec9eec6a8148b78aa635720ae3
+diff --git a/pkgs/servers/web-apps/changedetection-io/default.nix b/pkgs/servers/web-apps/changedetection-io/default.nix
+index 29d8eb1fdfc5..b8945caa01d7 100644
+--- a/pkgs/servers/web-apps/changedetection-io/default.nix
++++ b/pkgs/servers/web-apps/changedetection-io/default.nix
+@@ -5,25 +5,25 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "changedetection-io";
+-  version = "0.45.3";
++  version = "0.45.7.3";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "dgtlmoon";
+     repo = "changedetection.io";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-QTkkMFGyEGSakvFCiJ36Xr3IiG9K7GDy2dpNGWjUngs=";
++    rev = version;
++    hash = "sha256-axj23LEZgSNpwkVtXQ/2QZVbbV+xTpkf57ajYnqTGFA=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace requirements.txt \
+-      --replace "apprise~=1.5.0" "apprise" \
++      --replace "apprise~=1.6.0" "apprise" \
+       --replace "cryptography~=3.4" "cryptography" \
+-      --replace "dnspython<2.3.0" "dnspython" \
++      --replace "dnspython~=2.4" "dnspython" \
+       --replace "pytest ~=7.2" "" \
+       --replace "pytest-flask ~=1.2" "" \
+-      --replace "selenium~=4.1.0" "selenium" \
+-      --replace "werkzeug~=2.0.0" "werkzeug"
++      --replace "selenium~=4.14.0" "selenium" \
++      --replace "werkzeug~=3.0" "werkzeug"
+   '';
+ 
+   propagatedBuildInputs = with python3.pkgs; [

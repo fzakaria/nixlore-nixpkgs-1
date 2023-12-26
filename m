@@ -1,39 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/62] exploitdb: 2024-07-27 -> 2024-08-05
-Date: Tue, 26 Dec 2023 13:38:00 +0000
-Message-ID: <276919.patch.6ee4ca17dfca@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/62] misconfig-mapper: 1.8.2 -> 1.8.3
+Date: Tue, 26 Dec 2023 13:38:01 +0000
+Message-ID: <276919.patch.c947c49fa046@nixpkgs.nixlore.dev>
 In-Reply-To: <276919@nixpkgs.nixlore.dev>
 References: <276919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/6ee4ca17dfca48591b03e75ed631254386897f72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/c947c49fa046559ca9e26d9d82783ace8245c57d
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/refs/tags/2024-07-27...2024-08-05
 ---
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
+ pkgs/by-name/mi/misconfig-mapper/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index d3ea9aaf46ae..203bc6fc6e7d 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/mi/misconfig-mapper/package.nix b/pkgs/by-name/mi/misconfig-mapper/package.nix
+index f05e8b454611..fb9db7dce80d 100644
+--- a/pkgs/by-name/mi/misconfig-mapper/package.nix
++++ b/pkgs/by-name/mi/misconfig-mapper/package.nix
+@@ -6,13 +6,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2024-07-27";
-+  version = "2024-08-05";
+ buildGoModule rec {
+   pname = "misconfig-mapper";
+-  version = "1.8.2";
++  version = "1.8.3";
  
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
-     rev = "refs/tags/${version}";
--    hash = "sha256-V0J/Pt1K1jC+ig8ofCrGb7lbQrRah80l1rHeRLXY0+A=";
-+    hash = "sha256-LXbcFX0yTtnZWyDr0O8d1U4CX/FrjmAqHzoDNAQiqLY=";
+   src = fetchFromGitHub {
+     owner = "intigriti";
+     repo = "misconfig-mapper";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-VKjzHPLyBuV+SiHs4kA6ZWq0g5dEwJsnFCG2Dl8YVDk=";
++    hash = "sha256-1ggiNO5ZYYmV44ub80IpzsHCcsEYhRlWcZtX012hJxQ=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   vendorHash = "sha256-hx03o4LaqFNylStCkt/MFtgwvsOZFFcEC/c54g1kCNk=";

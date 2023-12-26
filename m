@@ -1,51 +1,44 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] genericUpdater: Add support for commit protocol
-Date: Tue, 26 Dec 2023 01:56:13 +0000
-Message-ID: <276828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] genericUpdater: Add support for commit protocol
+Date: Tue, 26 Dec 2023 01:56:14 +0000
+Message-ID: <276828.patch.496a22b40c99@nixpkgs.nixlore.dev>
+In-Reply-To: <276828@nixpkgs.nixlore.dev>
+References: <276828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276828/commits/496a22b40c994b22d1bd99ebc67d1521a2a4341e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This will allow it to work with `_experimental-update-script-combinators.sequence`.
-
-https://nixos.org/manual/nixpkgs/stable/#var-passthru-updateScript-commit
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This will allow it to work with _experimental-update-script-combinators.sequence.
 ---
+ pkgs/common-updater/generic-updater.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276828
-base-commit: d2a5f168590d7c5b3c4aa219a12a269ad7d703a9
+diff --git a/pkgs/common-updater/generic-updater.nix b/pkgs/common-updater/generic-updater.nix
+index e75a6dd7ab05..25008d664b93 100644
+--- a/pkgs/common-updater/generic-updater.nix
++++ b/pkgs/common-updater/generic-updater.nix
+@@ -105,7 +105,10 @@ let
+       fi
+ 
+       # update the nix expression
+-      ${common-updater-scripts}/bin/update-source-version "$attr_path" "$latest_tag"
++      ${common-updater-scripts}/bin/update-source-version --print-changes "$attr_path" "$latest_tag"
++    else
++      # No changes for commit protocol.
++      echo "[]"
+     fi
+ 
+     echo "" >> ${fileForGitCommands}
+@@ -114,4 +117,8 @@ let
+ in {
+   name = "generic-update-script";
+   command = [ updateScript name pname version attrPath versionLister ignoredVersions rev-prefix odd-unstable patchlevel-unstable ];
++  supportedFeatures = [
++    # Stdout must contain output according to the updateScript commit protocol when the update script finishes with a non-zero exit code.
++    "commit"
++  ];
+ }

@@ -1,28 +1,23 @@
 From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: localsend
-Date: Tue, 26 Dec 2023 22:01:47 +0000
-Message-ID: <276774.c1869792635@nixpkgs.nixlore.dev>
-In-Reply-To: <276774@nixpkgs.nixlore.dev>
-References: <276774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ignite-cli: init at 28.1.0
+Date: Tue, 26 Dec 2023 22:03:41 +0000
+Message-ID: <276666.r1796610186@nixpkgs.nixlore.dev>
+In-Reply-To: <276666@nixpkgs.nixlore.dev>
+References: <276666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276774#issuecomment-1869792635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276666#pullrequestreview-1796610186
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you try to update your system because it builds fine on my system and from the master branch?
+Approved.
 
-```
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.68, NixOS, 24.05 (Uakari), 24.05.20231222.6df37dc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/store/50bgi74d890mpkp90w1jwc5g0dw4dccr-source`
-```
+Result of `nixpkgs-review pr 276666` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-*EDIT:*
-I get the same build error now on my system, but not on master.
+  1 package built:
+
+- ignite-cli
+
+Reviewed-by: MikaelFangel <MikaelFangel@users.noreply.github.com>

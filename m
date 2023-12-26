@@ -1,27 +1,27 @@
 From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-screenshot: init at unstable-2023-11-08
-Date: Tue, 26 Dec 2023 23:18:46 +0000
-Message-ID: <266367.rc1436641772@nixpkgs.nixlore.dev>
-In-Reply-To: <266367.rc1436632093@nixpkgs.nixlore.dev>
-References: <266367@nixpkgs.nixlore.dev> <266367.rc1436632093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-settings-daemon: init at unstable-2023-12-29
+Date: Tue, 26 Dec 2023 23:23:03 +0000
+Message-ID: <266360.rc1436642495@nixpkgs.nixlore.dev>
+In-Reply-To: <266360.rc1436632543@nixpkgs.nixlore.dev>
+References: <266360@nixpkgs.nixlore.dev> <266360.rc1436632543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266367#discussion_r1436641772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266360#discussion_r1436642495
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-screenshot/package.nix b/pkgs/by-name/co/cosmic-screenshot/package.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/by-name/co/cosmic-settings-daemon/package.nix b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
+> @@ -0,0 +1,34 @@
 > [...]
 > +    repo = pname;
-> +    rev = "b413a7128ddcdfb3c63e84bdade5c5b90b163a9a";
-> +    hash = "sha256-SDxBBhmnqNDX95Rb7QiI46sAxrfodB5tSq8AbXAU480=";
+> +    rev = "29b47fed5f64e1f2ee3494d9230256c9fb1873aa";
+> +    hash = "sha256-+AAy8iVYCCJUVsA5oDRsWu9tYF6x1m4yiebw5CTz4i0=";
 > +  };
 > +
 > +  cargoLock = {
 > +    lockFile = ./Cargo.lock;
 > +  };
 
-We do, since rustPlatform doesn't support git cargo dependencies yet (someone should probably get on that, though)
+Same reasoning as the other review comment I left (git dependencies are not supported by rustPlatform at this time)

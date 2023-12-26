@@ -1,63 +1,130 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/62] tests/ayatana-indicators: Prepare for differences in ayatana vs lomiri indicators
-Date: Tue, 26 Dec 2023 13:37:49 +0000
-Message-ID: <276919.patch.712439f971d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/62] lomiri.lomiri-indicator-network: nixfmt, modernise
+Date: Tue, 26 Dec 2023 13:37:50 +0000
+Message-ID: <276919.patch.363e6d2d986c@nixpkgs.nixlore.dev>
 In-Reply-To: <276919@nixpkgs.nixlore.dev>
 References: <276919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/712439f971d3ce5cce6e878d0fbd2b983968d305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/363e6d2d986cbb27b91a6855d3bfccc8c21c68c1
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/ayatana-indicators.nix | 27 +++++++++++++++++++++++----
- 1 file changed, 23 insertions(+), 4 deletions(-)
+ .../lomiri-indicator-network/default.nix      | 81 +++++++++----------
+ 1 file changed, 37 insertions(+), 44 deletions(-)
 
-diff --git a/nixos/tests/ayatana-indicators.nix b/nixos/tests/ayatana-indicators.nix
-index d2f904396182..bec144d7671b 100644
---- a/nixos/tests/ayatana-indicators.nix
-+++ b/nixos/tests/ayatana-indicators.nix
-@@ -87,9 +87,7 @@ in
-         ) nodes.machine.systemd.user.targets."ayatana-indicators".wants
-       );
+diff --git a/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix b/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix
+index a24de68abbcd..29ef6a312d62 100644
+--- a/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix
++++ b/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix
+@@ -1,32 +1,33 @@
+-{ stdenv
+-, lib
+-, fetchFromGitLab
+-, gitUpdater
+-, nixosTests
+-, testers
+-, cmake
+-, cmake-extras
+-, coreutils
+-, dbus
+-, doxygen
+-, gettext
+-, glib
+-, gmenuharness
+-, gtest
+-, intltool
+-, libsecret
+-, libqofono
+-, libqtdbusmock
+-, libqtdbustest
+-, lomiri-api
+-, lomiri-url-dispatcher
+-, networkmanager
+-, ofono
+-, pkg-config
+-, python3
+-, qtdeclarative
+-, qtbase
+-, validatePkgConfig
++{
++  stdenv,
++  lib,
++  fetchFromGitLab,
++  gitUpdater,
++  nixosTests,
++  testers,
++  cmake,
++  cmake-extras,
++  coreutils,
++  dbus,
++  doxygen,
++  gettext,
++  glib,
++  gmenuharness,
++  gtest,
++  intltool,
++  libsecret,
++  libqofono,
++  libqtdbusmock,
++  libqtdbustest,
++  lomiri-api,
++  lomiri-url-dispatcher,
++  networkmanager,
++  ofono,
++  pkg-config,
++  python3,
++  qtdeclarative,
++  qtbase,
++  validatePkgConfig,
+ }:
  
--      runCommandOverAllIndicators =
--        runCommandOverServiceList
--          nodes.machine.systemd.user.targets."ayatana-indicators".wants;
-+      runCommandOverLomiriIndicators = runCommandOverServiceList nodes.machine.systemd.user.targets.lomiri-indicators.wants;
-     in
-     ''
-       start_all()
-@@ -127,7 +125,28 @@ in
+ stdenv.mkDerivation (finalAttrs: {
+@@ -78,11 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+     qtbase
+   ];
  
-       # Now check if all indicator services were brought up successfully
-     ''
--    + runCommandOverAllIndicators (service: ''
-+    + runCommandOverAyatanaIndicators (service: ''
-+      machine.wait_for_unit("${service}", "${user}")
-+    '')
-+    + ''
-+      # Stop the target
-+      machine.systemctl("stop ayatana-indicators.target", "${user}")
-+
-+      # Let all indicator services do their shutdowns
-+      # Not sure if there's a better way of awaiting this without false-positive potential
-+      machine.sleep(10)
-+
-+      # Lomiri uses a different target, which launches a slightly different set of indicators
-+      machine.systemctl("start lomiri-indicators.target", "${user}")
-+      machine.wait_for_unit("lomiri-indicators.target", "${user}")
-+
-+      # Let all indicator services do their startups, potential post-launch crash & restart cycles so we can properly check for failures
-+      # Not sure if there's a better way of awaiting this without false-positive potential
-+      machine.sleep(10)
-+
-+      # Now check if all indicator services were brought up successfully
-+    ''
-+    + runCommandOverLomiriIndicators (service: ''
-       machine.wait_for_unit("${service}", "${user}")
-     '');
- }
+-  nativeCheckInputs = [
+-    (python3.withPackages (ps: with ps; [
+-      python-dbusmock
+-    ]))
+-  ];
++  nativeCheckInputs = [ (python3.withPackages (ps: with ps; [ python-dbusmock ])) ];
+ 
+   checkInputs = [
+     gmenuharness
+@@ -109,9 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru = {
+-    ayatana-indicators = [
+-      "lomiri-indicator-network"
+-    ];
++    ayatana-indicators = [ "lomiri-indicator-network" ];
+     tests = {
+       pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+       vm = nixosTests.ayatana-indicators;
+@@ -119,15 +114,13 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = gitUpdater { };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Ayatana indiator exporting the network settings menu through D-Bus";
+     homepage = "https://gitlab.com/ubports/development/core/lomiri-indicator-network";
+     changelog = "https://gitlab.com/ubports/development/core/lomiri-indicator-network/-/blob/${finalAttrs.version}/ChangeLog";
+-    license = licenses.gpl3Only;
+-    maintainers = teams.lomiri.members;
+-    platforms = platforms.linux;
+-    pkgConfigModules = [
+-      "lomiri-connectivity-qt1"
+-    ];
++    license = lib.licenses.gpl3Only;
++    maintainers = lib.teams.lomiri.members;
++    platforms = lib.platforms.linux;
++    pkgConfigModules = [ "lomiri-connectivity-qt1" ];
+   };
+ })

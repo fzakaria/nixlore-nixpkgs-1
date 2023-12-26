@@ -1,22 +1,24 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_29: init at 1.29.0
-Date: Tue, 26 Dec 2023 16:42:25 +0000
-Message-ID: <276067.rc1436533452@nixpkgs.nixlore.dev>
-In-Reply-To: <276067.rc1436518704@nixpkgs.nixlore.dev>
-References: <276067@nixpkgs.nixlore.dev> <276067.rc1436518704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init redistimeseries at 1.10.10 and add redisModules
+Date: Tue, 26 Dec 2023 16:46:27 +0000
+Message-ID: <276096.rc1436534729@nixpkgs.nixlore.dev>
+In-Reply-To: <276096.rc1436532584@nixpkgs.nixlore.dev>
+References: <276096@nixpkgs.nixlore.dev> <276096.rc1436532584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276067#discussion_r1436533452
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276096#discussion_r1436534729
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -33015,6 +33015,8 @@ with pkgs;
->    }) k3s_1_26 k3s_1_27 k3s_1_28;
->    k3s = k3s_1_27;
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -1019,6 +1019,11 @@ in mkLicense lset) ({
+>      url = "https://qwt.sourceforge.io/qwtlicense.html";
+>    };
 >  
-> +  k3s_1_29 = callPackage ../applications/networking/cluster/k3s { };
+> +  rsal2 = {
+> +    fullName = "Redis Source Available License 2.0";
+> +    url = "https://redis.com/legal/rsalv2-agreement";
 
-That's what I changed to, was just waiting on the test runs to finish before pushing. Thanks for the help.
+How are you arriving at this suggestion? It was not obvious to me that this is "unfree." Anyone can use this software without paying. They merely cannot commercialize it directly.

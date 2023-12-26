@@ -1,49 +1,74 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] govendor: remove
-Date: Tue, 26 Dec 2023 09:21:47 +0000
-Message-ID: <276885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] govendor: remove
+Date: Tue, 26 Dec 2023 09:21:48 +0000
+Message-ID: <276885.patch.181393b02daa@nixpkgs.nixlore.dev>
+In-Reply-To: <276885@nixpkgs.nixlore.dev>
+References: <276885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276885/commits/181393b02daa12f9c11946c54b1a93847766ba68
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Project has been archived since March 2020: https://github.com/kardianos/govendor
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/govendor/default.nix | 22 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ pkgs/top-level/all-packages.nix             |  2 --
+ 3 files changed, 1 insertion(+), 24 deletions(-)
+ delete mode 100644 pkgs/development/tools/govendor/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276885
-base-commit: d33f2cd4703abe97ea4c197f6c123152c208c9a5
+diff --git a/pkgs/development/tools/govendor/default.nix b/pkgs/development/tools/govendor/default.nix
+deleted file mode 100644
+index b24afebb3aa3..000000000000
+--- a/pkgs/development/tools/govendor/default.nix
++++ /dev/null
+@@ -1,22 +0,0 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
+-
+-buildGoPackage rec {
+-  pname = "govendor";
+-  version = "1.0.9";
+-
+-  goPackagePath = "github.com/kardianos/govendor";
+-
+-  src = fetchFromGitHub {
+-    owner = "kardianos";
+-    repo = "govendor";
+-    rev = "v${version}";
+-    sha256 = "0g02cd25chyijg0rzab4xr627pkvk5k33mscd6r0gf1v5xvadcfq";
+-  };
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/kardianos/govendor";
+-    description = "Go vendor tool that works with the standard vendor file";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ zimbatm ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index b9881eea3b5f..51882ab98b68 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -342,6 +342,7 @@ mapAliases ({
+   google-chrome-dev = throw "'google-chrome-dev' has been removed due to the lack of maintenance in nixpkgs. Consider using 'google-chrome' instead."; # Added 2023-10-18
+   google-gflags = throw "'google-gflags' has been renamed to/replaced by 'gflags'"; # Converted to throw 2023-09-10
+   go-thumbnailer = thud; # Added 2023-09-21
++  govendor = throw "'govendor' has been removed as it is no longer maintained upstream, please use Go modules instead"; # Added 2023-12-26
+   gometer = throw "gometer has been removed from nixpkgs because goLance stopped offering Linux support"; # Added 2023-02-10
+ 
+   graalvm11-ce = throw "graalvm11-ce has been removed because upstream dropped support to different JDK versions for each GraalVM release. Please use graalvm-ce instead"; # Added 2023-09-26
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9d40000bb20e..cfeea6ab1ab4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28473,8 +28473,6 @@ with pkgs;
+ 
+   govers = callPackage ../development/tools/govers { };
+ 
+-  govendor = callPackage ../development/tools/govendor { };
+-
+   goverview = callPackage ../tools/security/goverview { };
+ 
+   go-tools = callPackage ../development/tools/go-tools { };

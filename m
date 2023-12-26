@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedtest-go: 1.6.9 -> 1.6.10
-Date: Tue, 26 Dec 2023 10:14:46 +0000
-Message-ID: <276822.merged.1703585686@nixpkgs.nixlore.dev>
-In-Reply-To: <276822@nixpkgs.nixlore.dev>
-References: <276822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-google-nest: 5.2.0 -> 5.2.1
+Date: Tue, 26 Dec 2023 10:16:10 +0000
+Message-ID: <276819.r1796249876@nixpkgs.nixlore.dev>
+In-Reply-To: <276819@nixpkgs.nixlore.dev>
+References: <276819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276819#pullrequestreview-1796249876
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 112741896f46b98829cff7e0cf7f0c31080244b8.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

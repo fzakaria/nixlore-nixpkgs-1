@@ -1,39 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Chain python.withPackages calls
-Date: Tue, 26 Dec 2023 22:25:17 +0000
-Message-ID: <276983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_6: fix build on x86_64-darwin
+Date: Tue, 26 Dec 2023 22:28:24 +0000
+Message-ID: <276925.rc1436632735@nixpkgs.nixlore.dev>
+In-Reply-To: <276925.rc1436599228@nixpkgs.nixlore.dev>
+References: <276925@nixpkgs.nixlore.dev> <276925.rc1436599228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276983
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276925#discussion_r1436632735
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I've got 2 scenarii where I would like the user to chain `python3.withPackages(a).withPackages(b)`, i.e.. append to the list of packages passed to withPackages.
-1. for neovim, I would like the user to be able to add new packages via `neovim.overrideAttrs(oa: { python3Env = oa.python3Env.withPackages(p: p.newPkg); }`
-2. in jupyter, I would also like to be able to autoadd the `ipykernel` module.
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -355,6 +355,13 @@ stdenv.mkDerivation (finalAttrs: {
+>          url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/814178f92647be2411516bbb82f48532373d2554";
+>          hash = "sha256-FQV9/PiarPXCm45ldtCsxGHjlrriL8DKpn1LaKJ8owI=";
+>        }
+> +    )
+> +    ++ (lib.optional (stdenv.isDarwin && lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2")
 
-I dont think it's possible currently ?
-
-Solutions I could think of:
-1. convert for instance the neovim wrapper's `python3Env` parameter `python3PackagesFn` of the form `ps: [ ps.numpy ]` etc. It's then possible to add packages to the list after the fact `python3PackagesFn2 = ps: python3PackagesFn ps ++ [ ps.pandas ]` for instance. Problem is we might lose the ability to set the python3 interpreter.
-2. Might be convoluted but why not leverage structuredAttrs to expose the function `p: [p.numpy]` in `withPackages` definition such that one can do what I described in solution 1:
-```
-withPackages = stdenv.mkDerivation (
-__structuredAttrs = true;
-pkgsFn = 
-);
-
-pyEnv = python3.withPackages (p: [ p.numpy ]);
-# I can now extend it
-pyEnv2 = pyEnv.overrideAttrs(oa: {
-   pkgsFn = ps:  [ ps.pandas ] ++ oa.pkgsFn;
-});
-````
-
-@FRidh as python's maintainer.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/276983
+Oh, forgot that but doing a follow up would be great to avoid that linux people forget to worry about the patch.

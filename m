@@ -1,15 +1,15 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/62] Merge pull request #336905 from r-ryantm/auto-update/go-toml
-Date: Tue, 26 Dec 2023 13:38:19 +0000
-Message-ID: <276919.patch.2af4258b759b@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/62] Merge pull request #336903 from natsukium/opentelemetry/fix
+Date: Tue, 26 Dec 2023 13:38:20 +0000
+Message-ID: <276919.patch.cbdb728e6fdc@nixpkgs.nixlore.dev>
 In-Reply-To: <276919@nixpkgs.nixlore.dev>
 References: <276919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/2af4258b759bc6d9d814a94b6e88a1bd7346e498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/cbdb728e6fdcccd7e403c1fe562a9506b8280ef5
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2af4258b759bc6d9d814a94b6e88a1bd7346e498 is a merge and has no patch of its own.]
+[nixlore: commit cbdb728e6fdcccd7e403c1fe562a9506b8280ef5 is a merge and has no patch of its own.]

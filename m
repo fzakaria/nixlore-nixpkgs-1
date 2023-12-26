@@ -1,20 +1,21 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] certificate-ripper: init at 2.2.0
-Date: Tue, 26 Dec 2023 11:38:42 +0000
-Message-ID: <276299.c1869479610@nixpkgs.nixlore.dev>
-In-Reply-To: <276299@nixpkgs.nixlore.dev>
-References: <276299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livebook: configurable package and extraPackages
+Date: Tue, 26 Dec 2023 11:39:48 +0000
+Message-ID: <276525.c1869480169@nixpkgs.nixlore.dev>
+In-Reply-To: <276525@nixpkgs.nixlore.dev>
+References: <276525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276299#issuecomment-1869479610
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276525#issuecomment-1869480169
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have managed to get graalvm working, though in a bit of a roundabout way. I first compile to a .jar file, then run the `buildGraalvmNativeImage` builder provided by Nixpkgs.
+I hadn't really considered it.
 
-There are not many packages on Nixpkgs that use `graalvm` and those that do actually use prebuilt `.jar` files for the job. This is probably why the builder only works with jar files.
-I could actually use the maven plugin, but `buildGraalvmNativeImage` has a lot of workarounds ([source](https://github.com/NixOS/nixpkgs/blob/62dbffc2d7afc8f92bdbd861ddeb39e19fe39b2f/pkgs/build-support/build-graalvm-native-image/default.nix)) which I didn't want to worry about.
+On the one hand, making the service restart automatically introduces the potential for unexpected data loss: any unsaved notebooks will be lost and all computation results will be lost.
 
-(Also, I didn't need `zlib`, that was probably a dependency of `graalvm`)
+On the other hand, nobody can really claim a system upgrade caught them by surprise, so maybe the above is fine.
+
+I'm fine with making the service `restartIfChanged`, but I don't have a strong opinion on the matter.

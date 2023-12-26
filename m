@@ -1,53 +1,48 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] presenterm: enable image support
-Date: Tue, 26 Dec 2023 21:36:18 +0000
-Message-ID: <276974.patch.b0e4a7ddf66e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] presenterm: 0.3.0 -> 0.4.0
+Date: Tue, 26 Dec 2023 21:36:19 +0000
+Message-ID: <276974.patch.e158de2bc251@nixpkgs.nixlore.dev>
 In-Reply-To: <276974@nixpkgs.nixlore.dev>
 References: <276974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276974/commits/b0e4a7ddf66e8fe44bf3c465432e0df397e5d254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276974/commits/e158de2bc2511838ef05eed1ce352f18fff6f26f
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eab201d80de3b43d080a2a63baaf238af232ecf8)
+Diff: https://github.com/mfontanini/presenterm/compare/refs/tags/v0.3.0...v0.4.0
+(cherry picked from commit 06693788034e470e06077d661861ba728d5d15e5)
 ---
- pkgs/by-name/pr/presenterm/package.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/by-name/pr/presenterm/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
-index df5342311cd1..47440166c915 100644
+index 47440166c915..d74fac5699a2 100644
 --- a/pkgs/by-name/pr/presenterm/package.nix
 +++ b/pkgs/by-name/pr/presenterm/package.nix
-@@ -1,4 +1,8 @@
--{ lib, fetchFromGitHub, rustPlatform }:
-+{ lib
-+, fetchFromGitHub
-+, rustPlatform
-+, libsixel
-+}:
+@@ -6,20 +6,20 @@
  
  rustPlatform.buildRustPackage rec {
    pname = "presenterm";
-@@ -7,12 +11,18 @@ rustPlatform.buildRustPackage rec {
+-  version = "0.3.0";
++  version = "0.4.0";
+ 
    src = fetchFromGitHub {
      owner = "mfontanini";
      repo = "presenterm";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-uwLVg/bURz2jLAQZgLujDR2Zewu5pcE9bwEBg/DQ4Iw=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-uwLVg/bURz2jLAQZgLujDR2Zewu5pcE9bwEBg/DQ4Iw=";
++    hash = "sha256-8oLqZfpkSbGg85vj5V54D052vmmoMRzQmiQzOwCOSxg=";
    };
  
-+  buildInputs = [
-+    libsixel
-+  ];
-+
-   cargoHash = "sha256-tEgXqvSyScO/J/56ykCda3ERrTDQj5jCxlMEDof/fCA=";
+   buildInputs = [
+     libsixel
+   ];
  
-+  buildFeatures = [ "sixel" ];
-+
-   # Skip test that currently doesn't work
-   checkFlags = [ "--skip=execute::test::shell_code_execution" ];
+-  cargoHash = "sha256-tEgXqvSyScO/J/56ykCda3ERrTDQj5jCxlMEDof/fCA=";
++  cargoHash = "sha256-SJpmQMUm5+0mUmYq2pv4JLV6PxZs2g3TrWqTlHElS3Q=";
+ 
+   buildFeatures = [ "sixel" ];
  

@@ -1,30 +1,49 @@
-From: "felixonmars" <felixonmars@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dependencies of initrd-fstab entries are ignored
-Date: Tue, 26 Dec 2023 11:26:03 +0000
-Message-ID: <276902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flyctl: drop maintainer
+Date: Tue, 26 Dec 2023 11:26:36 +0000
+Message-ID: <276903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276902
-X-GitHub-Login: felixonmars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276903
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When there are multiple neededForBoot fileSystems that have internal dependencies, setting "depends" takes no effect because no related info was generated into the `initrd-fstab` file, resulting in wrong order of mounts and a boot failure.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Set up an nfs or nbd device and mark them neededForBoot
-2. Set up additional neededForBoot mount that depends on the above one, for example an overlayfs providing `/nix` that uses the above device as lowerdir/upperdir etc.
-3. See a boot failure because overlayfs was attempted in prior to even networking finished setup, even if the first device has been defined as "depends" entries of the second one.
+I'm not using this project anymore, can't easily test it.
 
-### Expected behavior
-`x-systemd.requires` entries should be generated into `initrd-fstab` to set up proper dependencies according to `depends` array. This may only supports mount points though.
+## Things done
 
-### Notify maintainers
-
-@NickCao
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/276902
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276903
+base-commit: 62dbffc2d7afc8f92bdbd861ddeb39e19fe39b2f

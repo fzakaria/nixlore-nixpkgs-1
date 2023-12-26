@@ -1,16 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] swhkd: init at unstable-2023-10-16
-Date: Tue, 26 Dec 2023 10:39:44 +0000
-Message-ID: <276788.c1869447991@nixpkgs.nixlore.dev>
-In-Reply-To: <276788@nixpkgs.nixlore.dev>
-References: <276788@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_Mesa_23.1.9_=E2=86=92_23.3.1?=
+Date: Tue, 26 Dec 2023 10:45:02 +0000
+Message-ID: <276888.c1869450971@nixpkgs.nixlore.dev>
+In-Reply-To: <276888@nixpkgs.nixlore.dev>
+References: <276888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276788#issuecomment-1869447991
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276888#issuecomment-1869450971
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related issue: https://github.com/NixOS/nixpkgs/issues/180942
-Prior work: https://github.com/NixOS/nixpkgs/pull/255374
+You can track merging PR #275620 (to master) or https://nixpk.gs/pr-tracker.html?pr=274177

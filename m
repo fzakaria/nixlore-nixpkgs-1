@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] vscode-extensions.asvetliakov.vscode-neovim: 1.0.1 -> 1.5.0
-Date: Tue, 26 Dec 2023 16:03:33 +0000
-Message-ID: <276764.merged.1703606613@nixpkgs.nixlore.dev>
-In-Reply-To: <276764@nixpkgs.nixlore.dev>
-References: <276764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin{-native}: 1.9.20 -> 1.9.22
+Date: Tue, 26 Dec 2023 16:03:36 +0000
+Message-ID: <276684.r1796455021@nixpkgs.nixlore.dev>
+In-Reply-To: <276684@nixpkgs.nixlore.dev>
+References: <276684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276764
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276684#pullrequestreview-1796455021
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 1dceeadb8cc6628bb72fa2b851a18c23a704530c.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>

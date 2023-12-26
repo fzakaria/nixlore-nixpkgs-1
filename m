@@ -1,79 +1,202 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/62] nixos/ayatana-indicators: Support new passthru.ayatana-indicators format
-Date: Tue, 26 Dec 2023 13:37:35 +0000
-Message-ID: <276919.patch.4403f7f6c30d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/62] ayatana-indicator-datetime: nixfmt, modernise
+Date: Tue, 26 Dec 2023 13:37:36 +0000
+Message-ID: <276919.patch.06d1ee2b4453@nixpkgs.nixlore.dev>
 In-Reply-To: <276919@nixpkgs.nixlore.dev>
 References: <276919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/4403f7f6c30d37e7d8553908c90fb19ff7aeaed7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/06d1ee2b4453557a5048931ae142f4c964ab39fb
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/desktops/ayatana-indicators.nix  | 35 +++++++++++++++----
- 1 file changed, 28 insertions(+), 7 deletions(-)
+ .../ay/ayatana-indicator-datetime/package.nix | 132 +++++++++---------
+ 1 file changed, 67 insertions(+), 65 deletions(-)
 
-diff --git a/nixos/modules/services/desktops/ayatana-indicators.nix b/nixos/modules/services/desktops/ayatana-indicators.nix
-index 5a3d4eed8f65..410c17f9b87f 100644
---- a/nixos/modules/services/desktops/ayatana-indicators.nix
-+++ b/nixos/modules/services/desktops/ayatana-indicators.nix
-@@ -20,11 +20,12 @@ in
-       example = lib.literalExpression "with pkgs; [ ayatana-indicator-messages ]";
-       description = ''
-         List of packages containing Ayatana Indicator services
--        that should be brought up by the SystemD "ayatana-indicators" user target.
-+        that should be brought up by a SystemD "ayatana-indicators" user target.
+diff --git a/pkgs/by-name/ay/ayatana-indicator-datetime/package.nix b/pkgs/by-name/ay/ayatana-indicator-datetime/package.nix
+index d55574c0629e..b04a0611367e 100644
+--- a/pkgs/by-name/ay/ayatana-indicator-datetime/package.nix
++++ b/pkgs/by-name/ay/ayatana-indicator-datetime/package.nix
+@@ -1,29 +1,30 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub
+-, gitUpdater
+-, nixosTests
+-, ayatana-indicator-messages
+-, cmake
+-, dbus
+-, dbus-test-runner
+-, evolution-data-server
+-, glib
+-, gst_all_1
+-, gtest
+-, intltool
+-, libaccounts-glib
+-, libayatana-common
+-, libical
+-, libnotify
+-, libuuid
+-, lomiri
+-, pkg-config
+-, properties-cpp
+-, python3
+-, systemd
+-, tzdata
+-, wrapGAppsHook3
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  gitUpdater,
++  nixosTests,
++  ayatana-indicator-messages,
++  cmake,
++  dbus,
++  dbus-test-runner,
++  evolution-data-server,
++  glib,
++  gst_all_1,
++  gtest,
++  intltool,
++  libaccounts-glib,
++  libayatana-common,
++  libical,
++  libnotify,
++  libuuid,
++  lomiri,
++  pkg-config,
++  properties-cpp,
++  python3,
++  systemd,
++  tzdata,
++  wrapGAppsHook3,
+ }:
  
-         Packages specified here must have passthru.ayatana-indicators set correctly.
- 
-         If, how, and where these indicators are displayed will depend on your DE.
-+        Which target they will be brought up by depends on the packages' passthru.ayatana-indicators.
-       '';
-     };
+ let
+@@ -36,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "AyatanaIndicators";
+     repo = "ayatana-indicator-datetime";
+-    rev = finalAttrs.version;
++    rev = "refs/tags/${finalAttrs.version}";
+     hash = "sha256-lY49v2uZ7BawQoN/hmN6pbetHlSGjMHbS6S8Wl1bDmQ=";
    };
-@@ -39,16 +40,36 @@ in
-     # libayatana-common's ayatana-indicators.target with explicit Wants & Before to bring up requested indicator services
-     systemd.user.targets =
-       let
--        indicatorServices = lib.lists.flatten (
--          map (pkg: (map (ind: "${ind}.service") pkg.passthru.ayatana-indicators)) cfg.packages
--        );
-+        namesToServices = map (indicator: "${indicator}.service");
-+        indicatorServices =
-+          target:
-+          lib.lists.flatten (
-+            map (
-+              pkg:
-+              if lib.isList pkg.passthru.ayatana-indicators then
-+                # Old format, add to every target
-+                (lib.warn "${pkg.name} is using the old passthru.ayatana-indicators format, please update it!" (
-+                  namesToServices pkg.passthru.ayatana-indicators
-+                ))
-+              else
-+                # New format, filter by target being mentioned
-+                (namesToServices (
-+                  builtins.filter (
-+                    service:
-+                    builtins.any (
-+                      targetPrefix: "${targetPrefix}-indicators" == target
-+                    ) pkg.passthru.ayatana-indicators.${service}
-+                  ) (builtins.attrNames pkg.passthru.ayatana-indicators)
-+                ))
-+            ) cfg.packages
-+          );
-       in
-       lib.attrsets.mapAttrs
--        (_: desc: {
-+        (name: desc: {
-           description = "Target representing the lifecycle of the ${desc}. Each indicator should be bound to it in its individual service file";
-           partOf = [ "graphical-session.target" ];
--          wants = indicatorServices;
--          before = indicatorServices;
-+          wants = indicatorServices name;
-+          before = indicatorServices name;
-         })
-         {
-           ayatana-indicators = "Ayatana Indicators";
+ 
+@@ -61,34 +62,35 @@ stdenv.mkDerivation (finalAttrs: {
+     wrapGAppsHook3
+   ];
+ 
+-  buildInputs = [
+-    ayatana-indicator-messages
+-    evolution-data-server
+-    glib
+-    libaccounts-glib
+-    libayatana-common
+-    libical
+-    libnotify
+-    libuuid
+-    properties-cpp
+-    systemd
+-  ] ++ (with gst_all_1; [
+-    gstreamer
+-    gst-plugins-base
+-    gst-plugins-good
+-  ]) ++ (with lomiri; [
+-    cmake-extras
+-    lomiri-schemas
+-    lomiri-sounds
+-    lomiri-url-dispatcher
+-  ]);
++  buildInputs =
++    [
++      ayatana-indicator-messages
++      evolution-data-server
++      glib
++      libaccounts-glib
++      libayatana-common
++      libical
++      libnotify
++      libuuid
++      properties-cpp
++      systemd
++    ]
++    ++ (with gst_all_1; [
++      gstreamer
++      gst-plugins-base
++      gst-plugins-good
++    ])
++    ++ (with lomiri; [
++      cmake-extras
++      lomiri-schemas
++      lomiri-sounds
++      lomiri-url-dispatcher
++    ]);
+ 
+   nativeCheckInputs = [
+     dbus
+     dbus-test-runner
+-    (python3.withPackages (ps: with ps; [
+-      python-dbusmock
+-    ]))
++    (python3.withPackages (ps: with ps; [ python-dbusmock ]))
+     tzdata
+   ];
+ 
+@@ -109,13 +111,15 @@ stdenv.mkDerivation (finalAttrs: {
+   enableParallelChecking = false;
+ 
+   preCheck = ''
+-    export XDG_DATA_DIRS=${lib.strings.concatStringsSep ":" [
+-      # org.ayatana.common schema
+-      (glib.passthru.getSchemaDataDirPath libayatana-common)
+-
+-      # loading EDS engines to handle ICS-loading
+-      edsDataDir
+-    ]}
++    export XDG_DATA_DIRS=${
++      lib.strings.concatStringsSep ":" [
++        # org.ayatana.common schema
++        (glib.passthru.getSchemaDataDirPath libayatana-common)
++
++        # loading EDS engines to handle ICS-loading
++        edsDataDir
++      ]
++    }
+   '';
+ 
+   # schema is already added automatically by wrapper, EDS needs to be added explicitly
+@@ -126,16 +130,14 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru = {
+-    ayatana-indicators = [
+-      "ayatana-indicator-datetime"
+-    ];
++    ayatana-indicators = [ "ayatana-indicator-datetime" ];
+     tests = {
+       inherit (nixosTests) ayatana-indicators;
+     };
+     updateScript = gitUpdater { };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Ayatana Indicator providing clock and calendar";
+     longDescription = ''
+       This Ayatana Indicator provides a combined calendar, clock, alarm and
+@@ -143,8 +145,8 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     homepage = "https://github.com/AyatanaIndicators/ayatana-indicator-datetime";
+     changelog = "https://github.com/AyatanaIndicators/ayatana-indicator-datetime/blob/${finalAttrs.version}/ChangeLog";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ OPNA2608 ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ OPNA2608 ];
++    platforms = lib.platforms.linux;
+   };
+ })

@@ -1,15 +1,15 @@
-From: "storopoli" <storopoli@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aichat: 0.9.0 -> 0.12.0
-Date: Tue, 26 Dec 2023 07:24:48 +0000
-Message-ID: <272285.c1869325659@nixpkgs.nixlore.dev>
-In-Reply-To: <272285@nixpkgs.nixlore.dev>
-References: <272285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jami: 20230619.1 -> 20231201.0
+Date: Tue, 26 Dec 2023 12:18:46 +0000
+Message-ID: <272231.merged.1703593126@nixpkgs.nixlore.dev>
+In-Reply-To: <272231@nixpkgs.nixlore.dev>
+References: <272231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272285#issuecomment-1869325659
-X-GitHub-Login: storopoli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272231
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump @mwdomino
+Merged into master as 032011d487fbecea2cf693d585799210374d4de7.

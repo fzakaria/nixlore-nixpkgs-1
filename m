@@ -1,23 +1,17 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-releaser: init at 0.1.1
-Date: Tue, 26 Dec 2023 21:56:35 +0000
-Message-ID: <276698.r1796608385@nixpkgs.nixlore.dev>
-In-Reply-To: <276698@nixpkgs.nixlore.dev>
-References: <276698@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python311Packages.uncompyle6
+Date: Tue, 26 Dec 2023 21:59:58 +0000
+Message-ID: <276723.c1869791974@nixpkgs.nixlore.dev>
+In-Reply-To: <276723@nixpkgs.nixlore.dev>
+References: <276723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276698#pullrequestreview-1796608385
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276723#issuecomment-1869791974
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+There is no upstream support for python versions >=3.9.
 
-Result of `nixpkgs-review pr 276698` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- git-releaser
-
-Reviewed-by: MikaelFangel <MikaelFangel@users.noreply.github.com>
+https://github.com/rocky/python-uncompyle6/issues/331

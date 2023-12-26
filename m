@@ -1,70 +1,52 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buttermanager: init at 2.5.1
-Date: Tue, 26 Dec 2023 18:24:33 +0000
-Message-ID: <276937.c1869704883@nixpkgs.nixlore.dev>
-In-Reply-To: <276937@nixpkgs.nixlore.dev>
-References: <276937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] legendary-gl: unstable-2023-10-14 -> 0.20.34
+Date: Tue, 26 Dec 2023 18:25:26 +0000
+Message-ID: <276952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276937#issuecomment-1869704883
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276952
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tried that and doesn't work unfortunately
-```patch
-diff --git a/pkgs/by-name/bu/buttermanager/package.nix b/pkgs/by-name/bu/buttermanager/package.nix
-index cabcaaf1adc9..b2e8ddab1296 100644
---- a/pkgs/by-name/bu/buttermanager/package.nix
-+++ b/pkgs/by-name/bu/buttermanager/package.nix
-@@ -2,6 +2,7 @@
- , fetchFromGitHub
- , python3
- , qt5
-+, xorg
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-@@ -17,6 +18,11 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-t3mTiWPweZchegxkMqjggIH3N8iB3rTkjVNRgOs1us4=";
-   };
- 
-+  buildInputs = [
-+    xorg.libxcb
-+    qt5.wrapQtAppsHook
-+  ];
-+
-   propagatedBuildInputs = with python3.pkgs; [
-     pyqt5
-     pyyaml
-@@ -25,14 +31,6 @@ python3.pkgs.buildPythonApplication rec {
-     setuptools
-   ];
- 
--  # NOTE: Nothing with wrapQtAppsHook worked here and resulted with
--  # qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
--  postInstall = ''
--    mv $out/bin/buttermanager $out/bin/buttermanager-unwrapped
--    makeWrapper $out/bin/buttermanager-unwrapped $out/bin/buttermanager \
--      --set QT_QPA_PLATFORM_PLUGIN_PATH "${qt5.qtbase.bin}/lib/qt-${qt5.qtbase.version}/plugins/platforms"
--  '';
--
-   meta = with lib; {
-     description = "Btrfs tool for managing snapshots, balancing filesystems and upgrading the system safetly";
-     homepage = "https://github.com/egara/buttermanager";
-```
-I still get this when trying to run
-```
-$ ./result/bin/buttermanager
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+## Description of changes
 
-zsh: IOT instruction (core dumped)  ./result/bin/buttermanager
+https://github.com/derrod/legendary/releases/tag/0.20.34
+Diff: https://github.com/derrod/legendary/compare/450784283dd49152dda6322db2fb2ef33e7c382e...0.20.34
 
-$ ./result/bin/.buttermanager-wrapped
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+## Things done
 
-zsh: IOT instruction (core dumped)  ./result/bin/.buttermanager-wrapped
-```
+Tested installing and launching a game.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276952
+base-commit: 4848569afdf2bcfeba902a25c799522d2905f73d

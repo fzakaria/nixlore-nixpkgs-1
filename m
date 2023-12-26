@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: add `zerocallusedregs` hardening flag, add `pkgsExtraHardening` package set
-Date: Tue, 26 Dec 2023 12:14:40 +0000
-Message-ID: <274089.c1869499560@nixpkgs.nixlore.dev>
-In-Reply-To: <274089@nixpkgs.nixlore.dev>
-References: <274089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerlab: 0.48.1 -> 0.49.0
+Date: Tue, 26 Dec 2023 14:37:38 +0000
+Message-ID: <274112.r1796406858@nixpkgs.nixlore.dev>
+In-Reply-To: <274112@nixpkgs.nixlore.dev>
+References: <274112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274089#issuecomment-1869499560
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274112#pullrequestreview-1796406858
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3151
+Reviewed-by: aaronjheng <aaronjheng@users.noreply.github.com>

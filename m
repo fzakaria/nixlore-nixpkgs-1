@@ -1,15 +1,20 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Electron updates
-Date: Tue, 26 Dec 2023 11:03:45 +0000
-Message-ID: <276697.merged.1703588625@nixpkgs.nixlore.dev>
-In-Reply-To: <276697@nixpkgs.nixlore.dev>
-References: <276697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.11] Electron updates
+Date: Tue, 26 Dec 2023 11:04:16 +0000
+Message-ID: <276896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276697
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276896
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62dbffc2d7afc8f92bdbd861ddeb39e19fe39b2f.
+Bot-based backport to `release-23.11`, triggered by a label in #276697.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276896
+base-commit: e173e2e409e2bcc977d8726178d7943dabb83ce0

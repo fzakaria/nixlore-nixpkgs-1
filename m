@@ -1,17 +1,30 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darktable: 4.4.2 -> 4.6.0
-Date: Tue, 26 Dec 2023 08:32:23 +0000
-Message-ID: <275956.r1796172088@nixpkgs.nixlore.dev>
-In-Reply-To: <275956@nixpkgs.nixlore.dev>
-References: <275956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fstar: build with dune
+Date: Tue, 26 Dec 2023 09:18:12 +0000
+Message-ID: <275924.rc1436352819@nixpkgs.nixlore.dev>
+In-Reply-To: <275924.patch.7653ecc0d59d@nixpkgs.nixlore.dev>
+References: <275924@nixpkgs.nixlore.dev> <275924.patch.7653ecc0d59d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275956#pullrequestreview-1796172088
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275924#discussion_r1436352819
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/fstar/dune.nix b/pkgs/development/compilers/fstar/dune.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +}:
+> +
+> +buildDunePackage {
+> +  pname = "fstar";
+> +  inherit version src;
+> +
+> +  duneVersion = "3";
+> +
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+```suggestion
+```
+
+This line is not needed.

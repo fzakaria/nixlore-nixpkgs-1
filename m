@@ -1,23 +1,48 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] flutter: Add update script and fix version
-Date: Tue, 26 Dec 2023 12:42:07 +0000
-Message-ID: <276050.c1869521028@nixpkgs.nixlore.dev>
-In-Reply-To: <276050@nixpkgs.nixlore.dev>
-References: <276050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-12-20
+Date: Tue, 26 Dec 2023 13:43:39 +0000
+Message-ID: <275620.c1869556335@nixpkgs.nixlore.dev>
+In-Reply-To: <275620@nixpkgs.nixlore.dev>
+References: <275620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050#issuecomment-1869521028
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275620#issuecomment-1869556335
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > So because of that I think I'll wait on this PR until #263345 is merged. Then I'll continue working on this..
-> 
-> OK.
-> 
-> Btw, since I'm not sure if/when hacker1024 will have time would you want to rebase the PR and apply your suggestions yourself for #263345 in a branch? I will then force-push that into the PR and merge that.
-> 
-> (Edit: I'm not well versed in the new flutter code and honestly would prefer somebody else take care of the rebase)
+All postgresql versions are affected by libxml2 changes on aarch64-darwin. E.g. https://hydra.nixos.org/build/244436970
 
-Yeah, I will work on that. thanks
+```
+xml.c:1022:45: error: incompatible function pointer types passing 'void (void *, xmlErrorPtr)' (aka 'void (void *, struct _xmlError *)') to parameter of type 'xmlStructuredErrorFunc' (aka 'void (*)(void *, const struct _xmlError *)') [-Wincompatible-function-pointer-types]
+        xmlSetStructuredErrorFunc((void *) errcxt, xml_errorHandler);
+                                                   ^~~~~~~~~~~~~~~~
+/nix/store/vpvhjfv5090jwdbzddw4p05i9p2j7ys2-libxml2-2.12.3-dev/include/libxml2/libxml/xmlerror.h:898:29: note: passing argument to parameter 'handler' here
+                                 xmlStructuredErrorFunc handler);
+                                                        ^
+xml.c:1854:11: warning: cast from 'void (*)(StringInfo, const char *, ...)' (aka 'void (*)(struct StringInfoData *, const char *, ...)') to 'xmlGenericErrorFunc' (aka 'void (*)(void *, const char *, ...)') converts to incompatible function type [-Wcast-function-type-strict]
+                                                           (xmlGenericErrorFunc) appendStringInfo);
+                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xml.c:3847:5: warning: cast from 'void (*)(xmlDocPtr)' (aka 'void (*)(struct _xmlDoc *)') to 'void (*)(xmlNodePtr)' (aka 'void (*)(struct _xmlNode *)') converts to incompatible function type [-Wcast-function-type-strict]
+                                (void (*) (xmlNodePtr)) xmlFreeDoc : xmlFreeNode;
+                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+xml.c:4541:55: error: incompatible function pointer types passing 'void (void *, xmlErrorPtr)' (aka 'void (void *, struct _xmlError *)') to parameter of type 'xmlStructuredErrorFunc' (aka 'void (*)(void *, const struct _xmlError *)') [-Wincompatible-function-pointer-types]
+        xmlSetStructuredErrorFunc((void *) xtCxt->xmlerrcxt, xml_errorHandler);
+                                                             ^~~~~~~~~~~~~~~~
+/nix/store/vpvhjfv5090jwdbzddw4p05i9p2j7ys2-libxml2-2.12.3-dev/include/libxml2/libxml/xmlerror.h:898:29: note: passing argument to parameter 'handler' here
+                                 xmlStructuredErrorFunc handler);
+                                                        ^
+xml.c:4595:55: error: incompatible function pointer types passing 'void (void *, xmlErrorPtr)' (aka 'void (void *, struct _xmlError *)') to parameter of type 'xmlStructuredErrorFunc' (aka 'void (*)(void *, const struct _xmlError *)') [-Wincompatible-function-pointer-types]
+        xmlSetStructuredErrorFunc((void *) xtCxt->xmlerrcxt, xml_errorHandler);
+                                                             ^~~~~~~~~~~~~~~~
+/nix/store/vpvhjfv5090jwdbzddw4p05i9p2j7ys2-libxml2-2.12.3-dev/include/libxml2/libxml/xmlerror.h:898:29: note: passing argument to parameter 'handler' here
+                                 xmlStructuredErrorFunc handler);
+                                                        ^
+xml.c:4738:55: error: incompatible function pointer types passing 'void (void *, xmlErrorPtr)' (aka 'void (void *, struct _xmlError *)') to parameter of type 'xmlStructuredErrorFunc' (aka 'void (*)(void *, const struct _xmlError *)') [-Wincompatible-function-pointer-types]
+        xmlSetStructuredErrorFunc((void *) xtCxt->xmlerrcxt, xml_errorHandler);
+                                                             ^~~~~~~~~~~~~~~~
+/nix/store/vpvhjfv5090jwdbzddw4p05i9p2j7ys2-libxml2-2.12.3-dev/include/libxml2/libxml/xmlerror.h:898:29: note: passing argument to parameter 'handler' here
+                                 xmlStructuredErrorFunc handler);
+                                                        ^
+2 warnings and 4 errors generated.

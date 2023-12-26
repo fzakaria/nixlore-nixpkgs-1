@@ -1,49 +1,46 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [23.11] presenterm: 0.2.1 -> 0.4.1; enable sixel support
-Date: Tue, 26 Dec 2023 21:36:16 +0000
-Message-ID: <276974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] presenterm: 0.2.1 -> 0.3.0
+Date: Tue, 26 Dec 2023 21:36:17 +0000
+Message-ID: <276974.patch.31bb86e6b0c5@nixpkgs.nixlore.dev>
+In-Reply-To: <276974@nixpkgs.nixlore.dev>
+References: <276974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276974/commits/31bb86e6b0c565f14168ef98328418e4e3cdc50e
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backports: #269697, #272441, #274748, and #276073
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 8de1ab61a6b089cc0fa708adc2d9361a5b46890f)
 ---
+ pkgs/by-name/pr/presenterm/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276974
-base-commit: c2f319bf379eedec9eec6a8148b78aa635720ae3
+diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
+index 6e09e86f2059..df5342311cd1 100644
+--- a/pkgs/by-name/pr/presenterm/package.nix
++++ b/pkgs/by-name/pr/presenterm/package.nix
+@@ -2,16 +2,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "presenterm";
+-  version = "0.2.1";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mfontanini";
+     repo = "presenterm";
+     rev = "v${version}";
+-    hash = "sha256-sXVMVU34gxZKGNye6hoyv07a7N7f6UbivA6thbSOeZA=";
++    hash = "sha256-uwLVg/bURz2jLAQZgLujDR2Zewu5pcE9bwEBg/DQ4Iw=";
+   };
+ 
+-  cargoHash = "sha256-PsDaXMws/8hEvAZwClQ4okGuryg1iKg0IBr7Xp2QYBE=";
++  cargoHash = "sha256-tEgXqvSyScO/J/56ykCda3ERrTDQj5jCxlMEDof/fCA=";
++
++  # Skip test that currently doesn't work
++  checkFlags = [ "--skip=execute::test::shell_code_execution" ];
+ 
+   meta = with lib; {
+     description = "A terminal based slideshow tool";

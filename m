@@ -1,15 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] orca-slicer: init at 1.8.1
-Date: Tue, 26 Dec 2023 16:17:31 +0000
-Message-ID: <275638.merged.1703607451@nixpkgs.nixlore.dev>
-In-Reply-To: <275638@nixpkgs.nixlore.dev>
-References: <275638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sox: fix build with enableOpusfile = false
+Date: Tue, 26 Dec 2023 16:19:33 +0000
+Message-ID: <275675.merged.1703607573@nixpkgs.nixlore.dev>
+In-Reply-To: <275675@nixpkgs.nixlore.dev>
+References: <275675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275638
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275675
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98a73e1caf11c5c750cea73d9d42b25463dd70b9.
+Merged into master as fd41fdd34af55fe739863b233a2db94a0ebe14a4.

@@ -1,182 +1,104 @@
 From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nwjs: format file
-Date: Tue, 26 Dec 2023 20:42:05 +0000
-Message-ID: <276962.patch.35b39e46abd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nwjs: go all in with autoPatchelfHook
+Date: Tue, 26 Dec 2023 20:42:06 +0000
+Message-ID: <276962.patch.f8442271a14a@nixpkgs.nixlore.dev>
 In-Reply-To: <276962@nixpkgs.nixlore.dev>
 References: <276962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276962/commits/35b39e46abd4c25468a4046667be9c4aca46db19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276962/commits/f8442271a14a8520f58c2fb61ef4ad4f2c8a28dd
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3fdf3742bacab4cdd69e583606a92f7f7a8986d9)
+Co-authored-by: robert manchester <86313040+robert-manchester@users.noreply.github.com>
+(cherry picked from commit 52c2996076cbf3ef8209024c23b983f9d85903ea)
 ---
- pkgs/development/tools/nwjs/default.nix | 117 +++++++++++++++++-------
- 1 file changed, 85 insertions(+), 32 deletions(-)
+ pkgs/development/tools/nwjs/default.nix | 39 ++++++++-----------------
+ 1 file changed, 12 insertions(+), 27 deletions(-)
 
 diff --git a/pkgs/development/tools/nwjs/default.nix b/pkgs/development/tools/nwjs/default.nix
-index 9a87110497f0..56cce99d7222 100644
+index 56cce99d7222..a4d058fc338c 100644
 --- a/pkgs/development/tools/nwjs/default.nix
 +++ b/pkgs/development/tools/nwjs/default.nix
-@@ -1,60 +1,113 @@
--{ stdenv, lib, fetchurl, buildEnv, makeWrapper, autoPatchelfHook
--
--, xorg, alsa-lib, at-spi2-core, dbus, glib, gtk3, atk, pango, freetype
--, fontconfig , gdk-pixbuf, cairo, mesa, nss, nspr, expat, systemd
--, libcap, libdrm, libxkbcommon
-+{ alsa-lib
-+, at-spi2-core
-+, atk
-+, autoPatchelfHook
-+, buildEnv
-+, cairo
-+, cups
-+, dbus
-+, expat
-+, fetchurl
-+, ffmpeg
-+, fontconfig
-+, freetype
-+, gdk-pixbuf
-+, glib
-+, gtk3
-+, lib
-+, libcap
-+, libdrm
- , libnotify
--, ffmpeg, libxcb, cups
--, sqlite, udev
+@@ -21,7 +21,6 @@
  , libuuid
-+, libxcb
-+, libxkbcommon
-+, makeWrapper
-+, mesa
-+, nspr
-+, nss
-+, pango
- , sdk ? false
-+, sqlite
-+, stdenv
-+, systemd
-+, udev
-+, xorg
- }:
-+
- let
--  bits = if stdenv.hostPlatform.system == "x86_64-linux" then "x64"
--         else "ia32";
-+  bits = if stdenv.hostPlatform.system == "x86_64-linux" then "x64" else "ia32";
- 
-   nwEnv = buildEnv {
-     name = "nwjs-env";
-     paths = [
--      xorg.libX11 xorg.libXrender glib gtk3 atk at-spi2-core pango cairo gdk-pixbuf
--      freetype fontconfig xorg.libXcomposite alsa-lib xorg.libXdamage
--      xorg.libXext xorg.libXfixes mesa nss nspr expat dbus
--      xorg.libXtst xorg.libXi xorg.libXcursor xorg.libXrandr
--      xorg.libXScrnSaver xorg.libxshmfence cups
--      libcap libdrm libnotify
-+      alsa-lib
-+      at-spi2-core
-+      atk
-+      cairo
-+      cups
-+      dbus
-+      expat
-+      fontconfig
-+      freetype
-+      gdk-pixbuf
-+      glib
-+      gtk3
-+      libcap
-+      libdrm
-+      libnotify
-       libxkbcommon
-+      mesa
-+      nspr
-+      nss
-+      pango
-+      xorg.libX11
-+      xorg.libXScrnSaver
-+      xorg.libXcomposite
-+      xorg.libXcursor
-+      xorg.libXdamage
-+      xorg.libXext
-+      xorg.libXfixes
-+      xorg.libXi
-+      xorg.libXrandr
-+      xorg.libXrender
-+      xorg.libXtst
-+      xorg.libxshmfence
-       # libnw-specific (not chromium dependencies)
--      ffmpeg libxcb
-+      ffmpeg
-+      libxcb
-       # chromium runtime deps (dlopen’d)
--      sqlite udev
-       libuuid
-+      sqlite
-+      udev
-     ];
- 
+ , libxcb
+ , libxkbcommon
+-, makeWrapper
+ , mesa
+ , nspr
+ , nss
+@@ -84,10 +83,11 @@ let
      extraOutputsToInstall = [ "lib" "out" ];
    };
  
--in stdenv.mkDerivation rec {
-+in
-+stdenv.mkDerivation rec {
++  version = "0.82.0";
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
    pname = "nwjs";
-   version = "0.82.0";
+-  version = "0.82.0";
++  inherit version;
  
--  src = if sdk then fetchurl {
--    url = "https://dl.nwjs.io/v${version}/nwjs-sdk-v${version}-linux-${bits}.tar.gz";
--    hash = if bits == "x64" then
--      "sha256-rKbnNAq9AVjSUjTipYze2VHiVi0RnZZsdQj1725DPd0=" else
--      "sha256-aIRnZDslOhoD5F0coX43VNFWGEImPU5oq9Roc4jYfsY=";
--  } else fetchurl {
--    url = "https://dl.nwjs.io/v${version}/nwjs-v${version}-linux-${bits}.tar.gz";
--    hash = if bits == "x64" then
--      "sha256-aIRnZDslOhoD5F0coX43VNFWGEImPU5oq9Roc4jYfsY=" else
--      "sha256-pA53+A+EtS7m6026jPlC3vFxb2iheS4peDJFNkQAf/s=";
--  };
-+  src =
-+    let flavor = if sdk then "sdk-" else "";
-+    in fetchurl {
-+      url = "https://dl.nwjs.io/v${version}/nwjs-${flavor}v${version}-linux-${bits}.tar.gz";
-+      hash = {
-+        "sdk-ia32" = "sha256-aIRnZDslOhoD5F0coX43VNFWGEImPU5oq9Roc4jYfsY=";
-+        "sdk-x64" = "sha256-rKbnNAq9AVjSUjTipYze2VHiVi0RnZZsdQj1725DPd0=";
-+        "ia32" = "sha256-pA53+A+EtS7m6026jPlC3vFxb2iheS4peDJFNkQAf/s=";
-+        "x64" = "sha256-hRih8o8hBbYBEes3Z62PSMIC720SLRa3t2rL/5LaJAE=";
-+      }."${flavor + bits}";
-+    };
+   src =
+     let flavor = if sdk then "sdk-" else "";
+@@ -101,48 +101,33 @@ stdenv.mkDerivation rec {
+       }."${flavor + bits}";
+     };
  
-   nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
-   runtimeDependencies = [ sqlite libuuid udev ];
+-  nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
+-  runtimeDependencies = [ sqlite libuuid udev ];
++  nativeBuildInputs = [ autoPatchelfHook ];
++  buildInputs = [ nwEnv ];
++  appendRunpaths = map (pkg: (lib.getLib pkg) + "/lib") [ nwEnv stdenv.cc.libc stdenv.cc.cc ];
++
++  installPhase = ''
++      runHook preInstall
  
-   installPhase =
-     let ccPath = lib.makeLibraryPath [ stdenv.cc.cc ];
--    in ''
-+    in
-+    ''
+-  installPhase =
+-    let ccPath = lib.makeLibraryPath [ stdenv.cc.cc ];
+-    in
+-    ''
        mkdir -p $out/share/nwjs
        cp -R * $out/share/nwjs
        find $out/share/nwjs
-@@ -84,12 +137,12 @@ in stdenv.mkDerivation rec {
+ 
+-      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/share/nwjs/nw
+-
+       ln -s ${lib.getLib systemd}/lib/libudev.so $out/share/nwjs/libudev.so.0
+ 
+-      libpath="$out/share/nwjs/lib/"
+-      for f in "$libpath"/*.so; do
+-        patchelf --set-rpath "${nwEnv}/lib:${ccPath}:$libpath" "$f"
+-      done
+-      patchelf --set-rpath "${nwEnv}/lib:${nwEnv}/lib64:${ccPath}:$libpath" $out/share/nwjs/nw
+-      # check, whether all RPATHs are correct (all dependencies found)
+-      checkfile=$(mktemp)
+-      for f in "$libpath"/*.so "$out/share/nwjs/nw"; do
+-         (echo "$f:";
+-          ldd "$f"  ) > "$checkfile"
+-      done
+-      if <"$checkfile" grep -e "not found"; then
+-        cat "$checkfile"
+-        exit 1
+-      fi
+-
+       mkdir -p $out/bin
+       ln -s $out/share/nwjs/nw $out/bin
  
        mkdir $out/lib
        ln -s $out/share/nwjs/lib/libnw.so $out/lib/libnw.so
--  '';
-+    '';
++
++      runHook postInstall
+     '';
  
    meta = with lib; {
      description = "An app runtime based on Chromium and node.js";
      homepage = "https://nwjs.io/";
--    platforms = ["i686-linux" "x86_64-linux"];
-+    platforms = [ "i686-linux" "x86_64-linux" ];
+     platforms = [ "i686-linux" "x86_64-linux" ];
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
      maintainers = [ maintainers.offline ];
      license = licenses.bsd3;
    };

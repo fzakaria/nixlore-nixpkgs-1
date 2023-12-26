@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] sqlite: 3.41.2 -> 3.43.2
-Date: Mon, 25 Dec 2023 08:20:46 +0000
-Message-ID: <268787.c1868848180@nixpkgs.nixlore.dev>
-In-Reply-To: <268787@nixpkgs.nixlore.dev>
-References: <268787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailspin: 2.1.0 -> 2.2.0
+Date: Tue, 26 Dec 2023 21:38:25 +0000
+Message-ID: <268705.c1869784469@nixpkgs.nixlore.dev>
+In-Reply-To: <268705@nixpkgs.nixlore.dev>
+References: <268705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268787#issuecomment-1868848180
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268705#issuecomment-1869784469
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted in 0a69fece9fd587e909156dc95d379734d199b552
+Successfully created backport PR for `release-23.11`:
+- #276976

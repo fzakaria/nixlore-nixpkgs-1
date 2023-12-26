@@ -1,80 +1,30 @@
-From: "Darragh Elliott" <me@delliott.xyz>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] candy-icons: init at ada73e9c0597b86bb2b5e32524914e89d9cd2b17
-Date: Tue, 26 Dec 2023 13:35:34 +0000
-Message-ID: <276918.patch.872f34d723d9@nixpkgs.nixlore.dev>
-In-Reply-To: <276918@nixpkgs.nixlore.dev>
-References: <276918@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/62] nixos/dhcpcd: harden and run as unprivileged user
+Date: Tue, 26 Dec 2023 13:37:34 +0000
+Message-ID: <276919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276918/commits/872f34d723d9f54242e0b3dd61529f63ff5a76e7
-X-GitHub-Login: delliottxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/candy-icons/package.nix | 55 +++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/ca/candy-icons/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ca/candy-icons/package.nix b/pkgs/by-name/ca/candy-icons/package.nix
-new file mode 100644
-index 000000000000..60d98a5a744e
---- /dev/null
-+++ b/pkgs/by-name/ca/candy-icons/package.nix
-@@ -0,0 +1,55 @@
-+
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+, gtk3
-+, breeze-icons
-+, gnome
-+, hicolor-icon-theme
-+, gitUpdater
-+,
-+}:
-+stdenvNoCC.mkDerivation rec {
-+  pname = "candy-icons";
-+  version = "ada73e9c0597b86bb2b5e32524914e89d9cd2b17";
-+
-+  src = fetchFromGitHub {
-+    owner = "EliverLara";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-yXjhztUWmXMD+40pw0vnUMslxPiog3ZLrSkxcJgpxsU=";
-+  };
-+
-+  nativeBuildInputs = [ gtk3 ];
-+
-+  propagatedBuildInputs = [
-+    breeze-icons
-+    gnome.adwaita-icon-theme
-+    hicolor-icon-theme
-+  ];
-+
-+  dontDropIconThemeCache = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/icons/candy-icons
-+    cp -a * $out/share/icons/candy-icons
-+
-+    for theme in $out/share/icons/*; do
-+      gtk-update-icon-cache $theme
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = gitUpdater { };
-+
-+  meta = with lib; {
-+    description = "An icon theme colored with sweet gradients";
-+    homepage = "https://github.com/EliverLara/candy-icons";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ delliottxyz ];
-+  };
-+}
+These changes replace the dhcpcd privsep mode with a combination of POSIX capabilities and systemd security features that allow to fully run dhcpcd as an unprivileged user. See the commit messages for why I think this is an improvement.
+
+There are a couple of backward incompatibilities, but most users shouldn't notice any difference.
+
+## Things done
+
+- [x] Tested via `dhcpcd.tests`
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276919
+base-commit: 04b4c1e31cc436cc106cf076fc05c101ead6a2d5

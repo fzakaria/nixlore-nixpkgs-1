@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-design-demo: init at unstable-2024-01-08
-Date: Tue, 26 Dec 2023 22:24:31 +0000
-Message-ID: <266376.r1796615630@nixpkgs.nixlore.dev>
-In-Reply-To: <266376@nixpkgs.nixlore.dev>
-References: <266376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-screenshot: init at unstable-2023-11-08
+Date: Tue, 26 Dec 2023 22:25:12 +0000
+Message-ID: <266367.rc1436632093@nixpkgs.nixlore.dev>
+In-Reply-To: <266367.patch.1dfceaa09d3b@nixpkgs.nixlore.dev>
+References: <266367@nixpkgs.nixlore.dev> <266367.patch.1dfceaa09d3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266376#pullrequestreview-1796615630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266367#discussion_r1436632093
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/cosmic-screenshot/package.nix b/pkgs/by-name/co/cosmic-screenshot/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    repo = pname;
+> +    rev = "b413a7128ddcdfb3c63e84bdade5c5b90b163a9a";
+> +    hash = "sha256-SDxBBhmnqNDX95Rb7QiI46sAxrfodB5tSq8AbXAU480=";
+> +  };
+> +
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
+> +  };
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I don't think we need to vendor the lock file here, do we?

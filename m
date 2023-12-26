@@ -1,32 +1,31 @@
 From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nwjs: change maintainer to mikaelfangel
-Date: Tue, 26 Dec 2023 20:42:07 +0000
-Message-ID: <276962.patch.230ed1d1cff9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nwjs: add mainprogram
+Date: Tue, 26 Dec 2023 20:42:08 +0000
+Message-ID: <276962.patch.e78074e2866b@nixpkgs.nixlore.dev>
 In-Reply-To: <276962@nixpkgs.nixlore.dev>
 References: <276962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276962/commits/230ed1d1cff9ab6afc779a28ea544b6d832a843e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276962/commits/e78074e2866b7e1d89082ea50838dcb6b99b6715
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ab8d3140fb4f90d8ff9bae8c7507da8551bec25a)
+(cherry picked from commit 80340d2b5f9a2d42989bf51f94de83672be63c5e)
 ---
- pkgs/development/tools/nwjs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/nwjs/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/tools/nwjs/default.nix b/pkgs/development/tools/nwjs/default.nix
-index a4d058fc338c..000910c7c6a7 100644
+index 000910c7c6a7..cb230651e0b3 100644
 --- a/pkgs/development/tools/nwjs/default.nix
 +++ b/pkgs/development/tools/nwjs/default.nix
-@@ -128,7 +128,7 @@ stdenv.mkDerivation {
-     homepage = "https://nwjs.io/";
+@@ -129,6 +129,7 @@ stdenv.mkDerivation {
      platforms = [ "i686-linux" "x86_64-linux" ];
      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    maintainers = [ maintainers.offline ];
-+    maintainers = [ maintainers.mikaelfangel ];
+     maintainers = [ maintainers.mikaelfangel ];
++    mainProgram = "nw";
      license = licenses.bsd3;
    };
  }

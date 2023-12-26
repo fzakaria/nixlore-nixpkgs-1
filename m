@@ -1,15 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nomnatong: add passthru.updateScript; 5.07 -> 5.08
-Date: Tue, 26 Dec 2023 04:47:28 +0000
-Message-ID: <276849.c1869251229@nixpkgs.nixlore.dev>
-In-Reply-To: <276849@nixpkgs.nixlore.dev>
-References: <276849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: eliminate exceptions
+Date: Tue, 26 Dec 2023 04:53:59 +0000
+Message-ID: <276800.c1869253416@nixpkgs.nixlore.dev>
+In-Reply-To: <276800@nixpkgs.nixlore.dev>
+References: <276800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276849#issuecomment-1869251229
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276800#issuecomment-1869253416
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NB: build logs show 5.07(0) being built because upstream didn't update the revision # in a text file, but contentwise this is the 5.08 release.
+Some of the outPaths have changed because the "unsupported" packages now have more `outputs`. Stuff like opencv4 and torch hasn't been affected, only the unsupported stuff has.
+
+The solutions here are highly sub-optimal. There are upcoming refactors to the evalModules bit (incl. in Connor's cross-compilation PR) which might address this properly. It took some effort to satisfy Ofborg here without more global changes. 
+
+Ofborg happy, and thanks to @aidalgol for the review. Merging this so we can start using `meta.unsupported`

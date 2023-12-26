@@ -1,17 +1,17 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ast-grep: 0.14.4 -> 0.15.1
-Date: Tue, 26 Dec 2023 20:34:06 +0000
-Message-ID: <276672.r1796580359@nixpkgs.nixlore.dev>
-In-Reply-To: <276672@nixpkgs.nixlore.dev>
-References: <276672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/62] nixos/dhcpcd: harden and run as unprivileged user
+Date: Tue, 26 Dec 2023 20:35:06 +0000
+Message-ID: <276919.c1869760496@nixpkgs.nixlore.dev>
+In-Reply-To: <276919@nixpkgs.nixlore.dev>
+References: <276919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276672#pullrequestreview-1796580359
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919#issuecomment-1869760496
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Did you consider/try with DynamicUser?
 
-Reviewed-by: Lord-Valen <Lord-Valen@users.noreply.github.com>
+No, but I think it should work alright: there isn't too much state being handled (just a couple of files per interface + one for each wireless network) and no other user in the dhcpcd group.

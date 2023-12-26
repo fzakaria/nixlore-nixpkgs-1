@@ -1,15 +1,17 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.30.1 -> 1.30.2
-Date: Tue, 26 Dec 2023 08:27:55 +0000
-Message-ID: <276851.merged.1703579275@nixpkgs.nixlore.dev>
-In-Reply-To: <276851@nixpkgs.nixlore.dev>
-References: <276851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] timewarrior: 1.6.0 -> 1.7.0
+Date: Tue, 26 Dec 2023 08:28:12 +0000
+Message-ID: <276864.r1796168998@nixpkgs.nixlore.dev>
+In-Reply-To: <276864@nixpkgs.nixlore.dev>
+References: <276864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276851
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276864#pullrequestreview-1796168998
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d94c4dd9d973f9cd63e4b7dd45e7a80342726082.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

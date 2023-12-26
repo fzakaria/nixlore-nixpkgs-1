@@ -1,15 +1,24 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-make: 0.37.4 -> 0.37.5
-Date: Tue, 26 Dec 2023 08:38:23 +0000
-Message-ID: <274617.merged.1703579903@nixpkgs.nixlore.dev>
-In-Reply-To: <274617@nixpkgs.nixlore.dev>
-References: <274617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mpich: optional pmix support
+Date: Tue, 26 Dec 2023 11:39:44 +0000
+Message-ID: <274804.rc1436414936@nixpkgs.nixlore.dev>
+In-Reply-To: <274804.patch.95ae31a015c0@nixpkgs.nixlore.dev>
+References: <274804@nixpkgs.nixlore.dev> <274804.patch.95ae31a015c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274617
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274804#discussion_r1436414936
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e1a85549df86a511e5993eefb981353385aea04.
+> diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
+> @@ -45,6 +60,10 @@ stdenv.mkDerivation  rec {
+>    '';
+>  
+>    meta = with lib; {
+> +    # --with-pmix silently disables gforker,
+> +    # cf. the comment about pmixSupport above
+> +    broken = pmixSupport && processManagers != ["slurm"];
+
+Note that "slurm" is not a valid process manager here. The line `mpich.override { pmixSupport = true; withPm = [ "slurm" ]; };` only works because mpich ignores the `--with-pm` option once you turn on PMIx.

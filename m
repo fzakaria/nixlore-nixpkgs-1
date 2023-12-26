@@ -1,634 +1,217 @@
 From: "Tom Hubrecht" <tom@hubrecht.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/bupstash: init module
-Date: Tue, 26 Dec 2023 08:45:51 +0000
-Message-ID: <276866.patch.71cd2b435e6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/bupstash: Add a test
+Date: Tue, 26 Dec 2023 08:45:52 +0000
+Message-ID: <276866.patch.d1a025d98578@nixpkgs.nixlore.dev>
 In-Reply-To: <276866@nixpkgs.nixlore.dev>
 References: <276866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866/commits/71cd2b435e6aaec244e38bc88f3132b7c2dffdb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866/commits/d1a025d985781b95cc7a5b8469afa18fa8d5ae6a
 X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2405.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/backup/bupstash.nix    | 582 ++++++++++++++++++
- 3 files changed, 585 insertions(+)
- create mode 100644 nixos/modules/services/backup/bupstash.nix
+ nixos/tests/bupstash.nix | 192 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 192 insertions(+)
+ create mode 100644 nixos/tests/bupstash.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 19ff6f4485cd..ee02b4780168 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -123,6 +123,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
- 
- - [systemd-lock-handler](https://git.sr.ht/~whynothugo/systemd-lock-handler/), a bridge between logind D-Bus events and systemd targets. Available as [services.systemd-lock-handler.enable](#opt-services.systemd-lock-handler.enable).
- 
-+- [Bupstash](https://bupstash.io/), a tool for encrypted backups.
-+
- - [Mealie](https://nightly.mealie.io/), a self-hosted recipe manager and meal planner with a RestAPI backend and a reactive frontend application built in NuxtJS for a pleasant user experience for the whole family. Available as [services.mealie](#opt-services.mealie.enable)
- 
- ## Backward Incompatibilities {#sec-release-24.05-incompatibilities}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index d17e638a0883..64e846b844e1 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -370,6 +370,7 @@
-   ./services/backup/borgbackup.nix
-   ./services/backup/borgmatic.nix
-   ./services/backup/btrbk.nix
-+  ./services/backup/bupstash.nix
-   ./services/backup/duplicati.nix
-   ./services/backup/duplicity.nix
-   ./services/backup/mysql-backup.nix
-diff --git a/nixos/modules/services/backup/bupstash.nix b/nixos/modules/services/backup/bupstash.nix
+diff --git a/nixos/tests/bupstash.nix b/nixos/tests/bupstash.nix
 new file mode 100644
-index 000000000000..82ab8c61fa4a
+index 000000000000..744b4c39982f
 --- /dev/null
-+++ b/nixos/modules/services/backup/bupstash.nix
-@@ -0,0 +1,582 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  utils,
-+  ...
-+}:
++++ b/nixos/tests/bupstash.nix
+@@ -0,0 +1,192 @@
++import ./make-test-python.nix (
++  { pkgs, lib, ... }:
 +
-+let
-+  inherit (lib)
-+    allUnique
-+    attrNames
-+    concatLists
-+    concatMap
-+    concatMapAttrs
-+    concatMapStringsSep
-+    elem
-+    escapeShellArg
-+    getExe
-+    hasAttr
-+    hasPrefix
-+    literalExpression
-+    mapAttrs
-+    mapAttrs'
-+    mapAttrsToList
-+    mkEnableOption
-+    mkIf
-+    mkMerge
-+    mkOption
-+    mkPackageOption
-+    nameValuePair
-+    optional
-+    optionalAttrs
-+    ;
++  let
++    keys = {
++      main = pkgs.writeText "main.key" ''
++        # This file contains a cryptographic key used by 'bupstash' to encrypt and decrypt data.
++        #
++        # key-id=267dfddda37c7b08edb6e67489b2a70f
 +
-+  inherit (lib.lists) map;
++        -----BEGIN BUPSTASH KEY-----
++        ACZ9/d2jfHsI7bbmdImypw9dJjmfr8wwB3BZ4a9qN/vR85qO3SNWCYERfF0/2+qc
++        bjou2C31eCyrTPxCTlEgeuXwncgwX1szbCfKfN5bhcKglayjULVXS+I3qrcyyuQ4
++        4lC6kN2+8SKZBUP+sVREhbSRC3CoUXMBqSIhF2PCgqO3I8yquyP+wmnUVyIHVQUH
++        dqKiDJ2WxjJuDXe5CBXnkG+HqlY5XvTc5+CZivW+h+7jHlCIvfqFskzXNm9gDyf+
++        X9vC/AxeQe2+cPsHs0zsKMR/UQ3Qz90zRFALJzsI3TtNSK88H6w0/8UbqBfUyb9r
++        Qy8ghUEE6zw8mM8ub1+vfmPLz/R6D/JC5GSqnF5SVxSXuYke1u0L4DOxkDB4SayX
++        GAWrz7cDLCiEDE3ZcODSlHpSvFyKSmu4iT+EvXoIAeaMzFq73I1nQoMkBPWmUcKP
++        3k8iCe+1GvFO42icMlDbvtRl9cJdSxOSXNrpZd7XiJX/2Gl6tK2G+g/DUAWu08W/
++        DyzXlrkI0YS7Bvp7C027WV7aOYQhIZbPC0fnSqr+B155O/L7oJ9lhg4LsGW02has
++        YQ7UMvDiIvmbdcbQ0T1juxF2F4zvv5ftklTOCDqfQAL/
++        -----END BUPSTASH KEY-----
++      '';
 +
-+  inherit (lib.types)
-+    attrsOf
-+    bool
-+    either
-+    enum
-+    lines
-+    listOf
-+    nullOr
-+    passwdEntry
-+    path
-+    str
-+    submodule
-+    ;
++      put = pkgs.writeText "put.key" ''
++        # This file contains a cryptographic key used by 'bupstash' to encrypt and decrypt data.
++        #
++        # key-id=c8afdddfc1bddb1b1f3e0c318237a857
++        # derived-from-key-id=267dfddda37c7b08edb6e67489b2a70f
++        # is-put-key=true
++        # is-list-key=false
++        # is-list-contents-key=false
 +
-+  inherit (utils) escapeSystemdExecArgs;
++        -----BEGIN BUPSTASH SUB KEY-----
++        Aciv3d/BvdsbHz4MMYI3qFcmff3do3x7CO225nSJsqcPAT8Tqt0hvUt5BJcY/Hpf
++        twNmfYzeE7yDsDPr8/TIdgdUATou2C31eCyrTPxCTlEgeuXwncgwX1szbCfKfN5b
++        hcKgAZjczSVPqdmkwkLBRDkKdcRTpPZOPMyDOjqljTjENlFaAZELcKhRcwGpIiEX
++        Y8KCo7cjzKq7I/7CadRXIgdVBQd2AAEeUIi9+oWyTNc2b2APJ/5f28L8DF5B7b5w
++        +wezTOwoxAF/UQ3Qz90zRFALJzsI3TtNSK88H6w0/8UbqBfUyb9rQwGQ/OEiQ3i+
++        6phzBfuUP3Ks4vBp5m/kWM3B7DVCvKvtagG5iR7W7QvgM7GQMHhJrJcYBavPtwMs
++        KIQMTdlw4NKUegABTyIJ77Ua8U7jaJwyUNu+1GX1wl1LE5Jc2ull3teIlf8B2Gl6
++        tK2G+g/DUAWu08W/DyzXlrkI0YS7Bvp7C027WV4AAQ7UMvDiIvmbdcbQ0T1juxF2
++        F4zvv5ftklTOCDqfQAL/
++        -----END BUPSTASH SUB KEY-----
++      '';
 +
-+  mkJobTarget = name: _: {
-+    name = "bupstash-${name}";
-+    value = {
-+      description = "Bupstash group job for ${name}.";
-+      unitConfig = {
-+        StopWhenUnneeded = true;
-+      };
-+    };
-+  };
++      list = pkgs.writeText "main.key" ''
++        # This file contains a cryptographic key used by 'bupstash' to encrypt and decrypt data.
++        #
++        # key-id=2c1ec4b64f53485ddc9643fc9c637085
++        # derived-from-key-id=267dfddda37c7b08edb6e67489b2a70f
++        # is-put-key=false
++        # is-list-key=true
++        # is-list-contents-key=true
 +
-+  mkJobTimer = name: job: {
-+    name = "bupstash-${name}";
-+    value = {
-+      wantedBy = [ "timers.target" ];
-+      timerConfig = {
-+        Unit = "bupstash-${name}.target";
-+        OnCalendar = job.startAt;
-+      };
-+    };
-+  };
-+
-+  mkJobUnits =
-+    name: job:
-+    {
-+      "bupstash-${name}-prehook" = mkIf (job.preHook != "") {
-+        description = "Hook that runs before the ${name} bupstash backup.";
-+
-+        partOf = [ "bupstash-${name}.target" ];
-+        wantedBy = [ "bupstash-${name}.target" ];
-+
-+        script = job.preHook;
-+
-+        serviceConfig = {
-+          # Prevents the unit to run multiple times before the postHook has finished
-+          RemainAfterExit = true;
-+          StateDirectory = "bupstash";
-+          Type = "oneshot";
-+          WorkingDirectory = "/var/lib/bupstash";
-+        };
-+      };
-+
-+      "bupstash-${name}-posthook" = mkIf (job.postHook != "" || job.preHook != "") {
-+        description = "Hook that runs after the ${name} bupstash backup.";
-+
-+        partOf = [ "bupstash-${name}.target" ];
-+        wantedBy = [ "bupstash-${name}.target" ];
-+
-+        # Require the preHook Unit, so that in case of failure it does not try to run
-+        requires = optional (job.preHook != "") "bupstash-${name}-prehook.service";
-+
-+        script = job.postHook;
-+
-+        serviceConfig =
-+          # Default configuration, used in all cases
-+          {
-+            StateDirectory = "bupstash";
-+            Type = "oneshot";
-+            WorkingDirectory = "/var/lib/bupstash";
-+          }
-+          # When postHook is empty, then this unit only exists to stop the prehook
-+          // (optionalAttrs (job.postHook == "") {
-+            ExecStart = "systemctl stop bupstash-${name}-prehook.service";
-+            # Stopping the prehook returns the SIGTERM value, interpret it as a success
-+            SuccessExitStatus = [ "SIGTERM" ];
-+          })
-+          # When both postHook and preHook exist, we need to stop the prehook after running the posthook
-+          // (optionalAttrs (job.preHook != "" && job.postHook != "") {
-+            ExecStopPost = "systemctl stop bupstash-${name}-prehook";
-+          });
-+      };
-+    }
-+    // (mapAttrs' (
-+      repo-name: repo:
-+      let
-+        preHookService = optional (job.preHook != "") "bupstash-${name}-prehook.service";
-+        postHookService = optional (
-+          job.postHook != "" || job.preHook != ""
-+        ) "bupstash-${name}-posthook.service";
-+      in
-+      nameValuePair "bupstash-${name}-${repo-name}" {
-+        description = ''
-+          Job for the ${name} bupstash backup, using ${repo.desc}.
-+        '';
-+
-+        documentation = [
-+          "man:bupstash-put(1)"
-+          "https://bupstash.io/doc/man/bupstash-put.html"
-+        ];
-+
-+        path = [ pkgs.openssh ];
-+
-+        after = preHookService;
-+        before = postHookService;
-+
-+        wants = preHookService ++ postHookService;
-+
-+        partOf = [ "bupstash-${name}.target" ];
-+        wantedBy = [ "bupstash-${name}.target" ];
-+
-+        preStart = mkIf repo.createRepository ''
-+          # We assume that a repository is already initialized iff the sentinel file exists
-+          if [ ! -f ".initialized" ]; then
-+            ${bupstash} init && touch .initialized
-+          fi
-+        '';
-+
-+        environment =
-+          {
-+            BUPSTASH_SEND_LOG = "/var/cache/bupstash/${name}.${repo-name}/sendlog";
-+          }
-+          // (
-+            if (job.keyCommand != null) then
-+              { BUPSTASH_KEY_COMMAND = job.keyCommand; }
-+            else
-+              { BUPSTASH_KEY = job.key; }
-+          )
-+          // repo.env;
-+
-+        serviceConfig = {
-+          AmbientCapabilities = [ "CAP_DAC_READ_SEARCH" ];
-+          CacheDirectory = "bupstash/${name}.${repo-name}";
-+          DynamicUser = true;
-+          ExecStart = escapeSystemdExecArgs (
-+            [
-+              bupstash
-+              "put"
-+            ]
-+            ++ optional (job.command != null) "--exec"
-+            ++ job.extraArgs
-+            ++ (concatMap (p: [
-+              "--exclude"
-+              p
-+            ]) job.excludes)
-+            # https://github.com/andrewchambers/bupstash/issues/389
-+            ++ (mapAttrsToList (key: value: "${key}=${value}") job.tags)
-+            ++ [ "::" ]
-+            ++ (if (job.command == null) then job.paths else job.command)
-+          );
-+          Group = mkIf (job.group != null) job.group;
-+          StateDirectory = "bupstash/${name}.${repo-name}";
-+          Type = "oneshot";
-+          User = job.user;
-+          WorkingDirectory = "/var/lib/bupstash/${name}.${repo-name}";
-+        };
-+      }
-+    ) (mkRepositories job));
-+
-+  mkRepositories =
-+    job:
-+    (mapAttrs (name: repo: {
-+      env.BUPSTASH_REPOSITORY = repo;
-+      createRepository = elem name job.createRepositories;
-+      desc = "the repository '${repo}'";
-+    }) job.repositories)
-+    // (mapAttrs (name: cmd: {
-+      env.BUPSTASH_REPOSITORY_COMMAND = cmd;
-+      createRepository = elem name job.createRepositories;
-+      desc = "the command '${cmd}'";
-+    }) job.repositoryCommands);
-+
-+  mkAuthorizedKeys =
-+    {
-+      repo,
-+      keys,
-+      allowed,
-+    }:
-+    if cfg.repositories.restrictCommands then
-+      map (
-+        key:
-+        ''command="${bupstash} serve ${
-+          concatMapStringsSep " " (a: "--allow-${a}") allowed
-+        } ${escapeShellArg "${cfg.repositories.home}/${repo}"}",restrict ${key}''
-+      ) keys
-+    else
-+      keys;
-+
-+  cfg = config.services.bupstash;
-+
-+  bupstash = getExe cfg.package;
-+
-+  defaultClientUser = "bupstash";
-+  defaultRepositoryUser = "bupstash-repo";
-+in
-+{
-+  meta.maintainers = [ lib.maintainers.thubrecht ];
-+
-+  options.services.bupstash = {
-+    package = mkPackageOption pkgs "bupstash" { };
-+
-+    repositories = {
-+      enable = mkEnableOption "bupstash repositories that can be accessed through ssh.";
-+
-+      user = mkOption {
-+        type = str;
-+        default = defaultRepositoryUser;
-+        description = "User used for connection to the bupstash repository.";
-+      };
-+
-+      group = mkOption {
-+        type = str;
-+        default = defaultRepositoryUser;
-+        description = "Group of the user used for connection to the bupstash repository.";
-+      };
-+
-+      access = mkOption {
-+        type = listOf (submodule {
-+          options = {
-+            repo = mkOption {
-+              type = str;
-+              description = "Name of the repository.";
-+            };
-+
-+            keys = mkOption {
-+              type = listOf str;
-+              default = [ ];
-+              description = "List of ssh keys that can be used to access this repository.";
-+            };
-+
-+            allowed = mkOption {
-+              type = listOf (enum [
-+                "init"
-+                "put"
-+                "list"
-+                "get"
-+                "remove"
-+                "gc"
-+                "sync"
-+              ]);
-+              default = [ ];
-+              description = ''
-+                List of allowed bupstash actions through the ssh connection.
-+                If none are specified then all actions are authorized.
-+              '';
-+            };
-+          };
-+        });
-+        default = { };
-+        description = "List of ssh keys with access to the repository.";
-+      };
-+
-+      home = mkOption {
-+        type = passwdEntry path // {
-+          name = "path";
-+        };
-+        default = "/var/lib/${defaultRepositoryUser}";
-+        description = "The path where the repositories will be stored.";
-+      };
-+
-+      restrictCommands = mkOption {
-+        type = bool;
-+        default = true;
-+        description = "If set to true, restricts the commands that can be run through ssh by the user to `bupstash ...`.";
-+      };
++        -----BEGIN BUPSTASH SUB KEY-----
++        ASwexLZPU0hd3JZD/JxjcIUmff3do3x7CO225nSJsqcPAAAAAAAAAX9RDdDP3TNE
++        UAsnOwjdO01IrzwfrDT/xRuoF9TJv2tDAAG5iR7W7QvgM7GQMHhJrJcYBavPtwMs
++        KIQMTdlw4NKUegFSvFyKSmu4iT+EvXoIAeaMzFq73I1nQoMkBPWmUcKP3gFPIgnv
++        tRrxTuNonDJQ277UZfXCXUsTklza6WXe14iV/wHYaXq0rYb6D8NQBa7Txb8PLNeW
++        uQjRhLsG+nsLTbtZXgHaOYQhIZbPC0fnSqr+B155O/L7oJ9lhg4LsGW02hasYQEO
++        1DLw4iL5m3XG0NE9Y7sRdheM77+X7ZJUzgg6n0AC/w==
++        -----END BUPSTASH SUB KEY-----
++      '';
 +    };
 +
-+    jobs = mkOption {
-+      type = attrsOf (
-+        submodule (
-+          { name, ... }:
-+          {
-+            options = {
-+              paths = mkOption {
-+                type = listOf path;
-+                default = [ ];
-+                example = [
-+                  "/var/lib"
-+                  "/var/backup"
-+                  "/home"
-+                ];
-+                description = ''
-+                  List of file and directory paths to include in the backup.
-+                '';
-+              };
++    dataDir = "/root/data";
++    excludeFile = "not_this_file";
++    keepFile = "important_file";
++    keepFileData = "important_data";
 +
-+              excludes = mkOption {
-+                type = listOf str;
-+                default = [ ];
-+                example = [
-+                  ".cache"
-+                  "*.tmp"
-+                  "*.bak[0-9]"
-+                ];
-+                description = ''
-+                  List of patterns to exlude from the backup. This is ignored if not uploading a directory snapshot.
-+                  The glob is matched against the absolute paths and should not end with a /.
-+                  Globs without a leading / or **/ are treated as file name matches, i.e. they are automatically prepended with **/.
++    privateKey = pkgs.writeText "id_ed25519" ''
++      -----BEGIN OPENSSH PRIVATE KEY-----
++      b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
++      QyNTUxOQAAACBx8UB04Q6Q/fwDFjakHq904PYFzG9pU2TJ9KXpaPMcrwAAAJB+cF5HfnBe
++      RwAAAAtzc2gtZWQyNTUxOQAAACBx8UB04Q6Q/fwDFjakHq904PYFzG9pU2TJ9KXpaPMcrw
++      AAAEBN75NsJZSpt63faCuaD75Unko0JjlSDxMhYHAPJk2/xXHxQHThDpD9/AMWNqQer3Tg
++      9gXMb2lTZMn0pelo8xyvAAAADXJzY2h1ZXR6QGt1cnQ=
++      -----END OPENSSH PRIVATE KEY-----
++    '';
 +
-+                  Usual globbing rules apply:
++    publicKey = ''
++      ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHHxQHThDpD9/AMWNqQer3Tg9gXMb2lTZMn0pelo8xyv root@client
++    '';
++  in
++  {
++    name = "bupstash";
++    meta.maintainers = with lib.maintainers; [ thubrecht ];
 +
-+                  - * matches everything on a level,
-+                  - ** matches any number of levels,
-+                  - ? matches a single character,
-+                  - […] matches a single character from a given character set (and can also be used to escape the other special characters: [?]).
-+                '';
-+              };
-+
-+              command = mkOption {
-+                type = nullOr (listOf str);
-+                default = null;
-+                example = literalExpression ''
-+                  [ "''${lib.getBin config.services.postgresql.package}/bin/pgdump" "mydb" ]
-+                '';
-+                description = ''
-+                  Command to execute, where stdout is saved as an entry in the bupstash repository.
-+                  Only create the entry if the command exited with a successful status code.
-+                '';
-+              };
-+
-+              key = mkOption {
-+                type = nullOr path;
-+                default = null;
-+                description = ''
-+                  Path to the key that will be used to encrypt the data.
-+                  See [the documentation](https://bupstash.io/doc/guides/Secure%20Offline%20Keys.html) to securely use keys.
-+                '';
-+              };
-+
-+              keyCommand = mkOption {
-+                type = nullOr str;
-+                default = null;
-+                description = ''
-+                  Run a command that prints the key to stdout. Mutually exclusive with the `key` option.
-+                  Useful to retrieve the key from password managers.
-+                '';
-+              };
-+
-+              user = mkOption {
-+                type = str;
-+                default = defaultClientUser;
-+                description = ''
-+                  User that executes the backup job. Will run as a [dynamic user](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#DynamicUser=) by default.
-+                  If the backup needs to run under a static UID, declaring a user account with the same name is sufficient.
-+                '';
-+              };
-+
-+              group = mkOption {
-+                type = nullOr str;
-+                default = null;
-+                description = "Group for the backup job. When no group is provided (the default behaviour).";
-+              };
-+
-+              preHook = mkOption {
-+                type = lines;
-+                default = "";
-+                description = ''
-+                  Commands that are run before the put job is run. Executed with root permissions.
-+                  Useful to create snapshots and perform other preparations.
-+                '';
-+                example = literalExpression ''
-+                  # https://openzfs.github.io/openzfs-docs/man/8/zfs-snapshot.8.html
-+                  ''${config.boot.zfs.package}/bin/zfs snapshot -r pool/state@backup
-+                '';
-+              };
-+
-+              postHook = mkOption {
-+                type = lines;
-+                default = "";
-+                description = ''
-+                  Commands that are run before the put job is run.
-+                  Useful to remove snapshots and perform other cleanup tasks.
-+                '';
-+                example = literalExpression ''
-+                  # https://openzfs.github.io/openzfs-docs/man/8/zfs-snapshot.8.html
-+                  ''${config.boot.zfs.package}/bin/zfs destroy -r pool/state@backup
-+                '';
-+              };
-+
-+              repositories = mkOption {
-+                type = attrsOf str;
-+                default = { };
-+                description = ''
-+                  The repositories to connect to.
-+                  May be of the form `ssh://$SERVER/$PATH` for remote repositories if ssh access is configured.
-+                  This option will set the `BUPSTASH_REPOSITORY` variable.
-+                '';
-+                example = literalExpression ''
-+                  {
-+                    # For a local repository :
-+                    local = "/path/to/external/disk";
-+
-+                    ssh = "ssh://toto@example.tld/secret/path";
-+                  };
-+                '';
-+              };
-+
-+              repositoryCommands = mkOption {
-+                type = attrsOf str;
-+                default = { };
-+                description = ''
-+                  An attrset of command to run to connect to an instance of `bupstash-serve`.
-+                  This allows more complex connections to the repository for less common use cases.
-+                  This option will set the `BUPSTASH_REPOSITORY_COMMAND` variable.
-+                '';
-+                example = literalExpression ''
-+                  {
-+                    # For an ssh remote repo
-+                    remote = "ssh -i /run/agenix/ssh-privatekey toto@example.tld";
-+                  };
-+                '';
-+              };
-+
-+              createRepositories = mkOption {
-+                type = listOf str;
-+                default = [ ];
-+                description = ''
-+                  List of repositories to automatically create.
-+                  The names must refer to an attribute of `repositories` or `repositoryCommand`.
-+                '';
-+              };
-+
-+              tags = mkOption {
-+                type = attrsOf str;
-+                default = {
-+                  inherit name;
-+                };
-+                description = ''
-+                  Key/value pairs that are applied as tags for this job.
-+                  Valid tag keys must match the regular expression ^([a-zA-Z0-9\\-_]+)=(.+)$,
-+                  that means tag keys must be alpha numeric with the addition of - and _
-+                '';
-+              };
-+
-+              startAt = mkOption {
-+                type = either str (listOf str);
-+                default = [ ];
-+                example = "*-*-* 02:30:00";
-+                description = ''
-+                  Automatically start this backup at the given date/time, which
-+                  must be in the format described in {manpage}`systemd.time(7)`.
-+                '';
-+              };
-+
-+              extraArgs = mkOption {
-+                type = listOf str;
-+                default = [ ];
-+                description = ''
-+                  Additional options passed to the `bupstash put` command line.
-+                  Check the [documentation](https://bupstash.io/doc/man/bupstash-put.html) for possible options.
-+                '';
-+              };
-+            };
-+          }
-+        )
-+      );
-+      default = { };
-+      example = {
-+        home = {
-+          startAt = "*-*-* *:14:00";
-+          key = "/run/agenix/bupstash-home.put";
-+
-+          repositories.remote = {
-+            createRepository = true;
-+            command = "ssh -i /run/agenix/ssh-privatekey toto@example.tld";
-+          };
-+
-+          paths = [ "/home" ];
-+          excludes = [
-+            ".cache"
-+            ".mozilla"
-+            ".tmp"
-+            "*.iso"
++    nodes = {
++      server = {
++        services.bupstash.repositories = {
++          enable = true;
++          access = [
++            {
++              repo = "default";
++              keys = [ publicKey ];
++            }
 +          ];
 +        };
-+      };
-+      description = "Bupstash backup job configurations.";
-+    };
-+  };
 +
-+  config = mkMerge [
-+    (mkIf (cfg.jobs != { }) {
-+      assertions = concatLists (
-+        mapAttrsToList (
-+          name: job:
-+          [
-+            {
-+              assertion = (job.key == null) != (job.keyCommand == null);
-+              message = "Exactly one of key and keyCommand must be provided for the ${name} job.";
-+            }
-+            {
-+              assertion = (job.paths == [ ]) != (job.command == null);
-+              message = "Exactly one of paths and command must be provided for the ${name} job.";
-+            }
-+            {
-+              assertion = allUnique ((attrNames job.repositories) ++ (attrNames job.repositoryCommands));
-+              message = "Repositories and repositoryCommands cannot share attribute names for the ${name} job.";
-+            }
-+          ]
-+          ++ (mapAttrsToList (name: repo: {
-+            assertion = (elem name job.createRepositories) -> (hasPrefix "ssh://" repo);
-+            message = ''
-+              Automatic repository creation is disabled for local repositories.
-+              Please run directly `bupstash-init -r ${repo}` and unset `createRepository`.
-+            '';
-+          }) job.repositories)
-+          ++ (map (repo: {
-+            assertion = hasAttr repo job.repositories || hasAttr repo job.repositoryCommands;
-+            message = "No repository '${name}' has been defined in `repositories` or `repositoryCommands` for the ${name} job.";
-+          }) job.createRepositories)
-+        ) cfg.jobs
-+      );
-+
-+      systemd = {
-+        services = concatMapAttrs mkJobUnits cfg.jobs;
-+        timers = mapAttrs' mkJobTimer cfg.jobs;
-+        targets = mapAttrs' mkJobTarget cfg.jobs;
-+      };
-+    })
-+
-+    (mkIf cfg.repositories.enable {
-+      users.users = mkIf (cfg.repositories.user == defaultRepositoryUser) {
-+        ${defaultRepositoryUser} = {
-+          inherit (cfg.repositories) group home;
-+
-+          isSystemUser = true;
-+          createHome = true;
-+          useDefaultShell = true;
-+
-+          openssh.authorizedKeys.keys = concatMap mkAuthorizedKeys cfg.repositories.access;
-+
-+          packages = [ cfg.package ];
++        services.openssh = {
++          enable = true;
++          settings = {
++            PasswordAuthentication = false;
++            KbdInteractiveAuthentication = false;
++          };
 +        };
 +      };
 +
-+      users.groups = mkIf (cfg.repositories.group == defaultRepositoryUser) {
-+        ${defaultRepositoryUser} = { };
++      client = {
++        services.bupstash.jobs = {
++          default = {
++            startAt = "*-*-* 00:00:00";
++            paths = [ dataDir ];
++            excludes = [ excludeFile ];
++            key = keys.put;
++            user = "bupstash";
++
++            repositories = {
++              remote = {
++                command = "ssh -i /root/id_ed25519 -oStrictHostKeyChecking=no bupstash-repo@server";
++                createRepository = true;
++              };
++
++              local.uri = "/bupstash/backup";
++            };
++          };
++        };
++
++        users.users.bupstash = {
++          isSystemUser = true;
++          home = "/bupstash";
++          group = "bupstash";
++          createHome = true;
++        };
++        users.groups.bupstash = { };
++
++        environment.systemPackages = [ pkgs.bupstash ];
 +      };
-+    })
-+  ];
-+}
++    };
++
++    testScript = ''
++      start_all()
++
++      command = "ssh -i /root/id_ed25519 -oStrictHostKeyChecking=no bupstash-repo@server"
++
++      # Copy the required files to the data directory
++      client.succeed("mkdir -p ${dataDir}")
++      client.succeed("touch ${dataDir}/${excludeFile}")
++      client.succeed("echo '${keepFileData}' > ${dataDir}/${keepFile}")
++
++      client.fail("test -d '/backup'")
++
++      # Copy the ssh key with the correct permissions
++      client.succeed("cp ${privateKey} /root/id_ed25519")
++      client.succeed("chmod 0600 /root/id_ed25519")
++
++      # Create the local repository
++      client.succeed("${lib.getExe pkgs.bupstash} init -r /bupstash/backup")
++      client.succeed("chown -R bupstash:bupstash /bupstash/backup")
++
++      # Wait until the server is up
++      server.wait_for_unit("sshd.service")
++
++      # Start the backup
++      client.systemctl("start bupstash-default.target")
++
++      # Check that the jobs succedeed
++      client.fail("systemctl is-failed bupstash-default-command-remote.service")
++      client.fail("systemctl is-failed bupstash-default-uri-local.service")
++
++      # Check that the data is in the local repo
++      s = client.succeed("bupstash list-contents -r /bupstash/backup -k ${keys.list} name=default")
++
++      assert "${keepFile}" in s
++      assert "${excludeFile}" not in s
++
++      data = client.succeed("bupstash get --pick=${keepFile} -r /bupstash/backup -k ${keys.main} name=default")
++      assert "${keepFileData}\n" == data
++
++      # Check that the data is in the remote repo
++      s = client.succeed(f"BUPSTASH_REPOSITORY_COMMAND='{command}' bupstash list-contents -k ${keys.list} name=default")
++
++      assert "${keepFile}" in s
++      assert "${excludeFile}" not in s
++
++      data = client.succeed(f"BUPSTASH_REPOSITORY_COMMAND='{command}' bupstash get --pick=${keepFile} -k ${keys.main} name=default")
++      assert "${keepFileData}\n" == data
++    '';
++  }
++)

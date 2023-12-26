@@ -1,33 +1,20 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django-currentuser: init at 0.6.1
-Date: Tue, 26 Dec 2023 09:10:22 +0000
-Message-ID: <276157.rc1436348611@nixpkgs.nixlore.dev>
-In-Reply-To: <276157.rc1436093396@nixpkgs.nixlore.dev>
-References: <276157@nixpkgs.nixlore.dev> <276157.rc1436093396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certificate-ripper: init at 2.2.0
+Date: Tue, 26 Dec 2023 11:38:42 +0000
+Message-ID: <276299.c1869479610@nixpkgs.nixlore.dev>
+In-Reply-To: <276299@nixpkgs.nixlore.dev>
+References: <276299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276157#discussion_r1436348611
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276299#issuecomment-1869479610
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-currentuser/default.nix b/pkgs/development/python-modules/django-currentuser/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ hatchling ];
-> +
-> +  propagatedBuildInputs = [ django ];
-> +
-> +  # Running `python manage.py test testapp` as in `make test` fails:
-> +  # ModuleNotFoundError: No module named 'testapp'
-> +  doCheck = false;
+I have managed to get graalvm working, though in a bit of a roundabout way. I first compile to a .jar file, then run the `buildGraalvmNativeImage` builder provided by Nixpkgs.
 
-```
-checkPhase = ''
-    runHook preCheck
-    ${python.interpreter} -m django check --settings=test_settings # or django check setup.py or something similar
-    runHook postCheck
-  '';
-```
+There are not many packages on Nixpkgs that use `graalvm` and those that do actually use prebuilt `.jar` files for the job. This is probably why the builder only works with jar files.
+I could actually use the maven plugin, but `buildGraalvmNativeImage` has a lot of workarounds ([source](https://github.com/NixOS/nixpkgs/blob/62dbffc2d7afc8f92bdbd861ddeb39e19fe39b2f/pkgs/build-support/build-graalvm-native-image/default.nix)) which I didn't want to worry about.
+
+(Also, I didn't need `zlib`, that was probably a dependency of `graalvm`)

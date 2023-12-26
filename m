@@ -1,17 +1,25 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buttermanager: init at 2.5.1
-Date: Tue, 26 Dec 2023 18:43:04 +0000
-Message-ID: <276937.r1796531141@nixpkgs.nixlore.dev>
-In-Reply-To: <276937@nixpkgs.nixlore.dev>
-References: <276937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdwarf: 0.4.2 -> 0.9.0
+Date: Tue, 26 Dec 2023 18:45:26 +0000
+Message-ID: <276946.c1869713820@nixpkgs.nixlore.dev>
+In-Reply-To: <276946@nixpkgs.nixlore.dev>
+References: <276946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276937#pullrequestreview-1796531141
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276946#issuecomment-1869713820
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 276946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>
+  7 packages built:
+
+- anbox
+- apitrace
+- ctypes_sh
+- dwarfdump (dwarfdump.bin ,dwarfdump.dev ,dwarfdump.lib ,libdwarf.bin)
+- libdwarf
+- libdwarf.dev
+- libdwarf.lib

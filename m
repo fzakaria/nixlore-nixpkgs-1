@@ -1,36 +1,111 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/62] ayatana-indicator-power: Update to new passthru.ayatana-indicators format
-Date: Tue, 26 Dec 2023 13:37:43 +0000
-Message-ID: <276919.patch.63d590f366d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/62] ayatana-indicator-session: nixfmt, modernise
+Date: Tue, 26 Dec 2023 13:37:44 +0000
+Message-ID: <276919.patch.ca545c062e98@nixpkgs.nixlore.dev>
 In-Reply-To: <276919@nixpkgs.nixlore.dev>
 References: <276919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/63d590f366d24bf885ce9ac88b2075a57bfcacee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/ca545c062e987987fc0bebfd8c1c0c8604dc9bb3
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ay/ayatana-indicator-power/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../ay/ayatana-indicator-session/package.nix  | 57 +++++++++----------
+ 1 file changed, 27 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/by-name/ay/ayatana-indicator-power/package.nix b/pkgs/by-name/ay/ayatana-indicator-power/package.nix
-index 93af13a6591a..7226c90daa37 100644
---- a/pkgs/by-name/ay/ayatana-indicator-power/package.nix
-+++ b/pkgs/by-name/ay/ayatana-indicator-power/package.nix
-@@ -88,7 +88,12 @@ stdenv.mkDerivation (finalAttrs: {
-   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+diff --git a/pkgs/by-name/ay/ayatana-indicator-session/package.nix b/pkgs/by-name/ay/ayatana-indicator-session/package.nix
+index 7a625b94eb49..bd8e7aa9a059 100644
+--- a/pkgs/by-name/ay/ayatana-indicator-session/package.nix
++++ b/pkgs/by-name/ay/ayatana-indicator-session/package.nix
+@@ -1,22 +1,23 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub
+-, gitUpdater
+-, nixosTests
+-, cmake
+-, dbus
+-, glib
+-, gnome
+-, gsettings-desktop-schemas
+-, gtest
+-, intltool
+-, libayatana-common
+-, librda
+-, lomiri
+-, mate
+-, pkg-config
+-, systemd
+-, wrapGAppsHook3
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  gitUpdater,
++  nixosTests,
++  cmake,
++  dbus,
++  glib,
++  gnome,
++  gsettings-desktop-schemas,
++  gtest,
++  intltool,
++  libayatana-common,
++  librda,
++  lomiri,
++  mate,
++  pkg-config,
++  systemd,
++  wrapGAppsHook3,
+ }:
  
-   passthru = {
--    ayatana-indicators = [ "ayatana-indicator-power" ];
-+    ayatana-indicators = {
-+      ayatana-indicator-power = [
-+        "ayatana"
-+        "lomiri"
-+      ];
-+    };
-     tests.vm = nixosTests.ayatana-indicators;
+ stdenv.mkDerivation (finalAttrs: {
+@@ -26,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "AyatanaIndicators";
+     repo = "ayatana-indicator-session";
+-    rev = finalAttrs.version;
++    rev = "refs/tags/${finalAttrs.version}";
+     hash = "sha256-p4nu7ZgnEjnnxNqyZIg//YcssnQcCY7GFDbpGIu1dz0=";
+   };
+ 
+@@ -61,13 +62,9 @@ stdenv.mkDerivation (finalAttrs: {
+     mate.mate-settings-daemon
+   ];
+ 
+-  nativeCheckInputs = [
+-    dbus
+-  ];
++  nativeCheckInputs = [ dbus ];
+ 
+-  checkInputs = [
+-    gtest
+-  ];
++  checkInputs = [ gtest ];
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
+@@ -86,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
      updateScript = gitUpdater { };
    };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Ayatana Indicator showing session management, status and user switching";
+     longDescription = ''
+       This Ayatana Indicator is designed to be placed on the right side of a
+@@ -98,8 +95,8 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     homepage = "https://github.com/AyatanaIndicators/ayatana-indicator-session";
+     changelog = "https://github.com/AyatanaIndicators/ayatana-indicator-session/blob/${finalAttrs.version}/ChangeLog";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ OPNA2608 ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ OPNA2608 ];
++    platforms = lib.platforms.linux;
+   };
+ })

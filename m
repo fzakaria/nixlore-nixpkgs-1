@@ -1,15 +1,21 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podofo_0_10: 0.10.2 -> 0.10.3
-Date: Tue, 26 Dec 2023 07:20:25 +0000
-Message-ID: <275077.merged.1703575225@nixpkgs.nixlore.dev>
-In-Reply-To: <275077@nixpkgs.nixlore.dev>
-References: <275077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rust: set sourceProvenance for bootstrap binary
+Date: Tue, 26 Dec 2023 10:13:57 +0000
+Message-ID: <275214.rc1436380468@nixpkgs.nixlore.dev>
+In-Reply-To: <275214.rc1436171343@nixpkgs.nixlore.dev>
+References: <275214@nixpkgs.nixlore.dev> <275214.rc1436171343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275077
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275214#discussion_r1436380468
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b147750030493d47bc402e4b528a8245578a3e1d.
+> diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
+> @@ -26,7 +26,8 @@ rec {
+>      inherit src;
+>  
+>      meta = with lib; {
+
+no idea.

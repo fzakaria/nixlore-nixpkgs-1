@@ -1,139 +1,47 @@
-From: "D3vil0p3r" <crazysnob@live.it>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maltego: init at 4.6.0
-Date: Tue, 26 Dec 2023 23:21:13 +0000
-Message-ID: <276997.patch.4b1dcd356d0d@nixpkgs.nixlore.dev>
-In-Reply-To: <276997@nixpkgs.nixlore.dev>
-References: <276997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome: Clean up aliases
+Date: Tue, 26 Dec 2023 23:22:12 +0000
+Message-ID: <276998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276997/commits/4b1dcd356d0db6e6952f6fbe0f920cac6d02b376
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276998
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be added in https://github.com/NixOS/nixpkgs/issues/81418
+## Description of changes
 
-It should solve https://github.com/NixOS/nixpkgs/pull/185046
+## Things done
 
-Update package.nix
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Update package.nix
-
-Update package.nix
-
-Update package.nix
-
-Update package.nix
-
-Update pkgs/by-name/ma/maltego/package.nix
-
-Co-authored-by: P. <WolfangAukang@users.noreply.github.com>
-
-maltego: init at 4.6.0
-
-maltego: init at 4.6.0
-
-Update package.nix
-
-Update package.nix
-
-Added desktop file
-
-update pkg
-
-Update pkgs/by-name/ma/maltego/package.nix
-
-Co-authored-by: Janik <80165193+Janik-Haag@users.noreply.github.com>
 ---
- pkgs/by-name/ma/maltego/package.nix | 81 +++++++++++++++++++++++++++++
- 1 file changed, 81 insertions(+)
- create mode 100644 pkgs/by-name/ma/maltego/package.nix
 
-diff --git a/pkgs/by-name/ma/maltego/package.nix b/pkgs/by-name/ma/maltego/package.nix
-new file mode 100644
-index 000000000000..223de91d8e76
---- /dev/null
-+++ b/pkgs/by-name/ma/maltego/package.nix
-@@ -0,0 +1,81 @@
-+{ lib
-+, stdenv
-+, fetchzip
-+, jre
-+, giflib
-+, gawk
-+, makeBinaryWrapper
-+, icoutils
-+, copyDesktopItems
-+, makeDesktopItem
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "maltego";
-+  version = "4.6.0";
-+
-+  src = fetchzip {
-+    url = "https://downloads.maltego.com/maltego-v4/linux/Maltego.v${finalAttrs.version}.linux.zip";
-+    hash = "sha256-q+1RYToZtBxAIDSiUWf3i/3GBBDwh6NWteHiK4VM1HY=";
-+  };
-+
-+  postPatch = ''
-+      substituteInPlace bin/maltego \
-+            --replace /usr/bin/awk ${lib.getExe gawk}
-+  '';
-+
-+    desktopItems = [
-+    (makeDesktopItem {
-+      name = finalAttrs.pname;
-+      desktopName = "Maltego";
-+      exec = finalAttrs.meta.mainProgram;
-+      icon = finalAttrs.pname;
-+      comment = "An open source intelligence and forensics application";
-+      categories = [ "Network" "Security" ];
-+      startupNotify = false;
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    icoutils
-+    makeBinaryWrapper
-+    copyDesktopItems
-+  ];
-+
-+  buildInputs = [ jre giflib ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/{bin,share}
-+    chmod +x bin/maltego
-+
-+    icotool -x bin/maltego.ico
-+
-+    for size in 16 32 48 256
-+    do
-+      mkdir -p $out/share/icons/hicolor/$size\x$size/apps
-+      cp maltego_*_$size\x$size\x32.png $out/share/icons/hicolor/$size\x$size/apps/maltego.png
-+    done
-+
-+    rm -r *.png
-+
-+    cp -aR . "$out/share/maltego/"
-+
-+    makeWrapper $out/share/maltego/bin/maltego $out/bin/${finalAttrs.meta.mainProgram} \
-+      --set JAVA_HOME ${jre} \
-+      --prefix PATH : ${lib.makeBinPath [ jre ]}
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://www.maltego.com";
-+    description = "An open source intelligence and forensics application, enabling to easily gather information about DNS, domains, IP addresses, websites, persons, and so on";
-+    mainProgram = "maltego";
-+    maintainers = with maintainers; [ emilytrau d3vil0p3r ];
-+    platforms = with platforms; linux ++ darwin;
-+    sourceProvenance = with sourceTypes; [ binaryBytecode ];
-+    license = licenses.unfree;
-+  };
-+})
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276998
+base-commit: 4ed0df40ea87766dda7ca5ff7095d9dd3cbd1370

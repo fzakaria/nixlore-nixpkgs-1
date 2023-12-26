@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyenphase: 1.15.1 -> 1.15.2
-Date: Tue, 26 Dec 2023 16:26:48 +0000
-Message-ID: <276876.merged.1703608008@nixpkgs.nixlore.dev>
-In-Reply-To: <276876@nixpkgs.nixlore.dev>
-References: <276876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: remove unused buildGoPackage arguments
+Date: Tue, 26 Dec 2023 16:27:17 +0000
+Message-ID: <276877.r1796467186@nixpkgs.nixlore.dev>
+In-Reply-To: <276877@nixpkgs.nixlore.dev>
+References: <276877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276877#pullrequestreview-1796467186
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05d6680a6228cd66649f48b9e6cb7945098005bf.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

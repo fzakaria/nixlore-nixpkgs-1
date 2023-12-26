@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libkrunfw: 3.11.0 -> 4.0.0, libkrun: 1.5.1 -> 1.7.2
-Date: Tue, 26 Dec 2023 22:20:06 +0000
-Message-ID: <276738.merged.1703629206@nixpkgs.nixlore.dev>
-In-Reply-To: <276738@nixpkgs.nixlore.dev>
-References: <276738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-term: init at unstable-2023-12-26
+Date: Tue, 26 Dec 2023 22:21:39 +0000
+Message-ID: <276959.r1796614944@nixpkgs.nixlore.dev>
+In-Reply-To: <276959@nixpkgs.nixlore.dev>
+References: <276959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276738
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276959#pullrequestreview-1796614944
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d956588517edbcde71781bd8ac3a9947a9fc55a6.
+Approved.
+
+LGTM, I think this depends on #276072?
+
+Reviewed-by: nbdd0121 <nbdd0121@users.noreply.github.com>

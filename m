@@ -1,58 +1,39 @@
 From: "ifurther" <55025025+ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] teamviewer: 15.38.3 -> 15.49.2
-Date: Tue, 26 Dec 2023 18:06:37 +0000
-Message-ID: <276948.patch.7303d2a275e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] teamviewer: add qtquickcontrols2
+Date: Tue, 26 Dec 2023 18:06:38 +0000
+Message-ID: <276948.patch.853a175a340d@nixpkgs.nixlore.dev>
 In-Reply-To: <276948@nixpkgs.nixlore.dev>
 References: <276948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276948/commits/7303d2a275e01ec195f3e9ce6b5bfc21aa4bd8d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276948/commits/853a175a340dc8db28af0ee1ec312e880515117a
 X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/remote/teamviewer/default.nix  | 23 ++++++++++++++-----
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ pkgs/applications/networking/remote/teamviewer/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-index 759388cbd425..25ba90c40a83 100644
+index 25ba90c40a83..82a98c0579c7 100644
 --- a/pkgs/applications/networking/remote/teamviewer/default.nix
 +++ b/pkgs/applications/networking/remote/teamviewer/default.nix
-@@ -1,5 +1,6 @@
- { mkDerivation
- , lib
-+, stdenv
- , fetchurl
- , autoPatchelfHook
- , makeWrapper
-@@ -26,12 +27,22 @@ mkDerivation rec {
-   pname = "teamviewer";
-   # teamviewer itself has not development files but the dev output removes propagated other dev outputs from runtime
-   outputs = [ "out" "dev" ];
--  version = "15.38.3";
--
--  src = fetchurl {
--    url = "https://dl.tvcdn.de/download/linux/version_${lib.versions.major version}x/teamviewer_${version}_amd64.deb";
--    sha256 = "sha256-+GGpGV8rl15VQvPRA2PWngQI4VoxCrZ0ArEm9FgdOVE=";
--  };
-+  version = "15.49.2";
-+
-+  src =
-+    let
-+       base_url = "https://dl.tvcdn.de/download/linux/version_${lib.versions.major version}x";
-+    in
-+      {
-+       x86_64-linux = fetchurl {
-+          url = "${base_url}/teamviewer_${version}_amd64.deb";
-+          sha256 = "sha256-Ag41RQD4lp4Sxuz6wZwiFzVxUalV+M3Zwa2Cug4iNSM=";
-+       };
-+       aarch64-linux = fetchurl {
-+          url = "${base_url}/teamviewer_${version}_arm64.deb";
-+          sha256 = "sha256-JGSmFq4q8TQJVIrS6qQxIxZPNKgor+pFetextLJPHtg=";
-+       };
-+      }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+@@ -9,6 +9,7 @@
+ , qtbase
+ , qtwebengine
+ , qtx11extras
++, qtquickcontrols2
+ , getconf
+ , glibc
+ , libXrandr
+@@ -50,7 +51,7 @@ mkDerivation rec {
+   '';
  
-   unpackPhase = ''
-     ar x $src
+   nativeBuildInputs = [ autoPatchelfHook makeWrapper wrapQtAppsHook ];
+-  buildInputs = [ qtbase qtwebengine qtx11extras icu63 ];
++  buildInputs = [ qtbase qtwebengine qtx11extras qtquickcontrols2 icu63 ];
+ 
+   installPhase = ''
+     mkdir -p $out/share/teamviewer $out/bin $out/share/applications

@@ -1,27 +1,31 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/roundcube: update nginx configuration
-Date: Tue, 26 Dec 2023 20:13:21 +0000
-Message-ID: <276496.rc1436599227@nixpkgs.nixlore.dev>
-In-Reply-To: <276496.rc1435867031@nixpkgs.nixlore.dev>
-References: <276496@nixpkgs.nixlore.dev> <276496.rc1435867031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papermc: provide multiple versions
+Date: Tue, 26 Dec 2023 20:22:46 +0000
+Message-ID: <276292.rc1436602170@nixpkgs.nixlore.dev>
+In-Reply-To: <276292.rc1435900445@nixpkgs.nixlore.dev>
+References: <276292@nixpkgs.nixlore.dev> <276292.rc1435900445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276496#discussion_r1436599227
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276292#discussion_r1436602170
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
-> @@ -8,6 +8,11 @@ let
->    localDB = cfg.database.host == "localhost";
->    user = cfg.database.username;
->    phpWithPspell = pkgs.php81.withExtensions ({ enabled, all }: [ all.pspell ] ++ enabled);
-> +  nginxCommonHeaders = lib.optionalString config.services.nginx.virtualHosts.${cfg.hostName}.forceSSL ''
-> +    add_header Strict-Transport-Security 'max-age=63072000; includeSubDomains';
-> +  '' + lib.optionalString (config.services.nginx.virtualHosts.${cfg.hostName}.quic && config.services.nginx.virtualHosts.${cfg.hostName}.http3) ''
-> +    add_header Alt-Svc 'h3=":$server_port"; ma=604800';
+> diff --git a/pkgs/games/papermc/default.nix b/pkgs/games/papermc/default.nix
+> @@ -1,50 +1,69 @@
+> [...]
+> +
+> +      src =
+> +        let
+> +          mcVersion = lib.versions.pad 3 version;
+> +          buildNum = builtins.elemAt (lib.splitVersion version) 3;
+> +        in
+> +        fetchurl {
+> +          url = "https://papermc.io/api/v2/projects/paper/versions/${mcVersion}/builds/${buildNum}/downloads/paper-${mcVersion}-${buildNum}.jar";
 
-> That's what I'd suggest, yes.
+That sounds like a great idea!
+My goal was, to firstly migrating the package 1:1 before changing it's logic.
+One disadvantage I can think of: we would break setups, using some very specific overrides.
 
-Removed this headers.
+I will add it to my PR.

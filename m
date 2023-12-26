@@ -1,26 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ttls: 1.8.1 -> 1.8.2
-Date: Tue, 26 Dec 2023 13:43:29 +0000
-Message-ID: <276878.c1869556251@nixpkgs.nixlore.dev>
-In-Reply-To: <276878@nixpkgs.nixlore.dev>
-References: <276878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.05] python3Packages.gst-python: stop using meta.homepage in fetcher
+Date: Tue, 26 Dec 2023 13:43:50 +0000
+Message-ID: <276922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276878#issuecomment-1869556251
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276922
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 276878` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `staging-23.05`, triggered by a label in #276530.
 
-  1 package marked as broken and skipped:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- home-assistant-component-tests.twinkly
-
-  4 packages built:
-
-- python310Packages.ttls
-- python310Packages.ttls.dist
-- python311Packages.ttls
-- python311Packages.ttls.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276922
+base-commit: d4497feca445f5a832b0e546f3f75c6a896a8489

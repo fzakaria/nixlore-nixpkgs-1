@@ -1,17 +1,24 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gst-python: stop using meta.homepage in fetcher
-Date: Tue, 26 Dec 2023 01:13:11 +0000
-Message-ID: <276530.r1795979195@nixpkgs.nixlore.dev>
-In-Reply-To: <276530@nixpkgs.nixlore.dev>
-References: <276530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-good: dlopen libsoup_3 with an absolute path
+Date: Tue, 26 Dec 2023 01:49:10 +0000
+Message-ID: <276408.rc1436189154@nixpkgs.nixlore.dev>
+In-Reply-To: <276408.rc1436153208@nixpkgs.nixlore.dev>
+References: <276408@nixpkgs.nixlore.dev> <276408.rc1436153208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276530#pullrequestreview-1795979195
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276408#discussion_r1436189154
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
+> @@ -1,3 +1,10 @@
+> +glibAddGioExtraModules() {
+> +    if [ -d "$1/lib/gio/modules" ] && [ -n "$(ls -A "$1/lib/gio/modules")" ] ; then
+> +        addToSearchPath GIO_EXTRA_MODULES "$1/lib/gio/modules"
+> +    fi
+> +}
+> +addEnvHooks "$hostOffset" glibAddGioExtraModules
 
-Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
+this is still ambiguous. what are you trying to accomplish -- moving everything to env vars or moving away from using env vars?

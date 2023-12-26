@@ -1,86 +1,58 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/62] nixos/dhcpcd: harden and run as unprivileged user
-Date: Tue, 26 Dec 2023 13:38:34 +0000
-Message-ID: <276919.patch.e3ca5bc49e65@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/62] dhcpcd: move database to /var/lib
+Date: Tue, 26 Dec 2023 13:38:35 +0000
+Message-ID: <276919.patch.ae9b020c62c8@nixpkgs.nixlore.dev>
 In-Reply-To: <276919@nixpkgs.nixlore.dev>
 References: <276919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/e3ca5bc49e65a2d584050b2807a947213f59b78e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/ae9b020c62c833384ba0447e3a2a5c8567f926d9
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/dhcpcd.nix | 43 +++++++++++++++++---
- 1 file changed, 37 insertions(+), 6 deletions(-)
+ nixos/modules/services/networking/dhcpcd.nix | 10 ++++++++++
+ pkgs/tools/networking/dhcpcd/default.nix     |  3 ++-
+ 2 files changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index ef9abde0e3d4..fc88bcc27c4c 100644
+index fc88bcc27c4c..6fa6119cd27d 100644
 --- a/nixos/modules/services/networking/dhcpcd.nix
 +++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -13,6 +13,8 @@ let
-   enableDHCP = config.networking.dhcpcd.enable &&
-         (config.networking.useDHCP || any (i: i.useDHCP == true) interfaces);
- 
-+  useResolvConf = config.networking.resolvconf.enable;
-+
-   # Don't start dhcpcd on explicitly configured interfaces or on
-   # interfaces that are part of a bridge, bond or sit device.
-   ignoredInterfaces =
-@@ -213,19 +215,48 @@ in
-         serviceConfig =
-           { Type = "forking";
-             PIDFile = "/run/dhcpcd/pid";
-+            DynamicUser = true;
-+            SupplementaryGroups = optional useResolvConf "resolvconf";
-+            User = "dhcpcd";
-+            Group = "dhcpcd";
-+            StateDirectory = "dhcpcd";
+@@ -221,6 +221,16 @@ in
+             Group = "dhcpcd";
+             StateDirectory = "dhcpcd";
              RuntimeDirectory = "dhcpcd";
++
++            ExecStartPre = "+${pkgs.writeShellScript "migrate-dhcpcd" ''
++              # migrate from old database directory
++              if test -d /var/db/dhcpcd; then
++                mv /var/db/dhcpcd/* -t /var/lib/dhcpcd
++                rmdir /var/db/dhcpcd
++                chown -R dhcpcd:dhcpcd /var/lib/dhcpcd
++              fi
++            ''}";
++
              ExecStart = "@${dhcpcd}/sbin/dhcpcd dhcpcd --quiet ${optionalString cfg.persistent "--persistent"} --config ${dhcpcdConf}";
              ExecReload = "${dhcpcd}/sbin/dhcpcd --rebind";
              Restart = "always";
-+            AmbientCapabilities = [ "CAP_NET_ADMIN" "CAP_NET_RAW" "CAP_NET_BIND_SERVICE" ];
-+            ReadWritePaths = [ "/proc/sys/net/ipv6" ]
-+              ++ optionals useResolvConf [ "/etc/resolv.conf" "/run/resolvconf" ];
-+            DeviceAllow = "";
-+            LockPersonality = true;
-+            MemoryDenyWriteExecute = true;
-+            NoNewPrivileges = true;
-+            PrivateDevices = true;
-+            PrivateMounts = true;
-+            PrivateTmp = true;
-+            PrivateUsers = false;
-+            ProtectClock = true;
-+            ProtectControlGroups = true;
-+            ProtectHome = true;
-+            ProtectHostname = true;
-+            ProtectKernelLogs = true;
-+            ProtectKernelModules = true;
-+            ProtectKernelTunables = true;
-+            ProtectSystem = "strict";
-+            RemoveIPC = true;
-+            RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" "AF_NETLINK" "AF_PACKET" ];
-+            RestrictNamespaces = true;
-+            RestrictRealtime = true;
-+            RestrictSUIDSGID = true;
-+            SystemCallFilter = [
-+              "@system-service"
-+              "~@aio" "~@chown" "~@keyring" "~@memlock"
-+              "~@resources" "~@setuid" "~@timer"
-+            ];
-+            SystemCallArchitectures = "native";
-           };
-       };
+diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
+index 7410ffdfbaec..5c52be12b2c9 100644
+--- a/pkgs/tools/networking/dhcpcd/default.nix
++++ b/pkgs/tools/networking/dhcpcd/default.nix
+@@ -38,11 +38,12 @@ stdenv.mkDerivation rec {
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
+     "--disable-privsep"
++    "--dbdir=/var/lib/dhcpcd"
+   ];
  
--    users.users.dhcpcd = {
--      isSystemUser = true;
--      group = "dhcpcd";
--    };
--    users.groups.dhcpcd = {};
--
-     environment.systemPackages = [ dhcpcd ];
+   makeFlags = [ "PREFIX=${placeholder "out"}" ];
  
-     powerManagement.resumeCommands = mkIf config.systemd.services.dhcpcd.enable
+-  # Hack to make installation succeed.  dhcpcd will still use /var/db
++  # Hack to make installation succeed.  dhcpcd will still use /var/lib
+   # at runtime.
+   installFlags = [ "DBDIR=$(TMPDIR)/db" "SYSCONFDIR=${placeholder "out"}/etc" ];
+ 

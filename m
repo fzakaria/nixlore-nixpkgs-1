@@ -1,15 +1,15 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin-native: 1.9.10 -> 1.9.20
-Date: Mon, 25 Dec 2023 10:21:34 +0000
-Message-ID: <264999.closed.1703499694@nixpkgs.nixlore.dev>
-In-Reply-To: <264999@nixpkgs.nixlore.dev>
-References: <264999@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_python3Packages.setuptools-scm_7.1.0_?= =?utf-8?q?=E2=86=92_8.0.4?=
+Date: Tue, 26 Dec 2023 22:07:57 +0000
+Message-ID: <264820.closed.1703628477@nixpkgs.nixlore.dev>
+In-Reply-To: <264820@nixpkgs.nixlore.dev>
+References: <264820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264999
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264820
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

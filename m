@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] nixos/frigate: restart the service on failure
-Date: Tue, 26 Dec 2023 22:53:58 +0000
-Message-ID: <276990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/frigate: restart the service on failure
+Date: Tue, 26 Dec 2023 22:53:59 +0000
+Message-ID: <276990.patch.a0e679a0558f@nixpkgs.nixlore.dev>
+In-Reply-To: <276990@nixpkgs.nixlore.dev>
+References: <276990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276990/commits/a0e679a0558f30c31034f3ff46c16d61166ef941
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #276977.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Closes: #266837
+(cherry picked from commit 2f8686ce1767836793797f97a498c47383bd934a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/276990
-base-commit: ebae1ef0d2e4143aae601754cafd118031b3699c
+ nixos/modules/services/video/frigate.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+index 8db2bfae80ac..17c8d59c3095 100644
+--- a/nixos/modules/services/video/frigate.nix
++++ b/nixos/modules/services/video/frigate.nix
+@@ -358,6 +358,7 @@ in
+       ];
+       serviceConfig = {
+         ExecStart = "${cfg.package.python.interpreter} -m frigate";
++        Restart = "on-failure";
+ 
+         User = "frigate";
+         Group = "frigate";

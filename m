@@ -1,15 +1,15 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/62] Merge pull request #336937 from dotlambda/nodePackages.inliner
-Date: Tue, 26 Dec 2023 13:38:23 +0000
-Message-ID: <276919.patch.523edbe7abe6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_50/62]_Merge_pull_request_#336835_from_r-ryantm/auto-upd?= =?utf-8?q?ate/python312Package=E2=80=A6?=
+Date: Tue, 26 Dec 2023 13:38:24 +0000
+Message-ID: <276919.patch.b57974e36cea@nixpkgs.nixlore.dev>
 In-Reply-To: <276919@nixpkgs.nixlore.dev>
 References: <276919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/523edbe7abe68fca11e0bf0523b03115568289ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/b57974e36cea6222f92539b47697b03d0c530d67
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 523edbe7abe68fca11e0bf0523b03115568289ff is a merge and has no patch of its own.]
+[nixlore: commit b57974e36cea6222f92539b47697b03d0c530d67 is a merge and has no patch of its own.]

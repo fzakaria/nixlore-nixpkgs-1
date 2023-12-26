@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/sourcehut: refactor according to coding standards
-Date: Mon, 25 Dec 2023 23:08:34 +0000
-Message-ID: <267900.c1869146532@nixpkgs.nixlore.dev>
+Date: Tue, 26 Dec 2023 00:01:14 +0000
+Message-ID: <267900.c1869158003@nixpkgs.nixlore.dev>
 In-Reply-To: <267900@nixpkgs.nixlore.dev>
 References: <267900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267900#issuecomment-1869146532
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267900#issuecomment-1869158003
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why? There is no "partial merge" on github interface...
+Sure, actually it was _my_ bad, sorry. Just noticed that the reformatting of an **entire file** (`default.nix`) went missing after the forced push. I noticed only now because the auto-formatter triggered while rebasing some other changes...
+
+Sorry to have troubled you, I will amend my mistake in the future.

@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] parsec-bin: 150-90c -> 150-91a
-Date: Fri, 22 Dec 2023 09:38:51 +0000
-Message-ID: <266745.merged.1703237931@nixpkgs.nixlore.dev>
-In-Reply-To: <266745@nixpkgs.nixlore.dev>
-References: <266745@nixpkgs.nixlore.dev>
+Subject: Re: frigate: should restart on-failure by default
+Date: Tue, 26 Dec 2023 21:34:14 +0000
+Message-ID: <266837.c1869782986@nixpkgs.nixlore.dev>
+In-Reply-To: <266837@nixpkgs.nixlore.dev>
+References: <266837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266745
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266837#issuecomment-1869782986
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b885dbbe43ebb7c6869c92a486f620375b08ae42.
+Please note, that my github handle does not match my maintainer handle and you mentioned someone, who is not affiliated with nixpkgs.

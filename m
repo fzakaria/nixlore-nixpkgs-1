@@ -1,13 +1,13 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] goat-cli: init at 1.1.0
-Date: Tue, 26 Dec 2023 20:09:42 +0000
-Message-ID: <275801.rc1436598249@nixpkgs.nixlore.dev>
-In-Reply-To: <275801.patch.f45ee9917f0a@nixpkgs.nixlore.dev>
-References: <275801@nixpkgs.nixlore.dev> <275801.patch.f45ee9917f0a@nixpkgs.nixlore.dev>
+Date: Tue, 26 Dec 2023 20:12:20 +0000
+Message-ID: <275801.rc1436598978@nixpkgs.nixlore.dev>
+In-Reply-To: <275801.rc1436598249@nixpkgs.nixlore.dev>
+References: <275801@nixpkgs.nixlore.dev> <275801.rc1436598249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275801#discussion_r1436598249
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275801#discussion_r1436598978
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with lib; {
 > +    description = "An integration testing tool for HTTP APIs uisng a simple script language.";
 
-The dot at the end should be removed (:
-```suggestion
-    description = "An integration testing tool for HTTP APIs uisng a simple script language";
-```
+fixed in https://github.com/NixOS/nixpkgs/commit/c90aeb96b1da9065cc36833e77f865be9bb804e0

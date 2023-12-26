@@ -1,21 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "tomhoule" <tomhoule@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: change some generic free to specific license
-Date: Tue, 26 Dec 2023 08:30:32 +0000
-Message-ID: <276302.r1796170736@nixpkgs.nixlore.dev>
-In-Reply-To: <276302@nixpkgs.nixlore.dev>
-References: <276302@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: backblaze-b2 on x86_64-darwin
+Date: Tue, 26 Dec 2023 08:33:19 +0000
+Message-ID: <276427.c1869365755@nixpkgs.nixlore.dev>
+In-Reply-To: <276427@nixpkgs.nixlore.dev>
+References: <276427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276302#pullrequestreview-1796170736
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276427#issuecomment-1869365755
+X-GitHub-Login: tomhoule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I did not review whether these packages actually have that license, but I like the changes and think they should hit master rather sooner than later.
-
-:+1: awesome job!
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Closed by https://github.com/NixOS/nixpkgs/pull/275980/?

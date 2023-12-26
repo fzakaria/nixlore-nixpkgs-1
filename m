@@ -1,19 +1,17 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "felixonmars" <felixonmars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cilium-cli: 0.15.17 -> 0.15.19
-Date: Tue, 26 Dec 2023 09:34:14 +0000
-Message-ID: <276713.r1796219432@nixpkgs.nixlore.dev>
-In-Reply-To: <276713@nixpkgs.nixlore.dev>
-References: <276713@nixpkgs.nixlore.dev>
+Subject: fsType="overlay" should generate dependencies for lowerdir, upperdir, and workdir automatically
+Date: Tue, 26 Dec 2023 09:38:04 +0000
+Message-ID: <276886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276713#pullrequestreview-1796219432
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276886
+X-GitHub-Login: felixonmars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
+Currently we have to repeat the values as the examples in https://github.com/NixOS/nixpkgs/blob/d33f2cd4703abe97ea4c197f6c123152c208c9a5/nixos/modules/installer/netboot/netboot.nix#L64-L78 shows. Probably this should be automated to save some redundancy and possible configuration mistakes?
 
-LGTM
-
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276886

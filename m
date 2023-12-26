@@ -1,40 +1,24 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.types-awscrt: 0.19.18 -> 0.20.0
-Date: Tue, 26 Dec 2023 10:09:38 +0000
-Message-ID: <276882.c1869429973@nixpkgs.nixlore.dev>
-In-Reply-To: <276882@nixpkgs.nixlore.dev>
-References: <276882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.whois: 0.99.27 -> 0.99.3
+Date: Tue, 26 Dec 2023 10:09:56 +0000
+Message-ID: <276881.c1869430157@nixpkgs.nixlore.dev>
+In-Reply-To: <276881@nixpkgs.nixlore.dev>
+References: <276881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276882#issuecomment-1869429973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276881#issuecomment-1869430157
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 276882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 276881` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  22 packages built:
+  6 packages built:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python310Packages.boto3-stubs
-- python310Packages.boto3-stubs.dist
-- python310Packages.botocore-stubs
-- python310Packages.botocore-stubs.dist
-- python310Packages.dsnap
-- python310Packages.dsnap.dist
-- python310Packages.types-aiobotocore
-- python310Packages.types-aiobotocore.dist
-- python310Packages.types-awscrt
-- python310Packages.types-awscrt.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.dsnap
-- python311Packages.dsnap.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
-- python311Packages.types-awscrt
-- python311Packages.types-awscrt.dist
+- dnstwist
+- dnstwist.dist
+- python310Packages.whois
+- python310Packages.whois.dist
+- python311Packages.whois
+- python311Packages.whois.dist

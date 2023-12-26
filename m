@@ -1,18 +1,15 @@
-From: "rhododendrox" <rhododendrox@users.noreply.github.com>
+From: "vishnu-prasad-kurupath" <vishnu-prasad-kurupath@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libplacebo: 5.264.1 -> 6.338.1
-Date: Tue, 26 Dec 2023 12:59:33 +0000
-Message-ID: <269415.c1869530578@nixpkgs.nixlore.dev>
-In-Reply-To: <269415@nixpkgs.nixlore.dev>
-References: <269415@nixpkgs.nixlore.dev>
+Subject: Re: Chromium/Electron applications can no longer find libGL/etc.
+Date: Tue, 26 Dec 2023 13:56:14 +0000
+Message-ID: <269104.c1869563097@nixpkgs.nixlore.dev>
+In-Reply-To: <269104@nixpkgs.nixlore.dev>
+References: <269104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269415#issuecomment-1869530578
-X-GitHub-Login: rhododendrox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269104#issuecomment-1869563097
+X-GitHub-Login: vishnu-prasad-kurupath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As previously stated I've already confirmed that ffmpeg 6.1 works with libplacebo 6.338.1 by cherry picking some commits from the related pr.
-But I understand that in order to be 100% sure I should build the package directly from this pr.
-Since the last rebase this branch contains the commits updating ffmpeg to version 6.1 and because of that I already started building ffmpeg_6-full to see if it still works as I previously saw. 
-It will take some time as it's building a little bit more than 500 packages some of which are kinda big (e.g. llvm and clang).
+Hi, I have run into this issue with tidal-hifi on debian12 and nixpkgs (home-manager). I have tried adding the location of the libGL.so.1 to $LD_LIBRARY_PATH, but now I end up with failure to load canberra-gtk-module issue (I tried installing caberra-gtk  both via apt and nix). Can anyone help?

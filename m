@@ -1,15 +1,15 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livebook: configurable package and extraPackages
-Date: Tue, 26 Dec 2023 11:42:40 +0000
-Message-ID: <276525.c1869481657@nixpkgs.nixlore.dev>
-In-Reply-To: <276525@nixpkgs.nixlore.dev>
-References: <276525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2023.11.6 -> 2023.12.3
+Date: Tue, 26 Dec 2023 12:18:37 +0000
+Message-ID: <276163.merged.1703593117@nixpkgs.nixlore.dev>
+In-Reply-To: <276163@nixpkgs.nixlore.dev>
+References: <276163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276525#issuecomment-1869481657
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276163
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not really sure what the norm is here, it just seems like most of my other services restart if I change them. Or perhaps that's only when I change the underlying package or which version of nixpkgs I'm using or something? Do you know anything about that @happysalada?
+Merged into master as c3f34f339cc6e272567b1a96432b4eb31e341a8d.

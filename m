@@ -1,19 +1,27 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcviewer: init at 1.37-unreleased
-Date: Tue, 26 Dec 2023 16:39:38 +0000
-Message-ID: <276100.c1869654422@nixpkgs.nixlore.dev>
-In-Reply-To: <276100@nixpkgs.nixlore.dev>
-References: <276100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init redistimeseries at 1.10.10 and add redisModules
+Date: Tue, 26 Dec 2023 16:40:02 +0000
+Message-ID: <276096.rc1436532584@nixpkgs.nixlore.dev>
+In-Reply-To: <276096.patch.9a503b59790e@nixpkgs.nixlore.dev>
+References: <276096@nixpkgs.nixlore.dev> <276096.patch.9a503b59790e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276100#issuecomment-1869654422
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276096#discussion_r1436532584
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Version 1.36 was released 4 years ago so we opt for a more recent, unreleased version.
-> 
-> Is upstream alive? Have you tried contacting them about making a new release?
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -1019,6 +1019,11 @@ in mkLicense lset) ({
+>      url = "https://qwt.sourceforge.io/qwtlicense.html";
+>    };
+>  
+> +  rsal2 = {
+> +    fullName = "Redis Source Available License 2.0";
+> +    url = "https://redis.com/legal/rsalv2-agreement";
 
-It has had commits in the last year, so it's not "dead". I opened an issue to request a new release: https://github.com/chewiebug/GCViewer/issues/276
+```suggestion
+    url = "https://redis.com/legal/rsalv2-agreement";
+    free = false;
+```

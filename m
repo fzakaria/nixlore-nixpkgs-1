@@ -1,38 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nanachi-gh" <nanachi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.1-23 -> 7.1.1-24
-Date: Tue, 26 Dec 2023 12:40:09 +0000
-Message-ID: <276909.patch.af75d07d234a@nixpkgs.nixlore.dev>
-In-Reply-To: <276909@nixpkgs.nixlore.dev>
-References: <276909@nixpkgs.nixlore.dev>
+Subject: Teamviewer: missing service
+Date: Tue, 26 Dec 2023 12:40:14 +0000
+Message-ID: <276910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276909/commits/af75d07d234aaca883d3d3574112853a8099a85b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276910
+X-GitHub-Login: nanachi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Teamviewer daemon is missing
+observed in both nix-shell and home-manager installation
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 3bc649490ffd..8d6bcce59254 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -49,13 +49,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-23";
-+  version = "7.1.1-24";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = finalAttrs.version;
--    hash = "sha256-ytDMCZN+vavOtiPju5z87nJmSafRTt1gGycZtl3seGI=";
-+    hash = "sha256-oQ/g2/OhZWKvh//QevYsyi8uNwgo1yuihT5728eVKF8=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install teamviewer 
+2. launch teamviewer
+
+### Expected behavior
+systemctl starts teamviewerd.service and teamviewer launches.
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/97749920/48a300ab-fc6a-4a45-9c7c-b9af3e3e7aaf)
+
+
+### Additional context
+```console
+[user@system:~]$ sudo teamviewer --daemon start
+
+systemctl start teamviewerd.service
+Failed to start teamviewerd.service: Unit teamviewerd.service not found.
+```
+
+### Notify maintainers
+@jagajaga 
+@jraygauthier 
+@gador 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.67, NixOS, 24.05 (Uakari), 24.05.20231214.b29ed10`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(bunny): `"home-manager, nixpkgs"`
+ - nixpkgs: `/home/bunny/.nix-defexpr/channels/nixpkgs`
+
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/276910

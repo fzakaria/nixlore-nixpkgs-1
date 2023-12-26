@@ -1,32 +1,48 @@
-From: "Jacob Moody" <moody@posixcafe.org>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests: remove builtints.currentSystem from make-test-python.nix
-Date: Tue, 26 Dec 2023 00:11:58 +0000
-Message-ID: <276816.patch.112a71eef740@nixpkgs.nixlore.dev>
-In-Reply-To: <276816@nixpkgs.nixlore.dev>
-References: <276816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] qt6: 6.6.2 -> 6.7.0-rc2
+Date: Tue, 26 Dec 2023 00:12:50 +0000
+Message-ID: <276817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276816/commits/112a71eef74033702e3dc4fd8afc501c2c40a700
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276817
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When build using 'nix build' if we hit this default we will fail to
-evaluate. Most instances that this should break have been fixed so
-we remove this to prevent this from happening further in the future.
----
- nixos/tests/make-test-python.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
+Qt 6.7 won't be released until 2024/04/02, this is only for the impatient ones to play with.
 
-diff --git a/nixos/tests/make-test-python.nix b/nixos/tests/make-test-python.nix
-index 28569f1d2955..32531fffd2bf 100644
---- a/nixos/tests/make-test-python.nix
-+++ b/nixos/tests/make-test-python.nix
-@@ -1,5 +1,5 @@
- f: {
--  system ? builtins.currentSystem,
-+  system,
-   pkgs ? import ../.. { inherit system; config = {}; overlays = []; },
-   ...
- } @ args:
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/276817
+base-commit: 4b455dc2048f73a79eb3713f342369ff58f93e0b

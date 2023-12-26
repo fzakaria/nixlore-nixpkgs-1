@@ -1,17 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tui-journal: 0.5.1 -> 0.6.0
-Date: Tue, 26 Dec 2023 18:38:10 +0000
-Message-ID: <276501.r1796529024@nixpkgs.nixlore.dev>
-In-Reply-To: <276501@nixpkgs.nixlore.dev>
-References: <276501@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.aarch64-multiplatform.lirc
+Date: Tue, 26 Dec 2023 19:05:24 +0000
+Message-ID: <276482.closed.1703617524@nixpkgs.nixlore.dev>
+In-Reply-To: <276482@nixpkgs.nixlore.dev>
+References: <276482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276501#pullrequestreview-1796529024
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276482
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+Closed.

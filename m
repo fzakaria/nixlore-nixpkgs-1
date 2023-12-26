@@ -1,15 +1,15 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_50/62]_Merge_pull_request_#336835_from_r-ryantm/auto-upd?= =?utf-8?q?ate/python312Package=E2=80=A6?=
-Date: Tue, 26 Dec 2023 13:38:24 +0000
-Message-ID: <276919.patch.b57974e36cea@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/62] Merge pull request #336961 from bbigras/push-xtmqywnxqupv
+Date: Tue, 26 Dec 2023 13:38:25 +0000
+Message-ID: <276919.patch.67602af1d270@nixpkgs.nixlore.dev>
 In-Reply-To: <276919@nixpkgs.nixlore.dev>
 References: <276919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/b57974e36cea6222f92539b47697b03d0c530d67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/67602af1d270803422a53bec44a96c6985b102e5
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b57974e36cea6222f92539b47697b03d0c530d67 is a merge and has no patch of its own.]
+[nixlore: commit 67602af1d270803422a53bec44a96c6985b102e5 is a merge and has no patch of its own.]

@@ -1,17 +1,24 @@
-From: "YHNdnzj" <YHNdnzj@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hibernation not being automatic using a swap file
-Date: Tue, 26 Dec 2023 12:50:10 +0000
-Message-ID: <276374.c1869525414@nixpkgs.nixlore.dev>
-In-Reply-To: <276374@nixpkgs.nixlore.dev>
-References: <276374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsclient-commands: init at unstable-2023-09-22
+Date: Tue, 26 Dec 2023 13:24:42 +0000
+Message-ID: <276376.rc1436457550@nixpkgs.nixlore.dev>
+In-Reply-To: <276376.rc1435798679@nixpkgs.nixlore.dev>
+References: <276376@nixpkgs.nixlore.dev> <276376.rc1435798679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276374#issuecomment-1869525414
-X-GitHub-Login: YHNdnzj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276376#discussion_r1436457550
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sounds like a systemd issue that was fixed in v255
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2423,6 +2423,11 @@
+>      githubId = 185443;
+>      name = "Alexey Lebedeff";
+>    };
+> +  binarycat = {
+> +      email = "binarycat@envs.net";
+> +      github = "lolbinarycat";
 
-To clarify: The newly-added support was for _automatically_ detecting the swapfile offset on btrfs. Manually setting `resume=` and `resume_offset=` kernel parameters should work regardless of the version of systemd.
+Understandable. As I see it, it is optional together with the `github` field, so *if* you set `github` you also need to set `githubId`.

@@ -1,37 +1,40 @@
-From: "ca5ua1" <ca5ua1@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_Mesa_23.1.9_=E2=86=92_23.3.1?=
-Date: Tue, 26 Dec 2023 10:09:32 +0000
-Message-ID: <276888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-awscrt: 0.19.18 -> 0.20.0
+Date: Tue, 26 Dec 2023 10:09:38 +0000
+Message-ID: <276882.c1869429973@nixpkgs.nixlore.dev>
+In-Reply-To: <276882@nixpkgs.nixlore.dev>
+References: <276882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276888
-X-GitHub-Login: ca5ua1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276882#issuecomment-1869429973
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: Mesa
-- Latest released version: 23.3.1
+Result of `nixpkgs-review pr 276882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- Current version on the unstable channel: 23.1.9
-- Current version on the stable/release channel: 23.1.9
+  22 packages built:
 
-- [ x ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@primeos
-@vcunat
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/276888
+- aws-sam-cli
+- aws-sam-cli.dist
+- python310Packages.boto3-stubs
+- python310Packages.boto3-stubs.dist
+- python310Packages.botocore-stubs
+- python310Packages.botocore-stubs.dist
+- python310Packages.dsnap
+- python310Packages.dsnap.dist
+- python310Packages.types-aiobotocore
+- python310Packages.types-aiobotocore.dist
+- python310Packages.types-awscrt
+- python310Packages.types-awscrt.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
+- python311Packages.types-awscrt
+- python311Packages.types-awscrt.dist

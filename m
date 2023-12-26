@@ -1,28 +1,30 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papermc: provide multiple versions
-Date: Tue, 26 Dec 2023 21:24:29 +0000
-Message-ID: <276292.rc1436618785@nixpkgs.nixlore.dev>
-In-Reply-To: <276292.rc1435900445@nixpkgs.nixlore.dev>
-References: <276292@nixpkgs.nixlore.dev> <276292.rc1435900445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.django-modeltranslation: init at 0.18.11
+Date: Tue, 26 Dec 2023 21:26:07 +0000
+Message-ID: <276342.rc1436619306@nixpkgs.nixlore.dev>
+In-Reply-To: <276342.patch.c3f21e3dd6db@nixpkgs.nixlore.dev>
+References: <276342@nixpkgs.nixlore.dev> <276342.patch.c3f21e3dd6db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276292#discussion_r1436618785
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276342#discussion_r1436619306
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/papermc/default.nix b/pkgs/games/papermc/default.nix
-> @@ -1,50 +1,69 @@
+> diff --git a/pkgs/development/python-modules/django-modeltranslation/default.nix b/pkgs/development/python-modules/django-modeltranslation/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +
-> +      src =
-> +        let
-> +          mcVersion = lib.versions.pad 3 version;
-> +          buildNum = builtins.elemAt (lib.splitVersion version) 3;
-> +        in
-> +        fetchurl {
-> +          url = "https://papermc.io/api/v2/projects/paper/versions/${mcVersion}/builds/${buildNum}/downloads/paper-${mcVersion}-${buildNum}.jar";
+> +, pytestCheckHook
+> +, pytest-cov
+> +, pytest-django
+> +, parameterized
+> +}:
+> +let
+> +  # 0.18.12 was yanked from PyPI:
+> +  # <https://pypi.org/project/django-modeltranslation/0.18.12/>
 
-I implemented the suggested changes!
-If you like it this way, I would squash the changes to a single commit.
+```suggestion
+  # 0.18.12 was yanked from PyPI, it refers to this issue:
+  # https://github.com/deschler/django-modeltranslation/issues/701
+```

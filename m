@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corrupter: init at 1.0
-Date: Tue, 26 Dec 2023 18:24:23 +0000
-Message-ID: <268382.merged.1703615063@nixpkgs.nixlore.dev>
-In-Reply-To: <268382@nixpkgs.nixlore.dev>
-References: <268382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Opensearch Dashboards: init at 2.11
+Date: Tue, 26 Dec 2023 22:45:27 +0000
+Message-ID: <268062.c1869806952@nixpkgs.nixlore.dev>
+In-Reply-To: <268062@nixpkgs.nixlore.dev>
+References: <268062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268382
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268062#issuecomment-1869806952
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4848569afdf2bcfeba902a25c799522d2905f73d.
+hey! i would love to see opensearch-dashboards packaged as well in nixpkgs similar to the (now removed) kibana. what was the reason you closed the PR?

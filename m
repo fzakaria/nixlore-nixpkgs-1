@@ -1,30 +1,15 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] release-haskell.nix: test pkgs.pakcs
-Date: Tue, 26 Dec 2023 13:38:15 +0000
-Message-ID: <276920.patch.2c9a219774df@nixpkgs.nixlore.dev>
-In-Reply-To: <276920@nixpkgs.nixlore.dev>
-References: <276920@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_42/62]_Merge_pull_request_#336916_from_r-ryantm/auto-upd?= =?utf-8?q?ate/python312Package=E2=80=A6?=
+Date: Tue, 26 Dec 2023 13:38:16 +0000
+Message-ID: <276919.patch.591f081df866@nixpkgs.nixlore.dev>
+In-Reply-To: <276919@nixpkgs.nixlore.dev>
+References: <276919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276920/commits/2c9a219774df09513d791158e5bc7c17d82b3cbf
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/591f081df866332c300735ff089a559bc9ff4cbc
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/release-haskell.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index f1b5645e52b6..62715c72fd7c 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -334,6 +334,7 @@ let
-         nota
-         nvfetcher
-         ormolu
-+        pakcs
-         pandoc
-         petrinizer
-         place-cursor-at
+[nixlore: commit 591f081df866332c300735ff089a559bc9ff4cbc is a merge and has no patch of its own.]

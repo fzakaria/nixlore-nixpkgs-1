@@ -1,65 +1,41 @@
-From: "nanachi-gh" <nanachi-gh@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Teamviewer: missing service
-Date: Tue, 26 Dec 2023 12:40:14 +0000
-Message-ID: <276910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] MATE updates 2023-12-26
+Date: Tue, 26 Dec 2023 12:51:51 +0000
+Message-ID: <276911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276910
-X-GitHub-Login: nanachi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276911
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Teamviewer daemon is missing
-observed in both nix-shell and home-manager installation
+https://github.com/mate-desktop/libmateweather/compare/v1.26.2...v1.26.3
+https://github.com/mate-desktop/mate-media/compare/v1.26.1...v1.26.2
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install teamviewer 
-2. launch teamviewer
+## Things done
 
-### Expected behavior
-systemctl starts teamviewerd.service and teamviewer launches.
-
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/97749920/48a300ab-fc6a-4a45-9c7c-b9af3e3e7aaf)
-
-
-### Additional context
-```console
-[user@system:~]$ sudo teamviewer --daemon start
-
-systemctl start teamviewerd.service
-Failed to start teamviewerd.service: Unit teamviewerd.service not found.
-```
-
-### Notify maintainers
-@jagajaga 
-@jraygauthier 
-@gador 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.67, NixOS, 24.05 (Uakari), 24.05.20231214.b29ed10`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(bunny): `"home-manager, nixpkgs"`
- - nixpkgs: `/home/bunny/.nix-defexpr/channels/nixpkgs`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/276910
+GitHub: https://github.com/NixOS/nixpkgs/pull/276911
+base-commit: a2c4338855f665358aabd3a307d640d3ce6abd56

@@ -1,50 +1,141 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "Anomalocaridid" <29845794+Anomalocaridid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xplr: fix desktop file location
-Date: Tue, 26 Dec 2023 21:19:59 +0000
-Message-ID: <276970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xplr: migrate to pkgs/by-name
+Date: Tue, 26 Dec 2023 21:20:00 +0000
+Message-ID: <276970.patch.cbf97b88b522@nixpkgs.nixlore.dev>
+In-Reply-To: <276970@nixpkgs.nixlore.dev>
+References: <276970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276970/commits/cbf97b88b5224c04e0e721791c1a1e560dfe0fad
 X-GitHub-Login: Anomalocaridid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Correct the directory that xplr.desktop is copied to
-- Migrate xplr to pkgs/by-name
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../file-managers/xplr/default.nix            | 47 -------------------
+ pkgs/by-name/xp/xplr/package.nix              | 47 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 47 insertions(+), 49 deletions(-)
+ delete mode 100644 pkgs/applications/file-managers/xplr/default.nix
+ create mode 100644 pkgs/by-name/xp/xplr/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276970
-base-commit: 719483f4a866418d5ef889adbe11553828167ce7
+diff --git a/pkgs/applications/file-managers/xplr/default.nix b/pkgs/applications/file-managers/xplr/default.nix
+deleted file mode 100644
+index b16c59503848..000000000000
+--- a/pkgs/applications/file-managers/xplr/default.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{ lib, stdenv, rustPlatform, fetchFromGitHub }:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "xplr";
+-  version = "0.21.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "sayanarijit";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-lqFhLCOLiuSQWhbcZUEj2xFRlZ+x1ZTVc8IJw7tJjhE=";
+-  };
+-
+-  cargoHash = "sha256-3hrpg2cMvIuFy6mH1/1igIpU4nbzFQLCAhiIRZbTuaI=";
+-
+-  # fixes `thread 'main' panicked at 'cannot find strip'` on x86_64-darwin
+-  env = lib.optionalAttrs (stdenv.isx86_64 && stdenv.isDarwin) {
+-    TARGET_STRIP = "${stdenv.cc.targetPrefix}strip";
+-  };
+-
+-  # error: linker `aarch64-linux-gnu-gcc` not found
+-  postPatch = ''
+-    rm .cargo/config
+-  '';
+-
+-  postInstall = ''
+-    mkdir -p $out/share
+-    cp assets/desktop/xplr.desktop $out/share
+-
+-    mkdir -p $out/share/icons/hicolor/scalable/apps
+-    cp assets/icon/xplr.svg $out/share/icons/hicolor/scalable/apps
+-
+-    for size in 16 32 64 128; do
+-      icon_dir=$out/share/icons/hicolor/''${size}x$size/apps
+-      mkdir -p $icon_dir
+-      cp assets/icon/xplr$size.png $icon_dir/xplr.png
+-    done
+-  '';
+-
+-  meta = with lib; {
+-    description = "A hackable, minimal, fast TUI file explorer";
+-    homepage = "https://xplr.dev";
+-    changelog = "https://github.com/sayanarijit/xplr/releases/tag/${src.rev}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ sayanarijit suryasr007 thehedgeh0g mimame figsoda ];
+-  };
+-}
+diff --git a/pkgs/by-name/xp/xplr/package.nix b/pkgs/by-name/xp/xplr/package.nix
+new file mode 100644
+index 000000000000..b16c59503848
+--- /dev/null
++++ b/pkgs/by-name/xp/xplr/package.nix
+@@ -0,0 +1,47 @@
++{ lib, stdenv, rustPlatform, fetchFromGitHub }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "xplr";
++  version = "0.21.3";
++
++  src = fetchFromGitHub {
++    owner = "sayanarijit";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-lqFhLCOLiuSQWhbcZUEj2xFRlZ+x1ZTVc8IJw7tJjhE=";
++  };
++
++  cargoHash = "sha256-3hrpg2cMvIuFy6mH1/1igIpU4nbzFQLCAhiIRZbTuaI=";
++
++  # fixes `thread 'main' panicked at 'cannot find strip'` on x86_64-darwin
++  env = lib.optionalAttrs (stdenv.isx86_64 && stdenv.isDarwin) {
++    TARGET_STRIP = "${stdenv.cc.targetPrefix}strip";
++  };
++
++  # error: linker `aarch64-linux-gnu-gcc` not found
++  postPatch = ''
++    rm .cargo/config
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share
++    cp assets/desktop/xplr.desktop $out/share
++
++    mkdir -p $out/share/icons/hicolor/scalable/apps
++    cp assets/icon/xplr.svg $out/share/icons/hicolor/scalable/apps
++
++    for size in 16 32 64 128; do
++      icon_dir=$out/share/icons/hicolor/''${size}x$size/apps
++      mkdir -p $icon_dir
++      cp assets/icon/xplr$size.png $icon_dir/xplr.png
++    done
++  '';
++
++  meta = with lib; {
++    description = "A hackable, minimal, fast TUI file explorer";
++    homepage = "https://xplr.dev";
++    changelog = "https://github.com/sayanarijit/xplr/releases/tag/${src.rev}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ sayanarijit suryasr007 thehedgeh0g mimame figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b4453341022b..34d46038dede 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3041,8 +3041,6 @@ with pkgs;
+     fox = fox_1_6;
+   };
+ 
+-  xplr = callPackage ../applications/file-managers/xplr { };
+-
+   xplorer = callPackage ../applications/file-managers/xplorer { };
+ 
+   johnny-reborn-engine = callPackage ../applications/misc/johnny-reborn { };

@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] php: 8.1.27, 8.2.14, 8.3.1
-Date: Tue, 26 Dec 2023 00:34:40 +0000
-Message-ID: <275887.c1869167763@nixpkgs.nixlore.dev>
-In-Reply-To: <275887@nixpkgs.nixlore.dev>
-References: <275887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastfetch: 2.3.4 -> 2.4.0
+Date: Tue, 26 Dec 2023 02:56:25 +0000
+Message-ID: <275938.c1869214703@nixpkgs.nixlore.dev>
+In-Reply-To: <275938@nixpkgs.nixlore.dev>
+References: <275938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275887#issuecomment-1869167763
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275938#issuecomment-1869214703
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed the SQLite bug in 40de2596a8e8.
+@Guanran928 this should resolve the build for you, if you want to try this PR.

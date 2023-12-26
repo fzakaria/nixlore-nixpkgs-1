@@ -1,56 +1,51 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: curl on darwin is missing ipv6 support
-Date: Tue, 26 Dec 2023 20:35:58 +0000
-Message-ID: <276961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [23.11] nwjs: 0.54.1 -> 0.83.0
+Date: Tue, 26 Dec 2023 20:42:03 +0000
+Message-ID: <276962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276961
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276962
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-curl on darwin (x64) is not built with ipv6 support.
+## Description of changes
 
-the ipv6 detect code in [configure.ac](https://github.com/curl/curl/blob/69b6953681d3e3172e27ef59c541d6b705ad6f9b/configure.ac#L1659C1-L1659C1) fails with a compiler error due to the function not declaring a return type.
+This introduced important security fixes to nwjs, which includes a chromium engine.
 
-upstream PR https://github.com/curl/curl/pull/12607 merged as https://github.com/curl/curl/commit/ae75db3527461248b0a7b1686df52200d28d83b9
+Backport of: #262424 and #276397
 
-### Steps To Reproduce
-```console
-./repl-result-bin/bin/curl -6 google.com
-curl: (6) Could not resolve host: google.com
-./repl-result-bin/bin/curl --version
-curl 8.4.0 (x86_64-apple-darwin22.6.0) libcurl/8.4.0 OpenSSL/3.0.12 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.4 libssh2/1.11.0 nghttp2/1.57.0
-Release-Date: 2023-10-11
-Protocols: dict file ftp ftps gopher gophers http https imap imaps mqtt pop3 pop3s rtsp scp sftp smb smbs smtp smtps telnet tftp
-Features: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTPS-proxy IDN Kerberos Largefile libz NTLM SPNEGO SSL threadsafe TLS-SRP UnixSockets zstd
-```
-### Notify maintainers
-@lovek323
+## Things done
 
-### Metadata
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-nixpkgs @ change d6863cbcbbb80e71cecfc03356db1cda38919523
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 21.6.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/276961
+GitHub: https://github.com/NixOS/nixpkgs/pull/276962
+base-commit: c2f319bf379eedec9eec6a8148b78aa635720ae3

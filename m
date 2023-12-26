@@ -1,137 +1,77 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/62] dhcpcd: disable privsep by default
-Date: Tue, 26 Dec 2023 13:38:31 +0000
-Message-ID: <276919.patch.aa64e2dc9092@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/62] nixos/dhcpcd: remove ntpd workaround
+Date: Tue, 26 Dec 2023 13:38:32 +0000
+Message-ID: <276919.patch.5e51ad598de6@nixpkgs.nixlore.dev>
 In-Reply-To: <276919@nixpkgs.nixlore.dev>
 References: <276919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/aa64e2dc90929ff2823793ec301c1c1aab957f90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919/commits/5e51ad598de64a4e9907d42dff9f9dd96ca9be19
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The priviledge separation mode has several downsides:
-
-  - it's incompatible with alternative memory allocators, including
-    graphene-hardened;
-
-  - it needs an unreleased patch to fix a crash;
-
-  - it results in none less than 6 subprocesses running at any time,
-    increasing the memory usage;
-
-  - the privileged process (albeit not doing any networking related
-    tasks) is still running as root, so it has complete access to the
-    system.
-
-Let's disable this by default and instead run dhcpcd as an unpriviledge
-user with only the necessary capabilities.
+This workaround for NTP daemons has been there for 12 years and is most
+likely not needed anymore.
 ---
- nixos/modules/services/networking/dhcpcd.nix | 16 ----------------
- nixos/tests/chrony.nix                       |  2 --
- nixos/tests/hardened.nix                     |  5 -----
- pkgs/tools/networking/dhcpcd/default.nix     | 19 ++++---------------
- 4 files changed, 4 insertions(+), 38 deletions(-)
+ nixos/modules/services/networking/dhcpcd.nix | 25 --------------------
+ 1 file changed, 25 deletions(-)
 
 diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index a88ce0f1b5a5..f6299957bd0d 100644
+index f6299957bd0d..ef9abde0e3d4 100644
 --- a/nixos/modules/services/networking/dhcpcd.nix
 +++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -209,22 +209,6 @@ in
+@@ -13,8 +13,6 @@ let
+   enableDHCP = config.networking.dhcpcd.enable &&
+         (config.networking.useDHCP || any (i: i.useDHCP == true) interfaces);
  
-   config = mkIf enableDHCP {
- 
--    assertions = [ {
--      # dhcpcd doesn't start properly with malloc ∉ [ libc scudo ]
--      # see https://github.com/NixOS/nixpkgs/issues/151696
--      assertion =
--        dhcpcd.enablePrivSep
--          -> elem config.environment.memoryAllocator.provider [ "libc" "scudo" ];
--      message = ''
--        dhcpcd with privilege separation is incompatible with chosen system malloc.
--          Currently only the `libc` and `scudo` allocators are known to work.
--          To disable dhcpcd's privilege separation, overlay Nixpkgs and override dhcpcd
--          to set `enablePrivSep = false`.
--      '';
--    } ];
+-  enableNTPService = (config.services.ntp.enable || config.services.ntpd-rs.enable || config.services.openntpd.enable || config.services.chrony.enable);
 -
--    environment.etc."dhcpcd.conf".source = dhcpcdConf;
+   # Don't start dhcpcd on explicitly configured interfaces or on
+   # interfaces that are part of a bridge, bond or sit device.
+   ignoredInterfaces =
+@@ -91,23 +89,6 @@ let
+       ${cfg.extraConfig}
+     '';
+ 
+-  exitHook = pkgs.writeText "dhcpcd.exit-hook" ''
+-    ${optionalString enableNTPService ''
+-      if [ "$reason" = BOUND -o "$reason" = REBOOT ]; then
+-        # Restart ntpd. We need to restart it to make sure that it will actually do something:
+-        # if ntpd cannot resolve the server hostnames in its config file, then it will never do
+-        # anything ever again ("couldn't resolve ..., giving up on it"), so we silently lose
+-        # time synchronisation. This also applies to openntpd.
+-        ${optionalString config.services.ntp.enable "/run/current-system/systemd/bin/systemctl try-reload-or-restart ntpd.service || true"}
+-        ${optionalString config.services.ntpd-rs.enable "/run/current-system/systemd/bin/systemctl try-reload-or-restart ntpd-rs.service || true"}
+-        ${optionalString config.services.openntpd.enable "/run/current-system/systemd/bin/systemctl try-reload-or-restart openntpd.service || true"}
+-        ${optionalString config.services.chrony.enable "/run/current-system/systemd/bin/systemctl try-reload-or-restart chronyd.service || true"}
+-      fi
+-    ''}
 -
-     systemd.services.dhcpcd = let
-       cfgN = config.networking;
-       hasDefaultGatewaySet = (cfgN.defaultGateway != null && cfgN.defaultGateway.address != "")
-diff --git a/nixos/tests/chrony.nix b/nixos/tests/chrony.nix
-index 578b1e32d50c..af3a620b3e0c 100644
---- a/nixos/tests/chrony.nix
-+++ b/nixos/tests/chrony.nix
-@@ -14,8 +14,6 @@ import ./make-test-python.nix ({ lib, ... }:
-       services.chrony.enable = true;
-       services.chrony.enableMemoryLocking = true;
-       environment.memoryAllocator.provider = "graphene-hardened";
--      # dhcpcd privsep is incompatible with graphene-hardened
--      networking.useNetworkd = true;
-     };
-   };
+-    ${cfg.runHook}
+-  '';
+-
+ in
  
-diff --git a/nixos/tests/hardened.nix b/nixos/tests/hardened.nix
-index e38834961e13..0c43e3523dac 100644
---- a/nixos/tests/hardened.nix
-+++ b/nixos/tests/hardened.nix
-@@ -11,11 +11,6 @@ import ./make-test-python.nix ({ pkgs, ... } : {
-       imports = [ ../modules/profiles/hardened.nix ];
-       environment.memoryAllocator.provider = "graphene-hardened";
-       nix.settings.sandbox = false;
--      nixpkgs.overlays = [
--        (final: super: {
--          dhcpcd = super.dhcpcd.override { enablePrivSep = false; };
--        })
--      ];
-       virtualisation.emptyDiskImages = [ 4096 ];
-       boot.initrd.postDeviceCommands = ''
-         ${pkgs.dosfstools}/bin/mkfs.vfat -n EFISYS /dev/vdb
-diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
-index 077d2f416438..7410ffdfbaec 100644
---- a/pkgs/tools/networking/dhcpcd/default.nix
-+++ b/pkgs/tools/networking/dhcpcd/default.nix
-@@ -7,7 +7,6 @@
- , runtimeShellPackage
- , runtimeShell
- , nixosTests
--, enablePrivSep ? true
- }:
+ {
+@@ -220,8 +201,6 @@ in
+         wants = [ "network.target" ];
+         before = [ "network-online.target" ];
  
- stdenv.mkDerivation rec {
-@@ -38,17 +37,8 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--sysconfdir=/etc"
-     "--localstatedir=/var"
--  ]
--  ++ (
--    if ! enablePrivSep
--    then [ "--disable-privsep" ]
--    else [
--      "--enable-privsep"
--      # dhcpcd disables privsep if it can't find the default user,
--      # so we explicitly specify a user.
--      "--privsepuser=dhcpcd"
--    ]
--  );
-+    "--disable-privsep"
-+  ];
+-        restartTriggers = optional (enableNTPService || cfg.runHook != "") [ exitHook ];
+-
+         # Stopping dhcpcd during a reconfiguration is undesirable
+         # because it brings down the network interfaces configured by
+         # dhcpcd.  So do a "systemctl restart" instead.
+@@ -249,10 +228,6 @@ in
  
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+     environment.systemPackages = [ dhcpcd ];
  
-@@ -59,9 +49,8 @@ stdenv.mkDerivation rec {
-   # Check that the udev plugin got built.
-   postInstall = lib.optionalString (udev != null && stdenv.isLinux) "[ -e ${placeholder "out"}/lib/dhcpcd/dev/udev.so ]";
- 
--  passthru = {
--    inherit enablePrivSep;
--    tests = { inherit (nixosTests.networking.scripted) macvlan dhcpSimple dhcpOneIf; };
-+  passthru.tests = {
-+    inherit (nixosTests.networking.scripted) macvlan dhcpSimple dhcpOneIf;
-   };
- 
-   meta = with lib; {
+-    environment.etc."dhcpcd.exit-hook" = mkIf (enableNTPService || cfg.runHook != "") {
+-      source = exitHook;
+-    };
+-
+     powerManagement.resumeCommands = mkIf config.systemd.services.dhcpcd.enable
+       ''
+         # Tell dhcpcd to rebind its interfaces if it's running.

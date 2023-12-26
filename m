@@ -1,19 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genericUpdater: Add support for commit protocol
-Date: Tue, 26 Dec 2023 13:07:08 +0000
-Message-ID: <276828.r1796352247@nixpkgs.nixlore.dev>
-In-Reply-To: <276828@nixpkgs.nixlore.dev>
-References: <276828@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vkdt and vkdt-wayland
+Date: Tue, 26 Dec 2023 13:09:37 +0000
+Message-ID: <276899.c1869536939@nixpkgs.nixlore.dev>
+In-Reply-To: <276899@nixpkgs.nixlore.dev>
+References: <276899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276828#pullrequestreview-1796352247
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276899#issuecomment-1869536939
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+fixed by https://github.com/NixOS/nixpkgs/pull/263949

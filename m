@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k8sgpt: 0.3.19 -> 0.3.24
-Date: Tue, 26 Dec 2023 13:41:32 +0000
-Message-ID: <276921.patch.7c694debb472@nixpkgs.nixlore.dev>
-In-Reply-To: <276921@nixpkgs.nixlore.dev>
-References: <276921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-s3transfer: 0.8.2 -> 0.10.0
+Date: Tue, 26 Dec 2023 13:43:25 +0000
+Message-ID: <276879.c1869556225@nixpkgs.nixlore.dev>
+In-Reply-To: <276879@nixpkgs.nixlore.dev>
+References: <276879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276921/commits/7c694debb47220b0e18b2f78b3d74c6cf83928eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276879#issuecomment-1869556225
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/k8sgpt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 276879` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/k8sgpt/default.nix b/pkgs/applications/networking/cluster/k8sgpt/default.nix
-index 69e8427be027..87afcd7bdf79 100644
---- a/pkgs/applications/networking/cluster/k8sgpt/default.nix
-+++ b/pkgs/applications/networking/cluster/k8sgpt/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "k8sgpt";
--  version = "0.3.19";
-+  version = "0.3.24";
- 
-   src = fetchFromGitHub {
-     owner = "k8sgpt-ai";
-     repo = "k8sgpt";
-     rev = "v${version}";
--    hash = "sha256-yXlcTU0efgjcWy4nlhEIjd9dzErKyAW9gFhacOXv6pA=";
-+    hash = "sha256-GxZDbG2G+TFd2lPpEqP1hIDXFJDOLh4Y7yZsHodok/c=";
-   };
- 
--  vendorHash = "sha256-/yibMktAzoUCGED8oJWmNZJxOY0UM0zMl4Qww6olOZY=";
-+  vendorHash = "sha256-N/Qd51EmvTWy48Pj+UywBCRDG+k2zd6NTzGGm4jNyjQ=";
- 
-   CGO_ENABLED = 0;
- 
+  14 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python310Packages.boto3-stubs
+- python310Packages.boto3-stubs.dist
+- python310Packages.dsnap
+- python310Packages.dsnap.dist
+- python310Packages.types-s3transfer
+- python310Packages.types-s3transfer.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python311Packages.types-s3transfer
+- python311Packages.types-s3transfer.dist

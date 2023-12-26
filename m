@@ -1,52 +1,98 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] nixos/systemtap: fix and test
-Date: Tue, 26 Dec 2023 03:49:47 +0000
-Message-ID: <276840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nixos/tests/systemtap: init smoke test
+Date: Tue, 26 Dec 2023 03:49:48 +0000
+Message-ID: <276840.patch.f6f2fe880e68@nixpkgs.nixlore.dev>
+In-Reply-To: <276840@nixpkgs.nixlore.dev>
+References: <276840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276840/commits/f6f2fe880e68f6aa2ba9f4006341d7c7d1c7dc2a
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`stap` can run with a `--sysroot` flag, which allows it to find paths like `/boot` or `/lib/modules` within a directory. This allows us to pass a custom sysroot directory, tailored for what systemtap looks for.
-
-## Things done
-
-- use `--sysroot` instead of `-r`
-- add vm tests
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/systemtap.nix | 60 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 61 insertions(+)
+ create mode 100644 nixos/tests/systemtap.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/276840
-base-commit: 75dd68c36f458c6593c5bbb48abfd3e59bfed380
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index dbfecc90fd60..edb2c44bdf12 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -856,6 +856,7 @@ in {
+   systemd-misc = handleTest ./systemd-misc.nix {};
+   systemd-userdbd = handleTest ./systemd-userdbd.nix {};
+   systemd-homed = handleTest ./systemd-homed.nix {};
++  systemtap = handleTest ./systemtap.nix {};
+   tandoor-recipes = handleTest ./tandoor-recipes.nix {};
+   tang = handleTest ./tang.nix {};
+   taskserver = handleTest ./taskserver.nix {};
+diff --git a/nixos/tests/systemtap.nix b/nixos/tests/systemtap.nix
+new file mode 100644
+index 000000000000..f9ac630c3e8a
+--- /dev/null
++++ b/nixos/tests/systemtap.nix
+@@ -0,0 +1,60 @@
++{ system ? builtins.currentSystem
++, config ? { }
++, pkgs ? import ../.. { inherit system config; }
++}@args:
++
++with pkgs.lib;
++
++let
++  testsForLinuxPackages = linuxPackages: (import ./make-test-python.nix ({ pkgs, ... }: {
++    name = "kernel-${linuxPackages.kernel.version}";
++    meta = with pkgs.lib.maintainers; {
++      maintainers = [ bendlas ];
++    };
++
++    nodes.machine = { ... }:
++      {
++        boot.kernelPackages = linuxPackages;
++        programs.systemtap.enable = true;
++      };
++
++    testScript =
++      ''
++        print("SYSTEMTAP TESTS for ${linuxPackages.kernel.modDirVersion}")
++        machine.succeed("stap ${pkgs.writeText "test.stp" ''
++          probe begin {
++            println("hello world\n")
++            exit()
++          }
++        ''}")
++      '';
++  }) args);
++  kernels = {
++    inherit (pkgs.linuxKernel.vanillaPackages)
++      linux_6_1;
++  };
++  # kernels = pkgs.linuxKernel.vanillaPackages // {
++  #   inherit (pkgs.linuxKernel.packages)
++  #     linux_4_19_hardened
++  #     linux_5_4_hardened
++  #     linux_5_10_hardened
++  #     linux_5_15_hardened
++  #     linux_6_1_hardened
++  #     linux_6_5_hardened
++  #     linux_6_6_hardened
++  #     linux_rt_5_4
++  #     linux_rt_5_10
++  #     linux_rt_5_15
++  #     linux_rt_6_1
++  #     linux_libre
++
++  #     linux_testing;
++  # };
++
++in mapAttrs (_: lP: testsForLinuxPackages lP) kernels // {
++  passthru = {
++    inherit testsForLinuxPackages;
++
++    testsForKernel = kernel: testsForLinuxPackages (pkgs.linuxPackagesFor kernel);
++  };
++}

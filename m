@@ -1,31 +1,27 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "augustebaum" <augustebaum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colstr: init at 1.0.0
-Date: Wed, 27 Dec 2023 17:06:42 +0000
-Message-ID: <276491.rc1437158663@nixpkgs.nixlore.dev>
-In-Reply-To: <276491.rc1436151627@nixpkgs.nixlore.dev>
-References: <276491@nixpkgs.nixlore.dev> <276491.rc1436151627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] django-currentuser: init at 0.6.1
+Date: Wed, 27 Dec 2023 17:17:06 +0000
+Message-ID: <276157.rc1437163287@nixpkgs.nixlore.dev>
+In-Reply-To: <276157.rc1436093396@nixpkgs.nixlore.dev>
+References: <276157@nixpkgs.nixlore.dev> <276157.rc1436093396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276491#discussion_r1437158663
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276157#discussion_r1437163287
+X-GitHub-Login: augustebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/colstr/package.nix b/pkgs/by-name/co/colstr/package.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/development/python-modules/django-currentuser/default.nix b/pkgs/development/python-modules/django-currentuser/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +  pname = "colstr";
-> +  version = "1.0.0";
 > +
-> +  src = fetchFromGitea {
-> +    domain = "git.sleeping.town";
-> +    owner = "wonder";
-> +    repo = "colstr";
-> +    rev = version;
+> +  nativeBuildInputs = [ hatchling ];
+> +
+> +  propagatedBuildInputs = [ django ];
+> +
+> +  # Running `python manage.py test testapp` as in `make test` fails:
+> +  # ModuleNotFoundError: No module named 'testapp'
+> +  doCheck = false;
 
-Basically it's a best practice to avoid infinite recursion
-
-Discussion: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
-Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
-Nix Manual: https://nixos.org/manual/nix/stable/language/constructs.html
+@imincik Just wondering if you might have seen this kind of problem before?

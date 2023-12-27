@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos: opengl -> impure-drivers.opengl
-Date: Wed, 27 Dec 2023 19:28:09 +0000
-Message-ID: <276558.closed.1703705289@nixpkgs.nixlore.dev>
-In-Reply-To: <276558@nixpkgs.nixlore.dev>
-References: <276558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leptonica: 1.83.1 -> 1.84.0
+Date: Wed, 27 Dec 2023 19:29:02 +0000
+Message-ID: <276560.merged.1703705342@nixpkgs.nixlore.dev>
+In-Reply-To: <276560@nixpkgs.nixlore.dev>
+References: <276560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276558
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276560
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 628b90b5ad0a526dba2daeb17d07ce248f0c5275.

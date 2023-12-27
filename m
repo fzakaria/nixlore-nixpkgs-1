@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: 2.13.9 -> 2.13.11
-Date: Wed, 27 Dec 2023 15:40:53 +0000
-Message-ID: <277000.merged.1703691653@nixpkgs.nixlore.dev>
-In-Reply-To: <277000@nixpkgs.nixlore.dev>
-References: <277000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.maintainers: add maintainer d3vil0p3r
+Date: Wed, 27 Dec 2023 15:41:14 +0000
+Message-ID: <276989.c1870418140@nixpkgs.nixlore.dev>
+In-Reply-To: <276989@nixpkgs.nixlore.dev>
+References: <276989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277000
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276989#issuecomment-1870418140
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fac45e8fe0bbfd56fac80ac1eee0d8cf05259446.
+Please rename commit to `lib.maintainers: add maintainer d3vil0p3r` ([Reference](https://github.com/NixOS/nixpkgs/blob/master/lib/README.md#commit-conventions)). The rest LGTM.

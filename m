@@ -1,49 +1,77 @@
-From: "samuelrivas" <samuelrivas@users.noreply.github.com>
+From: "Samuel Rivas" <s.rivas-gonzalez@klarna.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] copilot-el: init at d4fa14cea818e041b4a536c5052cf6d28c7223d7
-Date: Wed, 27 Dec 2023 13:06:54 +0000
-Message-ID: <277103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] copilot-el: init at d4fa14cea818e041b4a536c5052cf6d28c7223d7
+Date: Wed, 27 Dec 2023 13:06:55 +0000
+Message-ID: <277103.patch.8d211c80fc37@nixpkgs.nixlore.dev>
+In-Reply-To: <277103@nixpkgs.nixlore.dev>
+References: <277103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277103/commits/8d211c80fc37e83beb3d38ee025d12d53a5018df
 X-GitHub-Login: samuelrivas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adding a manual package for emacs copilot
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emacs/elisp-packages/manual-packages.nix  |  2 +
+ .../manual-packages/copilot-el/default.nix    | 38 +++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot-el/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277103
-base-commit: b3318a0b27bc5f2d57625455b0514fae71c1cddf
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index bd0f1114b1cd..c534833bf9ae 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -21,6 +21,8 @@ in
+ 
+   control-lock = callPackage ./manual-packages/control-lock { };
+ 
++  copilot-el = callPackage ./manual-packages/copilot-el { };
++
+   ebuild-mode = callPackage ./manual-packages/ebuild-mode { };
+ 
+   el-easydraw = callPackage ./manual-packages/el-easydraw { };
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot-el/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot-el/default.nix
+new file mode 100644
+index 000000000000..a252660fe7c3
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/copilot-el/default.nix
+@@ -0,0 +1,38 @@
++{
++  dash,
++  editorconfig,
++  emacs,
++  fetchFromGitHub,
++  nodejs,
++  s,
++  trivialBuild,
++}:
++trivialBuild {
++  pname = "copilot-el";
++  version = "unstable-2023-12-26";
++  src = fetchFromGitHub {
++    owner = "zerolfx";
++    repo = "copilot.el";
++    rev = "d4fa14cea818e041b4a536c5052cf6d28c7223d7";
++    sha256 = "sha256-Tzs0Dawqa+OD0RSsf66ORbH6MdBp7BMXX7z+5UuNwq4=";
++  };
++  packageRequires = [
++    dash
++    editorconfig
++    nodejs
++    s
++  ];
++  postInstall = ''
++    cp -r $src/dist $LISPDIR
++  '';
++
++  meta = {
++    description = "An unofficial copilot plugin for Emacs";
++    homepage = "https://github.com/zerolfx/copilot.el";
++    platforms = [
++      "x86_64-darwin"
++      "x86_64-linux"
++      "x86_64-windows"
++    ];
++  };
++}

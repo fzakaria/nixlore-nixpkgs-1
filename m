@@ -1,27 +1,23 @@
-From: "sinanmohd" <sinanmohd@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-sliding-sync: rename, init dendrite
-Date: Wed, 27 Dec 2023 02:47:35 +0000
-Message-ID: <276407.rc1436706354@nixpkgs.nixlore.dev>
-In-Reply-To: <276407.rc1436602665@nixpkgs.nixlore.dev>
-References: <276407@nixpkgs.nixlore.dev> <276407.rc1436602665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] k9s: 0.29.1 -> 0.30.4
+Date: Wed, 27 Dec 2023 05:23:31 +0000
+Message-ID: <276418.r1796769911@nixpkgs.nixlore.dev>
+In-Reply-To: <276418@nixpkgs.nixlore.dev>
+References: <276418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276407#discussion_r1436706354
-X-GitHub-Login: sinanmohd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276418#pullrequestreview-1796769911
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/matrix-sliding-sync.nix b/nixos/modules/services/matrix/matrix-sliding-sync.nix
-> @@ -1,10 +1,18 @@
-> [...]
->  {
-> -  options.services.matrix-synapse.sliding-sync = {
-> +  imports = [
-> +      (lib.mkRenamedOptionModuleWith {
-> +        sinceRelease = 2405;
-> +        from = [ "services" "matrix-synapse" "sliding-sync" ];
-> +        to = [ "services" "matrix-sliding-sync" ];
-> +      })
+Approved.
 
-I've updated my branch.
+Diff and ofborg LGTM.
+
+I would suggest waiting for Darwin checks but seems that @mattpolzin is already testing on one.
+
+Thanks!
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>

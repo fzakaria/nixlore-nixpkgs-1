@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.123.1 -> 0.123.2
-Date: Wed, 27 Dec 2023 15:37:34 +0000
-Message-ID: <277015.merged.1703691454@nixpkgs.nixlore.dev>
-In-Reply-To: <277015@nixpkgs.nixlore.dev>
-References: <277015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfspeedtest: 1.1.3 -> 1.2.0
+Date: Wed, 27 Dec 2023 15:38:18 +0000
+Message-ID: <277006.r1797299751@nixpkgs.nixlore.dev>
+In-Reply-To: <277006@nixpkgs.nixlore.dev>
+References: <277006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277006#pullrequestreview-1797299751
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c41cef4abcf063c9f65c5741a6fc0ebc3e0ed36.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

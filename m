@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "justanotherariel" <justanotherariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libwacom: 2.8.0 -> 2.9.0
-Date: Wed, 27 Dec 2023 18:39:52 +0000
-Message-ID: <274104.merged.1703702392@nixpkgs.nixlore.dev>
-In-Reply-To: <274104@nixpkgs.nixlore.dev>
-References: <274104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] morgen: 3.0.1 -> 3.1.6
+Date: Wed, 27 Dec 2023 22:34:35 +0000
+Message-ID: <274212.c1870668439@nixpkgs.nixlore.dev>
+In-Reply-To: <274212@nixpkgs.nixlore.dev>
+References: <274212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274104
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274212#issuecomment-1870668439
+X-GitHub-Login: justanotherariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 40c81c49dcbcebfd7d1a5d05f3e7d12215186bb1.
+Ugh. Apparently, they deleted the old version 3.1.3 upon releasing 3.1.4. I will update to the current version. Thankfully, the nixos cache system should still make old versions downloadable... if I understood it correctly.

@@ -1,48 +1,53 @@
-From: "Hugh O'Brien" <github@hughobrien.ie>
+From: "someplaceguy" <someplaceguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] input-leap: 2023-05-24 -> 2023-12-27
-Date: Wed, 27 Dec 2023 22:00:49 +0000
-Message-ID: <277183.patch.48e8c4b748d2@nixpkgs.nixlore.dev>
-In-Reply-To: <277183@nixpkgs.nixlore.dev>
-References: <277183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.11] Backport shadow 4.14.1 -> 4.14.2 update
+Date: Wed, 27 Dec 2023 22:05:22 +0000
+Message-ID: <277184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277183/commits/48e8c4b748d2f3800ba09bfa130d8047cea0cac7
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277184
+X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/input-leap/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/input-leap/default.nix b/pkgs/applications/misc/input-leap/default.nix
-index 810dd76db68e..567bb08fb911 100644
---- a/pkgs/applications/misc/input-leap/default.nix
-+++ b/pkgs/applications/misc/input-leap/default.nix
-@@ -26,13 +26,13 @@
- 
- mkDerivation rec {
-   pname = "input-leap";
--  version = "unstable-2023-05-24";
-+  version = "unstable-2023-12-27";
- 
-   src = fetchFromGitHub {
-     owner = "input-leap";
-     repo = "input-leap";
--    rev = "5e2f37bf9ec17627ae33558d99f90b7608ace422";
--    hash = "sha256-55RqdRu/Hi2OTiLjAFJ6Gdgg9iO5NIIJCsOkUQjR9hk=";
-+    rev = "ecf1fb6645af7b79e6ea984d3c9698ca0ab6f391";
-+    hash = "sha256-TEv1xR1wUG3wXNATLLIZKOtW05X96wsPNOlE77OQK54=";
-     fetchSubmodules = true;
-   };
- 
-@@ -55,7 +55,7 @@ mkDerivation rec {
-   '';
- 
-   postFixup = ''
--    substituteInPlace $out/share/applications/input-leap.desktop \
-+    substituteInPlace $out/share/applications/io.github.input_leap.InputLeap.desktop \
-       --replace "Exec=input-leap" "Exec=$out/bin/input-leap"
-   '';
- 
+Backport of https://github.com/NixOS/nixpkgs/pull/264349 to 23.11.
+
+Resolves #276512.
+
+cc @trofi @marsam
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277184
+base-commit: 2529754e2a605e2d1bf44943763d1ed0da27eaee

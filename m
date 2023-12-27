@@ -1,23 +1,30 @@
-From: "jul1u5" <jul1u5@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lenovo-legion: fix desktop icons
-Date: Tue, 26 Dec 2023 22:15:41 +0000
-Message-ID: <275948.c1869797644@nixpkgs.nixlore.dev>
-In-Reply-To: <275948@nixpkgs.nixlore.dev>
-References: <275948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages.postgrest: 10.1.1 -> 12.0.2 and fix build
+Date: Wed, 27 Dec 2023 08:05:34 +0000
+Message-ID: <275614.rc1436827684@nixpkgs.nixlore.dev>
+In-Reply-To: <275614.patch.111c8d73a479@nixpkgs.nixlore.dev>
+References: <275614@nixpkgs.nixlore.dev> <275614.patch.111c8d73a479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275948#issuecomment-1869797644
-X-GitHub-Login: jul1u5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275614#discussion_r1436827684
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @ulrikstrid, the rev name was misspelled before :smile: but now it's fixed
-![image](https://github.com/NixOS/nixpkgs/assets/8469822/57846b99-ca3b-4f9b-b6db-0d314bcceef7)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2675,19 +2675,24 @@ self: super: {
+> [...]
+> +      version = "12.0.2";
+> +      src = pkgs.fetchFromGitHub {
+> +        owner = "PostgREST";
+> +        repo = "postgrest";
+> +        rev = "v${version}";
+> +        hash = "sha256-fpGeL8R6hziEtIgHUMfWLF7JAjo3FDYQw3xPSeQH+to=";
+> +      };
+> +    })
 
-The desktop icons work with this patch for me, although they are quite low res (but that's due to upstream):
-![image](https://github.com/NixOS/nixpkgs/assets/8469822/e941c515-5bd3-480e-96bf-4d9b716b3d84)
-
-Also, I removed the following line from `postInstall` https://github.com/NixOS/nixpkgs/blob/64b547c87d1f6accaf7940f939cfd0b40e1758a5/pkgs/os-specific/linux/lenovo-legion/app.nix#L36-L38
-
-since it failed to make the icons appear. Or was there another reason it was there?
+```suggestion
+    (self.generateOptparseApplicativeCompletions [ "postgrest" ])
+    })
+```

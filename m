@@ -1,25 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sinanmohd" <sinanmohd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spire: 1.8.3 -> 1.8.7
-Date: Wed, 27 Dec 2023 00:27:45 +0000
-Message-ID: <276289.r1796662757@nixpkgs.nixlore.dev>
-In-Reply-To: <276289@nixpkgs.nixlore.dev>
-References: <276289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-sliding-sync: rename, init dendrite
+Date: Wed, 27 Dec 2023 02:47:35 +0000
+Message-ID: <276407.rc1436706354@nixpkgs.nixlore.dev>
+In-Reply-To: <276407.rc1436602665@nixpkgs.nixlore.dev>
+References: <276407@nixpkgs.nixlore.dev> <276407.rc1436602665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276289#pullrequestreview-1796662757
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276407#discussion_r1436706354
+X-GitHub-Login: sinanmohd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/matrix/matrix-sliding-sync.nix b/nixos/modules/services/matrix/matrix-sliding-sync.nix
+> @@ -1,10 +1,18 @@
+> [...]
+>  {
+> -  options.services.matrix-synapse.sliding-sync = {
+> +  imports = [
+> +      (lib.mkRenamedOptionModuleWith {
+> +        sinceRelease = 2405;
+> +        from = [ "services" "matrix-synapse" "sliding-sync" ];
+> +        to = [ "services" "matrix-sliding-sync" ];
+> +      })
 
-LGTM
-
-Result of nixpkgs-review pr 276289 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- spire
-- spire-agent (spire-agent.agent ,spire-agent.server ,spire.agent)
-- spire-server (spire-server.agent ,spire-server.server ,spire.server)
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I've updated my branch.

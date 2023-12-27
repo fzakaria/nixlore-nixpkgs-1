@@ -1,47 +1,45 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] h3: add `dev` output
-Date: Wed, 27 Dec 2023 01:12:24 +0000
-Message-ID: <277013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] h3: add dev output
+Date: Wed, 27 Dec 2023 01:12:25 +0000
+Message-ID: <277013.patch.0f4bd7872cfc@nixpkgs.nixlore.dev>
+In-Reply-To: <277013@nixpkgs.nixlore.dev>
+References: <277013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277013/commits/0f4bd7872cfcbdf4408dba731437f1a17820dffb
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/misc/h3/default.nix           | 2 ++
+ pkgs/development/python-modules/h3/default.nix | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277013
-base-commit: d4c4e0269d5fcc7c0727c50e8ee401574336f692
+diff --git a/pkgs/development/misc/h3/default.nix b/pkgs/development/misc/h3/default.nix
+index 13c8f8d0424e..b0b13cd03331 100644
+--- a/pkgs/development/misc/h3/default.nix
++++ b/pkgs/development/misc/h3/default.nix
+@@ -18,6 +18,8 @@ let
+         inherit hash;
+       };
+ 
++      outputs = [ "out" "dev" ];
++
+       nativeBuildInputs = [ cmake ];
+ 
+       cmakeFlags = [
+diff --git a/pkgs/development/python-modules/h3/default.nix b/pkgs/development/python-modules/h3/default.nix
+index f512d7c08cc5..f5413e544843 100644
+--- a/pkgs/development/python-modules/h3/default.nix
++++ b/pkgs/development/python-modules/h3/default.nix
+@@ -50,7 +50,7 @@ buildPythonPackage rec {
+   prePatch =
+     let
+       cmakeCommands = ''
+-        include_directories(${h3}/include/h3)
++        include_directories(${lib.getDev h3}/include/h3)
+         link_directories(${h3}/lib)
+       '';
+     in ''

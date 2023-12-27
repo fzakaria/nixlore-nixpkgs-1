@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.django-reversion: 5.0.8 -> 5.0.9
-Date: Wed, 27 Dec 2023 19:55:13 +0000
-Message-ID: <277164.patch.eaeaeffc5171@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.django-reversion: switch to pypa build
+Date: Wed, 27 Dec 2023 19:55:14 +0000
+Message-ID: <277164.patch.991ee472df16@nixpkgs.nixlore.dev>
 In-Reply-To: <277164@nixpkgs.nixlore.dev>
 References: <277164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277164/commits/eaeaeffc5171bc259ab3371d85a1c33e3686620a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277164/commits/991ee472df16e932676584362087539451f70781
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django-reversion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/django-reversion/default.nix            | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/django-reversion/default.nix b/pkgs/development/python-modules/django-reversion/default.nix
-index cb0119bb7d50..a1bd8d3efedc 100644
+index a1bd8d3efedc..2bc0da392454 100644
 --- a/pkgs/development/python-modules/django-reversion/default.nix
 +++ b/pkgs/development/python-modules/django-reversion/default.nix
-@@ -7,14 +7,14 @@
+@@ -3,12 +3,13 @@
+ , fetchPypi
+ , django
+ , pythonOlder
++, setuptools
+ }:
  
  buildPythonPackage rec {
    pname = "django-reversion";
--  version = "5.0.8";
-+  version = "5.0.9";
-   format = "setuptools";
+   version = "5.0.9";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
  
- src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-RdN4vG5gbfayrQB3rsiwoA418Yx0yioa6cwmLOsy+5o=";
-+    hash = "sha256-oXJC1o7oAfvuaJ0sKEqpWN1u9LiigA7AYcgbFnTxwBs=";
+@@ -17,6 +18,10 @@ src = fetchPypi {
+     hash = "sha256-oXJC1o7oAfvuaJ0sKEqpWN1u9LiigA7AYcgbFnTxwBs=";
    };
  
++  nativeBuildInputs = [
++    setuptools
++  ];
++
    propagatedBuildInputs = [
+     django
+   ];

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minesweep-rs: 6.0.41 -> 6.0.45
-Date: Wed, 27 Dec 2023 15:49:55 +0000
-Message-ID: <277034.merged.1703692195@nixpkgs.nixlore.dev>
-In-Reply-To: <277034@nixpkgs.nixlore.dev>
-References: <277034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mackerel-agent: 0.78.2 -> 0.78.3
+Date: Wed, 27 Dec 2023 15:50:41 +0000
+Message-ID: <277027.r1797309933@nixpkgs.nixlore.dev>
+In-Reply-To: <277027@nixpkgs.nixlore.dev>
+References: <277027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277027#pullrequestreview-1797309933
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e63015f9cc8818da316646cb0d80f5935b01e3c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

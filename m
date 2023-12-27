@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maltego: init at 4.6.0
-Date: Tue, 26 Dec 2023 23:50:36 +0000
-Message-ID: <276997.c1869826849@nixpkgs.nixlore.dev>
-In-Reply-To: <276997@nixpkgs.nixlore.dev>
-References: <276997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gjs: remove dependency on gtk3 when tests are disabled; nixos/no-x-libs: add gjs
+Date: Wed, 27 Dec 2023 00:00:14 +0000
+Message-ID: <276773.rc1436661331@nixpkgs.nixlore.dev>
+In-Reply-To: <276773.rc1436151323@nixpkgs.nixlore.dev>
+References: <276773@nixpkgs.nixlore.dev> <276773.rc1436151323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276997#issuecomment-1869826849
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276773#discussion_r1436661331
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
+> @@ -107,12 +107,12 @@ in stdenv.mkDerivation rec {
+> [...]
+> -    installedTestsSchemaDatadir="$installedTests/share/gsettings-schemas/${pname}-${version}"
+> +    installedTestsSchemaDatadir="$installedTests/share/gsettings-schemas/gjs-${finalAttrs.version}"
+>      mkdir -p "$installedTestsSchemaDatadir"
+>      mv "$installedTests/share/glib-2.0" "$installedTestsSchemaDatadir"
+>    '';
+>  
+> -  postFixup = ''
+> +  postFixup = lib.optionalString finalAttrs.finalPackage.doCheck ''
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3152
+Maybe add `reduceClosure` argument or something?

@@ -1,42 +1,39 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "Soner Sayakci" <s.sayakci@shopware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] curl: enable ipv6 on darwin
-Date: Wed, 27 Dec 2023 10:37:10 +0000
-Message-ID: <277078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curl: enable ipv6
+Date: Wed, 27 Dec 2023 10:37:11 +0000
+Message-ID: <277078.patch.d823335b8034@nixpkgs.nixlore.dev>
+In-Reply-To: <277078@nixpkgs.nixlore.dev>
+References: <277078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277078/commits/d823335b8034aaedd7a2d3013b3ef3307a5be820
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Enable IPv6 for curl.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/277078
-base-commit: 1b9f6e68c2f3ae68c94e6003bbcddb495161564e
+ pkgs/tools/networking/curl/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index 48bf59e25266..1ab5877846a4 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -25,6 +25,7 @@
+ , rustlsSupport ? false, rustls-ffi
+ , zlibSupport ? true, zlib
+ , zstdSupport ? false, zstd
++, ipv6Support ? true
+ 
+ # for passthru.tests
+ , coeurl
+@@ -133,7 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
+       "--without-ca-path"
+     ] ++ lib.optionals (!gnutlsSupport && !opensslSupport && !wolfsslSupport && !rustlsSupport) [
+       "--without-ssl"
+-    ];
++    ] ++ lib.optionals ipv6Support [ "--enable-ipv6" ];
+ 
+   CXX = "${stdenv.cc.targetPrefix}c++";
+   CXXCPP = "${stdenv.cc.targetPrefix}c++ -E";

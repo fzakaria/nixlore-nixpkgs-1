@@ -1,56 +1,44 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "toothbrush" <toothbrush@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rocmPackages: drop symlinks & split outputs
-Date: Wed, 27 Dec 2023 02:50:16 +0000
-Message-ID: <276846.c1869898313@nixpkgs.nixlore.dev>
-In-Reply-To: <276846@nixpkgs.nixlore.dev>
-References: <276846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tpm2-pkcs11: Fix --with-fapi flag.
+Date: Wed, 27 Dec 2023 02:51:44 +0000
+Message-ID: <277023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276846#issuecomment-1869898313
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277023
+X-GitHub-Login: toothbrush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Add the [Tensile library](https://github.com/ROCm/Tensile/wiki/Tensile.lib) to your application's CMake target. The Tensile library will be written, compiled and linked to your application at application-compile-time.
-> https://github.com/ROCm/Tensile/wiki
+## Description of changes
 
-This sounds more plausible (that we don't need these (e.g. in pytorch) after the build).
+The --enable-fapi flag was changed to --with-fapi around https://github.com/tpm2-software/tpm2-pkcs11/commit/7ad56b0faa30691e22a110b4ddc91251846d48a4 (2/Mar/2023). Let's update the nixpkgs definition to repair the `fapiSupport` parameter.
 
-Notably, `rocblas/cmake` doesn't reference them neither by the extensions nor by the relative paths:
-```
-❯ ag hsaco result/lib/cmake/rocblas/ --follow
-❯ ag library result/lib/cmake/rocblas/ --follow
-<target names and variables but no paths>
-```
-I tried looking at rocm-merged from torchWithRocm in search of references for these files and didn't find (so far) any that'd look relevant either:
-```
-XX in 🌐 YYYYY in /nix/store/a7fwwnhppk6h97hb65dl3rwd4iqxs61p-rocm-merged
-❯ ag --follow --search-binary --max-count=4 '\.hsaco'
-Binary file rocblas/lib/librocblas.so matches.
+I created this PR in response to the suggestion in https://github.com/NixOS/nixpkgs/pull/240803#issuecomment-1869874954 to prepare a new PR instead of updating the old one.
 
-Binary file lib/librocblas.so.3 matches.
+## Things done
 
-Binary file lib/librocblas.so matches.
-ERR: Too many matches in ./lib/rocblas/library/TensileManifest.txt. Skipping the rest of this file.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-lib/rocblas/library/TensileManifest.txt
-625:/build/source/build/Tensile/library/TensileLibrary_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx803.hsaco
-626:/build/source/build/Tensile/library/TensileLibrary_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco
-627:/build/source/build/Tensile/library/TensileLibrary_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx906-xnack-.hsaco
-628:/build/source/build/Tensile/library/TensileLibrary_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx908-xnack-.hsaco
-
-Binary file lib/librocblas.so.3.1.0 matches.
-❯ strings rocblas/lib/librocblas.so | rg 'hsaco$'
-.hsaco
-❯ ag --max-count 4 --follow library/
-include/CL/cl_platform.h
-494:    /* http://msdn.microsoft.com/en-us/library/373ak2y1%28VS.71%29.aspx                                                 */
-ERR: Too many matches in ./lib/rocblas/library/TensileManifest.txt. Skipping the rest of this file.
-
-lib/rocblas/library/TensileManifest.txt
-1:/build/source/build/Tensile/library/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx906.dat
-```
-The `/build/source/build/` clearly is just cruft coming from the sandbox.
-
-So the question stands: who's using them?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277023
+base-commit: f930306a698f1ae7045cf3265693b7ebc9512f23

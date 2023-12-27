@@ -1,15 +1,17 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maltego: init at 4.6.0
-Date: Wed, 27 Dec 2023 15:44:27 +0000
-Message-ID: <276997.c1870420758@nixpkgs.nixlore.dev>
-In-Reply-To: <276997@nixpkgs.nixlore.dev>
-References: <276997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome: Clean up aliases
+Date: Wed, 27 Dec 2023 15:45:39 +0000
+Message-ID: <276998.r1797305641@nixpkgs.nixlore.dev>
+In-Reply-To: <276998@nixpkgs.nixlore.dev>
+References: <276998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276997#issuecomment-1870420758
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276998#pullrequestreview-1797305641
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@D3vil0p3r, you can add yourself as a maintainer on a new commit for this PR, then `git rebase -i` to move it to before you add the package.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>

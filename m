@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: frigate: should restart on-failure by default
-Date: Tue, 26 Dec 2023 22:52:42 +0000
-Message-ID: <266837.closed.1703631162@nixpkgs.nixlore.dev>
-In-Reply-To: <266837@nixpkgs.nixlore.dev>
-References: <266837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.huggingface-hub: 0.18.0 -> 0.19.0
+Date: Wed, 27 Dec 2023 14:12:27 +0000
+Message-ID: <266585.closed.1703686347@nixpkgs.nixlore.dev>
+In-Reply-To: <266585@nixpkgs.nixlore.dev>
+References: <266585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266837
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266585
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

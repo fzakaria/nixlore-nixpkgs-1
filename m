@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "0xd3e" <0xd3e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.optimum: 1.14.1 -> 1.16.1
-Date: Wed, 27 Dec 2023 14:14:44 +0000
-Message-ID: <275821.merged.1703686484@nixpkgs.nixlore.dev>
-In-Reply-To: <275821@nixpkgs.nixlore.dev>
-References: <275821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-migrate: 4.16.2 -> 4.17.0
+Date: Wed, 27 Dec 2023 16:20:17 +0000
+Message-ID: <275750.c1870448856@nixpkgs.nixlore.dev>
+In-Reply-To: <275750@nixpkgs.nixlore.dev>
+References: <275750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275821
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275750#issuecomment-1870448856
+X-GitHub-Login: 0xd3e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f9aed5070c8ee2260bb721030602ecd2735bb97.
+@r-ryantm it would be awesome, if you could include the `pgx5` tag to have the pgx v5 driver available.

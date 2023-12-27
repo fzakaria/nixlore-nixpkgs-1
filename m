@@ -1,25 +1,21 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ryzen_smu: init at 0.1.5, ryzen_monitor_ng: init at 2.0.5
-Date: Wed, 27 Dec 2023 21:34:31 +0000
-Message-ID: <271342.rc1437262022@nixpkgs.nixlore.dev>
-In-Reply-To: <271342.rc1430858541@nixpkgs.nixlore.dev>
-References: <271342@nixpkgs.nixlore.dev> <271342.rc1430858541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/switch-to-configuration: add sysinit-reactivation.target
+Date: Wed, 27 Dec 2023 23:59:26 +0000
+Message-ID: <271067.c1870700552@nixpkgs.nixlore.dev>
+In-Reply-To: <271067@nixpkgs.nixlore.dev>
+References: <271067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#discussion_r1437262022
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271067#issuecomment-1870700552
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/ryzen-smu.nix b/nixos/modules/hardware/ryzen-smu.nix
-> @@ -0,0 +1,26 @@
-> +{ config, lib, pkgs, ... }:
-> +
-> +with lib;
-> +
-> +let
-> +  cfg = config.hardware.ryzen_smu;
-> +  ryzen_smu = config.boot.kernelPackages.ryzen_smu;
+> I now added a separate service `systemd-tmpfiles-resetup.service` to encode restarting tmpfiles without `--boot`. Hope this fixes it. 
+> 
+> >  dbus-broker fails is there a test you can point me to? I can't think of another way of verifying this.
 
-I don't have a great picture of all the CPUs that are and are not supported by all the different tweaking utilities. I use RyzenAdj on a 5700U and I don't seem to need any external modules to enable its full capabilities there (I don't have any `nan`s in my `ryzenadj -i` output), so this warning wouldn't seem to be applicable to everyone.
+I am running with the updated patch now on my system to test.
+
+I can try to reproduce this in a VM test, I think it should be sufficient to restart the tmpfiles service (the one with `--boot`) and then to reload dbus-broker.

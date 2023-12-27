@@ -1,15 +1,17 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "Astavie" <Astavie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] termineter: init at 1.0.4
-Date: Wed, 27 Dec 2023 18:08:40 +0000
-Message-ID: <277125.c1870522339@nixpkgs.nixlore.dev>
-In-Reply-To: <277125@nixpkgs.nixlore.dev>
-References: <277125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odin: dev-2023-11 -> dev-2023-12
+Date: Wed, 27 Dec 2023 18:21:34 +0000
+Message-ID: <277061.r1797422707@nixpkgs.nixlore.dev>
+In-Reply-To: <277061@nixpkgs.nixlore.dev>
+References: <277061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277125#issuecomment-1870522339
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277061#pullrequestreview-1797422707
+X-GitHub-Login: Astavie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've changed python sources to github, didn't realize that there is a difference and fetching from pypi won't fetch tests, thanks for catching that
+Approved.
+
+Reviewed-by: Astavie <Astavie@users.noreply.github.com>

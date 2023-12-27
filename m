@@ -1,22 +1,23 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [pre-commit] Forward sys.path to pygrep via PYTHONPATH
-Date: Wed, 27 Dec 2023 18:26:16 +0000
-Message-ID: <267499.r1797425414@nixpkgs.nixlore.dev>
-In-Reply-To: <267499@nixpkgs.nixlore.dev>
-References: <267499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix `cloudflared` service so that `warp-routing` attribute is added to config file.
+Date: Wed, 27 Dec 2023 22:15:43 +0000
+Message-ID: <267223.rc1437273451@nixpkgs.nixlore.dev>
+In-Reply-To: <267223.patch.b34c64b86662@nixpkgs.nixlore.dev>
+References: <267223@nixpkgs.nixlore.dev> <267223.patch.b34c64b86662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267499#pullrequestreview-1797425414
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267223#discussion_r1437273451
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/networking/cloudflared.nix b/nixos/modules/services/networking/cloudflared.nix
+> @@ -179,7 +179,7 @@ in
+>            warp-routing = {
+>              enabled = mkOption {
+>                type = with types; nullOr bool;
+> -              default = null;
+> +              default = false;
 
-This PR works on my system, but the commit message doesn’t follow [the commit conventions for package updates](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions). Here’s what I would change:
-
-- Change the subject line to `pre-commit: fix pygrep hooks` so that [it explains why the change is being made](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions).
-- Change the body to `Fixes #173707`. It doesn’t sound like proper English without the “es” at the end.
-
-Other than that, this PR looks good.
+There is a reason for this option to be null: it facilitates filtering of options which were not picked by a user from the resulting config

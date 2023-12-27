@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newsboat: 2.33 -> 2.34
-Date: Wed, 27 Dec 2023 07:10:38 +0000
-Message-ID: <277050.patch.ed2d7214dea3@nixpkgs.nixlore.dev>
-In-Reply-To: <277050@nixpkgs.nixlore.dev>
-References: <277050@nixpkgs.nixlore.dev>
+Subject: Build failure: OVMF (riscv64-linux)
+Date: Wed, 27 Dec 2023 07:12:02 +0000
+Message-ID: <277051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277050/commits/ed2d7214dea3324ebf2de34626b314a3d96259bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277051
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/feedreaders/newsboat/default.nix             | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-index 723e2bef1b82..c522210bb6e7 100644
---- a/pkgs/applications/networking/feedreaders/newsboat/default.nix
-+++ b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-@@ -3,16 +3,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "newsboat";
--  version = "2.33";
-+  version = "2.34";
- 
-   src = fetchFromGitHub {
-     owner = "newsboat";
-     repo = "newsboat";
-     rev = "r${version}";
--    hash = "sha256-p9cyH5jANkB+PuvAq6KjaelgPwj1f7XNxuKMpT7jjpg=";
-+    hash = "sha256-knF+N/HHL/E6C973t+ww5XTLV2thwy7lMAeqTyXspHY=";
-   };
- 
--  cargoHash = "sha256-95xM4kZZ70xhfx+EvqFecYbVdisq9hpgp0t+s5Cp8QQ=";
-+  cargoHash = "sha256-IsDym+tqF040SxCJF575OPm45IROYMFsCrxJcM1SAJ4=";
- 
-   # TODO: Check if that's still needed
-   postPatch = lib.optionalString stdenv.isDarwin ''
+Steps to reproduce the behavior:
+1. build *OVMF* for host double "riscv64-linux" on a non-riscv64 machine
+2. Observe failure
+
+### Build log
+
+```
+error: Host cpu name `riscv64` is not supported in this OVMF derivation!
+```
+
+### Additional context
+
+This seems to be due to there [not being a riscv64 suffix listed in the file](https://github.com/NixOS/nixpkgs/blob/8119b4ec158047b3f89ce438c8c8a0bb4afa86fd/pkgs/applications/virtualization/OVMF/default.nix#L30)
+
+### Notify maintainers
+
+@adamcstephens @RaitoBezarius 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.8, NixOS, 24.05 (Uakari), 24.05.20231222.6df37dc`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/277051

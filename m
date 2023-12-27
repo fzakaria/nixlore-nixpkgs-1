@@ -1,45 +1,31 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] h3: add dev output
-Date: Wed, 27 Dec 2023 01:12:25 +0000
-Message-ID: <277013.patch.0f4bd7872cfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] h3: use callPackages to make it overridable
+Date: Wed, 27 Dec 2023 01:12:26 +0000
+Message-ID: <277013.patch.7858f253d60d@nixpkgs.nixlore.dev>
 In-Reply-To: <277013@nixpkgs.nixlore.dev>
 References: <277013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277013/commits/0f4bd7872cfcbdf4408dba731437f1a17820dffb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277013/commits/7858f253d60d2d0c6c0ffb25a7a49741553fcc3a
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/misc/h3/default.nix           | 2 ++
- pkgs/development/python-modules/h3/default.nix | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/misc/h3/default.nix b/pkgs/development/misc/h3/default.nix
-index 13c8f8d0424e..b0b13cd03331 100644
---- a/pkgs/development/misc/h3/default.nix
-+++ b/pkgs/development/misc/h3/default.nix
-@@ -18,6 +18,8 @@ let
-         inherit hash;
-       };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5ba31c6d6db2..a1cdb0fd1cde 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18149,7 +18149,7 @@ with pkgs;
  
-+      outputs = [ "out" "dev" ];
-+
-       nativeBuildInputs = [ cmake ];
+   ### DEVELOPMENT / MISC
  
-       cmakeFlags = [
-diff --git a/pkgs/development/python-modules/h3/default.nix b/pkgs/development/python-modules/h3/default.nix
-index f512d7c08cc5..f5413e544843 100644
---- a/pkgs/development/python-modules/h3/default.nix
-+++ b/pkgs/development/python-modules/h3/default.nix
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-   prePatch =
-     let
-       cmakeCommands = ''
--        include_directories(${h3}/include/h3)
-+        include_directories(${lib.getDev h3}/include/h3)
-         link_directories(${h3}/lib)
-       '';
-     in ''
+-  inherit (callPackage ../development/misc/h3 { }) h3_3 h3_4;
++  inherit (callPackages ../development/misc/h3 { }) h3_3 h3_4;
+ 
+   h3 = h3_3;
+ 

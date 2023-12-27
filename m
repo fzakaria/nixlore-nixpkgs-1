@@ -1,36 +1,51 @@
-From: =?utf-8?q?Jean-Micha=C3=ABl_Celerier?= <jeanmichael.celerier+github@gmail.com>
+From: "majewsky" <majewsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add @jcelerier
-Date: Wed, 27 Dec 2023 17:30:31 +0000
-Message-ID: <277145.patch.060af9afc1e5@nixpkgs.nixlore.dev>
-In-Reply-To: <277145@nixpkgs.nixlore.dev>
-References: <277145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] portunus: 1.1.0 -> 2.0.0
+Date: Wed, 27 Dec 2023 17:31:14 +0000
+Message-ID: <277146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277145/commits/060af9afc1e5da5e03be86941de4b9906f30d076
-X-GitHub-Login: jcelerier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277146
+X-GitHub-Login: majewsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After discussion on nixpkgs-audio matrix channel (@minijackson)
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Changelog: <https://github.com/majewsky/portunus/releases/tag/v2.0.0>
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 58bb5cbd2ad2..87531c6de231 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8347,6 +8347,12 @@
-     github = "jceb";
-     githubId = 101593;
-   };
-+  jcelerier = {
-+    name = "Jean-Michaël Celerier";
-+    email = "jeanmichael.celerier@gmail.com";
-+    github = "jcelerier";
-+    githubId = 2772730;
-+  };
-   jchw = {
-     email = "johnwchadwick@gmail.com";
-     github = "jchv";
+## Description of changes
+
+Portunus now links against libxcrypt. We use `libxcrypt-legacy` to support existing user databases with weak password hashes. The 24.05 cycle will be an opportunity for users to migrate to strong password hashes, and my intent is to drop `libxcrypt-legacy` entirely in the 24.11 cycle.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277146
+base-commit: 0654bfb1e43c28fb23028cfdb0f7004ad4361f7b

@@ -1,15 +1,15 @@
-From: "JustTNE" <JustTNE@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/nat: Match iptables behavior with nftables, add externalIP check
-Date: Wed, 27 Dec 2023 02:35:27 +0000
-Message-ID: <277016.c1869891650@nixpkgs.nixlore.dev>
-In-Reply-To: <277016@nixpkgs.nixlore.dev>
-References: <277016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.36.0 -> 0.37.0
+Date: Wed, 27 Dec 2023 02:40:41 +0000
+Message-ID: <276606.c1869894047@nixpkgs.nixlore.dev>
+In-Reply-To: <276606@nixpkgs.nixlore.dev>
+References: <276606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277016#issuecomment-1869891650
-X-GitHub-Login: JustTNE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276606#issuecomment-1869894047
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The user that originally implemented nat reflection seems to have deleted their GitHub account or it's inaccessible for another reason. That's unfortunate.
+Please squash the commits.

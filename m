@@ -1,51 +1,81 @@
-From: "majewsky" <majewsky@users.noreply.github.com>
+From: "Stefan Majewsky" <majewsky@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] portunus: 1.1.0 -> 2.0.0
-Date: Wed, 27 Dec 2023 17:31:14 +0000
-Message-ID: <277146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] portunus: 1.1.0 -> 2.0.0
+Date: Wed, 27 Dec 2023 17:31:15 +0000
+Message-ID: <277146.patch.9ecbdfb5bd12@nixpkgs.nixlore.dev>
+In-Reply-To: <277146@nixpkgs.nixlore.dev>
+References: <277146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277146/commits/9ecbdfb5bd127b1c4fcea2bd325b19271f07b5a3
 X-GitHub-Login: majewsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: <https://github.com/majewsky/portunus/releases/tag/v2.0.0>
-
-## Description of changes
-
-Portunus now links against libxcrypt. We use `libxcrypt-legacy` to support existing user databases with weak password hashes. The 24.05 cycle will be an opportunity for users to migrate to strong password hashes, and my intent is to drop `libxcrypt-legacy` entirely in the 24.11 cycle.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-2405.section.md | 5 +++++
+ nixos/modules/services/misc/portunus.nix          | 4 +++-
+ pkgs/servers/portunus/default.nix                 | 7 +++++--
+ 3 files changed, 13 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277146
-base-commit: 0654bfb1e43c28fb23028cfdb0f7004ad4361f7b
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index fe088bb9d9b0..eff579bbb369 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -86,6 +86,11 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+   The `nimPackages` and `nim2Packages` sets have been removed.
+   See https://nixos.org/manual/nixpkgs/unstable#nim for more information.
+ 
++- [Portunus](https://github.com/majewsky/portunus) has been updated to 2.0.
++  This version of Portunus supports strong password hashes, but the legacy hash SHA-256 is also still supported to ensure a smooth migration of existing user accounts.
++  After upgrading, follow the instructions on the [upstream release notes](https://github.com/majewsky/portunus/releases/tag/v2.0.0) to upgrade all user accounts to strong password hashes.
++  Support for weak password hashes will be removed in NixOS 24.11.
++
+ - `libass` now uses the native CoreText backend on Darwin, which may fix subtitle rendering issues with `mpv`, `ffmpeg`, etc.
+ 
+ - The Yama LSM is now enabled by default in the kernel, which prevents ptracing
+diff --git a/nixos/modules/services/misc/portunus.nix b/nixos/modules/services/misc/portunus.nix
+index 3299b6404c2b..58dd3591172c 100644
+--- a/nixos/modules/services/misc/portunus.nix
++++ b/nixos/modules/services/misc/portunus.nix
+@@ -102,7 +102,9 @@ in
+     ldap = {
+       package = mkOption {
+         type = types.package;
+-        # needs openldap built with a libxcrypt that support crypt sha256 until https://github.com/majewsky/portunus/issues/2 is solved
++        # needs openldap built with a libxcrypt that support crypt sha256 until users have had time to migrate to newer hashes
++        # Ref: <https://github.com/majewsky/portunus/issues/2>
++        # TODO: remove in NixOS 24.11 (cf. same note on pkgs/servers/portunus/default.nix)
+         default = pkgs.openldap.override { libxcrypt = pkgs.libxcrypt-legacy; };
+         defaultText = lib.literalExpression "pkgs.openldap.override { libxcrypt = pkgs.libxcrypt-legacy; }";
+         description = lib.mdDoc "The OpenLDAP package to use.";
+diff --git a/pkgs/servers/portunus/default.nix b/pkgs/servers/portunus/default.nix
+index b2cd17f016d2..f42888cbd32a 100644
+--- a/pkgs/servers/portunus/default.nix
++++ b/pkgs/servers/portunus/default.nix
+@@ -1,19 +1,22 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
++, libxcrypt-legacy # TODO: switch to libxcrypt for NixOS 24.11 (cf. same note on nixos/modules/services/misc/portunus.nix)
+ }:
+ 
+ buildGoModule rec {
+   pname = "portunus";
+-  version = "1.1.0";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "majewsky";
+     repo = "portunus";
+     rev = "v${version}";
+-    sha256 = "sha256-+sq5Wja0tVkPZ0Z++K2A6my9LfLJ4twxtoEAS6LHqzE=";
++    sha256 = "sha256-jicqH31Q+kDkOvtCg+HStQ4LUUzKm5ZO4utnAkCOLvY=";
+   };
+ 
++  buildInputs = [ libxcrypt-legacy ];
++
+   vendorHash = null;
+ 
+   postInstall = ''

@@ -1,48 +1,17 @@
-From: "E-Allie" <E-Allie@users.noreply.github.com>
+From: "makoConstruct" <makoConstruct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos-rebuild switch stopped working. "could not find any previously installed systemd-boot (but bootctl doesn't return 1)"
-Date: Tue, 26 Dec 2023 21:52:10 +0000
-Message-ID: <275365.c1869789215@nixpkgs.nixlore.dev>
+Date: Wed, 27 Dec 2023 00:28:57 +0000
+Message-ID: <275365.c1869840915@nixpkgs.nixlore.dev>
 In-Reply-To: <275365@nixpkgs.nixlore.dev>
 References: <275365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275365#issuecomment-1869789215
-X-GitHub-Login: E-Allie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275365#issuecomment-1869840915
+X-GitHub-Login: makoConstruct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just switched my system to use flakes, and now am also encountering this issue.
+Curious, I don't have a filesystems./boot variable in my hardware-configuration. Only /boot/efi.
 
-### Workaround:
-
-If you know the location of your boot partition, in my case `/dev/sda1`, you can run
-
-`mount /dev/sda1 /boot`
-
-Before initiating a nixos-rebuild. This is temporary and must be done manually on every boot.
-
-
-### A Fix:
-
-On my system, the auto-generated hardware-configuration creates a boot listing of:
-
-```
-fileSystems."/boot" =
-    { device = "systemd-1";
-      fsType = "autofs";
-    };
-```
-
-This simply does not work.
-
-Manually pointing by uuid, and setting fsType to vfat:
-
-```
-fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/*****";
-      fsType = "vfat";
-    };
-```
-
-Fixed my incarnation of this issue
+`bootctl --esp-path=/boot/efi status` shows correct output. So it seems like the `/boot` argument might be the problem. Maybe a switch towards /boot/efi was made, but the systemd updater script didn't get the message.

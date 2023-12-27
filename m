@@ -1,15 +1,18 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leptonica: 1.83.1 -> 1.84.0
-Date: Wed, 27 Dec 2023 19:29:02 +0000
-Message-ID: <276560.merged.1703705342@nixpkgs.nixlore.dev>
-In-Reply-To: <276560@nixpkgs.nixlore.dev>
-References: <276560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nitter: unstable-2023-12-03 -> unstable-2023-10-31
+Date: Wed, 27 Dec 2023 19:49:34 +0000
+Message-ID: <277053.r1797473403@nixpkgs.nixlore.dev>
+In-Reply-To: <277053@nixpkgs.nixlore.dev>
+References: <277053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276560
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277053#pullrequestreview-1797473403
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 628b90b5ad0a526dba2daeb17d07ce248f0c5275.
+Changes requested.
+
+This PR is a downgrade to the `master` branch instead of `guest_accounts` which should be used as of #275439.
+I've opened #277163 to fix the update script.

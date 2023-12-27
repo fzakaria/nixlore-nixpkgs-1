@@ -1,42 +1,535 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] markdownlint-cli: 0.35.0 -> 0.38.0
-Date: Wed, 27 Dec 2023 03:35:50 +0000
-Message-ID: <277029.patch.633d11bda900@nixpkgs.nixlore.dev>
-In-Reply-To: <277029@nixpkgs.nixlore.dev>
-References: <277029@nixpkgs.nixlore.dev>
+Subject: Package request: beef
+Date: Wed, 27 Dec 2023 03:38:41 +0000
+Message-ID: <277030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277029/commits/633d11bda900b8b5945b94a86de21ad0052b4d76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277030
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/markdownlint-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/tools/text/markdownlint-cli/default.nix b/pkgs/tools/text/markdownlint-cli/default.nix
-index 6916999cb42e..73718d121e07 100644
---- a/pkgs/tools/text/markdownlint-cli/default.nix
-+++ b/pkgs/tools/text/markdownlint-cli/default.nix
-@@ -5,16 +5,16 @@
- 
- buildNpmPackage rec {
-   pname = "markdownlint-cli";
--  version = "0.35.0";
-+  version = "0.38.0";
- 
-   src = fetchFromGitHub {
-     owner = "igorshubovych";
-     repo = "markdownlint-cli";
-     rev = "v${version}";
--    hash = "sha256-PkvgZn7cQafKO7p5i1fYYZrWjNcFuX700r223qUMN5I=";
-+    hash = "sha256-3PiienQjyJQ/ElY4j0Ccu+r6KtIu1kuPlobHqXE0GY4=";
-   };
- 
--  npmDepsHash = "sha256-hh8T2MRjUJQVibd+cY7vkJvBgNDueWuluGE3HxWOCU8=";
-+  npmDepsHash = "sha256-WoXyWn58E4+Lj3LWqr/8JbvAo5IcjLgnzhIt59bSqV4=";
- 
-   dontNpmBuild = true;
- 
+The Browser Exploitation Framework that focuses on the web browser
+
+**Metadata**
+
+* homepage URL: https://beefproject.com/
+* source URL: https://github.com/beefproject/beef
+* license: gpl2
+* platforms: linux
+
+---
+
+I already prepared the needed files to build the package:
+
+**shell.nix**
+```nix
+with import <nixpkgs> {};
+stdenv.mkDerivation rec {
+  name = "env";
+  buildInputs = [
+    ruby.devEnv
+    libyaml
+    curl
+    git
+    sqlite
+    libpcap
+    postgresql
+    libxslt
+    pkg-config
+    bundix
+    gnumake
+    nodejs
+  ];
+}
+```
+**Gemfile**
+(note: unlike the [original file](https://github.com/beefproject/beef/blob/master/Gemfile), I added `gem 'mini_portile2'` to prevent error during building)
+```bash
+#
+# Copyright (c) 2006-2023 Wade Alcorn - wade@bindshell.net
+# Browser Exploitation Framework (BeEF) - http://beefproject.com
+# See the file 'doc/COPYING' for copying permission
+#
+#gem 'simplecov', require: false, group: :test
+
+gem 'net-smtp', require: false
+gem 'json'
+gem 'psych'
+gem 'mini_portile2'
+
+gem 'eventmachine', '~> 1.2', '>= 1.2.7'
+gem 'thin', '~> 1.8'
+gem 'sinatra', '~> 3.0'
+gem 'rack', '~> 2.2'
+gem 'rack-protection', '~> 3.0.5'
+gem 'em-websocket', '~> 0.5.3' # WebSocket support
+gem 'uglifier', '~> 4.2'
+gem 'mime-types', '~> 3.4', '>= 3.4.1'
+gem 'execjs', '~> 2.9'
+gem 'ansi', '~> 1.5'
+gem 'term-ansicolor', :require => 'term/ansicolor'
+gem 'rubyzip', '~> 2.3'
+gem 'espeak-ruby', '~> 1.1.0' # Text-to-Voice
+gem 'rake', '~> 13.1'
+# gem 'otr-activerecord', '~> 2.1', '>= 2.1.2'
+gem 'otr-activerecord', '= 2.1.2'
+gem 'sqlite3', '~> 1.6'
+gem 'rubocop', '~> 1.59.0', require: false
+
+# Geolocation support
+group :geoip do
+  gem 'maxmind-db', '~> 1.2'
+end
+
+gem 'parseconfig', '~> 1.1', '>= 1.1.2'
+gem 'erubis', '~> 2.7'
+
+# Metasploit Integration extension
+group :ext_msf do
+  gem 'msfrpc-client', '~> 1.1', '>= 1.1.2'
+  gem 'xmlrpc', '~> 0.3.3'
+end
+
+# Notifications extension
+group :ext_notifications do
+  # Pushover
+  gem 'rushover', '~> 0.3.0'
+  # Slack
+  gem 'slack-notifier', '~> 2.4'
+end
+
+# DNS extension
+group :ext_dns do
+  gem 'async-dns', '~> 1.3'
+  gem 'async', '~> 1.31'
+end
+
+# QRcode extension
+group :ext_qrcode do
+  gem 'qr4r', '~> 0.6.1'
+end
+
+# For running unit tests
+group :test do
+    gem 'test-unit-full', '~> 0.0.5'
+    gem 'rspec', '~> 3.12'
+    gem 'rdoc', '~> 6.6'
+    gem 'browserstack-local', '~> 1.4'
+
+    gem 'irb', '~> 1.11'
+    gem 'pry-byebug', '~> 3.10', '>= 3.10.1'
+
+    gem 'rest-client', '~> 2.1.0'
+    gem 'websocket-client-simple', '~> 0.6.1'
+
+    # curb gem requires curl libraries
+    # sudo apt-get install libcurl4-openssl-dev
+    gem 'curb', '~> 1.0', '>= 1.0.5'
+
+    # selenium-webdriver 3.x is incompatible with Firefox version 48 and prior
+    # gem 'selenium' # Requires old version of selenium which is no longer available
+    gem 'geckodriver-helper', '~> 0.24.0'
+    gem 'selenium-webdriver', '~> 4.16'
+
+    # nokogiri is needed by capybara which may require one of the below commands
+    # sudo apt-get install libxslt-dev libxml2-dev
+    # sudo port install libxml2 libxslt
+    gem 'capybara', '~> 3.39'
+end
+
+source 'https://rubygems.org'
+```
+**Gemfile.lock**
+(note: generated by `bundle install` inside `nix-shell` but manually edited to add `mini_portile2 (~> 2.8.2)` as dependency under `nokogiri` and removed `x86_64` strings to prevent error during building)
+```
+GEM
+  remote: https://rubygems.org/
+  specs:
+    activemodel (7.0.8)
+      activesupport (= 7.0.8)
+    activerecord (7.0.8)
+      activemodel (= 7.0.8)
+      activesupport (= 7.0.8)
+    activesupport (7.0.8)
+      concurrent-ruby (~> 1.0, >= 1.0.2)
+      i18n (>= 1.6, < 2)
+      minitest (>= 5.1)
+      tzinfo (~> 2.0)
+    addressable (2.8.6)
+      public_suffix (>= 2.0.2, < 6.0)
+    ansi (1.5.0)
+    archive-zip (0.12.0)
+      io-like (~> 0.3.0)
+    ast (2.4.2)
+    async (1.31.0)
+      console (~> 1.10)
+      nio4r (~> 2.3)
+      timers (~> 4.1)
+    async-dns (1.3.0)
+      async-io (~> 1.15)
+    async-io (1.38.0)
+      async
+    browserstack-local (1.4.3)
+    byebug (11.1.3)
+    capybara (3.39.2)
+      addressable
+      matrix
+      mini_mime (>= 0.1.3)
+      nokogiri (~> 1.8)
+      rack (>= 1.6.0)
+      rack-test (>= 0.6.3)
+      regexp_parser (>= 1.5, < 3.0)
+      xpath (~> 3.2)
+    coderay (1.1.3)
+    concurrent-ruby (1.2.2)
+    console (1.23.3)
+      fiber-annotation
+      fiber-local
+    curb (1.0.5)
+    daemons (1.4.1)
+    diff-lcs (1.5.0)
+    domain_name (0.6.20231109)
+    em-websocket (0.5.3)
+      eventmachine (>= 0.12.9)
+      http_parser.rb (~> 0)
+    erubis (2.7.0)
+    espeak-ruby (1.1.0)
+    event_emitter (0.2.6)
+    eventmachine (1.2.7)
+    execjs (2.9.1)
+    fiber-annotation (0.2.0)
+    fiber-local (1.0.0)
+    geckodriver-helper (0.24.0)
+      archive-zip (~> 0.7)
+    hashie (5.0.0)
+    hashie-forbidden_attributes (0.1.1)
+      hashie (>= 3.0)
+    http-accept (1.7.0)
+    http-cookie (1.0.5)
+      domain_name (~> 0.5)
+    http_parser.rb (0.8.0)
+    i18n (1.14.1)
+      concurrent-ruby (~> 1.0)
+    io-console (0.7.1)
+    io-like (0.3.1)
+    irb (1.11.0)
+      rdoc
+      reline (>= 0.3.8)
+    json (2.7.1)
+    language_server-protocol (3.17.0.3)
+    matrix (0.4.2)
+    maxmind-db (1.2.0)
+    method_source (1.0.0)
+    mime-types (3.5.1)
+      mime-types-data (~> 3.2015)
+    mime-types-data (3.2023.1205)
+    mini_mime (1.1.5)
+    mini_portile2 (2.8.5)
+    minitest (5.20.0)
+    mojo_magick (0.6.8)
+    msfrpc-client (1.1.2)
+      msgpack (~> 1)
+    msgpack (1.7.2)
+    mustermann (3.0.0)
+      ruby2_keywords (~> 0.0.1)
+    net-protocol (0.2.2)
+      timeout
+    net-smtp (0.4.0)
+      net-protocol
+    netrc (0.11.0)
+    nio4r (2.7.0)
+    nokogiri (1.15.5)
+      mini_portile2 (~> 2.8.2)
+      racc (~> 1.4)
+    otr-activerecord (2.1.2)
+      activerecord (>= 4.0, < 7.1)
+      hashie-forbidden_attributes (~> 0.1)
+    parallel (1.24.0)
+    parseconfig (1.1.2)
+    parser (3.2.2.4)
+      ast (~> 2.4.1)
+      racc
+    power_assert (2.0.3)
+    pry (0.14.2)
+      coderay (~> 1.1)
+      method_source (~> 1.0)
+    pry-byebug (3.10.1)
+      byebug (~> 11.0)
+      pry (>= 0.13, < 0.15)
+    psych (5.1.2)
+      stringio
+    public_suffix (5.0.4)
+    qr4r (0.6.2)
+      mojo_magick (~> 0.6.5)
+      rqrcode_core (~> 1.0)
+    racc (1.7.3)
+    rack (2.2.8)
+    rack-protection (3.0.6)
+      rack
+    rack-test (2.1.0)
+      rack (>= 1.3)
+    rainbow (3.1.1)
+    rake (13.1.0)
+    rdoc (6.6.2)
+      psych (>= 4.0.0)
+    regexp_parser (2.8.3)
+    reline (0.4.1)
+      io-console (~> 0.5)
+    rest-client (2.1.0)
+      http-accept (>= 1.7.0, < 2.0)
+      http-cookie (>= 1.0.2, < 2.0)
+      mime-types (>= 1.16, < 4.0)
+      netrc (~> 0.8)
+    rexml (3.2.6)
+    rqrcode_core (1.2.0)
+    rr (3.1.0)
+    rspec (3.12.0)
+      rspec-core (~> 3.12.0)
+      rspec-expectations (~> 3.12.0)
+      rspec-mocks (~> 3.12.0)
+    rspec-core (3.12.2)
+      rspec-support (~> 3.12.0)
+    rspec-expectations (3.12.3)
+      diff-lcs (>= 1.2.0, < 2.0)
+      rspec-support (~> 3.12.0)
+    rspec-mocks (3.12.6)
+      diff-lcs (>= 1.2.0, < 2.0)
+      rspec-support (~> 3.12.0)
+    rspec-support (3.12.1)
+    rubocop (1.59.0)
+      json (~> 2.3)
+      language_server-protocol (>= 3.17.0)
+      parallel (~> 1.10)
+      parser (>= 3.2.2.4)
+      rainbow (>= 2.2.2, < 4.0)
+      regexp_parser (>= 1.8, < 3.0)
+      rexml (>= 3.2.5, < 4.0)
+      rubocop-ast (>= 1.30.0, < 2.0)
+      ruby-progressbar (~> 1.7)
+      unicode-display_width (>= 2.4.0, < 3.0)
+    rubocop-ast (1.30.0)
+      parser (>= 3.2.1.0)
+    ruby-progressbar (1.13.0)
+    ruby2_keywords (0.0.5)
+    rubyzip (2.3.2)
+    rushover (0.3.0)
+      json
+      rest-client
+    selenium-webdriver (4.16.0)
+      rexml (~> 3.2, >= 3.2.5)
+      rubyzip (>= 1.2.2, < 3.0)
+      websocket (~> 1.0)
+    sinatra (3.0.6)
+      mustermann (~> 3.0)
+      rack (~> 2.2, >= 2.2.4)
+      rack-protection (= 3.0.6)
+      tilt (~> 2.0)
+    slack-notifier (2.4.0)
+    sqlite3 (1.6.9)
+    stringio (3.1.0)
+    sync (0.5.0)
+    term-ansicolor (1.7.1)
+      tins (~> 1.0)
+    test-unit (3.6.1)
+      power_assert
+    test-unit-context (0.5.1)
+      test-unit (>= 2.4.0)
+    test-unit-full (0.0.5)
+      test-unit
+      test-unit-context
+      test-unit-notify
+      test-unit-rr
+      test-unit-runner-tap
+    test-unit-notify (1.0.4)
+      test-unit (>= 2.4.9)
+    test-unit-rr (1.0.5)
+      rr (>= 1.1.1)
+      test-unit (>= 2.5.2)
+    test-unit-runner-tap (1.1.2)
+      test-unit
+    thin (1.8.2)
+      daemons (~> 1.0, >= 1.0.9)
+      eventmachine (~> 1.0, >= 1.0.4)
+      rack (>= 1, < 3)
+    tilt (2.3.0)
+    timeout (0.4.1)
+    timers (4.3.5)
+    tins (1.32.1)
+      sync
+    tzinfo (2.0.6)
+      concurrent-ruby (~> 1.0)
+    uglifier (4.2.0)
+      execjs (>= 0.3.0, < 3)
+    unicode-display_width (2.5.0)
+    webrick (1.8.1)
+    websocket (1.2.10)
+    websocket-client-simple (0.6.1)
+      event_emitter
+      websocket
+    xmlrpc (0.3.3)
+      webrick
+    xpath (3.2.0)
+      nokogiri (~> 1.8)
+
+PLATFORMS
+  ruby
+
+DEPENDENCIES
+  ansi (~> 1.5)
+  async (~> 1.31)
+  async-dns (~> 1.3)
+  browserstack-local (~> 1.4)
+  capybara (~> 3.39)
+  curb (~> 1.0, >= 1.0.5)
+  em-websocket (~> 0.5.3)
+  erubis (~> 2.7)
+  espeak-ruby (~> 1.1.0)
+  eventmachine (~> 1.2, >= 1.2.7)
+  execjs (~> 2.9)
+  geckodriver-helper (~> 0.24.0)
+  irb (~> 1.11)
+  json
+  maxmind-db (~> 1.2)
+  mime-types (~> 3.4, >= 3.4.1)
+  mini_portile2
+  msfrpc-client (~> 1.1, >= 1.1.2)
+  net-smtp
+  otr-activerecord (= 2.1.2)
+  parseconfig (~> 1.1, >= 1.1.2)
+  pry-byebug (~> 3.10, >= 3.10.1)
+  psych
+  qr4r (~> 0.6.1)
+  rack (~> 2.2)
+  rack-protection (~> 3.0.5)
+  rake (~> 13.1)
+  rdoc (~> 6.6)
+  rest-client (~> 2.1.0)
+  rspec (~> 3.12)
+  rubocop (~> 1.59.0)
+  rubyzip (~> 2.3)
+  rushover (~> 0.3.0)
+  selenium-webdriver (~> 4.16)
+  sinatra (~> 3.0)
+  slack-notifier (~> 2.4)
+  sqlite3 (~> 1.6)
+  term-ansicolor
+  test-unit-full (~> 0.0.5)
+  thin (~> 1.8)
+  uglifier (~> 4.2)
+  websocket-client-simple (~> 0.6.1)
+  xmlrpc (~> 0.3.3)
+
+BUNDLED WITH
+   2.4.22
+```
+Then, run:
+```
+nix-shell
+bundix
+```
+and it generates `gemset.nix` file.
+
+**package.nix**
+```nix
+{ lib
+, stdenv
+, bundlerEnv
+, ruby
+, bundler
+, sqlite
+, python3Packages
+, libxslt
+, libxml2
+, libiconv
+, zlib
+, nodejs
+, fetchFromGitHub
+, runtimeShell
+}:
+let
+  # the magic which will include gemset.nix
+  gems = bundlerEnv {
+    name = "beef-env";
+    inherit ruby;
+    gemdir  = ./.;
+  };
+in stdenv.mkDerivation rec {
+  pname = "beef";
+  version = "0.5.4.0";
+  src = fetchFromGitHub {
+    owner = "beefproject";
+    repo = pname;
+    rev = "v${version}";
+    hash = "sha256-3rWbVN0qLjusajz+CC+yyWld1QaOuo4bVERgzD547DM=";
+    fetchSubmodules = true;
+  };
+  nativebuildInputs = [ gems ruby bundler sqlite python3Packages.python libxslt libxml2 libiconv zlib nodejs ];
+    
+  installPhase = ''
+    mkdir -p $out/{bin,share/${pname}}
+    sed -i "s/\"beef\"/\"boof\"/g" config.yaml
+    cp -aR . $out/share/${pname}
+    cat > "$out/bin/${pname}" << EOF
+    #!${runtimeShell}
+    exec ${gems}/bin/bundle exec ${ruby}/bin/ruby $out/share/${pname}/${pname} "\$@"
+    EOF
+
+    chmod u+x  "$out/bin/${pname}"
+  '';
+
+  meta = with lib; {
+    homepage = "https://beefproject.com";
+    description = "The Browser Exploitation Framework that focuses on the web browser";
+    maintainers = with maintainers; [ d3vil0p3r ];
+    platforms = platforms.linux;
+    license = licenses.gpl2;
+  };
+}
+```
+(note: I added ` sed -i "s/\"beef\"/\"boof\"/g" config.yaml` to prevent the initial message to change default credentials)
+
+Then you can run:
+```sh
+nix-build -E 'with import <nixpkgs> {}; callPackage ./package.nix {}'
+```
+After building, you will get `result/bin/beef` binary. At first run, `beef` will create a `beef.db` database file in the current directory. If you are invoking `beef` inside `result/bin` that is read-only, you will get the error:
+```sh
+[ 4:33:20][*] Browser Exploitation Framework (BeEF) 0.5.4.0-pre
+[ 4:33:20]    |   Twit: @beefproject
+[ 4:33:20]    |   Site: https://beefproject.com
+[ 4:33:20]    |   Blog: http://blog.beefproject.com
+[ 4:33:20]    |_  Wiki: https://github.com/beefproject/beef/wiki
+[ 4:33:20][*] Project Creator: Wade Alcorn (@WadeAlcorn)
+-- migration_context(nil)
+/nix/store/phw658rlslsmi6l0bn2ah8s4r0wj2y7b-ruby3.1.4-sqlite3-1.6.9/lib/ruby/gems/3.1.0/gems/sqlite3-1.6.9/lib/sqlite3/database.rb:116:in `open_v2': unable to open database file (SQLite3::CantOpenException)
+```
+and `beef.db` won't be created.
+
+If you run `beef` outside that directory, for example outside `result`, and you invoke it as `./result/bin/beef`, it will create `beef.db` in the current directory but returns the error:
+```sh
+[ 4:35:01][*] Browser Exploitation Framework (BeEF) 0.5.4.0-pre
+[ 4:35:01]    |   Twit: @beefproject
+[ 4:35:01]    |   Site: https://beefproject.com
+[ 4:35:01]    |   Blog: http://blog.beefproject.com
+[ 4:35:01]    |_  Wiki: https://github.com/beefproject/beef/wiki
+[ 4:35:01][*] Project Creator: Wade Alcorn (@WadeAlcorn)
+-- migration_context(nil)
+   -> 0.0068s
+[ 4:35:01][*] BeEF is loading. Wait a few seconds...
+/home/athena/.local/share/gem/ruby/3.1.0/gems/activerecord-7.0.8/lib/active_record/connection_adapters/sqlite3_adapter.rb:384:in `table_structure': Could not find table 'command_modules' (ActiveRecord::StatementInvalid)
+```
+that is like it cannot fin the `beef.db` database, maybe because of the beef binary location inside `result` that is symlinked to nix store.
+
+Since `beef.db` will change with the usage of the user, and also `result/share/beef/config.yaml` needs to be edited at the beginning by the user to change initial user:password but it is in a read-only directory, how is it possible to make beef working and usable?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/277030

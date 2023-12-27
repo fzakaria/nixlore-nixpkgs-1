@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbsd.libcurses: fix eval around NIX_CFLAGS_COMPILE
-Date: Wed, 27 Dec 2023 14:14:21 +0000
-Message-ID: <277117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbsd.libcurses: fix eval around NIX_CFLAGS_COMPILE
+Date: Wed, 27 Dec 2023 14:14:22 +0000
+Message-ID: <277117.patch.3b924de945bd@nixpkgs.nixlore.dev>
+In-Reply-To: <277117@nixpkgs.nixlore.dev>
+References: <277117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277117/commits/3b924de945bd11ba1be66901cb65b75c1af76fba
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,39 +18,25 @@ Without the change the eval fails as:
     ...
      … while evaluating attribute 'NIX_CFLAGS_COMPILE' of derivation 'libcurses-netbsd-9.2'
        error: value is a string while a list was expected
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/bsd/netbsd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277117
-base-commit: 5ff137aa81ff67b11459da96ea245970d9adc061
+diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+index c44936ddcb47..79d46732bd6c 100644
+--- a/pkgs/os-specific/bsd/netbsd/default.nix
++++ b/pkgs/os-specific/bsd/netbsd/default.nix
+@@ -766,11 +766,11 @@ in makeScopeWithSplicing' {
+     version = "9.2";
+     sha256 = "0pd0dggl3w4bv5i5h0s1wrc8hr66n4hkv3zlklarwfdhc692fqal";
+     buildInputs = with self; [ libterminfo ];
+-    env.NIX_CFLAGS_COMPILE = toString [
++    env.NIX_CFLAGS_COMPILE = toString ([
+       "-D__scanflike(a,b)="
+       "-D__va_list=va_list"
+       "-D__warn_references(a,b)="
+-    ] ++ lib.optional stdenv.isDarwin "-D__strong_alias(a,b)=";
++    ] ++ lib.optional stdenv.isDarwin "-D__strong_alias(a,b)=");
+     propagatedBuildInputs = with self; compatIfNeeded;
+     MKDOC = "no"; # missing vfontedpr
+     makeFlags = defaultMakeFlags ++ [ "LIBDO.terminfo=${self.libterminfo}/lib" ];

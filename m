@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam.packages.erlangR23: remove the attribute
-Date: Wed, 27 Dec 2023 15:43:02 +0000
-Message-ID: <276984.merged.1703691782@nixpkgs.nixlore.dev>
-In-Reply-To: <276984@nixpkgs.nixlore.dev>
-References: <276984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maltego: init at 4.6.0
+Date: Wed, 27 Dec 2023 15:44:27 +0000
+Message-ID: <276997.c1870420758@nixpkgs.nixlore.dev>
+In-Reply-To: <276997@nixpkgs.nixlore.dev>
+References: <276997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276984
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276997#issuecomment-1870420758
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 551627579b497201ffeac4a5cbde629d093ef864.
+@D3vil0p3r, you can add yourself as a maintainer on a new commit for this PR, then `git rebase -i` to move it to before you add the package.

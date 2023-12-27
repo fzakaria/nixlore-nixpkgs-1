@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ccellado" <ccellado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.awacs: 2.4.0 -> 2.4.1
-Date: Wed, 27 Dec 2023 15:35:34 +0000
-Message-ID: <277130.patch.37836f9ac77e@nixpkgs.nixlore.dev>
-In-Reply-To: <277130@nixpkgs.nixlore.dev>
-References: <277130@nixpkgs.nixlore.dev>
+Subject: Builder cert failure: darwin.linux-builder
+Date: Wed, 27 Dec 2023 15:35:52 +0000
+Message-ID: <277131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277130/commits/37836f9ac77ec0757afba871c3d553ecc43290cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277131
+X-GitHub-Login: ccellado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awacs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+When using the `nix run nixpkgs#darwin.linux-builder` and building for, in my case, `aarch64-linux` builder fails with `SSL error` when trying to download `nix cache info`
 
-diff --git a/pkgs/development/python-modules/awacs/default.nix b/pkgs/development/python-modules/awacs/default.nix
-index 531d9ace6e64..18c5944b06cb 100644
---- a/pkgs/development/python-modules/awacs/default.nix
-+++ b/pkgs/development/python-modules/awacs/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "awacs";
--  version = "2.4.0";
-+  version = "2.4.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-iflg6tjqFl1gWOzlJhQwGHhAQ/pKm9n8GVvUz6fSboM=";
-+    hash = "sha256-sNo1auVjdOqHLGzbAJRrsi6c2BfD861rAIAZ46RdgEA=";
-   };
- 
-   propagatedBuildInputs = lib.lists.optionals (pythonOlder "3.8") [
+Fixes manually with`cp /etc/ssl/certs/ca-certificates.crt /tmp/nix-vm.XXXXX/certs/`
+
+### Steps To Reproduce
+Install builder using latest nix docs
+Build something with it
+
+### Expected behavior
+Certs automatically copied to builder for the `run` command
+
+### Screenshots
+
+### Additional context
+
+### Notify maintainers
+
+@Enzime @lheckemann
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.2.0, macOS 14.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.17.1`
+ - channels(taikatytto): `"darwin, nixpkgs"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/Users/user/.nix-defexpr/channels/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/277131

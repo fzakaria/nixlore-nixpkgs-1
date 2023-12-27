@@ -1,17 +1,15 @@
-From: "Astavie" <Astavie@users.noreply.github.com>
+From: "pcleavelin" <pcleavelin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: Odin
-Date: Wed, 27 Dec 2023 18:18:48 +0000
-Message-ID: <275919.c1870529185@nixpkgs.nixlore.dev>
+Date: Wed, 27 Dec 2023 18:29:47 +0000
+Message-ID: <275919.c1870535667@nixpkgs.nixlore.dev>
 In-Reply-To: <275919@nixpkgs.nixlore.dev>
 References: <275919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275919#issuecomment-1870529185
-X-GitHub-Login: Astavie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275919#issuecomment-1870535667
+X-GitHub-Login: pcleavelin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But thats just a workaround I'm using
-
-macOS Odin support is kinda scuffed anyway with any deviation from what's expected. do you have the code for your workaround somewhere? then i can see if i can patch it in
+[Here is the override](https://gist.github.com/pcleavelin/c4d966a061b149213dfffee4ff570acd) I'm using for my project. It doesn't have any switching based on OS, and my `installPhase` override probably isn't necessary either. Honestly, the `postPatch` is probably the only thing needed to stop the seg faulting.

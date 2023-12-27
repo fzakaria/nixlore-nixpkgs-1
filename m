@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildcatrust: use pep517 builder
-Date: Tue, 26 Dec 2023 16:36:31 +0000
-Message-ID: <272589.merged.1703608591@nixpkgs.nixlore.dev>
-In-Reply-To: <272589@nixpkgs.nixlore.dev>
-References: <272589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fhir-py: init at 1.4.2
+Date: Wed, 27 Dec 2023 02:17:21 +0000
+Message-ID: <272975.merged.1703643441@nixpkgs.nixlore.dev>
+In-Reply-To: <272975@nixpkgs.nixlore.dev>
+References: <272975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272589
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272975
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 15f26801d94999cc3a507fac1f73158d95eba534.
+Merged into master as f930306a698f1ae7045cf3265693b7ebc9512f23.

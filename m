@@ -1,52 +1,51 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: github-runner: can't persistently store runner files
-Date: Wed, 27 Dec 2023 22:12:10 +0000
-Message-ID: <277188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloudflared: fixed missing configuration options
+Date: Wed, 27 Dec 2023 22:13:18 +0000
+Message-ID: <277189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277188
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277189
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Goal
-Our GitHub Actions workflow is designed to build a website on our server and deploy it. However we're unsure about the deployment phase on NixOS.
+## Description of changes
 
-### What we've tried
-Previously the workflow copied the built files into a directory that is served by the webserver, but on NixOS this results in a read-only filesystem error due to strong sandboxing.
-We've tried symlinking the build folder, but this only works until the service/server restarts, because the working directory will be cleared when the runner service starts up.
+Fixed missing configuration options
 
-### Potential solutions
-Add an option to the github-runner module
-- to disable cleaning the working directory on startup
-- for specifying paths that are not read-only (if possible)
-- that allows running a specified shell script or systemd service after the runner has finished
+Closes  https://github.com/NixOS/nixpkgs/issues/267211 and https://github.com/NixOS/nixpkgs/issues/276089
 
-### Additional context
-More details about [our configuration](https://discourse.nixos.org/t/github-runners-cp-read-only-filesystem/36513)
+## Things done
 
-### Notify maintainers
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-@veehaitch @newAM @thomasjm
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 6.1.21, NixOS, 24.05 (Uakari), 24.05.20231217.91a0070`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11.1115.5de0b32be6e8"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/277188
+GitHub: https://github.com/NixOS/nixpkgs/pull/277189
+base-commit: 022cbac13d34b6f839b2e2c30837923d8cdab336

@@ -1,28 +1,29 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-good: dlopen libsoup_3 with an absolute path
-Date: Wed, 27 Dec 2023 17:37:28 +0000
-Message-ID: <276408.rc1437172566@nixpkgs.nixlore.dev>
-In-Reply-To: <276408.rc1436153208@nixpkgs.nixlore.dev>
-References: <276408@nixpkgs.nixlore.dev> <276408.rc1436153208@nixpkgs.nixlore.dev>
+Date: Wed, 27 Dec 2023 17:44:00 +0000
+Message-ID: <276408.rc1437175441@nixpkgs.nixlore.dev>
+In-Reply-To: <276408.rc1436159734@nixpkgs.nixlore.dev>
+References: <276408@nixpkgs.nixlore.dev> <276408.rc1436159734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276408#discussion_r1437172566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276408#discussion_r1437175441
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
-> @@ -1,3 +1,10 @@
-> +glibAddGioExtraModules() {
-> +    if [ -d "$1/lib/gio/modules" ] && [ -n "$(ls -A "$1/lib/gio/modules")" ] ; then
-> +        addToSearchPath GIO_EXTRA_MODULES "$1/lib/gio/modules"
-> +    fi
-> +}
-> +addEnvHooks "$hostOffset" glibAddGioExtraModules
+> diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+> @@ -143,6 +153,8 @@ stdenv.mkDerivation rec {
+>      libjack2
+>    ];
+>  
+> +  propagatedBuildInputs = libsoup_3.propagatedUserEnvPackages;
 
-anyway, i did not modify [wrap-gapps-hook.sh](https://github.com/NixOS/nixpkgs/blob/d2a5f168590d7c5b3c4aa219a12a269ad7d703a9/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh) to use the `GIO_EXTRA_MODULES` out of the environment when setting up the wrapper args just because I am not sure if exporting `GIO_EXTRA_MODULES` is a good thing to do in the builder.
+> i'd rather not break things in the first place. this seems like the least desirable option to me. what is wrong with putting glib-networking into the propogatedBuildInputs of libsoup?
 
-exporting GIO_EXTRA_MODULES in the builder means that any program that uses glib in the builder after the env var is exported will load the modules, which seems undesirable.
+while waiting for an answer to this i'll take a guess. the desire to minimize the closure size is greater than the desire to make it easy to produce a working package when using libsoup.
 
-if that seems like a non-issue then yes, i will update wrap-gapps-hook.sh to remove the duplicated code.
+i sampled 70 leaf packages yesterday that directly included gst-plugins-good. 17% of them were some sort music program with capacity for streaming -- none of them worked though 2 required accounts so they could've worked. some crashed on launch. ones that linked directly with libsoup did not get glib-networking. I fixed one,
+https://github.com/NixOS/nixpkgs/pull/276960
+
+the rest i thought would be just as good removed from nixpkgs rather than spending any time on.

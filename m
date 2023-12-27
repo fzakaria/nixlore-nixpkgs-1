@@ -1,31 +1,39 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] h3: use callPackages to make it overridable
-Date: Wed, 27 Dec 2023 01:12:26 +0000
-Message-ID: <277013.patch.7858f253d60d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] h3: do not expose static as argument
+Date: Wed, 27 Dec 2023 01:12:27 +0000
+Message-ID: <277013.patch.fd109717f822@nixpkgs.nixlore.dev>
 In-Reply-To: <277013@nixpkgs.nixlore.dev>
 References: <277013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277013/commits/7858f253d60d2d0c6c0ffb25a7a49741553fcc3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277013/commits/fd109717f822c892567789934a866ec9ce93b37f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/misc/h3/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ba31c6d6db2..a1cdb0fd1cde 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18149,7 +18149,7 @@ with pkgs;
+diff --git a/pkgs/development/misc/h3/default.nix b/pkgs/development/misc/h3/default.nix
+index b0b13cd03331..7348a25e069b 100644
+--- a/pkgs/development/misc/h3/default.nix
++++ b/pkgs/development/misc/h3/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , cmake
+ , fetchFromGitHub
+-, static ? stdenv.hostPlatform.isStatic
+ }:
  
-   ### DEVELOPMENT / MISC
+ let
+@@ -23,7 +22,7 @@ let
+       nativeBuildInputs = [ cmake ];
  
--  inherit (callPackage ../development/misc/h3 { }) h3_3 h3_4;
-+  inherit (callPackages ../development/misc/h3 { }) h3_3 h3_4;
- 
-   h3 = h3_3;
- 
+       cmakeFlags = [
+-        "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
++        "-DBUILD_SHARED_LIBS=ON"
+         "-DBUILD_BENCHMARKS=OFF"
+         "-DBUILD_FUZZERS=OFF"
+         "-DBUILD_GENERATORS=OFF"

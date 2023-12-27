@@ -1,15 +1,27 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lint-staged: 14.0.1 -> 15.2.0
-Date: Wed, 27 Dec 2023 17:10:00 +0000
-Message-ID: <276950.merged.1703697000@nixpkgs.nixlore.dev>
-In-Reply-To: <276950@nixpkgs.nixlore.dev>
-References: <276950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/languagetool: add jvm options
+Date: Wed, 27 Dec 2023 17:12:19 +0000
+Message-ID: <276692.rc1437161197@nixpkgs.nixlore.dev>
+In-Reply-To: <276692.patch.571ec7031a14@nixpkgs.nixlore.dev>
+References: <276692@nixpkgs.nixlore.dev> <276692.patch.571ec7031a14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276950
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276692#discussion_r1437161197
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0654bfb1e43c28fb23028cfdb0f7004ad4361f7b.
+> diff --git a/nixos/modules/services/misc/languagetool.nix b/nixos/modules/services/misc/languagetool.nix
+> @@ -42,18 +45,29 @@ in {
+> [...]
+>          for supported settings.
+>        '';
+>      };
+> +
+> +    jrePackage = mkPackageOption pkgs "jre" { };
+> +
+> +    jvmOptions = mkOption {
+> +      description = lib.mdDoc "Extra command line options for the JVM running languagetool.";
+
+`lib.` is redundant here

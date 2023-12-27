@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-23 -> 7.1.1-24
-Date: Wed, 27 Dec 2023 13:50:13 +0000
-Message-ID: <276909.merged.1703685013@nixpkgs.nixlore.dev>
-In-Reply-To: <276909@nixpkgs.nixlore.dev>
-References: <276909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abcmidi: 2023.11.17 -> 2023.12.23
+Date: Wed, 27 Dec 2023 13:51:40 +0000
+Message-ID: <276654.merged.1703685100@nixpkgs.nixlore.dev>
+In-Reply-To: <276654@nixpkgs.nixlore.dev>
+References: <276654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276654
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f5b62d4a65ae4c4e5e8dff5c122d58ebf1b43b8.
+Merged into master as 91b5072b8b672288b231ff1c9b7cbf8521ffcf26.

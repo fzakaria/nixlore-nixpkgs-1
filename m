@@ -1,19 +1,17 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: fix source download
-Date: Wed, 27 Dec 2023 13:40:29 +0000
-Message-ID: <277063.c1870316753@nixpkgs.nixlore.dev>
-In-Reply-To: <277063@nixpkgs.nixlore.dev>
-References: <277063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go2nix: remove
+Date: Wed, 27 Dec 2023 13:40:40 +0000
+Message-ID: <277100.r1797199085@nixpkgs.nixlore.dev>
+In-Reply-To: <277100@nixpkgs.nixlore.dev>
+References: <277100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277063#issuecomment-1870316753
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277100#pullrequestreview-1797199085
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the sources are mirrored on github as described by the author. https://invisible-island.net/personal/git-exports.html https://github.com/ThomasDickey/ncurses-snapshots
-> 
-> this is listed on the project homepage under `Other Resources` https://invisible-island.net/ncurses/ncurses.html
+Approved.
 
-Ok... Any GitHub tarball you would consider as equivalent to the currently used source code? https://github.com/ThomasDickey/ncurses-snapshots/archive/refs/tags/v6_3_20220507.tar.gz (which would come to mind according to the versioning scheme) seems to differ.
+Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>

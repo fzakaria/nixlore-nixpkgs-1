@@ -1,33 +1,35 @@
 From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] androidStudioPackages.canary: 2023.2.1.17 -> 2023.2.1.18
-Date: Wed, 27 Dec 2023 15:45:09 +0000
-Message-ID: <277132.patch.c7d4f4823039@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] androidStudioPackages: add msfjarvis as maintainer
+Date: Wed, 27 Dec 2023 15:45:10 +0000
+Message-ID: <277132.patch.64955da5ee37@nixpkgs.nixlore.dev>
 In-Reply-To: <277132@nixpkgs.nixlore.dev>
 References: <277132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277132/commits/c7d4f48230393a83019dc0c3a2b761ce2eed8afa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277132/commits/64955da5ee37efd59fd6d759a0994d20e90bb5a8
 X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/android-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/android-studio/common.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 2a337c0381f7..82519e494452 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -18,8 +18,8 @@ let
-     sha256Hash = "sha256-lfJBX7RLIziiuv805+gdt8xfJkFjy0bSh77/bjkNFH4=";
-   };
-   latestVersion = {
--    version = "2023.2.1.17"; # "Android Studio Iguana | 2023.2.1 Canary 17"
--    sha256Hash = "sha256-RG1N06psRaRrC/57Trb23K0Iezp2VBViBRqJRHLssMI=";
-+    version = "2023.2.1.18"; # "Android Studio Iguana | 2023.2.1 Canary 18"
-+    sha256Hash = "sha256-QvyA/1IvqIgGkBWryY0Q7LqGA6I1f9Xn8GA1g19jt+w=";
-   };
- in {
-   # Attributes are named by their corresponding release channels
+diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
+index 26dded34fefd..2cd1dff33c72 100644
+--- a/pkgs/applications/editors/android-studio/common.nix
++++ b/pkgs/applications/editors/android-studio/common.nix
+@@ -222,9 +222,9 @@ in runCommand
+       # source-code itself).
+       platforms = [ "x86_64-linux" ];
+       maintainers = with maintainers; rec {
+-        stable = [ alapshin ];
+-        beta = [ alapshin ];
+-        canary = [ alapshin ];
++        stable = [ alapshin msfjarvis ];
++        beta = [ alapshin msfjarvis ];
++        canary = [ alapshin msfjarvis ];
+         dev = canary;
+       }."${channel}";
+       mainProgram = pname;

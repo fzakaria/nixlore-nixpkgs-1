@@ -1,13 +1,13 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos: opengl -> impure-drivers.opengl
-Date: Wed, 27 Dec 2023 17:31:43 +0000
-Message-ID: <276558.rc1437170005@nixpkgs.nixlore.dev>
+Date: Wed, 27 Dec 2023 17:42:58 +0000
+Message-ID: <276558.rc1437175045@nixpkgs.nixlore.dev>
 In-Reply-To: <276558.rc1435917863@nixpkgs.nixlore.dev>
 References: <276558@nixpkgs.nixlore.dev> <276558.rc1435917863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276558#discussion_r1437170005
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276558#discussion_r1437175045
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # we need to translate it into `hardware.impure-drivers.enable` (defaults to `false`)
 > +    (mkRenamedOptionModule [ "hardware" "opengl" "enable" ] [ "hardware" "impure-drivers" "enable" ])
 
-Perhaps leave `hardware.opengl.enable` unchanged and make `hardware.impure-drivers.opengl.enable` depend on its value?
+H'm, how about I keep `hardware.opengl.enable`, drop `hardware.impure-drivers.opengl`, but add `hardware.impure-drivers.enable = true` to `hardware.opengl`'s `config`?

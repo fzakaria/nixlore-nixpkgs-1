@@ -1,48 +1,115 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.h3-pg: init at 4.1.3
-Date: Wed, 27 Dec 2023 12:55:57 +0000
-Message-ID: <277098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.h3-pg: init at 4.1.3
+Date: Wed, 27 Dec 2023 12:55:58 +0000
+Message-ID: <277098.patch.a5332c47f4ff@nixpkgs.nixlore.dev>
+In-Reply-To: <277098@nixpkgs.nixlore.dev>
+References: <277098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277098/commits/a5332c47f4ff2be8c6c839c1f595dfb289ff7fe7
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add https://github.com/zachasme/h3-pg
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/postgresql/ext/h3-pg.nix | 76 +++++++++++++++++++++++
+ pkgs/servers/sql/postgresql/packages.nix  |  2 +
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/h3-pg.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277098
-base-commit: 260a9311a61bfbb89b408559d9f4272aa9846dad
+diff --git a/pkgs/servers/sql/postgresql/ext/h3-pg.nix b/pkgs/servers/sql/postgresql/ext/h3-pg.nix
+new file mode 100644
+index 000000000000..91437de34585
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/h3-pg.nix
+@@ -0,0 +1,76 @@
++{ lib
++, stdenv
++, cmake
++, fetchFromGitHub
++, h3_4
++, postgresql
++, postgresqlTestHook
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "h3-pg";
++  version = "4.1.3";
++
++  src = fetchFromGitHub {
++    owner = "zachasme";
++    repo = "h3-pg";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-nkaDZ+JuMtsGUJVx70DD2coLrmc/T8/cNov7pfNF1Eg=";
++  };
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace "add_subdirectory(cmake/h3)" "include_directories(${lib.getDev h3_4}/include/h3)"
++  '' + lib.optionalString stdenv.isDarwin ''
++    substituteInPlace cmake/AddPostgreSQLExtension.cmake \
++      --replace "INTERPROCEDURAL_OPTIMIZATION TRUE" ""
++  '';
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    h3_4
++    postgresql
++  ];
++
++  installPhase = ''
++    install -D -t $out/lib h3/h3.so
++    install -D -t $out/share/postgresql/extension h3/h3-*.sql h3/h3.control
++    install -D -t $out/lib h3_postgis/h3_postgis.so
++    install -D -t $out/share/postgresql/extension h3_postgis/h3_postgis-*.sql h3_postgis/h3_postgis.control
++  '';
++
++  passthru.tests.extension = stdenv.mkDerivation {
++    name = "h3-pg-test";
++    dontUnpack = true;
++    doCheck = true;
++    buildInputs = [ postgresqlTestHook ];
++    nativeCheckInputs = [ (postgresql.withPackages (ps: [ ps.h3-pg ps.postgis ])) ];
++    postgresqlTestUserOptions = "LOGIN SUPERUSER";
++    passAsFile = [ "sql" ];
++    sql = ''
++      CREATE EXTENSION h3;
++      CREATE EXTENSION h3_postgis CASCADE;
++
++      SELECT h3_lat_lng_to_cell(POINT('37.3615593,-122.0553238'), 5);
++      SELECT ST_NPoints(h3_cell_to_boundary_geometry('8a63a9a99047fff'));
++    '';
++    failureHook = "postgresqlStop";
++    checkPhase = ''
++      runHook preCheck
++      psql -a -v ON_ERROR_STOP=1 -f $sqlPath
++      runHook postCheck
++    '';
++    installPhase = "touch $out";
++  };
++
++  meta = with lib; {
++    description = "PostgreSQL bindings for H3, a hierarchical hexagonal geospatial indexing system";
++    homepage = "https://github.com/zachasme/h3-pg";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ marsam ];
++    inherit (postgresql.meta) platforms;
++  };
++})
+diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
+index 6685602ec3a1..52e4fc700c94 100644
+--- a/pkgs/servers/sql/postgresql/packages.nix
++++ b/pkgs/servers/sql/postgresql/packages.nix
+@@ -4,6 +4,8 @@ self: super: {
+ 
+     apache_datasketches = super.callPackage ./ext/apache_datasketches.nix { };
+ 
++    h3-pg = super.callPackage ./ext/h3-pg.nix { };
++
+     hypopg = super.callPackage ./ext/hypopg.nix { };
+ 
+     jsonb_deep_sum = super.callPackage ./ext/jsonb_deep_sum.nix { };

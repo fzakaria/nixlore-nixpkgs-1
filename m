@@ -1,17 +1,17 @@
-From: "numkem" <numkem@users.noreply.github.com>
+From: "sayanarijit" <sayanarijit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] the-way: 0.19.2 -> 0.20.1
-Date: Wed, 27 Dec 2023 04:18:19 +0000
-Message-ID: <277021.r1796741913@nixpkgs.nixlore.dev>
-In-Reply-To: <277021@nixpkgs.nixlore.dev>
-References: <277021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xplr: fix desktop file location
+Date: Wed, 27 Dec 2023 04:19:55 +0000
+Message-ID: <276970.r1796742464@nixpkgs.nixlore.dev>
+In-Reply-To: <276970@nixpkgs.nixlore.dev>
+References: <276970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277021#pullrequestreview-1796741913
-X-GitHub-Login: numkem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276970#pullrequestreview-1796742464
+X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: numkem <numkem@users.noreply.github.com>
+Reviewed-by: sayanarijit <sayanarijit@users.noreply.github.com>

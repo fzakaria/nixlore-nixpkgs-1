@@ -1,19 +1,19 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rocmPackages: drop symlinks & split outputs
-Date: Wed, 27 Dec 2023 01:44:20 +0000
-Message-ID: <276846.c1869868139@nixpkgs.nixlore.dev>
-In-Reply-To: <276846@nixpkgs.nixlore.dev>
-References: <276846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jupyter-collaboration: 2.0.0 -> 2.0.1
+Date: Wed, 27 Dec 2023 01:44:44 +0000
+Message-ID: <276965.r1796685095@nixpkgs.nixlore.dev>
+In-Reply-To: <276965@nixpkgs.nixlore.dev>
+References: <276965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276846#issuecomment-1869868139
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276965#pullrequestreview-1796685095
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Hmm, we could do each separately behind an optionalString guard.
-> 
-> That doesn't really sound like much of a solution... but are these actually ever accessed at runtime?
+Approved.
 
-After thinking about it in the shower, it would still be problematic, since even if we got it to only do say, "gfx90", the user would still have to recompile rocblas itself (which shouldn't be too bad, since it's only using one gpu target!), or use a non-nixos cache.
+This change contains a single bugfix, looks fine to me.
+
+Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>

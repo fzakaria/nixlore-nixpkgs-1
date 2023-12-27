@@ -1,40 +1,70 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosTests.mate: Extend the test
-Date: Wed, 27 Dec 2023 15:07:33 +0000
-Message-ID: <277127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.mate: Extend the test
+Date: Wed, 27 Dec 2023 15:07:34 +0000
+Message-ID: <277127.patch.4a31c957c17e@nixpkgs.nixlore.dev>
+In-Reply-To: <277127@nixpkgs.nixlore.dev>
+References: <277127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277127/commits/4a31c957c17ec9fd4c04b24c071aa2f6c76ce613
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Previous PRs](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Abobby285271+base%3Amaster+label%3A%226.topic%3A+nixos%22+-label%3A%228.has%3A+module+%28update%29%22+-label%3A%228.has%3A+package+%28new%29%22+-label%3A%228.has%3A+documentation%22+-label%3A%221.severity%3A+channel+blocker%22)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It is always nice to have some OCR tests and a coredump check.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/277127
-base-commit: 52a9e17b781aeae9bde6e5936b1f126b646c5189
+ nixos/tests/mate.nix | 27 +++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/mate.nix b/nixos/tests/mate.nix
+index 78ba59c5fc20..48582e18d520 100644
+--- a/nixos/tests/mate.nix
++++ b/nixos/tests/mate.nix
+@@ -27,9 +27,12 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+     hardware.pulseaudio.enable = true;
+   };
+ 
++  enableOCR = true;
++
+   testScript = { nodes, ... }:
+     let
+       user = nodes.machine.users.users.alice;
++      env = "DISPLAY=:0.0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/${toString user.uid}/bus";
+     in
+     ''
+       with subtest("Wait for login"):
+@@ -48,11 +51,31 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+           machine.wait_for_window("Bottom Panel")
+           machine.wait_until_succeeds("pgrep caja")
+           machine.wait_for_window("Caja")
++          machine.wait_for_text('(Applications|Places|System)')
++          machine.wait_for_text('(Computer|Home|Trash)')
++
++      with subtest("Lock the screen"):
++          machine.wait_until_succeeds("su - ${user.name} -c '${env} mate-screensaver-command -q' | grep 'The screensaver is inactive'")
++          machine.succeed("su - ${user.name} -c '${env} mate-screensaver-command -l >&2 &'")
++          machine.wait_until_succeeds("su - ${user.name} -c '${env} mate-screensaver-command -q' | grep 'The screensaver is active'")
++          machine.sleep(2)
++          machine.send_chars("${user.password}", delay=0.2)
++          machine.wait_for_text("${user.description}")
++          machine.screenshot("screensaver")
++          machine.send_chars("\n")
++          machine.wait_until_succeeds("su - ${user.name} -c '${env} mate-screensaver-command -q' | grep 'The screensaver is inactive'")
++
++      with subtest("Open MATE control center"):
++          machine.succeed("su - ${user.name} -c '${env} mate-control-center >&2 &'")
++          machine.wait_for_window("Control Center")
++          machine.wait_for_text('(Groups|Administration|Hardware)')
+ 
+       with subtest("Open MATE terminal"):
+-          machine.succeed("su - ${user.name} -c 'DISPLAY=:0.0 mate-terminal >&2 &'")
++          machine.succeed("su - ${user.name} -c '${env} mate-terminal >&2 &'")
+           machine.wait_for_window("Terminal")
+-          machine.sleep(20)
++
++      with subtest("Check if MATE has ever coredumped"):
++          machine.fail("coredumpctl --json=short | grep -E 'mate|marco|caja'")
+           machine.screenshot("screen")
+     '';
+ })

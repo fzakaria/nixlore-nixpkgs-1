@@ -1,16 +1,29 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "abl" <abl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos: opengl -> impure-drivers.opengl
-Date: Wed, 27 Dec 2023 18:46:27 +0000
-Message-ID: <276558.c1870546280@nixpkgs.nixlore.dev>
-In-Reply-To: <276558@nixpkgs.nixlore.dev>
-References: <276558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jam: set std=c89
+Date: Wed, 27 Dec 2023 19:00:21 +0000
+Message-ID: <277024.c1870554700@nixpkgs.nixlore.dev>
+In-Reply-To: <277024@nixpkgs.nixlore.dev>
+References: <277024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276558#issuecomment-1870546280
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277024#issuecomment-1870554700
+X-GitHub-Login: abl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is another attempt at this, not sure about the status: https://github.com/NixOS/nixpkgs/pull/158079.
-I personally prefer hardware.drivers compared to hardware.impure-drivers.
+> I'm also not sure this code was written with any C standard in mind. ;)
+
+Fair!
+
+> Can you expand a little on what this change is doing?
+
+Without this change, on recent Clang, compilation (at least on `aarch64-darwin`) is blocked on two classes of error spread across three sites:
+
+```
+jam.c:169:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
+make1.c:392:8: error: call to undeclared function 'unlink'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+parse.c:102:20: error: call to undeclared function 'yylineno'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+```
+
+`-std=c89` can be substituted with `-Wimplicit-int -Wimplicit-function-declaration` but - based on my not at all scientific survey of similar-ish nixpkgs changes in the wake of the LLVM upgrade - it seems that this comes back to C99-as-default. My concern would be that the next LLVM upgrade might require adding more to `-Wimplicit-int -Wimplicit-function-declaration` whereas `-std=c89` is hopefully the last change needed here.

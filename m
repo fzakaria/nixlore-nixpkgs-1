@@ -1,15 +1,55 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] haskellPackages.gi-vte: fix by adding missing gi-cairo dep
-Date: Wed, 27 Dec 2023 03:09:45 +0000
-Message-ID: <277011.merged.1703646585@nixpkgs.nixlore.dev>
-In-Reply-To: <277011@nixpkgs.nixlore.dev>
-References: <277011@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_senpai_0.2.0_=E2=86=92_0.3.0?=
+Date: Wed, 27 Dec 2023 03:15:21 +0000
+Message-ID: <277026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277011
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277026
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 9fc0de7eff04a03c9c43f5ff55d97d0e4e8f3141.
+- Package name: senpai
+- Latest released version: 0.3.0
+
+- Current version on the unstable channel: 0.2.0
+- Current version on the stable/release channel: 0.2.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@malte-v
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+Has new maintainer
+```nix
+buildGoModule rec {
+  pname = "senpai";
+  version = "0.3.0";
+
+  src = fetchFromSourcehut {
+    owner = "~delthas";
+    repo = "senpai";
+    rev = "v${version}";
+    sha256 = "sha256-A5kBrJJi+RcSpB0bi2heKzNl5LjdeT9h2Pc9kKXDg1A=";
+  };
+
+  # …
+}
+```
+There are issues where the pulled dependencies don’t work with the 1.16 specified version. `senpai = callPackage ../applications/networking/irc/senpai { buildGoModule = buildGo120Module; };` + `substituteInPlace go.mod --replace 'go 1.16' 'go 1.20'` (as well as 19) created a new batch of errors I decided to give up on. I did ask about in on their SourceHut issue tracker: https://todo.sr.ht/~delthas/senpai/141
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/277026

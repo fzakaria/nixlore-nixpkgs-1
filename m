@@ -1,94 +1,49 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kanagawa-icon-theme: init at unstable-2023-07-03
-Date: Wed, 27 Dec 2023 10:13:23 +0000
-Message-ID: <277073.patch.e1cd8953ba16@nixpkgs.nixlore.dev>
-In-Reply-To: <277073@nixpkgs.nixlore.dev>
-References: <277073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: Remove adisbladis as maintainer from various packages
+Date: Wed, 27 Dec 2023 10:14:21 +0000
+Message-ID: <277074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277073/commits/e1cd8953ba16640c2934b3f08578b5614d65b084
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277074
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/ka/kanagawa-gtk-theme/package.nix |  4 +-
- .../ka/kanagawa-icon-theme/package.nix        | 47 +++++++++++++++++++
- 2 files changed, 49 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/ka/kanagawa-icon-theme/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ka/kanagawa-gtk-theme/package.nix b/pkgs/by-name/ka/kanagawa-gtk-theme/package.nix
-index 669762e85032..bf714e0f301f 100644
---- a/pkgs/by-name/ka/kanagawa-gtk-theme/package.nix
-+++ b/pkgs/by-name/ka/kanagawa-gtk-theme/package.nix
-@@ -6,7 +6,7 @@
- }:
- stdenvNoCC.mkDerivation {
-   pname = "kanagawa-gtk-theme";
--  version = "unstable-2023-07-03";
-+  version = "0-unstable-2023-07-03";
- 
-   src = fetchFromGitHub {
-     owner = "Fausto-Korpsvart";
-@@ -37,6 +37,6 @@ stdenvNoCC.mkDerivation {
-     homepage = "https://github.com/Fausto-Korpsvart/Kanagawa-GKT-Theme";
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ iynaix ];
--    platforms = platforms.all;
-+    platforms = gtk3.meta.platforms;
-   };
- }
-diff --git a/pkgs/by-name/ka/kanagawa-icon-theme/package.nix b/pkgs/by-name/ka/kanagawa-icon-theme/package.nix
-new file mode 100644
-index 000000000000..b2d2517ae630
---- /dev/null
-+++ b/pkgs/by-name/ka/kanagawa-icon-theme/package.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+, gtk3
-+, hicolor-icon-theme
-+}:
-+stdenvNoCC.mkDerivation {
-+  pname = "kanagawa-icon-theme";
-+  version = "0-unstable-2023-07-03";
-+
-+  src = fetchFromGitHub {
-+    owner = "Fausto-Korpsvart";
-+    repo = "Kanagawa-GKT-Theme";
-+    rev = "35936a1e3bbd329339991b29725fc1f67f192c1e";
-+    hash = "sha256-BZRmjVas8q6zsYbXFk4bCk5Ec/3liy9PQ8fqFGHAXe0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    gtk3
-+  ];
-+
-+  propagatedBuildInputs = [
-+    hicolor-icon-theme
-+  ];
-+
-+  dontDropIconThemeCache = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/icons
-+    cp -a icons/* $out/share/icons
-+    for theme in $out/share/icons/*; do
-+      gtk-update-icon-cache -f $theme
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "An icon theme for the Kanagawa colour palette";
-+    homepage = "https://github.com/Fausto-Korpsvart/Kanagawa-GKT-Theme";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ iynaix ];
-+    platforms = gtk3.meta.platforms;
-+  };
-+}
+These are a handful of packages I no longer use or/and have lost interest in.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277074
+base-commit: 1b9f6e68c2f3ae68c94e6003bbcddb495161564e

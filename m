@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocket-updater-utility: 2.38.1 -> 2.41.0
-Date: Wed, 27 Dec 2023 12:36:31 +0000
-Message-ID: <277094.patch.a2a8651aff40@nixpkgs.nixlore.dev>
-In-Reply-To: <277094@nixpkgs.nixlore.dev>
-References: <277094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensearch-cli: init at 1.2.0
+Date: Wed, 27 Dec 2023 12:42:04 +0000
+Message-ID: <277065.merged.1703680924@nixpkgs.nixlore.dev>
+In-Reply-To: <277065@nixpkgs.nixlore.dev>
+References: <277065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277094/commits/a2a8651aff40d9d480bb9133abadde1c62f4ce86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277065
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/games/pocket-updater-utility/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/games/pocket-updater-utility/default.nix b/pkgs/tools/games/pocket-updater-utility/default.nix
-index ded1180d472e..f477cee54494 100644
---- a/pkgs/tools/games/pocket-updater-utility/default.nix
-+++ b/pkgs/tools/games/pocket-updater-utility/default.nix
-@@ -12,13 +12,13 @@
- 
- buildDotnetModule rec {
-   pname = "pocket-updater-utility";
--  version = "2.38.1";
-+  version = "2.41.0";
- 
-   src = fetchFromGitHub {
-     owner = "mattpannella";
-     repo = "${pname}";
-     rev = "${version}";
--    hash = "sha256-Lk5YHouQSHSWWoqTiZPjaROGM0aV7FQUvnQV/NCWV/E=";
-+    hash = "sha256-rT4aK+nkqTONvo8HU60R35MWM8odZQUtEPEV/yUZb90=";
-   };
- 
-   buildInputs = [
+Merged into master as 58da85371b7345f1a2c4ab645715d2c2de6a4ec0.

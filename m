@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] goodvibes: add glib-networking for TLS support
-Date: Wed, 27 Dec 2023 11:26:00 +0000
-Message-ID: <277087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goodvibes: add glib-networking for TLS support
+Date: Wed, 27 Dec 2023 11:26:01 +0000
+Message-ID: <277087.patch.63ce8c65efff@nixpkgs.nixlore.dev>
+In-Reply-To: <277087@nixpkgs.nixlore.dev>
+References: <277087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277087/commits/63ce8c65efff6a29083138680525ab01d296c918
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #276960.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 0ef286aca523ea8847c38556c3c4255cb58d9c06)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/277087
-base-commit: 473ed42912f3bc2a84e175278461ad91f1fef8a8
+ pkgs/applications/audio/goodvibes/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/audio/goodvibes/default.nix b/pkgs/applications/audio/goodvibes/default.nix
+index b4800889de10..111cad65a013 100644
+--- a/pkgs/applications/audio/goodvibes/default.nix
++++ b/pkgs/applications/audio/goodvibes/default.nix
+@@ -5,6 +5,7 @@
+ , ninja
+ , pkg-config
+ , glib
++, glib-networking
+ , gtk3
+ , libsoup
+ , keybinder3
+@@ -36,6 +37,8 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     glib
++    # for libsoup TLS support
++    glib-networking
+     gtk3
+     libsoup
+     keybinder3

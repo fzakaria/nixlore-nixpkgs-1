@@ -1,15 +1,20 @@
-From: "devraza" <devraza@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: localsend
-Date: Wed, 27 Dec 2023 13:28:57 +0000
-Message-ID: <276774.c1870308201@nixpkgs.nixlore.dev>
-In-Reply-To: <276774@nixpkgs.nixlore.dev>
-References: <276774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rare: 1.10.7 -> 1.10.11
+Date: Wed, 27 Dec 2023 13:38:32 +0000
+Message-ID: <276953.c1870315393@nixpkgs.nixlore.dev>
+In-Reply-To: <276953@nixpkgs.nixlore.dev>
+References: <276953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276774#issuecomment-1870308201
-X-GitHub-Login: devraza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276953#issuecomment-1870315393
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't think you're doing anything wrong, I updated my flake with `nix flake update` today and rebuilt with `sudo nixos-rebuild switch --upgrade-all` (as usual) and I encountered the same `The Flutter SDK is not available` error with building `localsend`
+Result of `nixpkgs-review pr 276953` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- rare
+- rare.dist

@@ -1,15 +1,15 @@
-From: "someplaceguy" <someplaceguy@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] Backport shadow 4.14.1 -> 4.14.2 update
-Date: Wed, 27 Dec 2023 22:20:05 +0000
-Message-ID: <277184.closed.1703715605@nixpkgs.nixlore.dev>
-In-Reply-To: <277184@nixpkgs.nixlore.dev>
-References: <277184@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Mixed Mode Booting with systemd-boot
+Date: Wed, 27 Dec 2023 22:21:13 +0000
+Message-ID: <277181.c1870662945@nixpkgs.nixlore.dev>
+In-Reply-To: <277181@nixpkgs.nixlore.dev>
+References: <277181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277184
-X-GitHub-Login: someplaceguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277181#issuecomment-1870662945
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This usecase is not supported currently with `systemd-boot`. From my understanding, installing `systemd-boot` from a 32bit `bootctl` version would do what you want but getting there might requires ugly hacks.

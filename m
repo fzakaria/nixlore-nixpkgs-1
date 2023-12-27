@@ -1,17 +1,22 @@
-From: "impl" <impl@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jam: set std=c89
-Date: Wed, 27 Dec 2023 21:11:32 +0000
-Message-ID: <277024.r1797515702@nixpkgs.nixlore.dev>
-In-Reply-To: <277024@nixpkgs.nixlore.dev>
-References: <277024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maltego: init at 4.6.0
+Date: Wed, 27 Dec 2023 21:40:48 +0000
+Message-ID: <276997.c1870644117@nixpkgs.nixlore.dev>
+In-Reply-To: <276997@nixpkgs.nixlore.dev>
+References: <276997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277024#pullrequestreview-1797515702
-X-GitHub-Login: impl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276997#issuecomment-1870644117
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > > @D3vil0p3r, you can add yourself as a maintainer on a new commit for this PR, then `git rebase -i` to move it to before you add the package.
+> > 
+> > 
+> > Which git commands should I run to set myself as maintainer on a new commit for this PR?
+> 
+> You would make a new commit adding yourself as a maintainer, then `git rebase -i HEAD~5` and move the commit in which you add yourself as maintainer to the first line.
 
-Reviewed-by: impl <impl@users.noreply.github.com>
+I did. Can you check if the requested changes are right?

@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/ft2-clone: cleanup
-Date: Wed, 27 Dec 2023 12:15:33 +0000
-Message-ID: <272963.c1870253512@nixpkgs.nixlore.dev>
-In-Reply-To: <272963@nixpkgs.nixlore.dev>
-References: <272963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gamemode: 1.7 -> 1.8.1
+Date: Wed, 27 Dec 2023 13:28:38 +0000
+Message-ID: <272943.rc1437042848@nixpkgs.nixlore.dev>
+In-Reply-To: <272943.rc1436036841@nixpkgs.nixlore.dev>
+References: <272943@nixpkgs.nixlore.dev> <272943.rc1436036841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272963#issuecomment-1870253512
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272943#discussion_r1437042848
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/games/gamemode/default.nix b/pkgs/tools/games/gamemode/default.nix
+> @@ -100,11 +88,15 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  passthru.updateScript = nix-update-script { };
+> +
+>    meta = with lib; {
+>      description = "Optimise Linux system performance on demand";
+> -    homepage = "https://github.com/FeralInteractive/GameMode";
+> +    homepage = "https://github.com/FeralInteractive/gamemode";
+> +    changelog = "https://github.com/FeralInteractive/gamemode/blob/${version}/CHANGELOG.md";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3154
+Oops thanks!!

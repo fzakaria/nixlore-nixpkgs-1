@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aioairq: 0.3.1 -> 0.3.2
-Date: Wed, 27 Dec 2023 13:58:20 +0000
-Message-ID: <277115.patch.f472ab8a5698@nixpkgs.nixlore.dev>
-In-Reply-To: <277115@nixpkgs.nixlore.dev>
-References: <277115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: fix source download
+Date: Wed, 27 Dec 2023 14:02:16 +0000
+Message-ID: <277063.c1870334203@nixpkgs.nixlore.dev>
+In-Reply-To: <277063@nixpkgs.nixlore.dev>
+References: <277063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277115/commits/f472ab8a56986c382137736cd078adf6e2e18801
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277063#issuecomment-1870334203
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioairq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > > the sources are mirrored on github as described by the author. https://invisible-island.net/personal/git-exports.html https://github.com/ThomasDickey/ncurses-snapshots
+> > > this is listed on the project homepage under `Other Resources` https://invisible-island.net/ncurses/ncurses.html
+> >
+> >
+> > Ok... Any GitHub tarball you would consider as equivalent to the currently used source code? https://github.com/ThomasDickey/ncurses-snapshots/archive/refs/tags/v6_3_20220507.tar.gz (which would come to mind according to the versioning scheme) seems to differ.
+>
+> they look identical to me:
+>
+> ```
+> curl -O https://web.archive.org/web/20230313165752/https://invisible-island.net/archives/ncurses/current/ncurses-6.3-20220507.tgz
+> curl -OL https://github.com/ThomasDickey/ncurses-snapshots/archive/refs/tags/v6_3_20220507.tar.gz
+> tar xf ncurses-6.3-20220507.tgz
+> tar xf v6_3_20220507.tar.gz
+> diff <(cd ncurses-6.3-20220507 && find . -type f -print0 |xargs -0 -n1 sha256sum|sort) <(cd ncurses-snapshots-6_3_20220507/ && find . -type f -print0 |xargs -0 -n1 sha256sum|sort)
+> ```
+Ok, then they're probably just compressed differently.
 
-diff --git a/pkgs/development/python-modules/aioairq/default.nix b/pkgs/development/python-modules/aioairq/default.nix
-index 13eff2506598..5be97a3d9c9d 100644
---- a/pkgs/development/python-modules/aioairq/default.nix
-+++ b/pkgs/development/python-modules/aioairq/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioairq";
--  version = "0.3.1";
-+  version = "0.3.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "CorantGmbH";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-SRsDSHTZkkygaQZjHENKNLx3ZWMi/PubS1m/MonEKNk=";
-+    hash = "sha256-Sau0Ih+9WRChbztl8yjXVWy4/QxyllQKOPslbZroBeQ=";
-   };
- 
-   propagatedBuildInputs = [
+Still, this would change the output hash:
+```
+$ nix-prefetch-url https://web.archive.org/web/20230313165752/https://invisible-island.net/archives/ncurses/current/ncurses-6.3-20220507.tgz
+02y4n4my5qqhw3fdhdjv1zc9xpyglzlzmzjwq2zcwbwv738255ja
+path is '/nix/store/0xiwj5b1vsxpzvqw2y16x86ya4k2f36p-ncurses-6.3-20220507.tgz'
+$ nix-prefetch-url https://github.com/ThomasDickey/ncurses-snapshots/archive/refs/tags/v6_3_20220507.tar.gz --name ncurses-6.3-20220507.tgz
+05wdvik4yrib90w05yp2zsaqmrcbyhb4i493ia6jfyqjgw3q66nn
+path is '/nix/store/r2863gdcyki3ibgvxcp2rjm3mrv6lg95-ncurses-6.3-20220507.tgz'
+```
+Wouldn't this imply larger rebuilds?

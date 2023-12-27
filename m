@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goeland: 0.17.0 -> 0.18.1
-Date: Wed, 27 Dec 2023 13:39:28 +0000
-Message-ID: <277113.patch.3c6bc5be06f1@nixpkgs.nixlore.dev>
-In-Reply-To: <277113@nixpkgs.nixlore.dev>
-References: <277113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: fix source download
+Date: Wed, 27 Dec 2023 13:40:29 +0000
+Message-ID: <277063.c1870316753@nixpkgs.nixlore.dev>
+In-Reply-To: <277063@nixpkgs.nixlore.dev>
+References: <277063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277113/commits/3c6bc5be06f1acaeb4a20aa75ebb69df0dba4f68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277063#issuecomment-1870316753
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/feedreaders/goeland/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> the sources are mirrored on github as described by the author. https://invisible-island.net/personal/git-exports.html https://github.com/ThomasDickey/ncurses-snapshots
+> 
+> this is listed on the project homepage under `Other Resources` https://invisible-island.net/ncurses/ncurses.html
 
-diff --git a/pkgs/applications/networking/feedreaders/goeland/default.nix b/pkgs/applications/networking/feedreaders/goeland/default.nix
-index 82f16223a1a3..652768eab991 100644
---- a/pkgs/applications/networking/feedreaders/goeland/default.nix
-+++ b/pkgs/applications/networking/feedreaders/goeland/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "goeland";
--  version = "0.17.0";
-+  version = "0.18.1";
- 
-   src = fetchFromGitHub {
-     owner = "slurdge";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ISAaV1MgqnzO2fMgoZZKT8FSDq6XIRvjWG72dALY+rU=";
-+    sha256 = "sha256-3LO0p3klnwamhTuOw5S0dN5qsI8u1l5UWN5FkGnY5Lo=";
-   };
- 
--  vendorHash = "sha256-uk1Ew77XaS/k7QXqNa70Nyynb+6pzs7B5jhusz3ffZY=";
-+  vendorHash = "sha256-zwUX6EBz34lg7vg7R52xcslrhyRTiueP3RNLRxsupn4=";
- 
-   ldflags = [
-     "-s"
+Ok... Any GitHub tarball you would consider as equivalent to the currently used source code? https://github.com/ThomasDickey/ncurses-snapshots/archive/refs/tags/v6_3_20220507.tar.gz (which would come to mind according to the versioning scheme) seems to differ.

@@ -1,50 +1,78 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <bas@dfinity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] create-nixos-amis: packages nixos/maintainers/scripts/ec2/create-amis.sh
-Date: Wed, 27 Dec 2023 10:51:30 +0000
-Message-ID: <277079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Package nixos/maintainers/scripts/ec2/create-amis.sh
+Date: Wed, 27 Dec 2023 10:51:31 +0000
+Message-ID: <277079.patch.4118750533d8@nixpkgs.nixlore.dev>
+In-Reply-To: <277079@nixpkgs.nixlore.dev>
+References: <277079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277079/commits/4118750533d8a92c6a21c37800debc1bdf9a3ce3
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-This adds the `create-nixos-amis` derivation for the `nixos/maintainers/scripts/ec2/create-amis.sh` script such that `nixpkgs` users can easily call this script as well to create their own custom NixOS AMIs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This adds the `create-nixos-amis` derivation for the
+`nixos/maintainers/scripts/ec2/create-amis.sh` script such that
+`nixpkgs` users can easily call this script as well to create their
+own custom NixOS AMIs.
 ---
+ nixos/maintainers/scripts/ec2/create-amis.nix | 23 +++++++++++++++++++
+ nixos/maintainers/scripts/ec2/create-amis.sh  |  2 +-
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 26 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/maintainers/scripts/ec2/create-amis.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277079
-base-commit: 1b9f6e68c2f3ae68c94e6003bbcddb495161564e
+diff --git a/nixos/maintainers/scripts/ec2/create-amis.nix b/nixos/maintainers/scripts/ec2/create-amis.nix
+new file mode 100644
+index 000000000000..4173dba7c373
+--- /dev/null
++++ b/nixos/maintainers/scripts/ec2/create-amis.nix
+@@ -0,0 +1,23 @@
++{ stdenv, lib, runtimeShell, coreutils, awscli, jq }:
++stdenv.mkDerivation {
++  name = "create-nixos-amis";
++
++  dontUnpack = true;
++
++  installPhase =
++    ''
++      mkdir -p $out/bin
++      # Replace the nix-shell shebang with bash:
++      cat << EOF > $out/bin/create-nixos-amis
++      #!${runtimeShell}
++      export PATH="${lib.makeBinPath [coreutils awscli jq]}"
++      EOF
++      tail -n +3 ${./create-amis.sh} >> $out/bin/create-nixos-amis
++      chmod 555 $out/bin/create-nixos-amis
++    '';
++
++  meta = with lib; {
++    description = "A script to create Amazon Machine Images from NixOS systems";
++    platforms = platforms.unix;
++  };
++}
+diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
+index d182c5c2a479..03b48f9eef6e 100755
+--- a/nixos/maintainers/scripts/ec2/create-amis.sh
++++ b/nixos/maintainers/scripts/ec2/create-amis.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -p awscli -p jq -p qemu -i bash
++#!nix-shell -p awscli -p jq -i bash
+ # shellcheck shell=bash
+ #
+ # Future Deprecation?
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5ba31c6d6db2..99a0f09a61f8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -124,6 +124,8 @@ with pkgs;
+ 
+   nixpkgs-lint = callPackage ../../maintainers/scripts/nixpkgs-lint.nix { };
+ 
++  create-nixos-amis = callPackage ../../nixos/maintainers/scripts/ec2/create-amis.nix { };
++
+   common-updater-scripts = callPackage ../common-updater/scripts.nix { };
+ 
+   vimPluginsUpdater = callPackage ../applications/editors/vim/plugins/updater.nix {

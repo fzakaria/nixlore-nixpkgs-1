@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tylervick" <tylervick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] nixos/kea: return to merged runtime directory; preserve runtime directories
-Date: Wed, 27 Dec 2023 01:17:05 +0000
-Message-ID: <277012.merged.1703639825@nixpkgs.nixlore.dev>
-In-Reply-To: <277012@nixpkgs.nixlore.dev>
-References: <277012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add tylervick
+Date: Wed, 27 Dec 2023 01:17:11 +0000
+Message-ID: <277014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277012
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277014
+X-GitHub-Login: tylervick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 6b1f0b19f7c991c33606456f867e1b66264f2132.
+## Description of changes
+
+Added tylervick to the maintainer-list file.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277014
+base-commit: 1785cf64f3bd3785278c2f64b4f25cbc6e6639c8

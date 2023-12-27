@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igir: 2.0.6 -> 2.2.0
-Date: Wed, 27 Dec 2023 15:47:33 +0000
-Message-ID: <276905.merged.1703692053@nixpkgs.nixlore.dev>
-In-Reply-To: <276905@nixpkgs.nixlore.dev>
-References: <276905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] thunderbird*: 115.* -> 115.6.0
+Date: Wed, 27 Dec 2023 15:48:06 +0000
+Message-ID: <277048.c1870423660@nixpkgs.nixlore.dev>
+In-Reply-To: <277048@nixpkgs.nixlore.dev>
+References: <277048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276905
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277048#issuecomment-1870423660
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7309bb6c41cb9d1ab4377f908fd9b208d04e45bc.
+@ofborg build thunderbird-bin thunderbird

@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] organicmaps: 2023.11.17-17 -> 2023.12.20-4
-Date: Wed, 27 Dec 2023 10:22:05 +0000
-Message-ID: <277077.patch.34a751ad7a8d@nixpkgs.nixlore.dev>
-In-Reply-To: <277077@nixpkgs.nixlore.dev>
-References: <277077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: Remove adisbladis as maintainer from various packages
+Date: Wed, 27 Dec 2023 10:26:24 +0000
+Message-ID: <277074.r1797016873@nixpkgs.nixlore.dev>
+In-Reply-To: <277074@nixpkgs.nixlore.dev>
+References: <277074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277077/commits/34a751ad7a8d98df8b512be774d551905d10c836
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277074#pullrequestreview-1797016873
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/organicmaps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
-index b70e34e73d3b..3d18c951c671 100644
---- a/pkgs/applications/misc/organicmaps/default.nix
-+++ b/pkgs/applications/misc/organicmaps/default.nix
-@@ -29,13 +29,13 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "organicmaps";
--  version = "2023.11.17-17";
-+  version = "2023.12.20-4";
- 
-   src = fetchFromGitHub {
-     owner = "organicmaps";
-     repo = "organicmaps";
-     rev = "${version}-android";
--    hash = "sha256-3oGcupO49+ZXyW+ii4T+wov4qweDnLO+VkXSAIh7qJ4=";
-+    hash = "sha256-9yQMBP5Jta6P/FmYL6Ek3MzU1DKtVEwlwYAkNxC5pn4=";
-     fetchSubmodules = true;
-   };
- 
+lgtm. Could you open an issue for the now unmaintained packages after merge so we can find new maintainers?
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

@@ -1,49 +1,66 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iceportal-rich-presence: init at 1.0.8
-Date: Wed, 27 Dec 2023 22:40:13 +0000
-Message-ID: <277194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iceportal-rich-presence: init at 1.0.8
+Date: Wed, 27 Dec 2023 22:40:14 +0000
+Message-ID: <277194.patch.50697610739d@nixpkgs.nixlore.dev>
+In-Reply-To: <277194@nixpkgs.nixlore.dev>
+References: <277194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277194/commits/50697610739dc51f6d4a606ee7da928723f19f81
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/AdriDevelopsThings/iceportal-rich-presence
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ic/iceportal-rich-presence/package.nix    | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/ic/iceportal-rich-presence/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277194
-base-commit: 022cbac13d34b6f839b2e2c30837923d8cdab336
+diff --git a/pkgs/by-name/ic/iceportal-rich-presence/package.nix b/pkgs/by-name/ic/iceportal-rich-presence/package.nix
+new file mode 100644
+index 000000000000..4c03f699e2ac
+--- /dev/null
++++ b/pkgs/by-name/ic/iceportal-rich-presence/package.nix
+@@ -0,0 +1,41 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, openssl
++, stdenv
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "iceportal-rich-presence";
++  version = "1.0.8";
++
++  src = fetchFromGitHub {
++    owner = "AdriDevelopsThings";
++    repo = "iceportal-rich-presence";
++    rev = version;
++    hash = "sha256-RiSCYiG97RTUq1niA3ouF0GQz5ai3NlW6ZUEHGsHX0w=";
++  };
++
++  cargoHash = "sha256-+AIQrGcTR1a1bjgYgyczy54IxeuFLdEKwqyTZmidz1g=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++    darwin.apple_sdk.frameworks.SystemConfiguration
++  ];
++
++  meta = with lib; {
++    description = "Show your current train ride in discord via the ICE portal api";
++    homepage = "https://github.com/AdriDevelopsThings/iceportal-rich-presence";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ marie ];
++    mainProgram = "iceportal_rich_presence";
++  };
++}

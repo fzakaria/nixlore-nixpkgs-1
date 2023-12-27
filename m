@@ -1,41 +1,52 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "wykurz" <wykurz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: fix source download
-Date: Wed, 27 Dec 2023 14:02:16 +0000
-Message-ID: <277063.c1870334203@nixpkgs.nixlore.dev>
-In-Reply-To: <277063@nixpkgs.nixlore.dev>
-References: <277063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rcp: init at 0.5.0
+Date: Wed, 27 Dec 2023 14:10:58 +0000
+Message-ID: <277116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277063#issuecomment-1870334203
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277116
+X-GitHub-Login: wykurz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > the sources are mirrored on github as described by the author. https://invisible-island.net/personal/git-exports.html https://github.com/ThomasDickey/ncurses-snapshots
-> > > this is listed on the project homepage under `Other Resources` https://invisible-island.net/ncurses/ncurses.html
-> >
-> >
-> > Ok... Any GitHub tarball you would consider as equivalent to the currently used source code? https://github.com/ThomasDickey/ncurses-snapshots/archive/refs/tags/v6_3_20220507.tar.gz (which would come to mind according to the versioning scheme) seems to differ.
->
-> they look identical to me:
->
-> ```
-> curl -O https://web.archive.org/web/20230313165752/https://invisible-island.net/archives/ncurses/current/ncurses-6.3-20220507.tgz
-> curl -OL https://github.com/ThomasDickey/ncurses-snapshots/archive/refs/tags/v6_3_20220507.tar.gz
-> tar xf ncurses-6.3-20220507.tgz
-> tar xf v6_3_20220507.tar.gz
-> diff <(cd ncurses-6.3-20220507 && find . -type f -print0 |xargs -0 -n1 sha256sum|sort) <(cd ncurses-snapshots-6_3_20220507/ && find . -type f -print0 |xargs -0 -n1 sha256sum|sort)
-> ```
-Ok, then they're probably just compressed differently.
+## Description of changes
 
-Still, this would change the output hash:
-```
-$ nix-prefetch-url https://web.archive.org/web/20230313165752/https://invisible-island.net/archives/ncurses/current/ncurses-6.3-20220507.tgz
-02y4n4my5qqhw3fdhdjv1zc9xpyglzlzmzjwq2zcwbwv738255ja
-path is '/nix/store/0xiwj5b1vsxpzvqw2y16x86ya4k2f36p-ncurses-6.3-20220507.tgz'
-$ nix-prefetch-url https://github.com/ThomasDickey/ncurses-snapshots/archive/refs/tags/v6_3_20220507.tar.gz --name ncurses-6.3-20220507.tgz
-05wdvik4yrib90w05yp2zsaqmrcbyhb4i493ia6jfyqjgw3q66nn
-path is '/nix/store/r2863gdcyki3ibgvxcp2rjm3mrv6lg95-ncurses-6.3-20220507.tgz'
-```
-Wouldn't this imply larger rebuilds?
+Add rcp package. From the git project description:
+"This repo contains tools to efficiently copy, remove and link large filesets."
+
+Project website: https://github.com/wykurz/rcp/
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277116
+base-commit: 0e148322b344eab7c8d52f6e59b0d95ba73fb62e

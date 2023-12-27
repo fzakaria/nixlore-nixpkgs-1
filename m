@@ -1,59 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.aiohttp-zlib-ng: 0.1.2 -> 0.1.3
-Date: Wed, 27 Dec 2023 23:20:48 +0000
-Message-ID: <277197.patch.28adb244c41f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.zlib-ng: 0.2.0 -> 0.4.0
+Date: Wed, 27 Dec 2023 23:20:49 +0000
+Message-ID: <277197.patch.6eb2e91a1925@nixpkgs.nixlore.dev>
 In-Reply-To: <277197@nixpkgs.nixlore.dev>
 References: <277197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277197/commits/28adb244c41f9a7f4bead86a8092d144b35744d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277197/commits/6eb2e91a1925886579021473b1f34cb9ff5d7d5e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/bdraco/aiohttp-zlib-ng/releases/tag/v0.1.3
+Changelog: https://github.com/pycompression/python-zlib-ng/releases/tag/v0.4.0
+Changelog: https://github.com/pycompression/python-zlib-ng/releases/tag/v0.3.0
 ---
- .../python-modules/aiohttp-zlib-ng/default.nix            | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/zlib-ng/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohttp-zlib-ng/default.nix b/pkgs/development/python-modules/aiohttp-zlib-ng/default.nix
-index b912224b0037..d97a21bf6589 100644
---- a/pkgs/development/python-modules/aiohttp-zlib-ng/default.nix
-+++ b/pkgs/development/python-modules/aiohttp-zlib-ng/default.nix
-@@ -1,8 +1,6 @@
- { lib
--, stdenv
- , aiohttp
- , buildPythonPackage
--, cpufeature
- , fetchFromGitHub
- , poetry-core
- , pytestCheckHook
-@@ -12,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/zlib-ng/default.nix b/pkgs/development/python-modules/zlib-ng/default.nix
+index 397309d086ae..4f93df3c692b 100644
+--- a/pkgs/development/python-modules/zlib-ng/default.nix
++++ b/pkgs/development/python-modules/zlib-ng/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "aiohttp-zlib-ng";
--  version = "0.1.2";
-+  version = "0.1.3";
+   pname = "zlib-ng";
+-  version = "0.2.0";
++  version = "0.4.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -21,7 +19,7 @@ buildPythonPackage rec {
-     owner = "bdraco";
-     repo = "aiohttp-zlib-ng";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-lSzBmEgYrWKthpgceFn9LjsNw/ByPOrdPwVI8WU0Cvo=";
-+    hash = "sha256-t7T3KIGId5CoBciSkwu/sejW45i2EYtq1fHvNKNXlhA=";
+   src = fetchFromGitHub {
+     owner = "pycompression";
+     repo = "python-zlib-ng";
+     rev = "v${version}";
+-    hash = "sha256-dZnX94SOuV1/zTYUecnRe6DDKf5nAvydHn7gESVQ6hs=";
++    hash = "sha256-bVdt4GYdbzhoT6et+LOycg0Bt6dX9DtusNr8HPpgIFI=";
    };
  
-   postPatch = ''
-@@ -36,7 +34,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     aiohttp
-     zlib-ng
--  ] ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform cpufeature) cpufeature;
-+  ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
+   nativeBuildInputs = [

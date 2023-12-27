@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-spotify: unstable-2023-11-01 -> unstable-2023-12-20
-Date: Wed, 27 Dec 2023 15:49:29 +0000
-Message-ID: <277038.merged.1703692169@nixpkgs.nixlore.dev>
-In-Reply-To: <277038@nixpkgs.nixlore.dev>
-References: <277038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minesweep-rs: 6.0.41 -> 6.0.45
+Date: Wed, 27 Dec 2023 15:49:51 +0000
+Message-ID: <277034.r1797309267@nixpkgs.nixlore.dev>
+In-Reply-To: <277034@nixpkgs.nixlore.dev>
+References: <277034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277034#pullrequestreview-1797309267
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c383396727cd4151631cb7b8719fa997c035399.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

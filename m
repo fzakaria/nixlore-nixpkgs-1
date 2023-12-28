@@ -1,21 +1,29 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/switch-to-configuration: add sysinit-reactivation.target
-Date: Wed, 27 Dec 2023 23:59:26 +0000
-Message-ID: <271067.c1870700552@nixpkgs.nixlore.dev>
-In-Reply-To: <271067@nixpkgs.nixlore.dev>
-References: <271067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ryzen_smu: init at 0.1.5, ryzen_monitor_ng: init at 2.0.5
+Date: Thu, 28 Dec 2023 00:26:12 +0000
+Message-ID: <271342.rc1437304059@nixpkgs.nixlore.dev>
+In-Reply-To: <271342.rc1430858541@nixpkgs.nixlore.dev>
+References: <271342@nixpkgs.nixlore.dev> <271342.rc1430858541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271067#issuecomment-1870700552
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#discussion_r1437304059
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I now added a separate service `systemd-tmpfiles-resetup.service` to encode restarting tmpfiles without `--boot`. Hope this fixes it. 
-> 
-> >  dbus-broker fails is there a test you can point me to? I can't think of another way of verifying this.
+> diff --git a/nixos/modules/hardware/ryzen-smu.nix b/nixos/modules/hardware/ryzen-smu.nix
+> @@ -0,0 +1,26 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +with lib;
+> +
+> +let
+> +  cfg = config.hardware.ryzen_smu;
+> +  ryzen_smu = config.boot.kernelPackages.ryzen_smu;
 
-I am running with the updated patch now on my system to test.
+I know RyzenAdj only supports laptop CPUs (with a "U"?), so desktop CPU users can't use it. For example, my 5900x is not supported by RyzenAdj, as it is a desktop chip.
 
-I can try to reproduce this in a VM test, I think it should be sufficient to restart the tmpfiles service (the one with `--boot`) and then to reload dbus-broker.
+I am fairly sure RyzenAdj does not use `ryzen_smu` at all, [there is no reference to libsmu in the repo](https://github.com/search?q=repo%3AFlyGoat%2FRyzenAdj%20libsmu&type=code). RyzenAdj has it's own smu library: `ryzen_nb_smu`.
+
+Rather than warning users when they happen to have one package installed, we probably need a wiki to recommend packages users can try. [The arch wiki is actually pretty good](https://wiki.archlinux.org/title/Ryzen), it mentions both RyzenAdj and ryzen_smu, and led me to a number of other ryzen utilities.

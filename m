@@ -1,49 +1,42 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {,vgmplay-}libvgm: Bump to unstable-2023-12-31
-Date: Thu, 28 Dec 2023 15:51:10 +0000
-Message-ID: <277358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libvgm: unstable-2023-08-14 -> unstable-2024-01-03
+Date: Thu, 28 Dec 2023 15:51:11 +0000
+Message-ID: <277358.patch.dd0ae16be1c9@nixpkgs.nixlore.dev>
+In-Reply-To: <277358@nixpkgs.nixlore.dev>
+References: <277358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277358/commits/dd0ae16be1c94f442507af0f1de699c100a15b5b
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump `libvgm` & `vgmplay-libvgm`. They don't *need* to be bumped together like this, but the update scripts found new commits for both and rebuild amounts are low.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libvgm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277358
-base-commit: 6bd1f8c6ffbb93c3e74ebcf2e80da070d9c1545f
+diff --git a/pkgs/development/libraries/libvgm/default.nix b/pkgs/development/libraries/libvgm/default.nix
+index 31508b01fbd0..0d7c098255f2 100644
+--- a/pkgs/development/libraries/libvgm/default.nix
++++ b/pkgs/development/libraries/libvgm/default.nix
+@@ -40,15 +40,15 @@ let
+   inherit (lib) optional optionals;
+   onOff = val: if val then "ON" else "OFF";
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "libvgm";
+-  version = "unstable-2023-08-14";
++  version = "unstable-2024-01-03";
+ 
+   src = fetchFromGitHub {
+     owner = "ValleyBell";
+     repo = "libvgm";
+-    rev = "079c4e737e6a73b38ae20125521d7d9eafda28e9";
+-    sha256 = "hmaGIf9AQOYqrpnmKAB9I2vO+EXrzvoRaQ6Epdygy4o=";
++    rev = "223b6f9d629feda1982dc4bbeebd19fa63b987fb";
++    hash = "sha256-CrqgDuOsY+Hpp41De6oWJduj8d8ftMUanMEWJKh79rw=";
+   };
+ 
+   outputs = [

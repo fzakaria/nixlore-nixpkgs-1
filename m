@@ -1,17 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newman: 5.3.2 -> 6.1.0
-Date: Thu, 28 Dec 2023 22:00:31 +0000
-Message-ID: <277308.r1798436851@nixpkgs.nixlore.dev>
-In-Reply-To: <277308@nixpkgs.nixlore.dev>
-References: <277308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/lxd-agent: add system path for exec
+Date: Thu, 28 Dec 2023 22:00:40 +0000
+Message-ID: <277413.merged.1703800840@nixpkgs.nixlore.dev>
+In-Reply-To: <277413@nixpkgs.nixlore.dev>
+References: <277413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277308#pullrequestreview-1798436851
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277413
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+Merged into release-23.11 as 00278fb7efa9d8b3457638d7577e96b7a549d59c.

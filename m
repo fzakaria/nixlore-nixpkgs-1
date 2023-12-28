@@ -1,21 +1,27 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos: opengl -> impure-drivers.opengl
-Date: Thu, 28 Dec 2023 16:54:33 +0000
-Message-ID: <276558.c1871341486@nixpkgs.nixlore.dev>
-In-Reply-To: <276558@nixpkgs.nixlore.dev>
-References: <276558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: convert extraConfig to freeform type
+Date: Thu, 28 Dec 2023 16:55:51 +0000
+Message-ID: <277019.rc1437782714@nixpkgs.nixlore.dev>
+In-Reply-To: <277019.patch.7c1b4b22f98e@nixpkgs.nixlore.dev>
+References: <277019@nixpkgs.nixlore.dev> <277019.patch.7c1b4b22f98e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276558#issuecomment-1871341486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277019#discussion_r1437782714
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't had much time to work on it and that likely won't change until April.
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -24,9 +24,11 @@ let
+> [...]
+> -  } // (
+> -    lib.mapAttrs (_: toString) cfg.extraConfig
+> -  );
+> +  } // (lib.mapAttrs (_: s:
+> +    if (lib.isAttrs s || lib.isList s) then builtins.toJSON s
+> +    else if lib.isBool s then lib.boolToString s
+> +    else toString s
+> +  ) cfg.settings);
 
-The main point I've been stuck on is that I wanted to build a better pattern to select packages that require multiple bitnesses. For example, right now we have this ugly `package` `package32` pattern where you must set two options to change anything and it's possible to set those to different things (other than bitness) or forget to set one.
-
-I've tried a few different things and for now the best I've come up with is building a "package selector" type which is a function from `attrset -> drv` that takes `pkgs` as an argument and returns a single package. In the implementation, you'd simply call it with the relevant package set.
-
-Again, I haven't spent as much time on this as I had hoped.
+Oooh neat! I like.

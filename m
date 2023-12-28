@@ -1,42 +1,27 @@
-From: "Bruno Claudino" <bruarrais@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aichat: 0.9.0 -> 0.12.0
-Date: Thu, 28 Dec 2023 20:38:12 +0000
-Message-ID: <277405.patch.69fbe0d26883@nixpkgs.nixlore.dev>
-In-Reply-To: <277405@nixpkgs.nixlore.dev>
-References: <277405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lxd-agent: add system path for exec
+Date: Thu, 28 Dec 2023 20:39:07 +0000
+Message-ID: <277235.rc1437872539@nixpkgs.nixlore.dev>
+In-Reply-To: <277235.rc1437824688@nixpkgs.nixlore.dev>
+References: <277235@nixpkgs.nixlore.dev> <277235.rc1437824688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277405/commits/69fbe0d26883ec93f59a6acab04ee743fe0f2a9b
-X-GitHub-Login: bclaud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277235#discussion_r1437872539
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/aichat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/virtualisation/lxd-agent.nix b/nixos/modules/virtualisation/lxd-agent.nix
+> @@ -60,7 +60,13 @@ in {
+> [...]
+>        conflicts = [ "shutdown.target" ];
+> -      path = [ pkgs.kmod pkgs.util-linux ];
+> +      path = [
+> +        pkgs.kmod
+> +        pkgs.util-linux
+> +
+> +        # allow exec to find system binaries
+> +        "/run/current-system/sw"
 
-diff --git a/pkgs/tools/misc/aichat/default.nix b/pkgs/tools/misc/aichat/default.nix
-index 2fd1f885bfb3..49296391001a 100644
---- a/pkgs/tools/misc/aichat/default.nix
-+++ b/pkgs/tools/misc/aichat/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "aichat";
--  version = "0.9.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "sigoden";
-     repo = "aichat";
-     rev = "v${version}";
--    hash = "sha256-KY8GUUPZyb89b9mGd+EuYP8M7bKxt7oKQfaaX1R4BTE=";
-+    hash = "sha256-GWT3NYoEQ6fNLeTdBybJyQ0aqYbtaRzK1A3grUL+4jM=";
-   };
- 
--  cargoHash = "sha256-YTLiJ8/aTN3d2xkEqtiyP47KeDK88I2Raix8kmddDNE=";
-+  cargoHash = "sha256-Aah6OcQW2AW+70azLEyS4xnB3AFedvA5MZP+u8RrB9s=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Also, the test I added would catch at least the `bin` dir missing.

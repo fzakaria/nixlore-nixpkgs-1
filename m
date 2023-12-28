@@ -1,36 +1,32 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_repgrep_0.14.3_=E2=86=92_0.15.0?=
-Date: Thu, 28 Dec 2023 15:16:06 +0000
-Message-ID: <277353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.zha-quirks: 0.0.108 -> 0.0.109
+Date: Thu, 28 Dec 2023 15:16:36 +0000
+Message-ID: <277290.c1871265387@nixpkgs.nixlore.dev>
+In-Reply-To: <277290@nixpkgs.nixlore.dev>
+References: <277290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277353
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277290#issuecomment-1871265387
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: repgrep
-- Latest released version: 0.15.0
+Result of `nixpkgs-review pr 277290` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- Current version on the unstable channel: 0.14.3
-- Current version on the stable/release channel: 0.14.3
+  7 packages marked as broken and skipped:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+- home-assistant-component-tests.hassio
+- home-assistant-component-tests.homeassistant_green
+- home-assistant-component-tests.homeassistant_hardware
+- home-assistant-component-tests.homeassistant_sky_connect
+- home-assistant-component-tests.homeassistant_yellow
+- home-assistant-component-tests.otbr
+- home-assistant-component-tests.zha
 
-**Notify maintainers**
+  4 packages built:
 
-@figsoda
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/277353
+- python310Packages.zha-quirks
+- python310Packages.zha-quirks.dist
+- python311Packages.zha-quirks
+- python311Packages.zha-quirks.dist

@@ -1,54 +1,51 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fleaz" <fleaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] displaylink: fix `tests` eval
-Date: Thu, 28 Dec 2023 21:45:33 +0000
-Message-ID: <277420.patch.f6d62068434f@nixpkgs.nixlore.dev>
-In-Reply-To: <277420@nixpkgs.nixlore.dev>
-References: <277420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neolink: init at unstable-2013-10-28
+Date: Thu, 28 Dec 2023 21:45:46 +0000
+Message-ID: <277421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277420/commits/f6d62068434fe2db88c6470967b4df086820e5c3
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277421
+X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before the change `tests` eval failed for non-existent `displaylink`
-nixos test as:
+## Description of changes
 
-    $ nix build --no-link -f. displaylink.tests
-    error: attribute 'displaylink' missing
-               72|   passthru = {
-               73|     tests = {
-                 |              ^
-               74|       inherit (nixosTests) displaylink;
+Neolink is a RTSP bridge to get a propper videofeed from some low-budget Reolink cameras, that only implement a proprietary protocol.
 
-As far as I can see `displaylink` was never added to `nixos/tests/all-tests.nix`.
+Because the original [repo](https://github.com/thirtythreeforty/neolink) has become inactive with a lot of issues, I packaged a more active [fork](https://github.com/QuantumEntangledAndy/neolink)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/displaylink/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
-index e71062e8ac47..408dfa408e1d 100644
---- a/pkgs/os-specific/linux/displaylink/default.nix
-+++ b/pkgs/os-specific/linux/displaylink/default.nix
-@@ -8,7 +8,6 @@
- , makeWrapper
- , requireFile
- , substituteAll
--, nixosTests
- }:
- 
- let
-@@ -69,12 +68,6 @@ stdenv.mkDerivation rec {
-   dontStrip = true;
-   dontPatchELF = true;
- 
--  passthru = {
--    tests = {
--      inherit (nixosTests) displaylink;
--    };
--  };
--
-   meta = with lib; {
-     description = "DisplayLink DL-5xxx, DL-41xx and DL-3x00 Driver for Linux";
-     homepage = "https://www.displaylink.com/";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277421
+base-commit: e613b63475ada269627724723c19c5e8e4132dea

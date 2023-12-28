@@ -1,16 +1,17 @@
-From: "tukanoidd" <tukanoidd@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alacritty: 0.12.3 -> 0.13.0
-Date: Thu, 28 Dec 2023 22:02:38 +0000
-Message-ID: <277316.c1871516847@nixpkgs.nixlore.dev>
-In-Reply-To: <277316@nixpkgs.nixlore.dev>
-References: <277316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repgrep: 0.14.3 -> 0.15.0
+Date: Thu, 28 Dec 2023 22:03:21 +0000
+Message-ID: <277424.c1871517269@nixpkgs.nixlore.dev>
+In-Reply-To: <277424@nixpkgs.nixlore.dev>
+References: <277424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277316#issuecomment-1871516847
-X-GitHub-Login: tukanoidd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277424#issuecomment-1871517269
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any news? The PR in HM got merged
-[EDIT]: my bad, just saw the checks still running
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3162

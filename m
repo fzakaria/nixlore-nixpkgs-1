@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "accelbread" <accelbread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmpdclient: 2.20 -> 2.22
-Date: Thu, 28 Dec 2023 23:57:35 +0000
-Message-ID: <277439.patch.795a55f2cb5e@nixpkgs.nixlore.dev>
-In-Reply-To: <277439@nixpkgs.nixlore.dev>
-References: <277439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: Fix building with rocmSupport
+Date: Thu, 28 Dec 2023 23:59:15 +0000
+Message-ID: <277415.rc1437925345@nixpkgs.nixlore.dev>
+In-Reply-To: <277415.rc1437921500@nixpkgs.nixlore.dev>
+References: <277415@nixpkgs.nixlore.dev> <277415.rc1437921500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277439/commits/795a55f2cb5ee1dab01a0ea7883d294063ecfc56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277415#discussion_r1437925345
+X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mpd/libmpdclient.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -17,15 +17,11 @@
+>  , openclSupport ? false
+>  , clblast
+>  
+> -, openblasSupport ? true
+> +, openblasSupport ? !rocmSupport && !cudaSupport
 
-diff --git a/pkgs/servers/mpd/libmpdclient.nix b/pkgs/servers/mpd/libmpdclient.nix
-index 72c3a37d97d6..b76e77e78a7d 100644
---- a/pkgs/servers/mpd/libmpdclient.nix
-+++ b/pkgs/servers/mpd/libmpdclient.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libmpdclient";
--  version = "2.20";
-+  version = "2.22";
- 
-   src = fetchFromGitHub {
-     owner  = "MusicPlayerDaemon";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "sha256-qEgdwG7ygVblIa3uRf1tddxHg7T1yvY17nbhZ7NRNvg=";
-+    sha256 = "sha256-KF8IR9YV6b9ro+L9m6nHs1IggakEZddfcBKm/oKCVZY=";
-   };
- 
-   nativeBuildInputs = [ meson ninja ]
+Hmm, the assert will have to be updated too then.
+
+I don't use cuda, so I can only test rocm, opencl, and openblas. I can make it just `!rocmSupport` and `!cudaSupport` can be added if a cuda user has an issue.

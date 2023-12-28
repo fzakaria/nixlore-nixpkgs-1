@@ -1,50 +1,63 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "arthsmn" <arth.sh@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] repgrep: 0.14.3 -> 0.15.0
-Date: Thu, 28 Dec 2023 22:01:27 +0000
-Message-ID: <277424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] repgrep: 0.14.3 -> 0.15.0
+Date: Thu, 28 Dec 2023 22:01:28 +0000
+Message-ID: <277424.patch.68dcd5fe071d@nixpkgs.nixlore.dev>
+In-Reply-To: <277424@nixpkgs.nixlore.dev>
+References: <277424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277424/commits/68dcd5fe071dc04460adcf3fc0d5d53f9ac2670c
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog: https://github.com/acheronfail/repgrep/blob/0.15.0/CHANGELOG.md
-Closes: https://github.com/NixOS/nixpkgs/issues/277353
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/repgrep/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277424
-base-commit: 20bf12fdaca58d0fe71c7c1c3d02306879f8d5cf
+diff --git a/pkgs/tools/text/repgrep/default.nix b/pkgs/tools/text/repgrep/default.nix
+index cefc0fba0349..607aa230569b 100644
+--- a/pkgs/tools/text/repgrep/default.nix
++++ b/pkgs/tools/text/repgrep/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , rustPlatform
+ , fetchFromGitHub
+ , asciidoctor
+@@ -9,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "repgrep";
+-  version = "0.14.3";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "acheronfail";
+     repo = "repgrep";
+     rev = version;
+-    hash = "sha256-33b0dZJY/lnVJGMfAg/faD6PPJIFZsvMZOmKAqCZw8k=";
++    hash = "sha256-6ba7EJUts0Ni9EA3ENlK+a2FaPo7JohtCyqwR9DdL1E=";
+   };
+ 
+-  cargoHash = "sha256-UMMTdWJ0/M8lN4abTJEVUGtoNp/g49DyW+OASg3TKfg=";
++  cargoHash = "sha256-XEjKTZ3qaiLWbm2wF+V97u9tGXDq/oTm249ubUE9n94=";
+ 
+   nativeBuildInputs = [
+     asciidoctor
+@@ -32,8 +33,13 @@ rustPlatform.buildRustPackage rec {
+ 
+     pushd "$(dirname "$(find -path '**/repgrep-stamp' | head -n 1)")"
+     installManPage rgr.1
+-    installShellCompletion rgr.{bash,fish} _rgr
+     popd
++  '' + lib.optionalString (stdenv.hostPlatform.canExecute stdenv.buildPlatform) ''
++    # As it can be seen here: https://github.com/acheronfail/repgrep/blob/0.15.0/.github/workflows/release.yml#L206, the completions are just the same as ripgrep
++    installShellCompletion --cmd rgr \
++      --bash <(${lib.getExe ripgrep} --generate complete-bash | sed 's/-c rg/-c rgr/') \
++      --zsh <(${lib.getExe ripgrep} --generate complete-zsh | sed 's/-c rg/-c rgr/') \
++      --fish <(${lib.getExe ripgrep} --generate complete-fish | sed 's/-c rg/-c rgr/')
+   '';
+ 
+   meta = with lib; {

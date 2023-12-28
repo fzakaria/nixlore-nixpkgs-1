@@ -1,31 +1,19 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bupstash: init module
-Date: Thu, 28 Dec 2023 02:16:20 +0000
-Message-ID: <276866.rc1437332912@nixpkgs.nixlore.dev>
-In-Reply-To: <276866.patch.71cd2b435e6a@nixpkgs.nixlore.dev>
-References: <276866@nixpkgs.nixlore.dev> <276866.patch.71cd2b435e6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xercesc: 3.2.4 -> 3.2.5
+Date: Thu, 28 Dec 2023 02:17:11 +0000
+Message-ID: <276628.r1797612734@nixpkgs.nixlore.dev>
+In-Reply-To: <276628@nixpkgs.nixlore.dev>
+References: <276628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#discussion_r1437332912
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276628#pullrequestreview-1797612734
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/bupstash.nix b/nixos/modules/services/backup/bupstash.nix
-> @@ -0,0 +1,296 @@
-> [...]
-> +  bupstash = "${cfg.package}/bin/bupstash";
-> +  defaultUser = "bupstash-server";
-> +in
-> +{
-> +  meta.maintainers = [ lib.maintainers.thubrecht ];
-> +
-> +  options.services.bupstash = {
-> +    enable = mkEnableOption "bupstash backup service.";
+Approved.
 
-```suggestion
-    enable = mkEnableOption "bupstash backup service";
-```
+`nixpkgs-review` reveals no new failures, macos 12 x86_64 & nixos x86_64. `pkgsStatic`, `pkgsMusl`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux` variants build successfully.
 
-The `.` will be added automatically.
+Reviewed-by: risicle <risicle@users.noreply.github.com>

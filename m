@@ -1,47 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] popeye: 0.11.1 -> 0.11.2
-Date: Thu, 28 Dec 2023 16:58:16 +0000
-Message-ID: <277370.patch.c22777ae4ffa@nixpkgs.nixlore.dev>
-In-Reply-To: <277370@nixpkgs.nixlore.dev>
-References: <277370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svls: 0.2.10 -> 0.2.11
+Date: Thu, 28 Dec 2023 16:58:46 +0000
+Message-ID: <277274.r1798269731@nixpkgs.nixlore.dev>
+In-Reply-To: <277274@nixpkgs.nixlore.dev>
+References: <277274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277370/commits/c22777ae4ffa155a20168d526baa93af1ddc8529
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277274#pullrequestreview-1798269731
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/popeye/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/popeye/default.nix b/pkgs/applications/networking/cluster/popeye/default.nix
-index c65c795a173b..8e5a7e68ef56 100644
---- a/pkgs/applications/networking/cluster/popeye/default.nix
-+++ b/pkgs/applications/networking/cluster/popeye/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "popeye";
--  version = "0.11.1";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "derailed";
-     repo = "popeye";
--    sha256 = "sha256-A1jUlEgjBoiN+NYwpyW/1eYzkCK3UuPID++fu+zGvzk=";
-+    sha256 = "sha256-2mLbBvdUWGspTNeU3QJzR5NDI24njvRO2nss/Bo93W8=";
-   };
- 
-   ldflags = [
-@@ -17,7 +17,7 @@ buildGoModule rec {
-     "-X github.com/derailed/popeye/cmd.commit=${version}"
-   ];
- 
--  vendorHash = "sha256-MEsChBBn0mixgJ7pzRoqAqup75b/mVv6k3OMmzgyLC4=";
-+  vendorHash = "sha256-Vt5QwggdasVk4j2huSIneBMemi3Q0R4MgZn2yNlOH5E=";
- 
-   doInstallCheck = true;
-   installCheckPhase = ''
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

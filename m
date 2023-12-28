@@ -1,15 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-openvpn-exporter: remove
-Date: Thu, 28 Dec 2023 21:42:05 +0000
-Message-ID: <276177.c1871507235@nixpkgs.nixlore.dev>
-In-Reply-To: <276177@nixpkgs.nixlore.dev>
-References: <276177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] licensure: Init at 0.3.2
+Date: Thu, 28 Dec 2023 21:54:53 +0000
+Message-ID: <276339.r1798434694@nixpkgs.nixlore.dev>
+In-Reply-To: <276339@nixpkgs.nixlore.dev>
+References: <276339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276177#issuecomment-1871507235
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276339#pullrequestreview-1798434694
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please specify on the PR description the reason it is being removed? It is just to have it documented properly. The rest LGTM.
+Approved.
+
+Reviewed-by: MikaelFangel <MikaelFangel@users.noreply.github.com>

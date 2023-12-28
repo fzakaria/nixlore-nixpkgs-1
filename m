@@ -1,51 +1,88 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] alacritty: 0.12.3 -> 0.13.0
-Date: Thu, 28 Dec 2023 11:51:24 +0000
-Message-ID: <277316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] alacritty: 0.12.3 -> 0.13.0
+Date: Thu, 28 Dec 2023 11:51:25 +0000
+Message-ID: <277316.patch.e524f32b7964@nixpkgs.nixlore.dev>
+In-Reply-To: <277316@nixpkgs.nixlore.dev>
+References: <277316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277316/commits/e524f32b79644b2b0c9cf8c75db8f6b12c3178da
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/alacritty/alacritty/releases/tag/v0.13.0
-
-We should wait for https://github.com/nix-community/home-manager/pull/4817 to be merged to avoid breaking the home-manager module.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../terminal-emulators/alacritty/default.nix   | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277316
-base-commit: c8e074a1834eee7c43a9f9ab9faceefee9f2fdb7
+diff --git a/pkgs/applications/terminal-emulators/alacritty/default.nix b/pkgs/applications/terminal-emulators/alacritty/default.nix
+index 3427852669cc..a029dd992a36 100644
+--- a/pkgs/applications/terminal-emulators/alacritty/default.nix
++++ b/pkgs/applications/terminal-emulators/alacritty/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
+-, fetchpatch
+ , rustPlatform
+ , nixosTests
+ 
+@@ -11,6 +10,7 @@
+ , ncurses
+ , pkg-config
+ , python3
++, scdoc
+ 
+ , expat
+ , fontconfig
+@@ -49,16 +49,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "alacritty";
+-  version = "0.12.3";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "alacritty";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-SUEI7DTgs6NYT4oiqaMBNCQ8gP1XoZjPFIKhob7tfsk=";
++    hash = "sha256-5jStrLwuuFWlKHIPS5QJ4DUQj9kXLqlpRxeVDXK/uzU=";
+   };
+ 
+-  cargoHash = "sha256-iLhctiCDNpcTxoMrWwUWHBRc6X5rxSH9Jl2EDuktWmw=";
++  cargoHash = "sha256-IdkDlxT7pvV+LYbEBsjNvDAWg9TDcmneLF1yrIU3BLU=";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -67,6 +67,7 @@ rustPlatform.buildRustPackage rec {
+     ncurses
+     pkg-config
+     python3
++    scdoc
+   ];
+ 
+   buildInputs = rpathLibs
+@@ -107,16 +108,17 @@ rustPlatform.buildRustPackage rec {
+       patchelf --add-rpath "${lib.makeLibraryPath rpathLibs}" $out/bin/alacritty
+     ''
+   ) + ''
+-
+     installShellCompletion --zsh extra/completions/_alacritty
+     installShellCompletion --bash extra/completions/alacritty.bash
+     installShellCompletion --fish extra/completions/alacritty.fish
+ 
+     install -dm 755 "$out/share/man/man1"
+-    gzip -c extra/alacritty.man > "$out/share/man/man1/alacritty.1.gz"
+-    gzip -c extra/alacritty-msg.man > "$out/share/man/man1/alacritty-msg.1.gz"
++    install -dm 755 "$out/share/man/man5"
+ 
+-    install -Dm 644 alacritty.yml $out/share/doc/alacritty.yml
++    scdoc < extra/man/alacritty.1.scd | gzip -c > $out/share/man/man1/alacritty.1.gz
++    scdoc < extra/man/alacritty-msg.1.scd | gzip -c > $out/share/man/man1/alacritty-msg.1.gz
++    scdoc < extra/man/alacritty.5.scd | gzip -c > $out/share/man/man5/alacritty.5.gz
++    scdoc < extra/man/alacritty-bindings.5.scd | gzip -c > $out/share/man/man5/alacritty-bindings.5.gz
+ 
+     install -dm 755 "$terminfo/share/terminfo/a/"
+     tic -xe alacritty,alacritty-direct -o "$terminfo/share/terminfo" extra/alacritty.info

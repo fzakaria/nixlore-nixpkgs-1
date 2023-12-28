@@ -1,49 +1,61 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-23.11] esphome: 2023.11.6 -> 2023.12.5
-Date: Thu, 28 Dec 2023 23:41:03 +0000
-Message-ID: <277437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] esphome: use pep517 build, upgrade esptool to 4.x
+Date: Thu, 28 Dec 2023 23:41:04 +0000
+Message-ID: <277437.patch.a2dfeb0dd4e7@nixpkgs.nixlore.dev>
+In-Reply-To: <277437@nixpkgs.nixlore.dev>
+References: <277437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277437/commits/a2dfeb0dd4e7ae403241b46fb603af91d8b527fd
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-fixes #272334
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 6000c3c94cc92c1570f52fe61406a295fc11ef39)
 ---
+ pkgs/tools/misc/esphome/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277437
-base-commit: 30864b8447bf85c3ff2efe7af71ffdc60e653288
+diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+index 2b683e73ed0f..6e8c3a91e278 100644
+--- a/pkgs/tools/misc/esphome/default.nix
++++ b/pkgs/tools/misc/esphome/default.nix
+@@ -3,7 +3,7 @@
+ , python3Packages
+ , fetchFromGitHub
+ , platformio
+-, esptool_3
++, esptool
+ , git
+ }:
+ 
+@@ -17,7 +17,7 @@ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "esphome";
+   version = "2023.11.6";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+@@ -26,6 +26,10 @@ python.pkgs.buildPythonApplication rec {
+     hash = "sha256-9LqZlhCt+7p6tnSHFhbnUzkEOJQDsg/Pd/hgd/Il0ZQ=";
+   };
+ 
++  nativeBuildInputs = with python.pkgs; [
++    setuptools
++  ];
++
+   postPatch = ''
+     # remove all version pinning (E.g tornado==5.1.1 -> tornado)
+     sed -i -e "s/==[0-9.]*//" requirements.txt
+@@ -70,7 +74,7 @@ python.pkgs.buildPythonApplication rec {
+     # platformio is used in esphomeyaml/platformio_api.py
+     # esptool is used in esphomeyaml/__main__.py
+     # git is used in esphomeyaml/writer.py
+-    "--prefix PATH : ${lib.makeBinPath [ platformio esptool_3 git ]}"
++    "--prefix PATH : ${lib.makeBinPath [ platformio esptool git ]}"
+     "--set ESPHOME_USE_SUBPROCESS ''"
+   ];
+ 

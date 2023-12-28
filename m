@@ -1,15 +1,28 @@
-From: "hummeltech" <hummeltech@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mapnik: unstable-2022-10-18 -> unstable-2023-11-28
-Date: Thu, 28 Dec 2023 16:53:53 +0000
-Message-ID: <277128.c1871341029@nixpkgs.nixlore.dev>
-In-Reply-To: <277128@nixpkgs.nixlore.dev>
-References: <277128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] termineter: init at 1.0.4
+Date: Thu, 28 Dec 2023 17:11:12 +0000
+Message-ID: <277125.c1871353542@nixpkgs.nixlore.dev>
+In-Reply-To: <277125@nixpkgs.nixlore.dev>
+References: <277125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277128#issuecomment-1871341029
-X-GitHub-Login: hummeltech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277125#issuecomment-1871353542
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Hmm, yes I see that. I am not having any issues building it locally, and the [logs](https://logs.ofborg.org/?attempt_id=441ea9d0-3a5f-4dbd-a679-224d48cb4f13&key=nixos%2Fnixpkgs.277128) are not showing any errors (which could indicate a visit by the `OOM Killer`). I have added a commit in order to attempt the build with `enableParallelBuilding` disabled, which is what previous versions of `Mapnik` did in order to build certain targets which required more RAM. And since the `x86_64-darwin` builds (which use `-j1`) are all building successfully, I think this might be a valid path. I cannot think of anything else to try at this time.~
+Result of `nixpkgs-review pr 277125` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- python310Packages.crcelk
+- python310Packages.crcelk.dist
+- python310Packages.smoke-zephyr
+- python310Packages.smoke-zephyr.dist
+- python311Packages.crcelk
+- python311Packages.crcelk.dist
+- python311Packages.smoke-zephyr
+- python311Packages.smoke-zephyr.dist
+- termineter
+- termineter.dist

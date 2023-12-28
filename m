@@ -1,61 +1,47 @@
-From: "Michael Reilly" <OmnipotentEntity@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] katago: 1.13.1 -> 1.14.0
-Date: Thu, 28 Dec 2023 07:40:29 +0000
-Message-ID: <277263.patch.5920a80f0222@nixpkgs.nixlore.dev>
-In-Reply-To: <277263@nixpkgs.nixlore.dev>
-References: <277263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] python311Packages.dvc: 3.33.4 -> 3.37.0
+Date: Thu, 28 Dec 2023 07:45:03 +0000
+Message-ID: <277264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277263/commits/5920a80f0222ec610b659220f9003f79aee57de1
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277264
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/katago/default.nix   | 6 +++---
- pkgs/top-level/all-packages.nix | 2 ++
- 2 files changed, 5 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/games/katago/default.nix b/pkgs/games/katago/default.nix
-index 0ca0deb518ff..4a66f6cc711e 100644
---- a/pkgs/games/katago/default.nix
-+++ b/pkgs/games/katago/default.nix
-@@ -27,14 +27,14 @@ assert lib.assertOneOf "backend" backend [ "opencl" "cuda" "tensorrt" "eigen" ];
- # of gcc.  If you need to use cuda10, please override stdenv with gcc8Stdenv
- stdenv.mkDerivation rec {
-   pname = "katago";
--  version = "1.13.1";
--  githash = "3539a3d410b12f79658bb7a2cdaf1ecb6c95e6c1";
-+  version = "1.14.0";
-+  githash = "c6de1bbda837a0717eaeca46102f7326ed0da0d4";
- 
-   src = fetchFromGitHub {
-     owner = "lightvector";
-     repo = "katago";
-     rev = "v${version}";
--    sha256 = "sha256-A2ZvFcklYQoxfqYrLrazksrJkfdELnn90aAbkm7pJg0=";
-+    sha256 = "sha256-0WB/weQIJkLXedcOJO7D/N85oXTufvbmyfIp8XdrACg=";
-   };
- 
-   fakegit = writeShellScriptBin "git" "echo ${githash}";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bb25cff7c785..5c31555434e5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37913,6 +37913,7 @@ with pkgs;
- 
-   katagoWithCuda = katago.override {
-     backend = "cuda";
-+    cudaPackages = cudaPackages_12;
-   };
- 
-   katagoCPU = katago.override {
-@@ -37921,6 +37922,7 @@ with pkgs;
- 
-   katagoTensorRT = katago.override {
-     backend = "tensorrt";
-+    cudaPackages = cudaPackages_12;
-   };
- 
-   klavaro = callPackage ../games/klavaro { };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277264
+base-commit: 7da42d313b99a1d0df72a6ea721f98ab9ea6eecd

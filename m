@@ -1,39 +1,33 @@
-From: "Harsh Shandilya" <me@msfjarvis.dev>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glfw: add missing substitutions in wayland-minecraft edition
-Date: Thu, 28 Dec 2023 17:26:47 +0000
-Message-ID: <277376.patch.cc0f34b595f0@nixpkgs.nixlore.dev>
-In-Reply-To: <277376@nixpkgs.nixlore.dev>
-References: <277376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.grpc: use shared system grpc
+Date: Thu, 28 Dec 2023 17:28:06 +0000
+Message-ID: <277292.rc1437797831@nixpkgs.nixlore.dev>
+In-Reply-To: <277292.patch.4be58c5f975a@nixpkgs.nixlore.dev>
+References: <277292@nixpkgs.nixlore.dev> <277292.patch.4be58c5f975a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277376/commits/cc0f34b595f024bf164a2864c89e2668eb4732cb
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277292#discussion_r1437797831
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aceb671300ddb6dc7f9baf7ab9e4b1dd761a4da6)
----
- .../development/libraries/glfw/3.x-wayland-minecraft.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/pkgs/development/php-packages/grpc/default.nix b/pkgs/development/php-packages/grpc/default.nix
+> @@ -1,19 +1,28 @@
+> [...]
+>  buildPecl {
+>    pname = "grpc";
+> -  version = "1.56.0";
+> +  version = grpc.version;
+> +  src = grpc.src;
+>  
+> -  sha256 = "sha256-uzxYMUzExMBDtwv3FipOuuUHg0v1wqAUtn69jXAQnf4=";
+> +  sourceRoot = "source/src/php/ext/grpc";
 
-diff --git a/pkgs/development/libraries/glfw/3.x-wayland-minecraft.nix b/pkgs/development/libraries/glfw/3.x-wayland-minecraft.nix
-index 38821c7d9630..03baa891b3b4 100644
---- a/pkgs/development/libraries/glfw/3.x-wayland-minecraft.nix
-+++ b/pkgs/development/libraries/glfw/3.x-wayland-minecraft.nix
-@@ -43,6 +43,15 @@ stdenv.mkDerivation {
- 
-     substituteInPlace src/wl_init.c \
-       --replace "libdecor-0.so.0" "${lib.getLib libdecor}/lib/libdecor-0.so.0"
-+
-+    substituteInPlace src/wl_init.c \
-+      --replace "libwayland-client.so.0" "${lib.getLib wayland}/lib/libwayland-client.so.0"
-+
-+    substituteInPlace src/wl_init.c \
-+      --replace "libwayland-cursor.so.0" "${lib.getLib wayland}/lib/libwayland-cursor.so.0"
-+
-+    substituteInPlace src/wl_init.c \
-+      --replace "libwayland-egl.so.1" "${lib.getLib wayland}/lib/libwayland-egl.so.1"
-   '';
- 
-   meta = with lib; {
+Slightly less fragile:
+
+```suggestion
+  sourceRoot = "${grpc.src.name}/src/php/ext/grpc";
+```
+
+Though ideally, we would have a separate variable for entering a directory after entering a source root.

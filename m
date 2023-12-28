@@ -1,57 +1,27 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/buildNpmPackage: Hoist npmHooks into higher scope
-Date: Thu, 28 Dec 2023 13:47:44 +0000
-Message-ID: <277329.patch.aed9ac2d8fb4@nixpkgs.nixlore.dev>
-In-Reply-To: <277329@nixpkgs.nixlore.dev>
-References: <277329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.grpc: use shared system grpc
+Date: Thu, 28 Dec 2023 13:48:23 +0000
+Message-ID: <277292.rc1437679189@nixpkgs.nixlore.dev>
+In-Reply-To: <277292.rc1437652245@nixpkgs.nixlore.dev>
+References: <277292@nixpkgs.nixlore.dev> <277292.rc1437652245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277329/commits/aed9ac2d8fb47f314ed9454243097e5e0a0bf5bf
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277292#discussion_r1437679189
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node/build-npm-package/default.nix         | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/php-packages/grpc/default.nix b/pkgs/development/php-packages/grpc/default.nix
+> @@ -1,19 +1,38 @@
+> [...]
+> +, pkg-config
+> +, php
+>  , lib
+> +, grpc
+>  }:
+>  
+> -buildPecl {
+> +stdenv.mkDerivation rec {
 
-diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
-index 42c6a9c065b2..516d698dfed4 100644
---- a/pkgs/build-support/node/build-npm-package/default.nix
-+++ b/pkgs/build-support/node/build-npm-package/default.nix
-@@ -6,6 +6,14 @@
- , darwin
- } @ topLevelArgs:
- 
-+let
-+  # .override {} negates splicing, so we need to use buildPackages explicitly
-+  npmHooks' = buildPackages.npmHooks.override {
-+    inherit nodejs;
-+  };
-+
-+in
-+
- { name ? "${args.pname}-${args.version}"
- , src ? null
- , srcs ? null
-@@ -53,13 +61,15 @@
- } @ args:
- 
- let
--  # .override {} negates splicing, so we need to use buildPackages explicitly
--  npmHooks = buildPackages.npmHooks.override {
--    inherit nodejs;
--  };
-+  # Use precomputed npmHooks if nodejs is not overriden
-+  npmHooks =
-+    if nodejs != topLevelArgs.nodejs then buildPackages.npmHooks.override { inherit nodejs; }
-+    else npmHooks';
- 
-   inherit (npmHooks) npmConfigHook npmBuildHook npmInstallHook;
-+
- in
-+
- stdenv.mkDerivation (args // {
-   inherit npmDeps npmBuildScript;
- 
+Ahh yea, we can still use it :)

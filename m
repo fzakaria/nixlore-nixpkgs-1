@@ -1,51 +1,49 @@
-From: "sg-qwt" <sg-qwt@users.noreply.github.com>
+From: "sg-qwt" <115715554+sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brave: add gtk4
-Date: Thu, 28 Dec 2023 19:35:34 +0000
-Message-ID: <277391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brave: add gtk4
+Date: Thu, 28 Dec 2023 19:35:35 +0000
+Message-ID: <277391.patch.2523754fb905@nixpkgs.nixlore.dev>
+In-Reply-To: <277391@nixpkgs.nixlore.dev>
+References: <277391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277391/commits/2523754fb9058b5b3365db2386bb95afc85a9a65
 X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Without this, --gtk-version=4 flag won't work on brave, which breaks ime support such as fcitx5 on wayland.
-
-Chroimum in nixpkgs doesn't have this issue, ime pops up with flag `--gtk-version=4` perfectly fine.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/brave/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277391
-base-commit: d57d1d61b6de6eeced2db3eb5f70097a59adfad2
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index d2f96600d787..4e9d2fa7f496 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -15,6 +15,7 @@
+ , gnome
+ , gsettings-desktop-schemas
+ , gtk3
++, gtk4
+ , libX11
+ , libXScrnSaver
+ , libXcomposite
+@@ -71,7 +72,7 @@ let
+ 
+   deps = [
+     alsa-lib at-spi2-atk at-spi2-core atk cairo cups dbus expat
+-    fontconfig freetype gdk-pixbuf glib gtk3 libdrm libX11 libGL
++    fontconfig freetype gdk-pixbuf glib gtk3 gtk4 libdrm libX11 libGL
+     libxkbcommon libXScrnSaver libXcomposite libXcursor libXdamage
+     libXext libXfixes libXi libXrandr libXrender libxshmfence
+     libXtst libuuid mesa nspr nss pango pipewire udev wayland
+@@ -111,7 +112,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     # needed for GSETTINGS_SCHEMAS_PATH
+-    glib gsettings-desktop-schemas gtk3
++    glib gsettings-desktop-schemas gtk3 gtk4
+ 
+     # needed for XDG_ICON_DIRS
+     gnome.adwaita-icon-theme

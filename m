@@ -1,17 +1,22 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "dansbandit" <dansbandit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubevela: init 1.9.8
-Date: Thu, 28 Dec 2023 00:32:55 +0000
-Message-ID: <274721.c1870714703@nixpkgs.nixlore.dev>
-In-Reply-To: <274721@nixpkgs.nixlore.dev>
-References: <274721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.simple-term-menu: init at 1.6.4
+Date: Thu, 28 Dec 2023 00:49:04 +0000
+Message-ID: <274960.c1870720281@nixpkgs.nixlore.dev>
+In-Reply-To: <274960@nixpkgs.nixlore.dev>
+References: <274960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274721#issuecomment-1870714703
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274960#issuecomment-1870720281
+X-GitHub-Login: dansbandit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@superherointj could you please take a look on the tests?
+Result of `nixpkgs-review pr 274960` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/pull/274721/checks?check_run_id=19706550471
+  4 packages built:
+
+- python310Packages.simple-term-menu
+- python310Packages.simple-term-menu.dist
+- python311Packages.simple-term-menu
+- python311Packages.simple-term-menu.dist

@@ -1,69 +1,47 @@
-From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@mguentner.de>
+From: "caarlos0" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.mediacccde: init at 0.3.0
-Date: Thu, 28 Dec 2023 14:41:13 +0000
-Message-ID: <277344.patch.85c38cd362cc@nixpkgs.nixlore.dev>
-In-Reply-To: <277344@nixpkgs.nixlore.dev>
-References: <277344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.mkdocs-material: 9.4.14 -> 9.5.3
+Date: Thu, 28 Dec 2023 14:42:13 +0000
+Message-ID: <277345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277344/commits/85c38cd362cc8eb1138e1b2d98acd8b82c2127ae
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277345
+X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/kodi/addons/mediacccde/default.nix  | 30 +++++++++++++++++++
- pkgs/top-level/kodi-packages.nix              |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/applications/video/kodi/addons/mediacccde/default.nix
+## Description of changes
 
-diff --git a/pkgs/applications/video/kodi/addons/mediacccde/default.nix b/pkgs/applications/video/kodi/addons/mediacccde/default.nix
-new file mode 100644
-index 000000000000..9c09078557ed
---- /dev/null
-+++ b/pkgs/applications/video/kodi/addons/mediacccde/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, buildKodiAddon, fetchzip, addonUpdateScript, requests, routing }:
-+
-+buildKodiAddon rec {
-+  pname = "media.ccc.de";
-+  namespace = "plugin.video.media-ccc-de";
-+  version = "0.3.0+matrix.1";
-+
-+  src = fetchzip {
-+    url = "https://mirrors.kodi.tv/addons/nexus/plugin.video.media-ccc-de/plugin.video.media-ccc-de-${version}.zip";
-+    hash = "sha256-T8J2HtPVDfaPU0gZEa0xVBzwjNInxkRFCCSxS53QhmU=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    requests
-+    routing
-+  ];
-+
-+  passthru = {
-+    updateScript = addonUpdateScript {
-+      attrPath = "kodi.packages.mediacccde";
-+    };
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/voc/plugin.video.media-ccc-de/";
-+    description = "media.ccc.de for Kodi";
-+    license = licenses.mit;
-+    maintainers = teams.kodi.members;
-+  };
-+}
-diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
-index 4fa6c3064558..b16f5acc99ac 100644
---- a/pkgs/top-level/kodi-packages.nix
-+++ b/pkgs/top-level/kodi-packages.nix
-@@ -80,6 +80,8 @@ let self = rec {
- 
-   keymap = callPackage ../applications/video/kodi/addons/keymap { };
- 
-+  mediacccde = callPackage ../applications/video/kodi/addons/mediacccde { };
-+
-   netflix = callPackage ../applications/video/kodi/addons/netflix { };
- 
-   orftvthek = callPackage ../applications/video/kodi/addons/orftvthek { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277345
+base-commit: 24384a868af0bfa62170e1f33a419b74e7a09273

@@ -1,50 +1,54 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] openmpi: force --with-uc{c,x}
-Date: Thu, 28 Dec 2023 14:55:14 +0000
-Message-ID: <277349.patch.559608567aea@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] mpich: build with slurms libpmi2 support
+Date: Thu, 28 Dec 2023 14:55:15 +0000
+Message-ID: <277349.patch.3114e09f2c5d@nixpkgs.nixlore.dev>
 In-Reply-To: <277349@nixpkgs.nixlore.dev>
 References: <277349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277349/commits/559608567aea79d450be226e7057491f9725d303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277349/commits/3114e09f2c5de858748d91e16ed1da62e79f9a51
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...which were previously ignored; these already support CUDA since a while ago
 ---
- pkgs/development/libraries/openmpi/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/mpich/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-index 471494a33d23..01ab1bbc4c1b 100644
---- a/pkgs/development/libraries/openmpi/default.nix
-+++ b/pkgs/development/libraries/openmpi/default.nix
-@@ -56,7 +56,13 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals cudaSupport [ cudaPackages.cuda_nvcc ]
-     ++ lib.optionals fortranSupport [ gfortran ];
- 
--  configureFlags = lib.optional (!cudaSupport) "--disable-mca-dso"
-+  configureFlags =
+diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
+index 6193436e4943..8fbb3185e180 100644
+--- a/pkgs/development/libraries/mpich/default.nix
++++ b/pkgs/development/libraries/mpich/default.nix
+@@ -20,6 +20,8 @@
+   # PMIX support is likely incompatible with process managers (`--with-pm`)
+   # https://github.com/NixOS/nixpkgs/pull/274804#discussion_r1432601476
+   pmixSupport ? false,
++  withSlurm ? true,
++  slurm,
+   nixosTests,
+   mpich-pmix,
+ }:
+@@ -54,6 +56,11 @@ stdenv.mkDerivation rec {
+       "FFLAGS=-fallow-argument-mismatch" # https://github.com/pmodels/mpich/issues/4300
+       "FCFLAGS=-fallow-argument-mismatch"
+     ]
++    ++ lib.optionals withSlurm
 +    [
-+      "--with-ucc=${lib.getDev ucc}"
-+      "--with-ucx=${lib.getDev ucx}"
-+      "--with-ucx-libdir=${lib.getLib ucx}/lib"
++      "--with-pmi=pmi2"
++      "--with-pmilib=slurm"
 +    ]
-+    ++ lib.optional (!cudaSupport) "--disable-mca-dso"
-     ++ lib.optional (!fortranSupport) "--disable-mpi-fortran"
-     ++ lib.optionals stdenv.isLinux  [
-       "--with-libnl=${lib.getDev libnl}"
-@@ -69,7 +75,10 @@ stdenv.mkDerivation rec {
-     # TODO: add UCX support, which is recommended to use with cuda for the most robust OpenMPI build
-     # https://github.com/openucx/ucx
-     # https://www.open-mpi.org/faq/?category=buildcuda
--    ++ lib.optionals cudaSupport [ "--with-cuda=${cudaPackages.cuda_cudart}" "--enable-dlopen" ]
-+    ++ lib.optionals cudaSupport [
-+      "--with-cuda=${cudaPackages.cuda_cudart}"
-+      "--enable-dlopen"
-+    ]
-     ++ lib.optionals fabricSupport [ "--with-psm2=${lib.getDev libpsm2}" "--with-libfabric=${lib.getDev libfabric}" ]
-     ;
+     ++ lib.optionals pmixSupport [ "--with-pmix=${lib.getDev pmix}" ];
+ 
+   enableParallelBuilding = true;
+@@ -66,7 +73,9 @@ stdenv.mkDerivation rec {
+     perl
+     openssh
+     hwloc
+-  ] ++ lib.optional (!stdenv.isDarwin) ch4backend;
++  ]
++  ++ lib.optionals withSlurm [ (lib.getLib slurm) (lib.getDev slurm) ]
++  ++ lib.optionals (!stdenv.isDarwin) [ ch4backend ];
+ 
+   doCheck = true;
  

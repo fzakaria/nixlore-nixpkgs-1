@@ -1,51 +1,101 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] transifex-client: remove as deprecated
-Date: Thu, 28 Dec 2023 20:54:33 +0000
-Message-ID: <277409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transifex-client: remove as deprecated
+Date: Thu, 28 Dec 2023 20:54:34 +0000
+Message-ID: <277409.patch.0751c7f1d3bf@nixpkgs.nixlore.dev>
+In-Reply-To: <277409@nixpkgs.nixlore.dev>
+References: <277409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277409/commits/0751c7f1d3bfdfeb79d8ba4f4f479eba24009dc3
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-From https://github.com/transifex/transifex-client:
-
-> Please start using the new Transifex CLI [here](https://github.com/transifex/cli) , since this software is considered deprecated (as of January 2022) and will sunset on Nov 30, 2022.
-
-[transifex-cli](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/transifex-cli/default.nix) is a new one.
-
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/transifex-client/default.nix | 49 --------------------
+ pkgs/top-level/aliases.nix                   |  1 +
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 1 insertion(+), 51 deletions(-)
+ delete mode 100644 pkgs/tools/text/transifex-client/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277409
-base-commit: 3534a235f11c376779a900694008b9d1fa0be14d
+diff --git a/pkgs/tools/text/transifex-client/default.nix b/pkgs/tools/text/transifex-client/default.nix
+deleted file mode 100644
+index 07a49c3d4505..000000000000
+--- a/pkgs/tools/text/transifex-client/default.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{ lib
+-, buildPythonApplication
+-, fetchPypi
+-, python-slugify
+-, requests
+-, urllib3
+-, six
+-, setuptools
+-, gitpython
+-, pythonRelaxDepsHook
+-}:
+-
+-buildPythonApplication rec {
+-  pname = "transifex-client";
+-  version = "0.14.4";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "11dc95cefe90ebf0cef3749c8c7d85b9d389c05bd0e3389bf117685df562bd5c";
+-  };
+-
+-  # https://github.com/transifex/transifex-client/issues/323
+-  nativeBuildInputs = [
+-    pythonRelaxDepsHook
+-  ];
+-
+-  pythonRelaxDeps = [
+-    "python-slugify"
+-  ];
+-
+-  propagatedBuildInputs = [
+-    gitpython
+-    python-slugify
+-    requests
+-    setuptools
+-    six
+-    urllib3
+-  ];
+-
+-  # Requires external resources
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "Transifex translation service client";
+-    homepage = "https://www.transifex.com/";
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ sikmir ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index fea746865f6d..aa4cb256dade 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1006,6 +1006,7 @@ mapAliases ({
+   tokodon = plasma5Packages.tokodon;
+   tor-browser-bundle-bin = tor-browser; # Added 2023-09-23
+   transfig = fig2dev; # Added 2022-02-15
++  transifex-client = transifex-cli; # Added 2023-12-29
+   trezor_agent = trezor-agent; # Added 2024-01-07
+   trustedGrub = throw "trustedGrub has been removed, because it is not maintained upstream anymore"; # Added 2023-05-10
+   trustedGrub-for-HP = throw "trustedGrub-for-HP has been removed, because it is not maintained upstream anymore"; # Added 2023-05-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 20a9726b6882..e4c10e9d742d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14077,8 +14077,6 @@ with pkgs;
+ 
+   tracefilesim = callPackage ../development/tools/analysis/garcosim/tracefilesim { };
+ 
+-  transifex-client = python39.pkgs.callPackage ../tools/text/transifex-client { };
+-
+   transifex-cli = callPackage ../applications/misc/transifex-cli { };
+ 
+   translatelocally = callPackage ../applications/misc/translatelocally { };

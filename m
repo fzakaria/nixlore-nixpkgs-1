@@ -1,49 +1,62 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Pavel Sobolev" <paveloomm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anki: 23.12 -> 23.12.1
-Date: Thu, 28 Dec 2023 14:25:37 +0000
-Message-ID: <277342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anki: 23.12 -> 23.12.1
+Date: Thu, 28 Dec 2023 14:25:38 +0000
+Message-ID: <277342.patch.87ecf9d62f45@nixpkgs.nixlore.dev>
+In-Reply-To: <277342@nixpkgs.nixlore.dev>
+References: <277342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277342/commits/87ecf9d62f456a55658ef86c02f644789b957b10
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/ankitects/anki/releases/tag/23.12.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/anki/Cargo.lock  | 2 +-
+ pkgs/games/anki/default.nix | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277342
-base-commit: dca8c47424968558f3e01fee1f86ef661727f7ca
+diff --git a/pkgs/games/anki/Cargo.lock b/pkgs/games/anki/Cargo.lock
+index 944852d9bd14..d5e7ac5c2148 100644
+--- a/pkgs/games/anki/Cargo.lock
++++ b/pkgs/games/anki/Cargo.lock
+@@ -1813,7 +1813,7 @@ dependencies = [
+ [[package]]
+ name = "fsrs"
+ version = "0.1.0"
+-source = "git+https://github.com/open-spaced-repetition/fsrs-rs.git?rev=f45f46bdba6625f03677eaeb039dd8a6ffcad688#f45f46bdba6625f03677eaeb039dd8a6ffcad688"
++source = "git+https://github.com/open-spaced-repetition/fsrs-rs.git?rev=58ca25ed2bc4bb1dc376208bbcaed7f5a501b941#58ca25ed2bc4bb1dc376208bbcaed7f5a501b941"
+ dependencies = [
+  "burn",
+  "itertools 0.12.0",
+diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
+index 6c69056d5e3c..ca6eaf15ac21 100644
+--- a/pkgs/games/anki/default.nix
++++ b/pkgs/games/anki/default.nix
+@@ -28,21 +28,21 @@
+ 
+ let
+   pname = "anki";
+-  version = "23.12";
+-  rev = "55ef11af84151b397f267a2f37d537aad5f1076d";
++  version = "23.12.1";
++  rev = "1a1d4d5419c6b57ef3baf99c9d2d9cf85d36ae0a";
+ 
+   src = fetchFromGitHub {
+     owner = "ankitects";
+     repo = "anki";
+     rev = version;
+-    hash = "sha256-KkB0tNjW08XIdpmW2mzwLqhn5DHoPV0AM0ciZOxSKEs=";
++    hash = "sha256-K38bhfU1076PxdKJFvnFb2w6Q9Q2MUmL+j8be3RZQYk=";
+     fetchSubmodules = true;
+   };
+ 
+   cargoLock = {
+     lockFile = ./Cargo.lock;
+     outputHashes = {
+-      "fsrs-0.1.0" = "sha256-RIT7mbesrju70S4fPNy1N6+pSr78mcenQ6ujPtu4UbE=";
++      "fsrs-0.1.0" = "sha256-KJgT01OmMbqgYFE5Fu8nblZl9rL5QVVMa2DNFsw6cdk=";
+       "linkcheck-0.4.1" = "sha256-S93J1cDzMlzDjcvz/WABmv8CEC6x78E+f7nzhsN7NkE=";
+       "percent-encoding-iri-2.2.0" = "sha256-kCBeS1PNExyJd4jWfDfctxq6iTdAq69jtxFQgCCQ8kQ=";
+     };

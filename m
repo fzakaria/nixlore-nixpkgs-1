@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] cinnamon.mint-y-icons: 1.7.1 -> 1.7.2
-Date: Thu, 28 Dec 2023 14:17:17 +0000
-Message-ID: <277338.patch.0c98c1f2b93e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] cinnamon.xreader: 4.0.0 -> 4.0.1
+Date: Thu, 28 Dec 2023 14:17:18 +0000
+Message-ID: <277338.patch.c291fe6a2ca8@nixpkgs.nixlore.dev>
 In-Reply-To: <277338@nixpkgs.nixlore.dev>
 References: <277338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277338/commits/0c98c1f2b93e1c40b9c64eb138f7e25fb7d7f732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277338/commits/c291fe6a2ca8e65679a53185cbd059f02b8abc53
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/mint-y-icons/compare/1.7.1...1.7.2
+https://github.com/linuxmint/xreader/compare/4.0.0...4.0.1
 ---
- pkgs/desktops/cinnamon/mint-y-icons/default.nix | 4 ++--
+ pkgs/desktops/cinnamon/xreader/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/mint-y-icons/default.nix b/pkgs/desktops/cinnamon/mint-y-icons/default.nix
-index 9e86a0fb9dda..4742e7af8308 100644
---- a/pkgs/desktops/cinnamon/mint-y-icons/default.nix
-+++ b/pkgs/desktops/cinnamon/mint-y-icons/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/desktops/cinnamon/xreader/default.nix b/pkgs/desktops/cinnamon/xreader/default.nix
+index fbf8fbdf64d4..c20177e043ee 100644
+--- a/pkgs/desktops/cinnamon/xreader/default.nix
++++ b/pkgs/desktops/cinnamon/xreader/default.nix
+@@ -27,13 +27,13 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "mint-y-icons";
--  version = "1.7.1";
-+  version = "1.7.2";
+ stdenv.mkDerivation rec {
+   pname = "xreader";
+-  version = "4.0.0";
++  version = "4.0.1";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
      repo = pname;
      rev = version;
--    hash = "sha256-Uzayo1hmNwOMszTV8/KqOLxjERBC/L16hRpCWbK10Uc=";
-+    hash = "sha256-8dwJyvM5sQNtUzhreBCgSWeElGlp/z3Dk7/xCeUSGKU=";
+-    sha256 = "sha256-TL8LlNQLGUevXlNcnS9HcdGh1TzC/0I/6reJpe6rahM=";
++    sha256 = "sha256-sADdslxDtI+zV8DLnczlzNtB9W+BhMP8vb5riSnPYaw=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [

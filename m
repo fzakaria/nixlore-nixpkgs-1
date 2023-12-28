@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] nixosTests.tomcat: add `lib` to imports to fix eval
-Date: Thu, 28 Dec 2023 11:00:54 +0000
-Message-ID: <277304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.tomcat: add `lib` to imports to fix eval
+Date: Thu, 28 Dec 2023 11:00:55 +0000
+Message-ID: <277304.patch.8c8a99e26b36@nixpkgs.nixlore.dev>
+In-Reply-To: <277304@nixpkgs.nixlore.dev>
+References: <277304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277304/commits/8c8a99e26b362fec64778407b1620abc45e69f19
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #277251.
+Without the change eval fails as:
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+    $ nix build --no-link -f. nixosTests.tomcat
 
+        error: undefined variable 'lib'
+
+(cherry picked from commit 15a672bf1f329115270ba2e63b0d4f0e49e58098)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/277304
-base-commit: 247faa264e0aa0da57ef6949c55b953bf0d63d1f
+ nixos/tests/tomcat.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/tomcat.nix b/nixos/tests/tomcat.nix
+index ff58ca8ac618..df5cb033b78f 100644
+--- a/nixos/tests/tomcat.nix
++++ b/nixos/tests/tomcat.nix
+@@ -1,4 +1,4 @@
+-import ./make-test-python.nix ({ pkgs, ... }: {
++import ./make-test-python.nix ({ lib, pkgs, ... }: {
+   name = "tomcat";
+   meta.maintainers = [ lib.maintainers.anthonyroussel ];
+ 

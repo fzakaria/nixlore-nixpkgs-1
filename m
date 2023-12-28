@@ -1,17 +1,17 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/languagetool: add jvm options
-Date: Thu, 28 Dec 2023 21:19:11 +0000
-Message-ID: <276692.r1798419691@nixpkgs.nixlore.dev>
-In-Reply-To: <276692@nixpkgs.nixlore.dev>
-References: <276692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocode: remove
+Date: Thu, 28 Dec 2023 21:28:02 +0000
+Message-ID: <276887.r1798423321@nixpkgs.nixlore.dev>
+In-Reply-To: <276887@nixpkgs.nixlore.dev>
+References: <276887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276692#pullrequestreview-1798419691
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276887#pullrequestreview-1798423321
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: fedeinthemix <fedeinthemix@users.noreply.github.com>
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

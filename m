@@ -1,15 +1,30 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_renoise:_3.3.2_=E2=86=92_3.4.3?=
-Date: Tue, 26 Dec 2023 23:45:46 +0000
-Message-ID: <271772.c1869825609@nixpkgs.nixlore.dev>
-In-Reply-To: <271772@nixpkgs.nixlore.dev>
-References: <271772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clash-meta: rename to mihomo
+Date: Thu, 28 Dec 2023 21:37:53 +0000
+Message-ID: <271658.rc1437890996@nixpkgs.nixlore.dev>
+In-Reply-To: <271658.patch.c1ddba9c47b7@nixpkgs.nixlore.dev>
+References: <271658@nixpkgs.nixlore.dev> <271658.patch.c1ddba9c47b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271772#issuecomment-1869825609
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271658#discussion_r1437890996
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I have also tested this PR and it works fine for me.
+> diff --git a/pkgs/by-name/mi/mihomo/package.nix b/pkgs/by-name/mi/mihomo/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    repo = "mihomo";
+> +    rev = "v${version}";
+> +    hash = "sha256-2vkb4fFkms/LuPyUz86T0qCdZgv9W+Db65IGo+6ybLg=";
+> +  };
+> +
+> +  vendorHash = "sha256-/+X2eDCpo8AqWJ7rYbZrYzZapCgrdraTSx6BlWEUd78=";
+> +
+> +  # Do not build testing suit
+
+```suggestion
+```
+
+Irrelevant comment

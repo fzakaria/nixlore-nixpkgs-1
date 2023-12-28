@@ -1,272 +1,51 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/emacs: refactor
-Date: Thu, 28 Dec 2023 13:39:47 +0000
-Message-ID: <277327.patch.3618d1d24705@nixpkgs.nixlore.dev>
-In-Reply-To: <277327@nixpkgs.nixlore.dev>
-References: <277327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build-support/writers: Use builtins.is* instead of lib.types
+Date: Thu, 28 Dec 2023 13:45:20 +0000
+Message-ID: <277328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277327/commits/3618d1d24705a820c2348af7ed8ebafc670afc86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277328
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Remove superflous `let` with `defaultMeta`
+## Description of changes
 
-These can just be assigned to meta directly instead.
+It's more efficient to use builtins than module system types.
 
-- Hoist internal intermediate derivation
+See https://github.com/NixOS/nixpkgs/pull/273935 for how much more efficient it is.
 
-- Remove top-level `with lib`
+## Things done
 
-- Inherit `lib`/`builtins` into scopes
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/emacs/elpa.nix    | 24 +++++------
- pkgs/build-support/emacs/generic.nix | 56 +++++++++++++------------
- pkgs/build-support/emacs/melpa.nix   | 61 ++++++++++++++--------------
- pkgs/build-support/emacs/trivial.nix |  2 -
- 4 files changed, 70 insertions(+), 73 deletions(-)
 
-diff --git a/pkgs/build-support/emacs/elpa.nix b/pkgs/build-support/emacs/elpa.nix
-index f7027dc499d8..a43578fd3936 100644
---- a/pkgs/build-support/emacs/elpa.nix
-+++ b/pkgs/build-support/emacs/elpa.nix
-@@ -2,7 +2,11 @@
- 
- { lib, stdenv, emacs, texinfo, writeText, gcc }:
- 
--with lib;
-+let
-+  handledArgs = [ "files" "fileSpecs" "meta" ];
-+  genericBuild = import ./generic.nix { inherit lib stdenv emacs texinfo writeText gcc; };
-+
-+in
- 
- { pname
- , version
-@@ -11,15 +15,7 @@ with lib;
- , ...
- }@args:
- 
--let
--
--  defaultMeta = {
--    homepage = args.src.meta.homepage or "https://elpa.gnu.org/packages/${pname}.html";
--  };
--
--in
--
--import ./generic.nix { inherit lib stdenv emacs texinfo writeText gcc; } ({
-+genericBuild ({
- 
-   dontUnpack = true;
- 
-@@ -33,9 +29,9 @@ import ./generic.nix { inherit lib stdenv emacs texinfo writeText gcc; } ({
-     runHook postInstall
-   '';
- 
--  meta = defaultMeta // meta;
-+  meta = {
-+    homepage = args.src.meta.homepage or "https://elpa.gnu.org/packages/${pname}.html";
-+  } // meta;
- }
- 
--// removeAttrs args [ "files" "fileSpecs"
--                      "meta"
--                    ])
-+// removeAttrs args handledArgs)
-diff --git a/pkgs/build-support/emacs/generic.nix b/pkgs/build-support/emacs/generic.nix
-index 291f45d513b7..bdf1cd4e50f3 100644
---- a/pkgs/build-support/emacs/generic.nix
-+++ b/pkgs/build-support/emacs/generic.nix
-@@ -2,6 +2,26 @@
- 
- { lib, stdenv, emacs, texinfo, writeText, gcc, ... }:
- 
-+let
-+  inherit (lib) optionalAttrs getLib;
-+  handledArgs = [ "buildInputs" "packageRequires" "meta" ];
-+
-+  setupHook = writeText "setup-hook.sh" ''
-+    source ${./emacs-funcs.sh}
-+
-+    if [[ ! -v emacsHookDone ]]; then
-+      emacsHookDone=1
-+
-+      # If this is for a wrapper derivation, emacs and the dependencies are all
-+      # run-time dependencies. If this is for precompiling packages into bytecode,
-+      # emacs is a compile-time dependency of the package.
-+      addEnvHooks "$hostOffset" addEmacsVars
-+      addEnvHooks "$targetOffset" addEmacsVars
-+    fi
-+  '';
-+
-+in
-+
- { pname
- , version
- , buildInputs ? []
-@@ -10,15 +30,6 @@
- , ...
- }@args:
- 
--let
--  defaultMeta = {
--    broken = false;
--    platforms = emacs.meta.platforms;
--  } // lib.optionalAttrs ((args.src.meta.homepage or "") != "") {
--    homepage = args.src.meta.homepage;
--  };
--in
--
- stdenv.mkDerivation (finalAttrs: ({
-   name = "emacs-${pname}-${finalAttrs.version}";
- 
-@@ -42,28 +53,21 @@ stdenv.mkDerivation (finalAttrs: ({
-   propagatedBuildInputs = packageRequires;
-   propagatedUserEnvPkgs = packageRequires;
- 
--  setupHook = writeText "setup-hook.sh" ''
--    source ${./emacs-funcs.sh}
--
--    if [[ ! -v emacsHookDone ]]; then
--      emacsHookDone=1
--
--      # If this is for a wrapper derivation, emacs and the dependencies are all
--      # run-time dependencies. If this is for precompiling packages into bytecode,
--      # emacs is a compile-time dependency of the package.
--      addEnvHooks "$hostOffset" addEmacsVars
--      addEnvHooks "$targetOffset" addEmacsVars
--    fi
--  '';
-+  inherit setupHook;
- 
-   doCheck = false;
- 
--  meta = defaultMeta // meta;
-+  meta = {
-+    broken = false;
-+    platforms = emacs.meta.platforms;
-+  } // optionalAttrs ((args.src.meta.homepage or "") != "") {
-+    homepage = args.src.meta.homepage;
-+  } // meta;
- }
- 
--// lib.optionalAttrs (emacs.withNativeCompilation or false) {
-+// optionalAttrs (emacs.withNativeCompilation or false) {
- 
--  LIBRARY_PATH = "${lib.getLib stdenv.cc.libc}/lib";
-+  LIBRARY_PATH = "${getLib stdenv.cc.libc}/lib";
- 
-   nativeBuildInputs = [ gcc ];
- 
-@@ -83,4 +87,4 @@ stdenv.mkDerivation (finalAttrs: ({
-   '';
- }
- 
--// removeAttrs args [ "buildInputs" "packageRequires" "meta" ]))
-+// removeAttrs args handledArgs))
-diff --git a/pkgs/build-support/emacs/melpa.nix b/pkgs/build-support/emacs/melpa.nix
-index 83654cf47144..323c6e65d9d9 100644
---- a/pkgs/build-support/emacs/melpa.nix
-+++ b/pkgs/build-support/emacs/melpa.nix
-@@ -3,37 +3,8 @@
- 
- { lib, stdenv, fetchFromGitHub, emacs, texinfo, writeText, gcc }:
- 
--with lib;
--
--{ /*
--    pname: Nix package name without special symbols and without version or
--    "emacs-" prefix.
--  */
--  pname
--  /*
--    ename: Original Emacs package name, possibly containing special symbols.
--  */
--, ename ? null
--, version
--, recipe
--, meta ? {}
--, ...
--}@args:
--
- let
--
--  defaultMeta = {
--    homepage = args.src.meta.homepage or "https://melpa.org/#/${pname}";
--  };
--
--in
--
--import ./generic.nix { inherit lib stdenv emacs texinfo writeText gcc; } ({
--
--  ename =
--    if ename == null
--    then pname
--    else ename;
-+  genericBuild = import ./generic.nix { inherit lib stdenv emacs texinfo writeText gcc; };
- 
-   packageBuild = stdenv.mkDerivation {
-     name = "package-build";
-@@ -55,9 +26,35 @@ import ./generic.nix { inherit lib stdenv emacs texinfo writeText gcc; } ({
-     ";
-   };
- 
-+in
-+
-+{ /*
-+    pname: Nix package name without special symbols and without version or
-+    "emacs-" prefix.
-+  */
-+  pname
-+  /*
-+    ename: Original Emacs package name, possibly containing special symbols.
-+  */
-+, ename ? null
-+, version
-+, recipe
-+, meta ? {}
-+, ...
-+}@args:
-+
-+genericBuild ({
-+
-+  ename =
-+    if ename == null
-+    then pname
-+    else ename;
-+
-   elpa2nix = ./elpa2nix.el;
-   melpa2nix = ./melpa2nix.el;
- 
-+  inherit packageBuild;
-+
-   preUnpack = ''
-     mkdir -p "$NIX_BUILD_TOP/recipes"
-     if [ -n "$recipe" ]; then
-@@ -104,7 +101,9 @@ import ./generic.nix { inherit lib stdenv emacs texinfo writeText gcc; } ({
-     runHook postInstall
-   '';
- 
--  meta = defaultMeta // meta;
-+  meta = {
-+    homepage = args.src.meta.homepage or "https://melpa.org/#/${pname}";
-+  } // meta;
- }
- 
- // removeAttrs args [ "meta" ])
-diff --git a/pkgs/build-support/emacs/trivial.nix b/pkgs/build-support/emacs/trivial.nix
-index abe4d761c6b5..11c28c0133e4 100644
---- a/pkgs/build-support/emacs/trivial.nix
-+++ b/pkgs/build-support/emacs/trivial.nix
-@@ -2,8 +2,6 @@
- 
- { callPackage, lib, ... }@envargs:
- 
--with lib;
--
- args:
- 
- callPackage ./generic.nix envargs ({
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277328
+base-commit: 2fb49c23d3e2bba265934e6123bf716239719965

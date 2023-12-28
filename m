@@ -1,25 +1,23 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: 23.12 -> 23.12.1
-Date: Thu, 28 Dec 2023 17:51:54 +0000
-Message-ID: <277342.c1871378867@nixpkgs.nixlore.dev>
-In-Reply-To: <277342@nixpkgs.nixlore.dev>
-References: <277342@nixpkgs.nixlore.dev>
+Subject: Re: github-runner: can't persistently store runner files
+Date: Thu, 28 Dec 2023 17:52:53 +0000
+Message-ID: <277188.c1871379431@nixpkgs.nixlore.dev>
+In-Reply-To: <277188@nixpkgs.nixlore.dev>
+References: <277188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277342#issuecomment-1871378867
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277188#issuecomment-1871379431
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277342` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+You can control the sandboxing using [service overrides](https://search.nixos.org/options?channel=23.05&show=services.github-runners.%3Cname%3E.serviceOverrides&from=0&size=50&sort=relevance&type=packages&query=serviceOverrides). For example:
 
-  7 packages built:
-
-- anki
-- anki-sync-server
-- anki.dist
-- anki.doc
-- anki.man
-- mnemosyne
-- mnemosyne.dist
+```nix
+services.github-runner.serviceOverrides = {
+  ReadWritePaths = [
+    "/some/path"
+  ];
+};
+```

@@ -1,47 +1,83 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meson: 1.3.0 -> 1.3.1
-Date: Thu, 28 Dec 2023 20:32:37 +0000
-Message-ID: <277403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meson: 1.3.0 -> 1.3.1
+Date: Thu, 28 Dec 2023 20:32:38 +0000
+Message-ID: <277403.patch.fc3a7663c3e2@nixpkgs.nixlore.dev>
+In-Reply-To: <277403@nixpkgs.nixlore.dev>
+References: <277403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277403/commits/fc3a7663c3e2ac5bd085d070ab6dbef850f277fd
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../meson/007-darwin-case-sensitivity.patch   | 27 -------------------
+ pkgs/by-name/me/meson/package.nix             |  7 ++---
+ 2 files changed, 2 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/by-name/me/meson/007-darwin-case-sensitivity.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277403
-base-commit: 28d97a5286681bd2d023854fe6ecdbd5a80c927d
+diff --git a/pkgs/by-name/me/meson/007-darwin-case-sensitivity.patch b/pkgs/by-name/me/meson/007-darwin-case-sensitivity.patch
+deleted file mode 100644
+index aea0348f4b63..000000000000
+--- a/pkgs/by-name/me/meson/007-darwin-case-sensitivity.patch
++++ /dev/null
+@@ -1,27 +0,0 @@
+-From a908a574daf8bac10bb2a0ee3771052d2167a85f Mon Sep 17 00:00:00 2001
+-From: Randy Eckenrode <randy@largeandhighquality.com>
+-Date: Sun, 3 Dec 2023 15:41:20 -0500
+-Subject: [PATCH] Fix test failure on Darwin on a case-sensitive fs
+-
+-This was encountered while looking into an issue with
+-https://github.com/NixOS/nixpkgs/pull/268583.
+-
+-I run my Nix store on case-sensitive APFS, so the test fails due to
+-trying to link `-framework ldap` instead of `-framework LDAP`.
+----
+- test cases/osx/5 extra frameworks/meson.build | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/test cases/osx/5 extra frameworks/meson.build b/test cases/osx/5 extra frameworks/meson.build
+-index f6c01e63a1bd..96532846c632 100644
+---- a/test cases/osx/5 extra frameworks/meson.build	
+-+++ b/test cases/osx/5 extra frameworks/meson.build	
+-@@ -7,7 +7,7 @@ dep_main = dependency('Foundation')
+- assert(dep_main.type_name() == 'extraframeworks', 'type_name is ' + dep_main.type_name())
+- 
+- # https://github.com/mesonbuild/meson/issues/10002
+--ldap_dep = dependency('ldap', method : 'extraframework')
+-+ldap_dep = dependency('LDAP', method : 'extraframework')
+- assert(ldap_dep.type_name() == 'extraframeworks', 'type_name is ' + ldap_dep.type_name())
+- 
+- stlib = static_library('stat', 'stat.c', install : true, dependencies: [opengl_dep, ldap_dep])
+diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
+index 86ac76ffafbb..9064b9eaf793 100644
+--- a/pkgs/by-name/me/meson/package.nix
++++ b/pkgs/by-name/me/meson/package.nix
+@@ -18,13 +18,13 @@ let
+ in
+ python3.pkgs.buildPythonApplication rec {
+   pname = "meson";
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mesonbuild";
+     repo = "meson";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Jt3PWnbv/8P6Rvf3E/Yli2vdtfgx3CmsW+jlc9CK5KA=";
++    hash = "sha256-KNNtHi3jx0MRiOgmluA4ucZJWB2WeIYdApfHuspbCqg=";
+   };
+ 
+   patches = [
+@@ -65,9 +65,6 @@ python3.pkgs.buildPythonApplication rec {
+ 
+     # Nixpkgs cctools does not have bitcode support.
+     ./006-disable-bitcode.patch
+-
+-    # https://github.com/mesonbuild/meson/pull/12587
+-    ./007-darwin-case-sensitivity.patch
+   ];
+ 
+   buildInputs = lib.optionals (python3.pythonOlder "3.9") [

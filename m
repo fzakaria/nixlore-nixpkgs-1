@@ -1,19 +1,24 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubevela: init 1.9.8
-Date: Thu, 28 Dec 2023 09:21:12 +0000
-Message-ID: <274721.c1870975147@nixpkgs.nixlore.dev>
-In-Reply-To: <274721@nixpkgs.nixlore.dev>
-References: <274721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.simple-term-menu: init at 1.6.4
+Date: Thu, 28 Dec 2023 12:12:42 +0000
+Message-ID: <274960.rc1437599326@nixpkgs.nixlore.dev>
+In-Reply-To: <274960.patch.50e01aa1cce2@nixpkgs.nixlore.dev>
+References: <274960@nixpkgs.nixlore.dev> <274960.patch.50e01aa1cce2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274721#issuecomment-1870975147
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274960#discussion_r1437599326
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @superherointj could you please take a look on the tests?
-> 
-> https://github.com/NixOS/nixpkgs/pull/274721/checks?check_run_id=19706550471
+> diff --git a/pkgs/development/python-modules/simple-term-menu/default.nix b/pkgs/development/python-modules/simple-term-menu/default.nix
+> @@ -0,0 +1,36 @@
+> +{ lib
+> +, buildPythonPackage
+> +, pythonOlder
+> +, fetchPypi
+> +
 
-Fixed.
+```suggestion
+```

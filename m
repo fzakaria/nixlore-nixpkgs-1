@@ -1,22 +1,18 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
-Date: Thu, 28 Dec 2023 22:54:45 +0000
-Message-ID: <277394.c1871611059@nixpkgs.nixlore.dev>
-In-Reply-To: <277394@nixpkgs.nixlore.dev>
-References: <277394@nixpkgs.nixlore.dev>
+Subject: Re: github-runner: can't persistently store runner files
+Date: Thu, 28 Dec 2023 23:01:04 +0000
+Message-ID: <277188.c1871613186@nixpkgs.nixlore.dev>
+In-Reply-To: <277188@nixpkgs.nixlore.dev>
+References: <277188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#issuecomment-1871611059
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277188#issuecomment-1871613186
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277394` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks @thomasjm, that solved our issue!
 
-  4 packages built:
-
-- python310Packages.hsh
-- python310Packages.hsh.dist
-- python311Packages.hsh
-- python311Packages.hsh.dist
+Before opening this issue, I was only skimming at the [service.nix](https://github.com/gepbird/nixpkgs/blob/master/nixos/modules/services/continuous-integration/github-runner/service.nix) file, and none of those sandboxing options looked helpful for this issue, I didn't know about where are the other options.  
+I feel like some message could be added for `serviceOverrides`, for example "Check out `man 5 systemd.exec` for more options". I'd be happy to open a PR for this if you agree.

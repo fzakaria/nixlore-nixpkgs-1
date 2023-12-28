@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sea-orm-cli: 0.12.2 -> 0.12.10
-Date: Thu, 28 Dec 2023 17:24:03 +0000
-Message-ID: <277191.merged.1703784243@nixpkgs.nixlore.dev>
-In-Reply-To: <277191@nixpkgs.nixlore.dev>
-References: <277191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.grpc: use shared system grpc
+Date: Thu, 28 Dec 2023 17:24:59 +0000
+Message-ID: <277292.rc1437796341@nixpkgs.nixlore.dev>
+In-Reply-To: <277292.patch.4be58c5f975a@nixpkgs.nixlore.dev>
+References: <277292@nixpkgs.nixlore.dev> <277292.patch.4be58c5f975a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277191
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277292#discussion_r1437796341
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 229663091b7eb2752d750aa54909b6267b8dff17.
+> diff --git a/pkgs/development/php-packages/grpc/default.nix b/pkgs/development/php-packages/grpc/default.nix
+> @@ -1,19 +1,28 @@
+> [...]
+> +, grpc
+>  }:
+>  
+>  buildPecl {
+>    pname = "grpc";
+> -  version = "1.56.0";
+> +  version = grpc.version;
+> +  src = grpc.src;
+
+```suggestion
+  inherit (grpc) version src;
+```

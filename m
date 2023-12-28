@@ -1,17 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadcode: remove
-Date: Thu, 28 Dec 2023 21:37:01 +0000
-Message-ID: <277363.r1798427736@nixpkgs.nixlore.dev>
-In-Reply-To: <277363@nixpkgs.nixlore.dev>
-References: <277363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lua-pam: init at unstable-2015-07-03
+Date: Thu, 28 Dec 2023 21:37:21 +0000
+Message-ID: <277393.c1871504929@nixpkgs.nixlore.dev>
+In-Reply-To: <277393@nixpkgs.nixlore.dev>
+References: <277393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277363#pullrequestreview-1798427736
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277393#issuecomment-1871504929
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+Result of `nixpkgs-review pr 277393` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)

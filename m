@@ -1,39 +1,62 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses: 2023-09 -> 2023-12
-Date: Thu, 28 Dec 2023 09:20:32 +0000
-Message-ID: <277241.c1870974279@nixpkgs.nixlore.dev>
-In-Reply-To: <277241@nixpkgs.nixlore.dev>
-References: <277241@nixpkgs.nixlore.dev>
+Subject: `buildComposerProject` makes derivations with infinite recursion, hangs interpreter
+Date: Thu, 28 Dec 2023 09:22:53 +0000
+Message-ID: <277285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277241#issuecomment-1870974279
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277285
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277241` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  1 package failed to build:
+`buildComposerProject` seems to be incompatible with `pkgsStatic` packages. Any attempt to evaluate such packages seems to hang.
 
-- eclipses.eclipse-dsl
+### Steps To Reproduce
 
-  8 packages built:
+I tried a few:
 
-- eclipses.eclipse-committers
-- eclipses.eclipse-cpp
-- eclipses.eclipse-java
-- eclipses.eclipse-jee
-- eclipses.eclipse-modeling
-- eclipses.eclipse-platform
-- eclipses.eclipse-rcp
-- eclipses.eclipse-sdk
-
-<hr/>
-```
-error: hash mismatch in fixed-output derivation '/nix/store/p9p5syvilry2jq5ldgz5w126sfal1gb8-eclipse-dsl-2023-12-R-linux-gtk-aarch64.tar.gz.drv':
-         specified: sha256-GPgD29d81YFtHtqqb66io1BwbNuHTqVZYrY4Oh4MojQ=
-            got:    sha256-wuh6IZtRPDNJAVcfukFjZfuOVJgfj2zI616YNDnRgWM=
-error: 1 dependencies of derivation '/nix/store/nf4w0j6ya45xm8ag4bk29rchq18lspms-eclipse-dsl-4.30.drv' failed to build
+- `pkgsStatic.composer-require-checker`
+- `pkgsStatic.librenms`
 
 ```
+$ nix build github:NixOS/nixpkgs#pkgsStatic.composer-require-checker
+evaluating derivation 'github:NixOS/nixpkgs#pkgsStatic.composer-require-checker'error: stack overflow (possible infinite recursion)
+
+$ nix build github:NixOS/nixpkgs#pkgsStatic.librenms
+evaluating derivation 'github:NixOS/nixpkgs#pkgsStatic.librenms'error: stack overflow (possible infinite recursion)
+```
+
+### Expected behavior
+
+Ideally a package should evaluate into a derivation or fail the evaluation quicker.
+
+### Notify maintainers
+
+@drupol 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.6, NixOS, 24.05 (Uakari), 24.05.20231228.420b97b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.19.2`
+ - channels(root): `""`
+ - channels(slyfox): `""`
+ - nixpkgs: `/run/current-system/sw/share/nixos-flakes/inputs/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/277285

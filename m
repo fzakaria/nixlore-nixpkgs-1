@@ -1,22 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Jingles52" <Jingles52@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
-Date: Thu, 28 Dec 2023 19:57:37 +0000
-Message-ID: <277394.c1871452996@nixpkgs.nixlore.dev>
-In-Reply-To: <277394@nixpkgs.nixlore.dev>
-References: <277394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edfbrowser: init at 2.05
+Date: Thu, 28 Dec 2023 20:06:08 +0000
+Message-ID: <277155.c1871458202@nixpkgs.nixlore.dev>
+In-Reply-To: <277155@nixpkgs.nixlore.dev>
+References: <277155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#issuecomment-1871452996
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277155#issuecomment-1871458202
+X-GitHub-Login: Jingles52
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277394` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> crashed for me on wayland with swayfx tho:
 
-  4 packages built:
-
-- python310Packages.hsh
-- python310Packages.hsh.dist
-- python311Packages.hsh
-- python311Packages.hsh.dist
+weird, working for me on hyprland, not through xwayland either

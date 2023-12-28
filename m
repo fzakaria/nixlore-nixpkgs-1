@@ -1,274 +1,324 @@
 From: "RaHoni" <honisuess@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/bacula: Add support for TLS
-Date: Thu, 28 Dec 2023 17:03:11 +0000
-Message-ID: <277371.patch.72f2de31bd34@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/bacula: refactor option generation
+Date: Thu, 28 Dec 2023 17:03:12 +0000
+Message-ID: <277371.patch.b5828aee28b5@nixpkgs.nixlore.dev>
 In-Reply-To: <277371@nixpkgs.nixlore.dev>
 References: <277371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277371/commits/72f2de31bd342167c3a26c9e1621122801ba1a1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277371/commits/b5828aee28b5a018f74f03f7c074e380ca15a4ce
 X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the majority of TLS options used for transport encryption.
+The generation of the descriptions always used lib explicitly even
+thoughit was already specified with 'with'.
 
-This uses a submodule since all resources share the same settings.
-
-The documentation can be found under:
-https://www.bacula.org/13.0.x-manuals/en/main/Bacula_TLS_Communications_E.html
+Since using `with lib` is discouraged this was also changed to inherit.
 ---
- .../manual/release-notes/rl-2405.section.md   |   3 +
- nixos/modules/services/backup/bacula.nix      | 145 +++++++++++++++++-
- 2 files changed, 145 insertions(+), 3 deletions(-)
+ nixos/modules/services/backup/bacula.nix | 80 +++++++++++++-----------
+ 1 file changed, 45 insertions(+), 35 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 8f6dd2fc74cc..20c60ea8500d 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -98,6 +98,9 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
- 
- - [Nginx virtual hosts](#opt-services.nginx.virtualHosts) using `forceSSL` or
-   `globalRedirect` can now have redirect codes other than 301 through
-+
-+- `bacula` now allows to configure `TLS` for encrypted communication.
-+
-   `redirectCode`.
- 
- - [](#opt-boot.kernel.sysctl._net.core.wmem_max_) changed from a string to an integer because of the addition of a custom merge option (taking the highest value defined to avoid conflicts between 2 services trying to set that value), just as [](#opt-boot.kernel.sysctl._net.core.rmem_max_) since 22.11.
 diff --git a/nixos/modules/services/backup/bacula.nix b/nixos/modules/services/backup/bacula.nix
-index 5a75a46e5259..bf5955e4f0ae 100644
+index bf5955e4f0ae..40cdfaa82953 100644
 --- a/nixos/modules/services/backup/bacula.nix
 +++ b/nixos/modules/services/backup/bacula.nix
-@@ -9,6 +9,21 @@ with lib;
+@@ -4,9 +4,19 @@
+ # TODO: test configuration when building nixexpr (use -t parameter)
+ # TODO: support sqlite3 (it's deprecate?) and mysql
+ 
+-with lib;
+ 
  let
++  inherit (lib)
++    concatStringsSep
++    literalExpression
++    mapAttrsToList
++    mdDoc
++    mkIf
++    mkOption
++    optional
++    optionalString
++    types
++    ;
    libDir = "/var/lib/bacula";
  
-+  yes_no = bool: if bool then "yes" else "no";
-+  tls_conf = tls_cfg: optionalString tls_cfg.enable (
-+    concatStringsSep
-+      "\n"
-+      (
-+      [''TLS Enable = yes;'']
-+      ++ optional (tls_cfg.require != null) ''TLS Require = ${yes_no tls_cfg.require};''
-+      ++ optional (tls_cfg.certificate != null) ''TLS Certificate = "${tls_cfg.certificate}";''
-+      ++ [''TLS Key = "${tls_cfg.key}";'']
-+      ++ optional (tls_cfg.verifyPeer != null) ''TLS Verify Peer = ${yes_no tls_cfg.verifyPeer};''
-+      ++ optional (tls_cfg.allowedCN != [ ]) ''TLS Allowed CN = ${concatStringsSep " " (tls_cfg.allowedCN)};''
-+      ++ optional (tls_cfg.caCertificateFile != null) ''TLS CA Certificate File = "${tls_cfg.caCertificateFile}";''
-+      )
-+  );
-+
-   fd_cfg = config.services.bacula-fd;
-   fd_conf = pkgs.writeText "bacula-fd.conf"
-     ''
-@@ -18,6 +33,7 @@ let
-         WorkingDirectory = ${libDir};
-         Pid Directory = /run;
-         ${fd_cfg.extraClientConfig}
-+        ${tls_conf fd_cfg.tls}
-       }
- 
-       ${concatStringsSep "\n" (mapAttrsToList (name: value: ''
-@@ -25,6 +41,7 @@ let
-         Name = "${name}";
-         Password = ${value.password};
-         Monitor = ${value.monitor};
-+        ${tls_conf value.tls}
-       }
-       '') fd_cfg.director)}
- 
-@@ -44,6 +61,7 @@ let
-         WorkingDirectory = ${libDir};
-         Pid Directory = /run;
-         ${sd_cfg.extraStorageConfig}
-+        ${tls_conf sd_cfg.tls}
-       }
- 
-       ${concatStringsSep "\n" (mapAttrsToList (name: value: ''
-@@ -70,6 +88,7 @@ let
-         Name = "${name}";
-         Password = ${value.password};
-         Monitor = ${value.monitor};
-+        ${tls_conf value.tls}
-       }
-       '') sd_cfg.director)}
- 
-@@ -90,6 +109,7 @@ let
-       Working Directory = ${libDir};
-       Pid Directory = /run/;
-       QueryFile = ${pkgs.bacula}/etc/query.sql;
-+      ${tls_conf dir_cfg.tls}
-       ${dir_cfg.extraDirectorConfig}
-     }
- 
-@@ -108,7 +128,92 @@ let
-     ${dir_cfg.extraConfig}
-     '';
- 
--  directorOptions = {...}:
-+  linkOption = name: destination: "[${name}](#opt-${builtins.replaceStrings [ "<" ">"] ["_" "_"] destination})";
-+  tlsLink = destination: submodulePath: linkOption "${submodulePath}.${destination}" "${submodulePath}.${destination}";
-+
-+  tlsOptions = submodulePath: {...}:
-+  {
-+    options = {
-+      enable = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = mdDoc ''
-+          Specifies if TLS should be enabled.
-+          If this set to `false` TLS will be completely disabled, even if ${tlsLink "tls.require" submodulePath} is true.
-+        '';
-+      };
-+      require = mkOption {
-+        type = types.nullOr types.bool;
-+        default = null;
-+        description = mdDoc ''
-+          Require TLS or TLS-PSK encryption.
-+          This directive is ignored unless one of ${tlsLink "tls.enable" submodulePath} is true or TLS PSK Enable is set to `yes`.
-+          If TLS is not required while TLS or TLS-PSK are enabled, then the Bacula component
-+          will connect with other components either with or without TLS or TLS-PSK
-+
-+          If TLS or TLS-PSK is enabled and TLS is required, then the Bacula
-+          component will refuse any connection request that does not use TLS.
-+        '';
-+      };
-+      certificate = mkOption {
-+        type = types.nullOr types.path;
-+        default = null;
-+        description = mdDoc ''
-+          The full path and filename of a PEM encoded TLS certificate.
-+          It will be used as either a client or server certificate,
-+          depending on the connection direction.
-+          This directive is required in a server context, but it may
-+          not be specified in a client context if TLS Verify Peer is
-+          set to `false` in the corresponding server context.
-+        '';
-+      };
-+      key = mkOption {
-+        type = types.path;
-+        description = mdDoc ''
-+          The path of a PEM encoded TLS private key.
-+          It must correspond to the TLS certificate.
-+        '';
-+      };
-+      verifyPeer = mkOption {
-+        type = types.nullOr types.bool;
-+        default = null;
-+        description = mdDoc ''
-+          Verify peer certificate.
-+          Instructs server to request and verify the client's X.509 certificate.
-+          Any client certificate signed by a known-CA will be accepted.
-+          Additionally, the client's X509 certificate Common Name must meet the value of the Address directive.
-+          If the TLSAllowed CN configuration directive is used,
-+          the client's x509 certificate Common Name must also correspond to
-+          one of the CN specified in the TLS Allowed CN directive.
-+          This directive is valid only for a server and not in client context.
-+          Standard from Bacula is `true`.
-+         '';
-+      };
-+      allowedCN = mkOption {
-+        type = types.listOf types.str;
-+        default = [ ];
-+        description = mdDoc ''
-+          Common name attribute of allowed peer certificates.
-+          This directive is valid for a server and in a client context.
-+          If this directive is specified, the peer certificate will be verified against this list.
-+          In the case this directive is configured on a server side, the allowed
-+          CN list will not be checked if TLS Verify Peer is set to false.
-+        '';
-+      };
-+      caCertificateFile = mkOption {
-+        type = types.nullOr types.path;
-+        default = null;
-+        description = mdDoc ''
-+        The path specifying a PEM encoded TLS CA certificate(s).
-+        Multiple certificates are permitted in the file.
-+        One of TLS CA Certificate File or TLS CA Certificate Dir are required in a server context, unless TLS
-+        verifyPeer is set to no, and are always required in a client context.
-+        '';
-+      };
-+    };
-+  };
-+
-+  directorOptions = submodulePath:{...}:
-   {
-     options = {
+   yes_no = bool: if bool then "yes" else "no";
+@@ -219,7 +229,7 @@ let
        password = mkOption {
-@@ -146,6 +251,13 @@ let
-           security problems.
+         type = types.str;
+         # TODO: required?
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           Specifies the password that must be supplied for the default Bacula
+           Console to be authorized. The same password must appear in the
+           Director resource of the Console configuration file. For added
+@@ -240,7 +250,7 @@ let
+         type = types.enum [ "no" "yes" ];
+         default = "no";
+         example = "yes";
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           If Monitor is set to `no`, this director will have
+           full access to this Storage daemon. If Monitor is set to
+           `yes`, this director will only be able to fetch the
+@@ -266,7 +276,7 @@ let
+     options = {
+       changerDevice = mkOption {
+         type = types.str;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           The specified name-string must be the generic SCSI device name of the
+           autochanger that corresponds to the normal read/write Archive Device
+           specified in the Device resource. This generic SCSI device name
+@@ -285,7 +295,7 @@ let
+ 
+       changerCommand = mkOption {
+         type = types.str;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           The name-string specifies an external program to be called that will
+           automatically change volumes as required by Bacula. Normally, this
+           directive will be specified only in the AutoChanger resource, which
+@@ -307,14 +317,14 @@ let
+       };
+ 
+       devices = mkOption {
+-        description = lib.mdDoc "";
++        description = mdDoc "";
+         type = types.listOf types.str;
+       };
+ 
+       extraAutochangerConfig = mkOption {
+         default = "";
+         type = types.lines;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           Extra configuration to be passed in Autochanger directive.
+         '';
+         example = ''
+@@ -331,7 +341,7 @@ let
+       archiveDevice = mkOption {
+         # TODO: required?
+         type = types.str;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           The specified name-string gives the system file name of the storage
+           device managed by this storage daemon. This will usually be the
+           device file name of a removable storage device (tape drive), for
+@@ -348,7 +358,7 @@ let
+       mediaType = mkOption {
+         # TODO: required?
+         type = types.str;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           The specified name-string names the type of media supported by this
+           device, for example, `DLT7000`. Media type names are
+           arbitrary in that you set them to anything you want, but they must be
+@@ -386,7 +396,7 @@ let
+       extraDeviceConfig = mkOption {
+         default = "";
+         type = types.lines;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           Extra configuration to be passed in Device directive.
+         '';
+         example = ''
+@@ -407,7 +417,7 @@ in {
+       enable = mkOption {
+         type = types.bool;
+         default = false;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           Whether to enable the Bacula File Daemon.
          '';
        };
-+
-+      tls = mkOption {
-+        type = types.submodule (tlsOptions "${submodulePath}.director.<name>");
+@@ -416,7 +426,7 @@ in {
+         default = "${config.networking.hostName}-fd";
+         defaultText = literalExpression ''"''${config.networking.hostName}-fd"'';
+         type = types.str;
+-        description = lib.mdDoc ''
 +        description = mdDoc ''
-+          TLS Options for the Director in this Configuration.
-+        '';
-+      };
-     };
-   };
+           The client name that must be used by the Director when connecting.
+           Generally, it is a good idea to use a name related to the machine so
+           that error messages can be easily identified if you have multiple
+@@ -427,7 +437,7 @@ in {
+       port = mkOption {
+         default = 9102;
+         type = types.port;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           This specifies the port number on which the Client listens for
+           Director connections. It must agree with the FDPort specified in
+           the Client resource of the Director's configuration file.
+@@ -436,10 +446,10 @@ in {
  
-@@ -327,9 +439,19 @@ in {
-         description = lib.mdDoc ''
+       director = mkOption {
+         default = {};
+-        description = lib.mdDoc ''
++        description = mdDoc ''
            This option defines director resources in Bacula File Daemon.
          '';
--        type = with types; attrsOf (submodule directorOptions);
-+        type = with types; attrsOf (submodule (directorOptions "services.bacula-fd"));
+-        type = with types; attrsOf (submodule (directorOptions "services.bacula-fd"));
++        type = types.attrsOf (types.submodule (directorOptions "services.bacula-fd"));
        };
  
-+
-+      tls = mkOption {
-+        type = types.submodule (tlsOptions "services.bacula-fd");
-+        default = { };
-+        description = mdDoc ''
-+          TLS Options for the File Daemon.
-+          Important notice the Backup won't get encrypted.
-+        '';
-+       };
-+
+ 
+@@ -455,7 +465,7 @@ in {
        extraClientConfig = mkOption {
          default = "";
          type = types.lines;
-@@ -386,7 +508,7 @@ in {
-         description = lib.mdDoc ''
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           Extra configuration to be passed in Client directive.
+         '';
+         example = ''
+@@ -467,7 +477,7 @@ in {
+       extraMessagesConfig = mkOption {
+         default = "";
+         type = types.lines;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           Extra configuration to be passed in Messages directive.
+         '';
+         example = ''
+@@ -480,7 +490,7 @@ in {
+       enable = mkOption {
+         type = types.bool;
+         default = false;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           Whether to enable Bacula Storage Daemon.
+         '';
+       };
+@@ -489,7 +499,7 @@ in {
+         default = "${config.networking.hostName}-sd";
+         defaultText = literalExpression ''"''${config.networking.hostName}-sd"'';
+         type = types.str;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           Specifies the Name of the Storage daemon.
+         '';
+       };
+@@ -497,7 +507,7 @@ in {
+       port = mkOption {
+         default = 9103;
+         type = types.port;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           Specifies port number on which the Storage daemon listens for
+           Director connections.
+         '';
+@@ -505,32 +515,32 @@ in {
+ 
+       director = mkOption {
+         default = {};
+-        description = lib.mdDoc ''
++        description = mdDoc ''
            This option defines Director resources in Bacula Storage Daemon.
          '';
--        type = with types; attrsOf (submodule directorOptions);
-+        type = with types; attrsOf (submodule (directorOptions "services.bacula-sd"));
+-        type = with types; attrsOf (submodule (directorOptions "services.bacula-sd"));
++        type = types.attrsOf (types.submodule (directorOptions "services.bacula-sd"));
        };
  
        device = mkOption {
-@@ -427,6 +549,14 @@ in {
-           console = all
+         default = {};
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           This option defines Device resources in Bacula Storage Daemon.
+         '';
+-        type = with types; attrsOf (submodule deviceOptions);
++        type = types.attrsOf (types.submodule deviceOptions);
+       };
+ 
+       autochanger = mkOption {
+         default = {};
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           This option defines Autochanger resources in Bacula Storage Daemon.
+         '';
+-        type = with types; attrsOf (submodule autochangerOptions);
++        type = types.attrsOf (types.submodule autochangerOptions);
+       };
+ 
+       extraStorageConfig = mkOption {
+         default = "";
+         type = types.lines;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           Extra configuration to be passed in Storage directive.
+         '';
+         example = ''
+@@ -542,7 +552,7 @@ in {
+       extraMessagesConfig = mkOption {
+         default = "";
+         type = types.lines;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           Extra configuration to be passed in Messages directive.
+         '';
+         example = ''
+@@ -564,7 +574,7 @@ in {
+       enable = mkOption {
+         type = types.bool;
+         default = false;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           Whether to enable Bacula Director Daemon.
          '';
        };
-+      tls = mkOption {
-+        type = types.submodule (tlsOptions "services.bacula-sd");
-+        default = { };
+@@ -573,7 +583,7 @@ in {
+         default = "${config.networking.hostName}-dir";
+         defaultText = literalExpression ''"''${config.networking.hostName}-dir"'';
+         type = types.str;
+-        description = lib.mdDoc ''
 +        description = mdDoc ''
-+          TLS Options for the Storage Daemon.
-+          Important notice the Backup won't get encrypted.
-+        '';
-+       };
- 
-     };
- 
-@@ -503,6 +633,15 @@ in {
-           TODO
+           The director name used by the system administrator. This directive is
+           required.
+         '';
+@@ -582,7 +592,7 @@ in {
+       port = mkOption {
+         default = 9101;
+         type = types.port;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           Specify the port (a positive integer) on which the Director daemon
+           will listen for Bacula Console connections. This same port number
+           must be specified in the Director resource of the Console
+@@ -595,7 +605,7 @@ in {
+       password = mkOption {
+         # TODO: required?
+         type = types.str;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+            Specifies the password that must be supplied for a Director.
          '';
        };
-+
-+      tls = mkOption {
-+        type = types.submodule (tlsOptions "services.bacula-dir");
-+        default = { };
+@@ -603,7 +613,7 @@ in {
+       extraMessagesConfig = mkOption {
+         default = "";
+         type = types.lines;
+-        description = lib.mdDoc ''
 +        description = mdDoc ''
-+          TLS Options for the Director.
-+          Important notice the Backup won't get encrypted.
-+        '';
-+       };
-     };
-   };
- 
+           Extra configuration to be passed in Messages directive.
+         '';
+         example = ''
+@@ -614,7 +624,7 @@ in {
+       extraDirectorConfig = mkOption {
+         default = "";
+         type = types.lines;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           Extra configuration to be passed in Director directive.
+         '';
+         example = ''
+@@ -626,7 +636,7 @@ in {
+       extraConfig = mkOption {
+         default = "";
+         type = types.lines;
+-        description = lib.mdDoc ''
++        description = mdDoc ''
+           Extra configuration for Bacula Director Daemon.
+         '';
+         example = ''

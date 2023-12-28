@@ -1,29 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nathan-gs" <nathan-gs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: convert extraConfig to freeform type
-Date: Thu, 28 Dec 2023 19:12:18 +0000
-Message-ID: <277019.rc1437841440@nixpkgs.nixlore.dev>
-In-Reply-To: <277019.patch.7c1b4b22f98e@nixpkgs.nixlore.dev>
-References: <277019@nixpkgs.nixlore.dev> <277019.patch.7c1b4b22f98e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ebusd: 23.2 -> 23.3
+Date: Thu, 28 Dec 2023 19:44:37 +0000
+Message-ID: <277009.r1798373878@nixpkgs.nixlore.dev>
+In-Reply-To: <277009@nixpkgs.nixlore.dev>
+References: <277009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277019#discussion_r1437841440
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277009#pullrequestreview-1798373878
+X-GitHub-Login: nathan-gs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-> @@ -160,9 +163,10 @@ in
->        description = lib.mdDoc "Web interface port.";
->      };
->  
-> -    # FIXME this should become an RFC42-style settings attr
-> -    extraConfig = mkOption {
-> -      type = types.attrs;
-> +    settings = mkOption {
+Approved.
 
-Why not leave this as
-```suggestion
-    extraConfig = mkOption {
-```
-?
+Reviewed-by: nathan-gs <nathan-gs@users.noreply.github.com>

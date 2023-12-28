@@ -1,15 +1,18 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "accelbread" <accelbread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares: 3.2.62 -> 3.3.0
-Date: Thu, 28 Dec 2023 05:06:31 +0000
-Message-ID: <276700.closed.1703739991@nixpkgs.nixlore.dev>
-In-Reply-To: <276700@nixpkgs.nixlore.dev>
-References: <276700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-pkcs11: Fix --with-fapi flag.
+Date: Thu, 28 Dec 2023 05:23:36 +0000
+Message-ID: <277023.c1870835375@nixpkgs.nixlore.dev>
+In-Reply-To: <277023@nixpkgs.nixlore.dev>
+References: <277023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276700
-X-GitHub-Login: vlinkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277023#issuecomment-1870835375
+X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It seems the change is after the latest released version?
+Looking at https://github.com/tpm2-software/tpm2-pkcs11/compare/1.9.0...master
+
+Also tested the fapiSupport parameter which seems to be working for me ATM.

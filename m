@@ -1,27 +1,15 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskellPackages.postgrest: 10.1.1 -> 12.0.2 and fix build
-Date: Thu, 28 Dec 2023 09:18:49 +0000
-Message-ID: <275614.rc1437502202@nixpkgs.nixlore.dev>
-In-Reply-To: <275614.rc1436827684@nixpkgs.nixlore.dev>
-References: <275614@nixpkgs.nixlore.dev> <275614.rc1436827684@nixpkgs.nixlore.dev>
+Date: Thu, 28 Dec 2023 09:19:22 +0000
+Message-ID: <275614.c1870973313@nixpkgs.nixlore.dev>
+In-Reply-To: <275614@nixpkgs.nixlore.dev>
+References: <275614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275614#discussion_r1437502202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275614#issuecomment-1870973313
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2675,19 +2675,24 @@ self: super: {
-> [...]
-> +      version = "12.0.2";
-> +      src = pkgs.fetchFromGitHub {
-> +        owner = "PostgREST";
-> +        repo = "postgrest";
-> +        rev = "v${version}";
-> +        hash = "sha256-fpGeL8R6hziEtIgHUMfWLF7JAjo3FDYQw3xPSeQH+to=";
-> +      };
-> +    })
-
-Added, thanks for the suggestion
+Rebased, added completion, ran `regenerate-hackage-packages.sh` (was not necessary as far as I can see).

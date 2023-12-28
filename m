@@ -1,49 +1,68 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "traxys" <quentin+dev@familleboyer.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.lua-pam: init at unstable-2015-07-03
-Date: Thu, 28 Dec 2023 19:45:12 +0000
-Message-ID: <277393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.lua-pam: init at unstable-2015-07-03
+Date: Thu, 28 Dec 2023 19:45:13 +0000
+Message-ID: <277393.patch.775b3f758598@nixpkgs.nixlore.dev>
+In-Reply-To: <277393@nixpkgs.nixlore.dev>
+References: <277393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277393/commits/775b3f7585988703cb31104b727220b8b94c69d3
 X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This allows to use PAM authentication in lua.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/lua-packages.nix | 39 +++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277393
-base-commit: bb7d124cb5b1284218ae4b24eac7d4d267fc8f75
+diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+index 014cf6d394f9..f4868822463b 100644
+--- a/pkgs/top-level/lua-packages.nix
++++ b/pkgs/top-level/lua-packages.nix
+@@ -59,6 +59,45 @@ rec {
+   # a fork of luarocks used to generate nix lua derivations from rockspecs
+   luarocks-nix = toLuaModule (callPackage ../development/tools/misc/luarocks/luarocks-nix.nix { });
+ 
++ lua-pam = callPackage({fetchFromGitHub, linux-pam, openpam}: buildLuaPackage rec {
++    pname = "lua-pam";
++    version = "unstable-2015-07-03";
++    # Needed for `disabled`, overridden in buildLuaPackage
++    name = "${pname}-${version}";
++
++    src = fetchFromGitHub {
++      owner = "devurandom";
++      repo = "lua-pam";
++      rev = "3818ee6346a976669d74a5cbc2a83ad2585c5953";
++      hash = "sha256-YlMZ5mM9Ij/9yRmgA0X1ahYVZMUx8Igj5OBvAMskqTg=";
++      fetchSubmodules = true;
++    };
++
++    # The makefile tries to link to `-llua<luaversion>`
++    LUA_LIBS = "-llua";
++
++    buildInputs = lib.optionals stdenv.isLinux [linux-pam]
++      ++ lib.optionals stdenv.isDarwin [openpam];
++
++    installPhase = ''
++      runHook preInstall
++
++      install -Dm755 pam.so $out/lib/lua/${lua.luaversion}/pam.so
++
++      runHook postInstall
++    '';
++
++    # The package does not build with lua 5.4 or luaJIT
++    disabled = luaAtLeast "5.4" || isLuaJIT;
++
++    meta = with lib; {
++      description = "Lua module for PAM authentication";
++      homepage = "https://github.com/devurandom/lua-pam";
++      license = licenses.mit;
++      maintainers = with maintainers; [ traxys ];
++    };
++ }) {};
++
+  lua-resty-core = callPackage ({ fetchFromGitHub }: buildLuaPackage rec {
+     pname = "lua-resty-core";
+     version = "0.1.24";

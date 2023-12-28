@@ -1,196 +1,47 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud: fix nginx routing to store and nix apps
-Date: Thu, 28 Dec 2023 18:49:52 +0000
-Message-ID: <277382.patch.bae5e6516269@nixpkgs.nixlore.dev>
-In-Reply-To: <277382@nixpkgs.nixlore.dev>
-References: <277382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] sbcl: 2.3.11 -> 2.4.0
+Date: Thu, 28 Dec 2023 18:50:06 +0000
+Message-ID: <277383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277382/commits/bae5e6516269cc804974ef2d5f494d46f7a012c1
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277383
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #277206
+## Description of changes
 
-The bug mentioned above was a symptom of the issue fixed here: when
-opening the `forms` app which is installed via `extraApps` (or the
-app store) the site wouldn't work because `.mjs` files had the wrong
-Content-Type.
+## Things done
 
-The actual problem got fixed already[1], however this config was not
-used for stuff from `/nix-apps` & `/store-apps` which had their own
-location section with only a `root ;` statement.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-In fact, this setup isn't strictly supported by Nextcloud upstream[2],
-so to fix this for good, I decided to follow the upstream suggestion for
-app directories outside the server root, i.e. linking them back into the
-store path.
-
-This means that the module generates a new derivation now with
-
-* `services.nextcloud.package` linked into it via `lndir`.
-* under `nix-apps` is a symlink to the link farm containing all apps
-  from `services.nextcloud.extraApps`.
-* under `store-apps` is a symlink to `/var/lib/nextcloud/store-apps`.
-  Since this is only used in the NixOS module that also configures this
-  location for imperatively installed apps, this seems an OK thing to
-  do.
-
-Successfully tested the change on a productive Nextcloud 28.0.1 with
-several apps installed via `extraApps` (`forms`, `cospend`, `maps`,
-`user_saml` and a few more).
-
-[1] 292c74c7a92efe45cfdfc091fb48d8c575346a95
-[2] https://docs.nextcloud.com/server/28/admin_manual/apps_management.html#using-custom-app-directories
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 76 +++++++++++++------
- 1 file changed, 53 insertions(+), 23 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 501df47942e5..0508b51b7925 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -23,6 +23,43 @@ let
-     catch_workers_output = "yes";
-   };
- 
-+  appStores = {
-+    # default apps bundled with pkgs.nextcloudXX, e.g. files, contacts
-+    apps = {
-+      enabled = true;
-+      writable = false;
-+    };
-+    # apps installed via cfg.extraApps
-+    nix-apps = {
-+      enabled = cfg.extraApps != { };
-+      linkTarget = pkgs.linkFarm "nix-apps"
-+        (mapAttrsToList (name: path: { inherit name path; }) cfg.extraApps);
-+      writable = false;
-+    };
-+    # apps installed via the app store.
-+    store-apps = {
-+      enabled = cfg.appstoreEnable == null || cfg.appstoreEnable;
-+      linkTarget = "${cfg.home}/store-apps";
-+      writable = true;
-+    };
-+  };
-+
-+  webroot = pkgs.runCommand
-+    "${cfg.package.name or "nextcloud"}-with-apps"
-+    { }
-+    ''
-+      mkdir $out
-+      ln -sfv "${cfg.package}"/* "$out"
-+      ${concatStrings
-+        (mapAttrsToList (name: store: optionalString (store.enabled && store?linkTarget) ''
-+          if [ -e "$out"/${name} ]; then
-+            echo "Didn't expect ${name} already in $out!"
-+            exit 1
-+          fi
-+          ln -sfTv ${store.linkTarget} "$out"/${name}
-+        '') appStores)}
-+    '';
-+
-   inherit (cfg) datadir;
- 
-   phpPackage = cfg.phpPackage.buildEnv {
-@@ -45,7 +82,7 @@ let
- 
-   occ = pkgs.writeScriptBin "nextcloud-occ" ''
-     #! ${pkgs.runtimeShell}
--    cd ${cfg.package}
-+    cd ${webroot}
-     sudo=exec
-     if [[ "$USER" != nextcloud ]]; then
-       sudo='exec /run/wrappers/bin/sudo -u nextcloud --preserve-env=NEXTCLOUD_CONFIG_DIR --preserve-env=OC_PASS'
-@@ -766,7 +803,7 @@ in {
-         # When upgrading the Nextcloud package, Nextcloud can report errors such as
-         # "The files of the app [all apps in /var/lib/nextcloud/apps] were not replaced correctly"
-         # Restarting phpfpm on Nextcloud package update fixes these issues (but this is a workaround).
--        phpfpm-nextcloud.restartTriggers = [ cfg.package ];
-+        phpfpm-nextcloud.restartTriggers = [ webroot ];
- 
-         nextcloud-setup = let
-           c = cfg.config;
-@@ -800,6 +837,10 @@ in {
- 
-           nextcloudGreaterOrEqualThan = req: versionAtLeast cfg.package.version req;
- 
-+          mkAppStoreConfig = name: { enabled, writable, ... }: optionalString enabled ''
-+            [ 'path' => '${webroot}/${name}', 'url' => '/${name}', 'writable' => ${boolToString writable} ],
-+          '';
-+
-           overrideConfig = pkgs.writeText "nextcloud-config.php" ''
-             <?php
-             ${optionalString requiresReadSecretFunction ''
-@@ -828,9 +869,7 @@ in {
-             }
-             $CONFIG = [
-               'apps_paths' => [
--                ${optionalString (cfg.extraApps != { }) "[ 'path' => '${cfg.home}/nix-apps', 'url' => '/nix-apps', 'writable' => false ],"}
--                [ 'path' => '${cfg.home}/apps', 'url' => '/apps', 'writable' => false ],
--                [ 'path' => '${cfg.home}/store-apps', 'url' => '/store-apps', 'writable' => true ],
-+                ${concatStrings (mapAttrsToList mkAppStoreConfig appStores)}
-               ],
-               ${optionalString (showAppStoreSetting) "'appstoreenabled' => ${renderedAppStoreSetting},"}
-               'datadirectory' => '${datadir}/data',
-@@ -935,17 +974,16 @@ in {
-               exit 1
-             fi
- 
--            ln -sf ${cfg.package}/apps ${cfg.home}/
--
--            # Install extra apps
--            ln -sfT \
--              ${pkgs.linkFarm "nix-apps"
--                (mapAttrsToList (name: path: { inherit name path; }) cfg.extraApps)} \
--              ${cfg.home}/nix-apps
-+            ${concatMapStrings (name: ''
-+              if [ -d "${cfg.home}"/${name} ]; then
-+                echo "Cleaning up ${name}; these are now bundled in the webroot store-path!"
-+                rm -r "${cfg.home}"/${name}
-+              fi
-+            '') [ "nix-apps" "apps" ]}
- 
-             # create nextcloud directories.
-             # if the directories exist already with wrong permissions, we fix that
--            for dir in ${datadir}/config ${datadir}/data ${cfg.home}/store-apps ${cfg.home}/nix-apps; do
-+            for dir in ${datadir}/config ${datadir}/data ${cfg.home}/store-apps; do
-               if [ ! -e $dir ]; then
-                 install -o nextcloud -g nextcloud -d $dir
-               elif [ $(stat -c "%G" $dir) != "nextcloud" ]; then
-@@ -982,7 +1020,7 @@ in {
-           environment.NEXTCLOUD_CONFIG_DIR = "${datadir}/config";
-           serviceConfig.Type = "oneshot";
-           serviceConfig.User = "nextcloud";
--          serviceConfig.ExecStart = "${phpPackage}/bin/php -f ${cfg.package}/cron.php";
-+          serviceConfig.ExecStart = "${phpPackage}/bin/php -f ${webroot}/cron.php";
-         };
-         nextcloud-update-plugins = mkIf cfg.autoUpdateApps.enable {
-           after = [ "nextcloud-setup.service" ];
-@@ -1058,7 +1096,7 @@ in {
-       services.nginx.enable = mkDefault true;
- 
-       services.nginx.virtualHosts.${cfg.hostName} = {
--        root = cfg.package;
-+        root = webroot;
-         locations = {
-           "= /robots.txt" = {
-             priority = 100;
-@@ -1075,14 +1113,6 @@ in {
-               }
-             '';
-           };
--          "~ ^/store-apps" = {
--            priority = 201;
--            extraConfig = "root ${cfg.home};";
--          };
--          "~ ^/nix-apps" = {
--            priority = 201;
--            extraConfig = "root ${cfg.home};";
--          };
-           "^~ /.well-known" = {
-             priority = 210;
-             extraConfig = ''
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277383
+base-commit: 4877d206e515615648fe1b9f07177e3dee440330

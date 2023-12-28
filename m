@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.einops: remove chainer from nativeCheckInputs
-Date: Thu, 28 Dec 2023 06:23:27 +0000
-Message-ID: <277192.merged.1703744607@nixpkgs.nixlore.dev>
-In-Reply-To: <277192@nixpkgs.nixlore.dev>
-References: <277192@nixpkgs.nixlore.dev>
+Subject: Re: Bootstrap go from source
+Date: Thu, 28 Dec 2023 06:27:09 +0000
+Message-ID: <277244.c1870865117@nixpkgs.nixlore.dev>
+In-Reply-To: <277244@nixpkgs.nixlore.dev>
+References: <277244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277192
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277244#issuecomment-1870865117
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0bcc26229cbc56488a3371f6ffa3bf2364163a5.
+We used to bootstrap go from source but that only worked for x86-linux and x86-darwin. https://github.com/NixOS/nixpkgs/pull/113230
+
+I'd rather we just have a simple and consistent bootstrap across platforms we care about instead of needing to maintain cross platform bootstraps, chaining bootstrap versions and having to deal with uploading to tarballs.nixos.
+
+Strong oppose, it isn't worth the hassle.

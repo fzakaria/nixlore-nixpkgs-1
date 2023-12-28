@@ -1,62 +1,62 @@
 From: "Carlos Alexandro Becker" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Update default.nix
-Date: Thu, 28 Dec 2023 14:55:26 +0000
-Message-ID: <277350.patch.1f6745410ad9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Update default.nix
+Date: Thu, 28 Dec 2023 14:55:27 +0000
+Message-ID: <277350.patch.3e4fb8bf22af@nixpkgs.nixlore.dev>
 In-Reply-To: <277350@nixpkgs.nixlore.dev>
 References: <277350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277350/commits/1f6745410ad992592928894ea17ced216fbdbd4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277350/commits/3e4fb8bf22af420931b07d7cf10abb9a93c9ae38
 X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mkdocs-rss-plugin/default.nix              | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ .../python-modules/mkdocs-rss-plugin/default.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix b/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix
-index 87a38c9f2697..0f73dd847d9a 100644
+index 0f73dd847d9a..55d7cc5b575c 100644
 --- a/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix
 +++ b/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix
-@@ -1,14 +1,14 @@
- { lib
--, buildPythonPackage
-+, python3Packages
- , fetchFromGitHub
- }:
+@@ -5,7 +5,7 @@
  
--buildPythonPackage {
-+python3Packages.buildPythonPackage rec {
+ python3Packages.buildPythonPackage rec {
    pname = "mkdocs-rss-plugin";
-   version = "1.8.0";
+-  version = "1.8.0";
++  version = "1.15.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
-+  disabled = python3Packages.pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
+   disabled = python3Packages.pythonOlder "3.8";
+@@ -14,7 +14,7 @@ python3Packages.buildPythonPackage rec {
      owner = "Guts";
-@@ -16,12 +16,18 @@ buildPythonPackage {
+     repo = "mkdocs-rss-plugin";
      rev = "refs/tags/${version}";
-     hash = "sha256-rCz1Uk5uqIsnIWw0b1oBsjAO6aK/tpVgqAX/8dVnAGw=";
+-    hash = "sha256-rCz1Uk5uqIsnIWw0b1oBsjAO6aK/tpVgqAX/8dVnAGw=";
++    hash = "sha256-sGm6uWlZeW65uorfTK8pk8ZT2AE9nmsZhe+UYVrSr+8=";
    };
--  nativeBuildInputs = [
-+
-+  nativeBuildInputs = with python3Packages; [
-     setuptools
+ 
+   nativeBuildInputs = with python3Packages; [
+@@ -26,12 +26,18 @@ python3Packages.buildPythonPackage rec {
    ];
  
--  propagatedBuildInputs = [
--    ...
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
+   propagatedBuildInputs = with python3Packages; [
+-    mkdocs
++    cachecontrol
++    feedparser
+     gitpython
++    jsonfeed
 +    mkdocs
-+    gitpython
++    mkdocs-material
++    pytest-cov
++    pytest-cov
++    requests
++    validator-collection
    ];
  
-   doCheck = false;
+-  doCheck = false;
+-
+   meta = with lib; {
+     description = "Plugin to generate a RSS feeds for created and updated pages";
+     longDescription = ''

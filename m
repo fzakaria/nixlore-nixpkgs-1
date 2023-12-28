@@ -1,31 +1,23 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maltego: init at 4.6.0
-Date: Thu, 28 Dec 2023 13:47:37 +0000
-Message-ID: <276997.rc1437678735@nixpkgs.nixlore.dev>
-In-Reply-To: <276997.rc1437675537@nixpkgs.nixlore.dev>
-References: <276997@nixpkgs.nixlore.dev> <276997.rc1437675537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] azure-cli: immutable command index & add extensions
+Date: Thu, 28 Dec 2023 13:48:54 +0000
+Message-ID: <276695.c1871194882@nixpkgs.nixlore.dev>
+In-Reply-To: <276695@nixpkgs.nixlore.dev>
+References: <276695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276997#discussion_r1437678735
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276695#issuecomment-1871194882
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maltego/package.nix b/pkgs/by-name/ma/maltego/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  buildInputs = [ jre giflib ];
-> +
-> +  installPhase = ''
-> +    mkdir -p "$out/bin"
-> +    mkdir -p "$out/share"
-> +    cp -aR . "$out/share/${pname}/"
-> +    cat > "$out/bin/${pname}" << EOF
+Thanks a lot for your contribution @katexochen, I was wondering who should maintain those extension up to date because they're like mini python pkgs.
 
-I can try it but my question is: why does it work when I build the package and generate the binary by
-```nix
-nix-build -E 'with import <nixpkgs> {}; callPackage ./package.nix {}'
-```
-while if you use `nixpkgs-preview` no? What is the correct command to use `nixpkgs-preview` to test the package?
+So far as you've mentioned there are 2 types of extension :
+- Those that can be packaged easily (don't need much dependencies)
+- Those that need to be packaged manually.
+
+There is probably a way to automate the upgrade for the first one, for now, running the query/update script manually is already a step in the right direction as we previously had no extension support.
+
+I will try and do some testing of some extension and report how it went.

@@ -1,61 +1,46 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] esphome: use pep517 build, upgrade esptool to 4.x
-Date: Thu, 28 Dec 2023 23:41:04 +0000
-Message-ID: <277437.patch.a2dfeb0dd4e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] esphome: 2023.11.6 -> 2023.12.5
+Date: Thu, 28 Dec 2023 23:41:05 +0000
+Message-ID: <277437.patch.ff120147585d@nixpkgs.nixlore.dev>
 In-Reply-To: <277437@nixpkgs.nixlore.dev>
 References: <277437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277437/commits/a2dfeb0dd4e7ae403241b46fb603af91d8b527fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277437/commits/ff120147585d81d5b400b45af740ffc4b3f2f0e9
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6000c3c94cc92c1570f52fe61406a295fc11ef39)
+https://github.com/esphome/esphome/releases/tag/2023.12.0
+https://github.com/esphome/esphome/releases/tag/2023.12.1
+https://github.com/esphome/esphome/releases/tag/2023.12.2
+https://github.com/esphome/esphome/releases/tag/2023.12.3
+https://github.com/esphome/esphome/releases/tag/2023.12.4
+https://github.com/esphome/esphome/releases/tag/2023.12.5
+(cherry picked from commit 8cd60f251eba14ef68b28d7a3fde3dd3d0d23a56)
 ---
- pkgs/tools/misc/esphome/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/esphome/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 2b683e73ed0f..6e8c3a91e278 100644
+index 6e8c3a91e278..489250776213 100644
 --- a/pkgs/tools/misc/esphome/default.nix
 +++ b/pkgs/tools/misc/esphome/default.nix
-@@ -3,7 +3,7 @@
- , python3Packages
- , fetchFromGitHub
- , platformio
--, esptool_3
-+, esptool
- , git
- }:
- 
-@@ -17,7 +17,7 @@ in
+@@ -16,14 +16,14 @@ let
+ in
  python.pkgs.buildPythonApplication rec {
    pname = "esphome";
-   version = "2023.11.6";
--  format = "setuptools";
-+  pyproject = true;
+-  version = "2023.11.6";
++  version = "2023.12.5";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = pname;
-@@ -26,6 +26,10 @@ python.pkgs.buildPythonApplication rec {
-     hash = "sha256-9LqZlhCt+7p6tnSHFhbnUzkEOJQDsg/Pd/hgd/Il0ZQ=";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-9LqZlhCt+7p6tnSHFhbnUzkEOJQDsg/Pd/hgd/Il0ZQ=";
++    hash = "sha256-ajpYwquVyznIngZKcWxI9Pyiqf4VYcWtGFRZSpi6+3I=";
    };
  
-+  nativeBuildInputs = with python.pkgs; [
-+    setuptools
-+  ];
-+
-   postPatch = ''
-     # remove all version pinning (E.g tornado==5.1.1 -> tornado)
-     sed -i -e "s/==[0-9.]*//" requirements.txt
-@@ -70,7 +74,7 @@ python.pkgs.buildPythonApplication rec {
-     # platformio is used in esphomeyaml/platformio_api.py
-     # esptool is used in esphomeyaml/__main__.py
-     # git is used in esphomeyaml/writer.py
--    "--prefix PATH : ${lib.makeBinPath [ platformio esptool_3 git ]}"
-+    "--prefix PATH : ${lib.makeBinPath [ platformio esptool git ]}"
-     "--set ESPHOME_USE_SUBPROCESS ''"
-   ];
- 
+   nativeBuildInputs = with python.pkgs; [

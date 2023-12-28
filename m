@@ -1,41 +1,79 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.accelerate: 0.24.1 -> 0.25.0
-Date: Thu, 28 Dec 2023 19:53:34 +0000
-Message-ID: <277397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.accelerate: 0.24.1 -> 0.25.0
+Date: Thu, 28 Dec 2023 19:53:35 +0000
+Message-ID: <277397.patch.09ef96738583@nixpkgs.nixlore.dev>
+In-Reply-To: <277397@nixpkgs.nixlore.dev>
+References: <277397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277397/commits/09ef96738583bba5490db540beed8eea44825853
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/277397
-base-commit: e38737469bb7819cebaaf0f7485ecdabedccb337
+ .../python-modules/accelerate/default.nix     | 21 ++++++-------------
+ 1 file changed, 6 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
+index 24ed871c4037..d607fab5194b 100644
+--- a/pkgs/development/python-modules/accelerate/default.nix
++++ b/pkgs/development/python-modules/accelerate/default.nix
+@@ -11,6 +11,7 @@
+ , packaging
+ , psutil
+ , pyyaml
++, safetensors
+ , torch
+ , evaluate
+ , parameterized
+@@ -19,26 +20,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "accelerate";
+-  version = "0.24.1";
+-  format = "pyproject";
++  version = "0.25.0";
++  pyproject = true;
++
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-DKyFb+4DUMhVUwr+sgF2IaJS9pEj2o2shGYwExfffWg=";
++    hash = "sha256-WIMOSfo9fGbevMkUHvFsA51SOiGkBO1cK388FudRDY0=";
+   };
+ 
+-  patches = [
+-    # https://github.com/huggingface/accelerate/pull/2121
+-    (fetchpatch {
+-      name = "fix-import-error-without-torch_distributed.patch";
+-      url = "https://github.com/huggingface/accelerate/commit/42048092eabd67a407ea513a62f2acde97079fbc.patch";
+-      hash = "sha256-9lvnU6z5ZEFc5RVw2bP0cGVyrwAp/pxX4ZgnmCN7qH8=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ setuptools ];
+ 
+   propagatedBuildInputs = [
+@@ -46,6 +39,7 @@ buildPythonPackage rec {
+     packaging
+     psutil
+     pyyaml
++    safetensors
+     torch
+   ];
+ 
+@@ -83,9 +77,6 @@ buildPythonPackage rec {
+   ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
+     # RuntimeError: torch_shm_manager: execl failed: Permission denied
+     "CheckpointTest"
+-  ] ++ lib.optionals (pythonAtLeast "3.11") [
+-    # python3.11 not yet supported for torch.compile
+-    "test_dynamo_extract_model"
+   ];
+ 
+   disabledTestPaths = lib.optionals (!(stdenv.isLinux && stdenv.isx86_64)) [

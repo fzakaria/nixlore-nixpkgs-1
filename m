@@ -1,57 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.python-memcached: 1.59 -> 1.60
-Date: Thu, 28 Dec 2023 22:37:33 +0000
-Message-ID: <277428.patch.ea00c860cfe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.pymemcache: add python-memcached test dependency
+Date: Thu, 28 Dec 2023 22:37:34 +0000
+Message-ID: <277428.patch.925a03e1b36a@nixpkgs.nixlore.dev>
 In-Reply-To: <277428@nixpkgs.nixlore.dev>
 References: <277428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277428/commits/ea00c860cfe8546e6516a587d20befbf08645ec4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277428/commits/925a03e1b36a709788d1897e90dcac2e9002f19d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/linsomniac/python-memcached/compare/1.59...1.60
-
-Changelog: https://github.com/linsomniac/python-memcached/releases/tag/1.60
 ---
- .../python-modules/python-memcached/default.nix      | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/pymemcache/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-memcached/default.nix b/pkgs/development/python-modules/python-memcached/default.nix
-index 27a9eed537bb..a2e30e45562d 100644
---- a/pkgs/development/python-modules/python-memcached/default.nix
-+++ b/pkgs/development/python-modules/python-memcached/default.nix
-@@ -1,25 +1,25 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, six
-+, setuptools
+diff --git a/pkgs/development/python-modules/pymemcache/default.nix b/pkgs/development/python-modules/pymemcache/default.nix
+index 68925fe7f4a9..74784a35ff95 100644
+--- a/pkgs/development/python-modules/pymemcache/default.nix
++++ b/pkgs/development/python-modules/pymemcache/default.nix
+@@ -5,6 +5,7 @@
  , mock
+ , six
  , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "python-memcached";
--  version = "1.59";
--  format = "setuptools";
-+  version = "1.60";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "linsomniac";
-     repo = "python-memcached";
-     rev = version;
--    hash = "sha256-tHqkwNloPTXOrEGtuDLu1cTw4SKJ4auv8UUbqdNp698=";
-+    hash = "sha256-ByW6WaR7OyWlKuzxVw12L0W5b88seLlIf5N5MKxiAog=";
-   };
- 
--  propagatedBuildInputs = [
--    six
-+  nativeBuildInputs = [
-+    setuptools
++, python-memcached
+ , pythonOlder
+ , zstd
+ , stdenv
+@@ -32,6 +33,7 @@ buildPythonPackage rec {
+     faker
+     mock
+     pytestCheckHook
++    python-memcached
+     zstd
    ];
  
-   nativeCheckInputs = [
+@@ -39,10 +41,7 @@ buildPythonPackage rec {
+     sed -i "/--cov/d" setup.cfg
+   '';
+ 
+-  disabledTests = [
+-    # python-memcached is not available (last release in 2017)
+-    "TestClientSocketConnect"
+-  ] ++ lib.optionals stdenv.is32bit [
++  disabledTests = lib.optionals stdenv.is32bit [
+     # test_compressed_complex is broken on 32-bit platforms
+     # this can be removed on the next version bump
+     # see also https://github.com/pinterest/pymemcache/pull/480

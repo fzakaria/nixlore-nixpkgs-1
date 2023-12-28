@@ -1,15 +1,31 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] tomcat10: 10.1.15 -> 10.1.16
-Date: Thu, 28 Dec 2023 06:53:41 +0000
-Message-ID: <270847.c1870878268@nixpkgs.nixlore.dev>
-In-Reply-To: <270847@nixpkgs.nixlore.dev>
-References: <270847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caido: init at 0.29.2
+Date: Thu, 28 Dec 2023 15:58:26 +0000
+Message-ID: <270664.rc1437751872@nixpkgs.nixlore.dev>
+In-Reply-To: <270664.patch.98cddee95bf2@nixpkgs.nixlore.dev>
+References: <270664@nixpkgs.nixlore.dev> <270664.patch.98cddee95bf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270847#issuecomment-1870878268
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270664#discussion_r1437751872
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like `nixosTests.tomcat: add anthonyroussel to maintainers` broke the eval of test. Proposed the fix as https://github.com/NixOS/nixpkgs/pull/277251
+> diff --git a/pkgs/by-name/ca/caido/package.nix b/pkgs/by-name/ca/caido/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A lightweight web security auditing toolkit";
+> +    homepage = "https://caido.io/";
+> +    changelog = "https://github.com/caido/caido/releases/tag/v${version}";
+> +    license = licenses.unfree;
+> +    maintainers = with maintainers; [ octodi ];
+
+```suggestion
+    maintainers = with maintainers; [ octodi ];
+    mainProgram = "caido";
+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+```

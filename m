@@ -1,29 +1,17 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ryzen_smu: init at 0.1.5, ryzen_monitor_ng: init at 2.0.5
-Date: Thu, 28 Dec 2023 04:25:51 +0000
-Message-ID: <271342.rc1437367510@nixpkgs.nixlore.dev>
-In-Reply-To: <271342.rc1437090170@nixpkgs.nixlore.dev>
-References: <271342@nixpkgs.nixlore.dev> <271342.rc1437090170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/switch-to-configuration: add sysinit-reactivation.target
+Date: Thu, 28 Dec 2023 23:44:38 +0000
+Message-ID: <271067.c1871627837@nixpkgs.nixlore.dev>
+In-Reply-To: <271067@nixpkgs.nixlore.dev>
+References: <271067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#discussion_r1437367510
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271067#issuecomment-1871627837
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ryzen-smu/default.nix b/pkgs/os-specific/linux/ryzen-smu/default.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +    install ryzen_smu.ko -Dm444 -t $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/ryzen_smu
-> +    install ${monitor-cpu}/bin/monitor_cpu -Dm755 -t $out/bin
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    broken = stdenv.isAarch64;
+@nikstur: [this commit](https://github.com/r-vdp/nixpkgs/commit/16a7b0373860ab9c73b8edeff2b43069580ab7e1) introduces a test that fails with the previous implementation and succeeds now, showing the problem with dbus-broker.
 
-I get it now, "broken" means it should work, but does not.
-
-I will set the platform to x86_64 instead, so aarch64 is unsupported.
+I'm sure that there must be other services that would break if their temporary files get wiped during a switch, dbus-broker is just the only one that I encountered the issue with on my own system.

@@ -1,17 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.aiohttp-zlib-ng: 0.1.2 -> 0.1.3, python311Packages.zlib-ng: 0.2.0 -> 0.4.0
-Date: Thu, 28 Dec 2023 00:17:21 +0000
-Message-ID: <277197.c1870708395@nixpkgs.nixlore.dev>
-In-Reply-To: <277197@nixpkgs.nixlore.dev>
-References: <277197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixos/lib/make-disk-image: Create build products metadata for hydra
+Date: Thu, 28 Dec 2023 00:26:15 +0000
+Message-ID: <277209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277197#issuecomment-1870708395
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277209
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missing changelog references in the commit messages.
+Bot-based backport to `release-23.11`, triggered by a label in #276930.
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277209
+base-commit: 6db1324e4c9f702631a0dfe11b10189485af9fc0

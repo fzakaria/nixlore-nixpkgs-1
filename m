@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "meditans" <meditans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunodo-cli: init at 0.10.3
-Date: Thu, 28 Dec 2023 22:15:44 +0000
-Message-ID: <275674.c1871544786@nixpkgs.nixlore.dev>
-In-Reply-To: <275674@nixpkgs.nixlore.dev>
-References: <275674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiProlog: 9.1.10 -> 9.1.21
+Date: Thu, 28 Dec 2023 22:22:39 +0000
+Message-ID: <275917.r1798476688@nixpkgs.nixlore.dev>
+In-Reply-To: <275917@nixpkgs.nixlore.dev>
+References: <275917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275674#issuecomment-1871544786
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275917#pullrequestreview-1798476688
+X-GitHub-Login: meditans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please use buildNpmPackage
+Approved.
+
+Reviewed-by: meditans <meditans@users.noreply.github.com>

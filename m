@@ -1,43 +1,23 @@
-From: "Unidealistic Raccoon" <me@ursuslotor.xyz>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komikku: 1.32.0 -> 1.33.0
-Date: Thu, 28 Dec 2023 17:55:04 +0000
-Message-ID: <277379.patch.97ffd1929254@nixpkgs.nixlore.dev>
-In-Reply-To: <277379@nixpkgs.nixlore.dev>
-References: <277379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] batman-adv: fix redefinition of skb_vlan_eth_hdr
+Date: Thu, 28 Dec 2023 17:56:45 +0000
+Message-ID: <277369.rc1437810331@nixpkgs.nixlore.dev>
+In-Reply-To: <277369.rc1437782833@nixpkgs.nixlore.dev>
+References: <277369@nixpkgs.nixlore.dev> <277369.rc1437782833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277379/commits/97ffd19292541d870ac2a1064e91777a7dde4ec1
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277369#discussion_r1437810331
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/valos/Komikku/-/compare/v1.32.0...v1.33.0
+> diff --git a/pkgs/os-specific/linux/batman-adv/default.nix b/pkgs/os-specific/linux/batman-adv/default.nix
+> @@ -16,6 +16,10 @@ stdenv.mkDerivation rec {
+>      sha256 = cfg.sha256.${pname};
+>    };
+>  
+> +  patches = [
+> +    ./fix-skb_vlan_eth_hdr-conflict-in-stable.patch
 
-Changelog: https://gitlab.com/valos/Komikku/-/releases/v1.33.0
----
- pkgs/applications/graphics/komikku/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/komikku/default.nix b/pkgs/applications/graphics/komikku/default.nix
-index d0151aa5aa0c..bbce1b15a19a 100644
---- a/pkgs/applications/graphics/komikku/default.nix
-+++ b/pkgs/applications/graphics/komikku/default.nix
-@@ -19,7 +19,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "komikku";
--  version = "1.32.0";
-+  version = "1.33.0";
- 
-   format = "other";
- 
-@@ -27,7 +27,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "valos";
-     repo = "Komikku";
-     rev = "v${version}";
--    hash = "sha256-aF7EByUQ6CO+rXfGz4ivU18N5sh0X8nGgJT94dCuN8c=";
-+    hash = "sha256-59RkynW02gxVPz48diC1Th+vtru+oHMeuArfdA2a1IU=";
-   };
- 
-   nativeBuildInputs = [
+TOFU, build it and you'll see it.

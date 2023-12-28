@@ -1,50 +1,20 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/buildenv: Hoist builder instantiation
-Date: Thu, 28 Dec 2023 14:05:17 +0000
-Message-ID: <277335.patch.dda7578745d1@nixpkgs.nixlore.dev>
-In-Reply-To: <277335@nixpkgs.nixlore.dev>
-References: <277335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-23.11] Skaware updates
+Date: Thu, 28 Dec 2023 14:05:58 +0000
+Message-ID: <277336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277335/commits/dda7578745d1d5eddf70068a4a161b24fbe17751
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277336
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/buildenv/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #275833.
 
-diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
-index 786a2ad5da02..560f59bcce7d 100644
---- a/pkgs/build-support/buildenv/default.nix
-+++ b/pkgs/build-support/buildenv/default.nix
-@@ -3,6 +3,13 @@
- 
- { buildPackages, runCommand, lib, substituteAll }:
- 
-+let
-+  builder = substituteAll {
-+    src = ./builder.pl;
-+    inherit (builtins) storeDir;
-+  };
-+in
-+
- lib.makeOverridable
- ({ name
- 
-@@ -43,13 +50,6 @@ lib.makeOverridable
- , meta ? {}
- }:
- 
--let
--  builder = substituteAll {
--    src = ./builder.pl;
--    inherit (builtins) storeDir;
--  };
--in
--
- runCommand name
-   rec {
-     inherit manifest ignoreCollisions checkCollisionContents passthru
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277336
+base-commit: eda48bc7c2ca367406281ccfd5ff12c8eea1be10

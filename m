@@ -1,41 +1,19 @@
-From: "Manuel Frischknecht" <manuel.frischknecht@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] echidna: fix broken build
-Date: Thu, 28 Dec 2023 01:05:23 +0000
-Message-ID: <277216.patch.9ce833e2bcff@nixpkgs.nixlore.dev>
-In-Reply-To: <277216@nixpkgs.nixlore.dev>
-References: <277216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.aiohttp-zlib-ng: 0.1.2 -> 0.1.3, python311Packages.zlib-ng: 0.2.0 -> 0.4.0
+Date: Thu, 28 Dec 2023 01:06:45 +0000
+Message-ID: <277197.c1870726732@nixpkgs.nixlore.dev>
+In-Reply-To: <277197@nixpkgs.nixlore.dev>
+References: <277197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277216/commits/9ce833e2bcff32bb0f8c767762ad38a7c02e6bbe
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277197#issuecomment-1870726732
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The overridden `hevm` package declared in `echnidna`s package
-is missing its `tuple` dependency, leading to failing builds:
+> What gives you that impression? The example of a package bump even has it.
 
-```
-Configuring hevm-0.51.3...
-CallStack (from HasCallStack):
-  withMetadata, called at libraries/Cabal/Cabal/src/Distribution/Simple/Utils.hs:370:14 in Cabal-3.8.1.0:Distribution.Simple.Utils
-Error: Setup: Encountered missing or private dependencies:
-tuple >=0.3.0.2 && <0.4
-```
----
- pkgs/tools/security/echidna/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+It is not explicitly written there. People like me and you probably can deduct it from knowing it but anyone new to nixpkgs will not know that.
 
-diff --git a/pkgs/tools/security/echidna/default.nix b/pkgs/tools/security/echidna/default.nix
-index 80dcba3a8038..10caf5bb82eb 100644
---- a/pkgs/tools/security/echidna/default.nix
-+++ b/pkgs/tools/security/echidna/default.nix
-@@ -20,7 +20,7 @@ let haskellPackagesOverride = haskellPackages.override {
-             hash = "sha256-H6oURBGoQWSOuPhBB+UKg2UarVzXgv1tmfDBLnOtdhU=";
-           };
-           libraryHaskellDepends = oa.libraryHaskellDepends
--                                  ++ (with haskellPackages;[githash witch]);
-+                                  ++ (with haskellPackages;[githash witch tuple]);
-         });
-       };
-     };
+Anyway, I added it in the last force push.

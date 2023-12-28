@@ -1,53 +1,61 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "Philip Munksgaard" <philip@munksgaard.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elixir-ls: 1.17.10 -> 1.18.1
-Date: Thu, 28 Dec 2023 14:34:05 +0000
-Message-ID: <277343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elixir-ls: 1.17.10 -> 1.18.1
+Date: Thu, 28 Dec 2023 14:34:06 +0000
+Message-ID: <277343.patch.c6edf4fe496c@nixpkgs.nixlore.dev>
+In-Reply-To: <277343@nixpkgs.nixlore.dev>
+References: <277343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277343/commits/c6edf4fe496c373e05308135ccdb44ea6288fe22
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-elixir-ls 1.18.0 changed the name of the `debugger.sh` (which we call `elixir-debugger`) script to `debug_adapter.sh`, so the new name in this package is `elixir-debug-adapter`.
-
-Let me know if you'd prefer a different name.
-
-cc @NixOS/beam
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+elixir-ls 1.18.0 changed the name of the `debugger.sh` (which we call
+`elixir-debugger`) script to `debug_adapter.sh`, so the new name in this package
+is `elixir-debug-adapter`.
 ---
+ pkgs/development/beam-modules/elixir-ls/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277343
-base-commit: b00bf8dc33f9ad4d0ff880d812b7d2f033c932ff
+diff --git a/pkgs/development/beam-modules/elixir-ls/default.nix b/pkgs/development/beam-modules/elixir-ls/default.nix
+index 167ffa0b5cc8..c2f688efce4d 100644
+--- a/pkgs/development/beam-modules/elixir-ls/default.nix
++++ b/pkgs/development/beam-modules/elixir-ls/default.nix
+@@ -4,12 +4,12 @@
+ 
+ let
+   pname = "elixir-ls";
+-  version = "0.17.10";
++  version = "0.18.1";
+   src = fetchFromGitHub {
+     owner = "elixir-lsp";
+     repo = "elixir-ls";
+     rev = "v${version}";
+-    hash = "sha256-LUAYfR6MNNGLaqv8EBx0JQ8KYYD7jRvez3HJFnczV+Y=";
++    hash = "sha256-o5/H2FeDXzT/ZyWtLmRs+TWJQfmuDUnnR5Brvkifn6E=";
+     fetchSubmodules = true;
+   };
+ in
+@@ -21,7 +21,7 @@ mixRelease {
+   mixFodDeps = fetchMixDeps {
+     pname = "mix-deps-${pname}";
+     inherit src version elixir;
+-    hash = "sha256-MVGYENy6/xI/ph/X0DxquigCuLK1FAEIONzoQU7TXoM=";
++    hash = "sha256-q4VKtGxrRaAhtNIJFjNN7tF+HFgU/UX9sKq0BkOIiQI=";
+   };
+ 
+   # elixir-ls is an umbrella app
+@@ -50,9 +50,9 @@ mixRelease {
+       --replace 'exec "''${dir}/launch.sh"' "exec $out/lib/launch.sh"
+     chmod +x $out/bin/elixir-ls
+ 
+-    substitute release/debugger.sh $out/bin/elixir-debugger \
++    substitute release/debug_adapter.sh $out/bin/elixir-debug-adapter \
+       --replace 'exec "''${dir}/launch.sh"' "exec $out/lib/launch.sh"
+-    chmod +x $out/bin/elixir-debugger
++    chmod +x $out/bin/elixir-debug-adapter
+     # prepare the launcher
+     substituteInPlace $out/lib/launch.sh \
+       --replace "ERL_LIBS=\"\$SCRIPTPATH:\$ERL_LIBS\"" \

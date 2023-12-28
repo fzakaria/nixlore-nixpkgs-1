@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lua-pam: init at unstable-2015-07-03
-Date: Thu, 28 Dec 2023 21:37:21 +0000
-Message-ID: <277393.c1871504929@nixpkgs.nixlore.dev>
-In-Reply-To: <277393@nixpkgs.nixlore.dev>
-References: <277393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{-bin,}: 2023.1224.0 -> 2023.1229.0
+Date: Thu, 28 Dec 2023 21:37:28 +0000
+Message-ID: <277401.r1798427906@nixpkgs.nixlore.dev>
+In-Reply-To: <277401@nixpkgs.nixlore.dev>
+References: <277401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277393#issuecomment-1871504929
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277401#pullrequestreview-1798427906
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277393` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

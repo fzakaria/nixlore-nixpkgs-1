@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] teams-for-linux: 1.3.22 -> 1.4.1
-Date: Thu, 28 Dec 2023 17:20:33 +0000
-Message-ID: <276891.merged.1703784033@nixpkgs.nixlore.dev>
-In-Reply-To: <276891@nixpkgs.nixlore.dev>
-References: <276891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tor-browser: 13.0.6 -> 13.0.8, mullvad-browser: 13.0.6 -> 13.0.7
+Date: Thu, 28 Dec 2023 17:24:29 +0000
+Message-ID: <276814.merged.1703784269@nixpkgs.nixlore.dev>
+In-Reply-To: <276814@nixpkgs.nixlore.dev>
+References: <276814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276814
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 95c7ab7555072c58ac6853b9fcbc84e240f1be8f.
+Merged into master as d2732832714866986c2a8cf8c6e04e895fdd8486.

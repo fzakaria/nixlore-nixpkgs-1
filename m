@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.connexion: 2.14.2 -> 3.0.1
-Date: Tue, 26 Dec 2023 16:40:44 +0000
-Message-ID: <262544.closed.1703608844@nixpkgs.nixlore.dev>
-In-Reply-To: <262544@nixpkgs.nixlore.dev>
-References: <262544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/flatpak: pass system icons and fonts
+Date: Thu, 28 Dec 2023 05:19:08 +0000
+Message-ID: <262462.c1870833501@nixpkgs.nixlore.dev>
+In-Reply-To: <262462@nixpkgs.nixlore.dev>
+References: <262462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262544
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262462#issuecomment-1870833501
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3158

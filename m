@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flare-signal: 0.10.0 -> 0.11.0
-Date: Thu, 28 Dec 2023 11:56:59 +0000
-Message-ID: <277122.merged.1703764619@nixpkgs.nixlore.dev>
-In-Reply-To: <277122@nixpkgs.nixlore.dev>
-References: <277122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatty: 0.7.3 -> 0.8.0
+Date: Thu, 28 Dec 2023 11:58:21 +0000
+Message-ID: <277121.merged.1703764701@nixpkgs.nixlore.dev>
+In-Reply-To: <277121@nixpkgs.nixlore.dev>
+References: <277121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277121
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86fe3659fe7c7a475c8c6410e6d27b517eb9b6a4.
+Merged into master as 1e2da934918c22f6999b5d4f025635d0e4a2edb6.

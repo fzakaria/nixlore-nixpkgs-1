@@ -1,17 +1,27 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets: fix broken aarch64 build due to missing plugin test
-Date: Thu, 28 Dec 2023 18:14:23 +0000
-Message-ID: <277032.c1871393247@nixpkgs.nixlore.dev>
-In-Reply-To: <277032@nixpkgs.nixlore.dev>
-References: <277032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/languagetool: add jvm options
+Date: Thu, 28 Dec 2023 18:24:08 +0000
+Message-ID: <276692.rc1437821371@nixpkgs.nixlore.dev>
+In-Reply-To: <276692.rc1437161197@nixpkgs.nixlore.dev>
+References: <276692@nixpkgs.nixlore.dev> <276692.rc1437161197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277032#issuecomment-1871393247
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276692#discussion_r1437821371
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig @doronbehar  @lovesegfault  @pjones
+> diff --git a/nixos/modules/services/misc/languagetool.nix b/nixos/modules/services/misc/languagetool.nix
+> @@ -42,18 +45,29 @@ in {
+> [...]
+>          for supported settings.
+>        '';
+>      };
+> +
+> +    jrePackage = mkPackageOption pkgs "jre" { };
+> +
+> +    jvmOptions = mkOption {
+> +      description = lib.mdDoc "Extra command line options for the JVM running languagetool.";
 
-I just realized that ofborg didn't assign this PR to anyone (I assume that's because there are multiple instances of this package?), so I thought I'd better tag you directly.
+Done

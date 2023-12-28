@@ -1,61 +1,48 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.array-record: improve eval error
-Date: Thu, 28 Dec 2023 16:29:07 +0000
-Message-ID: <277364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.array-record: improde eval error
+Date: Thu, 28 Dec 2023 16:29:08 +0000
+Message-ID: <277364.patch.a49549ec995f@nixpkgs.nixlore.dev>
+In-Reply-To: <277364@nixpkgs.nixlore.dev>
+References: <277364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277364/commits/a49549ec995fc202781cfc1aa2f944215ef3a738
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before the change access to non-existent `.cp312` attribute caused irrecoverable eval failure:
+Before the change access to non-existent `.cp312` attribute caused
+irrecoverable eval failure:
 
     $ nix build --no-link -f. python312Packages.array-data
     ...
     error: attribute 'cp312' missing
 
-After the change we use `throw` fallback to turn the error into recoverable:
+After the change we use `throw` fallback to turn the error into
+recoverable:
 
     $ nix build --no-link -f. python312Packages.array-data
     ...
     error: array-record is missing hash for cp312
 
-The difference is visible when one tries to skip the derivations that throw errors. Irrecoverable eval errors do not allow skipping such derivations.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The difference is visible when one tries to skip the derivations that
+throw errors. Irrecoverable eval errors do not allow skipping such
+derivations.
 ---
+ pkgs/development/python-modules/array-record/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277364
-base-commit: 8ea626da9e10159181085dc559bed0ee954ccfe9
+diff --git a/pkgs/development/python-modules/array-record/default.nix b/pkgs/development/python-modules/array-record/default.nix
+index 0497c542fe24..3abe60f64d5e 100644
+--- a/pkgs/development/python-modules/array-record/default.nix
++++ b/pkgs/development/python-modules/array-record/default.nix
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+       cp39 = "sha256-BzMOVue7E1S1+5+XTcPELko81ujc9MbmqLhNsU7pqO0=";
+       cp310 = "sha256-eUD9pQu9GsbV8MPD1MiF3Ihr+zYioSOo6P15hYIwPYo=";
+       cp311 = "sha256-rAmkI3EIZPYiXrxFowfDC0Gf3kRw0uX0i6Kx6Zu+hNM=";
+-    }.${pyShortVersion};
++    }.${pyShortVersion} or (throw "${pname} is missing hash for ${pyShortVersion}");
+   };
+ 
+   propagatedBuildInputs = [

@@ -1,47 +1,71 @@
-From: "david-r-cox" <david-r-cox@users.noreply.github.com>
+From: "David Cox" <david@integrated-reasoning.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] relnotes: init at 0.1.2
-Date: Thu, 28 Dec 2023 23:45:05 +0000
-Message-ID: <277438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] relnotes: init at 0.1.2
+Date: Thu, 28 Dec 2023 23:45:06 +0000
+Message-ID: <277438.patch.be5c5b714ca3@nixpkgs.nixlore.dev>
+In-Reply-To: <277438@nixpkgs.nixlore.dev>
+References: <277438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277438/commits/be5c5b714ca3d7bf3e873f5fd630e400f21d6616
 X-GitHub-Login: david-r-cox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/re/relnotes/package.nix | 46 ++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/re/relnotes/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277438
-base-commit: 417d7213447540319ff280b004460e9a06859045
+diff --git a/pkgs/by-name/re/relnotes/package.nix b/pkgs/by-name/re/relnotes/package.nix
+new file mode 100644
+index 000000000000..4cfe5b830260
+--- /dev/null
++++ b/pkgs/by-name/re/relnotes/package.nix
+@@ -0,0 +1,46 @@
++{
++  darwin,
++  fetchFromGitHub,
++  lib,
++  openssl,
++  pkg-config,
++  rustPlatform,
++  stdenv,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "relnotes";
++  version = "0.1.2";
++
++  src = fetchFromGitHub {
++    owner = "EmbarkStudios";
++    repo = "relnotes";
++    rev = "v${version}";
++    hash = "sha256-3Jv5GTB528wZRpQlJtoqqTEL0OA9Cf0htgZbS5H4Xrw=";
++  };
++
++  cargoHash = "sha256-earxhVkEhHZipvSHTKzoINIq0/PGyt6CY35mv+ksv1E=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs =
++    lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ]
++    ++ lib.optionals stdenv.isLinux [ (lib.getDev openssl) ];
++
++  strictDeps = true;
++
++  doCheck = true;
++
++  meta = {
++    homepage = "https://github.com/EmbarkStudios/relnotes";
++    description = "Automatic GitHub Release Notes";
++    changelog = "https://github.com/EmbarkStudios/relnotes/blob/${src.rev}/CHANGELOG.md";
++    license = with lib.licenses; [
++      asl20
++      mit
++    ];
++    mainProgram = "relnotes";
++    maintainers = with lib.maintainers; [ david-r-cox ];
++    platforms = lib.platforms.darwin;
++  };
++}

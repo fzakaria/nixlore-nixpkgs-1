@@ -1,40 +1,31 @@
 From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iperf: 3.15 -> 3.16
-Date: Thu, 28 Dec 2023 02:02:31 +0000
-Message-ID: <277036.r1797606041@nixpkgs.nixlore.dev>
-In-Reply-To: <277036@nixpkgs.nixlore.dev>
-References: <277036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bupstash: init module
+Date: Thu, 28 Dec 2023 02:16:20 +0000
+Message-ID: <276866.rc1437332912@nixpkgs.nixlore.dev>
+In-Reply-To: <276866.patch.71cd2b435e6a@nixpkgs.nixlore.dev>
+References: <276866@nixpkgs.nixlore.dev> <276866.patch.71cd2b435e6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277036#pullrequestreview-1797606041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#discussion_r1437332912
 X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/backup/bupstash.nix b/nixos/modules/services/backup/bupstash.nix
+> @@ -0,0 +1,296 @@
+> [...]
+> +  bupstash = "${cfg.package}/bin/bupstash";
+> +  defaultUser = "bupstash-server";
+> +in
+> +{
+> +  meta.maintainers = [ lib.maintainers.thubrecht ];
+> +
+> +  options.services.bupstash = {
+> +    enable = mkEnableOption "bupstash backup service.";
 
-Builds and seems to work:
+```suggestion
+    enable = mkEnableOption "bupstash backup service";
+```
 
-Result of `nixpkgs-review pr 277036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages built:
-
-- bcc (linuxKernel.packages.linux_4_19.bcc ,linuxKernel.packages.linux_4_19_hardened.bcc ,linuxKernel.packages.linux_5_10.bcc ,linuxKernel.packages.linux_5_10_hardened.bcc ,linuxKernel.packages.linux_5_15.bcc ,linuxKernel.packages.linux_5_15_hardened.bcc ,linuxKernel.packages.linux_5_4.bcc ,linuxKernel.packages.linux_5_4_hardened.bcc ,linuxKernel.packages.linux_6_1.bcc ,linuxKernel.packages.linux_6_1_hardened.bcc ,linuxKernel.packages.linux_6_5.bcc ,linuxKernel.packages.linux_6_5_hardened.bcc ,linuxKernel.packages.linux_6_6.bcc ,linuxKernel.packages.linux_6_6_hardened.bcc ,linuxKernel.packages.linux_hardened.bcc ,linuxKernel.packages.linux_latest_libre.bcc ,linuxKernel.packages.linux_libre.bcc ,linuxKernel.packages.linux_lqx.bcc ,linuxKernel.packages.linux_testing_bcachefs.bcc ,linuxKernel.packages.linux_xanmod.bcc ,linuxKernel.packages.linux_xanmod_latest.bcc ,linuxKernel.packages.linux_xanmod_stable.bcc ,linuxKernel.packages.linux_zen.bcc ,linuxPackages-libre.bcc ,linuxPackages.bcc ,linuxPackages_4_19_hardened.bcc ,linuxPackages_5_10_hardened.bcc ,linuxPackages_5_15_hardened.bcc ,linuxPackages_5_4_hardened.bcc ,linuxPackages_6_1_hardened.bcc ,linuxPackages_6_5_hardened.bcc ,linuxPackages_6_6_hardened.bcc ,linuxPackages_hardened.bcc ,linuxPackages_latest-libre.bcc ,linuxPackages_latest.bcc ,linuxPackages_lqx.bcc ,linuxPackages_testing_bcachefs.bcc ,linuxPackages_xanmod.bcc ,linuxPackages_xanmod_latest.bcc ,linuxPackages_xanmod_stable.bcc ,linuxPackages_zen.bcc)
-- bcc.man (linuxKernel.packages.linux_4_19.bcc.man ,linuxKernel.packages.linux_4_19_hardened.bcc.man ,linuxKernel.packages.linux_5_10.bcc.man ,linuxKernel.packages.linux_5_10_hardened.bcc.man ,linuxKernel.packages.linux_5_15.bcc.man ,linuxKernel.packages.linux_5_15_hardened.bcc.man ,linuxKernel.packages.linux_5_4.bcc.man ,linuxKernel.packages.linux_5_4_hardened.bcc.man ,linuxKernel.packages.linux_6_1.bcc.man ,linuxKernel.packages.linux_6_1_hardened.bcc.man ,linuxKernel.packages.linux_6_5.bcc.man ,linuxKernel.packages.linux_6_5_hardened.bcc.man ,linuxKernel.packages.linux_6_6.bcc.man ,linuxKernel.packages.linux_6_6_hardened.bcc.man ,linuxKernel.packages.linux_hardened.bcc.man ,linuxKernel.packages.linux_latest_libre.bcc.man ,linuxKernel.packages.linux_libre.bcc.man ,linuxKernel.packages.linux_lqx.bcc.man ,linuxKernel.packages.linux_testing_bcachefs.bcc.man ,linuxKernel.packages.linux_xanmod.bcc.man ,linuxKernel.packages.linux_xanmod_latest.bcc.man ,linuxKernel.packages.linux_xanmod_stable.bcc.man ,linuxKernel.packages.linux_zen.bcc.man ,linuxPackages-libre.bcc.man ,linuxPackages.bcc.man ,linuxPackages_4_19_hardened.bcc.man ,linuxPackages_5_10_hardened.bcc.man ,linuxPackages_5_15_hardened.bcc.man ,linuxPackages_5_4_hardened.bcc.man ,linuxPackages_6_1_hardened.bcc.man ,linuxPackages_6_5_hardened.bcc.man ,linuxPackages_6_6_hardened.bcc.man ,linuxPackages_hardened.bcc.man ,linuxPackages_latest-libre.bcc.man ,linuxPackages_latest.bcc.man ,linuxPackages_lqx.bcc.man ,linuxPackages_testing_bcachefs.bcc.man ,linuxPackages_xanmod.bcc.man ,linuxPackages_xanmod_latest.bcc.man ,linuxPackages_xanmod_stable.bcc.man ,linuxPackages_zen.bcc.man)
-- bpftrace (linuxKernel.packages.linux_4_19.bpftrace ,linuxKernel.packages.linux_4_19_hardened.bpftrace ,linuxKernel.packages.linux_5_10.bpftrace ,linuxKernel.packages.linux_5_10_hardened.bpftrace ,linuxKernel.packages.linux_5_15.bpftrace ,linuxKernel.packages.linux_5_15_hardened.bpftrace ,linuxKernel.packages.linux_5_4.bpftrace ,linuxKernel.packages.linux_5_4_hardened.bpftrace ,linuxKernel.packages.linux_6_1.bpftrace ,linuxKernel.packages.linux_6_1_hardened.bpftrace ,linuxKernel.packages.linux_6_5.bpftrace ,linuxKernel.packages.linux_6_5_hardened.bpftrace ,linuxKernel.packages.linux_6_6.bpftrace ,linuxKernel.packages.linux_6_6_hardened.bpftrace ,linuxKernel.packages.linux_hardened.bpftrace ,linuxKernel.packages.linux_latest_libre.bpftrace ,linuxKernel.packages.linux_libre.bpftrace ,linuxKernel.packages.linux_lqx.bpftrace ,linuxKernel.packages.linux_testing_bcachefs.bpftrace ,linuxKernel.packages.linux_xanmod.bpftrace ,linuxKernel.packages.linux_xanmod_latest.bpftrace ,linuxKernel.packages.linux_xanmod_stable.bpftrace ,linuxKernel.packages.linux_zen.bpftrace ,linuxPackages-libre.bpftrace ,linuxPackages.bpftrace ,linuxPackages_4_19_hardened.bpftrace ,linuxPackages_5_10_hardened.bpftrace ,linuxPackages_5_15_hardened.bpftrace ,linuxPackages_5_4_hardened.bpftrace ,linuxPackages_6_1_hardened.bpftrace ,linuxPackages_6_5_hardened.bpftrace ,linuxPackages_6_6_hardened.bpftrace ,linuxPackages_hardened.bpftrace ,linuxPackages_latest-libre.bpftrace ,linuxPackages_latest.bpftrace ,linuxPackages_lqx.bpftrace ,linuxPackages_testing_bcachefs.bpftrace ,linuxPackages_xanmod.bpftrace ,linuxPackages_xanmod_latest.bpftrace ,linuxPackages_xanmod_stable.bpftrace ,linuxPackages_zen.bpftrace)
-- bpftrace.man (linuxKernel.packages.linux_4_19.bpftrace.man ,linuxKernel.packages.linux_4_19_hardened.bpftrace.man ,linuxKernel.packages.linux_5_10.bpftrace.man ,linuxKernel.packages.linux_5_10_hardened.bpftrace.man ,linuxKernel.packages.linux_5_15.bpftrace.man ,linuxKernel.packages.linux_5_15_hardened.bpftrace.man ,linuxKernel.packages.linux_5_4.bpftrace.man ,linuxKernel.packages.linux_5_4_hardened.bpftrace.man ,linuxKernel.packages.linux_6_1.bpftrace.man ,linuxKernel.packages.linux_6_1_hardened.bpftrace.man ,linuxKernel.packages.linux_6_5.bpftrace.man ,linuxKernel.packages.linux_6_5_hardened.bpftrace.man ,linuxKernel.packages.linux_6_6.bpftrace.man ,linuxKernel.packages.linux_6_6_hardened.bpftrace.man ,linuxKernel.packages.linux_hardened.bpftrace.man ,linuxKernel.packages.linux_latest_libre.bpftrace.man ,linuxKernel.packages.linux_libre.bpftrace.man ,linuxKernel.packages.linux_lqx.bpftrace.man ,linuxKernel.packages.linux_testing_bcachefs.bpftrace.man ,linuxKernel.packages.linux_xanmod.bpftrace.man ,linuxKernel.packages.linux_xanmod_latest.bpftrace.man ,linuxKernel.packages.linux_xanmod_stable.bpftrace.man ,linuxKernel.packages.linux_zen.bpftrace.man ,linuxPackages-libre.bpftrace.man ,linuxPackages.bpftrace.man ,linuxPackages_4_19_hardened.bpftrace.man ,linuxPackages_5_10_hardened.bpftrace.man ,linuxPackages_5_15_hardened.bpftrace.man ,linuxPackages_5_4_hardened.bpftrace.man ,linuxPackages_6_1_hardened.bpftrace.man ,linuxPackages_6_5_hardened.bpftrace.man ,linuxPackages_6_6_hardened.bpftrace.man ,linuxPackages_hardened.bpftrace.man ,linuxPackages_latest-libre.bpftrace.man ,linuxPackages_latest.bpftrace.man ,linuxPackages_lqx.bpftrace.man ,linuxPackages_testing_bcachefs.bpftrace.man ,linuxPackages_xanmod.bpftrace.man ,linuxPackages_xanmod_latest.bpftrace.man ,linuxPackages_xanmod_stable.bpftrace.man ,linuxPackages_zen.bpftrace.man)
-- iperf (iperf3)
-- iperf.man (iperf3.man)
-- iperf3d
-- oci-seccomp-bpf-hook (linuxPackages.oci-seccomp-bpf-hook)
-- oci-seccomp-bpf-hook.man (linuxPackages.oci-seccomp-bpf-hook.man)
-- linuxPackages.system76-scheduler (linuxPackages-libre.system76-scheduler ,linuxPackages_4_19_hardened.system76-scheduler ,linuxPackages_5_10_hardened.system76-scheduler ,linuxPackages_5_15_hardened.system76-scheduler ,linuxPackages_5_4_hardened.system76-scheduler ,linuxPackages_6_1_hardened.system76-scheduler ,linuxPackages_6_5_hardened.system76-scheduler ,linuxPackages_6_6_hardened.system76-scheduler ,linuxPackages_hardened.system76-scheduler ,linuxPackages_latest-libre.system76-scheduler ,linuxPackages_latest.system76-scheduler ,linuxPackages_lqx.system76-scheduler ,linuxPackages_testing_bcachefs.system76-scheduler ,linuxPackages_xanmod.system76-scheduler ,linuxPackages_xanmod_latest.system76-scheduler ,linuxPackages_xanmod_stable.system76-scheduler ,linuxPackages_zen.system76-scheduler)
-- mininet
-- mininet.py (python311Packages.mininet-python ,python311Packages.mininet-python.py)
-- picosnitch
-- picosnitch.dist
-- python310Packages.mininet-python (python310Packages.mininet-python.py)
-- sockdump
-
-Reviewed-by: NetaliDev <NetaliDev@users.noreply.github.com>
+The `.` will be added automatically.

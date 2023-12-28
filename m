@@ -1,20 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] lighttpd.meta.mainProgram: init
-Date: Thu, 28 Dec 2023 14:02:37 +0000
-Message-ID: <277334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lighttpd.meta.mainProgram: init
+Date: Thu, 28 Dec 2023 14:02:38 +0000
+Message-ID: <277334.patch.7a67ffe82ab2@nixpkgs.nixlore.dev>
+In-Reply-To: <277334@nixpkgs.nixlore.dev>
+References: <277334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277334/commits/7a67ffe82ab2d396001daafb2b34ec5029d738ce
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #275830.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 32fdee50cb7598bb42ecca198be1f2a9dd864d07)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/277334
-base-commit: eda48bc7c2ca367406281ccfd5ff12c8eea1be10
+ pkgs/servers/http/lighttpd/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
+index 7a5d6f5e556d..7f457108f8e6 100644
+--- a/pkgs/servers/http/lighttpd/default.nix
++++ b/pkgs/servers/http/lighttpd/default.nix
+@@ -77,5 +77,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.bsd3;
+     platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ bjornfor brecht ];
++    mainProgram = "lighttpd";
+   };
+ }

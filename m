@@ -1,27 +1,22 @@
-From: "syedmoizurrehman" <syedmoizurrehman@users.noreply.github.com>
+From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.simple-term-menu: init at 1.6.4
-Date: Thu, 28 Dec 2023 15:49:26 +0000
-Message-ID: <274960.rc1437747084@nixpkgs.nixlore.dev>
-In-Reply-To: <274960.rc1437396662@nixpkgs.nixlore.dev>
-References: <274960@nixpkgs.nixlore.dev> <274960.rc1437396662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cupsd: allow cups package override
+Date: Thu, 28 Dec 2023 16:59:04 +0000
+Message-ID: <274807.rc1437784426@nixpkgs.nixlore.dev>
+In-Reply-To: <274807.rc1429085917@nixpkgs.nixlore.dev>
+References: <274807@nixpkgs.nixlore.dev> <274807.rc1429085917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274960#discussion_r1437747084
-X-GitHub-Login: syedmoizurrehman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274807#discussion_r1437784426
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/simple-term-menu/default.nix b/pkgs/development/python-modules/simple-term-menu/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  nativeBuildInputs = [ setuptools ];
-> +
-> +  disabled = pythonOlder "3.4";
-> +
-> +  pname = "simple-term-menu";
-> +  version = "1.6.4";
-> +
-> +  src = fetchPypi {
+> diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
+> @@ -140,6 +141,8 @@ in
+>          '';
+>        };
+>  
+> +      cups.package = lib.mkPackageOption pkgs "cups" {};
 
-Makes sense, I have updated the order.
+done!

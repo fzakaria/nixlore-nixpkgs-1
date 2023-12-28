@@ -1,68 +1,54 @@
-From: "traxys" <quentin+dev@familleboyer.net>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaPackages.lua-pam: init at unstable-2015-07-03
-Date: Thu, 28 Dec 2023 19:45:13 +0000
-Message-ID: <277393.patch.775b3f758598@nixpkgs.nixlore.dev>
-In-Reply-To: <277393@nixpkgs.nixlore.dev>
-References: <277393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] backgroundremover: init at 0.2.6
+Date: Thu, 28 Dec 2023 19:47:31 +0000
+Message-ID: <277394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277393/commits/775b3f7585988703cb31104b727220b8b94c69d3
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/lua-packages.nix | 39 +++++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
+## Description of changes
+Basically I copypasted what still isn't there from https://github.com/NixOS/nixpkgs/pull/231950, updated what has updates (in this case backgroundremover only) and tested if it works with a random car image from the internet.
 
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 014cf6d394f9..f4868822463b 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -59,6 +59,45 @@ rec {
-   # a fork of luarocks used to generate nix lua derivations from rockspecs
-   luarocks-nix = toLuaModule (callPackage ../development/tools/misc/luarocks/luarocks-nix.nix { });
- 
-+ lua-pam = callPackage({fetchFromGitHub, linux-pam, openpam}: buildLuaPackage rec {
-+    pname = "lua-pam";
-+    version = "unstable-2015-07-03";
-+    # Needed for `disabled`, overridden in buildLuaPackage
-+    name = "${pname}-${version}";
-+
-+    src = fetchFromGitHub {
-+      owner = "devurandom";
-+      repo = "lua-pam";
-+      rev = "3818ee6346a976669d74a5cbc2a83ad2585c5953";
-+      hash = "sha256-YlMZ5mM9Ij/9yRmgA0X1ahYVZMUx8Igj5OBvAMskqTg=";
-+      fetchSubmodules = true;
-+    };
-+
-+    # The makefile tries to link to `-llua<luaversion>`
-+    LUA_LIBS = "-llua";
-+
-+    buildInputs = lib.optionals stdenv.isLinux [linux-pam]
-+      ++ lib.optionals stdenv.isDarwin [openpam];
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      install -Dm755 pam.so $out/lib/lua/${lua.luaversion}/pam.so
-+
-+      runHook postInstall
-+    '';
-+
-+    # The package does not build with lua 5.4 or luaJIT
-+    disabled = luaAtLeast "5.4" || isLuaJIT;
-+
-+    meta = with lib; {
-+      description = "Lua module for PAM authentication";
-+      homepage = "https://github.com/devurandom/lua-pam";
-+      license = licenses.mit;
-+      maintainers = with maintainers; [ traxys ];
-+    };
-+ }) {};
-+
-  lua-resty-core = callPackage ({ fetchFromGitHub }: buildLuaPackage rec {
-     pname = "lua-resty-core";
-     version = "0.1.24";
+An extra is that this implementation has `meta.mainProgram` set up so `nix run` and `lib.getExe` works fine out of the box.
+
+Thanks @JayRovacsek for the leverage!
+
+![out](https://github.com/NixOS/nixpkgs/assets/15693688/74390b5d-5cec-4a24-a29c-93d2fb825f8b)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277394
+base-commit: e5d75daa715cbaee8b989f58884a31c0be00a8a0

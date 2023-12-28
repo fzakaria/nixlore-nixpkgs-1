@@ -1,8 +1,8 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "pinentry: drop gtk2"
-Date: Thu, 28 Dec 2023 21:57:28 +0000
-Message-ID: <276143.closed.1703800648@nixpkgs.nixlore.dev>
+Date: Thu, 28 Dec 2023 21:57:30 +0000
+Message-ID: <276143.reopened.1703800650@nixpkgs.nixlore.dev>
 In-Reply-To: <276143@nixpkgs.nixlore.dev>
 References: <276143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

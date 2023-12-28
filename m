@@ -1,58 +1,49 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_imgp:_2.8_=E2=86=92_2.9?=
-Date: Thu, 28 Dec 2023 21:11:49 +0000
-Message-ID: <277412.patch.8324b5104b99@nixpkgs.nixlore.dev>
-In-Reply-To: <277412@nixpkgs.nixlore.dev>
-References: <277412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixos/lxd-agent: add system path for exec
+Date: Thu, 28 Dec 2023 21:13:30 +0000
+Message-ID: <277413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277412/commits/8324b5104b99b8e8ad7dc69cddf79ec50c712a91
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277413
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/imgp/default.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/graphics/imgp/default.nix b/pkgs/applications/graphics/imgp/default.nix
-index 89887c9f4e87..995aaf2599df 100644
---- a/pkgs/applications/graphics/imgp/default.nix
-+++ b/pkgs/applications/graphics/imgp/default.nix
-@@ -1,21 +1,17 @@
--{ lib, fetchFromGitHub, buildPythonApplication, pillow, imgp }:
-+{ lib, fetchFromGitHub, buildPythonApplication, pythonOlder, pillow }:
- 
- buildPythonApplication rec {
-   pname = "imgp";
--  version = "2.8";
-+  version = "2.9";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "jarun";
--    repo = pname;
-+    repo = "imgp";
-     rev = "v${version}";
--    sha256 = "1miabaxd5pwxn0va4drzj1d4ppxvyqsrrd4xw1j6qr52yci0lms8";
-+    hash = "sha256-yQ2BzOBn6Bl9ieZkREKsj1zLnoPcf0hZhZ90Za5kiKA=";
-   };
- 
--  postPatch = ''
--    substituteInPlace imgp \
--      --replace "Image.ANTIALIAS" "Image.Resampling.LANCZOS"
--  '';
--
-   propagatedBuildInputs = [ pillow ];
- 
-   installFlags = [
-@@ -36,7 +32,7 @@ buildPythonApplication rec {
-   meta = with lib; {
-     description = "High-performance CLI batch image resizer & rotator";
-     homepage = "https://github.com/jarun/imgp";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Plus;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ sikmir ];
-   };
+(cherry picked from commit 3f8b1d2d26364f9f627055387804900f3f1e0624)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277413
+base-commit: 016efd845c170ac65a27d00b7af523849974b500

@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.aiohttp-zlib-ng: 0.1.2 -> 0.1.3, python311Packages.zlib-ng: 0.2.0 -> 0.4.0
-Date: Thu, 28 Dec 2023 00:51:11 +0000
-Message-ID: <277197.c1870721003@nixpkgs.nixlore.dev>
-In-Reply-To: <277197@nixpkgs.nixlore.dev>
-References: <277197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] edgedb: 3.4.0 -> 4.0.2
+Date: Thu, 28 Dec 2023 00:52:22 +0000
+Message-ID: <277193.rc1437309643@nixpkgs.nixlore.dev>
+In-Reply-To: <277193.patch.ebb198fb483e@nixpkgs.nixlore.dev>
+References: <277193@nixpkgs.nixlore.dev> <277193.patch.ebb198fb483e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277197#issuecomment-1870721003
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277193#discussion_r1437309643
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What gives you that impression? The example of a package bump even has it.
+> diff --git a/pkgs/tools/networking/edgedb/default.nix b/pkgs/tools/networking/edgedb/default.nix
+> @@ -19,21 +19,21 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "edgedb";
+>      repo = "edgedb-cli";
+> -    rev =  "v${version}";
+> -    sha256 = "sha256-w6YpjSmh517yat45l4gGdV6qWD4O3aCx/6LL5wea+RA=";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-uilotat61U6jW1NLh7fVHOujkzUSFRdpeOx+ECGsByY=";
+
+```suggestion
+    hash = "sha256-uilotat61U6jW1NLh7fVHOujkzUSFRdpeOx+ECGsByY=";
+```

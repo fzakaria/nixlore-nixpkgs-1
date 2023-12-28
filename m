@@ -1,38 +1,15 @@
-From: "Philipp Schmitt" <philipp@schmitt.co>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-replay-source: 1.6.12 -> 1.6.13
-Date: Thu, 28 Dec 2023 19:50:14 +0000
-Message-ID: <277396.patch.f9b7b6f57d65@nixpkgs.nixlore.dev>
-In-Reply-To: <277396@nixpkgs.nixlore.dev>
-References: <277396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
+Date: Thu, 28 Dec 2023 19:53:08 +0000
+Message-ID: <277394.c1871450598@nixpkgs.nixlore.dev>
+In-Reply-To: <277394@nixpkgs.nixlore.dev>
+References: <277394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277396/commits/f9b7b6f57d652b4100fede418d1ef9710f355432
-X-GitHub-Login: pschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#issuecomment-1871450598
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/obs-replay-source.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-replay-source.nix b/pkgs/applications/video/obs-studio/plugins/obs-replay-source.nix
-index 994a56d4c86d..c3987ab33ff0 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-replay-source.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-replay-source.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-replay-source";
--  version = "1.6.12";
-+  version = "1.6.13";
- 
-   src = fetchFromGitHub {
-     owner = "exeldro";
-     repo = "obs-replay-source";
-     rev = finalAttrs.version;
--    sha256 = "sha256-MzugH6r/jY5Kg7GIR8/o1BN36FenBzMnqrPUceJmbPs=";
-+    sha256 = "sha256-i64rpIVnUplA9AKZtR3xeByeawca7B00kGmEcKi7DWQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+I let nixpkgs-review running here. You will know when it's done hehe

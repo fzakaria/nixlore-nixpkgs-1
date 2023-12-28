@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] approxmc: init at 4.1.23
-Date: Thu, 28 Dec 2023 16:47:03 +0000
-Message-ID: <277278.r1798260623@nixpkgs.nixlore.dev>
-In-Reply-To: <277278@nixpkgs.nixlore.dev>
-References: <277278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] lighttpd.meta.mainProgram: init
+Date: Thu, 28 Dec 2023 16:47:07 +0000
+Message-ID: <277334.merged.1703782027@nixpkgs.nixlore.dev>
+In-Reply-To: <277334@nixpkgs.nixlore.dev>
+References: <277334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277278#pullrequestreview-1798260623
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277334
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into release-23.11 as 754caf29363787bc3b194d717c428bad2ffae598.

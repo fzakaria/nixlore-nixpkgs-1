@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amber: 0.5.9 -> 0.6.0
+Subject: Re: [PATCH 0/1] phpExtensions.grpc: use shared system grpc
 Date: Thu, 28 Dec 2023 17:23:40 +0000
-Message-ID: <277257.merged.1703784220@nixpkgs.nixlore.dev>
-In-Reply-To: <277257@nixpkgs.nixlore.dev>
-References: <277257@nixpkgs.nixlore.dev>
+Message-ID: <277292.rc1437795728@nixpkgs.nixlore.dev>
+In-Reply-To: <277292.rc1437794614@nixpkgs.nixlore.dev>
+References: <277292@nixpkgs.nixlore.dev> <277292.rc1437794614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277257
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277292#discussion_r1437795728
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdc882862a1c2c832a6fe3e89d6cec1f247dbac6.
+> diff --git a/pkgs/development/php-packages/grpc/default.nix b/pkgs/development/php-packages/grpc/default.nix
+> @@ -1,19 +1,28 @@
+> [...]
+> +    ./use-pkgconfig.patch # https://github.com/grpc/grpc/pull/35404
+> +    ./skip-darwin-test.patch # https://github.com/grpc/grpc/pull/35403
+> +  ];
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ grpc ];
+> +
+> +  checkPhase = "NO_INTERACTON=yes make test";
+
+Actually, looks like `buildPecl` already sets `checkPhase` like this, so all of these can be dropped.
+
+`buildPecl` should probably be adjusted as suggested above. But that is for a separate PR.

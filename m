@@ -1,81 +1,21 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maltego: init at 4.6.0
-Date: Thu, 28 Dec 2023 16:40:57 +0000
-Message-ID: <276997.rc1437774961@nixpkgs.nixlore.dev>
-In-Reply-To: <276997.rc1437675537@nixpkgs.nixlore.dev>
-References: <276997@nixpkgs.nixlore.dev> <276997.rc1437675537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos: opengl -> impure-drivers.opengl
+Date: Thu, 28 Dec 2023 16:54:33 +0000
+Message-ID: <276558.c1871341486@nixpkgs.nixlore.dev>
+In-Reply-To: <276558@nixpkgs.nixlore.dev>
+References: <276558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276997#discussion_r1437774961
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276558#issuecomment-1871341486
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maltego/package.nix b/pkgs/by-name/ma/maltego/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  buildInputs = [ jre giflib ];
-> +
-> +  installPhase = ''
-> +    mkdir -p "$out/bin"
-> +    mkdir -p "$out/share"
-> +    cp -aR . "$out/share/${pname}/"
-> +    cat > "$out/bin/${pname}" << EOF
+I haven't had much time to work on it and that likely won't change until April.
 
-I generated an environment by `nix-shell` by the following `shell.nix`:
-```nix
-with import <nixpkgs> {};
-stdenv.mkDerivation rec {
-  name = "env";
-  buildInputs = [
-    git
-  ];
-}
-```
-Then I run:
-```sh
-nix-shell
-nix-build -E 'with import <nixpkgs> {}; callPackage ./package.nix {}'
-cd result/bin
-./maltego
+The main point I've been stuck on is that I wanted to build a better pattern to select packages that require multiple bitnesses. For example, right now we have this ugly `package` `package32` pattern where you must set two options to change anything and it's possible to set those to different things (other than bitness) or forget to set one.
 
-WARNING: package com.apple.eawt not in java.desktop
-Config File path = /home/athena/.maltego/v4.6.0/etc/maltego.conf
-canonical: /nix/store/r12q2z73ap6g09x815shkvsq3hsi740d-openjdk-19.0.2+7
-javaHome: /nix/store/r12q2z73ap6g09x815shkvsq3hsi740d-openjdk-19.0.2+7
-resource:com/paterva/maltego/java/config/jre/TestJDK.class -> /tmp/temp11568444433374921382360422723937/TestJDK.class
-executing: /nix/store/r12q2z73ap6g09x815shkvsq3hsi740d-openjdk-19.0.2+7/bin/java -classpath /tmp/temp11568444433374921382360422723937 TestJDK, in: .
- result: 0
- command execution finished
- out: 19.0.2, 19.0.2+7-nixos, N/A, Linux, amd64
-jdkhome: /nix/store/r12q2z73ap6g09x815shkvsq3hsi740d-openjdk-19.0.2+7
-canonical: /nix/store/r12q2z73ap6g09x815shkvsq3hsi740d-openjdk-19.0.2+7
-javaHome: /nix/store/r12q2z73ap6g09x815shkvsq3hsi740d-openjdk-19.0.2+7
-executing: /nix/store/r12q2z73ap6g09x815shkvsq3hsi740d-openjdk-19.0.2+7/bin/java -classpath /tmp/temp11568444433374921382360422723937 TestJDK, in: .
- result: 0
- command execution finished
- out: 19.0.2, 19.0.2+7-nixos, N/A, Linux, amd64
-jdkhome: /nix/store/r12q2z73ap6g09x815shkvsq3hsi740d-openjdk-19.0.2+7
-canonical: /nix/store/r12q2z73ap6g09x815shkvsq3hsi740d-openjdk-19.0.2+7
-javaHome: /nix/store/r12q2z73ap6g09x815shkvsq3hsi740d-openjdk-19.0.2+7
-executing: /nix/store/r12q2z73ap6g09x815shkvsq3hsi740d-openjdk-19.0.2+7/bin/java -classpath /tmp/temp11568444433374921382360422723937 TestJDK, in: .
- result: 0
- command execution finished
- out: 19.0.2, 19.0.2+7-nixos, N/A, Linux, amd64
-jdkhome: /nix/store/r12q2z73ap6g09x815shkvsq3hsi740d-openjdk-19.0.2+7
-canonical: /nix/store/r12q2z73ap6g09x815shkvsq3hsi740d-openjdk-19.0.2+7
-javaHome: /nix/store/r12q2z73ap6g09x815shkvsq3hsi740d-openjdk-19.0.2+7
-executing: /nix/store/r12q2z73ap6g09x815shkvsq3hsi740d-openjdk-19.0.2+7/bin/java -classpath /tmp/temp11568444433374921382360422723937 TestJDK, in: .
- result: 0
- command execution finished
- out: 19.0.2, 19.0.2+7-nixos, N/A, Linux, amd64
-jdkhome: /nix/store/r12q2z73ap6g09x815shkvsq3hsi740d-openjdk-19.0.2+7
-WARNING: A terminally deprecated method in java.lang.System has been called
-WARNING: System::setSecurityManager has been called by org.netbeans.TopSecurityManager (file:/nix/store/j5mihhz5nxlr89pg91ldpb15g3zldrbm-maltego-4.6.0/share/maltego/platform/lib/boot.jar)
-WARNING: Please consider reporting this to the maintainers of org.netbeans.TopSecurityManager
-WARNING: System::setSecurityManager will be removed in a future release
-```
-and it works...
-![image](https://github.com/NixOS/nixpkgs/assets/83867734/563c6fc0-6b79-499a-84c4-9e3f42fcaafe)
+I've tried a few different things and for now the best I've come up with is building a "package selector" type which is a function from `attrset -> drv` that takes `pkgs` as an argument and returns a single package. In the implementation, you'd simply call it with the relevant package set.
+
+Again, I haven't spent as much time on this as I had hoped.

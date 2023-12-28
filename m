@@ -1,15 +1,15 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] melpa2nix: update to work with Emacs HEAD
-Date: Thu, 28 Dec 2023 13:58:17 +0000
-Message-ID: <277282.closed.1703771897@nixpkgs.nixlore.dev>
-In-Reply-To: <277282@nixpkgs.nixlore.dev>
-References: <277282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago: 1.13.1 -> 1.14.0
+Date: Thu, 28 Dec 2023 14:00:20 +0000
+Message-ID: <277263.merged.1703772020@nixpkgs.nixlore.dev>
+In-Reply-To: <277263@nixpkgs.nixlore.dev>
+References: <277263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277282
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277263
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 698caef341bb3a4ac41679c0e0b4e20eef52c9bb.

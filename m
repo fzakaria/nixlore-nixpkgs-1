@@ -1,41 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "plredmond" <plredmond@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.evohome-async: 0.4.15 -> 0.4.16
-Date: Thu, 28 Dec 2023 08:02:31 +0000
-Message-ID: <277270.patch.0dc7c4d1902a@nixpkgs.nixlore.dev>
-In-Reply-To: <277270@nixpkgs.nixlore.dev>
-References: <277270@nixpkgs.nixlore.dev>
+Subject: services.nginx.virtualHosts with forceSSL=true are open to a (minor) host-injection attack
+Date: Thu, 28 Dec 2023 08:02:38 +0000
+Message-ID: <277271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277270/commits/0dc7c4d1902aea22687660e4df0302def5171f80
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277271
+X-GitHub-Login: plredmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zxdavb/evohome-async/compare/refs/tags/0.4.15...0.4.16
----
- pkgs/development/python-modules/evohome-async/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The current implementation of `services.nginx.virtualHosts.<virtual-host>.forceSSL = true;` leaves servers open to host-header injection attacks because no default_server is in place. In particular, line 380 in [nginx/default.nix](https://github.com/NixOS/nixpkgs/blob/9c42d256323ec508af4f26094d4fc4b956c43336/nixos/modules/services/web-servers/nginx/default.nix#L373-L383), `return ${toString vhost.redirectCode} https://$host$request_uri;` uses an un-validated `$host` provided by the client request.
 
-diff --git a/pkgs/development/python-modules/evohome-async/default.nix b/pkgs/development/python-modules/evohome-async/default.nix
-index 3f8372c0c898..aaeac9b847eb 100644
---- a/pkgs/development/python-modules/evohome-async/default.nix
-+++ b/pkgs/development/python-modules/evohome-async/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "evohome-async";
--  version = "0.4.15";
-+  version = "0.4.16";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "zxdavb";
-     repo = "evohome-async";
-     rev = "refs/tags/${version}";
--    hash = "sha256-ulkLl3K62MFUzFWUdsog4Q+jJ9uZjxNvDQTaWDhkhjo=";
-+    hash = "sha256-2tcfcM/XFPP/HO+MEcXdPA6/4BUOQBuEIUWCvjUTbdg=";
-   };
- 
-   nativeBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable nginx with some virtual host.
+2. Turn on `services.nginx.virtualHosts.<virtual-host>.forceSSL` to add the redirect from http to https for that virtualhost.
+3. Make a plain-http request to your server with a bogus host header: `curl -v http://<your-server> --header 'Host: example.com'`
+
+### Behavior
+* **EXPECTED BEHAVIOR:** Redirect points at `https://<your-server>`
+* **ACTUAL BEHAVIOR:** Redirect points at `https://example.com`
+
+### Additional context
+I am not an expert on web security. The redirect definitely ought not to use the un-validated `$host` value specified by the client in its response. The practice of setting up a default_server to blackhole requests that do not match the expected host (https://github.com/h5bp/server-configs-nginx/blob/main/conf.d/.default.conf) is one mitigation.
+
+### Notify maintainers
+
+I don't see any maintainers listed in `nixpkgs/nixos/modules/services/web-servers/nginx` and there are too many people in `git blame` so I don't know who to notify.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/277271

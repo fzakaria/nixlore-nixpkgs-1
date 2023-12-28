@@ -1,12 +1,12 @@
 From: "pschmitt" <pschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] obs-studio: 29.1.3 -> 30.0.2
-Date: Thu, 28 Dec 2023 19:07:33 +0000
-Message-ID: <275544.rc1437839498@nixpkgs.nixlore.dev>
-In-Reply-To: <275544@nixpkgs.nixlore.dev>
-References: <275544@nixpkgs.nixlore.dev>
+Date: Thu, 28 Dec 2023 19:50:57 +0000
+Message-ID: <275544.rc1437855706@nixpkgs.nixlore.dev>
+In-Reply-To: <275544.rc1437839498@nixpkgs.nixlore.dev>
+References: <275544@nixpkgs.nixlore.dev> <275544.rc1437839498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275544#discussion_r1437839498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275544#discussion_r1437855706
 X-GitHub-Login: pschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  # obs development headers depend on uthash but they are not in the output
 > +  env.NIX_CFLAGS_COMPILE = "-I${obs-studio.src}/deps/uthash";
 
-This won't be necessary anymore with obs-replay-source 1.6.13:
-
-https://github.com/exeldro/obs-replay-source/commit/584c028bca8161efb32d72a0d31ba3071cfad706
+https://github.com/NixOS/nixpkgs/pull/277396

@@ -1,30 +1,19 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lighttpd.meta.mainProgram: init
-Date: Thu, 28 Dec 2023 14:02:38 +0000
-Message-ID: <277334.patch.7a67ffe82ab2@nixpkgs.nixlore.dev>
-In-Reply-To: <277334@nixpkgs.nixlore.dev>
-References: <277334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/buildNpmPackage: Hoist npmHooks into higher scope
+Date: Thu, 28 Dec 2023 14:02:46 +0000
+Message-ID: <277329.r1798121408@nixpkgs.nixlore.dev>
+In-Reply-To: <277329@nixpkgs.nixlore.dev>
+References: <277329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277334/commits/7a67ffe82ab2d396001daafb2b34ec5029d738ce
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277329#pullrequestreview-1798121408
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 32fdee50cb7598bb42ecca198be1f2a9dd864d07)
----
- pkgs/servers/http/lighttpd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Thank you for this PR!
 
-diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
-index 7a5d6f5e556d..7f457108f8e6 100644
---- a/pkgs/servers/http/lighttpd/default.nix
-+++ b/pkgs/servers/http/lighttpd/default.nix
-@@ -77,5 +77,6 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.bsd3;
-     platforms = platforms.linux ++ platforms.darwin;
-     maintainers = with maintainers; [ bjornfor brecht ];
-+    mainProgram = "lighttpd";
-   };
- }
+Could you help explain some of the motivation for this change?
+
+It makes it so you can't necessarily override nodejs version in the `buildNpmPackage` call anymore since the `nodeSrc` and the `nodeGyp` no longer would match the nodejs version in inputs (and there have been changes before that break that sort of build, e.g. between 16 and 18 iirc)

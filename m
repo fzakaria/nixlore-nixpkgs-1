@@ -1,15 +1,23 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbmuxd2: unstable-2022-02-07 -> unstable-2023-12-12
-Date: Tue, 26 Dec 2023 19:26:15 +0000
-Message-ID: <273735.merged.1703618775@nixpkgs.nixlore.dev>
-In-Reply-To: <273735@nixpkgs.nixlore.dev>
-References: <273735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib/modules: A round of assorted performance improvements
+Date: Thu, 28 Dec 2023 13:39:39 +0000
+Message-ID: <273737.rc1437674425@nixpkgs.nixlore.dev>
+In-Reply-To: <273737.patch.4b50c32ea4f5@nixpkgs.nixlore.dev>
+References: <273737@nixpkgs.nixlore.dev> <273737.patch.4b50c32ea4f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273735
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273737#discussion_r1437674425
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1fcabefe1617c4dd295774692140b2018b9f9fc.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -817,28 +817,25 @@ let
+>        };
+>  
+>    # Merge definitions of a value of a given type.
+> -  mergeDefinitions = loc: type: defs: rec {
+
+The ofborg Evaluation Performance Report shows a slight increase in heap allocations, and it seems that this `rec` may have saved some.
+The new `let` adds another `Env`, and it's unlikely to be released because of, say, the `isDefined` closure and the fact that references to options are often retained.

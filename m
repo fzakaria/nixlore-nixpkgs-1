@@ -1,51 +1,127 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-support/writers: Use builtins.is* instead of lib.types
-Date: Thu, 28 Dec 2023 13:45:20 +0000
-Message-ID: <277328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-support/writers: Use builtins.is* instead of lib.types
+Date: Thu, 28 Dec 2023 13:45:21 +0000
+Message-ID: <277328.patch.d2e152f50a6c@nixpkgs.nixlore.dev>
+In-Reply-To: <277328@nixpkgs.nixlore.dev>
+References: <277328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277328/commits/d2e152f50a6c19fcf6c46e5af5e1b91162fb479f
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 It's more efficient to use builtins than module system types.
-
-See https://github.com/NixOS/nixpkgs/pull/273935 for how much more efficient it is.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/writers/data.nix    |  6 +++---
+ pkgs/build-support/writers/scripts.nix | 21 ++++++++++++---------
+ 2 files changed, 15 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277328
-base-commit: 2fb49c23d3e2bba265934e6123bf716239719965
+diff --git a/pkgs/build-support/writers/data.nix b/pkgs/build-support/writers/data.nix
+index 45ed5360eaeb..b7dcb3dbcb98 100644
+--- a/pkgs/build-support/writers/data.nix
++++ b/pkgs/build-support/writers/data.nix
+@@ -5,7 +5,7 @@ let
+   inherit (lib)
+     last
+     optionalString
+-    types
++    isPath
+     ;
+ in
+ rec {
+@@ -24,7 +24,7 @@ rec {
+   #   myConfig = writeJSON "config.json" { hello = "world"; }
+   #
+   makeDataWriter = lib.warn "pkgs.writers.makeDataWriter is deprecated. Use pkgs.writeTextFile." ({ input ? lib.id, output ? "cp $inputPath $out" }: nameOrPath: data:
+-    assert lib.or (types.path.check nameOrPath) (builtins.match "([0-9A-Za-z._])[0-9A-Za-z._-]*" nameOrPath != null);
++    assert isPath nameOrPath || builtins.match "[0-9A-Za-z._][0-9A-Za-z._-]*" nameOrPath != null;
+     let
+       name = last (builtins.split "/" nameOrPath);
+     in
+@@ -35,7 +35,7 @@ rec {
+       } ''
+       ${output}
+ 
+-      ${optionalString (types.path.check nameOrPath) ''
++      ${optionalString (isPath nameOrPath) ''
+         mv $out tmp
+         mkdir -p $out/$(dirname "${nameOrPath}")
+         mv tmp $out/${nameOrPath}
+diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+index 184ecee68777..fd3072dcd2e6 100644
+--- a/pkgs/build-support/writers/scripts.nix
++++ b/pkgs/build-support/writers/scripts.nix
+@@ -1,5 +1,6 @@
+ { pkgs, buildPackages, lib, stdenv, libiconv, mkNugetDeps, mkNugetSource, gixy }:
+ let
++  inherit (builtins) match;
+   inherit (lib)
+     concatMapStringsSep
+     elem
+@@ -8,7 +9,9 @@ let
+     optionalString
+     stringLength
+     strings
+-    types
++    isPath
++    isString
++    head
+     ;
+ in
+ rec {
+@@ -19,8 +22,8 @@ rec {
+   #   writeBash = makeScriptWriter { interpreter = "${pkgs.bash}/bin/bash"; }
+   #   makeScriptWriter { interpreter = "${pkgs.dash}/bin/dash"; } "hello" "echo hello world"
+   makeScriptWriter = { interpreter, check ? "" }: nameOrPath: content:
+-    assert lib.or (types.path.check nameOrPath) (builtins.match "([0-9A-Za-z._])[0-9A-Za-z._-]*" nameOrPath != null);
+-    assert lib.or (types.path.check content) (types.str.check content);
++    assert (isPath nameOrPath || match "[0-9A-Za-z._][0-9A-Za-z._-]*" nameOrPath != null);
++    assert (isPath content || isString content);
+     let
+       name = last (builtins.split "/" nameOrPath);
+     in
+@@ -30,7 +33,7 @@ rec {
+         meta.mainProgram = name;
+       }
+       // (
+-        if (types.str.check content) then {
++        if (isString content) then {
+           inherit content interpreter;
+           passAsFile = [ "content" ];
+         } else {
+@@ -69,7 +72,7 @@ rec {
+         ${check} $out
+       ''}
+       chmod +x $out
+-      ${optionalString (types.path.check nameOrPath) ''
++      ${optionalString (isPath nameOrPath) ''
+         mv $out tmp
+         mkdir -p $out/$(dirname "${nameOrPath}")
+         mv tmp $out/${nameOrPath}
+@@ -82,12 +85,12 @@ rec {
+   # Examples:
+   #   writeSimpleC = makeBinWriter { compileScript = name: "gcc -o $out $contentPath"; }
+   makeBinWriter = { compileScript, strip ? true }: nameOrPath: content:
+-    assert lib.or (types.path.check nameOrPath) (builtins.match "([0-9A-Za-z._])[0-9A-Za-z._-]*" nameOrPath != null);
+-    assert lib.or (types.path.check content) (types.str.check content);
++    assert (isPath nameOrPath || match "[0-9A-Za-z._][0-9A-Za-z._-]*" nameOrPath != null);
++    assert (isPath content || isString content);
+     let
+       name = last (builtins.split "/" nameOrPath);
+     in
+-    pkgs.runCommand name ((if (types.str.check content) then {
++    pkgs.runCommand name ((if (isString content) then {
+       inherit content;
+       passAsFile = [ "content" ];
+     } else {
+@@ -102,7 +105,7 @@ rec {
+       # mach-o executables from the get-go, but need to be corrected somehow
+       # which is done by fixupPhase.
+       ${lib.optionalString pkgs.stdenvNoCC.hostPlatform.isDarwin "fixupPhase"}
+-      ${optionalString (types.path.check nameOrPath) ''
++      ${optionalString (isPath nameOrPath) ''
+         mv $out tmp
+         mkdir -p $out/$(dirname "${nameOrPath}")
+         mv tmp $out/${nameOrPath}

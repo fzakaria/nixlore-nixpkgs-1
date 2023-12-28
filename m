@@ -1,99 +1,82 @@
 From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] vegafusion: init at 1.6.9
-Date: Thu, 28 Dec 2023 19:09:30 +0000
-Message-ID: <277386.patch.cdc49f207292@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] geo-activity-playground: init at 0.38.2
+Date: Thu, 28 Dec 2023 19:09:31 +0000
+Message-ID: <277386.patch.5b66b8ac9026@nixpkgs.nixlore.dev>
 In-Reply-To: <277386@nixpkgs.nixlore.dev>
 References: <277386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277386/commits/cdc49f207292c2f555e9bf8786cee3e71b345b15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277386/commits/5b66b8ac90264745c6f52671e391f9c7cf58e80f
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests for vegafusion fail horrendously when activating them, for
-reasons I have not investigated. The package works as intended for
-geo-activity-playground, though.
 ---
- .../python-modules/vegafusion/default.nix     | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/vegafusion/default.nix
+ .../ge/geo-activity-playground/package.nix    | 57 +++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/ge/geo-activity-playground/package.nix
 
-diff --git a/pkgs/development/python-modules/vegafusion/default.nix b/pkgs/development/python-modules/vegafusion/default.nix
+diff --git a/pkgs/by-name/ge/geo-activity-playground/package.nix b/pkgs/by-name/ge/geo-activity-playground/package.nix
 new file mode 100644
-index 000000000000..3fd009dfbf5c
+index 000000000000..426ade0ab39e
 --- /dev/null
-+++ b/pkgs/development/python-modules/vegafusion/default.nix
++++ b/pkgs/by-name/ge/geo-activity-playground/package.nix
 @@ -0,0 +1,57 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3,
 +  fetchFromGitHub,
-+  altair,
-+  pandas,
-+  protobuf,
-+  psutil,
-+  pyarrow,
-+  setuptools,
-+  setuptools-scm,
-+  vegafusion-embed,
++  nix-update-script,
 +}:
-+buildPythonPackage rec {
-+  pname = "vegafusion";
-+  version = "1.6.9";
++python3.pkgs.buildPythonApplication rec {
++  pname = "geo-activity-playground";
++  version = "0.38.2";
++  src = fetchFromGitHub {
++    repo = "geo-activity-playground";
++    owner = "martin-ueding";
++    tag = version;
++    hash = "sha256-L4o4z659u0xrOmck/FLhZ694G7UdPzLDofjMumDGNog=";
++  };
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "hex-inc";
-+    repo = "vegafusion";
-+    rev = "v${version}";
-+    hash = "sha256-CItZehy5cPIU38dTOBJA5Q6Xp+4R+6OvyxHXS6L/6xc=";
-+  };
-+
-+  sourceRoot = "source/python/vegafusion";
-+
-+  patchPhase = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "setuptools_scm >= 2.0.0, <3" "setuptools_scm >= 2.0.0"
-+  '';
-+
-+  propagatedBuildInputs = [
-+    vegafusion-embed
-+    setuptools
-+    setuptools-scm
-+    protobuf
-+    # Needed for pythonImportsCheck
++  nativeBuildInputs = [ python3.pkgs.pythonRelaxDepsHook ];
++  build-system = [ python3.pkgs.poetry-core ];
++  dependencies = with python3.pkgs; [
++    shapely
++    coloredlogs
++    geojson
++    matplotlib
 +    pandas
-+    psutil
-+    pyarrow
++    scipy
++    tqdm
++    requests
++    fitdecode
++    gpxpy
++    stravalib
++    flask
 +    altair
++    tcxreader
++    pyarrow
++    vegafusion
++    vl-convert-python
++    xmltodict
++    appdirs
++    imagehash
++  ];
++  pythonRelaxDeps = [
++    "matplotlib"
++    "xmltodict"
 +  ];
 +
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "vegafusion"
-+  ];
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Serverside scaling for Vega and Altair visualizations";
++    description = "Data analysis and visualization based on GPS tracked outdoor activities";
++    homepage = "https://martin-ueding.github.io/geo-activity-playground/";
++    changelog = "https://martin-ueding.github.io/geo-activity-playground/reference/changelog/";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ antonmosich ];
-+    homepage = "https://github.com/hex-inc/vegafusion";
-+    license = lib.licenses.bsd3;
++    mainProgram = "geo-activity-playground";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e2ea11d22069..68b94f97a361 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18358,6 +18358,8 @@ self: super: with self; {
- 
-   vega-datasets = callPackage ../development/python-modules/vega-datasets { };
- 
-+  vegafusion = callPackage ../development/python-modules/vegafusion { };
-+
-   vegafusion-embed = callPackage ../development/python-modules/vegafusion-embed {
-     inherit (pkgs) protobuf;
-   };

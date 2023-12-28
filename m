@@ -1,52 +1,31 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.10.6 -> 3.11.2
-Date: Thu, 28 Dec 2023 02:35:24 +0000
-Message-ID: <277231.patch.2c22ab16b3e4@nixpkgs.nixlore.dev>
-In-Reply-To: <277231@nixpkgs.nixlore.dev>
-References: <277231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/jellyfin: add directory options
+Date: Thu, 28 Dec 2023 02:39:08 +0000
+Message-ID: <277220.rc1437339167@nixpkgs.nixlore.dev>
+In-Reply-To: <277220.patch.ccf92aad9b5e@nixpkgs.nixlore.dev>
+References: <277220@nixpkgs.nixlore.dev> <277220.patch.ccf92aad9b5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277231/commits/2c22ab16b3e478bfa023cf8012a8d5485c1c8ecb
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277220#discussion_r1437339167
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Flexget/Flexget/compare/refs/tags/v3.10.6...v3.11.2
+> diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+> @@ -24,6 +24,40 @@ in
+> [...]
+> +          base data directory, see https://jellyfin.org/docs/general/administration/configuration/#data-directory
+> +        '';
+> +      };
+> +
+> +      configDir = mkOption {
+> +        type = types.path;
+> +        default = "${cfg.dataDir}/config";
+> +        defaultText = "\${cfg.dataDir}/config";
 
-Changelog: https://github.com/Flexget/Flexget/releases/tag/v3.11.2
----
- pkgs/applications/networking/flexget/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+```suggestion
+        defaultText = "''${cfg.dataDir}/config";
+```
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 4d1129e15ba4..8563b71a9faa 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -24,15 +24,15 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.10.6";
--  format = "pyproject";
-+  version = "3.11.2";
-+  pyproject = true;
- 
-   # Fetch from GitHub in order to use `requirements.in`
-   src = fetchFromGitHub {
-     owner = "Flexget";
-     repo = "Flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-cDfeSCG+L8ALCC2CdfKIPzqMrWtwwN6KSvZS5n8rdXQ=";
-+    hash = "sha256-IM3qVn+XAv0EvRYc7ujMU4NPly5IaxF0efHAgI/lyms=";
-   };
- 
-   postPatch = ''
-@@ -60,6 +60,7 @@ python.pkgs.buildPythonApplication rec {
-     loguru
-     more-itertools
-     packaging
-+    pendulum
-     psutil
-     pynzb
-     pyrsistent
+The proper way to escape a nix expression in a string is `''${expression}`.

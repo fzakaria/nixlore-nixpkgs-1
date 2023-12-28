@@ -1,103 +1,32 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bluez-alsa: migrate to by-name
-Date: Thu, 28 Dec 2023 13:58:01 +0000
-Message-ID: <277332.patch.dcfc878774bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bluez-alsa: refactor
+Date: Thu, 28 Dec 2023 13:58:02 +0000
+Message-ID: <277332.patch.55b99696bffc@nixpkgs.nixlore.dev>
 In-Reply-To: <277332@nixpkgs.nixlore.dev>
 References: <277332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277332/commits/dcfc878774bba2777725f5bfad266db6f3e6b3d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277332/commits/55b99696bffc385c23e5b0b8b006b3b5f3396538
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- lists in ASCIIbetical ordering
+- finalAttrs design pattern
+- add updater script
+- remove nested with
+- set meta.mainProgram
+- add AndersonTorres as maintainer
 ---
- pkgs/by-name/bl/bluez-alsa/package.nix      | 66 +++++++++++++++++++++
- pkgs/tools/bluetooth/bluez-alsa/default.nix | 66 ---------------------
- pkgs/top-level/all-packages.nix             |  2 -
- 3 files changed, 66 insertions(+), 68 deletions(-)
- create mode 100644 pkgs/by-name/bl/bluez-alsa/package.nix
- delete mode 100644 pkgs/tools/bluetooth/bluez-alsa/default.nix
+ pkgs/by-name/bl/bluez-alsa/package.nix | 80 ++++++++++++++++----------
+ 1 file changed, 50 insertions(+), 30 deletions(-)
 
 diff --git a/pkgs/by-name/bl/bluez-alsa/package.nix b/pkgs/by-name/bl/bluez-alsa/package.nix
-new file mode 100644
-index 000000000000..30ef73228b31
---- /dev/null
+index 30ef73228b31..911efe4a5644 100644
+--- a/pkgs/by-name/bl/bluez-alsa/package.nix
 +++ b/pkgs/by-name/bl/bluez-alsa/package.nix
-@@ -0,0 +1,66 @@
-+{ lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook
-+, alsa-lib, bluez, glib, sbc, dbus
-+
-+# optional, but useful utils
-+, readline, libbsd, ncurses
-+
-+# optional codecs
-+, aacSupport ? true, fdk_aac
-+# TODO: aptxSupport
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "bluez-alsa";
-+  version = "4.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "Arkq";
-+    repo = "bluez-alsa";
-+    rev = "v${version}";
-+    sha256 = "sha256-oGaYiSkOhqfjUl+mHTs3gqFcxli3cgkRtT6tbjy3ht0=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config autoreconfHook ];
-+
-+  buildInputs = [
-+    alsa-lib bluez glib sbc dbus
-+    readline libbsd ncurses
-+  ]
-+  ++ lib.optional aacSupport fdk_aac;
-+
-+  configureFlags = [
-+    "--with-alsaplugindir=${placeholder "out"}/lib/alsa-lib"
-+    "--with-dbusconfdir=${placeholder "out"}/share/dbus-1/system.d"
-+    "--enable-rfcomm"
-+    "--enable-hcitop"
-+  ]
-+  ++ lib.optional aacSupport "--enable-aac";
-+
-+  meta = with lib; {
-+    description = "Bluez 5 Bluetooth Audio ALSA Backend";
-+    longDescription = ''
-+      Bluez-ALSA (BlueALSA) is an ALSA backend for Bluez 5 audio interface.
-+      Bluez-ALSA registers all Bluetooth devices with audio profiles in Bluez
-+      under a virtual ALSA PCM device called `bluealsa` that supports both
-+      playback and capture.
-+
-+      Some backstory: Bluez 5 removed built-in support for ALSA in favor of a
-+      generic interface for 3rd party appliations. Thereafter, PulseAudio
-+      implemented a backend for that interface and became the only way to get
-+      Bluetooth audio with Bluez 5. Users prefering ALSA stayed on Bluez 4.
-+      However, Bluez 4 eventually became deprecated.
-+
-+      This package is a rebirth of a direct interface between ALSA and Bluez 5,
-+      that, unlike PulseAudio, provides KISS near-metal-like experience. It is
-+      not possible to run BluezALSA and PulseAudio Bluetooth at the same time
-+      due to limitations in Bluez, but it is possible to run PulseAudio over
-+      BluezALSA if you disable `bluetooth-discover` and `bluez5-discover`
-+      modules in PA and configure it to play/capture sound over `bluealsa` PCM.
-+    '';
-+    homepage = src.meta.homepage;
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.oxij ];
-+  };
-+
-+}
-diff --git a/pkgs/tools/bluetooth/bluez-alsa/default.nix b/pkgs/tools/bluetooth/bluez-alsa/default.nix
-deleted file mode 100644
-index 30ef73228b31..000000000000
---- a/pkgs/tools/bluetooth/bluez-alsa/default.nix
-+++ /dev/null
-@@ -1,66 +0,0 @@
+@@ -1,42 +1,62 @@
 -{ lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook
 -, alsa-lib, bluez, glib, sbc, dbus
 -
@@ -107,73 +36,97 @@ index 30ef73228b31..000000000000
 -# optional codecs
 -, aacSupport ? true, fdk_aac
 -# TODO: aptxSupport
--}:
--
++{ lib
++, stdenv
++, aacSupport ? true
++, alsa-lib
++, autoreconfHook
++, bluez
++, dbus
++, fdk_aac
++, fetchFromGitHub
++, gitUpdater
++, glib
++, libbsd
++, ncurses
++, pkg-config
++, readline
++, sbc
+ }:
+ 
 -stdenv.mkDerivation rec {
--  pname = "bluez-alsa";
--  version = "4.1.1";
--
--  src = fetchFromGitHub {
--    owner = "Arkq";
--    repo = "bluez-alsa";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "bluez-alsa";
+   version = "4.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Arkq";
+     repo = "bluez-alsa";
 -    rev = "v${version}";
 -    sha256 = "sha256-oGaYiSkOhqfjUl+mHTs3gqFcxli3cgkRtT6tbjy3ht0=";
--  };
--
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-oGaYiSkOhqfjUl+mHTs3gqFcxli3cgkRtT6tbjy3ht0=";
+   };
+ 
 -  nativeBuildInputs = [ pkg-config autoreconfHook ];
--
--  buildInputs = [
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
+ 
+   buildInputs = [
 -    alsa-lib bluez glib sbc dbus
 -    readline libbsd ncurses
 -  ]
 -  ++ lib.optional aacSupport fdk_aac;
--
--  configureFlags = [
++    alsa-lib
++    bluez
++    glib
++    sbc
++    dbus
++    readline
++    libbsd
++    ncurses
++  ] ++ lib.optionals aacSupport [
++    fdk_aac
++  ];
+ 
+   configureFlags = [
 -    "--with-alsaplugindir=${placeholder "out"}/lib/alsa-lib"
 -    "--with-dbusconfdir=${placeholder "out"}/share/dbus-1/system.d"
 -    "--enable-rfcomm"
 -    "--enable-hcitop"
 -  ]
 -  ++ lib.optional aacSupport "--enable-aac";
--
++    (lib.enableFeature aacSupport "aac")
++    (lib.enableFeature true "hcitop")
++    (lib.enableFeature true "rfcomm")
++    (lib.withFeatureAs true "alsaplugindir" "${placeholder "out"}/lib/alsa-lib")
++    (lib.withFeatureAs true "dbusconfdir" "${placeholder "out"}/share/dbus-1/system.d")
++  ];
+ 
 -  meta = with lib; {
--    description = "Bluez 5 Bluetooth Audio ALSA Backend";
--    longDescription = ''
--      Bluez-ALSA (BlueALSA) is an ALSA backend for Bluez 5 audio interface.
--      Bluez-ALSA registers all Bluetooth devices with audio profiles in Bluez
--      under a virtual ALSA PCM device called `bluealsa` that supports both
--      playback and capture.
--
--      Some backstory: Bluez 5 removed built-in support for ALSA in favor of a
--      generic interface for 3rd party appliations. Thereafter, PulseAudio
--      implemented a backend for that interface and became the only way to get
--      Bluetooth audio with Bluez 5. Users prefering ALSA stayed on Bluez 4.
--      However, Bluez 4 eventually became deprecated.
--
--      This package is a rebirth of a direct interface between ALSA and Bluez 5,
--      that, unlike PulseAudio, provides KISS near-metal-like experience. It is
--      not possible to run BluezALSA and PulseAudio Bluetooth at the same time
--      due to limitations in Bluez, but it is possible to run PulseAudio over
--      BluezALSA if you disable `bluetooth-discover` and `bluez5-discover`
--      modules in PA and configure it to play/capture sound over `bluealsa` PCM.
--    '';
++  passthru.updateScript = gitUpdater { };
++
++  meta = {
++    homepage = "https://github.com/Arkq/bluez-alsa";
+     description = "Bluez 5 Bluetooth Audio ALSA Backend";
+     longDescription = ''
+       Bluez-ALSA (BlueALSA) is an ALSA backend for Bluez 5 audio interface.
+@@ -57,10 +77,10 @@ stdenv.mkDerivation rec {
+       BluezALSA if you disable `bluetooth-discover` and `bluez5-discover`
+       modules in PA and configure it to play/capture sound over `bluealsa` PCM.
+     '';
 -    homepage = src.meta.homepage;
 -    license = licenses.mit;
 -    platforms = platforms.linux;
 -    maintainers = [ maintainers.oxij ];
--  };
++    license = with lib.licenses; [ mit ];
++    mainProgram = "bluealsa";
++    maintainers = with lib.maintainers; [ AndersonTorres oxij ];
++    platforms = lib.platforms.linux;
+   };
 -
 -}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd4d17b5427b..da6c9d6bfd9f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4446,8 +4446,6 @@ with pkgs;
- 
-   blockdiag = with python3Packages; toPythonApplication blockdiag;
- 
--  bluez-alsa = callPackage ../tools/bluetooth/bluez-alsa { };
--
-   bmon = callPackage ../tools/misc/bmon { };
- 
-   boca = callPackage ../development/libraries/boca { };
++})
++# TODO: aptxSupport

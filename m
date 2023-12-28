@@ -1,69 +1,55 @@
-From: "padhia" <padhia@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: snowflake-connector-python has unneeded/missing dependencies
-Date: Thu, 28 Dec 2023 14:55:00 +0000
-Message-ID: <277348@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] nixosTests.slurm: ..?
+Date: Thu, 28 Dec 2023 14:55:05 +0000
+Message-ID: <277349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277348
-X-GitHub-Login: padhia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277349
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### `snowflake-connector-python` has some incorrect/missing dependencies
+## Description of changes
 
-#### Dependencies that are no longer needed:
-1. pycryptodomex
-2. oscrypto
+Demonstrates current failure cases:
+- Unreliable startup. The issue is concealed by the automatic restarts in real deployments, and by manual `systemctl restart`s in the NixOS test. Related: https://github.com/NixOS/nixpkgs/pull/275080, https://github.com/NixOS/nixpkgs/pull/267936
+- MPI libraries not passing sanitizer checks (https://github.com/NixOS/nixpkgs/issues/274584)
 
-#### Missing dependencies
-1. urllib3
-2. pandas (for a passthru optional-dependency)
-3. pyarrow (for a passthru optional-dependency)
+Combines the following drafts:
+- https://github.com/NixOS/nixpkgs/pull/274578/files
+-
 
-#### Missing passthru optional dependency:
-```nix
-pandas = [ pandas pyarrow ];
-```
+## Things done
 
-#### Patches that are no longer needed
-`pyarrow` is now an optional dependency and is not pinned to any specific version, thus [this patch](https://github.com/NixOS/nixpkgs/blob/1d9898ebf7b7912c80eb4ed24a17bb1d08b34634/pkgs/development/python-modules/snowflake-connector-python/default.nix#L40-L52) can now be removed
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. The package builds correctly with the proposed changes
-
-### Expected behavior
-The package should depend on only the listed dependencies
-
-### Additional context
-1. [Removed dependencies since 3.4.0](https://github.com/snowflakedb/snowflake-connector-python/releases/tag/v3.4.0)
-2. [Replaced pyarrow with the vendored nanoarrow since 3.5.0](https://github.com/snowflakedb/snowflake-connector-python/releases/tag/v3.5.0)
-3. [Optional dependencies to use with pandas feature](https://github.com/snowflakedb/snowflake-connector-python/blob/85d621c94bd1bfdda417ce5bcaeb71ae37a8d4b1/setup.cfg#L94)
-
-### Notify maintainers
-@r-ryantm 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.69, NixOS, 24.05 (Uakari), 24.05.20231224.5f64a12`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(user): `""`
- - nixpkgs: `/etc/nix/path/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/277348
+GitHub: https://github.com/NixOS/nixpkgs/pull/277349
+base-commit: 5d4dd2a3645c048ead9b28a761e7e9d7644c078c

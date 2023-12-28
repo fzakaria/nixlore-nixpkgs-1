@@ -1,17 +1,17 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-intellij-agent: 1.2.18.2908 -> 1.4.5.4049
-Date: Thu, 28 Dec 2023 00:36:57 +0000
-Message-ID: <276132.r1797580594@nixpkgs.nixlore.dev>
-In-Reply-To: <276132@nixpkgs.nixlore.dev>
-References: <276132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "pinentry: drop gtk2"
+Date: Thu, 28 Dec 2023 01:51:16 +0000
+Message-ID: <276143.c1870746406@nixpkgs.nixlore.dev>
+In-Reply-To: <276143@nixpkgs.nixlore.dev>
+References: <276143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276132#pullrequestreview-1797580594
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276143#issuecomment-1870746406
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@dschrempf I've opened #277221 to fix that. I hope I didn't mix things up.
 
-Reviewed-by: hacker1024 <hacker1024@users.noreply.github.com>
+The linked home-manager PR got merged, so we can close this, right?

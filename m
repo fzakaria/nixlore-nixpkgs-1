@@ -1,54 +1,143 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] backgroundremover: init at 0.2.6
-Date: Thu, 28 Dec 2023 19:47:31 +0000
-Message-ID: <277394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.naked: init at 0.1.32
+Date: Thu, 28 Dec 2023 19:47:32 +0000
+Message-ID: <277394.patch.4892d1050416@nixpkgs.nixlore.dev>
+In-Reply-To: <277394@nixpkgs.nixlore.dev>
+References: <277394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394/commits/4892d1050416e3d41df0df13dbbddb63c753e7ed
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Basically I copypasted what still isn't there from https://github.com/NixOS/nixpkgs/pull/231950, updated what has updates (in this case backgroundremover only) and tested if it works with a random car image from the internet.
-
-An extra is that this implementation has `meta.mainProgram` set up so `nix run` and `lib.getExe` works fine out of the box.
-
-Thanks @JayRovacsek for the leverage!
-
-![out](https://github.com/NixOS/nixpkgs/assets/15693688/74390b5d-5cec-4a24-a29c-93d2fb825f8b)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ .../python-modules/naked/default.nix          | 103 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 105 insertions(+)
+ create mode 100644 pkgs/development/python-modules/naked/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277394
-base-commit: e5d75daa715cbaee8b989f58884a31c0be00a8a0
+diff --git a/pkgs/development/python-modules/naked/default.nix b/pkgs/development/python-modules/naked/default.nix
+new file mode 100644
+index 000000000000..7a37d66861aa
+--- /dev/null
++++ b/pkgs/development/python-modules/naked/default.nix
+@@ -0,0 +1,103 @@
++{ buildPythonPackage
++, fetchFromGitHub
++, lib
++, requests
++, pyyaml
++, setuptools
++, wheel
++, nodejs
++, ruby
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "naked";
++  version = "0.1.32";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "chrissimpkins";
++    repo = "naked";
++    rev = "v${version}";
++    hash = "sha256-KhygnURFggvUTR9wwWtORtfQES8ANd5sIaCONvIhfRM=";
++  };
++
++  postPatch = ''
++    # fix hardcoded absolute paths
++    substituteInPlace **/*.* \
++      --replace /Users/ces/Desktop/code/naked /build/source
++  '';
++
++  nativeBuildInputs = [ wheel setuptools ];
++
++  propagatedBuildInputs = [
++    requests
++    pyyaml
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook nodejs ruby ];
++
++  preCheck =''
++    cd tests
++
++    PATH=$PATH:$out/bin
++  '';
++
++  disabledTestPaths = [ "testfiles" ];
++
++  disabledTests = [
++    # test_NETWORK.py
++    "test_http_get"
++    "test_http_get_binary_file_absent"
++    "test_http_get_binary_file_exists"
++    "test_http_get_bin_type"
++    "test_http_get_follow_redirects"
++    "test_http_get_follow_redirects_false_content"
++    "test_http_get_follow_redirects_false_on_nofollow_arg"
++    "test_http_get_response_check_200"
++    "test_http_get_response_check_301"
++    "test_http_get_response_check_404"
++    "test_http_get_response_obj_present"
++    "test_http_get_ssl"
++    "test_http_get_status_check_true"
++    "test_http_get_status_ssl"
++    "test_http_get_status_ssl_redirect"
++    "test_http_get_text_absent"
++    "test_http_get_text_exists_request_overwrite"
++    "test_http_get_type"
++    "test_http_post"
++    "test_http_post_binary_file_absent"
++    "test_http_post_binary_file_present"
++    "test_http_post_binary_file_present_request_overwrite"
++    "test_http_post_reponse_status_200"
++    "test_http_post_response_status_200_ssl"
++    "test_http_post_ssl"
++    "test_http_post_status_check_true"
++    "test_http_post_text_file_absent"
++    "test_http_post_text_file_present_request_overwrite"
++    "test_http_post_type"
++    # test_SHELL.py
++    "test_muterun_missing_option_exitcode"
++    # test_SYSTEM.py
++    "test_sys_list_all_files"
++    "test_sys_list_all_files_cwd"
++    "test_sys_list_all_files_emptydir"
++    "test_sys_list_filter_files"
++    "test_sys_match_files"
++    "test_sys_match_files_fullpath"
++    "test_sys_meta_file_mod"
++    # test_TYPES.py
++    "test_xdict_key_random"
++    "test_xdict_key_random_sample"
++  ];
++
++  pythonImportsCheck = [ "Naked" ];
++
++  meta = with lib; {
++    description = "A Python command line application framework";
++    homepage = "https://github.com/chrissimpkins/naked";
++    downloadPage = "https://github.com/chrissimpkins/naked/tags";
++    license = licenses.mit;
++    maintainers = [ maintainers.lucasew ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6abbf8b053b7..d04097a1370b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8097,6 +8097,8 @@ self: super: with self; {
+ 
+   nagiosplugin = callPackage ../development/python-modules/nagiosplugin { };
+ 
++  naked = callPackage ../development/python-modules/naked { };
++
+   namedlist = callPackage ../development/python-modules/namedlist { };
+ 
+   nameparser = callPackage ../development/python-modules/nameparser { };

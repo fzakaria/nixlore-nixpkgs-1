@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xyce: 7.7.0 -> 7.8.0
-Date: Thu, 28 Dec 2023 21:21:15 +0000
-Message-ID: <275873.c1871497318@nixpkgs.nixlore.dev>
-In-Reply-To: <275873@nixpkgs.nixlore.dev>
-References: <275873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunodo-cli: init at 0.10.3
+Date: Thu, 28 Dec 2023 22:15:44 +0000
+Message-ID: <275674.c1871544786@nixpkgs.nixlore.dev>
+In-Reply-To: <275674@nixpkgs.nixlore.dev>
+References: <275674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275873#issuecomment-1871497318
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275674#issuecomment-1871544786
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3161
+Please use buildNpmPackage

@@ -1,28 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qdrant: 1.6.1 -> 1.7.3
-Date: Thu, 28 Dec 2023 05:34:40 +0000
-Message-ID: <276189.c1870840310@nixpkgs.nixlore.dev>
-In-Reply-To: <276189@nixpkgs.nixlore.dev>
-References: <276189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqlite: 7.6.1 -> 8.13.2
+Date: Thu, 28 Dec 2023 05:35:40 +0000
+Message-ID: <276214.merged.1703741740@nixpkgs.nixlore.dev>
+In-Reply-To: <276214@nixpkgs.nixlore.dev>
+References: <276214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276189#issuecomment-1870840310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276214
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [!NOTE]
-> from ofborg on darwin
-> ```
->        >    Compiling qdrant v1.7.3 (/private/tmp/nix-build-qdrant-1.7.3.drv-5/source)
->        > error: linking with `/nix/store/vwh2qqal1q101wv4jy40giavp73q0msd-clang-wrapper-16.0.6/bin/cc` failed: exit status: 1
->        >   |
->        >   = note: env -u IPHONEOS_DEPLOYMENT_TARGET -u TVOS_DEPLOYMENT_TARGET LC_ALL="C" PATH="/nix/store/y24qqyfbnnxza5841hd9hnda5icmzymq-rustc-1.74.0/lib/rustlib/aarch64-apple-darwin/bin:/nix/store/30m4ghksg1dlnwfy3qybfixjwnrhgrh9-cargo-1.74.0/bin:/nix/store/6a8n27y9r10pnr653344yybxr4qpd7g9-cargo-auditable-0.6.1/bin:/nix/store/ysijl023j19h9ls25djxq43dm897v094-protobuf-24.4/bin:/nix/store/xanxf5bwj0ddd7q34jlafask4475vvpr-pkg-config-wrapper-0.29.2/bin:/nix/store/rp517rlw5kbxcwm382ap5lg0jvn4nakr-auditable-cargo-1.74.0/bin:/nix/store/30m4ghksg1dlnwfy3qybfixjwnrhgrh9-cargo-1.74.0/bin:/nix/store/i2q9ff0fpgr20zza6kr6nlpki6mn43if-rustc-wrapper-1.74.0/bin:/nix/store/vwh2qqal1q101wv4jy40giavp73q0msd-clang-wrapper-16.0.6/bin:/nix/store/3vzbr8yb4c233lhi1qz78b8kaaxrjqcj-clang-16.0.6/bin:/nix/store/pzajj7gw0nazs3vzp6jld53q8ird5izr-coreutils-9.4/bin:/nix/store/0i7w6qsij8akg6h39qn67w9ig5hirv1a-cctools-binutils-darwin-wrapper-16.0.6-973.0.1/bin:/nix/store/i4sfjfz08vmnrj84asl2j5imakga12za-cctools-binutils-darwin-16.0.6-973.0.1/bin:/nix/store/pzajj7gw0nazs3vzp6jld53q8ird5izr-coreutils-9.4/bin:/nix/store/6x5inimwy8rlvf678yy080zccbw71alb-findutils-4.9.0/bin:/nix/store/01bzxsyn8dqz9fsdhp9r6ya796g5ydmf-diffutils-3.10/bin:/nix/store/9z9k8dwhhiryr7z2pz70zca0vwa15yqc-gnused-4.9/bin:/nix/store/zsm4xd527427rnjfnvfhvsld2n57b822-gnugrep-3.11/bin:/nix/store/hhc2x65zvp89lh15grqk21r6dcvifggy-gawk-5.2.2/bin:/nix/store/gclclfhq9blxp32lv8kxm9iv5060rx5f-gnutar-1.35/bin:/nix/store/crpi4clk07gy760ydbb710f74dy8q6c9-gzip-1.13/bin:/nix/store/qay0pa86lb712162d6m5lyw62iczb71d-bzip2-1.0.8-bin/bin:/nix/store/zc9qsb0rzlw0ckhy7097frcwb4pkfx3d-gnumake-4.4.1/bin:/nix/store/6nxav88iiz0g8m598xy643f8hhdz5kkx-bash-5.2-p21/bin:/nix/store/kizmwlnj40d11ixbap74c0syaqxn05wc-patch-2.7.6/bin:/nix/store/xcy0fr1dangwh9r9isay6fqbg91g5b3h-xz-5.4.5-bin/bin:/nix/store/x1bzwj6pz7f3ajg5y36x07b1328jzx7r-file-5.45/bin" VSLANG="1033" ZERO_AR_DATE="1" "/nix/store/vwh2qqal1q101wv4jy40giavp73q0msd-clang-wrapper-16.0.6/bin/cc" "-arch" "arm64" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/rustc3zMReM/symbols.o" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/source/target/aarch64-apple-darwin/release/deps/wal_inspector-d74741c573f2d32e.wal_inspector.5100cbf53387f888-cgu.00.rcgu.o" "-L" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/source/target/aarch64-apple-darwin/release/deps" "-L" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/source/target/release/deps" "-L" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/source/target/aarch64-apple-darwin/release/build/ring-dd318a6483fcf948/out" "-L" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/source/target/aarch64-apple-darwin/release/build/ring-42e603a670a48feb/out" "-L" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/source/target/aarch64-apple-darwin/release/build/zstd-sys-fb978795977fcabd/out" "-L" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/source/target/aarch64-apple-darwin/release/build/quantization-a51458bb81d9c8e4/out" "-L" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/source/target/aarch64-apple-darwin/release/build/librocksdb-sys-c450932959ff3bf1/out" "-L" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/source/target/aarch64-apple-darwin/release/build/librocksdb-sys-c450932959ff3bf1/out" "-L" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/source/target/aarch64-apple-darwin/release/build/sys-info-b6319348837a1548/out" "-L" "/nix/store/pp8day30i9si901lmwfsynz1zpl61kvw-jemalloc-5.3.0/lib" "-L" "/nix/store/y24qqyfbnnxza5841hd9hnda5icmzymq-rustc-1.74.0/lib/rustlib/aarch64-apple-darwin/lib" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/rustc3zMReM/libzstd_sys-ea59217e6525143b.rlib" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/rustc3zMReM/libring-f334269cc7d78a2f.rlib" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/rustc3zMReM/libring-c8365f1728e96c60.rlib" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/rustc3zMReM/libquantization-941752777dae8343.rlib" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/rustc3zMReM/liblibrocksdb_sys-5c0d95b2c3c8e622.rlib" "/nix/store/y24qqyfbnnxza5841hd9hnda5icmzymq-rustc-1.74.0/lib/rustlib/aarch64-apple-darwin/lib/libcompiler_builtins-738eb43ff73087cd.rlib" "-framework" "SystemConfiguration" "-framework" "Security" "-framework" "IOKit" "-framework" "CoreFoundation" "-lc++" "-liconv" "-framework" "CoreFoundation" "-lSystem" "-lc" "-lm" "-L" "/nix/store/y24qqyfbnnxza5841hd9hnda5icmzymq-rustc-1.74.0/lib/rustlib/aarch64-apple-darwin/lib" "-o" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/source/target/aarch64-apple-darwin/release/deps/wal_inspector-d74741c573f2d32e" "-Wl,-dead_strip" "-nodefaultlibs" "/private/tmp/nix-build-qdrant-1.7.3.drv-5/source/target/aarch64-apple-darwin/release/deps/wal_inspector_audit_data.o" "-Wl,-u,_AUDITABLE_VERSION_INFO"
->        >   = note: ld: framework not found SystemConfiguration
->        >           clang-16: error: linker command failed with exit code 1 (use -v to see invocation)
->        >           
->        >
->        > error: could not compile `qdrant` (bin "wal_inspector") due to previous error
->        For full logs, run 'nix log /nix/store/cf5r77c0i26scw6h4rwv59azhsa96kgz-qdrant-1.7.3.drv'.
-> ```
+Merged into master as 22e99d2d998c6adaef5ff96e63089a4069a70cda.

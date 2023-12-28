@@ -1,60 +1,47 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "nu-nu-ko" <153512689+nu-nu-ko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/jellyfin: add directory options
-Date: Thu, 28 Dec 2023 01:40:25 +0000
-Message-ID: <277220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add nu-nu-ko
+Date: Thu, 28 Dec 2023 01:40:26 +0000
+Message-ID: <277220.patch.e1a9d1bfcb77@nixpkgs.nixlore.dev>
+In-Reply-To: <277220@nixpkgs.nixlore.dev>
+References: <277220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277220/commits/e1a9d1bfcb7719704622e39a61161f5b85a46fb6
 X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-add `dataDir` `configDir` `cacheDir` and `logDir` options
-
-ideally a lot of config and data dirs would be declared in some way, but the ability to easily define their locations is nicer than nothing.
-the `webdir` option explained [here](https://jellyfin.org/docs/general/administration/configuration/#web-directory) is as far as i know not relevant given its in the store.
-
- this should replace PR #233617 ( I've tried to address the unresolved comments here )
- it should also close #141367 as a result.
-
- removed `with lib;` to address #208242 for this module.
-
- add `meta.mainProgram` to the jellyfin server package so that `getExe` can be used appropriately.
-
-remove use of the now pointless `lib.mdDoc`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix          | 6 ++++++
+ nixos/modules/services/misc/jellyfin.nix | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277220
-base-commit: 72711e74254335da59dd4d75c837c2f7ebf64f1d
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 59770def79fc..0cdb6e4d0f78 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13559,6 +13559,12 @@
+     github = "numkem";
+     githubId = 332423;
+   };
++  nu-nu-ko = {
++    email = "host@nuko.city";
++    github = "nu-nu-ko";
++    githubId = 153512689;
++    name = "nuko";
++  };
+   nviets = {
+     email = "nathan.g.viets@gmail.com";
+     github = "nviets";
+diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+index 7042b491ffa4..289c5d0aa306 100644
+--- a/nixos/modules/services/misc/jellyfin.nix
++++ b/nixos/modules/services/misc/jellyfin.nix
+@@ -120,5 +120,5 @@ in
+ 
+   };
+ 
+-  meta.maintainers = with lib.maintainers; [ minijackson ];
++  meta.maintainers = with lib.maintainers; [ minijackson nu-nu-ko ];
+ }

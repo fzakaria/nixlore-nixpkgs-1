@@ -1,17 +1,23 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanshi: 1.4.0 -> 1.5.0
-Date: Thu, 28 Dec 2023 17:12:03 +0000
-Message-ID: <277250.r1798279257@nixpkgs.nixlore.dev>
-In-Reply-To: <277250@nixpkgs.nixlore.dev>
-References: <277250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] batman-adv: fix redefinition of skb_vlan_eth_hdr
+Date: Thu, 28 Dec 2023 17:13:30 +0000
+Message-ID: <277369.rc1437791148@nixpkgs.nixlore.dev>
+In-Reply-To: <277369.rc1437782833@nixpkgs.nixlore.dev>
+References: <277369@nixpkgs.nixlore.dev> <277369.rc1437782833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277250#pullrequestreview-1798279257
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277369#discussion_r1437791148
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/batman-adv/default.nix b/pkgs/os-specific/linux/batman-adv/default.nix
+> @@ -16,6 +16,10 @@ stdenv.mkDerivation rec {
+>      sha256 = cfg.sha256.${pname};
+>    };
+>  
+> +  patches = [
+> +    ./fix-skb_vlan_eth_hdr-conflict-in-stable.patch
 
-Reviewed-by: danielbarter <danielbarter@users.noreply.github.com>
+how do i get the correct sha256?

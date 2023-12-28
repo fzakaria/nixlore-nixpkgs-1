@@ -1,15 +1,17 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] k9s: 0.29.1 -> 0.30.4
-Date: Thu, 28 Dec 2023 09:42:04 +0000
-Message-ID: <276418.merged.1703756524@nixpkgs.nixlore.dev>
-In-Reply-To: <276418@nixpkgs.nixlore.dev>
-References: <276418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtx: 2023.12.18 -> 2023.12.35
+Date: Thu, 28 Dec 2023 11:05:17 +0000
+Message-ID: <276217.r1797940616@nixpkgs.nixlore.dev>
+In-Reply-To: <276217@nixpkgs.nixlore.dev>
+References: <276217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276418
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276217#pullrequestreview-1797940616
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2f146867fb591ceb85384cda56a04c739b54057.
+Approved.
+
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>

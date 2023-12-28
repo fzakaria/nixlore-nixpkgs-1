@@ -1,21 +1,27 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] elmPackages.elm: use ghc96
-Date: Thu, 28 Dec 2023 17:19:44 +0000
-Message-ID: <277326.rc1437793990@nixpkgs.nixlore.dev>
-In-Reply-To: <277326.rc1437769797@nixpkgs.nixlore.dev>
-References: <277326@nixpkgs.nixlore.dev> <277326.rc1437769797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.grpc: use shared system grpc
+Date: Thu, 28 Dec 2023 17:21:12 +0000
+Message-ID: <277292.rc1437794614@nixpkgs.nixlore.dev>
+In-Reply-To: <277292.patch.4be58c5f975a@nixpkgs.nixlore.dev>
+References: <277292@nixpkgs.nixlore.dev> <277292.patch.4be58c5f975a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277326#discussion_r1437793990
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277292#discussion_r1437794614
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/packages/elm.nix b/pkgs/development/compilers/elm/packages/elm.nix
-> @@ -11,9 +11,8 @@ mkDerivation {
->    version = "0.19.1";
+> diff --git a/pkgs/development/php-packages/grpc/default.nix b/pkgs/development/php-packages/grpc/default.nix
+> @@ -1,19 +1,28 @@
+> [...]
+> +    ./use-pkgconfig.patch # https://github.com/grpc/grpc/pull/35404
+> +    ./skip-darwin-test.patch # https://github.com/grpc/grpc/pull/35403
+> +  ];
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ grpc ];
+> +
+> +  checkPhase = "NO_INTERACTON=yes make test";
 
-directly in the version or just in a comment in code?
-
-My understanding is that the official npm package is now also installing binaries from this commit as a version 0.19.1-6 https://www.npmjs.com/package/elm?activeTab=versions. Probably even official binaries are now updated https://github.com/elm/compiler/tree/master/installers/npm/packages even though the git tag is still pointing to commit from 2019.
+Does `checkFlags` not work for `NO_INTERACTION`? If not, we should run `pre`/`postCheck` hooks here. And drop `checkTarget` since that is redundant.

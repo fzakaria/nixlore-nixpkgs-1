@@ -1,22 +1,21 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] convoy: remove
-Date: Thu, 28 Dec 2023 21:34:13 +0000
-Message-ID: <277096.rc1437890036@nixpkgs.nixlore.dev>
-In-Reply-To: <277096.rc1437886920@nixpkgs.nixlore.dev>
-References: <277096@nixpkgs.nixlore.dev> <277096.rc1437886920@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: aiogram
+Date: Thu, 28 Dec 2023 22:00:50 +0000
+Message-ID: <277097.c1871515741@nixpkgs.nixlore.dev>
+In-Reply-To: <277097@nixpkgs.nixlore.dev>
+References: <277097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277096#discussion_r1437890036
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277097#issuecomment-1871515741
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -162,6 +162,7 @@ mapAliases ({
->    compton = throw "'compton' has been renamed to/replaced by 'picom'"; # Converted to throw 2023-09-10
->    concurrencykit = libck; # Added 2021-03
->    connmanPackages = throw "'connmanPackages' was removed and their subpackages/attributes were promoted to top level."; # Added 2023-10-08
-> +  convoy = throw "'convoy' has been removed from nixpkgs, as it was archived upstream"; # Added 2023-12-27
-
-I don't know of any alternatives.
+Doesn't seem like it was ever built successfully after `2.25.1 -> 3.0.0` update:
+https://github.com/NixOS/nixpkgs/commit/2586fb4407a05cf4b8ef51977c29fbbd6cbaf530
+https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.python310Packages.aiogram.x86_64-linux
+Because there is just no `setup.py` in that version any more:
+https://github.com/aiogram/aiogram/blob/v2.25.1/setup.py
+https://github.com/aiogram/aiogram/blob/v3.0.0/setup.py
+https://github.com/aiogram/aiogram/commit/bdae5fb026ab3b6a0f97e4d6aed3b9b7ebd85e06#diff-60f61ab7a8d1910d86d9fda2261620314edcae5894d5aaa236b821c7256badd7

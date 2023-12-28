@@ -1,42 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python311Packages.dvc: 3.33.4 -> 3.37.0
-Date: Thu, 28 Dec 2023 07:45:04 +0000
-Message-ID: <277264.patch.617ea42bba6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python311Packages.dvc-data: 3.0.1 -> 3.5.0
+Date: Thu, 28 Dec 2023 07:45:05 +0000
+Message-ID: <277264.patch.ec5f6fe4ae09@nixpkgs.nixlore.dev>
 In-Reply-To: <277264@nixpkgs.nixlore.dev>
 References: <277264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277264/commits/617ea42bba6b58d4d3296b4da482a89cc44992af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277264/commits/ec5f6fe4ae09c0fc973f5484a6212a6a1a6d6921
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iterative/dvc/compare/refs/tags/3.33.4...3.37.0
+Diff: https://github.com/iterative/dvc-data/compare/refs/tags/3.0.1...3.5.0
 
-Changelog: https://github.com/iterative/dvc/releases/tag/3.37.0
+Changelog: https://github.com/iterative/dvc-data/releases/tag/3.5.0
 ---
- pkgs/development/python-modules/dvc/default.nix | 4 ++--
+ pkgs/development/python-modules/dvc-data/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dvc/default.nix b/pkgs/development/python-modules/dvc/default.nix
-index c4577e691357..3d1461ab0a76 100644
---- a/pkgs/development/python-modules/dvc/default.nix
-+++ b/pkgs/development/python-modules/dvc/default.nix
-@@ -55,14 +55,14 @@
+diff --git a/pkgs/development/python-modules/dvc-data/default.nix b/pkgs/development/python-modules/dvc-data/default.nix
+index 7c5489e3648a..ea4d12b9921d 100644
+--- a/pkgs/development/python-modules/dvc-data/default.nix
++++ b/pkgs/development/python-modules/dvc-data/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "dvc";
--  version = "3.33.4";
-+  version = "3.37.0";
-   format = "pyproject";
+   pname = "dvc-data";
+-  version = "3.0.1";
++  version = "3.5.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.8";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
      owner = "iterative";
-     repo = pname;
+     repo = "dvc-data";
      rev = "refs/tags/${version}";
--    hash = "sha256-NWu12FVJDSSuxYGVWFNlbAEUINg05s64EJ6gIaErQ9E=";
-+    hash = "sha256-mO6fhPUub09nWmiFSciwNhuS4VJAjQgIukc+lQWB7Qg=";
+-    hash = "sha256-OySGTJFHBb+Ot5NUZsQZ4gJkbc6ojrSyDWDPp32q74E=";
++    hash = "sha256-vLSb+RIaebF+ili+6bvU8wplcpycPVRadUkhkLHdqi8=";
    };
  
-   pythonRelaxDeps = [
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;

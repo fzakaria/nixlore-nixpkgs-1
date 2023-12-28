@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Azd325" <Azd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] melpa2nix: update to work with Emacs HEAD
-Date: Thu, 28 Dec 2023 13:08:19 +0000
-Message-ID: <277282.c1871162982@nixpkgs.nixlore.dev>
-In-Reply-To: <277282@nixpkgs.nixlore.dev>
-References: <277282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2023.40.0 -> 2023.60.0
+Date: Thu, 28 Dec 2023 13:09:46 +0000
+Message-ID: <277324.c1871164106@nixpkgs.nixlore.dev>
+In-Reply-To: <277324@nixpkgs.nixlore.dev>
+References: <277324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277282#issuecomment-1871162982
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277324#issuecomment-1871164106
+X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5.6k rebuilds per platform, making this a whopping 22k rebuilds, so it has to go into staging.
+Result of `nixpkgs-review pr 277324` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vscode-extensions.charliermarsh.ruff

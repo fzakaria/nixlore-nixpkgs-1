@@ -1,49 +1,76 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] wyoming-satellite: init at 1.2.0
-Date: Thu, 28 Dec 2023 20:46:32 +0000
-Message-ID: <277407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python311Packages.pyring-buffer: init at 1.0.0
+Date: Thu, 28 Dec 2023 20:46:33 +0000
+Message-ID: <277407.patch.9bc73ac7d4e7@nixpkgs.nixlore.dev>
+In-Reply-To: <277407@nixpkgs.nixlore.dev>
+References: <277407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277407/commits/9bc73ac7d4e754472c9057566da0337722391efa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Replacement for the now archived homeassistant-satellite package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+A pure python ring buffer for bytes
 ---
+ .../python-modules/pyring-buffer/default.nix  | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyring-buffer/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277407
-base-commit: 2d216878fd8c131cd368e6680c722b2815de3a22
+diff --git a/pkgs/development/python-modules/pyring-buffer/default.nix b/pkgs/development/python-modules/pyring-buffer/default.nix
+new file mode 100644
+index 000000000000..6a5c709f617e
+--- /dev/null
++++ b/pkgs/development/python-modules/pyring-buffer/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++
++# build-system
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "pyring-buffer";
++  version = "1.0.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "rhasspy";
++    repo = "pyring-buffer";
++    rev = "382290312fa2ad5d75bd42c040a43e25dad9c8a7";
++    hash = "sha256-bHhcBU4tjFAyZ3/GjaP/hDXz2N73mCChTNYHsZyBCSM=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  pythonImportsCheck = [
++    "pyring_buffer"
++  ];
++
++  meta = with lib; {
++    description = "A pure Python ring buffer for bytes";
++    homepage = "https://github.com/rhasspy/pyring-buffer";
++    changelog = "https://github.com/rhasspy/pyring-buffer/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b030a14a79b4..48f2e7d5885a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11512,6 +11512,8 @@ self: super: with self; {
+ 
+   pyric = callPackage ../development/python-modules/pyric { };
+ 
++  pyring-buffer = callPackage ../development/python-modules/pyring-buffer { };
++
+   pyrisco = callPackage ../development/python-modules/pyrisco { };
+ 
+   pyrituals = callPackage ../development/python-modules/pyrituals { };

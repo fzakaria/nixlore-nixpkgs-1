@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nanachi-gh" <nanachi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/shairport-sync: fix dbus support
-Date: Thu, 28 Dec 2023 05:55:37 +0000
-Message-ID: <276693.c1870849292@nixpkgs.nixlore.dev>
-In-Reply-To: <276693@nixpkgs.nixlore.dev>
-References: <276693@nixpkgs.nixlore.dev>
+Subject: Re: Teamviewer: missing service
+Date: Thu, 28 Dec 2023 06:50:21 +0000
+Message-ID: <276910.c1870876606@nixpkgs.nixlore.dev>
+In-Reply-To: <276910@nixpkgs.nixlore.dev>
+References: <276910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276693#issuecomment-1870849292
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276910#issuecomment-1870876606
+X-GitHub-Login: nanachi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3159
+Thank you.

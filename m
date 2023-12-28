@@ -1,48 +1,17 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.ipykernel: 6.27.1 -> 6.28.0
-Date: Thu, 28 Dec 2023 22:33:20 +0000
-Message-ID: <277427.patch.7e75a23d1f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <277427@nixpkgs.nixlore.dev>
-References: <277427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2023.11.6 -> 2023.12.5
+Date: Thu, 28 Dec 2023 22:34:04 +0000
+Message-ID: <277425.c1871586648@nixpkgs.nixlore.dev>
+In-Reply-To: <277425@nixpkgs.nixlore.dev>
+References: <277425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277427/commits/7e75a23d1f7c1321c78a31d001af74fc15552606
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277425#issuecomment-1871586648
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ipython/ipykernel/releases/tag/v6.28.0
----
- pkgs/development/python-modules/ipykernel/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> Instead of manually making and committing the changes, use [git cherry-pick -x](https://git-scm.com/docs/git-cherry-pick) for each commit from the pull request you'd like to backport. Either git cherry-pick -x <commit> when the reason for the backport is obvious (such as minor versions, fixes, etc.), otherwise use git cherry-pick -xe <commit> to add a reason for the backport to the commit message. Here is [an example](https://github.com/nixos/nixpkgs/commit/5688c39af5a6c5f3d646343443683da880eaefb8) of this.
 
-diff --git a/pkgs/development/python-modules/ipykernel/default.nix b/pkgs/development/python-modules/ipykernel/default.nix
-index 9d32925f0ca9..d96ab023c87f 100644
---- a/pkgs/development/python-modules/ipykernel/default.nix
-+++ b/pkgs/development/python-modules/ipykernel/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "ipykernel";
--  version = "6.27.1";
-+  version = "6.28.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fV1ZS2aQZUtNKZ7bpehy3Be7c5ao0GCcl8t7ihxgXeY=";
-+    hash = "sha256-acEUA9Jt5p3wIiWRb5FrN+pLmvQX2gqMgn+EMo2I5fM=";
-   };
- 
-   # debugpy is optional, see https://github.com/ipython/ipykernel/pull/767
-@@ -68,6 +68,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "IPython Kernel for Jupyter";
-     homepage = "https://ipython.org/";
-+    changelog = "https://github.com/ipython/ipykernel/releases/tag/v${version}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ fridh ] ++ lib.teams.jupyter.members;
-   };
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#manually-backporting-changes

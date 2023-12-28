@@ -1,41 +1,56 @@
-From: "Carlos Alexandro Becker" <caarlos0@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkdocs-material: 9.4.14 -> 9.5.3
-Date: Thu, 28 Dec 2023 14:42:14 +0000
-Message-ID: <277345.patch.6cba6e4af9e8@nixpkgs.nixlore.dev>
-In-Reply-To: <277345@nixpkgs.nixlore.dev>
-References: <277345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.dvc: 3.33.4 -> 3.37.0
+Date: Thu, 28 Dec 2023 14:47:33 +0000
+Message-ID: <277264.c1871241544@nixpkgs.nixlore.dev>
+In-Reply-To: <277264@nixpkgs.nixlore.dev>
+References: <277264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277345/commits/6cba6e4af9e80a9a2164c138d7d1a542337d0324
-X-GitHub-Login: caarlos0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277264#issuecomment-1871241544
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Carlos Alexandro Becker <caarlos0@users.noreply.github.com>
----
- pkgs/development/python-modules/mkdocs-material/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 277264` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/mkdocs-material/default.nix b/pkgs/development/python-modules/mkdocs-material/default.nix
-index e8df6bbc8253..d7d271ffcf12 100644
---- a/pkgs/development/python-modules/mkdocs-material/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-material/default.nix
-@@ -32,7 +32,7 @@
- 
- buildPythonPackage rec {
-   pname = "mkdocs-material";
--  version = "9.4.14";
-+  version = "9.5.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-     owner = "squidfunk";
-     repo = "mkdocs-material";
-     rev = "refs/tags/${version}";
--    hash = "sha256-oP0DeSRgoLx6boEOa3if5BitGXmJ11DoUVZK16Sjlwg=";
-+    hash = "sha256-1YKPBbRjbopn5a2Qc3WOZQcmtMRXU1QLkipVS9pdj0I=";
-   };
- 
-   nativeBuildInputs = [
+  38 packages built:
+
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- python310Packages.dvc
+- python310Packages.dvc-azure
+- python310Packages.dvc-azure.dist
+- python310Packages.dvc-data
+- python310Packages.dvc-data.dist
+- python310Packages.dvc-gs
+- python310Packages.dvc-gs.dist
+- python310Packages.dvc-http
+- python310Packages.dvc-http.dist
+- python310Packages.dvc-objects
+- python310Packages.dvc-objects.dist
+- python310Packages.dvc-s3
+- python310Packages.dvc-s3.dist
+- python310Packages.dvc-ssh
+- python310Packages.dvc-ssh.dist
+- python310Packages.dvc.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python311Packages.dvc-azure
+- python311Packages.dvc-azure.dist
+- python311Packages.dvc-data
+- python311Packages.dvc-data.dist
+- python311Packages.dvc-gs
+- python311Packages.dvc-gs.dist
+- python311Packages.dvc-http
+- python311Packages.dvc-http.dist
+- python311Packages.dvc-objects
+- python311Packages.dvc-objects.dist
+- python311Packages.dvc-s3
+- python311Packages.dvc-s3.dist
+- python311Packages.dvc-ssh
+- python311Packages.dvc-ssh.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist

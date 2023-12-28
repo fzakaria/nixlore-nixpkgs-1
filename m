@@ -1,36 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tulip: 5.7.2 -> 5.7.3
-Date: Thu, 28 Dec 2023 07:50:17 +0000
-Message-ID: <277269.patch.c777f0bfa71e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tulip: fix build on darwin
+Date: Thu, 28 Dec 2023 07:50:18 +0000
+Message-ID: <277269.patch.553ccf3dfe7c@nixpkgs.nixlore.dev>
 In-Reply-To: <277269@nixpkgs.nixlore.dev>
 References: <277269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277269/commits/c777f0bfa71e4c6f1ff5cea2b8ede3d523dd550e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277269/commits/553ccf3dfe7c5c939a0aab24946d63ca8be0f6c5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/misc/tulip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/science/misc/tulip/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/science/misc/tulip/default.nix b/pkgs/applications/science/misc/tulip/default.nix
-index 947cc2c7c3bb..b55bd000ebef 100644
+index b55bd000ebef..02b5ad0c0458 100644
 --- a/pkgs/applications/science/misc/tulip/default.nix
 +++ b/pkgs/applications/science/misc/tulip/default.nix
-@@ -4,11 +4,11 @@
+@@ -20,8 +20,12 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "tulip";
--  version = "5.7.2";
-+  version = "5.7.3";
+   qtWrapperArgs = [ ''--prefix PATH : ${lib.makeBinPath [ python3 ]}'' ];
  
-   src = fetchurl {
-     url = "mirror://sourceforge/auber/tulip-${version}_src.tar.gz";
--    hash = "sha256-b+XFCS6Ks+EpwxgYFzWdRomfCpHXmZHXnrQM+ZSLN/0=";
-+    hash = "sha256-arpC+FsDYGMf47phtSzyjjvDg/UYZS+akOe5CYfajdU=";
-   };
+-  # error: format string is not a string literal (potentially insecure)
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-Wno-format-security";
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin (toString [
++    # fatal error: 'Python.h' file not found
++    "-I${python3}/include/${python3.libPrefix}"
++    # error: format string is not a string literal (potentially insecure)
++    "-Wno-format-security"
++  ]);
  
-   nativeBuildInputs = [ cmake wrapQtAppsHook ]
+   # FIXME: "make check" needs Docbook's DTD 4.4, among other things.
+   doCheck = false;

@@ -1,47 +1,27 @@
-From: "akamaus" <akamaus@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pianoteq stopped working with Pipewire after upgrade to Nixos-23-11
-Date: Thu, 28 Dec 2023 17:16:26 +0000
-Message-ID: <277373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-signal: add module
+Date: Thu, 28 Dec 2023 17:18:04 +0000
+Message-ID: <277368.rc1437793232@nixpkgs.nixlore.dev>
+In-Reply-To: <277368.patch.346d23fdf267@nixpkgs.nixlore.dev>
+References: <277368@nixpkgs.nixlore.dev> <277368.patch.346d23fdf267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277373
-X-GitHub-Login: akamaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277368#discussion_r1437793232
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After upgrading from Nixos-22.11 to Nixos-23.11 Pianoteq (both older pianoteq-standard-trial-7.4.1 which I had installed and current pianoteq-stage-trial-8.0.8) stopped working with Pipewire. Option "Pipewire Sound Server" is available in Audio output select box, but choosing it immediately results in "Couldn't open device pipewire: no such device or address (-6)" message. All other sound related things like pavucontrol, and all kind of sound playing and recording applications function normally.
+> diff --git a/nixos/modules/services/matrix/mautrix-signal.nix b/nixos/modules/services/matrix/mautrix-signal.nix
+> @@ -0,0 +1,208 @@
+> [...]
+> +      '';
+> +    };
+> +
+> +    serviceDependencies = lib.mkOption {
+> +      type = with lib.types; listOf str;
+> +      default = lib.optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit;
+> +      defaultText = lib.literalExpression ''
+> +        optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnits
 
-### Additional context
-Here is an actual snippet from my nixos config:
-```
-  sound.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    jack.enable = true;
-    systemWide = true;
-  };
-```
-### Notify maintainers
-
-### Metadata
-```console
-% nix-shell -p nix-info --run "nix-info -m" 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.68, NixOS, 23.11 (Tapir), 23.11.git.d65bceaee0fbM`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(dvyal): `""`
- - channels(root): `""`
- - channels(test): `""`
- - nixpkgs: `/home/dvyal/nixpkgs`
-```
-@mausch  @ners
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/277373
+`serviceUnit` not `serviceUnits` ;)

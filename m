@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssb: remove
-Date: Thu, 28 Dec 2023 09:04:18 +0000
-Message-ID: <275843.merged.1703754258@nixpkgs.nixlore.dev>
-In-Reply-To: <275843@nixpkgs.nixlore.dev>
-References: <275843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages.postgrest: 10.1.1 -> 12.0.2 and fix build
+Date: Thu, 28 Dec 2023 09:18:49 +0000
+Message-ID: <275614.rc1437502202@nixpkgs.nixlore.dev>
+In-Reply-To: <275614.rc1436827684@nixpkgs.nixlore.dev>
+References: <275614@nixpkgs.nixlore.dev> <275614.rc1436827684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275843
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275614#discussion_r1437502202
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77f3d8f33b7d91fb9ce74e94aae181c7e404e817.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2675,19 +2675,24 @@ self: super: {
+> [...]
+> +      version = "12.0.2";
+> +      src = pkgs.fetchFromGitHub {
+> +        owner = "PostgREST";
+> +        repo = "postgrest";
+> +        rev = "v${version}";
+> +        hash = "sha256-fpGeL8R6hziEtIgHUMfWLF7JAjo3FDYQw3xPSeQH+to=";
+> +      };
+> +    })
+
+Added, thanks for the suggestion

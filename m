@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.dbus_cplusplus: mark broken for Musl
-Date: Thu, 28 Dec 2023 16:45:10 +0000
-Message-ID: <277299.r1798259863@nixpkgs.nixlore.dev>
-In-Reply-To: <277299@nixpkgs.nixlore.dev>
-References: <277299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpaper: add meta.changelog
+Date: Thu, 28 Dec 2023 16:45:57 +0000
+Message-ID: <277341.merged.1703781957@nixpkgs.nixlore.dev>
+In-Reply-To: <277341@nixpkgs.nixlore.dev>
+References: <277341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277299#pullrequestreview-1798259863
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277341
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as d41ddf93fbe0af8edee8daa919b17c77cd09fa18.

@@ -1,50 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.pymemcache: add python-memcached test dependency
-Date: Thu, 28 Dec 2023 22:37:34 +0000
-Message-ID: <277428.patch.925a03e1b36a@nixpkgs.nixlore.dev>
-In-Reply-To: <277428@nixpkgs.nixlore.dev>
-References: <277428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] approxmc: init at 4.1.23
+Date: Thu, 28 Dec 2023 22:38:43 +0000
+Message-ID: <277278.rc1437907857@nixpkgs.nixlore.dev>
+In-Reply-To: <277278.patch.02f58ae811c0@nixpkgs.nixlore.dev>
+References: <277278@nixpkgs.nixlore.dev> <277278.patch.02f58ae811c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277428/commits/925a03e1b36a709788d1897e90dcac2e9002f19d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277278#discussion_r1437907857
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymemcache/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ar/arjun-cnf/package.nix b/pkgs/by-name/ar/arjun-cnf/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  # Can be removed after next release
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/meelgroup/arjun/commit/34188760f1ab4b1b557c45ccaee8d2b9b6f0b901.patch";
+> +      hash = "sha256-E/yk2ohHP2BAFg353r8EU01bZCqeEjvpJCrBsxPiOWM=";
+> +    })
+> +    # Based on https://github.com/meelgroup/arjun/commit/99c4ed4ad820674632c5d9bbcc98c001f8cac98f
 
-diff --git a/pkgs/development/python-modules/pymemcache/default.nix b/pkgs/development/python-modules/pymemcache/default.nix
-index 68925fe7f4a9..74784a35ff95 100644
---- a/pkgs/development/python-modules/pymemcache/default.nix
-+++ b/pkgs/development/python-modules/pymemcache/default.nix
-@@ -5,6 +5,7 @@
- , mock
- , six
- , pytestCheckHook
-+, python-memcached
- , pythonOlder
- , zstd
- , stdenv
-@@ -32,6 +33,7 @@ buildPythonPackage rec {
-     faker
-     mock
-     pytestCheckHook
-+    python-memcached
-     zstd
-   ];
- 
-@@ -39,10 +41,7 @@ buildPythonPackage rec {
-     sed -i "/--cov/d" setup.cfg
-   '';
- 
--  disabledTests = [
--    # python-memcached is not available (last release in 2017)
--    "TestClientSocketConnect"
--  ] ++ lib.optionals stdenv.is32bit [
-+  disabledTests = lib.optionals stdenv.is32bit [
-     # test_compressed_complex is broken on 32-bit platforms
-     # this can be removed on the next version bump
-     # see also https://github.com/pinterest/pymemcache/pull/480
+whats is the motivation for not using that patch as is ?

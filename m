@@ -1,27 +1,19 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: 254.6 -> 255.2
-Date: Wed, 27 Dec 2023 18:56:02 +0000
-Message-ID: <265951.rc1437204676@nixpkgs.nixlore.dev>
-In-Reply-To: <265951.rc1421781589@nixpkgs.nixlore.dev>
-References: <265951@nixpkgs.nixlore.dev> <265951.rc1421781589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catboost: adding option to build R library
+Date: Thu, 28 Dec 2023 11:49:46 +0000
+Message-ID: <265989.r1797974393@nixpkgs.nixlore.dev>
+In-Reply-To: <265989@nixpkgs.nixlore.dev>
+References: <265989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265951#discussion_r1437204676
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265989#pullrequestreview-1797974393
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -32265,6 +32269,15 @@ with pkgs;
-> [...]
-> +    # tests in qrencode. This also reduces the number of rebuilds for systemd.
-> +    SDL2 = SDL2.override {
-> +      udevSupport = false;
-> +      dbusSupport = false;
-> +      pipewireSupport = false;
-> +      libdecorSupport = false;
-> +      pulseaudioSupport = false;
-> +    };
+Approved.
 
-Good idea!
+I'm not familiar with r packaging, but it looks fine to me.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

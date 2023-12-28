@@ -1,24 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lxd-agent: add system path for exec
-Date: Thu, 28 Dec 2023 21:06:59 +0000
-Message-ID: <277235.c1871489584@nixpkgs.nixlore.dev>
-In-Reply-To: <277235@nixpkgs.nixlore.dev>
-References: <277235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alacritty: 0.12.3 -> 0.13.0
+Date: Thu, 28 Dec 2023 21:09:34 +0000
+Message-ID: <277316.c1871491172@nixpkgs.nixlore.dev>
+In-Reply-To: <277316@nixpkgs.nixlore.dev>
+References: <277316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277235#issuecomment-1871489584
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277316#issuecomment-1871491172
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+Result of `nixpkgs-review pr 277316` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-277235-to-release-23.11 origin/release-23.11
-cd .worktree/backport-277235-to-release-23.11
-git switch --create backport-277235-to-release-23.11
-git cherry-pick -x 3f8b1d2d26364f9f627055387804900f3f1e0624
-```
+  3 packages built:
+
+- alacritty
+- alacritty.terminfo
+- wio

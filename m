@@ -1,26 +1,34 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
-Date: Fri, 29 Dec 2023 01:51:32 +0000
-Message-ID: <277394.c1871671138@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2023 01:53:24 +0000
+Message-ID: <277394.rc1437946388@nixpkgs.nixlore.dev>
 In-Reply-To: <277394@nixpkgs.nixlore.dev>
 References: <277394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#issuecomment-1871671138
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#discussion_r1437946388
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277394` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/backgroundremover/default.nix b/pkgs/development/python-modules/backgroundremover/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +, waitress
+> +, flask
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "backgroundremover";
+> +
+> +  version = "0.2.6";
 
-  8 packages built:
+```suggestion
+  version = "0.2.6";
+  pyproject = true;
+```
+Please set the parameter `pyproject` and add `setuptools` and `wheel` to `nativeBuildinputs`.
+doc: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters-buildpythonpackage-parameters
 
-- python310Packages.hsh
-- python310Packages.hsh.dist
-- python310Packages.naked
-- python310Packages.naked.dist
-- python311Packages.hsh
-- python311Packages.hsh.dist
-- python311Packages.naked
-- python311Packages.naked.dist
+upstream pyproject.toml: https://github.com/nadermx/backgroundremover/blob/v0.2.6/pyproject.toml

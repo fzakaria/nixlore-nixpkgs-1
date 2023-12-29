@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc,cargo: 1.74.1 -> 1.75.0
-Date: Fri, 29 Dec 2023 17:40:06 +0000
-Message-ID: <277550.c1872239658@nixpkgs.nixlore.dev>
-In-Reply-To: <277550@nixpkgs.nixlore.dev>
-References: <277550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python/hooks: fix `test` attribute eval
+Date: Fri, 29 Dec 2023 17:42:05 +0000
+Message-ID: <277517.r1799136676@nixpkgs.nixlore.dev>
+In-Reply-To: <277517@nixpkgs.nixlore.dev>
+References: <277517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277550#issuecomment-1872239658
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277517#pullrequestreview-1799136676
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg build fd
+Approved.
+
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>

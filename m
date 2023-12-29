@@ -1,37 +1,62 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Linschlager" <Linschlager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_jasmin-compiler:_2023.06.1_=E2=86=92_2023.06.2?=
-Date: Fri, 29 Dec 2023 16:46:34 +0000
-Message-ID: <277572.patch.f13b31e52130@nixpkgs.nixlore.dev>
-In-Reply-To: <277572@nixpkgs.nixlore.dev>
-References: <277572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jetbrains: 2023.3.1 -> 2023.3.2
+Date: Fri, 29 Dec 2023 16:49:40 +0000
+Message-ID: <277573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277572/commits/f13b31e5213042676a881c40fb9e71c24bbe9230
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277573
+X-GitHub-Login: Linschlager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c99a13140da40ee13ce85a69a1ac42bd5e077b54)
----
- pkgs/development/compilers/jasmin-compiler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/jasmin-compiler/default.nix b/pkgs/development/compilers/jasmin-compiler/default.nix
-index 7bb0d3742a97..dcb2bf87692f 100644
---- a/pkgs/development/compilers/jasmin-compiler/default.nix
-+++ b/pkgs/development/compilers/jasmin-compiler/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jasmin-compiler";
--  version = "2023.06.1";
-+  version = "2023.06.2";
- 
-   src = fetchurl {
-     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${version}/jasmin-compiler-v${version}.tar.bz2";
--    hash = "sha256-3+eIR8wkBlcUQVDsugHo/rHNHbE2vpE9gutp55kRY4Y=";
-+    hash = "sha256-I3+MP2Q7ENOdQdvvCqcyD+I8ImF6c+9HQDpY6QUWuY8=";
-   };
- 
-   sourceRoot = "jasmin-compiler-v${version}/compiler";
+jetbrains.clion: 2023.3.1 -> 2023.3.2
+jetbrains.datagrip: 2023.3.1 -> 2023.3.2
+jetbrains.dataspell: 2023.3.1 -> 2023.3.2
+jetbrains.gateway: 2023.3 -> 2023.3.2
+jetbrains.goland: 2023.3.1 -> 2023.3.2
+jetbrains.idea-community: 2023.3.1 -> 2023.3.2
+jetbrains.idea-ultimate: 2023.3.1 -> 2023.3.2
+jetbrains.phpstorm: 2023.3.1 -> 2023.3.2
+jetbrains.pycharm-community: 2023.3.1 -> 2023.3.2
+jetbrains.pycharm-professional: 2023.3.1 -> 2023.3.2
+jetbrains.rider: 2023.3.1 -> 2023.3.2
+jetbrains.ruby-mine: 2023.3.1 -> 2023.3.2
+jetbrains.rust-rover: 2023.3 EAP -> 2023.3 EAP
+jetbrains.webstorm: 2023.3.1 -> 2023.3.2
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277573
+base-commit: ea34b38d74f1aca48d0baa99c40bfd0378c056b6

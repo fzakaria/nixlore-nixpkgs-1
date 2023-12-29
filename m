@@ -1,53 +1,30 @@
 From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dracula-theme: 4.0.0 -> unstable-2023-12-16
-Date: Fri, 29 Dec 2023 08:07:47 +0000
-Message-ID: <277486.patch.f22da12fa66d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dracula-theme: add msfjarvis as maintainer
+Date: Fri, 29 Dec 2023 08:07:48 +0000
+Message-ID: <277486.patch.9a3f68f06824@nixpkgs.nixlore.dev>
 In-Reply-To: <277486@nixpkgs.nixlore.dev>
 References: <277486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277486/commits/f22da12fa66d4faf001db8bad4d4911d6b40ef1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277486/commits/9a3f68f06824cbde010d0ee3a8a5eb17a3828c0a
 X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/themes/dracula-theme/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/data/themes/dracula-theme/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/data/themes/dracula-theme/default.nix b/pkgs/data/themes/dracula-theme/default.nix
-index b555b9197403..6112b401bff6 100644
+index 6112b401bff6..e4cfce0adbe1 100644
 --- a/pkgs/data/themes/dracula-theme/default.nix
 +++ b/pkgs/data/themes/dracula-theme/default.nix
-@@ -1,8 +1,8 @@
--{ lib, stdenvNoCC, fetchFromGitHub, gtk-engine-murrine }:
-+{ lib, stdenvNoCC, fetchFromGitHub, unstableGitUpdater, gtk-engine-murrine }:
- 
- let
-   themeName = "Dracula";
--  version = "4.0.0";
-+  version = "unstable-2023-12-16";
- in
- stdenvNoCC.mkDerivation {
-   pname = "dracula-theme";
-@@ -11,8 +11,8 @@ stdenvNoCC.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "dracula";
-     repo = "gtk";
--    rev = "v${version}";
--    hash = "sha256-q3/uBd+jPFhiVAllyhqf486Jxa0mnCDSIqcm/jwGtJA=";
-+    rev = "80d5a3fedf280e9cc7f2df3b100a1082c3bcd1cc";
-+    hash = "sha256-BPL0Msva1/sPQKPeRJHgvU+xXU3m8b2E6aDBLmXbkkA=";
-   };
- 
-   propagatedUserEnvPkgs = [
-@@ -38,6 +38,8 @@ stdenvNoCC.mkDerivation {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = unstableGitUpdater { };
-+
-   meta = with lib; {
-     description = "Dracula variant of the Ant theme";
+@@ -45,6 +45,6 @@ stdenvNoCC.mkDerivation {
      homepage = "https://github.com/dracula/gtk";
+     license = licenses.gpl3;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ alexarice ];
++    maintainers = with maintainers; [ alexarice msfjarvis ];
+   };
+ }

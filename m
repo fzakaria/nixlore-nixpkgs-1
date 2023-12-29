@@ -1,28 +1,26 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
-Date: Fri, 29 Dec 2023 01:50:36 +0000
-Message-ID: <277394.rc1437945865@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2023 01:51:32 +0000
+Message-ID: <277394.c1871671138@nixpkgs.nixlore.dev>
 In-Reply-To: <277394@nixpkgs.nixlore.dev>
 References: <277394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#discussion_r1437945865
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#issuecomment-1871671138
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/backgroundremover/default.nix b/pkgs/development/python-modules/backgroundremover/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +, torchvision
-> +, tqdm
-> +, urllib3
-> +, waitress
-> +, flask
-> +}:
-> +
-> +buildPythonPackage rec {
+Result of `nixpkgs-review pr 277394` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is a command line application as you described, so please use `buildPythonApplication`.
-Also, `pkgs/by-name/` is appropriate, not `python-modules/`.
+  8 packages built:
+
+- python310Packages.hsh
+- python310Packages.hsh.dist
+- python310Packages.naked
+- python310Packages.naked.dist
+- python311Packages.hsh
+- python311Packages.hsh.dist
+- python311Packages.naked
+- python311Packages.naked.dist

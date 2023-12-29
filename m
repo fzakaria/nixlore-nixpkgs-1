@@ -1,48 +1,25 @@
-From: "Konrad Malik" <konrad.malik@gmail.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtx: add simple version test
-Date: Fri, 29 Dec 2023 12:05:32 +0000
-Message-ID: <277525.patch.e4776929d17e@nixpkgs.nixlore.dev>
-In-Reply-To: <277525@nixpkgs.nixlore.dev>
-References: <277525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repgrep: 0.14.3 -> 0.15.0
+Date: Fri, 29 Dec 2023 12:07:07 +0000
+Message-ID: <277424.rc1438175877@nixpkgs.nixlore.dev>
+In-Reply-To: <277424.rc1437989429@nixpkgs.nixlore.dev>
+References: <277424@nixpkgs.nixlore.dev> <277424.rc1437989429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277525/commits/e4776929d17ecdae10c21cb25ccd848faabdc14f
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277424#discussion_r1438175877
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/rtx/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/text/repgrep/default.nix b/pkgs/tools/text/repgrep/default.nix
+> @@ -32,8 +32,13 @@ rustPlatform.buildRustPackage rec {
+>  
+>      pushd "$(dirname "$(find -path '**/repgrep-stamp' | head -n 1)")"
+>      installManPage rgr.1
+> -    installShellCompletion rgr.{bash,fish} _rgr
+>      popd
+> +
+> +    # As it can be seen here: https://github.com/acheronfail/repgrep/blob/0.15.0/.github/workflows/release.yml#L206, the completions are just the same as ripgrep
 
-diff --git a/pkgs/tools/misc/rtx/default.nix b/pkgs/tools/misc/rtx/default.nix
-index 038c08eabb42..78d5f654d181 100644
---- a/pkgs/tools/misc/rtx/default.nix
-+++ b/pkgs/tools/misc/rtx/default.nix
-@@ -11,6 +11,8 @@
- , direnv
- , Security
- , SystemConfiguration
-+, rtx
-+, testers
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -27,7 +29,7 @@ rustPlatform.buildRustPackage rec {
-   cargoHash = "sha256-LvW5xGVggzuXlFPhbrc93Dht3S9zaQyx9Nm+Mx/Mjh0=";
- 
-   nativeBuildInputs = [ installShellFiles pkg-config ];
--  buildInputs = [ openssl  ] ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
-+  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
- 
-   postPatch = ''
-     patchShebangs --build ./test/data/plugins/**/bin/* ./src/fake_asdf.rs ./src/cli/reshim.rs
-@@ -59,6 +61,7 @@ rustPlatform.buildRustPackage rec {
- 
-   passthru = {
-     updateScript = nix-update-script { };
-+    tests.version = testers.testVersion { package = rtx; };
-   };
- 
-   meta = {
+I like the second one.

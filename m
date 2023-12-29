@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] wg-access-server: init at 0.12.1
-Date: Fri, 29 Dec 2023 05:00:44 +0000
-Message-ID: <272895.rc1437986561@nixpkgs.nixlore.dev>
-In-Reply-To: <272895.patch.369cfec06d76@nixpkgs.nixlore.dev>
-References: <272895@nixpkgs.nixlore.dev> <272895.patch.369cfec06d76@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2023 05:01:29 +0000
+Message-ID: <272895.rc1437987729@nixpkgs.nixlore.dev>
+In-Reply-To: <272895@nixpkgs.nixlore.dev>
+References: <272895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272895#discussion_r1437986561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272895#discussion_r1437987729
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wg/wg-access-server/package.nix b/pkgs/by-name/wg/wg-access-server/package.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/by-name/wg/wg-access-server/update.sh b/pkgs/by-name/wg/wg-access-server/update.sh
+> @@ -0,0 +1,24 @@
 > [...]
+> +url="https://raw.githubusercontent.com/freifunkMUC/wg-access-server/v$version/"
 > +
-> +  ui = buildNpmPackage {
-> +    inherit version src;
-> +    pname = "wg-access-server-ui";
+> +if [[ "$UPDATE_NIX_OLD_VERSION" == "$version" ]]; then
+> +    echo "Already up to date!"
+> +    exit 0
+> +fi
 > +
-> +    npmDepsHash = "sha256-NDjADRnJHOA2gbj7Ah5BQkFZPbqx2vZjarQeO4LBITI=";
-> +
-> +    prePatch = ''
+> +rm -f package-lock.json
 
-Likely sourceRoot is more correct here
+This should be in trap to always be cleaned up. The. We don't need to clean it before running the script

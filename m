@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmbootstrap: 2.0.0 -> 2.1.0
-Date: Fri, 29 Dec 2023 05:02:43 +0000
-Message-ID: <273042.rc1437988636@nixpkgs.nixlore.dev>
-In-Reply-To: <273042.patch.a9d02214b099@nixpkgs.nixlore.dev>
-References: <273042@nixpkgs.nixlore.dev> <273042.patch.a9d02214b099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wg-access-server: init at 0.12.1
+Date: Fri, 29 Dec 2023 05:11:07 +0000
+Message-ID: <272895.rc1437990419@nixpkgs.nixlore.dev>
+In-Reply-To: <272895.patch.369cfec06d76@nixpkgs.nixlore.dev>
+References: <272895@nixpkgs.nixlore.dev> <272895.patch.369cfec06d76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273042#discussion_r1437988636
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272895#discussion_r1437990419
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pmbootstrap/default.nix b/pkgs/tools/misc/pmbootstrap/default.nix
-> @@ -1,21 +1,20 @@
+> diff --git a/pkgs/by-name/wg/wg-access-server/package.nix b/pkgs/by-name/wg/wg-access-server/package.nix
+> @@ -0,0 +1,60 @@
 > [...]
-> -    hash = "sha256-nN4KUP9l3g5Q+QeWr4Fju2GiOyu2f7u94hz/VJlCYdw=";
-> +    hash = "sha256-buCfQsi10LezDzYeplArmFRSc3vbjtl+FuTm/VUS2us=";
->    };
->  
-> -  repo = fetchFromGitLab {
-> -    domain = "gitlab.com";
-> -    owner = "postmarketOS";
-> +  repo = fetchFromSourcehut {
+> +  proxyVendor = true; # darwin/linux hash mismatch
+> +  vendorHash = "sha256-aEJu3dTKyu2d/xI03DEeOqNl0nkAPkURF/AK7mOf5A4=";
+> +
+> +  CGO_ENABLED = 1;
+> +
+> +  ldflags = [ "-s" "-w" ];
+> +
+> +  doCheck = false;
 
-Ww really cannot use just one source?
+Only one package (`internal/dnsproxy`) fails tests due to requiring network access, other tests seem to pass OK.
+
+How about something like
+```suggestion
+  checkFlags = [ "-skip=TestDNSProxy_ServeDNS" ];
+```

@@ -1,26 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
-Date: Fri, 29 Dec 2023 14:07:44 +0000
-Message-ID: <277394.c1872117184@nixpkgs.nixlore.dev>
-In-Reply-To: <277394@nixpkgs.nixlore.dev>
-References: <277394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer: add a link to how to actually upgrade your system to the stateVersion note
+Date: Fri, 29 Dec 2023 14:10:58 +0000
+Message-ID: <277544.merged.1703859058@nixpkgs.nixlore.dev>
+In-Reply-To: <277544@nixpkgs.nixlore.dev>
+References: <277544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#issuecomment-1872117184
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277544
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277394` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python310Packages.hsh
-- python310Packages.hsh.dist
-- python310Packages.naked
-- python310Packages.naked.dist
-- python311Packages.hsh
-- python311Packages.hsh.dist
-- python311Packages.naked
-- python311Packages.naked.dist
+Merged into master as 650f794064f574dbd7e31118435394615031bb7b.

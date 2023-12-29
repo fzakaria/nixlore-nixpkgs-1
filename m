@@ -1,81 +1,139 @@
 From: "GetPsyched" <priyanshu@getpsyched.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.charachorderpy: init at 0.6.0
-Date: Fri, 29 Dec 2023 16:14:33 +0000
-Message-ID: <277566.patch.26931e48fafa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cc-nexus: init at 0.5.1
+Date: Fri, 29 Dec 2023 16:14:34 +0000
+Message-ID: <277566.patch.171321a4fac0@nixpkgs.nixlore.dev>
 In-Reply-To: <277566@nixpkgs.nixlore.dev>
 References: <277566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277566/commits/26931e48fafa94b47a982d0d6eb71f2834ad4a08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277566/commits/171321a4fac07152c1cb7babe86d0521d7b22264
 X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/charachorderpy/default.nix | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/charachorderpy/default.nix
+ pkgs/by-name/cc/cc-nexus/package.nix | 114 +++++++++++++++++++++++++++
+ 1 file changed, 114 insertions(+)
+ create mode 100644 pkgs/by-name/cc/cc-nexus/package.nix
 
-diff --git a/pkgs/development/python-modules/charachorderpy/default.nix b/pkgs/development/python-modules/charachorderpy/default.nix
+diff --git a/pkgs/by-name/cc/cc-nexus/package.nix b/pkgs/by-name/cc/cc-nexus/package.nix
 new file mode 100644
-index 000000000000..4347b6c89993
+index 000000000000..7905598bb360
 --- /dev/null
-+++ b/pkgs/development/python-modules/charachorderpy/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/cc/cc-nexus/package.nix
+@@ -0,0 +1,114 @@
 +{
-+  buildPythonPackage,
++  copyDesktopItems,
 +  fetchFromGitHub,
 +  lib,
-+  inquirer,
-+  pyserial,
-+  setuptools,
++  makeDesktopItem,
++  python3,
++  xvfb-run,
 +}:
 +
-+let
-+  version = "0.6.0";
-+in
-+buildPythonPackage {
-+  pname = "charachorder.py";
-+  inherit version;
++python3.pkgs.buildPythonApplication rec {
++  pname = "nexus";
++  version = "0.5.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "CharaChorder";
-+    repo = "charachorder.py";
++    repo = "nexus";
 +    tag = "v${version}";
-+    hash = "sha256-IQ7mNhiBFGUK05W8fYsuIwDK/uBjvV1RUgQgXgCDas0=";
++    hash = "sha256-Db9XNFRlJ7HgAt57dn2Yhy4HByw9nuQW41oj+4aOPQ0=";
 +  };
 +
-+  build-system = [ setuptools ];
++  disabled = python3.pythonOlder "3.11";
 +
-+  dependencies = [
-+    inquirer
-+    pyserial
++  nativeBuildInputs = [
++    copyDesktopItems
++    python3.pkgs.pyside6-essentials
 +  ];
 +
-+  pythonImportsCheck = [ "charachorder" ];
++  build-system = with python3.pkgs; [ setuptools ];
++
++  dependencies = with python3.pkgs; [
++    cryptography
++    pynput
++    pyside6-essentials
++    pyserial
++    requests
++  ];
++
++  preBuild =
++    let
++      sitePackages = "$out/${python3.sitePackages}";
++      packageDir = "${sitePackages}/${pname}";
++    in
++    ''
++      mkdir -p ${packageDir}/{translations,ui}
++
++      for file in ui/*.ui; do
++        NEW_NAME=$(echo $file | cut --delimiter="." --fields=1).py
++        pyside6-uic $file -o ${packageDir}/$NEW_NAME
++      done
++
++      mkdir ${sitePackages}/resources_rc
++      pyside6-rcc ui/resources.qrc -o ${sitePackages}/resources_rc/__init__.py
++
++      pyside6-lupdate ui/*.ui nexus/GUI.py -ts translations/i18n_en.ts
++      for file in translations/*.ts; do
++        NEW_NAME=$(echo $file | cut --delimiter="." --fields=1).qm
++        pyside6-lrelease $file -qm ${packageDir}/$NEW_NAME
++      done
++    '';
++
++  postInstall = ''
++    mkdir -p $out/share/icons/hicolor/scalable/apps
++    cp ui/images/icon.svg $out/share/icons/hicolor/scalable/apps/${pname}.svg
++  '';
++
++  nativeCheckInputs =
++    (with python3.pkgs; [
++      flake8
++      pytest
++      pytest-cov
++    ])
++    ++ [
++      xvfb-run
++    ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    # The following line tries to access the filesystem:
++    # https://github.com/CharaChorder/nexus/blob/v0.5.1/nexus/Freqlog/Definitions.py#L41
++    # Imported here:
++    # https://github.com/CharaChorder/nexus/blob/v0.5.1/tests/Freqlog/backends/SQLite/test_SQLiteBackend.py#L6
++    export HOME=$TMPDIR
++
++    xvfb-run pytest
++
++    runHook postCheck
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      comment = "CharaChorder's all-in-one desktop app";
++      desktopName = "Nexus";
++      exec = "nexus";
++      icon = pname;
++      name = pname;
++      startupNotify = true;
++      startupWMClass = "nexus";
++      terminal = false;
++      type = "Application";
++    })
++  ];
 +
 +  meta = {
-+    description = "Wrapper for CharaChorder's Serial API written in Python";
-+    downloadPage = "https://pypi.org/project/charachorder.py/#files";
-+    homepage = "https://github.com/CharaChorder/charachorder.py";
-+    license = lib.licenses.mit;
++    description = "CharaChorder's logging and analysis desktop app";
++    downloadPage = "https://github.com/CharaChorder/nexus/releases/tag/${src.tag}";
++    homepage = "https://github.com/CharaChorder/nexus/";
++    license = lib.licenses.agpl3Only;
 +    maintainers = with lib.maintainers; [ getpsyched ];
-+    platforms = lib.platforms.all;
++    mainProgram = "nexus";
++    platforms = lib.platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 723d914de3bb..e017f1159701 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2430,6 +2430,8 @@ self: super: with self; {
- 
-   channels-redis = callPackage ../development/python-modules/channels-redis { };
- 
-+  charachorderpy = callPackage ../development/python-modules/charachorderpy { };
-+
-   character-encoding-utils = callPackage ../development/python-modules/character-encoding-utils { };
- 
-   characteristic = callPackage ../development/python-modules/characteristic { };

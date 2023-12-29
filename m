@@ -1,65 +1,35 @@
 From: "Andreas Zweili" <andreas@zweili.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dmarc-report-converter: init at 0.6.5
-Date: Fri, 29 Dec 2023 12:05:26 +0000
-Message-ID: <277524.patch.f01c62a9206f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add Nebucatnetzer
+Date: Fri, 29 Dec 2023 12:05:27 +0000
+Message-ID: <277524.patch.2aeb20df5069@nixpkgs.nixlore.dev>
 In-Reply-To: <277524@nixpkgs.nixlore.dev>
 References: <277524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277524/commits/f01c62a9206f7581462639a9819d177868cd88c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277524/commits/2aeb20df50694a8301c1985e2ee2ac474e9d2bc4
 X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dm/dmarc-report-converter/package.nix     | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/dm/dmarc-report-converter/package.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/dm/dmarc-report-converter/package.nix b/pkgs/by-name/dm/dmarc-report-converter/package.nix
-new file mode 100644
-index 000000000000..54c19d90d0d1
---- /dev/null
-+++ b/pkgs/by-name/dm/dmarc-report-converter/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, buildGoModule
-+, dmarc-report-converter
-+, fetchFromGitHub
-+, runCommand
-+}:
-+
-+buildGoModule rec {
-+  pname = "dmarc-report-converter";
-+  version = "0.6.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "tierpod";
-+    repo = "dmarc-report-converter";
-+    rev = "v${version}";
-+    hash = "sha256-4rAQhZmqYldilCKomBfuyqS0vcUg5yS4nqp84XSjam4=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3faa46db67a5..b1945a3035b4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12975,6 +12975,12 @@
+     githubId = 77314501;
+     name = "Maurice Zhou";
+   };
++  Nebucatnetzer = {
++    email = "andreas+nixpkgs@zweili.ch";
++    github = "Nebucatnetzer";
++    githubId = 2287221;
++    name = "Andreas Zweili";
 +  };
-+
-+  vendorHash = null;
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${version}"
-+  ];
-+
-+  passthru.tests = {
-+    simple = runCommand "${pname}-test" { } ''
-+      ${dmarc-report-converter}/bin/dmarc-report-converter -h > $out
-+    '';
-+  };
-+
-+  meta = with lib; {
-+    description = "Convert DMARC report files from xml to human-readable formats";
-+    homepage = "https://github.com/tierpod/dmarc-report-converter";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ Nebucatnetzer ];
-+    mainProgram = "dmarc-report-converter";
-+  };
-+}
+   Necior = {
+     email = "adrian@sadlocha.eu";
+     github = "Necior";

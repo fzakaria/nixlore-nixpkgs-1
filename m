@@ -1,40 +1,64 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devpod: fix `tests` eval
-Date: Fri, 29 Dec 2023 19:14:35 +0000
-Message-ID: <277590.patch.39adbc54560e@nixpkgs.nixlore.dev>
-In-Reply-To: <277590@nixpkgs.nixlore.dev>
-References: <277590@nixpkgs.nixlore.dev>
+Subject: Build failure: python312Packages.pytest-mock
+Date: Fri, 29 Dec 2023 19:17:16 +0000
+Message-ID: <277591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277590/commits/39adbc54560e1f0072fc84d5228a5b6063ba6300
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277591
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `tests` eval failed as:
+### Steps To Reproduce
 
-    $ nix build --no-link -f. devpod.tests
-    error:
-       error: value is a string while a set was expected
+Works for 311, but on 312 I get:
 
-The failure reason is in `package` parameter. It should be a derivation,
-not a package name. While at it fixed the command to extract version.
+Steps to reproduce the behavior:
+
+```console
+$ nix build github:nixos/nixpkgs#python312Packages.pytest-mock
+```
+
+### Build log
+
+```
+tests/test_pytest_mock.py:800: could not import 'mock': No module named 'mock'
+```
+
+https://gist.github.com/n8henrie/3dca01475623b5b179e20b4eb216784b
+
+### Additional context
+
+Important dependent packages such as `python312Packages.mypy` and `python312Packages.tox` fail as a result (which is how I discovered this).
+
+I'm surprised not to find an existing issue; if I've missed it please let me know.
+
+### Notify maintainers
+
+@dotlambda
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.8, NixOS, 23.11 (Tapir), 23.11.20231229.66559ca`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/0y79nzj58rahr5z480xmxf7igxcb6x5n-source`
+```
+
 ---
- pkgs/development/tools/devpod/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/devpod/default.nix b/pkgs/development/tools/devpod/default.nix
-index 6ddb483e03c0..e4991f04e8ea 100644
---- a/pkgs/development/tools/devpod/default.nix
-+++ b/pkgs/development/tools/devpod/default.nix
-@@ -63,7 +63,8 @@ rec {
-     '';
- 
-     passthru.tests.version = testers.testVersion {
--      package = pname;
-+      package = devpod;
-+      command = "devpod version";
-       version = "v${version}";
-     };
-   };
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/277591

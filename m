@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cloudpathlib: 0.16.0 -> 0.17.0
-Date: Fri, 29 Dec 2023 02:28:12 +0000
-Message-ID: <277149.merged.1703816892@nixpkgs.nixlore.dev>
-In-Reply-To: <277149@nixpkgs.nixlore.dev>
-References: <277149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] glfw: add missing substitutions in wayland-minecraft edition
+Date: Fri, 29 Dec 2023 02:28:14 +0000
+Message-ID: <277376.c1871683158@nixpkgs.nixlore.dev>
+In-Reply-To: <277376@nixpkgs.nixlore.dev>
+References: <277376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277149
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277376#issuecomment-1871683158
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3188547932abc76181fdc6e1d0d75d763d067471.
+Result of `nixpkgs-review pr 277376` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- glfw-wayland-minecraft

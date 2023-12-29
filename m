@@ -1,20 +1,24 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunodo-cli: init at 0.10.3
-Date: Fri, 29 Dec 2023 11:34:57 +0000
-Message-ID: <275674.c1871975932@nixpkgs.nixlore.dev>
-In-Reply-To: <275674@nixpkgs.nixlore.dev>
-References: <275674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Hardened kernel updates for 2023-12-20
+Date: Fri, 29 Dec 2023 15:10:01 +0000
+Message-ID: <275766.c1872157379@nixpkgs.nixlore.dev>
+In-Reply-To: <275766@nixpkgs.nixlore.dev>
+References: <275766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275674#issuecomment-1871975932
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275766#issuecomment-1872157379
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I've tried using `mkYarnPackage` but I had problems since some dependencies are subdirectories (I had to set the `packageResolutions` argument) and cannot be built in the derivation returned by `mkYarnPackage` because building them requires internet. They could be patched but I fear it could be quite time consuming.
+Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
 
-Also IIRC I was getting a resolution error by yarn because some of these dependencies in subdirectories shared the different versions of the same dependencies, and this was somehow not contemplated by `mkYarnPackage` (to my understanding). A solution could be to package these dependencies as separate `mkYarnPackage`/`buildNpmPackage` derivations probably.
-
-To my understanding `nodeEnv.buildNodePackage` (automatically added to `node-packages.nix`) simply works because it doesn't build anything and simply fetches the already built npm package from npm. What if manually use `buildNodePackage` instead?
-I really don't have time patch (and maintain patches) of everything.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.05
+git worktree add -d .worktree/backport-275766-to-release-23.05 origin/release-23.05
+cd .worktree/backport-275766-to-release-23.05
+git switch --create backport-275766-to-release-23.05
+git cherry-pick -x f7c991b66d567d60540e22ead6bc718abb6f6f27 0f17835a7f48a38817c5796d3e7fc940e476fae5 e26294bf26001b4525c82afa95692395047cf2c4 226d75420f257a0b81f2b00182f7d7b3a082e387 8cfe06c9d6f49ce4aeed450515108783c8a9d1fb 5de6afea8179afa8de16c33b7e6b7bbe2569d047 f3568456727d90cd0f612899f027175105c53327
+```

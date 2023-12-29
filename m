@@ -1,19 +1,19 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "dixslyf" <dixslyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webtunnel: init at unstable-2023-10-16
-Date: Fri, 29 Dec 2023 13:46:16 +0000
-Message-ID: <277487.r1799005581@nixpkgs.nixlore.dev>
-In-Reply-To: <277487@nixpkgs.nixlore.dev>
-References: <277487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-design-icons: 7.3.67 -> 7.4.47
+Date: Fri, 29 Dec 2023 13:47:53 +0000
+Message-ID: <277542.c1872103074@nixpkgs.nixlore.dev>
+In-Reply-To: <277542@nixpkgs.nixlore.dev>
+References: <277542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277487#pullrequestreview-1799005581
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277542#issuecomment-1872103074
+X-GitHub-Login: dixslyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 277542` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The only suggestion I have is to add a `meta.mainProgram`. As this has a `client` and a `server` programs, not sure what could be put here as the main program.
+  1 package built:
 
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+- material-design-icons

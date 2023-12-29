@@ -1,95 +1,47 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pylibjpeg: init at 1.4.0
-Date: Fri, 29 Dec 2023 01:42:07 +0000
-Message-ID: <277417.c1871666236@nixpkgs.nixlore.dev>
-In-Reply-To: <277417@nixpkgs.nixlore.dev>
-References: <277417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] caadar: obliterate
+Date: Fri, 29 Dec 2023 01:43:30 +0000
+Message-ID: <277446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277417#issuecomment-1871666236
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277446
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please check as the test is failing on darwin?
-Besides this, it looks fine to me.
-Details
-```
-_________________________ TestPlugins.test_pixel_array _________________________
-self = <pylibjpeg.tests.test_decode_pydicom.TestPlugins object at 0x104b86cd0>
-    @pytest.mark.skipif(not RUN_JPEG, reason="No JPEG plugin")
-    def test_pixel_array(self):
-        # Should basically just not mess up the usual pydicom behaviour
->       index = get_indexed_datasets("1.2.840.10008.1.2.4.50")
-pylibjpeg/tests/test_decode_pydicom.py:58: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-/nix/store/xifw15vh2xygglr0p01zd8dlpr1rd1dp-python3.11-pylibjpeg-data-1.0.0dev0/lib/python3.11/site-packages/ljdata/manager.py:81: in get_indexed_datasets
-    index[fname]['ds'] = dcmread(fpath)
-/nix/store/adn0vdldmqyl8lvjllbga17igw87508l-python3.11-pydicom-2.4.3/lib/python3.11/site-packages/pydicom/filereader.py:1030: in dcmread
-    dataset = read_partial(
-/nix/store/adn0vdldmqyl8lvjllbga17igw87508l-python3.11-pydicom-2.4.3/lib/python3.11/site-packages/pydicom/filereader.py:778: in read_partial
-    preamble = read_preamble(fileobj, force)
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-fp = <_io.BufferedReader name='/nix/store/xifw15vh2xygglr0p01zd8dlpr1rd1dp-python3.11-pylibjpeg-data-1.0.0dev0/lib/python3.11/site-packages/ljdata/ds/JPEGBaseline/color3d_jpeg_baseline.dcm'>
-force = False
-    def read_preamble(fp: BinaryIO, force: bool) -> Optional[bytes]:
-        """Return the 128-byte DICOM preamble in `fp` if present.
-    
-        `fp` should be positioned at the start of the file-like. If the preamble
-        and prefix are found then after reading `fp` will be positioned at the
-        first byte after the prefix (byte offset 133). If either the preamble or
-        prefix are missing and `force` is ``True`` then after reading `fp` will be
-        positioned at the start of the file-like.
-    
-        Parameters
-        ----------
-        fp : file-like object
-            The file-like to read the preamble from.
-        force : bool
-            Flag to force reading of a file even if no header is found.
-    
-        Returns
-        -------
-        preamble : bytes or None
-            The 128-byte DICOM preamble will be returned if the appropriate prefix
-            ('DICM') is found at byte offset 128. Returns ``None`` if the 'DICM'
-            prefix is not found and `force` is ``True``.
-    
-        Raises
-        ------
-        InvalidDicomError
-            If `force` is ``False`` and no appropriate header information found.
-    
-        Notes
-        -----
-        Also reads past the 'DICM' marker. Rewinds file to the beginning if
-        no header found.
-        """
-        logger.debug("Reading File Meta Information preamble...")
-        preamble = fp.read(128)
-        if config.debugging:
-            sample = bytes2hex(preamble[:8]) + "..." + bytes2hex(preamble[-8:])
-            logger.debug(f"{fp.tell() - 128:08x}: {sample}")
-    
-        logger.debug("Reading File Meta Information prefix...")
-        magic = fp.read(4)
-        if magic != b"DICM" and force:
-            logger.info(
-                "File is not conformant with the DICOM File Format: 'DICM' "
-                "prefix is missing from the File Meta Information header "
-                "or the header itself is missing. Assuming no header and "
-                "continuing."
-            )
-            fp.seek(0)
-            return None
-    
-        if magic != b"DICM" and not force:
->           raise InvalidDicomError(
-                "File is missing DICOM File Meta Information header or the 'DICM' "
-                "prefix is missing from the header. Use force=True to force "
-                "reading."
-            )
-E           pydicom.errors.InvalidDicomError: File is missing DICOM File Meta Information header or the 'DICM' prefix is missing from the header. Use force=True to force reading.
-/nix/store/adn0vdldmqyl8lvjllbga17igw87508l-python3.11-pydicom-2.4.3/lib/python3.11/site-packages/pydicom/filereader.py:723: InvalidDicomError
-```
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277446
+base-commit: 344705ea5d1a24d909ed9b0f6fcfd6b4d10bb356

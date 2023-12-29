@@ -1,19 +1,16 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "sefidel" <sefidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] supabase-cli: 1.127.1 -> 1.129.0
+Subject: [PATCH 0/1] lite-xl: 2.1.1 -> 2.1.3
 Date: Fri, 29 Dec 2023 08:31:04 +0000
-Message-ID: <277492@nixpkgs.nixlore.dev>
+Message-ID: <277493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277492
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277493
+X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Description of changes
-
-https://github.com/supabase/cli/releases/tag/v1.129.0
-https://github.com/supabase/cli/compare/v1.127.1...v1.129.0
 
 ## Things done
 
@@ -36,7 +33,7 @@ https://github.com/supabase/cli/compare/v1.127.1...v1.129.0
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -46,5 +43,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/277492
-base-commit: f7b327aa316947c31539480d06827c634d5287d3
+GitHub: https://github.com/NixOS/nixpkgs/pull/277493
+base-commit: 985e20cefee1c3707322b86301f4e135add316c5

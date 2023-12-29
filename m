@@ -1,40 +1,42 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "SimonBrandner" <SimonBrandner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alacritty: 0.12.3 -> 0.13.0
-Date: Fri, 29 Dec 2023 14:39:02 +0000
-Message-ID: <277316.c1872137764@nixpkgs.nixlore.dev>
-In-Reply-To: <277316@nixpkgs.nixlore.dev>
-References: <277316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] `tailor-gui`: temporary fix for UI bugs
+Date: Fri, 29 Dec 2023 14:39:56 +0000
+Message-ID: <277548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277316#issuecomment-1872137764
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277548
+X-GitHub-Login: SimonBrandner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`alacritty-theme` also needs to be updated, for instance with `nix-shell maintainers/scripts/update.nix --argstr package alacritty-theme` :
-```patch
-diff --git i/pkgs/data/themes/alacritty-theme/default.nix w/pkgs/data/themes/alacritty-theme/default.nix
-index e8dd692eb6e4..ea5a426f624a 100644
---- i/pkgs/data/themes/alacritty-theme/default.nix
-+++ w/pkgs/data/themes/alacritty-theme/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation (self: {
-   name = "alacritty-theme";
--  version = "unstable-2023-11-07";
-+  version = "unstable-2023-12-28";
- 
-   src = fetchFromGitHub {
-     owner = "alacritty";
-     repo = "alacritty-theme";
--    rev = "808b81b2e88884e8eca5d951b89f54983fa6c237";
--    hash = "sha256-g5tM6VBPLXin5s7X0PpzWOOGTEwHpVUurWOPqM/O13A=";
-+    rev = "b7a59c92fd54a005893b99479fb0aa466a37a4b7";
-+    hash = "sha256-UBWH4Q9MliqcolFq1tZrfRdzCkUO1pRn84qvZEVw8Gg=";
-   };
- 
-   dontConfigure = true;
-```
+## Description of changes
 
-PS: submitted as [a PR against your PR branch](https://github.com/r-vdp/nixpkgs/pull/1)
+Temporary fix for https://github.com/AaronErhardt/tuxedo-rs/issues/46
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277548
+base-commit: aaa62ee7585283898629e5a309e3357ebe72663d

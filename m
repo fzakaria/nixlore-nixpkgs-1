@@ -1,24 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Linux kernels 2023-12-28
-Date: Fri, 29 Dec 2023 14:53:30 +0000
-Message-ID: <277406.c1872146820@nixpkgs.nixlore.dev>
-In-Reply-To: <277406@nixpkgs.nixlore.dev>
-References: <277406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bruno: 1.5.0 -> 1.5.1
+Date: Fri, 29 Dec 2023 14:53:59 +0000
+Message-ID: <277522.c1872147119@nixpkgs.nixlore.dev>
+In-Reply-To: <277522@nixpkgs.nixlore.dev>
+References: <277522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277406#issuecomment-1872146820
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277522#issuecomment-1872147119
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+> @lucasew
+> 
+> 1. Set meta.sourceProvenance
+> 2. remove period at the end of meta.description
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-277406-to-release-23.11 origin/release-23.11
-cd .worktree/backport-277406-to-release-23.11
-git switch --create backport-277406-to-release-23.11
-git cherry-pick -x b76c2082ead2cbc13f8cc2c55b158eadeb1bc31b 45ae51d6d183ea4c1d7cecd15707d655af32328d 269e0c31e9f8eeeb91e0cd7afae8f497ad4f9197 0f52666e61f4bca1f6c134db9ef99d796837d1b2 cfdb96ec524972f313210874744d79393c757111
-```
+When we introduced this at [1] our intention was to at first package it from binary until we found out how to package from source. Our try to package from source is [2] and it's stuck into the limbo. That's the canonical package, so I would rather close this PR if it's not accepted as is. That PR packaging it from source is the future of this package.
+
+[1] https://github.com/NixOS/nixpkgs/pull/258341
+[2] https://github.com/NixOS/nixpkgs/pull/261139

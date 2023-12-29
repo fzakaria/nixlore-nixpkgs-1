@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roxterm: 3.14.2 -> 3.14.3
-Date: Fri, 29 Dec 2023 18:22:50 +0000
-Message-ID: <277584.closed.1703874170@nixpkgs.nixlore.dev>
-In-Reply-To: <277584@nixpkgs.nixlore.dev>
-References: <277584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Atari emulators updates and cleanups
+Date: Fri, 29 Dec 2023 18:25:32 +0000
+Message-ID: <277586.c1872262725@nixpkgs.nixlore.dev>
+In-Reply-To: <277586@nixpkgs.nixlore.dev>
+References: <277586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277584
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277586#issuecomment-1872262725
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3167

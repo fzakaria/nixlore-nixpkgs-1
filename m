@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maltego: init at 4.6.0
-Date: Fri, 29 Dec 2023 04:59:53 +0000
-Message-ID: <276997.rc1437986401@nixpkgs.nixlore.dev>
-In-Reply-To: <276997.patch.4b1dcd356d0d@nixpkgs.nixlore.dev>
-References: <276997@nixpkgs.nixlore.dev> <276997.patch.4b1dcd356d0d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shairport-sync: fix dbus support
+Date: Fri, 29 Dec 2023 05:04:36 +0000
+Message-ID: <276693.rc1437989088@nixpkgs.nixlore.dev>
+In-Reply-To: <276693.patch.a319ab544f7b@nixpkgs.nixlore.dev>
+References: <276693@nixpkgs.nixlore.dev> <276693.patch.a319ab544f7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276997#discussion_r1437986401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276693#discussion_r1437989088
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maltego/package.nix b/pkgs/by-name/ma/maltego/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  nativeBuildInputs = [ makeBinaryWrapper ];
-> +
-> +  buildInputs = [ jre giflib ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/{bin,share}
-> +    chmod +x bin/${pname}
+> diff --git a/nixos/modules/services/networking/shairport-sync.nix b/nixos/modules/services/networking/shairport-sync.nix
+> @@ -6,6 +6,37 @@ let
+>  
+>    cfg = config.services.shairport-sync;
+>  
+> +  # This is based off the upstream versions, but they can't be used directly because
 
-Please do not overuse pname
+Could we easily patch it or would that complicate the build to much?

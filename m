@@ -1,19 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: 1.127.1 -> 1.129.0
-Date: Fri, 29 Dec 2023 08:38:44 +0000
-Message-ID: <277492.c1871841941@nixpkgs.nixlore.dev>
-In-Reply-To: <277492@nixpkgs.nixlore.dev>
-References: <277492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: fix nginx routing to store and nix apps
+Date: Fri, 29 Dec 2023 08:44:29 +0000
+Message-ID: <277382.r1798745057@nixpkgs.nixlore.dev>
+In-Reply-To: <277382@nixpkgs.nixlore.dev>
+References: <277382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277492#issuecomment-1871841941
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277382#pullrequestreview-1798745057
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277492` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- supabase-cli
+I no not have time to test this on my server atm, but it looks good

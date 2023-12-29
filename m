@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bruno: package from source
-Date: Fri, 29 Dec 2023 18:24:41 +0000
-Message-ID: <261139.c1872262252@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2023 23:23:03 +0000
+Message-ID: <261139.c1872387677@nixpkgs.nixlore.dev>
 In-Reply-To: <261139@nixpkgs.nixlore.dev>
 References: <261139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261139#issuecomment-1872262252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261139#issuecomment-1872387677
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

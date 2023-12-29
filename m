@@ -1,15 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iputils: 20221126 -> 20231222
-Date: Fri, 29 Dec 2023 14:02:37 +0000
-Message-ID: <276176.merged.1703858557@nixpkgs.nixlore.dev>
-In-Reply-To: <276176@nixpkgs.nixlore.dev>
-References: <276176@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_opencl-clhpp_2.0.15_=E2=86=92_2023.12.14?=
+Date: Fri, 29 Dec 2023 14:05:41 +0000
+Message-ID: <276448.c1872115652@nixpkgs.nixlore.dev>
+In-Reply-To: <276448@nixpkgs.nixlore.dev>
+References: <276448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276176
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276448#issuecomment-1872115652
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d6c86a2a6671a4cd4293dce6e1c1b9d93d090dfc.
+Indeed seems like cmake patch has resolved auto-update issue: https://github.com/NixOS/nixpkgs/pull/277072

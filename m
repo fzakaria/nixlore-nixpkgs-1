@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xyce: 7.7.0 -> 7.8.0
-Date: Fri, 29 Dec 2023 05:05:07 +0000
-Message-ID: <275873.r1798601207@nixpkgs.nixlore.dev>
-In-Reply-To: <275873@nixpkgs.nixlore.dev>
-References: <275873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh2: apply patch for CVE-2023-48795
+Date: Fri, 29 Dec 2023 09:10:09 +0000
+Message-ID: <275641.c1871860894@nixpkgs.nixlore.dev>
+In-Reply-To: <275641@nixpkgs.nixlore.dev>
+References: <275641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275873#pullrequestreview-1798601207
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275641#issuecomment-1871860894
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+https://discourse.nixos.org/t/questions-about-security-updates-in-nixos-with-flake/37464/1

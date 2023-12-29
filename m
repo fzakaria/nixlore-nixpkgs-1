@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-23.11] Linux kernels 2023-12-28
-Date: Fri, 29 Dec 2023 16:23:40 +0000
-Message-ID: <277568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] linux_testing: 6.7-rc6 -> 6.7-rc7
+Date: Fri, 29 Dec 2023 16:23:41 +0000
+Message-ID: <277568.patch.ba38cefd9ed5@nixpkgs.nixlore.dev>
+In-Reply-To: <277568@nixpkgs.nixlore.dev>
+References: <277568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277568/commits/ba38cefd9ed55072ab4927d668406029bfafbdee
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #277406.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit b76c2082ead2cbc13f8cc2c55b158eadeb1bc31b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/277568
-base-commit: 64008e2479862a23c554f2729468e18256feb9e6
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index bddd68d46ae4..5fd27c761f67 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.7-rc6",
+-        "hash": "sha256:164jik11lv35jxfbci3vdb413qi241w51jrisilvfqy8ap0ccs4k"
++        "version": "6.7-rc7",
++        "hash": "sha256:1w1np05mqyviykj0gyx6z2l9ql4f909dy0ximh0gkcpkgy6zz9qc"
+     },
+     "6.5": {
+         "version": "6.5.13",

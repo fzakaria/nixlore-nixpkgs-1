@@ -1,36 +1,27 @@
-From: "alex-fu27" <alex-fu27@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: OpenEXR python package
-Date: Fri, 29 Dec 2023 11:24:47 +0000
-Message-ID: <277515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-signal: 0.4.3 -> unstable-2023-12-30
+Date: Fri, 29 Dec 2023 11:25:38 +0000
+Message-ID: <277367.rc1438160768@nixpkgs.nixlore.dev>
+In-Reply-To: <277367.rc1437789708@nixpkgs.nixlore.dev>
+References: <277367@nixpkgs.nixlore.dev> <277367.rc1437789708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277515
-X-GitHub-Login: alex-fu27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277367#discussion_r1438160768
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/by-name/li/libsignal-ffi/package.nix b/pkgs/by-name/li/libsignal-ffi/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +let
+> +  # boring-sys expects the static libraries in build/ instead of lib/
+> +  boringssl-wrapper = runCommand "boringssl-wrapper" { } ''
+> +    mkdir $out
+> +    cd $out
+> +    cp -r ${boringssl.out}/lib build
+> +    cp -r ${boringssl.dev}/include include
+> +  '';
 
-A high dynamic-range (HDR) image file format
-
-The project is already packaged in two versions `openexr` and `openexr_3`, but the Python wrapper is not.
-I tried to package it ([source]) but failed because it is a mixed CMake/Python thing and does not find files that probably should be generated.
-
-
-
-**Metadata**
-
-* homepage URL: https://www.openexr.com/
-* source URL:https://github.com/AcademySoftwareFoundation/openexr
-* license: bsd3
-* platforms: all
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-[source]: https://github.com/NixOS/nixpkgs/files/13793003/exr.nix.txt
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/277515
+Done, looks like boring-sys is fine with symlinks :)

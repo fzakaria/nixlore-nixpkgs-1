@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] esphome: 2023.11.6 -> 2023.12.5
-Date: Fri, 29 Dec 2023 10:55:44 +0000
-Message-ID: <277437.c1871948614@nixpkgs.nixlore.dev>
-In-Reply-To: <277437@nixpkgs.nixlore.dev>
-References: <277437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] cargo-semver-checks: 0.25.0 -> 0.27.0
+Date: Fri, 29 Dec 2023 11:04:44 +0000
+Message-ID: <277513.c1871954911@nixpkgs.nixlore.dev>
+In-Reply-To: <277513@nixpkgs.nixlore.dev>
+References: <277513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277437#issuecomment-1871948614
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277513#issuecomment-1871954911
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm okay with backporting, as mentioned elsewhere.
+Result of `nixpkgs-review pr 277513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Aside: Fetching a mutable reference as a patch is not great.
+  1 package built:
+
+- cargo-semver-checks

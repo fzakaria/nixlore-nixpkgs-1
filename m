@@ -1,27 +1,22 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.monitorcontrol: init at 3.1.0
-Date: Fri, 29 Dec 2023 16:35:40 +0000
-Message-ID: <277472.rc1438329193@nixpkgs.nixlore.dev>
-In-Reply-To: <277472.rc1438130550@nixpkgs.nixlore.dev>
-References: <277472@nixpkgs.nixlore.dev> <277472.rc1438130550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc,cargo: 1.74.1 -> 1.75.0
+Date: Fri, 29 Dec 2023 16:42:37 +0000
+Message-ID: <277550.c1872211004@nixpkgs.nixlore.dev>
+In-Reply-To: <277550@nixpkgs.nixlore.dev>
+References: <277550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277472#discussion_r1438329193
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277550#issuecomment-1872211004
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/monitorcontrol/default.nix b/pkgs/development/python-modules/monitorcontrol/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +, fetchFromGitHub
-> +, poetry-core
-> +, pyudev
-> +, pytestCheckHook
-> +, voluptuous
-> +}:
-> +
-> +buildPythonPackage rec {
+cc @flokli well, once again, the CI error is related to a flakey Nix tests failure:
+```
+error: 1 dependencies of derivation '/nix/store/scrz02fzrcqm4qrqkl7h3mr82hgz3nl8-nixpkgs-lib-tests-nix-2.3.17.drv' failed to build
+```
 
-I see. Thanks for clarifying.
+So unrelated. :/
+
+@ofborg build

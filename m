@@ -1,22 +1,23 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtx: add simple version test
-Date: Fri, 29 Dec 2023 17:04:35 +0000
-Message-ID: <277525.rc1438339406@nixpkgs.nixlore.dev>
-In-Reply-To: <277525.rc1438292654@nixpkgs.nixlore.dev>
-References: <277525@nixpkgs.nixlore.dev> <277525.rc1438292654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: 2.12.3 -> 2.12.3-unstable-2023-12-14
+Date: Fri, 29 Dec 2023 17:14:17 +0000
+Message-ID: <277555.rc1438342716@nixpkgs.nixlore.dev>
+In-Reply-To: <277555.patch.66e33c14d960@nixpkgs.nixlore.dev>
+References: <277555@nixpkgs.nixlore.dev> <277555.patch.66e33c14d960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277525#discussion_r1438339406
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277555#discussion_r1438342716
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/rtx/default.nix b/pkgs/tools/misc/rtx/default.nix
-> @@ -1,16 +1,18 @@
-> -{ lib
-> -, nix-update-script
-> -, rustPlatform
-> +{ Security
+> diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+> @@ -34,16 +35,19 @@ in
+>  let
+>  libxml = stdenv.mkDerivation rec {
+>    pname = "libxml2";
+> -  version = "2.12.3";
+> +  version = "2.12-unstable-2023-12-14";
 
-see the current changes
+Should not this be `2.12.3-unstable-2023-12-14` when it includes `2.12.3`?

@@ -1,18 +1,15 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wg-access-server: init at 0.12.1
-Date: Fri, 29 Dec 2023 05:16:57 +0000
-Message-ID: <272895.r1798588611@nixpkgs.nixlore.dev>
-In-Reply-To: <272895@nixpkgs.nixlore.dev>
-References: <272895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gawk: 5.2.2 -> 5.3.0, remove libsigsegv
+Date: Fri, 29 Dec 2023 09:21:34 +0000
+Message-ID: <272962.c1871868665@nixpkgs.nixlore.dev>
+In-Reply-To: <272962@nixpkgs.nixlore.dev>
+References: <272962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272895#pullrequestreview-1798588611
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272962#issuecomment-1871868665
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-- Since [upstream](https://github.com/freifunkMUC/wg-access-server/blob/0bfe69e43cdda5f6082792e1cb48cdb223bfaa78/Dockerfile#L28) is generating buildinfo, we should proably generate it  too.
-- The executable seems to require other tools in PATH (like iptables). Maybe we should wrap the executable to make those tools available at runtime.
+According to the changelog, this needs https://github.com/NixOS/nixpkgs/pull/262276

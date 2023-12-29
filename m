@@ -1,27 +1,29 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
-Date: Fri, 29 Dec 2023 15:21:02 +0000
-Message-ID: <277394.rc1438300641@nixpkgs.nixlore.dev>
-In-Reply-To: <277394.rc1437950187@nixpkgs.nixlore.dev>
-References: <277394@nixpkgs.nixlore.dev> <277394.rc1437950187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linearmouse: init at 0.9.5
+Date: Fri, 29 Dec 2023 15:22:12 +0000
+Message-ID: <277481.rc1438301091@nixpkgs.nixlore.dev>
+In-Reply-To: <277481.patch.df993bb5b618@nixpkgs.nixlore.dev>
+References: <277481@nixpkgs.nixlore.dev> <277481.patch.df993bb5b618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#discussion_r1438300641
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277481#discussion_r1438301091
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/naked/default.nix b/pkgs/development/python-modules/naked/default.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/pkgs/os-specific/darwin/linearmouse/default.nix b/pkgs/os-specific/darwin/linearmouse/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
 > +
-> +  postPatch = ''
-> +  rm tests/test_NETWORK* -rf # no internet in sandbox
+> +  installPhase = ''
+> +    mkdir -p "$out/Applications/LinearMouse.app"
+> +    cp -a ./. "$out/Applications/LinearMouse.app/"
+> +  '';
 > +
-> +  # TODO: disable only specific broken tests
-> +  rm tests/test_SYSTEM.py
-> +  rm tests/test_TYPES.py
-> +  rm tests/test_SHELL.py
+> +  meta = {
+> +    description = "The mouse and trackpad utility for Mac.";
 
-It uses unittest instead of pytest
+```suggestion
+    description = "The mouse and trackpad utility for Mac";
+```

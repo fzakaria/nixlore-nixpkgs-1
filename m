@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] static-web-server: 2.24.1 -> 2.24.2
-Date: Fri, 29 Dec 2023 16:25:29 +0000
-Message-ID: <277504.merged.1703867129@nixpkgs.nixlore.dev>
-In-Reply-To: <277504@nixpkgs.nixlore.dev>
-References: <277504@nixpkgs.nixlore.dev>
+Subject: Re: Bootstrap go from source
+Date: Fri, 29 Dec 2023 16:25:41 +0000
+Message-ID: <277244.c1872202038@nixpkgs.nixlore.dev>
+In-Reply-To: <277244@nixpkgs.nixlore.dev>
+References: <277244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277504
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277244#issuecomment-1872202038
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce392422507e2f268b2eb3ec20e23a7188cabf30.
+> Isn't supported on darwin and gccgo has the same issues as the source bootstrap anyway.
+
+We can bootstrap supported platform only. The effort is near to zero.

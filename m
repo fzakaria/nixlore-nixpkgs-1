@@ -1,29 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "rake5k" <rake5k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: improve documentation for writeText* functions
-Date: Fri, 29 Dec 2023 20:45:45 +0000
-Message-ID: <277171.rc1438406400@nixpkgs.nixlore.dev>
-In-Reply-To: <277171.rc1438292490@nixpkgs.nixlore.dev>
-References: <277171@nixpkgs.nixlore.dev> <277171.rc1438292490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dmarc-report-converter: init at 0.6.5
+Date: Fri, 29 Dec 2023 20:55:43 +0000
+Message-ID: <277524.rc1438408478@nixpkgs.nixlore.dev>
+In-Reply-To: <277524.patch.f01c62a9206f@nixpkgs.nixlore.dev>
+References: <277524@nixpkgs.nixlore.dev> <277524.patch.f01c62a9206f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277171#discussion_r1438406400
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277524#discussion_r1438408478
+X-GitHub-Login: rake5k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
-> @@ -60,9 +60,57 @@ This sets [`allowSubstitutes` to `false`](https://nixos.org/nix/manual/#adv-attr
+> diff --git a/pkgs/by-name/dm/dmarc-report-converter/package.nix b/pkgs/by-name/dm/dmarc-report-converter/package.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +  preferLocalBuild = false;
-> +}
-> +```
+> +  src = fetchFromGitHub {
+> +    owner = "tierpod";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-4rAQhZmqYldilCKomBfuyqS0vcUg5yS4nqp84XSjam4=";
+> +  };
 > +
-> +Note that the output of `writeText` is a derivation, which will coerce to the store path of its output,
-> +which will not match the path of the actual file if `destination` is set.
-> +
-> +Many more functions wrap `writeTextFile`, including `writeText`, `writeTextDir`, `writeScript`, and `writeScriptBin`.
+> +  vendorHash = null;
 
-> There's no point doing anything without addressing this duplication first.
-
-Maybe I should tone that down, but it is a very very serious problem nonetheless.
+Wouldn't it be better to provide a source hash (as described [here](https://ryantm.github.io/nixpkgs/languages-frameworks/go/))?

@@ -1,42 +1,71 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <cnx@loang.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.apted: init at 1.0.3
-Date: Fri, 29 Dec 2023 10:27:20 +0000
-Message-ID: <277506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.apted: init at 1.0.3
+Date: Fri, 29 Dec 2023 10:27:21 +0000
+Message-ID: <277506.patch.ae71e676abea@nixpkgs.nixlore.dev>
+In-Reply-To: <277506@nixpkgs.nixlore.dev>
+References: <277506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277506/commits/ae71e676abeacdb6d2978c3ec40f225cff4a09f7
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[APTED](https://pypi.org/project/apted) is a Python library implementing the tree editing distance algorithm of the same name.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Arne Keller <arne.keller@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/277506
-base-commit: 55b36466c3ce8ab2d30cd63ff54dde0549b1a2b7
+ .../python-modules/apted/default.nix          | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/apted/default.nix
+
+diff --git a/pkgs/development/python-modules/apted/default.nix b/pkgs/development/python-modules/apted/default.nix
+new file mode 100644
+index 000000000000..d2f93ddd6616
+--- /dev/null
++++ b/pkgs/development/python-modules/apted/default.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  unittestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "apted";
++  version = "1.0.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "JoaoFelipe";
++    repo = "apted";
++    rev = "828b3e3f4c053f7d35f0b55b0d5597e8041719ac";
++    hash = "sha256-h8vJDC5TPpyhDxm1sHiXPegPB2eorEgyrNqzQOzSge8=";
++  };
++
++  build-system = [ setuptools ];
++  pythonImportsCheck = [ "apted" ];
++  nativeCheckInputs = [ unittestCheckHook ];
++
++  meta = {
++    description = "APTED algorithm for the Tree Edit Distance";
++    homepage = "https://github.com/JoaoFelipe/apted";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.McSinyx ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 78a8674d3e1d..7b4bd069a0b1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -744,6 +744,8 @@ self: super: with self; {
+ 
+   apt-repo = callPackage ../development/python-modules/apt-repo { };
+ 
++  apted = callPackage ../development/python-modules/apted { };
++
+   apycula = callPackage ../development/python-modules/apycula { };
+ 
+   aqipy-atmotech = callPackage ../development/python-modules/aqipy-atmotech { };

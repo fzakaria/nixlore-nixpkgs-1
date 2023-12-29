@@ -1,27 +1,23 @@
-From: "YvesStraten" <YvesStraten@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skimpdf: init at 1.7.2
-Date: Fri, 29 Dec 2023 10:22:42 +0000
-Message-ID: <277052.rc1438136232@nixpkgs.nixlore.dev>
-In-Reply-To: <277052.rc1437797406@nixpkgs.nixlore.dev>
-References: <277052@nixpkgs.nixlore.dev> <277052.rc1437797406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melpa2nix: update to work with Emacs HEAD
+Date: Fri, 29 Dec 2023 10:25:30 +0000
+Message-ID: <276943.c1871928339@nixpkgs.nixlore.dev>
+In-Reply-To: <276943@nixpkgs.nixlore.dev>
+References: <276943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277052#discussion_r1438136232
-X-GitHub-Login: YvesStraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276943#issuecomment-1871928339
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sk/skimpdf/package.nix b/pkgs/by-name/sk/skimpdf/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Skim is a PDF reader and note-taker for OS X";
-> +    homepage = "https://skim-app.sourceforge.io/";
-> +    license = licenses.bsd0;
-> +    mainProgram = "Skim.app";
-> +    maintainers = with maintainers; [ YvesStraten ];
-> +    platforms = [ "x86_64-darwin" "aarch64-darwin" ];
+Thanks for sharing the docs. I did find that info after the fact.
 
-Understood, adding changes
+I wonder if there's some stricter automation that could prevent this sort of issue, e.g.
+
+* Make ofborg add a more explicit "merge-prohibited" label that's hard to miss (bright red is not perceived the same by everyone)
+* Produce a failing Actions check on the basis of the target branch and projected number of rebuilds
+* Branch protection rules tied to one of the above, perhaps?
+
+Effort spent on that automation might yield diminishing returns if the problems they mitigate are infrequent, I guess.

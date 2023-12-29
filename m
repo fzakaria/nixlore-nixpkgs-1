@@ -1,32 +1,27 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rmapi: set meta.mainProgram
-Date: Fri, 29 Dec 2023 15:19:11 +0000
-Message-ID: <277554.patch.ffaf67c78da6@nixpkgs.nixlore.dev>
-In-Reply-To: <277554@nixpkgs.nixlore.dev>
-References: <277554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
+Date: Fri, 29 Dec 2023 15:20:10 +0000
+Message-ID: <277394.rc1438300264@nixpkgs.nixlore.dev>
+In-Reply-To: <277394.rc1437949901@nixpkgs.nixlore.dev>
+References: <277394@nixpkgs.nixlore.dev> <277394.rc1437949901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277554/commits/ffaf67c78da6c2564d70f168188289ffaa2424f8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#discussion_r1438300264
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One fewer warning when using `lib.getExe`.
+> diff --git a/pkgs/development/python-modules/hsh/default.nix b/pkgs/development/python-modules/hsh/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  propagatedBuildInputs = [ commandlines ];
+> +
+> +  nativeCheckInputs = [ unittestCheckHook pexpect naked ];
+> +
+> +  preCheck = "cd tests";
+> +
+> +  passthru.updateScript = nix-update-script {};
+> +
 
-(cherry picked from commit 78ea7eac56c9454d57365e3a68c366a8a4c07375)
----
- pkgs/applications/misc/remarkable/rmapi/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/misc/remarkable/rmapi/default.nix b/pkgs/applications/misc/remarkable/rmapi/default.nix
-index b09e0fe04724..585a18bb3432 100644
---- a/pkgs/applications/misc/remarkable/rmapi/default.nix
-+++ b/pkgs/applications/misc/remarkable/rmapi/default.nix
-@@ -21,5 +21,6 @@ buildGoModule rec {
-     changelog = "https://github.com/juruen/rmapi/blob/v${version}/CHANGELOG.md";
-     license = licenses.agpl3Only;
-     maintainers = [ maintainers.nickhu ];
-+    mainProgram = "rmapi";
-   };
- }
+Yes, but in my tests it only works if src is built with `fetchPypi`. `fetchFromGitHub` doesn't work.

@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] universal-android-debloater: init at 0.6.1
-Date: Thu, 28 Dec 2023 21:33:30 +0000
-Message-ID: <269661.c1871503046@nixpkgs.nixlore.dev>
-In-Reply-To: <269661@nixpkgs.nixlore.dev>
-References: <269661@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2023 05:07:41 +0000
+Message-ID: <269661.rc1437989684@nixpkgs.nixlore.dev>
+In-Reply-To: <269661.patch.6c6f790f33e9@nixpkgs.nixlore.dev>
+References: <269661@nixpkgs.nixlore.dev> <269661.patch.6c6f790f33e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269661#issuecomment-1871503046
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269661#discussion_r1437989684
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/un/universal-android-debloater/package.nix b/pkgs/by-name/un/universal-android-debloater/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +
+> +  preCheck = ''
+> +    export HOME="$(mktemp -d)"
+> +  '';
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/uad_gui \
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ fontconfig freetype libglvnd xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrandr ]} \
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1344
+Can we avoid LD_LIBRARY_PATH somehow?

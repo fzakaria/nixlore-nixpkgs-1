@@ -1,15 +1,20 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] 23.05 kernel backports
-Date: Fri, 29 Dec 2023 17:48:11 +0000
-Message-ID: <277569.c1872243631@nixpkgs.nixlore.dev>
-In-Reply-To: <277569@nixpkgs.nixlore.dev>
-References: <277569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] bup: 0.33.2 -> 0.33.3
+Date: Fri, 29 Dec 2023 17:55:42 +0000
+Message-ID: <277583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277569#issuecomment-1872243631
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277583
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting on eval to merge, will check back later in an hour or so.
+Bot-based backport to `release-23.11`, triggered by a label in #277470.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277583
+base-commit: ffb015d6b47ed4e6b2f806cf7e43a6295366bd9a

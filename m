@@ -1,32 +1,36 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-ffmpeg: fix `tests` eval
-Date: Fri, 29 Dec 2023 20:10:36 +0000
-Message-ID: <277600.patch.a60dcc7fc14c@nixpkgs.nixlore.dev>
-In-Reply-To: <277600@nixpkgs.nixlore.dev>
-References: <277600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mgitstatus: init at 2.2
+Date: Fri, 29 Dec 2023 20:14:02 +0000
+Message-ID: <277597.r1799197133@nixpkgs.nixlore.dev>
+In-Reply-To: <277597@nixpkgs.nixlore.dev>
+References: <277597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277600/commits/a60dcc7fc14c658e16fb306800f7157682dc0cbe
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277597#pullrequestreview-1799197133
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    $ nix build --no-link -f. jellyfin-ffmpeg.tests
-    error:
-       error: attribute 'pkgConfigModules' missing
----
- pkgs/development/libraries/jellyfin-ffmpeg/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Changes requested.
 
-diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-index ff2fca37fba4..a33a55d63e7d 100644
---- a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-+++ b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-@@ -39,5 +39,6 @@
-     homepage = "https://github.com/jellyfin/jellyfin-ffmpeg";
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ justinas ];
-+    pkgConfigModules = [ "libavutil" ];
-   };
- })
+##### Reviewed points
+
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [x] source is fetched using the appropriate function
+- [x] the list of `phases` is not overridden
+- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+
+suggestion: Add
+
+```nix
+  passthru.tests.version = testers.testVersion {
+    package = mgitstatus
+  };
+```

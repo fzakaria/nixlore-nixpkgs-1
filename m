@@ -1,16 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_jasmin-compiler:_2023.06.1_=E2=86=92_2023.06.2?=
-Date: Fri, 29 Dec 2023 16:46:34 +0000
-Message-ID: <276063.c1872213241@nixpkgs.nixlore.dev>
-In-Reply-To: <276063@nixpkgs.nixlore.dev>
-References: <276063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: Add assertion for SSH-agent auth
+Date: Fri, 29 Dec 2023 16:54:24 +0000
+Message-ID: <276499.r1799114466@nixpkgs.nixlore.dev>
+In-Reply-To: <276499@nixpkgs.nixlore.dev>
+References: <276499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276063#issuecomment-1872213241
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276499#pullrequestreview-1799114466
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #277572
+Approved.
+
+LGTM.
+
+You may also be interested in https://github.com/NixOS/nixpkgs/pull/254121. It could be split into two parts, one to add the new option and another to fix the insecure default.
+
+Reviewed-by: Majiir <Majiir@users.noreply.github.com>

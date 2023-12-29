@@ -1,116 +1,136 @@
 From: "Soispha" <soispha@vhack.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xdg-desktop-portal-termfilechooser: init at 0-unstable-2021-07-14
-Date: Fri, 29 Dec 2023 12:47:21 +0000
-Message-ID: <277531.patch.edd34bced4b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/xdg-desktop-portal-termfilechooser: init module
+Date: Fri, 29 Dec 2023 12:47:22 +0000
+Message-ID: <277531.patch.727bfcd1e1ff@nixpkgs.nixlore.dev>
 In-Reply-To: <277531@nixpkgs.nixlore.dev>
 References: <277531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531/commits/edd34bced4b70338c2edf9acbfab8e0eaab24e56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531/commits/727bfcd1e1ffba0f4f58c9eea91087703025670a
 X-GitHub-Login: soispha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: nani8ot git@wiedemer.xyz
+Co-authored-by: nani8ot <git@wiedemer.xyz>
 ---
- .../package.nix                               | 90 +++++++++++++++++++
- 1 file changed, 90 insertions(+)
- create mode 100644 pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix
+ .../config/xdg/portals/termfilechooser.nix    | 97 +++++++++++++++++++
+ nixos/modules/module-list.nix                 |  1 +
+ 2 files changed, 98 insertions(+)
+ create mode 100644 nixos/modules/config/xdg/portals/termfilechooser.nix
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix
+diff --git a/nixos/modules/config/xdg/portals/termfilechooser.nix b/nixos/modules/config/xdg/portals/termfilechooser.nix
 new file mode 100644
-index 000000000000..76d8c94a59b3
+index 000000000000..468767277d6f
 --- /dev/null
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix
-@@ -0,0 +1,90 @@
++++ b/nixos/modules/config/xdg/portals/termfilechooser.nix
+@@ -0,0 +1,97 @@
 +{
++  config,
++  pkgs,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  fetchpatch,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  wayland-protocols,
-+  wayland-scanner,
-+  inih,
-+  libdrm,
-+  mesa,
-+  scdoc,
-+  systemd,
-+  wayland,
++  ...
 +}:
-+
-+stdenv.mkDerivation {
-+  pname = "xdg-desktop-portal-termfilechooser";
-+  version = "0-unstable-2021-07-14";
-+
-+  src = fetchFromGitHub {
-+    owner = "GermainZ";
-+    repo = "xdg-desktop-portal-termfilechooser";
-+    rev = "71dc7ab06751e51de392b9a7af2b50018e40e062";
-+    hash = "sha256-645hoLhQNncqfLKcYCgWLbSrTRUNELh6EAdgUVq3ypM=";
++let
++  cfg = config.xdg.portal.termfilechooser;
++  settingsFormat = pkgs.formats.ini { };
++  configFile = settingsFormat.generate "xdg-desktop-portal-termfilechooser.ini" cfg.settings;
++in
++{
++  meta = {
++    maintainers = [ lib.maintainers.soispha ];
 +  };
 +
-+  strictDeps = true;
++  options.xdg.portal.termfilechooser = {
++    enable = (lib.mkEnableOption "") // {
++      description = ''
++        Whether to enable the Termfilechooser desktop portal.
 +
-+  depsBuildBuild = [ pkg-config ];
++        ::: {.warning}
++        Beware that this option only generates the systemd service and the config file.
++        It does not enable the module for your wm/de of choice, as this is not possible.
++        Refer to the code below, to enable this portal, replacing `my-wm` with
++        your wm/de name.
++        :::
 +
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    scdoc
-+    wayland-scanner
-+    makeWrapper
-+  ];
++        ```nix
++        xdg.portal.config = {
++          my-wm = {
++            "org.freedesktop.impl.portal.FileChooser" = ["xdg-desktop-portal-termfilechooser"];
++          };
++        };
++        ```
++      '';
++    };
 +
-+  buildInputs = [
-+    inih
-+    libdrm
-+    mesa
-+    systemd
-+    wayland
-+    wayland-protocols
-+  ];
++    package = lib.mkPackageOption pkgs "xdg-desktop-portal-termfilechooser" {
++      extraDescription = ''
++        If you would like to use a fork of the portal, add it here.
++      '';
++    };
 +
-+  mesonFlags = [
-+    (lib.mesonOption "sd-bus-provider" "libsystemd")
-+    (lib.mesonOption "sysconfdir" "/etc")
-+  ];
++    logLevel = lib.mkOption {
++      description = ''
++        Which log level to use
++      '';
++      type = lib.types.enum [
++        "QUIET"
++        "ERROR"
++        "WARN"
++        "INFO"
++        "DEBUG"
++        "TRACE"
++      ];
++      default = "ERROR";
++    };
 +
-+  patches = [
-+    # Allow using the default version, by removing hard-coded paths in the ranger wrapper
-+    # https://github.com/GermainZ/xdg-desktop-portal-termfilechooser/pull/9
-+    (fetchpatch {
-+      name = "dont_hardcode_kitty.patch";
-+      url = "https://github.com/GermainZ/xdg-desktop-portal-termfilechooser/commit/af0ae142f54dbf9b480b5c886bfb1319cd6ff25b.patch";
-+      hash = "sha256-AgLetBd9sP3G3OPpweVA0Qp9njfPVFXJi4m/rZsSxJc=";
-+    })
-+    (fetchpatch {
-+      name = "dont_hardcode_ranger.patch";
-+      url = "https://github.com/GermainZ/xdg-desktop-portal-termfilechooser/commit/4e0db3d4c1639582420847393884ca6bb990cfe5.patch";
-+      hash = "sha256-jMNVcwm6zEdOvaTRbw5bfaJ2sLuxfuk7+6DlB1HOkYo=";
-+    })
-+  ];
++    settings = lib.mkOption {
++      description = ''
++        Configuration for `xdg-desktop-portal-termfilechooser`.
 +
-+  postPatch = ''
-+    # Allow using ranger out of the box without any configuration.
-+    substituteInPlace src/core/config.c \
-+      --replace-fail '"/usr/share/xdg-desktop-portal-termfilechooser/ranger-wrapper.sh"' '"${placeholder "out"}/share/xdg-desktop-portal-termfilechooser/ranger-wrapper.sh"'
++        See `xdg-desktop-portal-termfilechooser(5)` for supported values.
++      '';
++      type = lib.types.submodule { freeformType = settingsFormat.type; };
++      default = { };
++      # Example taken from the manpage
++      example = lib.literalExpression ''
++        {
++          filechooser = {
++            # Beware that the script will be executed from a systemd service, thus, none
++            # of your enviroment variables will be set including PATH
++            cmd = ./your/command/ranger-wrapper.sh;
++            default_dir = "/tmp";
++          };
++        }
++      '';
++    };
++  };
 +
-+    # Fix comparison between char and int
-+    substituteInPlace src/filechooser/filechooser.c \
-+      --replace-fail 'char cr' 'int cr'
-+  '';
++  config = lib.mkIf cfg.enable {
++    xdg.portal = {
++      enable = true;
++      extraPortals = [ cfg.package ];
++    };
 +
-+  meta = {
-+    homepage = "https://github.com/GermainZ/xdg-desktop-portal-termfilechooser";
-+    description = "Xdg-desktop-portal backend for wlroots and the likes of ranger";
-+    maintainers = with lib.maintainers; [ soispha ];
-+    platforms = lib.platforms.linux;
-+    license = lib.licenses.mit;
++    environment.etc."xdg/xdg-desktop-portal-termfilechooser/config".source = configFile;
++
++    systemd.user.services.xdg-desktop-portal-termfilechooser = {
++      serviceConfig.ExecStart = [
++        ""
++        "${cfg.package}/libexec/xdg-desktop-portal-termfilechooser --loglevel=${cfg.logLevel}"
++      ];
++    };
 +  };
 +}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index ad7f075788be..8afee655fe1e 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -43,6 +43,7 @@
+   ./config/xdg/mime.nix
+   ./config/xdg/portal.nix
+   ./config/xdg/portals/lxqt.nix
++  ./config/xdg/portals/termfilechooser.nix
+   ./config/xdg/portals/wlr.nix
+   ./config/xdg/sounds.nix
+   ./config/xdg/terminal-exec.nix

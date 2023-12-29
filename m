@@ -1,27 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] marcel: init at 0.22.2
-Date: Fri, 29 Dec 2023 00:31:16 +0000
-Message-ID: <267461.rc1437931313@nixpkgs.nixlore.dev>
-In-Reply-To: <267461.rc1432174216@nixpkgs.nixlore.dev>
-References: <267461@nixpkgs.nixlore.dev> <267461.rc1432174216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-fhs-userenv-bubblewrap: Bind symlinks as symlinks in `/etc`
+Date: Fri, 29 Dec 2023 05:34:22 +0000
+Message-ID: <267504.c1871742039@nixpkgs.nixlore.dev>
+In-Reply-To: <267504@nixpkgs.nixlore.dev>
+References: <267504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267461#discussion_r1437931313
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267504#issuecomment-1871742039
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/marcel/package.nix b/pkgs/by-name/ma/marcel/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  ]);
-> +
-> +  # The tests use sudo and try to read/write $HOME/.local/share/marcel and /tmp
-> +  doCheck = false;
-> +
-> +  postFixup = ''
-> +    substituteInPlace $out/bin/marcel \
-> +        --replace python3 ${python3}/bin/python3
-
-yes, always 2 spaces in nix.
+@Atemu (sorry for your second ping on this)

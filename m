@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: enable ipv6 on darwin
-Date: Fri, 29 Dec 2023 05:41:30 +0000
-Message-ID: <277078.c1871744511@nixpkgs.nixlore.dev>
-In-Reply-To: <277078@nixpkgs.nixlore.dev>
-References: <277078@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: urbackup-client usage
+Date: Fri, 29 Dec 2023 06:03:51 +0000
+Message-ID: <277101.c1871751755@nixpkgs.nixlore.dev>
+In-Reply-To: <277101@nixpkgs.nixlore.dev>
+References: <277101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277078#issuecomment-1871744511
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277101#issuecomment-1871751755
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the problem is a compile error in [configure.ac](https://github.com/curl/curl/blob/69b6953681d3e3172e27ef59c541d6b705ad6f9b/configure.ac#L1659C1-L1659C1) due to the function not declaring a return type.
-
-submitted upstream PR: https://github.com/curl/curl/pull/12607
+Okay I have no idea how to configure or patch urbackup to look for its files outside of the nix store. A potential solution could be to use an FHSUserenv but that would still leave the "not configured" issue. I skimmed through the urbackup documentation but didn't see how to configure the thing.

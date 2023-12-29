@@ -1,54 +1,49 @@
-From: "aaronmondal" <aaronmondal@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: `llvmPackages.stdenv` should be an actual Clang/LLVM toolchain
-Date: Fri, 29 Dec 2023 16:10:27 +0000
-Message-ID: <277564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] duckstation: unstable-2023-09-30 -> 0.1-6292
+Date: Fri, 29 Dec 2023 16:12:03 +0000
+Message-ID: <277565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277564
-X-GitHub-Login: aaronmondal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277565
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+## Description of changes
 
-At the moment there are various flavors for compilers and stdenvs in `llvmPackages`. I believe most of the existing configurations are not very useful and the most important one is missing.
+Supersedes #273855.
 
-A crucial difference between Clang and GCC is that Clang lowers to LLVM IR. Emitting this IR is what enables the various sometimes exotic toolchains that are built on top of Clang. When used as a C++ compiler this is not noticeable since the object files emitted are just regular object files.
+## Things done
 
-This is not true for the use cases that build on top of clang though. Toolchains like the ROCm and (clang-driven) CUDA work with "raw" LLVM bitcode and require llvm tooling like `llvm-ar` and friends. Unlike the "standard" gnu bintools the LLVM variants support processing bitcode and are required for these usecases.
-
-Essentially, when you're using LLVM for anything that actually requires LLVM chances are that you need a pure LLVM toolchain, including clang, lld and the llvm bintools.
-
-Technically, a similar argument doesn't hold for libstdc++ vs libc++, but I'd be most surprised if anyone deliberately wanted to use LLVM without libc++/libc++abi as it "allows" static linking, similar to musl vs glibc.
-
-## Proposition
-
-1. Make `llvmPackages_x.stdenv` a pure llvm stdenv. That is, pull all dependencies exposed via that toolchain from the LLVM monorepo, including the llvm bintools, the lld linker, the C++ standard library, unwind library and compiler runtime. This would give us a toolchain that has no dependency on GCC.
-
-A toolchain that somewhat resembles this behavior is this, although it seems like a fairly hacky solution that still has some GCC residuals (see https://github.com/TraceMachina/nativelink/blob/main/tools/llvmStdenv.nix):
-
-```nix
-pkgs.overrideCC (
-  llvmPackages.libcxxStdenv.override {
-    targetPlatform.useLLVM = true;
-  }
-)
-llvmPackages.clangUseLLVM
-```
-
-2. Either remove the other stdenvs or rework them in a way that they're "modified" versions of the pure toolchain rather than being modifications of the GCC toolchain. In other words, override the pure toolchain with non-llvm dependencies rather than building it up from the GCC stdenv. For instance, something like `llvmPackages.libstdcxxStdenv` is much more intuitive than `llvmPackages.libcxxStdenv`.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-This has been bothering me for quite a long time now and I'd be happy to work on this issue. I kept running into this during implementation of [rules_ll](https://github.com/eomii/rules_ll), re-encountered this when implementing internal ML toolchains (TF/Torch/JAX) and am now hitting this again with Rust toolchains in [nativelink](https://github.com/TraceMachina/nativelink). I'd really like to bring `llvmPackages` into a state where getting a pure Clang/LLVM toolchain is a trivial one-liner.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/277564
+GitHub: https://github.com/NixOS/nixpkgs/pull/277565
+base-commit: f7e8132daca31b1e3859ac0fb49741754375ac3d

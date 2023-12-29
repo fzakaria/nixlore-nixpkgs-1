@@ -1,25 +1,25 @@
-From: "thomX75" <thomX75@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: XnView MP
-Date: Fri, 29 Dec 2023 15:54:43 +0000
-Message-ID: <277560@nixpkgs.nixlore.dev>
+Subject: Package request: sway-easyfocus
+Date: Fri, 29 Dec 2023 15:56:50 +0000
+Message-ID: <277561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277560
-X-GitHub-Login: thomX75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277561
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Project description**
 
-XnView MP is a versatile and powerful [photo viewer](https://www.xnview.com/en/), image management, image resizer. XnView is one of the most stable, easy-to-use, and comprehensive photo editors. All common picture and graphics formats are supported (JPEG, TIFF, PNG, GIF, WEBP, PSD, JPEG2000, OpenEXR, camera RAW, HEIC, PDF, DNG, CR2).
+A tool to help efficiently focus windows in Sway inspired by i3-easyfocus: basically you press a key and hints ("q", "w", ...) popup on the titlebars, you can then press "q" to focus the window matching the "q" key.
 
 **Metadata**
 
-* homepage URL: https://www.xnview.com/en/xnviewmp/
-* source URL: -
-* license:  XnView MP is provided as FREEWARE for private or educational use including non-profit organizations.
-* platforms: linux, darwin, ...
+* homepage URL: https://github.com/edzdez/sway-easyfocus
+* source URL: https://github.com/edzdez/sway-easyfocus
+* license: mit
+* platforms: linux
 
 ---
 
@@ -29,4 +29,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/277560
+GitHub: https://github.com/NixOS/nixpkgs/issues/277561

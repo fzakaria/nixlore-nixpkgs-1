@@ -1,30 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r3n3gad3p3arl" <r3n3gad3p3arl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/shairport-sync: fix dbus support
-Date: Fri, 29 Dec 2023 18:26:44 +0000
-Message-ID: <276693.rc1438365561@nixpkgs.nixlore.dev>
-In-Reply-To: <276693.rc1437989088@nixpkgs.nixlore.dev>
-References: <276693@nixpkgs.nixlore.dev> <276693.rc1437989088@nixpkgs.nixlore.dev>
+Subject: Re: Steam games fail to launch
+Date: Fri, 29 Dec 2023 18:33:13 +0000
+Message-ID: <276755.c1872266963@nixpkgs.nixlore.dev>
+In-Reply-To: <276755@nixpkgs.nixlore.dev>
+References: <276755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276693#discussion_r1438365561
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276755#issuecomment-1872266963
+X-GitHub-Login: r3n3gad3p3arl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/shairport-sync.nix b/nixos/modules/services/networking/shairport-sync.nix
-> @@ -6,6 +6,37 @@ let
->  
->    cfg = config.services.shairport-sync;
->  
-> +  # This is based off the upstream versions, but they can't be used directly because
+Okay, I seem to have fixed the issue.
 
-Do you think you can fix the double prefix issue at its core?
+Considering this is happening on Nvidia and AMD graphics, and that the error should be benign, I don't think this has to do with #273064.
 
-> Patching them is probably a simple s/shairport-sync/${user}/g, but I haven't checked.
+When checking @shazow's logs against mine, we both get an error like this: `bwrap: Can't find source path /tmp/dbus-bQ7idoGt2b: No such file or directory`, indicating an issue with dbus.
 
-That would be really simple.
+I start Hyprland with the command `dbus-run-session Hyprland`. By omitting the first part and just launching with `Hyprland`, I am able to run all Steam games with no issue. This may break other applications (for example, the website links in Anime Game Launcher), but nothing major is affected for me.
 
-> Another option is to simply remove the ability to set the user/group, and force it to shairport-sync so the upstream policies can be used directly.
+I have no idea if this is a bug or my poor understanding of dbus, or if this affects full desktop environments like KDE.
 
-I am not sure what other people think but if upstream doesn't support it either, that might make things just way easier.
+Hope this helps others facing this problem!

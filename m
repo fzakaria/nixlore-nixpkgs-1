@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] relnotes: init at 0.1.2
-Date: Fri, 29 Dec 2023 15:06:34 +0000
-Message-ID: <277438.rc1438294685@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2023 15:07:06 +0000
+Message-ID: <277438.rc1438294890@nixpkgs.nixlore.dev>
 In-Reply-To: <277438.patch.be5c5b714ca3@nixpkgs.nixlore.dev>
 References: <277438@nixpkgs.nixlore.dev> <277438.patch.be5c5b714ca3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277438#discussion_r1438294685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277438#discussion_r1438294890
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/re/relnotes/package.nix b/pkgs/by-name/re/relnotes/package.nix
 > @@ -0,0 +1,44 @@
 > [...]
+> +    [ darwin.apple_sdk.frameworks.Security ]
+> +    ++ lib.optionals stdenv.isLinux
+> +    [ openssl.dev ];
 > +
-> +  cargoHash = "sha256-earxhVkEhHZipvSHTKzoINIq0/PGyt6CY35mv+ksv1E=";
+> +  doCheck = true;
 > +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = [ ]
+> +  meta = with lib;
+> +    {
 
 ```suggestion
-  buildInputs =
+  meta = with lib; {
 ```

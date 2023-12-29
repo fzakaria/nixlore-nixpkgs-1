@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kestrel: 0.11.0 -> 1.0.0
-Date: Fri, 29 Dec 2023 09:27:45 +0000
-Message-ID: <277498.patch.7f93dbdcb15f@nixpkgs.nixlore.dev>
-In-Reply-To: <277498@nixpkgs.nixlore.dev>
-References: <277498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netcoredbg: 2.2.0-961 -> 3.0.0-1018
+Date: Fri, 29 Dec 2023 09:31:13 +0000
+Message-ID: <277313.c1871875180@nixpkgs.nixlore.dev>
+In-Reply-To: <277313@nixpkgs.nixlore.dev>
+References: <277313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277498/commits/7f93dbdcb15f16d9ae91f32bcb299c93fd8c5958
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277313#issuecomment-1871875180
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kestrel/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+yeah, not sure what's wrong but it's connected with dotnet 8. Seems like only x86_64-darwin works with 8. Maybe it's missing some entries in deps.nix and tries to get them from nuget directly? Not sure.
 
-diff --git a/pkgs/tools/security/kestrel/default.nix b/pkgs/tools/security/kestrel/default.nix
-index 8384fa920498..f3d40b5ade0c 100644
---- a/pkgs/tools/security/kestrel/default.nix
-+++ b/pkgs/tools/security/kestrel/default.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "kestrel";
--  version = "0.11.0";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "finfet";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-l9YYzwyi7POXbCxRmmhULO2YJauNJBfRGuXYU3uZQN4=";
-+    hash = "sha256-n0XIFBCwpc6QTj3PjGp+fYtU4U+RAfA4PRcettFlxVA=";
-   };
- 
--  cargoHash = "sha256-XqyFGxTNQyY1ryTbL9/9s1WVP4bVk/zbG9xNdddLX10=";
-+  cargoHash = "sha256-GZK4IaAolU1up2bYd/2tBahcCP70hO5/shDODUD+aRE=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+I rolled back the dotnet upgrade so we're again using dotnet 7. Netcoredbg build instructions still refer to dotnet 7 so I think we'll just migrate to 8 once the upstream repo migrates to it.
+
+I've tested and it builds and runs on x86_64-darwin and aarch64-linux now. We'll see what happens in checks.

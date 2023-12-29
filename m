@@ -1,49 +1,81 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "GetPsyched" <priyanshu@getpsyched.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cc-nexus: init at 0.5.1 (and one dependency package)
-Date: Fri, 29 Dec 2023 16:14:32 +0000
-Message-ID: <277566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.charachorderpy: init at 0.6.0
+Date: Fri, 29 Dec 2023 16:14:33 +0000
+Message-ID: <277566.patch.26931e48fafa@nixpkgs.nixlore.dev>
+In-Reply-To: <277566@nixpkgs.nixlore.dev>
+References: <277566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277566/commits/26931e48fafa94b47a982d0d6eb71f2834ad4a08
 X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Nexus is a utility software for [CharaChorder](https://www.charachorder.com/) devices which currently supports logging of characters and chords.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/charachorderpy/default.nix | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/charachorderpy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277566
-base-commit: e44cc8a50d250310366ec48a46696b45445f837a
+diff --git a/pkgs/development/python-modules/charachorderpy/default.nix b/pkgs/development/python-modules/charachorderpy/default.nix
+new file mode 100644
+index 000000000000..4347b6c89993
+--- /dev/null
++++ b/pkgs/development/python-modules/charachorderpy/default.nix
+@@ -0,0 +1,42 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  inquirer,
++  pyserial,
++  setuptools,
++}:
++
++let
++  version = "0.6.0";
++in
++buildPythonPackage {
++  pname = "charachorder.py";
++  inherit version;
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "CharaChorder";
++    repo = "charachorder.py";
++    tag = "v${version}";
++    hash = "sha256-IQ7mNhiBFGUK05W8fYsuIwDK/uBjvV1RUgQgXgCDas0=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    inquirer
++    pyserial
++  ];
++
++  pythonImportsCheck = [ "charachorder" ];
++
++  meta = {
++    description = "Wrapper for CharaChorder's Serial API written in Python";
++    downloadPage = "https://pypi.org/project/charachorder.py/#files";
++    homepage = "https://github.com/CharaChorder/charachorder.py";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ getpsyched ];
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 723d914de3bb..e017f1159701 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2430,6 +2430,8 @@ self: super: with self; {
+ 
+   channels-redis = callPackage ../development/python-modules/channels-redis { };
+ 
++  charachorderpy = callPackage ../development/python-modules/charachorderpy { };
++
+   character-encoding-utils = callPackage ../development/python-modules/character-encoding-utils { };
+ 
+   characteristic = callPackage ../development/python-modules/characteristic { };

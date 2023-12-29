@@ -1,57 +1,33 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/pam: Warn on insecure `sshAgentAuth` configurations
-Date: Fri, 29 Dec 2023 22:01:14 +0000
-Message-ID: <277620.patch.9ed1423dcf61@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/doc: Add release note for `pam.sshAgentAuth`
+Date: Fri, 29 Dec 2023 22:01:15 +0000
+Message-ID: <277620.patch.b917ee427a95@nixpkgs.nixlore.dev>
 In-Reply-To: <277620@nixpkgs.nixlore.dev>
 References: <277620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277620/commits/9ed1423dcf61aa33e0192dd396b216cd02bd505c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277620/commits/b917ee427a9536d352402995641430083f2acf6d
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/pam.nix | 10 ++++++++++
- nixos/tests/ssh-agent-auth.nix |  6 +++++-
- 2 files changed, 15 insertions(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-index 38dcbc2b0016..95f4de3fe3a0 100644
---- a/nixos/modules/security/pam.nix
-+++ b/nixos/modules/security/pam.nix
-@@ -1477,6 +1477,16 @@ in
-       }
-     ];
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index b347992031d9..b77d76dba8a2 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -132,6 +132,10 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
  
-+    warnings = optional
-+      (with lib; with config.security.pam.sshAgentAuth;
-+        enable && any (s: hasPrefix "%h" s || hasPrefix "~" s) authorizedKeysFiles)
-+      ''config.security.pam.sshAgentAuth.authorizedKeysFiles contains files in the user's home directory.
-+
-+        Specifying user-writeable files there result in an insecure configuration:
-+        a malicious process can then edit such an authorized_keys file and bypass the ssh-agent-based authentication.
-+        See https://github.com/NixOS/nixpkgs/issues/31611
-+      '';
-+
-     environment.systemPackages =
-       # Include the PAM modules in the system path mostly for the manpages.
-       [ pkgs.pam ]
-diff --git a/nixos/tests/ssh-agent-auth.nix b/nixos/tests/ssh-agent-auth.nix
-index f4a282502cf3..fee40afd6153 100644
---- a/nixos/tests/ssh-agent-auth.nix
-+++ b/nixos/tests/ssh-agent-auth.nix
-@@ -15,7 +15,11 @@ import ./make-test-python.nix ({ lib, pkgs, ... }:
-         foo.isNormalUser = true;
-       };
+ - The source of the `mockgen` package has changed to the [go.uber.org/mock](https://github.com/uber-go/mock) fork because [the original repository is no longer maintained](https://github.com/golang/mock#gomock).
  
--      security.pam.sshAgentAuth.enable = true;
-+      security.pam.sshAgentAuth = {
-+        # Must be specified, as nixpkgs CI expects everything to eval without warning
-+        authorizedKeysFiles = [ "/etc/ssh/authorized_keys.d/%u" ];
-+        enable = true;
-+      };
-       security.${lib.replaceStrings [ "_" ] [ "-" ] n} = {
-         enable = true;
-         wheelNeedsPassword = true;  # We are checking `pam_ssh_agent_auth(8)` works for a sudoer
++- `security.pam.enableSSHAgentAuth` was renamed to `security.pam.sshAgentAuth.enable` and an `authorizedKeysFiles`
++  option was added, to control which `authorized_keys` files are trusted.  It defaults to the previous behaviour,
++  **which is insecure**: see [#31611](https://github.com/NixOS/nixpkgs/issues/31611).
++
+ - [](#opt-boot.kernel.sysctl._net.core.wmem_max_) changed from a string to an integer because of the addition of a custom merge option (taking the highest value defined to avoid conflicts between 2 services trying to set that value), just as [](#opt-boot.kernel.sysctl._net.core.rmem_max_) since 22.11.
+ 
+ - `services.zfs.zed.enableMail` now uses the global `sendmail` wrapper defined by an email module

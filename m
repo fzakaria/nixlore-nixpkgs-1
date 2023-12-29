@@ -1,47 +1,50 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] satty: add shell completions
-Date: Fri, 29 Dec 2023 17:03:34 +0000
-Message-ID: <277576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] satty: add shell completions
+Date: Fri, 29 Dec 2023 17:03:35 +0000
+Message-ID: <277576.patch.c82f8a6ed73e@nixpkgs.nixlore.dev>
+In-Reply-To: <277576@nixpkgs.nixlore.dev>
+References: <277576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277576/commits/c82f8a6ed73ec33590b8e809b4e4a799d7b71442
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sa/satty/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277576
-base-commit: 4e025c4b6b11c25e5f62a43d872f0c2dc4738a18
+diff --git a/pkgs/by-name/sa/satty/package.nix b/pkgs/by-name/sa/satty/package.nix
+index b22ea923a959..c9ec9c6b3494 100644
+--- a/pkgs/by-name/sa/satty/package.nix
++++ b/pkgs/by-name/sa/satty/package.nix
+@@ -10,6 +10,7 @@
+ , libadwaita
+ , pango
+ , copyDesktopItems
++, installShellFiles
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -30,6 +31,7 @@ rustPlatform.buildRustPackage rec {
+     copyDesktopItems
+     pkg-config
+     wrapGAppsHook4
++    installShellFiles
+   ];
+ 
+   buildInputs = [
+@@ -43,6 +45,11 @@ rustPlatform.buildRustPackage rec {
+ 
+   postInstall = ''
+     install -Dt $out/share/icons/hicolor/scalable/apps/ assets/satty.svg
++
++    installShellCompletion --cmd satty \
++      --bash completions/satty.bash \
++      --fish completions/satty.fish \
++      --zsh completions/_satty
+   '';
+ 
+   desktopItems = [ "satty.desktop" ];

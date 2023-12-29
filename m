@@ -1,19 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: improve documentation for writeText* functions
-Date: Fri, 29 Dec 2023 15:08:41 +0000
-Message-ID: <277171.r1799052020@nixpkgs.nixlore.dev>
-In-Reply-To: <277171@nixpkgs.nixlore.dev>
-References: <277171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakapi: 2.10.0 -> 2.10.2
+Date: Fri, 29 Dec 2023 15:09:52 +0000
+Message-ID: <277503.merged.1703862592@nixpkgs.nixlore.dev>
+In-Reply-To: <277503@nixpkgs.nixlore.dev>
+References: <277503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277171#pullrequestreview-1799052020
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277503
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice improvement, left some suggestions, but LGTM.
-
-Reviewed-by: asymmetric <asymmetric@users.noreply.github.com>
+Merged into master as 93d39734d9e77abfdaed12824b480ee8bad0beff.

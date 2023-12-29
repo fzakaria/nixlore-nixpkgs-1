@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] julia_16-bin: 1.6.6 -> 1.6.7
-Date: Fri, 29 Dec 2023 07:28:40 +0000
-Message-ID: <277479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] julia_16-bin: 1.6.6 -> 1.6.7
+Date: Fri, 29 Dec 2023 07:28:41 +0000
+Message-ID: <277479.patch.82c3e3bcde86@nixpkgs.nixlore.dev>
+In-Reply-To: <277479@nixpkgs.nixlore.dev>
+References: <277479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277479/commits/82c3e3bcde86808c3b1dc87bc42b2b4801e4bbd9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #276980.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1d6afa959b6132a5508f6a37f029d87249e341d7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/277479
-base-commit: 66559cae054c9abe9f6f997c3c9720fbad8d5443
+ pkgs/development/compilers/julia/1.6-bin.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/julia/1.6-bin.nix b/pkgs/development/compilers/julia/1.6-bin.nix
+index cf72457a1434..68cb9189e952 100644
+--- a/pkgs/development/compilers/julia/1.6-bin.nix
++++ b/pkgs/development/compilers/julia/1.6-bin.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "julia-bin";
+-  version = "1.6.6";
++  version = "1.6.7";
+ 
+   src = {
+     x86_64-linux = fetchurl {
+       url = "https://julialang-s3.julialang.org/bin/linux/x64/${lib.versions.majorMinor version}/julia-${version}-linux-x86_64.tar.gz";
+-      sha256 = "0ia9a4h7w0n5rg57fkl1kzcyj500ymfwq3qsd2r7l82288dgfpy2";
++      sha256 = "sha256-bEUi1ZXky80AFXrEWKcviuwBdXBT0gc/mdqjnkQrKjY=";
+     };
+   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 

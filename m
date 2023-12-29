@@ -1,19 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc,cargo: 1.74.1 -> 1.75.0
-Date: Fri, 29 Dec 2023 15:50:43 +0000
-Message-ID: <277550.r1799080648@nixpkgs.nixlore.dev>
-In-Reply-To: <277550@nixpkgs.nixlore.dev>
-References: <277550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoind-knots: remove non-working `tests` attribute
+Date: Fri, 29 Dec 2023 15:52:45 +0000
+Message-ID: <277400.r1799081721@nixpkgs.nixlore.dev>
+In-Reply-To: <277400@nixpkgs.nixlore.dev>
+References: <277400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277550#pullrequestreview-1799080648
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277400#pullrequestreview-1799081721
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Built `fd.x86_64-linux`.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

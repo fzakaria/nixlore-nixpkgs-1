@@ -1,67 +1,75 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zeek.broker: unstable-2023-02-01 -> 2.7.0
-Date: Fri, 29 Dec 2023 13:13:33 +0000
-Message-ID: <277538.patch.0fcb3dd9d1dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zeek: 6.0.2 -> 6.1.0
+Date: Fri, 29 Dec 2023 13:13:34 +0000
+Message-ID: <277538.patch.adf482494613@nixpkgs.nixlore.dev>
 In-Reply-To: <277538@nixpkgs.nixlore.dev>
 References: <277538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277538/commits/0fcb3dd9d1dcdef43ceefd4a57beb3fdbd4a7840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277538/commits/adf4824946131ed9c1d67f6ec1ec243fdfe1c2f2
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/zeek/zeek/releases/tag/v6.1.0
 ---
- .../networking/ids/zeek/broker/default.nix       | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/applications/networking/ids/zeek/default.nix      |  4 ++--
+ .../networking/ids/zeek/fix-installation.patch         | 10 +++++-----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/networking/ids/zeek/broker/default.nix b/pkgs/applications/networking/ids/zeek/broker/default.nix
-index cfb8cc685a10..ef37f4c2ed06 100644
---- a/pkgs/applications/networking/ids/zeek/broker/default.nix
-+++ b/pkgs/applications/networking/ids/zeek/broker/default.nix
-@@ -14,8 +14,8 @@ let
-   src-cmake = fetchFromGitHub {
-     owner = "zeek";
-     repo = "cmake";
--    rev = "b191c36167bc0d6bd9f059b01ad4c99be98488d9";
--    hash = "sha256-h6xPCcdTnREeDsGQhWt2w4yJofpr7g4a8xCOB2e0/qQ=";
-+    rev = "1be78cc8a889d95db047f473a0f48e0baee49f33";
-+    hash = "sha256-zcXWP8CHx0RSDGpRTrYD99lHlqSbvaliXrtFowPfhBk=";
-   };
-   src-3rdparty = fetchFromGitHub {
-     owner = "zeek";
-@@ -37,9 +37,9 @@ let
-     doCheck = false;
-   });
+diff --git a/pkgs/applications/networking/ids/zeek/default.nix b/pkgs/applications/networking/ids/zeek/default.nix
+index 3922b95fbac2..7970a090407c 100644
+--- a/pkgs/applications/networking/ids/zeek/default.nix
++++ b/pkgs/applications/networking/ids/zeek/default.nix
+@@ -26,11 +26,11 @@ let
  in
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "zeek-broker";
--  version = "unstable-2023-02-01";
-+  version = "2.7.0";
-   outputs = [ "out" "py" ];
+ stdenv.mkDerivation rec {
+   pname = "zeek";
+-  version = "6.0.2";
++  version = "6.1.0";
+ 
+   src = fetchurl {
+     url = "https://download.zeek.org/zeek-${version}.tar.gz";
+-    sha256 = "sha256-JCGYmtzuain0io9ycvcZ7b6VTWbC6G46Uuecrhd/iHw=";
++    sha256 = "sha256-+3VvS5eAl1W13sOJJ8SUd/8GqmR9/NK4gCWxvhtqNY4=";
+   };
  
    strictDeps = true;
-@@ -47,8 +47,8 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "zeek";
-     repo = "broker";
--    rev = "3df8d35732d51e3bd41db067260998e79e93f366";
--    hash = "sha256-37JIgbG12zd13YhfgVb4egzi80fUcZVj/s+yvsjcP7E=";
-+    rev = "v${version}";
-+    hash = "sha256-fwLqw7PPYUDm+eJxDpCtY/W6XianqBDPHOhzDQoooYo=";
-   };
-   postUnpack = ''
-     rmdir $sourceRoot/cmake $sourceRoot/3rdparty
-@@ -64,6 +64,10 @@ stdenv.mkDerivation {
-     ./0001-Fix-include-path-in-exported-CMake-targets.patch
-   ];
- 
-+  postPatch = lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace bindings/python/CMakeLists.txt --replace " -u -r" ""
-+  '';
-+
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ openssl python3.pkgs.pybind11 ];
-   propagatedBuildInputs = [ caf' ];
+diff --git a/pkgs/applications/networking/ids/zeek/fix-installation.patch b/pkgs/applications/networking/ids/zeek/fix-installation.patch
+index 63c213e3a69e..135e8c314678 100644
+--- a/pkgs/applications/networking/ids/zeek/fix-installation.patch
++++ b/pkgs/applications/networking/ids/zeek/fix-installation.patch
+@@ -2,7 +2,7 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
+ index 4d3da0c90..d37931c1b 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -503,11 +503,6 @@ if (NOT MSVC)
++@@ -508,11 +508,6 @@ if (NOT MSVC)
+      set(HAVE_SUPERVISOR true)
+  endif ()
+  
+@@ -11,11 +11,11 @@ index 4d3da0c90..d37931c1b 100644
+ -install(DIRECTORY DESTINATION ${ZEEK_SPOOL_DIR})
+ -install(DIRECTORY DESTINATION ${ZEEK_LOG_DIR})
+ -
+- configure_file(zeek-path-dev.in ${CMAKE_CURRENT_BINARY_DIR}/zeek-path-dev)
++ configure_file(cmake_templates/zeek-path-dev.in ${CMAKE_CURRENT_BINARY_DIR}/zeek-path-dev)
+  
+  file(
+-@@ -1198,7 +1193,7 @@ if (INSTALL_ZKG)
+-                    @ONLY)
++@@ -1201,7 +1201,7 @@ if (INSTALL_ZKG)
++                    ${CMAKE_CURRENT_BINARY_DIR}/zkg-config @ONLY)
+  
+      install(DIRECTORY DESTINATION var/lib/zkg)
+ -    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/zkg-config DESTINATION ${ZEEK_ZKG_CONFIG_DIR}
+@@ -37,7 +37,7 @@ index 1ebe7c2..1435509 100644
+  
+  ########################################################################
+  ## Dependency Configuration
+-@@ -200,38 +200,9 @@ else ()
++@@ -186,38 +186,9 @@ else ()
+      set(LOGS ${VAR}/logs)
+  endif ()
+  

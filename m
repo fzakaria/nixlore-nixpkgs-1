@@ -1,15 +1,29 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pylibjpeg: init at 1.4.0
-Date: Fri, 29 Dec 2023 02:01:18 +0000
-Message-ID: <277417.c1871674083@nixpkgs.nixlore.dev>
-In-Reply-To: <277417@nixpkgs.nixlore.dev>
-References: <277417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
+Date: Fri, 29 Dec 2023 02:03:24 +0000
+Message-ID: <277394.rc1437948522@nixpkgs.nixlore.dev>
+In-Reply-To: <277394.patch.32e7476d0207@nixpkgs.nixlore.dev>
+References: <277394@nixpkgs.nixlore.dev> <277394.patch.32e7476d0207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277417#issuecomment-1871674083
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#discussion_r1437948522
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah unfortunately I don't have a Mac to investigate, so I've marked broken on Darwin for now because I have no idea if the package is working :(
+> diff --git a/pkgs/development/python-modules/hsh/default.nix b/pkgs/development/python-modules/hsh/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +, commandlines
+> +, unittestCheckHook
+> +, pexpect
+> +, naked
+> +, nix-update-script
+> +}:
+> +
+> +buildPythonPackage rec {
+
+```suggestion
+buildPythonApplication rec {
+```

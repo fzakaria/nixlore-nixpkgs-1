@@ -1,38 +1,15 @@
-From: "Dixon Sean Low Yan Feng" <dixonseanlow@protonmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] material-design-icons: 7.3.67 -> 7.4.47
-Date: Fri, 29 Dec 2023 13:31:19 +0000
-Message-ID: <277542.patch.3fd64634b8f6@nixpkgs.nixlore.dev>
-In-Reply-To: <277542@nixpkgs.nixlore.dev>
-References: <277542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg22: fix `tests` eval
+Date: Fri, 29 Dec 2023 13:31:20 +0000
+Message-ID: <277434.merged.1703856680@nixpkgs.nixlore.dev>
+In-Reply-To: <277434@nixpkgs.nixlore.dev>
+References: <277434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277542/commits/3fd64634b8f6a71d76e5edbad3093aeea34146ca
-X-GitHub-Login: dixslyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277434
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/material-design-icons/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/fonts/material-design-icons/default.nix b/pkgs/data/fonts/material-design-icons/default.nix
-index 433b2464a3ff..b649fd4dc2b7 100644
---- a/pkgs/data/fonts/material-design-icons/default.nix
-+++ b/pkgs/data/fonts/material-design-icons/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "material-design-icons";
--  version = "7.3.67";
-+  version = "7.4.47";
- 
-   src = fetchFromGitHub {
-     owner = "Templarian";
-     repo = "MaterialDesign-Webfont";
-     rev = "v${version}";
--    sha256 = "sha256-gQT+5MqYo1qUiLJTzlhF5dB5BZMtr34JWn9rMa9MJvQ=";
-+    sha256 = "sha256-7t3i3nPJZ/tRslLBfY+9kXH8TR145GC2hPFYJeMHRL8=";
-     sparseCheckout = [ "fonts" ];
-   };
- 
+Merged into master as bfb57a9eba97e9e50711157589f4228f9f79f6e1.

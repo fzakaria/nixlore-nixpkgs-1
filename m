@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
-Date: Fri, 29 Dec 2023 18:29:08 +0000
-Message-ID: <277394.r1799157037@nixpkgs.nixlore.dev>
-In-Reply-To: <277394@nixpkgs.nixlore.dev>
-References: <277394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.6.0 -> 4.6.1
+Date: Fri, 29 Dec 2023 18:37:57 +0000
+Message-ID: <277467.r1799160604@nixpkgs.nixlore.dev>
+In-Reply-To: <277467@nixpkgs.nixlore.dev>
+References: <277467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#pullrequestreview-1799157037
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277467#pullrequestreview-1799160604
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-with the above review comments applied
+you got me at 4 megs
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esbuild: 0.19.10 -> 0.19.11
-Date: Fri, 29 Dec 2023 23:44:20 +0000
-Message-ID: <277608.merged.1703893460@nixpkgs.nixlore.dev>
-In-Reply-To: <277608@nixpkgs.nixlore.dev>
-References: <277608@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fontconfig:_2.14.2_=E2=86=92_2.15.0?=
+Date: Fri, 29 Dec 2023 23:46:19 +0000
+Message-ID: <277627.c1872393292@nixpkgs.nixlore.dev>
+In-Reply-To: <277627@nixpkgs.nixlore.dev>
+References: <277627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277608
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277627#issuecomment-1872393292
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13de64bf635a6a7cd2990c6d86f9449843eb73a1.
+Changes look okay. Package also builds fine on both `x86_64-linux` and `aarch64-linux`

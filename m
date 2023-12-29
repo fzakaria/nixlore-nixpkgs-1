@@ -1,27 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-signal: 0.4.3 -> unstable-2023-12-30
-Date: Fri, 29 Dec 2023 11:25:38 +0000
-Message-ID: <277367.rc1438160768@nixpkgs.nixlore.dev>
-In-Reply-To: <277367.rc1437789708@nixpkgs.nixlore.dev>
-References: <277367@nixpkgs.nixlore.dev> <277367.rc1437789708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] esphome: 2023.11.6 -> 2023.12.5
+Date: Fri, 29 Dec 2023 11:27:10 +0000
+Message-ID: <277437.c1871969950@nixpkgs.nixlore.dev>
+In-Reply-To: <277437@nixpkgs.nixlore.dev>
+References: <277437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277367#discussion_r1438160768
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277437#issuecomment-1871969950
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libsignal-ffi/package.nix b/pkgs/by-name/li/libsignal-ffi/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +let
-> +  # boring-sys expects the static libraries in build/ instead of lib/
-> +  boringssl-wrapper = runCommand "boringssl-wrapper" { } ''
-> +    mkdir $out
-> +    cd $out
-> +    cp -r ${boringssl.out}/lib build
-> +    cp -r ${boringssl.dev}/include include
-> +  '';
-
-Done, looks like boring-sys is fine with symlinks :)
+today I learned: `cherry-pick -x`. Thanks

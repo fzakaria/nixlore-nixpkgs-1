@@ -1,17 +1,27 @@
 From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netcoredbg: 2.2.0-961 -> 3.0.0-1018
-Date: Fri, 29 Dec 2023 19:39:58 +0000
-Message-ID: <277313.c1872301765@nixpkgs.nixlore.dev>
-In-Reply-To: <277313@nixpkgs.nixlore.dev>
-References: <277313@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2023 19:40:36 +0000
+Message-ID: <277313.rc1438390354@nixpkgs.nixlore.dev>
+In-Reply-To: <277313.rc1438364414@nixpkgs.nixlore.dev>
+References: <277313@nixpkgs.nixlore.dev> <277313.rc1438364414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277313#issuecomment-1872301765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277313#discussion_r1438390354
 X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) when naming your commits.
+> diff --git a/pkgs/development/tools/misc/netcoredbg/default.nix b/pkgs/development/tools/misc/netcoredbg/default.nix
+> @@ -1,34 +1,31 @@
+> [...]
+>    dotnet-sdk = dotnetCorePackages.sdk_7_0;
+>  
+>    src = fetchFromGitHub {
+> +    inherit sha256;
+>      owner = "Samsung";
+>      repo = pname;
+>      rev = version;
+> -    sha256 = hash;
 
-hope it's better now. I've renamed the PR as well. Please let me know if I should split this into separate commits (eg. a separate one for the test).
+please see the newest version

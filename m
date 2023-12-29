@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: fix nginx routing to store and nix apps
-Date: Fri, 29 Dec 2023 18:06:31 +0000
-Message-ID: <277382.rc1438359245@nixpkgs.nixlore.dev>
-In-Reply-To: <277382.rc1437953833@nixpkgs.nixlore.dev>
-References: <277382@nixpkgs.nixlore.dev> <277382.rc1437953833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxc: 4.0.12 -> 5.0.3
+Date: Fri, 29 Dec 2023 18:09:57 +0000
+Message-ID: <277160.merged.1703873397@nixpkgs.nixlore.dev>
+In-Reply-To: <277160@nixpkgs.nixlore.dev>
+References: <277160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277382#discussion_r1438359245
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277160
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -23,6 +23,45 @@ let
-> [...]
-> +
-> +  webroot = pkgs.runCommand
-> +    "${cfg.package.name or "nextcloud"}-with-apps"
-> +    { nativeBuildInputs = [ pkgs.xorg.lndir ]; }
-> +    ''
-> +      mkdir $out
-> +      pushd "$out" &>/dev/null
-> +        lndir "${cfg.package}"
-
-Good point, done with `ln -s`!
+Merged into master as fb9e0d394d195aadad0fadc0b44a7ab30633c764.

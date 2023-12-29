@@ -1,27 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "max-niederman" <max-niederman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: convert extraConfig to freeform type
-Date: Fri, 29 Dec 2023 21:58:47 +0000
-Message-ID: <277019.rc1438424338@nixpkgs.nixlore.dev>
-In-Reply-To: <277019.rc1437841440@nixpkgs.nixlore.dev>
-References: <277019@nixpkgs.nixlore.dev> <277019.rc1437841440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resorter: init at 1.0.0
+Date: Fri, 29 Dec 2023 22:20:45 +0000
+Message-ID: <276569.rc1438430871@nixpkgs.nixlore.dev>
+In-Reply-To: <276569.rc1438297089@nixpkgs.nixlore.dev>
+References: <276569@nixpkgs.nixlore.dev> <276569.rc1438297089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277019#discussion_r1438424338
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276569#discussion_r1438430871
+X-GitHub-Login: max-niederman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-> @@ -160,9 +163,10 @@ in
->        description = lib.mdDoc "Web interface port.";
->      };
->  
-> -    # FIXME this should become an RFC42-style settings attr
-> -    extraConfig = mkOption {
-> -      type = types.attrs;
-> +    settings = mkOption {
+> diff --git a/pkgs/tools/misc/resorter/resorter.r b/pkgs/tools/misc/resorter/resorter.r
+> @@ -0,0 +1,139 @@
+> +#!/usr/bin/Rscript
 
-> So we can use mkRenamedOption
+We _could_ instead use [this fork](https://github.com/hiAndrewQuinn/resorter) which is uploaded to GitHub, but I believe it's needlessly complex considering that the tool is unlikely to ever be updated, barring breaking changes to R.
 
-In that case we also don't break existing configs but just display a warning, right?
+~100 LOC is also really not that large compared to say an NPM or Yarn lockfile.

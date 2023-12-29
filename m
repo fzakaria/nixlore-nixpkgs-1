@@ -1,17 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc,cargo: 1.74.1 -> 1.75.0
-Date: Fri, 29 Dec 2023 23:30:49 +0000
-Message-ID: <277550.c1872389579@nixpkgs.nixlore.dev>
-In-Reply-To: <277550@nixpkgs.nixlore.dev>
-References: <277550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bruno: 1.5.0 -> 1.5.1
+Date: Fri, 29 Dec 2023 23:39:30 +0000
+Message-ID: <277522.r1799256300@nixpkgs.nixlore.dev>
+In-Reply-To: <277522@nixpkgs.nixlore.dev>
+References: <277522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277550#issuecomment-1872389579
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277522#pullrequestreview-1799256300
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built `fd.x86_64-darwin`.
+Approved.
 
-@alyssais If you'd like access to darwin for testing changes nix-community has a darwin build box: https://nix-community.org/community-builder
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

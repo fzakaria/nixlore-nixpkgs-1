@@ -1,47 +1,31 @@
-From: "bmanuel" <bmanuel@users.noreply.github.com>
+From: "Benjamin Manuel" <ben@benmanuel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kanata: add support for darwin platforms
-Date: Fri, 29 Dec 2023 02:28:21 +0000
-Message-ID: <277448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kanata: add support for darwin platforms
+Date: Fri, 29 Dec 2023 02:28:22 +0000
+Message-ID: <277448.patch.a97fec31a0cc@nixpkgs.nixlore.dev>
+In-Reply-To: <277448@nixpkgs.nixlore.dev>
+References: <277448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277448/commits/a97fec31a0ccff021e1a46ccbdb94dd7f5baced4
 X-GitHub-Login: bmanuel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/kanata/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277448
-base-commit: fb9e0d394d195aadad0fadc0b44a7ab30633c764
+diff --git a/pkgs/tools/system/kanata/default.nix b/pkgs/tools/system/kanata/default.nix
+index 706382d3dd04..7f7a1ae65073 100644
+--- a/pkgs/tools/system/kanata/default.nix
++++ b/pkgs/tools/system/kanata/default.nix
+@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/jtroo/kanata";
+     license = licenses.lgpl3Only;
+     maintainers = with maintainers; [ linj ];
+-    platforms = platforms.linux;
++    platforms = platforms.all;
+     mainProgram = "kanata";
+   };
+ }

@@ -1,15 +1,15 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] winhelpcgi: remove override libpng
-Date: Fri, 29 Dec 2023 23:39:53 +0000
-Message-ID: <270123.c1872391820@nixpkgs.nixlore.dev>
-In-Reply-To: <270123@nixpkgs.nixlore.dev>
-References: <270123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speed_dreams: remove override libpng
+Date: Fri, 29 Dec 2023 23:46:59 +0000
+Message-ID: <270194.c1872393437@nixpkgs.nixlore.dev>
+In-Reply-To: <270194@nixpkgs.nixlore.dev>
+References: <270194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270123#issuecomment-1872391820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270194#issuecomment-1872393437
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on hydra I am also only seeing the `x86-linux`. https://hydra.nixos.org/eval/1803138?filter=winhelpcgi&compare=1803133&full=#tabs-still-succeed
+Result of `nixpkgs-review pr 270194` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)

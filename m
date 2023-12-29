@@ -1,49 +1,61 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "GetPsyched" <priyanshu@getpsyched.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mgitstatus: init at 2.2
-Date: Fri, 29 Dec 2023 19:53:56 +0000
-Message-ID: <277597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mgitstatus: init at 2.2
+Date: Fri, 29 Dec 2023 19:53:57 +0000
+Message-ID: <277597.patch.6d1b499c70e4@nixpkgs.nixlore.dev>
+In-Reply-To: <277597@nixpkgs.nixlore.dev>
+References: <277597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277597/commits/6d1b499c70e4a62c52f50660b68a18ada0cb6b0f
 X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-mgitstatus is a nice command line utility to check for local-only changes in Git repos. Useful when deleting repos.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mg/mgitstatus/package.nix | 36 ++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/mg/mgitstatus/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277597
-base-commit: 291f48c983da9c0aae84aeacf0079296f0d2997f
+diff --git a/pkgs/by-name/mg/mgitstatus/package.nix b/pkgs/by-name/mg/mgitstatus/package.nix
+new file mode 100644
+index 000000000000..894a21cad75d
+--- /dev/null
++++ b/pkgs/by-name/mg/mgitstatus/package.nix
+@@ -0,0 +1,36 @@
++{ fetchFromGitHub
++, lib
++, stdenvNoCC
++, testers
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "mgitstatus";
++  version = "2.2";
++
++  src = fetchFromGitHub {
++    owner = "fboender";
++    repo = "multi-git-status";
++    rev = finalAttrs.version;
++    hash = "sha256-jzoX7Efq9+1UdXQdhLRqBlhU3cBrk5AZblg9AYetItg=";
++  };
++
++  installFlags = [
++    "PREFIX=$(out)"
++  ];
++
++  passthru.tests.version = testers.testVersion {
++    package = finalAttrs.finalPackage;
++    version = "v${finalAttrs.version}";
++  };
++
++  meta = with lib; {
++    description = "Show uncommitted, untracked and unpushed changes for multiple Git repos";
++    downloadPage = "https://github.com/fboender/multi-git-status/releases/tag/v${finalAttrs.version}";
++    homepage = "https://github.com/fboender/multi-git-status";
++    license = licenses.mit;
++    maintainers = with maintainers; [ getpsyched ];
++    mainProgram = "mgitstatus";
++    platforms = platforms.all;
++  };
++})

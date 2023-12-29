@@ -1,27 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
-Date: Fri, 29 Dec 2023 02:00:01 +0000
-Message-ID: <277394.rc1437947804@nixpkgs.nixlore.dev>
-In-Reply-To: <277394@nixpkgs.nixlore.dev>
-References: <277394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pylibjpeg: init at 1.4.0
+Date: Fri, 29 Dec 2023 02:01:18 +0000
+Message-ID: <277417.c1871674083@nixpkgs.nixlore.dev>
+In-Reply-To: <277417@nixpkgs.nixlore.dev>
+References: <277417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#discussion_r1437947804
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277417#issuecomment-1871674083
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/backgroundremover/default.nix b/pkgs/development/python-modules/backgroundremover/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +    torchvision
-> +    tqdm
-> +    urllib3
-> +    waitress
-> +    flask
-> +  ];
-> +
-> +  doCheck = false; # no tests
-
-Can we enable `pythonImportsCheck` for a simple test?
+Ah unfortunately I don't have a Mac to investigate, so I've marked broken on Darwin for now because I have no idea if the package is working :(

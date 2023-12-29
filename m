@@ -1,38 +1,32 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] julia_16-bin: 1.6.6 -> 1.6.7
-Date: Fri, 29 Dec 2023 07:28:41 +0000
-Message-ID: <277479.patch.82c3e3bcde86@nixpkgs.nixlore.dev>
-In-Reply-To: <277479@nixpkgs.nixlore.dev>
-References: <277479@nixpkgs.nixlore.dev>
+Subject: Re: `julia.withPackages` fails to build environment
+Date: Fri, 29 Dec 2023 07:29:59 +0000
+Message-ID: <277410.c1871808924@nixpkgs.nixlore.dev>
+In-Reply-To: <277410@nixpkgs.nixlore.dev>
+References: <277410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277479/commits/82c3e3bcde86808c3b1dc87bc42b2b4801e4bbd9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277410#issuecomment-1871808924
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1d6afa959b6132a5508f6a37f029d87249e341d7)
----
- pkgs/development/compilers/julia/1.6-bin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'm thinking we need to stick a `name` into the `fetchurl` call.
 
-diff --git a/pkgs/development/compilers/julia/1.6-bin.nix b/pkgs/development/compilers/julia/1.6-bin.nix
-index cf72457a1434..68cb9189e952 100644
---- a/pkgs/development/compilers/julia/1.6-bin.nix
-+++ b/pkgs/development/compilers/julia/1.6-bin.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "julia-bin";
--  version = "1.6.6";
-+  version = "1.6.7";
- 
-   src = {
-     x86_64-linux = fetchurl {
-       url = "https://julialang-s3.julialang.org/bin/linux/x64/${lib.versions.majorMinor version}/julia-${version}-linux-x86_64.tar.gz";
--      sha256 = "0ia9a4h7w0n5rg57fkl1kzcyj500ymfwq3qsd2r7l82288dgfpy2";
-+      sha256 = "sha256-bEUi1ZXky80AFXrEWKcviuwBdXBT0gc/mdqjnkQrKjY=";
-     };
-   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
+This works for this example if I add a name ending with `.tar.gz`. The problem, of course, is that Julia artifacts are not necessarily tarballs, but can be arbitrary files.
+
+I think what we need to do is parse the artifact URL and determine if it's an archive that the default `unpackPhase` knows how to handle. If so, we keep using the current derivation, and otherwise replace it with a plain `fetchurl` call. Per the [Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#ssec-unpack-phase), the supported archive extensions are:
+
+* `.tar.gz`
+* `.tgz`
+* `.tar.Z`
+* `.tar.bz2`
+* `.tbz2`
+* `.tbz`
+* `.tar.xz`
+* `.tar.lzma`
+* `.txz`
+* `.zip` ?
+
+The manual may not perfectly match the actual code; the relevant part of the default `unpackPhase` is [here](https://github.com/NixOS/nixpkgs/blob/59fa082abdbf462515facc8800d517f5728c909d/pkgs/stdenv/generic/setup.sh#L1044).

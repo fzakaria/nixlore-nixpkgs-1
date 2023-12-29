@@ -1,27 +1,27 @@
-From: "eskytthe" <eskytthe@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] prometheus-redis-exporter: 1.55.0 -> 1.56.0
-Date: Fri, 29 Dec 2023 13:41:23 +0000
-Message-ID: <277532.r1799002838@nixpkgs.nixlore.dev>
-In-Reply-To: <277532@nixpkgs.nixlore.dev>
-References: <277532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
+Date: Fri, 29 Dec 2023 13:41:43 +0000
+Message-ID: <277394.rc1438259920@nixpkgs.nixlore.dev>
+In-Reply-To: <277394.rc1437947804@nixpkgs.nixlore.dev>
+References: <277394@nixpkgs.nixlore.dev> <277394.rc1437947804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277532#pullrequestreview-1799002838
-X-GitHub-Login: eskytthe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#discussion_r1438259920
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/backgroundremover/default.nix b/pkgs/development/python-modules/backgroundremover/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +    torchvision
+> +    tqdm
+> +    urllib3
+> +    waitress
+> +    flask
+> +  ];
+> +
+> +  doCheck = false; # no tests
 
-ok with nixpkgs-review
-```
-nix run nixpkgs#nixpkgs-review pr 277532
-...
-[nix-shell:~/.cache/nixpkgs-review/pr-277532]$ results/prometheus-redis-exporter/bin/redis_exporter --help
-Usage of results/prometheus-redis-exporter/bin/redis_exporter:
-  -check-key-groups string
-    	Comma separated list of lua regex for grouping keys
-```
-
-Reviewed-by: eskytthe <eskytthe@users.noreply.github.com>
+done

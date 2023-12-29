@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Vym: update
-Date: Fri, 29 Dec 2023 18:26:29 +0000
-Message-ID: <277540.c1872263239@nixpkgs.nixlore.dev>
-In-Reply-To: <277540@nixpkgs.nixlore.dev>
-References: <277540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ollama: init
+Date: Fri, 29 Dec 2023 18:27:32 +0000
+Message-ID: <277442.r1799156431@nixpkgs.nixlore.dev>
+In-Reply-To: <277442@nixpkgs.nixlore.dev>
+References: <277442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277540#issuecomment-1872263239
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277442#pullrequestreview-1799156431
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3169
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

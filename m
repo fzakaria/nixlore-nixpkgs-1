@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxc: 4.0.12 -> 5.0.3
-Date: Fri, 29 Dec 2023 17:34:47 +0000
-Message-ID: <277160.c1872237227@nixpkgs.nixlore.dev>
-In-Reply-To: <277160@nixpkgs.nixlore.dev>
-References: <277160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5: refactor to reduce downstream closure size
+Date: Fri, 29 Dec 2023 17:36:33 +0000
+Message-ID: <277224.c1872238064@nixpkgs.nixlore.dev>
+In-Reply-To: <277224@nixpkgs.nixlore.dev>
+References: <277224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277160#issuecomment-1872237227
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277224#issuecomment-1872238064
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test lxd.container incus.container
+> Running nixpkgs-review now ...
+
+I needs to build 5000 packages now. I'll wait until more packages are built by Hydra.

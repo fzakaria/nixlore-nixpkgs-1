@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: improve documentation for writeText* functions
-Date: Fri, 29 Dec 2023 20:43:38 +0000
-Message-ID: <277171.rc1438405989@nixpkgs.nixlore.dev>
-In-Reply-To: <277171.rc1438293627@nixpkgs.nixlore.dev>
-References: <277171@nixpkgs.nixlore.dev> <277171.rc1438293627@nixpkgs.nixlore.dev>
+Date: Fri, 29 Dec 2023 20:44:30 +0000
+Message-ID: <277171.rc1438406136@nixpkgs.nixlore.dev>
+In-Reply-To: <277171.rc1438294476@nixpkgs.nixlore.dev>
+References: <277171@nixpkgs.nixlore.dev> <277171.rc1438294476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277171#discussion_r1438405989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277171#discussion_r1438406136
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
 > @@ -60,9 +60,57 @@ This sets [`allowSubstitutes` to `false`](https://nixos.org/nix/manual/#adv-attr
 > [...]
-> +  # Defaults to "", which will write the file directly to the derivation's output path.
-> +  # Any parent directories will be created automatically.
-> +  destination = "some/subpath/my-cool-script";
+> +  # (Optional) Whether to allow substituting from a binary cache.
+> +  # Defaults to false, as the operation is assumed to be faster performed locally.
+> +  # You may want to set this to true if the checking step is expensive.
+> +  allowSubstitutes = true;
 > +
-> +  # (Optional) Commands to run after generating the file, e.g. lints.
-> +  # Defaults to "";
-> +  checkPhase = ''
-> +    ${pkgs.shellcheck}/bin/shellcheck $out/some/subpath/my-cool-script
+> +  # (Optional) Whether to prefer building locally, even if faster remote builders are available.
+> +  # Defaults to true for similar reasons.
+> +  preferLocalBuild = false;
 
-Make sure to test it if you do.
+This should refer to the Nix manual and not copy the explanation.
+It may be subject to change and documenting it here would suggest that it's unique.

@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.withings-sync: 4.2.1 -> 4.2.2
-Date: Fri, 29 Dec 2023 13:27:09 +0000
-Message-ID: <277541.patch.3def6e473c41@nixpkgs.nixlore.dev>
-In-Reply-To: <277541@nixpkgs.nixlore.dev>
-References: <277541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 5.7.6 -> 5.7.7
+Date: Fri, 29 Dec 2023 13:27:53 +0000
+Message-ID: <277520.merged.1703856473@nixpkgs.nixlore.dev>
+In-Reply-To: <277520@nixpkgs.nixlore.dev>
+References: <277520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277541/commits/3def6e473c41d8b5b97de959bb0c808649c4d862
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277520
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/withings-sync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/withings-sync/default.nix b/pkgs/development/python-modules/withings-sync/default.nix
-index 60cce387fa62..0e57cd5b7914 100644
---- a/pkgs/development/python-modules/withings-sync/default.nix
-+++ b/pkgs/development/python-modules/withings-sync/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "withings-sync";
--  version = "4.2.1";
-+  version = "4.2.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "jaroslawhartman";
-     repo = "withings-sync";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-6igjUmgIA077/1SQMt10tRpnLVKxGFNJN1GeLhQLROg=";
-+    hash = "sha256-p1coGTbMQ+zptFKVLW5qgSdoudo2AggGT8Xu+cSCCs4=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as b9cbdb8cebf11a26282e3abca1e36f3626239af2.

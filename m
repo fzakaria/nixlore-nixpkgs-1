@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guacamole-client: fix `tests` attribute eval
-Date: Fri, 29 Dec 2023 07:03:07 +0000
-Message-ID: <277473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guacamole-client: fix `tests` attribute eval
+Date: Fri, 29 Dec 2023 07:03:08 +0000
+Message-ID: <277473.patch.a6addb6b20fc@nixpkgs.nixlore.dev>
+In-Reply-To: <277473@nixpkgs.nixlore.dev>
+References: <277473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277473/commits/a6addb6b20fcf22bdb751077a2e3fca69c0c425c
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,40 +17,32 @@ Without the change `tests` eval fails as:
     $ nix build --no-link -f. guacamole-client.tests
     error: attribute 'guacamole-client' missing
 
-`guacamole-client` test was removed in a4e7f5011d86f966d "nixos/tests: remove reference to non-existent test"
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`guacamole-client` test was removed in a4e7f5011d86f966d
+"nixos/tests: remove reference to non-existent test"
 ---
+ pkgs/servers/guacamole-client/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277473
-base-commit: 6e62521155cd3b4cdf6b49ecacf63db2a0cacc73
+diff --git a/pkgs/servers/guacamole-client/default.nix b/pkgs/servers/guacamole-client/default.nix
+index db10f2851df2..23c56df62a46 100644
+--- a/pkgs/servers/guacamole-client/default.nix
++++ b/pkgs/servers/guacamole-client/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenvNoCC
+ , fetchurl
+-, nixosTests
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -25,10 +24,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  passthru.tests = {
+-    inherit (nixosTests) guacamole-client;
+-  };
+-
+   meta = {
+     description = "Clientless remote desktop gateway";
+     homepage = "https://guacamole.apache.org/";

@@ -1,36 +1,15 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] update-melpa: use url lib to parse HTTP instead of custom code
-Date: Fri, 29 Dec 2023 03:20:20 +0000
-Message-ID: <277455.patch.2e2097cb9668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] update-melpa: try to fix some compatiblility issues on cl-lib and url-retrive.
+Date: Fri, 29 Dec 2023 03:29:35 +0000
+Message-ID: <277455.closed.1703820575@nixpkgs.nixlore.dev>
 In-Reply-To: <277455@nixpkgs.nixlore.dev>
 References: <277455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277455/commits/2e2097cb96680da1351b36c4eff76de274c32242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277455
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This improves compatiblity of parsing http header.
----
- .../editors/emacs/elisp-packages/update-melpa.el             | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-melpa.el b/pkgs/applications/editors/emacs/elisp-packages/update-melpa.el
-index 72d458390045..9cb6456cd6f9 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/update-melpa.el
-+++ b/pkgs/applications/editors/emacs/elisp-packages/update-melpa.el
-@@ -257,10 +257,9 @@ return Promise to resolve in that process."
-       url (lambda (status)
-             (funcall resolve (condition-case err
-                                  (progn
--                                   (goto-char (point-min))
--                                   (search-forward "\n\n")
-+                                   (url-http-parse-headers)
-+                                   (goto-char url-http-end-of-headers)
-                                    (message (buffer-substring (point-min) (point)))
--                                   (delete-region (point-min) (point))
-                                    (funcall parser))
-                                (funcall reject err))))))))
- 
+Closed without merging.

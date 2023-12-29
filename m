@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-sliding-sync: rename, init dendrite
-Date: Fri, 29 Dec 2023 17:47:44 +0000
-Message-ID: <276407.r1799139172@nixpkgs.nixlore.dev>
-In-Reply-To: <276407@nixpkgs.nixlore.dev>
-References: <276407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/roundcube: update nginx configuration
+Date: Fri, 29 Dec 2023 18:16:52 +0000
+Message-ID: <276496.rc1438362465@nixpkgs.nixlore.dev>
+In-Reply-To: <276496.rc1435867031@nixpkgs.nixlore.dev>
+References: <276496@nixpkgs.nixlore.dev> <276496.rc1435867031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276407#pullrequestreview-1799139172
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276496#discussion_r1438362465
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
+> @@ -8,6 +8,11 @@ let
+>    localDB = cfg.database.host == "localhost";
+>    user = cfg.database.username;
+>    phpWithPspell = pkgs.php81.withExtensions ({ enabled, all }: [ all.pspell ] ++ enabled);
+> +  nginxCommonHeaders = lib.optionalString config.services.nginx.virtualHosts.${cfg.hostName}.forceSSL ''
+> +    add_header Strict-Transport-Security 'max-age=63072000; includeSubDomains';
+> +  '' + lib.optionalString (config.services.nginx.virtualHosts.${cfg.hostName}.quic && config.services.nginx.virtualHosts.${cfg.hostName}.http3) ''
+> +    add_header Alt-Svc 'h3=":$server_port"; ma=604800';
 
-please squash the commits together, otherwise fine for me
+>  In this PR I added a configureNginx option that allows you to disable automatic configuration.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+fine for me :+1:

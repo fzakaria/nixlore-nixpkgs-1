@@ -1,27 +1,25 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ilovethensa" <ilovethensa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ollama: init
-Date: Fri, 29 Dec 2023 10:36:19 +0000
-Message-ID: <277442.rc1438141845@nixpkgs.nixlore.dev>
-In-Reply-To: <277442.patch.67a799c40f1e@nixpkgs.nixlore.dev>
-References: <277442@nixpkgs.nixlore.dev> <277442.patch.67a799c40f1e@nixpkgs.nixlore.dev>
+Subject: Package request: FlightCore
+Date: Fri, 29 Dec 2023 10:43:38 +0000
+Message-ID: <277508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277442#discussion_r1438141845
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277508
+X-GitHub-Login: ilovethensa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +in {
-> +
-> +  options = {
-> +    services.ollama = {
-> +      enable = lib.mkEnableOption (
-> +        lib.mdDoc "Server for local large language models"
-> +      );
+**Project description**
 
-I would like `package = mkPackageOption pkgs "ollama" { };`.
+A Northstar installer, updater, and mod-manager
+
+**Metadata**
+
+* homepage URL: https://github.com/R2NorthstarTools/FlightCore
+* source URL: https://github.com/R2NorthstarTools/FlightCore
+* license: mit 
+* platforms: linux, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/277508

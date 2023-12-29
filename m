@@ -1,28 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mu-editor: init at 1.1.0-alpha.2
-Date: Fri, 29 Dec 2023 15:04:34 +0000
-Message-ID: <277443.rc1438293898@nixpkgs.nixlore.dev>
-In-Reply-To: <277443.patch.b44a03e75499@nixpkgs.nixlore.dev>
-References: <277443@nixpkgs.nixlore.dev> <277443.patch.b44a03e75499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: improve documentation for writeText* functions
+Date: Fri, 29 Dec 2023 15:06:00 +0000
+Message-ID: <277171.rc1438294476@nixpkgs.nixlore.dev>
+In-Reply-To: <277171.patch.1067c4fff12b@nixpkgs.nixlore.dev>
+References: <277171@nixpkgs.nixlore.dev> <277171.patch.1067c4fff12b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277443#discussion_r1438293898
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277171#discussion_r1438294476
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/mu/default.nix b/pkgs/applications/editors/mu/default.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+> @@ -60,9 +60,57 @@ This sets [`allowSubstitutes` to `false`](https://nixos.org/nix/manual/#adv-attr
 > [...]
-> +  python = python3.override {
-> +    packageOverrides = self: super: {
-> +      pyqt5 = super.pyqt5.override { withSerialPort = true; };
-> +    };
-> +  };
-> +  python3Packages = python.pkgs;
-> +in
+> +  # (Optional) Whether to allow substituting from a binary cache.
+> +  # Defaults to false, as the operation is assumed to be faster performed locally.
+> +  # You may want to set this to true if the checking step is expensive.
+> +  allowSubstitutes = true;
 > +
+> +  # (Optional) Whether to prefer building locally, even if faster remote builders are available.
+> +  # Defaults to true for similar reasons.
+> +  preferLocalBuild = false;
 
-```suggestion
-```
+So does this take precedence on the above, so that if e.g. `allowSubstitutes = true && preferLocalBuild = true`, the build is kept local?

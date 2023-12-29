@@ -1,27 +1,22 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: improve documentation for writeText* functions
-Date: Fri, 29 Dec 2023 15:03:55 +0000
-Message-ID: <277171.rc1438293627@nixpkgs.nixlore.dev>
-In-Reply-To: <277171.patch.1067c4fff12b@nixpkgs.nixlore.dev>
-References: <277171@nixpkgs.nixlore.dev> <277171.patch.1067c4fff12b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mu-editor: init at 1.1.0-alpha.2
+Date: Fri, 29 Dec 2023 15:04:22 +0000
+Message-ID: <277443.rc1438293775@nixpkgs.nixlore.dev>
+In-Reply-To: <277443.patch.97d54488e07e@nixpkgs.nixlore.dev>
+References: <277443@nixpkgs.nixlore.dev> <277443.patch.97d54488e07e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277171#discussion_r1438293627
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277443#discussion_r1438293775
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
-> @@ -60,9 +60,57 @@ This sets [`allowSubstitutes` to `false`](https://nixos.org/nix/manual/#adv-attr
-> [...]
-> +  # Defaults to "", which will write the file directly to the derivation's output path.
-> +  # Any parent directories will be created automatically.
-> +  destination = "some/subpath/my-cool-script";
-> +
-> +  # (Optional) Commands to run after generating the file, e.g. lints.
-> +  # Defaults to "";
-> +  checkPhase = ''
-> +    ${pkgs.shellcheck}/bin/shellcheck $out/some/subpath/my-cool-script
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -15870,6 +15870,15 @@
+>      githubId = 1312525;
+>      name = "Rongcui Dong";
+>    };
+> +  rookeur = {
 
-Can we use `destination` here to avoid duplication?
+Split

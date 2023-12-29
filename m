@@ -1,15 +1,17 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: add systemd dependencies for depends
-Date: Fri, 29 Dec 2023 23:22:43 +0000
-Message-ID: <273642.c1872387566@nixpkgs.nixlore.dev>
-In-Reply-To: <273642@nixpkgs.nixlore.dev>
-References: <273642@nixpkgs.nixlore.dev>
+Subject: Re: luksroot: Use keyctl over ramfs
+Date: Fri, 29 Dec 2023 23:40:03 +0000
+Message-ID: <273591.c1872391873@nixpkgs.nixlore.dev>
+In-Reply-To: <273591@nixpkgs.nixlore.dev>
+References: <273591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273642#issuecomment-1872387566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273591#issuecomment-1872391873
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann duplicate of #233707?
+@stackcoder It's likely we'll have to deprecate the old yubikey and gpg things along with scripted stage 1. They're *very obscure* in terms of implementation anyway. systemd-initrd makes it very easy to use FIDO2 though, so I hope we have most users covered that way.
+
+Anyway, yes, systemd-initrd does already use the kernel keyring for exactly this purpose.

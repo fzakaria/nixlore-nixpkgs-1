@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "caarlos0" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxc: 4.0.12 -> 5.0.3
-Date: Fri, 29 Dec 2023 18:09:57 +0000
-Message-ID: <277160.merged.1703873397@nixpkgs.nixlore.dev>
-In-Reply-To: <277160@nixpkgs.nixlore.dev>
-References: <277160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] mkdocs-include-markdown-plugin: init at 6.0.4
+Date: Fri, 29 Dec 2023 18:20:20 +0000
+Message-ID: <277351.c1872259879@nixpkgs.nixlore.dev>
+In-Reply-To: <277351@nixpkgs.nixlore.dev>
+References: <277351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277160
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277351#issuecomment-1872259879
+X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb9e0d394d195aadad0fadc0b44a7ab30633c764.
+@WolfangAukang updated

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Atari emulators updates and cleanups
-Date: Fri, 29 Dec 2023 18:25:32 +0000
-Message-ID: <277586.c1872262725@nixpkgs.nixlore.dev>
-In-Reply-To: <277586@nixpkgs.nixlore.dev>
-References: <277586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] 23.05 kernel backports
+Date: Fri, 29 Dec 2023 18:36:19 +0000
+Message-ID: <277569.merged.1703874979@nixpkgs.nixlore.dev>
+In-Reply-To: <277569@nixpkgs.nixlore.dev>
+References: <277569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277586#issuecomment-1872262725
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277569
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3167
+Merged into release-23.05 as 6d9b8ec9aa7c9f89a734ca10c433383f5df5258a.

@@ -1,27 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
-Date: Fri, 29 Dec 2023 14:33:10 +0000
-Message-ID: <277394.rc1438280339@nixpkgs.nixlore.dev>
-In-Reply-To: <277394.rc1437948561@nixpkgs.nixlore.dev>
-References: <277394@nixpkgs.nixlore.dev> <277394.rc1437948561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakapi: 2.10.0 -> 2.10.2
+Date: Fri, 29 Dec 2023 14:33:14 +0000
+Message-ID: <277503.r1799034740@nixpkgs.nixlore.dev>
+In-Reply-To: <277503@nixpkgs.nixlore.dev>
+References: <277503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#discussion_r1438280339
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277503#pullrequestreview-1799034740
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hsh/default.nix b/pkgs/development/python-modules/hsh/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +, naked
-> +, nix-update-script
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "hsh";
-> +
-> +  version = "1.1.0";
+Approved.
 
-I'll mark it as resolved now that it is fixed.
+LGTM, works fine on x86_64-linux
+
+Reviewed-by: t4ccer <t4ccer@users.noreply.github.com>

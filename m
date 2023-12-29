@@ -1,27 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.monitorcontrol: init at 3.1.0
-Date: Fri, 29 Dec 2023 10:11:42 +0000
-Message-ID: <277472.rc1438131810@nixpkgs.nixlore.dev>
-In-Reply-To: <277472.patch.a3ec62e683c5@nixpkgs.nixlore.dev>
-References: <277472@nixpkgs.nixlore.dev> <277472.patch.a3ec62e683c5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] esphome: 2023.11.6 -> 2023.12.5
+Date: Fri, 29 Dec 2023 10:12:56 +0000
+Message-ID: <277437.c1871913615@nixpkgs.nixlore.dev>
+In-Reply-To: <277437@nixpkgs.nixlore.dev>
+References: <277437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277472#discussion_r1438131810
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277437#issuecomment-1871913615
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/monitorcontrol/default.nix b/pkgs/development/python-modules/monitorcontrol/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  ];
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +  ];
-> +
-> +  checkInputs = [
-> +    voluptuous
+Result of `nixpkgs-review pr 277437` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The test dependency should go to nativeCheckInputs.
+  2 packages built:
+
+- esphome
+- esphome.dist

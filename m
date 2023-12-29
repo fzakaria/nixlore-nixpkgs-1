@@ -1,31 +1,67 @@
 From: "Chris McDonough" <chrism@plope.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] not realized; produced
-Date: Fri, 29 Dec 2023 12:55:48 +0000
-Message-ID: <277534.patch.56108dd5ab70@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] describing the composiion of the store path elements is not really that useful
+Date: Fri, 29 Dec 2023 12:55:49 +0000
+Message-ID: <277534.patch.39227d5ce39c@nixpkgs.nixlore.dev>
 In-Reply-To: <277534@nixpkgs.nixlore.dev>
 References: <277534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277534/commits/56108dd5ab70b012c7ffd885b84bb44a7367e4f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277534/commits/39227d5ce39c9004972ca3b15e89268ceaeca7db
 X-GitHub-Login: mcdonc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/build-helpers/trivial-build-helpers.chapter.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ doc/build-helpers/trivial-build-helpers.chapter.md | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
-index 315d0c68d257..1da9e3b4c955 100644
+index 1da9e3b4c955..c8c141cc83e5 100644
 --- a/doc/build-helpers/trivial-build-helpers.chapter.md
 +++ b/doc/build-helpers/trivial-build-helpers.chapter.md
-@@ -66,7 +66,7 @@ Nixpkgs provides the following functions for producing derivations which write t
+@@ -186,7 +186,7 @@ a string.
  
- These are useful for creating files from Nix expressions, which may be scripts or non-executable text files.
+ : will be the contents of the file.
  
--Each of these functions will cause a derivation to be realized.  When you coerce the result of each of these functions to a string, it will evaluate to the *store path* of this derivation.
-+Each of these functions will cause a derivation to be produced.  When you coerce the result of each of these functions to a string, it will evaluate to the *store path* of this derivation.
+-The store path will include the the name, and it will be a file. Any path separators and shell-reserved elements in the name are escaped to create the store path identifier.
++The store path will include the the name, and it will be a file.
  
- :::: {.warning}
- Some of these functions will put the resulting files within a directory inside the derivation output.  If you need to refer to the resulting files somewhere else in Nix code, remember to append the path to the file  For example:
+ Here is an example.
+ 
+@@ -267,7 +267,7 @@ Writes a script within the store.
+ 
+ The created file is marked as executable.
+ 
+-The store path will include the the name, and it will be a file. Any path separators and shell-reserved elements in the name are escaped to create the store path identifier.
++The store path will include the the name, and it will be a file.
+ 
+ Here is an example.
+ 
+@@ -312,7 +312,7 @@ The created file is marked as executable.
+ 
+ The file's contents will be put into `/nix/store/<store path>/bin/<name>`.
+ 
+-The store path will include the the name, and it will be a directory. Any path separators and shell-reserved elements in the name are escaped to create the store path identifier.
++The store path will include the the name, and it will be a directory.
+ 
+ ::: {.example #ex-writeScriptBin}
+ # Usage of `writeScriptBin`
+@@ -355,7 +355,7 @@ The created file is marked as executable.
+ 
+ This function is almost exactly like `writeScript`, but it prepends a shebang line that points to the runtime shell (usually bash) at the top of the file contents.
+ 
+-The store path will include the the name, and it will be a file. Any path separators and shell-reserved elements in the name are escaped to create the store path identifier.
++The store path will include the the name, and it will be a file.
+ 
+ Here is an example.
+ 
+@@ -399,7 +399,7 @@ This function is almost exactly like `writeScriptBin`, but it prepends a shebang
+ 
+ The file's contents will be put into `/nix/store/<store path>/bin/<name>`.
+ 
+-The store path will include the the name, and it will be a directory. Any path separators and shell-reserved elements in the name are escaped to create the store path identifier.
++The store path will include the the name, and it will be a directory.
+ 
+ ::: {.example #ex-writeShellScriptBin}
+ # Usage of `writeShellScriptBin`

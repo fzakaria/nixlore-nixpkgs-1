@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Hardened kernel updates for 2023-12-20
-Date: Fri, 29 Dec 2023 15:10:14 +0000
-Message-ID: <275766.c1872157516@nixpkgs.nixlore.dev>
-In-Reply-To: <275766@nixpkgs.nixlore.dev>
-References: <275766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] level-zero: 1.15.1 -> 1.15.8
+Date: Fri, 29 Dec 2023 17:56:30 +0000
+Message-ID: <275601.r1799143052@nixpkgs.nixlore.dev>
+In-Reply-To: <275601@nixpkgs.nixlore.dev>
+References: <275601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275766#issuecomment-1872157516
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275601#pullrequestreview-1799143052
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #277551
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

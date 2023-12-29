@@ -1,87 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: godot3-mono.nugetSource.meta (and maybe others?): error: infinite recursion encountered
-Date: Fri, 29 Dec 2023 22:41:53 +0000
-Message-ID: <277628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixos/nextcloud: fix nginx routing to store and nix apps
+Date: Fri, 29 Dec 2023 22:44:56 +0000
+Message-ID: <277629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277628
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277629
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Bot-based backport to `release-23.11`, triggered by a label in #277382.
 
-I was trying to fetch metadata for various packages for analysis and noticed that at least `godot3-mono.nugetSource.meta` attribute is failing with infinite recursion.
-
-The reproducer against `nixpkgs-unstable`:
-```
-$ nix-instantiate --eval --expr 'with import <nixpkgs> {}; godot3-mono.nugetSource.meta' --show-trace
-error:
-       … while evaluating the attribute 'nugetSource.meta'
-
-         at /nix/store/l71dakfm3vy5akarlqxqgqi7pdq1cblg-source/pkgs/build-support/dotnet/make-nuget-source/default.nix:29:5:
-
-           28|   } // { # We need data from `$out` for `meta`, so we have to use overrides as to not hit infinite recursion.
-           29|     meta = nuget-source.meta // {
-             |     ^
-           30|       licenses = let
-
-       … in the left operand of the update (//) operator
-
-         at /nix/store/l71dakfm3vy5akarlqxqgqi7pdq1cblg-source/pkgs/build-support/dotnet/make-nuget-source/default.nix:29:30:
-
-           28|   } // { # We need data from `$out` for `meta`, so we have to use overrides as to not hit infinite recursion.
-           29|     meta = nuget-source.meta // {
-             |                              ^
-           30|       licenses = let
-
-       … while evaluating the attribute 'meta'
-
-         at /nix/store/l71dakfm3vy5akarlqxqgqi7pdq1cblg-source/pkgs/build-support/dotnet/make-nuget-source/default.nix:29:5:
-
-           28|   } // { # We need data from `$out` for `meta`, so we have to use overrides as to not hit infinite recursion.
-           29|     meta = nuget-source.meta // {
-             |     ^
-           30|       licenses = let
-
-       error: infinite recursion encountered
-
-       at /nix/store/l71dakfm3vy5akarlqxqgqi7pdq1cblg-source/pkgs/build-support/dotnet/make-nuget-source/default.nix:29:5:
-
-           28|   } // { # We need data from `$out` for `meta`, so we have to use overrides as to not hit infinite recursion.
-           29|     meta = nuget-source.meta // {
-             |     ^
-           30|       licenses = let
-```
-### Expected behavior
-
-Ideally metadata should evaluate successfully (or report an error with a `throw` function or equivalent, then `builtins.tryEval` could skip it).
-
-### Notify maintainers
-
-Not sure who the maintainer is. Trying recent contributors to `pkgs/build-support/dotnet/make-nuget-source/default.nix`.
-
-@IvarWithoutBones, @raphaelr and @SuperSandro2000
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.8, NixOS, 24.05 (Uakari), 24.05.20231229.6e62521`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.19.2`
- - channels(root): `""`
- - channels(slyfox): `""`
- - nixpkgs: `/run/current-system/sw/share/nixos-flakes/inputs/nixpkgs`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/277628
+GitHub: https://github.com/NixOS/nixpkgs/pull/277629
+base-commit: 780debeb3c33da05aaeacae91d935edca83991f0

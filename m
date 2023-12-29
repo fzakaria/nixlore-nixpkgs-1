@@ -1,48 +1,65 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python/hooks: fix `test` attribute eval
-Date: Fri, 29 Dec 2023 11:29:28 +0000
-Message-ID: <277517.patch.089b731d87d4@nixpkgs.nixlore.dev>
-In-Reply-To: <277517@nixpkgs.nixlore.dev>
-References: <277517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.SpreadsheetParseExcel: 0.65 -> 0.66
+Date: Fri, 29 Dec 2023 11:37:03 +0000
+Message-ID: <277454.c1871977685@nixpkgs.nixlore.dev>
+In-Reply-To: <277454@nixpkgs.nixlore.dev>
+References: <277454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277517/commits/089b731d87d41e03f57cb46a712381c98e37bfa6
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277454#issuecomment-1871977685
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `tests` attribute fails the eval as:
+Result of `nixpkgs-review pr 277454` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-    $ nix build --no-link -f. pypy27Packages.pypaBuildHook.tests
-    error:
-           69|       #   versions of this hook's dependencies.
-           70|       passthru.tests = import ./pypa-build-hook-tests.nix {
-             |                        ^
+  5 packages marked as broken and skipped:
 
-Fixed file name and added missing runCommand import.
----
- pkgs/development/interpreters/python/hooks/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+- xyce
+- xyce-parallel
+- xyce-parallel.doc
+- xyce.doc
+- yosys-bluespec
 
-diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-index 35116b38f810..d06f3db334da 100644
---- a/pkgs/development/interpreters/python/hooks/default.nix
-+++ b/pkgs/development/interpreters/python/hooks/default.nix
-@@ -2,6 +2,7 @@ self: dontUse: with self;
- 
- let
-   inherit (python) pythonOnBuildForHost;
-+  inherit (pkgs) runCommand;
-   pythonInterpreter = pythonOnBuildForHost.interpreter;
-   pythonSitePackages = python.sitePackages;
-   pythonCheckInterpreter = python.interpreter;
-@@ -67,7 +68,7 @@ in {
-       # Such conflicts don't happen within the standard nixpkgs python package
-       #   set, but in downstream projects that build packages depending on other
-       #   versions of this hook's dependencies.
--      passthru.tests = import ./pypa-build-hook-tests.nix {
-+      passthru.tests = import ./pypa-build-hook-test.nix {
-         inherit pythonOnBuildForHost runCommand;
-       };
-     } ./pypa-build-hook.sh) {
+  39 packages built:
+
+- advi
+- apostrophe
+- asymptote
+- avrdude
+- avrdudess
+- blahtexml
+- blahtexml.doc
+- gnucash
+- klipper-firmware
+- ne
+- ninka
+- ninka.devdoc
+- nuweb
+- opentx
+- perl536Packages.FinanceQuote
+- perl536Packages.FinanceQuote.devdoc
+- perl536Packages.SpreadsheetCSV
+- perl536Packages.SpreadsheetCSV.devdoc
+- perl536Packages.SpreadsheetParseExcel
+- perl536Packages.SpreadsheetParseExcel.devdoc
+- perl536Packages.SpreadsheetXLSX
+- perl536Packages.SpreadsheetXLSX.devdoc
+- perl538Packages.FinanceQuote
+- perl538Packages.FinanceQuote.devdoc
+- perl538Packages.SpreadsheetCSV
+- perl538Packages.SpreadsheetCSV.devdoc
+- perl538Packages.SpreadsheetParseExcel
+- perl538Packages.SpreadsheetParseExcel.devdoc
+- perl538Packages.SpreadsheetXLSX
+- perl538Packages.SpreadsheetXLSX.devdoc
+- qmk
+- qmk.dist
+- texliveFull
+- texliveFull.info
+- texliveFull.man
+- texliveMedium
+- texliveMedium.info
+- texliveMedium.man
+- tinygo

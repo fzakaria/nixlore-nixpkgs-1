@@ -1,49 +1,54 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.tailwindcss-colors-nvim: init at 2021-12-24
-Date: Fri, 29 Dec 2023 23:47:18 +0000
-Message-ID: <277632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.tailwindcss-colors-nvim: init at 2021-12-24
+Date: Fri, 29 Dec 2023 23:47:19 +0000
+Message-ID: <277632.patch.7106d65fd450@nixpkgs.nixlore.dev>
+In-Reply-To: <277632@nixpkgs.nixlore.dev>
+References: <277632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277632/commits/7106d65fd450ff414782cbfcba0f488f6bb13cb7
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds https://github.com/themaxmarchuk/tailwindcss-colors.nvim
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277632
-base-commit: 13de64bf635a6a7cd2990c6d86f9449843eb73a1
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 1c8f6ad4ee4d..2d3faec390ca 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -9689,6 +9689,18 @@ final: prev:
+     meta.homepage = "https://github.com/vim-scripts/taglist.vim/";
+   };
+ 
++  tailwindcss-colors-nvim = buildVimPlugin {
++    pname = "tailwindcss-colors.nvim";
++    version = "2021-12-24";
++    src = fetchFromGitHub {
++      owner = "themaxmarchuk";
++      repo = "tailwindcss-colors.nvim";
++      rev = "ccb5be2f84673c1a0ef90a0c0a76733e85e5265b";
++      sha256 = "sha256-2eUr4rB8gpax0xJ8U4O2O93UXUxF+HZV6Co8LwPZ3JE=";
++    };
++    meta.homepage = "https://github.com/themaxmarchuk/tailwindcss-colors.nvim/";
++  };
++
+   targets-vim = buildVimPlugin {
+     pname = "targets.vim";
+     version = "2023-02-22";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index ead5cf15b28f..5bf3d804de52 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -813,6 +813,7 @@ https://github.com/godlygeek/tabular/,,
+ https://github.com/AndrewRadev/tagalong.vim/,,
+ https://github.com/preservim/tagbar/,,
+ https://github.com/vim-scripts/taglist.vim/,,
++https://github.com/themaxmarchuk/tailwindcss-colors.nvim/,HEAD,
+ https://github.com/wellle/targets.vim/,,
+ https://github.com/tools-life/taskwiki/,,
+ https://github.com/tomtom/tcomment_vim/,,

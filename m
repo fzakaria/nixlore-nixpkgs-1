@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "leg7" <leg7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-fhs-userenv-bubblewrap: Bind symlinks as symlinks in `/etc`
-Date: Fri, 29 Dec 2023 07:48:08 +0000
-Message-ID: <267504.c1871816854@nixpkgs.nixlore.dev>
-In-Reply-To: <267504@nixpkgs.nixlore.dev>
-References: <267504@nixpkgs.nixlore.dev>
+Subject: Re: bumblebee not working
+Date: Fri, 29 Dec 2023 12:49:03 +0000
+Message-ID: <267540.c1872057473@nixpkgs.nixlore.dev>
+In-Reply-To: <267540@nixpkgs.nixlore.dev>
+References: <267540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267504#issuecomment-1871816854
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267540#issuecomment-1872057473
+X-GitHub-Login: leg7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No need to feel sorry; I just haven't gotten around to reviewing it yet.
-
-What would potential downsides of this approach be? Wouldn't this introduce a snapshot of partially stale state into the container?
+Hey did you get it working?

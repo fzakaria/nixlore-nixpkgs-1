@@ -1,25 +1,17 @@
-From: "ilovethensa" <ilovethensa@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: FlightCore
-Date: Fri, 29 Dec 2023 10:43:38 +0000
-Message-ID: <277508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-semver-checks: 0.26.0 -> 0.27.0
+Date: Fri, 29 Dec 2023 10:48:21 +0000
+Message-ID: <277468.r1798821128@nixpkgs.nixlore.dev>
+In-Reply-To: <277468@nixpkgs.nixlore.dev>
+References: <277468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277508
-X-GitHub-Login: ilovethensa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277468#pullrequestreview-1798821128
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-A Northstar installer, updater, and mod-manager
-
-**Metadata**
-
-* homepage URL: https://github.com/R2NorthstarTools/FlightCore
-* source URL: https://github.com/R2NorthstarTools/FlightCore
-* license: mit 
-* platforms: linux, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/277508
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wg-access-server: init at 0.12.1
-Date: Fri, 29 Dec 2023 05:01:50 +0000
-Message-ID: <272895.rc1437988285@nixpkgs.nixlore.dev>
-In-Reply-To: <272895@nixpkgs.nixlore.dev>
-References: <272895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmbootstrap: 2.0.0 -> 2.1.0
+Date: Fri, 29 Dec 2023 05:02:43 +0000
+Message-ID: <273042.rc1437988636@nixpkgs.nixlore.dev>
+In-Reply-To: <273042.patch.a9d02214b099@nixpkgs.nixlore.dev>
+References: <273042@nixpkgs.nixlore.dev> <273042.patch.a9d02214b099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272895#discussion_r1437988285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273042#discussion_r1437988636
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wg/wg-access-server/update.sh b/pkgs/by-name/wg/wg-access-server/update.sh
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/tools/misc/pmbootstrap/default.nix b/pkgs/tools/misc/pmbootstrap/default.nix
+> @@ -1,21 +1,20 @@
 > [...]
-> +#! nix-shell -i bash -p gnugrep gnused coreutils curl wget jq nix-update prefetch-npm-deps nodejs
-> +
-> +# shellcheck shell=bash
-> +
-> +set -euo pipefail
-> +pushd "$(dirname "${BASH_SOURCE[0]}")"
-> +
-> +version=$(curl -s "https://api.github.com/repos/freifunkMUC/wg-access-server/tags" | jq -r .[0].name | grep -oP "^v\K.*")
+> -    hash = "sha256-nN4KUP9l3g5Q+QeWr4Fju2GiOyu2f7u94hz/VJlCYdw=";
+> +    hash = "sha256-buCfQsi10LezDzYeplArmFRSc3vbjtl+FuTm/VUS2us=";
+>    };
+>  
+> -  repo = fetchFromGitLab {
+> -    domain = "gitlab.com";
+> -    owner = "postmarketOS";
+> +  repo = fetchFromSourcehut {
 
-This should optionally take a GITHUB_TOKEN. To not run into rate limits
+Ww really cannot use just one source?

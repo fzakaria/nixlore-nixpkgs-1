@@ -1,38 +1,53 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pypy2Packages.attrs: fix `tests` eval
-Date: Sat, 30 Dec 2023 16:01:59 +0000
-Message-ID: <277741.patch.46b946ea18f7@nixpkgs.nixlore.dev>
-In-Reply-To: <277741@nixpkgs.nixlore.dev>
-References: <277741@nixpkgs.nixlore.dev>
+Subject: [23.11] merkuro-calendar segfaults
+Date: Sat, 30 Dec 2023 16:06:29 +0000
+Message-ID: <277742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277741/commits/46b946ea18f77a7ba0b5c2ce5f7a8113e5bb1900
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277742
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `tests` eval fails as:
+### Describe the bug
 
-    $ nix build --no-link -f. pypy2Packages.attrs.tests
-    error:
-       error: path 'pkgs/development/python2-modules/attrs/tests.nix' does not exist
+merkuro-calendar segfaults.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `merkuro-calendar`
+2. segfault
+
+### Expected behavior
+
+merkuro starts.
+
+### Notify maintainers
+
+@Thra11 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.69, NixOS, 23.11 (Tapir), 23.11.git.d02d818f22c7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(m): `""`
+ - channels(root): `""`
+ - nixpkgs: `/var/src/nixpkgs`
+```
+
 ---
- pkgs/development/python2-modules/attrs/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/python2-modules/attrs/default.nix b/pkgs/development/python2-modules/attrs/default.nix
-index 4b10f4203e8b..f4b4b505721f 100644
---- a/pkgs/development/python2-modules/attrs/default.nix
-+++ b/pkgs/development/python2-modules/attrs/default.nix
-@@ -32,10 +32,6 @@ buildPythonPackage rec {
-   # Instead, we do this as a passthru.tests test.
-   doCheck = false;
- 
--  passthru.tests = {
--    pytest = callPackage ./tests.nix { };
--  };
--
-   meta = with lib; {
-     description = "Python attributes without boilerplate";
-     homepage = "https://github.com/hynek/attrs";
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/277742

@@ -1,28 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] archivebox: 0.6.2 -> 0.7.2
-Date: Sat, 30 Dec 2023 08:29:34 +0000
-Message-ID: <277647.rc1438510634@nixpkgs.nixlore.dev>
-In-Reply-To: <277647.patch.db0c2f5db4ba@nixpkgs.nixlore.dev>
-References: <277647@nixpkgs.nixlore.dev> <277647.patch.db0c2f5db4ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtsam: init at 4.2
+Date: Sat, 30 Dec 2023 08:30:09 +0000
+Message-ID: <277630.rc1438510807@nixpkgs.nixlore.dev>
+In-Reply-To: <277630.patch.e29dbd9a5e4f@nixpkgs.nixlore.dev>
+References: <277630@nixpkgs.nixlore.dev> <277630.patch.e29dbd9a5e4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277647#discussion_r1438510634
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277630#discussion_r1438510807
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/archivebox/default.nix b/pkgs/applications/misc/archivebox/default.nix
-> @@ -34,38 +40,47 @@ let
+> diff --git a/pkgs/by-name/gt/gtsam/package.nix b/pkgs/by-name/gt/gtsam/package.nix
+> @@ -0,0 +1,71 @@
 > [...]
-> +    yt-dlp
->    ];
->  
-> +  makeWrapperArgs = [
-> +    "--prefix PATH : ${lib.makeBinPath [ curl wget ripgrep nodejs readability-extractor postlight-parser ]}"
-> +  ];
+> +, metis
+> +}:
 > +
-> +  format = "pyproject";
+> +stdenv.mkDerivation rec {
+> +  pname = "gtsam";
+> +  version = "4.2";
+> +
+> +  src = fetchurl {
 
-```suggestion
-```
+please use fetchFromGithub

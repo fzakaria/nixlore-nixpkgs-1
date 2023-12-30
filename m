@@ -1,50 +1,125 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Remove caadar from maintainers
-Date: Sat, 30 Dec 2023 15:21:41 +0000
-Message-ID: <277735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] disk-filltest: migrate to by-name
+Date: Sat, 30 Dec 2023 15:21:42 +0000
+Message-ID: <277735.patch.5897b3652839@nixpkgs.nixlore.dev>
+In-Reply-To: <277735@nixpkgs.nixlore.dev>
+References: <277735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277735/commits/5897b36528399c53aa4d8aafd57e7356c9120565
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Its personal fork of Nixpkgs is untouched since 2019-06-24.
-To fill the void, I changed the maintenance of the three packages to @AndersonTorres.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/di/disk-filltest/package.nix   | 39 +++++++++++++++++++++
+ pkgs/tools/system/disk-filltest/default.nix | 39 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 --
+ 3 files changed, 39 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/by-name/di/disk-filltest/package.nix
+ delete mode 100644 pkgs/tools/system/disk-filltest/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277735
-base-commit: c73edc4d261808d2e08641ebfbda8548d75def5b
+diff --git a/pkgs/by-name/di/disk-filltest/package.nix b/pkgs/by-name/di/disk-filltest/package.nix
+new file mode 100644
+index 000000000000..aeef6732236f
+--- /dev/null
++++ b/pkgs/by-name/di/disk-filltest/package.nix
+@@ -0,0 +1,39 @@
++{ lib, stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "disk-filltest";
++  version = "0.8.2";
++
++  src = fetchFromGitHub {
++    owner = "bingmann";
++    repo = "disk-filltest";
++    rev = "v${version}";
++    sha256 = "0qmcf5k5j7946wsbxrw4rqfj48mwl3r6kb4l3gppl97k7iyni6kj";
++  };
++
++  preBuild = ''
++    substituteInPlace Makefile --replace 'prefix = /usr/local' 'prefix = $(out)'
++  '';
++
++  postInstall = ''
++    install -D -m0644 -t $out/share/doc COPYING README
++    mkdir -p $out/share/man; mv $out/man1 $out/share/man
++  '';
++
++  meta = with lib; {
++    description = "Simple program to detect bad disks by filling them with random data";
++    longDescription = ''
++      disk-filltest is a tool to check storage disks for coming
++      failures by write files with pseudo-random data to the current
++      directory until the disk is full, read the files again
++      and verify the sequence written. It also can measure
++      read/write speed while filling the disk.
++    '';
++    homepage = "https://panthema.net/2013/disk-filltest";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ caadar ];
++    platforms = platforms.all;
++    mainProgram = "disk-filltest";
++  };
++
++}
+diff --git a/pkgs/tools/system/disk-filltest/default.nix b/pkgs/tools/system/disk-filltest/default.nix
+deleted file mode 100644
+index aeef6732236f..000000000000
+--- a/pkgs/tools/system/disk-filltest/default.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "disk-filltest";
+-  version = "0.8.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "bingmann";
+-    repo = "disk-filltest";
+-    rev = "v${version}";
+-    sha256 = "0qmcf5k5j7946wsbxrw4rqfj48mwl3r6kb4l3gppl97k7iyni6kj";
+-  };
+-
+-  preBuild = ''
+-    substituteInPlace Makefile --replace 'prefix = /usr/local' 'prefix = $(out)'
+-  '';
+-
+-  postInstall = ''
+-    install -D -m0644 -t $out/share/doc COPYING README
+-    mkdir -p $out/share/man; mv $out/man1 $out/share/man
+-  '';
+-
+-  meta = with lib; {
+-    description = "Simple program to detect bad disks by filling them with random data";
+-    longDescription = ''
+-      disk-filltest is a tool to check storage disks for coming
+-      failures by write files with pseudo-random data to the current
+-      directory until the disk is full, read the files again
+-      and verify the sequence written. It also can measure
+-      read/write speed while filling the disk.
+-    '';
+-    homepage = "https://panthema.net/2013/disk-filltest";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ caadar ];
+-    platforms = platforms.all;
+-    mainProgram = "disk-filltest";
+-  };
+-
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 056bada2b343..0ead6bc38d0b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5136,8 +5136,6 @@ with pkgs;
+ 
+   disfetch = callPackage ../tools/misc/disfetch { };
+ 
+-  disk-filltest = callPackage ../tools/system/disk-filltest { };
+-
+   disk-inventory-x = callPackage ../tools/filesystems/disk-inventory-x { };
+ 
+   diskscan = callPackage ../tools/misc/diskscan { };

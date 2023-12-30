@@ -1,31 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pymc: fix hash mismatch
-Date: Sat, 30 Dec 2023 14:33:47 +0000
-Message-ID: <277730.patch.cd2a28ef9589@nixpkgs.nixlore.dev>
-In-Reply-To: <277730@nixpkgs.nixlore.dev>
-References: <277730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia.withPackages: handle non-archive artifacts (fixes #277410)
+Date: Sat, 30 Dec 2023 14:33:58 +0000
+Message-ID: <277618.merged.1703946838@nixpkgs.nixlore.dev>
+In-Reply-To: <277618@nixpkgs.nixlore.dev>
+References: <277618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277730/commits/cd2a28ef958916db14f68dcc292cc57cdb18388d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277618
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
-index 746525e7030c..d6dfaaa2cca2 100644
---- a/pkgs/development/python-modules/pymc/default.nix
-+++ b/pkgs/development/python-modules/pymc/default.nix
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "pymc-devs";
-     repo = "pymc";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-cVmIxwO1TQ8H+Sm828sxaZ6InvIkdCRhFSH5k52W1DI=";
-+    hash = "sha256-3y8ORRyWjr4KT818ktXrgX4jB0Rkrnf4DQaNkyXGrts=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 1e544732907db2b33637cd6286d402692fc70bd9.

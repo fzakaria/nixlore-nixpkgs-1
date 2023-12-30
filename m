@@ -1,43 +1,52 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.openllm: fix `optional-dependencies.full` evaluation
-Date: Sat, 30 Dec 2023 16:48:23 +0000
-Message-ID: <277751.patch.251590ee69d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.transformers: add `optional-dependencies.agents`
+Date: Sat, 30 Dec 2023 16:48:24 +0000
+Message-ID: <277751.patch.72f057295f1d@nixpkgs.nixlore.dev>
 In-Reply-To: <277751@nixpkgs.nixlore.dev>
 References: <277751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277751/commits/251590ee69d595b193d77d98ad9b19aafcc403b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277751/commits/72f057295f1d7b731a4bce05ca56258e8ce9cbd9
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change wrong `openai` attribute is pulled and eval fails as:
-
-    $ nix build --no-link -f. python3Packages.openllm.optional-dependencies.full
-    error:
-          145|     full = with passthru.optional-dependencies; (
-          146|       agents ++ awq ++ baichuan ++ chatglm ++ ctranslate ++ falcon ++ fine-tune ++ ggml ++ gptq ++ mpt ++ openai ++ playground ++ starcoder ++ vllm
-             |                                                                                                                  ^
-
-       error: value is a set while a list was expected
+A few packages in `nixpkgs` are referring to `transformers.agents`.
+as optional dependencies. Let's expose them.
 ---
- pkgs/development/python-modules/openllm/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../python-modules/transformers/default.nix           | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/python-modules/openllm/default.nix b/pkgs/development/python-modules/openllm/default.nix
-index b1cad320a11d..d889860e4e67 100644
---- a/pkgs/development/python-modules/openllm/default.nix
-+++ b/pkgs/development/python-modules/openllm/default.nix
-@@ -143,7 +143,10 @@ buildPythonPackage rec {
-       # vllm
-     ];
-     full = with passthru.optional-dependencies; (
--      agents ++ awq ++ baichuan ++ chatglm ++ ctranslate ++ falcon ++ fine-tune ++ ggml ++ gptq ++ mpt ++ openai ++ playground ++ starcoder ++ vllm
-+      agents ++ awq ++ baichuan ++ chatglm ++ ctranslate ++ falcon ++ fine-tune ++ ggml ++ gptq ++ mpt
-+      # disambiguate between derivation input and passthru field
-+      ++ passthru.optional-dependencies.openai
-+      ++ playground ++ starcoder ++ vllm
-     );
-     all = passthru.optional-dependencies.full;
-   };
+diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
+index efee6e3d1fa4..1191252f8b46 100644
+--- a/pkgs/development/python-modules/transformers/default.nix
++++ b/pkgs/development/python-modules/transformers/default.nix
+@@ -15,9 +15,11 @@
+ , safetensors
+ , tqdm
+ # optional dependencies
++, diffusers
+ , scikit-learn
+ , tensorflow
+ , onnxconverter-common
++, opencv4
+ , tf2onnx
+ , torch
+ , accelerate
+@@ -87,6 +89,15 @@ buildPythonPackage rec {
+     vision = [ pillow ];
+   in
+     {
++    agents = [
++      diffusers
++      accelerate
++      datasets
++      torch
++      sentencepiece
++      opencv4
++      pillow
++    ];
+     ja = [
+       # fugashi
+       # ipadic

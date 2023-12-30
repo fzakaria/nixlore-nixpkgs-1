@@ -1,27 +1,21 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mgitstatus: init at 2.2
-Date: Sat, 30 Dec 2023 06:00:34 +0000
-Message-ID: <277597.rc1438476977@nixpkgs.nixlore.dev>
-In-Reply-To: <277597.rc1438397076@nixpkgs.nixlore.dev>
-References: <277597@nixpkgs.nixlore.dev> <277597.rc1438397076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oatmeal: init at 0.12.3
+Date: Sat, 30 Dec 2023 06:04:22 +0000
+Message-ID: <277622.rc1438477342@nixpkgs.nixlore.dev>
+In-Reply-To: <277622.patch.02ceee1e4b75@nixpkgs.nixlore.dev>
+References: <277622@nixpkgs.nixlore.dev> <277622.patch.02ceee1e4b75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277597#discussion_r1438476977
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277622#discussion_r1438477342
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mg/mgitstatus/package.nix b/pkgs/by-name/mg/mgitstatus/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    mkdir -p $out/bin $out/man/man1
-> +    install -m 755 mgitstatus $out/bin/${pname}
-> +    install mgitstatus.1 $out/man/man1
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
+> diff --git a/pkgs/by-name/oa/oatmeal/package.nix b/pkgs/by-name/oa/oatmeal/package.nix
+> @@ -0,0 +1,63 @@
+> +{
+> +system ? builtins.currentSystem
+> +, pkgs
 
-Oh, I thought this needed to be specified when a derivation provides multiple binaries. TIL otherwise.
+Do not use `pkgs` as a parameters. As `callPackage` is already being used to call this, just pick the dependencies you need.

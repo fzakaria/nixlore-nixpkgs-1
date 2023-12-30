@@ -1,24 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: fix ipv6 detection compile error in configure script
-Date: Sat, 30 Dec 2023 09:31:12 +0000
-Message-ID: <277471.rc1438529438@nixpkgs.nixlore.dev>
-In-Reply-To: <277471.patch.84563fcd998e@nixpkgs.nixlore.dev>
-References: <277471@nixpkgs.nixlore.dev> <277471.patch.84563fcd998e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treedome: init at 0.3.3
+Date: Sat, 30 Dec 2023 10:06:22 +0000
+Message-ID: <277459.rc1438541251@nixpkgs.nixlore.dev>
+In-Reply-To: <277459.rc1438465819@nixpkgs.nixlore.dev>
+References: <277459@nixpkgs.nixlore.dev> <277459.rc1438465819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277471#discussion_r1438529438
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277459#discussion_r1438541251
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-> @@ -57,6 +57,12 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-FsYqnErw9wPSi9pte783ukcFWtNBTXDexj4uYzbyqC0=";
->    };
->  
-> +  patches = [
-> +    # fix ipv6 autodetect compile error in configure script
-> +    # remove once https://github.com/curl/curl/pull/12607 merged
+> diff --git a/pkgs/by-name/tr/treedome/package.nix b/pkgs/by-name/tr/treedome/package.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +    offlineCache = fetchYarnDeps {
+> +      yarnLock = "${src}/yarn.lock";
+> +      sha256 = "sha256-rV5jKKnbMutaG5o8gRKgs/uoKwbIkxAPIcx6VWG7mm4=";
+> +    };
+> +
+> +    packageJSON = "${src}/package.json";
+> +
+> +    configurePhase = ''
 
-I guess once it is _released_?
+its kind of magic for me, but without it, it breaks

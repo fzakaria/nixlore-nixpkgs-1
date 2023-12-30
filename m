@@ -1,49 +1,110 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "Benedikt Tissot" <benedikt.tissot@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vaults: init at 0.6.1
-Date: Sat, 30 Dec 2023 16:18:37 +0000
-Message-ID: <277746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vaults: init at 0.6.1
+Date: Sat, 30 Dec 2023 16:18:38 +0000
+Message-ID: <277746.patch.67d6a417bf07@nixpkgs.nixlore.dev>
+In-Reply-To: <277746@nixpkgs.nixlore.dev>
+References: <277746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277746/commits/67d6a417bf0716067609e3668a75b43073b417b2
 X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A package that fits in with the gnome design to create and mount encrypted "stores" using encfs or gocryptfs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/va/vaults/package.nix | 85 ++++++++++++++++++++++++++++++
+ 1 file changed, 85 insertions(+)
+ create mode 100644 pkgs/by-name/va/vaults/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277746
-base-commit: 5dcad41f0b854c52aabd0b15f76304df3dbf0c56
+diff --git a/pkgs/by-name/va/vaults/package.nix b/pkgs/by-name/va/vaults/package.nix
+new file mode 100644
+index 000000000000..bfb3116cac88
+--- /dev/null
++++ b/pkgs/by-name/va/vaults/package.nix
+@@ -0,0 +1,85 @@
++{ fetchFromGitHub
++, lib
++, stdenv
++, appstream-glib
++, desktop-file-utils
++, meson
++, ninja
++, pkg-config
++, python3
++, rustPlatform
++, rustc
++, cargo
++, wrapGAppsHook
++, glib
++, gtk4
++, libadwaita
++, wayland
++, gocryptfs
++, cryfs
++, cmake
++}:
++
++stdenv.mkDerivation rec {
++  pname = "vaults";
++  version = "0.6.1";
++
++  src = fetchFromGitHub {
++    owner = "mpobaschnig";
++    repo = "Vaults";
++    rev = version;
++    hash = "sha256-x7NoYQ+ol/j8LMazL4A0jDi/I4ajRNUzOpShLB0eHUg=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-fDUsbeJzgqjvNCNce1FnvvqZfXu0X5Knpan4Q+PYe+Q=";
++  };
++
++  postPatch = ''
++    patchShebangs build-aux
++  '';
++
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++  ];
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix PATH : "${lib.makeBinPath [ gocryptfs cryfs ]}"
++    )
++  '';
++
++  nativeBuildInputs = [
++    desktop-file-utils
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook
++    cargo
++    rustc
++    rustPlatform.cargoSetupHook
++  ];
++
++  buildInputs = [
++    appstream-glib
++    gtk4
++    python3
++    glib
++    libadwaita
++    wayland
++    gocryptfs
++    cryfs
++  ];
++
++  meta = {
++    description = "GTK frontend for encrypted vaults supporting gocryptfs and CryFS for encryption";
++    homepage = "https://mpobaschnig.github.io/vaults/";
++    changelog = "https://github.com/mpobaschnig/vaults/releases/tag/${version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ benneti ];
++    mainProgram = "vaults";
++    platforms = lib.platforms.linux;
++  };
++}

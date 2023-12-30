@@ -1,53 +1,118 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minishift: remove
-Date: Sat, 30 Dec 2023 10:35:25 +0000
-Message-ID: <277704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minishift: remove
+Date: Sat, 30 Dec 2023 10:35:26 +0000
+Message-ID: <277704.patch.c83b707f2f67@nixpkgs.nixlore.dev>
+In-Reply-To: <277704@nixpkgs.nixlore.dev>
+References: <277704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277704/commits/c83b707f2f6795eeeed7d3f24bb21de3a20531a7
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Project was discontinued in 2020, see https://github.com/minishift/minishift/releases/tag/v1.34.3
-
-Also OpenShift 3.x is [EOL since 2022](https://access.redhat.com/support/policy/updates/openshift_noncurrent).
-
-Users can use [crc](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=crc) to bootstrap a local [microshift](https://github.com/openshift/microshift) cluster with OpenShift 4.x.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/minishift/default.nix  | 66 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 68 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/minishift/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277704
-base-commit: b2b547c16a9ba52be2764ed1bc5938a65701e1f5
+diff --git a/pkgs/applications/networking/cluster/minishift/default.nix b/pkgs/applications/networking/cluster/minishift/default.nix
+deleted file mode 100644
+index bee4d4785293..000000000000
+--- a/pkgs/applications/networking/cluster/minishift/default.nix
++++ /dev/null
+@@ -1,66 +0,0 @@
+-{ lib, buildGoPackage, fetchFromGitHub, go-bindata, pkg-config, makeWrapper
+-, glib, gtk3, libappindicator-gtk3, gpgme, openshift, ostree, libselinux, btrfs-progs
+-, lvm2, docker-machine-kvm
+-}:
+-
+-let
+-  version = "1.34.3";
+-
+-  # Update these on version bumps according to Makefile
+-  centOsIsoVersion = "v1.17.0";
+-  openshiftVersion = "v3.11.0";
+-
+-in buildGoPackage rec {
+-  pname = "minishift";
+-  inherit version;
+-
+-  src = fetchFromGitHub {
+-    owner = "minishift";
+-    repo = "minishift";
+-    rev = "v${version}";
+-    sha256 = "0yhln3kyc0098hbnjyxhbd915g6j7s692c0z8yrhh9gdpc5cr2aa";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config go-bindata makeWrapper ];
+-  buildInputs = [ glib gtk3 libappindicator-gtk3 gpgme ostree libselinux btrfs-progs lvm2 ];
+-
+-  goPackagePath = "github.com/minishift/minishift";
+-  subPackages = [ "cmd/minishift" ];
+-
+-  postPatch = ''
+-    # minishift downloads openshift if not found therefore set the cache to /nix/store/...
+-    substituteInPlace pkg/minishift/cache/oc_caching.go \
+-      --replace 'filepath.Join(oc.MinishiftCacheDir, OC_CACHE_DIR, oc.OpenShiftVersion, runtime.GOOS)' '"${openshift}/bin"' \
+-      --replace '"runtime"' ""
+-  '';
+-
+-  ldflags = [
+-    "-X ${goPackagePath}/pkg/version.minishiftVersion=${version}"
+-    "-X ${goPackagePath}/pkg/version.centOsIsoVersion=${centOsIsoVersion}"
+-    "-X ${goPackagePath}/pkg/version.openshiftVersion=${openshiftVersion}"
+-  ];
+-
+-  preBuild = ''
+-    (cd go/src/github.com/minishift/minishift
+-      mkdir -p out/bindata
+-      go-bindata -prefix addons -o out/bindata/addon_assets.go -pkg bindata addons/...)
+-  '';
+-
+-  postInstall = ''
+-    wrapProgram "$out/bin/minishift" \
+-      --prefix PATH ':' '${lib.makeBinPath [ docker-machine-kvm openshift ]}'
+-  '';
+-
+-  meta = with lib; {
+-    description = "Run OpenShift locally";
+-    longDescription = ''
+-      Minishift is a tool that helps you run OpenShift locally by running
+-      a single-node OpenShift cluster inside a VM. You can try out OpenShift
+-      or develop with it, day-to-day, on your local host.
+-    '';
+-    homepage = "https://github.com/minishift/minishift";
+-    maintainers = with maintainers; [ vdemeester ];
+-    platforms = platforms.linux;
+-    license = licenses.asl20;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 300b15940cdf..174f613930dc 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -601,6 +601,7 @@ mapAliases ({
+   mess = throw "'mess' has been renamed to/replaced by 'mame'"; # Converted to throw 2023-09-10
+   microsoft_gsl = microsoft-gsl; # Added 2023-05-26
+   migraphx = throw "'migraphx' has been replaced with 'rocmPackages.migraphx'"; # Added 2023-10-08
++  minishift = throw "'minishift' has been removed as it was discontinued upstream. Use 'crc' to setup a microshift cluster instead"; # Added 2023-12-30
+   miopen = throw "'miopen' has been replaced with 'rocmPackages.miopen'"; # Added 2023-10-08
+   miopengemm = throw "'miopengemm' has been replaced with 'rocmPackages.miopengemm'"; # Added 2023-10-08
+   miopen-hip = throw "'miopen-hip' has been replaced with 'rocmPackages.miopen-hip'"; # Added 2023-10-08
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9498eeb390a6..053e2175f83a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33683,8 +33683,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) vmnet;
+   };
+ 
+-  minishift = callPackage ../applications/networking/cluster/minishift { };
+-
+   minitube = libsForQt5.callPackage ../applications/video/minitube { };
+ 
+   mimic = callPackage ../applications/audio/mimic { };

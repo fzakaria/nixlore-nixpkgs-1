@@ -1,15 +1,17 @@
-From: "arh78750" <arh78750@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam games fail to launch
-Date: Sat, 30 Dec 2023 01:32:32 +0000
-Message-ID: <276755.c1872419034@nixpkgs.nixlore.dev>
-In-Reply-To: <276755@nixpkgs.nixlore.dev>
-References: <276755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: always set `-buildid=` as ldflag
+Date: Sat, 30 Dec 2023 02:00:02 +0000
+Message-ID: <276685.r1799270261@nixpkgs.nixlore.dev>
+In-Reply-To: <276685@nixpkgs.nixlore.dev>
+References: <276685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276755#issuecomment-1872419034
-X-GitHub-Login: arh78750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276685#pullrequestreview-1799270261
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently having this issue with GDM and Gnome, not sure how I can modify my config in a similar way.
+Approved.
+
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>

@@ -1,30 +1,23 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.openllm-core: fix `optional-dependencies` evaluation
+Subject: [PATCH 0/1] python312Packages.torch: unroll recursive git retrieval
 Date: Sat, 30 Dec 2023 20:42:11 +0000
-Message-ID: <277788@nixpkgs.nixlore.dev>
+Message-ID: <277789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277788
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277789
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change eval fails as:
-
-    $ nix build --no-link -f. python3Packages.openllm-core.optional-dependencies
-    error:
-           79|   passthru.optional-dependencies =
-             |   ^
-           80|   let
-
-       error: attribute 'accelerate' missing
-
-From what I see `accelerate` was always missing in `transflrmers` package. While at it fixed `full` evaluation by disambiguating between input argument and `passthru` attribute.
-
 ## Description of changes
 
+This PR replaces the recursive fetch of the package source by non-recursive fetches of the corresponding (sub-)modules. This allows using the more efficient specialized fetchers, is more robust in presence of network issues, and allows for reusing sub-modules if they don't change between updates. Furthermore, it can be a starting point for reducing code duplication caused by the sub-modules.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/276585
+
 ## Things done
+
 
 - Built on platform(s)
   - [x] x86_64-linux
@@ -47,6 +40,7 @@ From what I see `accelerate` was always missing in `transflrmers` package. While
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
 - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
+
 ---
 
 Add a :+1: [reaction] to [pull requests you find important].
@@ -55,5 +49,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/277788
-base-commit: d3252cdceaf087f377ff5f61c43a666847027a0e
+GitHub: https://github.com/NixOS/nixpkgs/pull/277789
+base-commit: 68f4d47d0c18eac85d7c654d3f12c756cc1a48a2

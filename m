@@ -1,27 +1,26 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
-Date: Sat, 30 Dec 2023 00:29:18 +0000
-Message-ID: <277394.rc1438447809@nixpkgs.nixlore.dev>
-In-Reply-To: <277394.rc1437950555@nixpkgs.nixlore.dev>
-References: <277394@nixpkgs.nixlore.dev> <277394.rc1437950555@nixpkgs.nixlore.dev>
+Date: Sat, 30 Dec 2023 00:38:37 +0000
+Message-ID: <277394.c1872407351@nixpkgs.nixlore.dev>
+In-Reply-To: <277394@nixpkgs.nixlore.dev>
+References: <277394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#discussion_r1438447809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#issuecomment-1872407351
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/naked/default.nix b/pkgs/development/python-modules/naked/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  '';
-> +
-> +  propagatedBuildInputs = [ requests ];
-> +
-> +  nativeCheckInputs = [ unittestCheckHook nodejs ruby ];
-> +
-> +  passthru.updateScript = nix-update-script {};
-> +
+Result of `nixpkgs-review pr 277394` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-removed those lines from the packages
+  8 packages built:
+
+- python310Packages.hsh
+- python310Packages.hsh.dist
+- python310Packages.naked
+- python310Packages.naked.dist
+- python311Packages.hsh
+- python311Packages.hsh.dist
+- python311Packages.naked
+- python311Packages.naked.dist

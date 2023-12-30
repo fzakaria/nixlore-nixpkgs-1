@@ -1,49 +1,67 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "oluceps" <i@oluceps.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hysteria: 2.2.2 -> 2.2.3
-Date: Sat, 30 Dec 2023 09:30:19 +0000
-Message-ID: <277696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hysteria: 2.2.2 -> 2.2.3
+Date: Sat, 30 Dec 2023 09:30:20 +0000
+Message-ID: <277696.patch.76b0b9dd600e@nixpkgs.nixlore.dev>
+In-Reply-To: <277696@nixpkgs.nixlore.dev>
+References: <277696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277696/commits/76b0b9dd600eda7e62ae3e6fd828a38941bb0884
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/apernet/hysteria/compare/app/v2.2.2...app/v2.2.3
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/hysteria/default.nix | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277696
-base-commit: 86b9cdb25063a1a4545abd1dfd089ed0de5175af
+diff --git a/pkgs/tools/networking/hysteria/default.nix b/pkgs/tools/networking/hysteria/default.nix
+index dd088b1ec539..017851c35237 100644
+--- a/pkgs/tools/networking/hysteria/default.nix
++++ b/pkgs/tools/networking/hysteria/default.nix
+@@ -4,23 +4,26 @@
+ }:
+ buildGoModule rec {
+   pname = "hysteria";
+-  version = "2.2.2";
++  version = "2.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "apernet";
+     repo = pname;
+     rev = "app/v${version}";
+-    hash = "sha256-5j24wIZ4LloE9t0sv5p+oiYmexOaORASNN9JylXxrk4=";
++    hash = "sha256-xvnshGDQ69yXZ5BnEYAhoJOXG0uZ0lZRnp/rdnmNAkE=";
+   };
+ 
+-  vendorHash = "sha256-ErU1yEtSuMVkoJv9hyaE4OZS5o7GxuleoK0Q9BI2skw=";
++  vendorHash = "sha256-zjj5MhCVQbsLwZs7LcGhozXGmfzFrDipNsEswiseMYI=";
+   proxyVendor = true;
+ 
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X main.appVersion=${version}"
+-  ];
++  ldflags =
++    let cmd = "github.com/apernet/hysteria/app/cmd";
++    in [
++      "-s"
++      "-w"
++      "-X ${cmd}.appVersion=${version}"
++      "-X ${cmd}.appType=release"
++    ];
+ 
+   postInstall = ''
+     mv $out/bin/app $out/bin/hysteria
+@@ -33,7 +36,7 @@ buildGoModule rec {
+     description = "A feature-packed proxy & relay utility optimized for lossy, unstable connections";
+     homepage = "https://github.com/apernet/hysteria";
+     license = licenses.mit;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ oluceps ];
+   };
+ }

@@ -1,18 +1,15 @@
-From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
-Date: Sat, 30 Dec 2023 10:29:03 +0000
-Message-ID: <265783.c1872500583@nixpkgs.nixlore.dev>
-In-Reply-To: <265783@nixpkgs.nixlore.dev>
-References: <265783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] syncoid: disable PrivateUsers in systemd unit
+Date: Sat, 30 Dec 2023 15:28:03 +0000
+Message-ID: <265821.merged.1703950083@nixpkgs.nixlore.dev>
+In-Reply-To: <265821@nixpkgs.nixlore.dev>
+References: <265821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#issuecomment-1872500583
-X-GitHub-Login: Silver-Golden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265821
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With that all remaining suggestions should be complete.  
-Now completely named as ``bitwarden-directory-connector-cli``
-
-Thank ye everyone who has contributed to this (so far, seems got two more file owners pinged now)
+Merged into release-23.05 as c3b90ecb7e5be8f523408c8439755a8f1a801776.

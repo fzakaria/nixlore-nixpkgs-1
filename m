@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.monitorcontrol: init at 3.1.0
-Date: Sat, 30 Dec 2023 06:50:36 +0000
-Message-ID: <277472.c1872468288@nixpkgs.nixlore.dev>
-In-Reply-To: <277472@nixpkgs.nixlore.dev>
-References: <277472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htmx-lsp: init at 0.1.0
+Date: Sat, 30 Dec 2023 07:26:24 +0000
+Message-ID: <277475.c1872473555@nixpkgs.nixlore.dev>
+In-Reply-To: <277475@nixpkgs.nixlore.dev>
+References: <277475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277472#issuecomment-1872468288
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277475#issuecomment-1872473555
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.monitorcontrol python311Packages.monitorcontrol
+@NickCao thanks, change made. Is there somewhere I should be looking to be aware of changes like the `pkgs/by-name` hierarchy (assuming its relatively new)? This is the first I'd heard of it

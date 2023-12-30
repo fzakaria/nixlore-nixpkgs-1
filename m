@@ -1,49 +1,78 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "Guanpeng Xu" <herberteuler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] Add YourKit-JavaProfiler
-Date: Sat, 30 Dec 2023 23:21:21 +0000
-Message-ID: <277811@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] yourkit-java: init at 2023.9-b103
+Date: Sat, 30 Dec 2023 23:21:22 +0000
+Message-ID: <277811.patch.dd7a04b36a19@nixpkgs.nixlore.dev>
+In-Reply-To: <277811@nixpkgs.nixlore.dev>
+References: <277811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277811/commits/dd7a04b36a19a2841979fa78c5276c1b0bb400d9
 X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-This PR adds YourKit Java Profiler to the list of packages.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/yourkit-java/default.nix            | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/tools/yourkit-java/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277811
-base-commit: 415a845f86acd9febbd574eb344af3b0490ac734
+diff --git a/pkgs/development/tools/yourkit-java/default.nix b/pkgs/development/tools/yourkit-java/default.nix
+new file mode 100644
+index 000000000000..ccc55fe3dd58
+--- /dev/null
++++ b/pkgs/development/tools/yourkit-java/default.nix
+@@ -0,0 +1,39 @@
++{ fetchzip
++, lib
++, stdenv
++, jdk17
++}:
++let jre = jdk17;
++    vPath = v: lib.elemAt (lib.splitString "-" v) 0;
++    arch = if stdenv.targetPlatform.system == "x86_64-linux"
++           then "x64"
++           else if stdenv.targetPlatform.system == "aarch64-linux"
++           then "arm64"
++           else throw "Unsupported system";
++in
++stdenv.mkDerivation rec {
++  pname = "YourKit-JavaProfiler";
++  version = "2023.9-b103";
++  src = fetchzip {
++    url = "https://download.yourkit.com/yjp/${vPath version}/${pname}-${version}-${arch}.zip";
++    hash = "sha256-fJk39cQEU924FViCwTcISIyhiwJEviVeqxLiNQifRis=";
++  };
++
++  buildInputs = [ jre ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out
++    sed -i -e 's|JAVA_EXE="$YD/jre64/bin/java"|JAVA_EXE=${jdk17}/bin/java|' bin/profiler.sh
++    cp -pr bin lib license.html license-redist.txt probes samples $out
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://www.yourkit.com";
++    description = "Award winning, fully featured low overhead profiler for Java EE and Java SE platforms.";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ herberteuler ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4a5a6f9df840..0a6afea9d1fd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20451,6 +20451,8 @@ with pkgs;
+ 
+   yodl = callPackage ../development/tools/misc/yodl { };
+ 
++  yourkit-java = callPackage ../development/tools/yourkit-java { };
++
+   yq = python3.pkgs.toPythonApplication python3.pkgs.yq;
+ 
+   yq-go = callPackage ../development/tools/yq-go { };

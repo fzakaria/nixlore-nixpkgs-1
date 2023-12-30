@@ -1,53 +1,62 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ansible_2_16: init at 2.16.2; ansible_2_13: remove
-Date: Sat, 30 Dec 2023 12:45:06 +0000
-Message-ID: <277719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ansible: 2.15.5 -> 2.16.2
+Date: Sat, 30 Dec 2023 12:45:07 +0000
+Message-ID: <277719.patch.9a9c192d743b@nixpkgs.nixlore.dev>
+In-Reply-To: <277719@nixpkgs.nixlore.dev>
+References: <277719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277719/commits/9a9c192d743b691f0d7a98736aa1d6a5a1fa7e8d
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-closes #274366
-
 Diff: https://github.com/ansible/ansible/compare/v2.15.5...v2.16.2
 
 Changelog: https://github.com/ansible/ansible/blob/v2.16.2/changelogs/CHANGELOG-v2.16.rst
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/ansible/core.nix |  4 ++--
+ pkgs/top-level/all-packages.nix                  | 11 +++++++++--
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277719
-base-commit: d3b962997b8f9fc31ff53e904360bf37bad8eec0
+diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
+index 12002f4933c4..dec3ad21bdeb 100644
+--- a/pkgs/development/python-modules/ansible/core.nix
++++ b/pkgs/development/python-modules/ansible/core.nix
+@@ -28,11 +28,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "ansible-core";
+-  version = "2.15.5";
++  version = "2.16.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-jMU5y41DSa8//ZAccHIvenogOuZCfdrJX/31RqbkFgI=";
++    hash = "sha256-5KtVnn5SWxxvmQhPyoc7sBR3XV7L6EW3wHuOnWycBIs=";
+   };
+ 
+   # ansible_connection is already wrapped, so don't pass it through
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 02730ae63352..af30b8c5b60c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18259,8 +18259,15 @@ with pkgs;
+ 
+   autoadb = callPackage ../misc/autoadb { };
+ 
+-  ansible = ansible_2_15;
+-  ansible_2_15 = python3Packages.toPythonApplication python3Packages.ansible-core;
++  ansible = ansible_2_16;
++  ansible_2_16 = python3Packages.toPythonApplication python3Packages.ansible-core;
++  ansible_2_15 = python3Packages.toPythonApplication (python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
++    version = "2.15.5";
++    src = oldAttrs.src.override {
++      inherit version;
++      hash = "sha256-jMU5y41DSa8//ZAccHIvenogOuZCfdrJX/31RqbkFgI=";
++    };
++  }));
+   ansible_2_14 = python3Packages.toPythonApplication (python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
+     version = "2.14.13";
+     src = oldAttrs.src.override {

@@ -1,50 +1,30 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vdr: updates 2023/12
-Date: Sat, 30 Dec 2023 21:12:51 +0000
-Message-ID: <277792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/vdr: wait for network
+Date: Sat, 30 Dec 2023 21:12:52 +0000
+Message-ID: <277792.patch.1c326dcb4f7a@nixpkgs.nixlore.dev>
+In-Reply-To: <277792@nixpkgs.nixlore.dev>
+References: <277792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277792/commits/1c326dcb4f7a2b9c7629304b894c80d3c07a84e8
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated packages vdr, vdrPlugins.markad and vdrPlugins.softhddevice.
-Updated service vdr, which is now started after network is enabled.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/hardware/vdr.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277792
-base-commit: 00a18a8c6a068161865deff37151b3d62ec01365
+diff --git a/nixos/modules/services/hardware/vdr.nix b/nixos/modules/services/hardware/vdr.nix
+index afa64fa16c4a..5feb379b50d1 100644
+--- a/nixos/modules/services/hardware/vdr.nix
++++ b/nixos/modules/services/hardware/vdr.nix
+@@ -45,6 +45,7 @@ in {
+     systemd.services.vdr = {
+       description = "VDR";
+       wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
+       serviceConfig = {
+         ExecStart = ''
+           ${cfg.package}/bin/vdr \

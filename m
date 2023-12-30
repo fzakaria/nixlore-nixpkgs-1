@@ -1,27 +1,17 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaults: init at 0.6.1
-Date: Sat, 30 Dec 2023 22:01:43 +0000
-Message-ID: <277746.rc1438728173@nixpkgs.nixlore.dev>
-In-Reply-To: <277746.rc1438721300@nixpkgs.nixlore.dev>
-References: <277746@nixpkgs.nixlore.dev> <277746.rc1438721300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: Use secure default for `sshAgentAuth.authorizedKeysFiles`
+Date: Sat, 30 Dec 2023 22:02:37 +0000
+Message-ID: <277626.c1872614720@nixpkgs.nixlore.dev>
+In-Reply-To: <277626@nixpkgs.nixlore.dev>
+References: <277626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277746#discussion_r1438728173
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277626#issuecomment-1872614720
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vaults/package.nix b/pkgs/by-name/va/vaults/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "GTK frontend for encrypted vaults supporting gocryptfs and CryFS for encryption.";
-> +    homepage = "https://mpobaschnig.github.io/vaults/";
-> +    changelog = "https://github.com/mpobaschnig/vaults/releases/tag/${version}";
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with maintainers; [ benneti ];
-> +    meta.mainProgram = pname;
+> LGTM. Are you planning to merge this for unstable only?
 
-thanks is `mainProgram = pname` also fine?
+I guess?  That would be a breaking change for users of the 23.11 branch, in principle, and I expect the previous PR's warning to trigger on the vast majority of insecure configurations.

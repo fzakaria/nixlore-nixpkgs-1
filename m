@@ -1,39 +1,25 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim: 0.9.4 -> 0.9.5
-Date: Sat, 30 Dec 2023 14:40:34 +0000
-Message-ID: <277732.patch.96496184b174@nixpkgs.nixlore.dev>
-In-Reply-To: <277732@nixpkgs.nixlore.dev>
-References: <277732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quartus-prime-lite: 20.1.1.720 -> 22.1std.2.922
+Date: Sat, 30 Dec 2023 14:41:40 +0000
+Message-ID: <277610.rc1438618682@nixpkgs.nixlore.dev>
+In-Reply-To: <277610.patch.95776cb0c15d@nixpkgs.nixlore.dev>
+References: <277610@nixpkgs.nixlore.dev> <277610.patch.95776cb0c15d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277732/commits/96496184b17453e385f0cdf7670f275ee29f2918
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277610#discussion_r1438618682
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/neovim/neovim/releases/tag/v0.9.5
----
- pkgs/applications/editors/neovim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
+> @@ -98,10 +103,10 @@ in buildFHSEnv rec {
+>      # https://community.intel.com/t5/Intel-FPGA-Software-Installation/Running-Quartus-Prime-Standard-on-WSL-crashes-in-libudev-so/m-p/1189032
+>      #
+>      # But, as can be seen in the above resource, LD_PRELOADing libudev breaks
+> -    # compiling encrypted device libraries in ModelSim (with error
+> +    # compiling encrypted device libraries in Questa (with error
+>      # `(vlog-2163) Macro `<protected> is undefined.`), so only use LD_PRELOAD
+>      # for non-ModelSim wrappers.
 
-diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
-index d2aa619fe5a3..60035e3f1b58 100644
---- a/pkgs/applications/editors/neovim/default.nix
-+++ b/pkgs/applications/editors/neovim/default.nix
-@@ -69,13 +69,13 @@ let
- in
-   stdenv.mkDerivation rec {
-     pname = "neovim-unwrapped";
--    version = "0.9.4";
-+    version = "0.9.5";
- 
-     src = fetchFromGitHub {
-       owner = "neovim";
-       repo = "neovim";
-       rev = "v${version}";
--      hash = "sha256-Lyo98cAs7Zhx23N4s4f3zpWFKYJMmXleWpt3wiVDQZo=";
-+      hash = "sha256-CcaBqA0yFCffNPmXOJTo8c9v1jrEBiqAl8CG5Dj5YxE=";
-     };
- 
-     patches = [
+non-ModelSim -> non-Questa

@@ -1,54 +1,93 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] crc: 2.15.0 -> 2.30.0, fix build and update, refactor
-Date: Sat, 30 Dec 2023 10:21:39 +0000
-Message-ID: <277701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] crc: 2.15.0 -> 2.30.0, fix build and update
+Date: Sat, 30 Dec 2023 10:21:40 +0000
+Message-ID: <277701.patch.95bc6c920e3c@nixpkgs.nixlore.dev>
+In-Reply-To: <277701@nixpkgs.nixlore.dev>
+References: <277701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277701/commits/95bc6c920e3c68224d207d16e853452649989f7e
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I've stumbled across this package and noticed it was broken (build output was empty) and out of date.
-
-I couldn't actually manage to setup a microshift cluster with this yet, maybe we can add some documentation in `longDescription` what is additionally required to use this (tries to do a hell lot of stuff, libvirt, networkmanager etc). I also have the suspicion that there might be some paths to external tools in the code that need to be patched.
-
-Closes https://github.com/NixOS/nixpkgs/pull/226792
-Closes https://github.com/NixOS/nixpkgs/pull/228293
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/crc/default.nix        | 28 ++++++++++---------
+ .../networking/cluster/crc/update.sh          |  8 +++++-
+ 2 files changed, 22 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277701
-base-commit: 8838f2f857e0193df058d8104f883b0d70763dbd
+diff --git a/pkgs/applications/networking/cluster/crc/default.nix b/pkgs/applications/networking/cluster/crc/default.nix
+index 6f975de875db..fd5012447fe3 100644
+--- a/pkgs/applications/networking/cluster/crc/default.nix
++++ b/pkgs/applications/networking/cluster/crc/default.nix
+@@ -10,16 +10,17 @@
+ }:
+ 
+ let
+-  openShiftVersion = "4.12.5";
+-  okdVersion = "4.12.0-0.okd-2023-02-18-033438";
+-  podmanVersion = "4.3.1";
+-  writeKey = "cvpHsNcmGCJqVzf6YxrSnVlwFSAZaYtp";
+-  gitHash = "sha256-zk/26cG2Rt3jpbhKgprtq2vx7pIQVi7cPUA90uoQa80=";
++  openShiftVersion = "4.14.3";
++  okdVersion = "4.14.0-0.okd-2023-12-01-225814";
++  microshiftVersion = "4.14.3";
++  podmanVersion = "4.4.4";
++  writeKey = "$(MODULEPATH)/pkg/crc/segment.WriteKey=cvpHsNcmGCJqVzf6YxrSnVlwFSAZaYtp";
++  gitCommit = "b6532a3c38f2c81143153fed022bc4ebf3f2f508";
++  gitHash = "sha256-LH1vjWVzSeSswnMibn4YVjV2glauQGDXP+6i9kGzzU4=";
+ in
+ buildGoModule rec {
+-  version = "2.15.0";
++  version = "2.30.0";
+   pname = "crc";
+-  gitCommit = "72256c3cb00ac01519b26658dd5cfb0dd09b37a1";
+   modRoot = "cmd/crc";
+ 
+   src = fetchFromGitHub {
+@@ -44,12 +45,13 @@ buildGoModule rec {
+   tags = [ "containers_image_openpgp" ];
+ 
+   ldflags = [
+-    "-X github.com/crc-org/crc/pkg/crc/version.crcVersion=${version}"
+-    "-X github.com/crc-org/crc/pkg/crc/version.ocpVersion=${openShiftVersion}"
+-    "-X github.com/crc-org/crc/pkg/crc/version.okdVersion=${okdVersion}"
+-    "-X github.com/crc-org/crc/pkg/crc/version.podmanVersion=${podmanVersion}"
+-    "-X github.com/crc-org/crc/pkg/crc/version.commitSha=${builtins.substring 0 8 gitCommit}"
+-    "-X github.com/crc-org/crc/pkg/crc/segment.WriteKey=${writeKey}"
++    "-X github.com/crc-org/crc/v2/pkg/crc/version.crcVersion=${version}"
++    "-X github.com/crc-org/crc/v2/pkg/crc/version.ocpVersion=${openShiftVersion}"
++    "-X github.com/crc-org/crc/v2/pkg/crc/version.okdVersion=${okdVersion}"
++    "-X github.com/crc-org/crc/v2/pkg/crc/version.podmanVersion=${podmanVersion}"
++    "-X github.com/crc-org/crc/v2/pkg/crc/version.microshiftVersion=${microshiftVersion}"
++    "-X github.com/crc-org/crc/v2/pkg/crc/version.commitSha=${builtins.substring 0 8 gitCommit}"
++    "-X github.com/crc-org/crc/v2/pkg/crc/segment.WriteKey=${writeKey}"
+   ];
+ 
+   preBuild = ''
+diff --git a/pkgs/applications/networking/cluster/crc/update.sh b/pkgs/applications/networking/cluster/crc/update.sh
+index 6114ee46bc09..98bed3ee88e3 100755
+--- a/pkgs/applications/networking/cluster/crc/update.sh
++++ b/pkgs/applications/networking/cluster/crc/update.sh
+@@ -40,7 +40,10 @@ OKD_VERSION=$(grep 'OKD_VERSION' ${FILE_MAKEFILE} |
+ PODMAN_VERSION=$(grep 'PODMAN_VERSION' ${FILE_MAKEFILE} |
+     head -n1 | awk '{print $3}')
+ 
+-WRITE_KEY=$(grep '$(REPOPATH)/pkg/crc/segment.WriteKey' ${FILE_MAKEFILE} |
++MICROSHIFT_VERSION=$(grep 'MICROSHIFT_VERSION' ${FILE_MAKEFILE} |
++    head -n1 | awk '{print $3}')
++
++WRITE_KEY=$(grep 'pkg/crc/segment.WriteKey' ${FILE_MAKEFILE} |
+     head -n1 | awk '{print $4}' | sed -e 's/$(REPOPATH)\/pkg\/crc\/segment.WriteKey=//g')
+ 
+ sed -i "s|version = \".*\"|version = \"${CRC_VERSION:-}\"|" \
+@@ -61,5 +64,8 @@ sed -i "s|okdVersion = \".*\"|okdVersion = \"${OKD_VERSION:-}\"|" \
+ sed -i "s|podmanVersion = \".*\"|podmanVersion = \"${PODMAN_VERSION:-}\"|" \
+     ${NIXPKGS_CRC_FOLDER}/default.nix
+ 
++sed -i "s|microshiftVersion = \".*\"|microshiftVersion = \"${MICROSHIFT_VERSION:-}\"|" \
++    ${NIXPKGS_CRC_FOLDER}/default.nix
++
+ sed -i "s|writeKey = \".*\"|writeKey = \"${WRITE_KEY:-}\"|" \
+     ${NIXPKGS_CRC_FOLDER}/default.nix

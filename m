@@ -1,27 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: fix cross compilation
-Date: Sat, 30 Dec 2023 21:05:52 +0000
-Message-ID: <277621.c1872607192@nixpkgs.nixlore.dev>
-In-Reply-To: <277621@nixpkgs.nixlore.dev>
-References: <277621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drone-scp: 1.6.12 -> 1.6.13
+Date: Sat, 30 Dec 2023 21:06:02 +0000
+Message-ID: <277786.r1799588944@nixpkgs.nixlore.dev>
+In-Reply-To: <277786@nixpkgs.nixlore.dev>
+References: <277786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277621#issuecomment-1872607192
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277786#pullrequestreview-1799588944
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277621` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- traefik
-
-Tested `nix build -L .#pkgsCross.armv7l-hf-multiplatform.traefik`.
-
-Result of `nixpkgs-review pr 277621` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- traefik
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>

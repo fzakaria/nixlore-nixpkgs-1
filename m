@@ -1,27 +1,27 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeNugetSource: Avoid infinite recursion in meta
-Date: Sat, 30 Dec 2023 23:34:28 +0000
-Message-ID: <277635.rc1438748079@nixpkgs.nixlore.dev>
-In-Reply-To: <277635.rc1438453598@nixpkgs.nixlore.dev>
-References: <277635@nixpkgs.nixlore.dev> <277635.rc1438453598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.asyncsleepiq: 1.4.0 -> 1.4.1
+Date: Sat, 30 Dec 2023 23:34:51 +0000
+Message-ID: <277798.rc1438748137@nixpkgs.nixlore.dev>
+In-Reply-To: <277798.patch.bf72e6ea8da3@nixpkgs.nixlore.dev>
+References: <277798@nixpkgs.nixlore.dev> <277798.patch.bf72e6ea8da3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277635#discussion_r1438748079
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277798#discussion_r1438748137
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/make-nuget-source/default.nix b/pkgs/build-support/dotnet/make-nuget-source/default.nix
-> @@ -5,34 +5,31 @@
-> [...]
-> -    meta.description = description;
-> -  } // { # We need data from `$out` for `meta`, so we have to use overrides as to not hit infinite recursion.
-> -    meta = nuget-source.meta // {
-> -      licenses = let
-> -        # TODO: avoid IFD
-> -        depLicenses = lib.splitString "\n" (builtins.readFile "${nuget-source}/share/licenses");
-> +  meta = {
-> +    inherit description;
+> diff --git a/pkgs/development/python-modules/asyncsleepiq/default.nix b/pkgs/development/python-modules/asyncsleepiq/default.nix
+> @@ -7,14 +7,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "asyncsleepiq";
+> -  version = "1.4.0";
+> +  version = "1.4.1";
+>    format = "setuptools";
 
-Can you clarify which meta attributes should be inherited from where?
+```suggestion
+  pyproject = true;
+```
+and put `setuptools` in `nativeBuildInputs`.

@@ -1,18 +1,16 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudachi-rs: 0.6.7 -> 0.6.8
-Date: Sat, 30 Dec 2023 05:55:35 +0000
-Message-ID: <276827.c1872461179@nixpkgs.nixlore.dev>
-In-Reply-To: <276827@nixpkgs.nixlore.dev>
-References: <276827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add index option in virtual hosts
+Date: Sat, 30 Dec 2023 08:27:22 +0000
+Message-ID: <276863.c1872482434@nixpkgs.nixlore.dev>
+In-Reply-To: <276863@nixpkgs.nixlore.dev>
+References: <276863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276827#issuecomment-1872461179
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276863#issuecomment-1872482434
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mihaimaruseac 
-Thanks for the clarification. We also need such confirmation, so thank you for checking.
-It would be more helpful to others if you could briefly comment on what you checked.
-My comment above may have been a bit rude, for which I apologize. Thank you for your time.
+It's just easier to configure. And there is no need to specify it several times in different 'locations' blocks
+In addition, the `root` option is present in both the `server` block and the `locations` block. Therefore, user assume that this should be the case with the `index` option. I also got confused not long ago and got an error.

@@ -1,20 +1,25 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_renoise:_3.3.2_=E2=86=92_3.4.3?=
-Date: Sat, 30 Dec 2023 12:35:45 +0000
-Message-ID: <271772.c1872520059@nixpkgs.nixlore.dev>
-In-Reply-To: <271772@nixpkgs.nixlore.dev>
-References: <271772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hareThirdParty.hare-toml: init at 0.1.0
+Date: Sat, 30 Dec 2023 13:16:28 +0000
+Message-ID: <271761.r1799557324@nixpkgs.nixlore.dev>
+In-Reply-To: <271761@nixpkgs.nixlore.dev>
+References: <271761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271772#issuecomment-1872520059
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271761#pullrequestreview-1799557324
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 271772` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 1 package built:
-> 
-> Looks mostly good to me, just a minor concern: is there reason to believe this source will go 404 is the future? Is a archive.org fallback warranted?
+Approved.
 
-not sure I understand. current diff doesn't use archive.org
+Result of `nixpkgs-review pr 271761` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- hareThirdParty.hare-toml
+
+Patches are merged into master, and the build logs, derivation and build results LGTM. Thanks!
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

@@ -1,53 +1,70 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] coordgenlibs: refactor
-Date: Sat, 30 Dec 2023 04:40:32 +0000
-Message-ID: <277651.patch.4fa311aa43cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python311Packages.rdkit: 2023.09.1 -> 2023.09.3
+Date: Sat, 30 Dec 2023 04:40:33 +0000
+Message-ID: <277651.patch.07964df9f555@nixpkgs.nixlore.dev>
 In-Reply-To: <277651@nixpkgs.nixlore.dev>
 References: <277651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277651/commits/4fa311aa43cc527d5a407da25e0bde2be7e41551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277651/commits/07964df9f55546110cc02f6a648a2ad0dfc84fd5
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/coordgenlibs/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+Diff: https://github.com/rdkit/rdkit/compare/Release_2023_09_1...Release_2023_09_3
 
-diff --git a/pkgs/development/libraries/coordgenlibs/default.nix b/pkgs/development/libraries/coordgenlibs/default.nix
-index 1a457535ad05..4febe03ef04d 100644
---- a/pkgs/development/libraries/coordgenlibs/default.nix
-+++ b/pkgs/development/libraries/coordgenlibs/default.nix
-@@ -7,15 +7,15 @@
- , maeparser
- }:
+Changelog: https://github.com/rdkit/rdkit/releases/tag/Release_2023_09_3
+---
+ pkgs/development/python-modules/rdkit/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rdkit/default.nix b/pkgs/development/python-modules/rdkit/default.nix
+index 56cca6c1af85..7d0632ebc836 100644
+--- a/pkgs/development/python-modules/rdkit/default.nix
++++ b/pkgs/development/python-modules/rdkit/default.nix
+@@ -5,7 +5,7 @@
+ , cmake
+ , comic-neue
+ , boost
+-, catch2
++, catch2_3
+ , inchi
+ , cairo
+ , eigen
+@@ -42,8 +42,8 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "rdkit";
+-  version = "2023.09.1";
+-  format = "other";
++  version = "2023.09.3";
++  pyproject = false;
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "coordgenlibs";
-   version = "3.0.2";
+   src =
+     let
+@@ -53,7 +53,7 @@ buildPythonPackage rec {
+       owner = pname;
+       repo = pname;
+       rev = "Release_${versionTag}";
+-      hash = "sha256-qaYD/46oCTnso1FbD08zr2JuatKmSSqNBhOYlfeIiAA=";
++      hash = "sha256-bewOdmpnm6cArD5iaMKNqT8z4GUIpih+JzJ+wdo/lrI=";
+     };
  
-   src = fetchFromGitHub {
-     owner = "schrodinger";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-casFPNbPv9mkKpzfBENW7INClypuCO1L7clLGBXvSvI=";
-+    repo = "coordgenlibs";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-casFPNbPv9mkKpzfBENW7INClypuCO1L7clLGBXvSvI=";
-   };
+   unpackPhase = ''
+@@ -84,6 +84,7 @@ buildPythonPackage rec {
+   buildInputs = [
+     boost
+     cairo
++    catch2_3
+   ] ++ lib.optionals (stdenv.system == "x86_64-darwin") [
+     memorymappingHook
+   ];
+@@ -109,7 +110,6 @@ buildPythonPackage rec {
+   '';
  
-   nativeBuildInputs = [ cmake ];
-@@ -29,7 +29,9 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Schrodinger-developed 2D Coordinate Generation";
-+    homepage = "https://github.com/schrodinger/coordgenlibs";
-+    changelog = "https://github.com/schrodinger/coordgenlibs/releases/tag/${finalAttrs.version}";
-     maintainers = [ maintainers.rmcgibbo ];
-     license = licenses.bsd3;
-   };
--}
-+})
+   cmakeFlags = [
+-    "-DCATCH_DIR=${catch2}/include/catch2"
+     "-DINCHI_LIBRARY=${inchi}/lib/libinchi.so"
+     "-DINCHI_LIBRARIES=${inchi}/lib/libinchi.so"
+     "-DINCHI_INCLUDE_DIR=${inchi}/include/inchi"

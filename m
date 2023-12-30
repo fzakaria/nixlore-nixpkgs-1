@@ -1,26 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim: 0.9.4 -> 0.9.5
-Date: Sat, 30 Dec 2023 15:34:36 +0000
-Message-ID: <277732.c1872549833@nixpkgs.nixlore.dev>
+Date: Sat, 30 Dec 2023 15:35:32 +0000
+Message-ID: <277732.c1872549971@nixpkgs.nixlore.dev>
 In-Reply-To: <277732@nixpkgs.nixlore.dev>
 References: <277732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277732#issuecomment-1872549833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277732#issuecomment-1872549971
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277732` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 277732` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages marked as broken and skipped:
 
 - lua54Packages.sqlite
 - nvimpager
 
-  7 packages failed to build:
+  8 packages failed to build:
 
+- lua51Packages.sqlite
 - lua52Packages.sqlite
 - lua53Packages.sqlite
 - luajitPackages.sqlite
@@ -29,10 +30,9 @@ Result of `nixpkgs-review pr 277732` run on aarch64-darwin [1](https://github.co
 - vimPlugins.openscad-nvim
 - vimacs
 
-  1673 packages built:
+  1672 packages built:
 
 - gnvim
-- lua51Packages.sqlite
 - lunarvim
 - neovim
 - neovim-qt

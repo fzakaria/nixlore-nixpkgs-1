@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tplink-omada-client: 1.3.6 -> 1.3.7
-Date: Sat, 30 Dec 2023 16:55:31 +0000
-Message-ID: <277680.c1872564442@nixpkgs.nixlore.dev>
-In-Reply-To: <277680@nixpkgs.nixlore.dev>
-References: <277680@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.buildImage Cannot Append to Environment Variables
+Date: Sat, 30 Dec 2023 16:59:32 +0000
+Message-ID: <277750.c1872565059@nixpkgs.nixlore.dev>
+In-Reply-To: <277750@nixpkgs.nixlore.dev>
+References: <277750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277680#issuecomment-1872564442
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277750#issuecomment-1872565059
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277680` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  5 packages built:
-
-- home-assistant-component-tests.tplink_omada
-- python310Packages.tplink-omada-client
-- python310Packages.tplink-omada-client.dist
-- python311Packages.tplink-omada-client
-- python311Packages.tplink-omada-client.dist
+https://discourse.nixos.org/t/dockertools-buildimage-update-env-variable/37506/4

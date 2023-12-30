@@ -1,26 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.eiswarnung: 1.2.0 -> 2.0.0
-Date: Sat, 30 Dec 2023 11:24:20 +0000
-Message-ID: <277267.rc1438564268@nixpkgs.nixlore.dev>
-In-Reply-To: <277267.rc1437541009@nixpkgs.nixlore.dev>
-References: <277267@nixpkgs.nixlore.dev> <277267.rc1437541009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/gnupg: drop references to gtk2; pinentry-*: build dependent variant with an override instead of choosing the output
+Date: Sat, 30 Dec 2023 11:33:40 +0000
+Message-ID: <277221.rc1438566568@nixpkgs.nixlore.dev>
+In-Reply-To: <277221.patch.1de7c1d89ca2@nixpkgs.nixlore.dev>
+References: <277221@nixpkgs.nixlore.dev> <277221.patch.1de7c1d89ca2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277267#discussion_r1438564268
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277221#discussion_r1438566568
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/eiswarnung/default.nix b/pkgs/development/python-modules/eiswarnung/default.nix
-> @@ -13,7 +13,7 @@
+> diff --git a/pkgs/tools/security/pinentry/default.nix b/pkgs/tools/security/pinentry/default.nix
+> @@ -22,6 +22,7 @@ let
+>        lib.optionalString (flag != null)
+>          (lib.enableFeature (lib.elem f enabledFlavors) ("pinentry-" + flag));
 >  
->  buildPythonPackage rec {
->    pname = "eiswarnung";
-> -  version = "1.2.0";
-> +  version = "2.0.0";
->    format = "pyproject";
->  
->    disabled = pythonOlder "3.9";
+> +  # keep in sync with programs.gnupg.agent.pinentryFlavor
 
-Thanks
+How about putting in this package an `assert lib.attrNames flavorInfo == import ./flavor-list.nix;`, so that you can import that file from NixOS?

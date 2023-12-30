@@ -1,15 +1,17 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.grpc: use shared system grpc
-Date: Sat, 30 Dec 2023 15:43:38 +0000
-Message-ID: <277292.c1872551500@nixpkgs.nixlore.dev>
-In-Reply-To: <277292@nixpkgs.nixlore.dev>
-References: <277292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bluez: 5.70 -> 5.71
+Date: Sat, 30 Dec 2023 15:52:16 +0000
+Message-ID: <277321.c1872552925@nixpkgs.nixlore.dev>
+In-Reply-To: <277321@nixpkgs.nixlore.dev>
+References: <277321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277292#issuecomment-1872551500
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277321#issuecomment-1872552925
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea, it works locally for me. I am even on `aarch64-darwin`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3173

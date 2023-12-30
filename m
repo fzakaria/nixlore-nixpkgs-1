@@ -1,111 +1,76 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] ssh-askpass-fullscreen: migrate to by-name
-Date: Sat, 30 Dec 2023 15:21:46 +0000
-Message-ID: <277735.patch.ca389f7ae12e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] ssh-askpass-fullscreen: adopt
+Date: Sat, 30 Dec 2023 15:21:47 +0000
+Message-ID: <277735.patch.7d8e65b9b2f0@nixpkgs.nixlore.dev>
 In-Reply-To: <277735@nixpkgs.nixlore.dev>
 References: <277735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277735/commits/ca389f7ae12edc103d7e164115e9138e2f77c42d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277735/commits/7d8e65b9b2f0fb1eed5f873390b6923e6ed45151
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- finalAttrs design pattern
+- strictDeps
+- remove nested with
+- set meta.mainProgram
 ---
- .../ss/ssh-askpass-fullscreen/package.nix     | 32 +++++++++++++++++++
- .../ssh-askpass-fullscreen/default.nix        | 32 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 32 insertions(+), 34 deletions(-)
- create mode 100644 pkgs/by-name/ss/ssh-askpass-fullscreen/package.nix
- delete mode 100644 pkgs/tools/networking/ssh-askpass-fullscreen/default.nix
+ .../ss/ssh-askpass-fullscreen/package.nix     | 34 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/by-name/ss/ssh-askpass-fullscreen/package.nix b/pkgs/by-name/ss/ssh-askpass-fullscreen/package.nix
-new file mode 100644
-index 000000000000..3faff612aadc
---- /dev/null
+index 3faff612aadc..c3b8b129d03e 100644
+--- a/pkgs/by-name/ss/ssh-askpass-fullscreen/package.nix
 +++ b/pkgs/by-name/ss/ssh-askpass-fullscreen/package.nix
-@@ -0,0 +1,32 @@
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, gtk2, openssh }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ssh-askpass-fullscreen";
-+  version = "1.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "atj";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-1GER+SxTpbMiYLwFCwLX/hLvzCIqutyvQc9DNJ7d1C0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    gtk2
-+    openssh
-+  ];
-+
-+  meta = with lib; {
-+    broken = stdenv.isDarwin;
-+    description = "A small SSH askpass GUI using GTK+2";
-+    homepage = "https://github.com/atj/ssh-askpass-fullscreen";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ caadar ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/tools/networking/ssh-askpass-fullscreen/default.nix b/pkgs/tools/networking/ssh-askpass-fullscreen/default.nix
-deleted file mode 100644
-index 3faff612aadc..000000000000
---- a/pkgs/tools/networking/ssh-askpass-fullscreen/default.nix
-+++ /dev/null
-@@ -1,32 +0,0 @@
+@@ -1,14 +1,21 @@
 -{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, gtk2, openssh }:
--
++{ lib
++, stdenv
++, autoreconfHook
++, fetchFromGitHub
++, gtk2
++, openssh
++, pkg-config
++}:
+ 
 -stdenv.mkDerivation rec {
--  pname = "ssh-askpass-fullscreen";
--  version = "1.3";
--
--  src = fetchFromGitHub {
--    owner = "atj";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ssh-askpass-fullscreen";
+   version = "1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "atj";
 -    repo = pname;
 -    rev = "v${version}";
 -    sha256 = "sha256-1GER+SxTpbMiYLwFCwLX/hLvzCIqutyvQc9DNJ7d1C0=";
--  };
--
--  nativeBuildInputs = [
--    autoreconfHook
--    pkg-config
--  ];
--
--  buildInputs = [
--    gtk2
--    openssh
--  ];
--
++    repo = "ssh-askpass-fullscreen";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-1GER+SxTpbMiYLwFCwLX/hLvzCIqutyvQc9DNJ7d1C0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -21,12 +28,15 @@ stdenv.mkDerivation rec {
+     openssh
+   ];
+ 
 -  meta = with lib; {
 -    broken = stdenv.isDarwin;
 -    description = "A small SSH askpass GUI using GTK+2";
--    homepage = "https://github.com/atj/ssh-askpass-fullscreen";
++  strictDeps = true;
++
++  meta = {
+     homepage = "https://github.com/atj/ssh-askpass-fullscreen";
 -    license = licenses.gpl2;
 -    maintainers = with maintainers; [ caadar ];
 -    platforms = platforms.unix;
--  };
++    broken = stdenv.isDarwin;
++    description = "A small, fullscreen SSH askpass GUI using GTK+2";
++    license = with lib.licenses; [ gpl2Plus ];
++    mainProgram = "ssh-askpass-fullscreen";
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.unix;
+   };
 -}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c4337dee1a40..ab75ea86b94b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13399,8 +13399,6 @@ with pkgs;
- 
-   sqlboiler = callPackage ../development/tools/sqlboiler { };
- 
--  ssh-askpass-fullscreen = callPackage ../tools/networking/ssh-askpass-fullscreen { };
--
-   sshed = callPackage ../tools/networking/sshed { };
- 
-   sshguard = callPackage ../tools/security/sshguard { };
++})

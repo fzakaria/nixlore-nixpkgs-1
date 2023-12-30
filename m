@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-du: 1.1.1 -> 1.2.0
-Date: Sat, 30 Dec 2023 17:59:38 +0000
-Message-ID: <277190.c1872574811@nixpkgs.nixlore.dev>
-In-Reply-To: <277190@nixpkgs.nixlore.dev>
-References: <277190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: fix ipv6 detection compile error in configure script
+Date: Sat, 30 Dec 2023 18:13:36 +0000
+Message-ID: <277471.c1872577221@nixpkgs.nixlore.dev>
+In-Reply-To: <277471@nixpkgs.nixlore.dev>
+References: <277471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277190#issuecomment-1872574811
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277471#issuecomment-1872577221
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed the build on darwin
+https://github.com/curl/curl/commit/ae75db3527461248b0a7b1686df52200d28d83b9.patch
+
+Would pulling this patch be sufficient? I see the checked in patch only changes `configure.ac`, rather than both `configure` and `configure.ac`.

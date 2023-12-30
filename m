@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types: Improve descriptions of composed types that have commas
-Date: Sat, 30 Dec 2023 16:29:16 +0000
-Message-ID: <276271.merged.1703953756@nixpkgs.nixlore.dev>
-In-Reply-To: <276271@nixpkgs.nixlore.dev>
-References: <276271@nixpkgs.nixlore.dev>
+Subject: Re: nix-env upgrade fails on darwin
+Date: Sat, 30 Dec 2023 18:09:46 +0000
+Message-ID: <276413.c1872576653@nixpkgs.nixlore.dev>
+In-Reply-To: <276413@nixpkgs.nixlore.dev>
+References: <276413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276271
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276413#issuecomment-1872576653
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f98c595474527c632d0976ecdae64ef6cf805e7.
+This looks like the same problem as #274817.

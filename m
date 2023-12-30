@@ -1,17 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: add palette-nvim and obsidian-nvim
-Date: Sat, 30 Dec 2023 22:47:04 +0000
-Message-ID: <277537.r1799594027@nixpkgs.nixlore.dev>
-In-Reply-To: <277537@nixpkgs.nixlore.dev>
-References: <277537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] update-melpa: try to fix some compatiblility issues on cl-lib and url-retrive.
+Date: Sat, 30 Dec 2023 23:31:02 +0000
+Message-ID: <277455.r1799595821@nixpkgs.nixlore.dev>
+In-Reply-To: <277455@nixpkgs.nixlore.dev>
+References: <277455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277537#pullrequestreview-1799594027
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277455#pullrequestreview-1799595821
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+Reword the commit as `update-melpa: use cl-lib instead of cl`

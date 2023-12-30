@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.serayuzgur.crates: 0.6.0 -> 0.6.5
-Date: Sat, 30 Dec 2023 15:02:55 +0000
-Message-ID: <277665.merged.1703948575@nixpkgs.nixlore.dev>
-In-Reply-To: <277665@nixpkgs.nixlore.dev>
-References: <277665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zuo: unstable-2023-11-23 -> 1.9
+Date: Sat, 30 Dec 2023 15:03:27 +0000
+Message-ID: <277728.c1872544398@nixpkgs.nixlore.dev>
+In-Reply-To: <277728@nixpkgs.nixlore.dev>
+References: <277728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277728#issuecomment-1872544398
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2a57668fd7f06cd7555393cb3f5ecab9de3d985.
+Result of `nixpkgs-review pr 277728` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zuo

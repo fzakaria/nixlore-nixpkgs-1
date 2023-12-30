@@ -1,50 +1,115 @@
-From: "snaar" <snaar@users.noreply.github.com>
+From: "snaar" <snaar@snaar.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] far2l: 2.4.1 -> 2.5.3
-Date: Sat, 30 Dec 2023 08:41:16 +0000
-Message-ID: <277687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] far2l: 2.4.1 -> 2.5.3
+Date: Sat, 30 Dec 2023 08:41:17 +0000
+Message-ID: <277687.patch.5b2eefcc03d5@nixpkgs.nixlore.dev>
+In-Reply-To: <277687@nixpkgs.nixlore.dev>
+References: <277687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277687/commits/5b2eefcc03d53975afae837bf15d94f142b94d71
 X-GitHub-Login: snaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Version update that seems to address core dump that started to happen on 23.11.
-- Patch for python installation script no longer needed, so automatic updates should be unblocked now.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+seems to address core dump that started to happen on 23.11;
+patch for python installation script no longer needed, so automatic updates should be unblocked now
 ---
+ pkgs/applications/misc/far2l/default.nix      | 36 +++++++++----------
+ .../misc/far2l/python_prebuild.patch          | 20 -----------
+ 2 files changed, 17 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/applications/misc/far2l/python_prebuild.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277687
-base-commit: 9f98c595474527c632d0976ecdae64ef6cf805e7
+diff --git a/pkgs/applications/misc/far2l/default.nix b/pkgs/applications/misc/far2l/default.nix
+index ee17568c0118..bca4a1d86a72 100644
+--- a/pkgs/applications/misc/far2l/default.nix
++++ b/pkgs/applications/misc/far2l/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, makeWrapper, cmake, ninja, pkg-config, m4, bash
++{ lib, stdenv, fetchFromGitHub, makeWrapper, cmake, ninja, pkg-config, m4, perl, bash
+ , xdg-utils, zip, unzip, gzip, bzip2, gnutar, p7zip, xz
+ , IOKit, Carbon, Cocoa, AudioToolbox, OpenGL, System
+ , withTTYX ? true, libX11
+@@ -14,18 +14,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "far2l";
+-  version = "2.4.1";
++  version = "2.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "elfmz";
+     repo = "far2l";
+     rev = "v_${version}";
+-    sha256 = "sha256-0t1ND6LmDcivfrZ8RaEr1vjeS5JtaeWkoHkl2e7Xr5s=";
++    sha256 = "sha256-aK6+7ChFAkeDiEYU2llBb//PBej2Its/wBeuG7ys/ew=";
+   };
+ 
+-  patches = [ ./python_prebuild.patch ];
+-
+-  nativeBuildInputs = [ cmake ninja pkg-config m4 makeWrapper ];
++  nativeBuildInputs = [ cmake ninja pkg-config m4 perl makeWrapper ];
+ 
+   buildInputs = lib.optional withTTYX libX11
+     ++ lib.optional withGUI wxGTK32
+@@ -39,21 +37,21 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     patchShebangs python/src/prebuild.sh
+-    substituteInPlace far2l/src/vt/vtcompletor.cpp \
+-      --replace '"/bin/bash"' '"${bash}/bin/bash"'
+-    substituteInPlace far2l/src/cfg/config.cpp \
+-      --replace '"/bin/bash"' '"${bash}/bin/bash"'
++    patchShebangs far2l/bootstrap/view.sh
+   '';
+ 
+-  cmakeFlags = lib.mapAttrsToList (k: v: "-D${k}=${if v then "yes" else "no"}") {
+-    TTYX = withTTYX;
+-    USEWX = withGUI;
+-    USEUCD = withUCD;
+-    COLORER = withColorer;
+-    MULTIARC = withMultiArc;
+-    NETROCKS = withNetRocks;
+-    PYTHON = withPython;
+-  };
++  cmakeFlags = [
++    (lib.cmakeBool "TTYX" withTTYX)
++    (lib.cmakeBool "USEWX" withGUI)
++    (lib.cmakeBool "USEUCD" withUCD)
++    (lib.cmakeBool "COLORER" withColorer)
++    (lib.cmakeBool "MULTIARC" withMultiArc)
++    (lib.cmakeBool "NETROCKS" withNetRocks)
++    (lib.cmakeBool "PYTHON" withPython)
++  ] ++ lib.optionals withPython [
++    (lib.cmakeFeature "VIRTUAL_PYTHON" "python")
++    (lib.cmakeFeature "VIRTUAL_PYTHON_VERSION" "python")
++  ];
+ 
+   runtimeDeps = [ unzip zip p7zip xz gzip bzip2 gnutar ];
+ 
+diff --git a/pkgs/applications/misc/far2l/python_prebuild.patch b/pkgs/applications/misc/far2l/python_prebuild.patch
+deleted file mode 100644
+index 87762da52e05..000000000000
+--- a/pkgs/applications/misc/far2l/python_prebuild.patch
++++ /dev/null
+@@ -1,20 +0,0 @@
+-diff --git i/python/src/prebuild.sh w/python/src/prebuild.sh
+-index d2847ee5..aa1ecc53 100755
+---- i/python/src/prebuild.sh
+-+++ w/python/src/prebuild.sh
+-@@ -12,9 +12,6 @@ mkdir -p "$DST/incpy"
+- if [ ! -f "$DST/python/.prepared" ]; then
+- 	echo "Preparing python virtual env at $DST/python using $PYTHON"
+- 	mkdir -p "$DST/python"
+--	$PYTHON -m venv --system-site-packages "$DST/python"
+--	"$DST/python/bin/python" -m pip install --upgrade pip || true
+--	"$DST/python/bin/python" -m pip install --ignore-installed cffi debugpy pcpp
+- 	$PREPROCESSOR "$SRC/python/src/consts.gen" | sh > "${DST}/incpy/consts.h"
+- 
+- 	echo "1" > "$DST/python/.prepared"
+-@@ -26,4 +23,4 @@ cp -f -R \
+- 	"$SRC/python/configs/plug/far2l/"* \
+- 	"$DST/incpy/"
+- 
+--"$DST/python/bin/python" "$SRC/python/src/pythongen.py" "${SRC}" "${DST}/incpy"
+-+"python" "$SRC/python/src/pythongen.py" "${SRC}" "${DST}/incpy"

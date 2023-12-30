@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trealla: 2.31.6 -> 2.32.13
-Date: Sat, 30 Dec 2023 18:28:29 +0000
-Message-ID: <277768.patch.3453b42c7295@nixpkgs.nixlore.dev>
-In-Reply-To: <277768@nixpkgs.nixlore.dev>
-References: <277768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaults: init at 0.6.1
+Date: Sat, 30 Dec 2023 18:36:03 +0000
+Message-ID: <277746.rc1438680026@nixpkgs.nixlore.dev>
+In-Reply-To: <277746.rc1438675608@nixpkgs.nixlore.dev>
+References: <277746@nixpkgs.nixlore.dev> <277746.rc1438675608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277768/commits/3453b42c7295e3727638d7c00851749621fdbd4b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277746#discussion_r1438680026
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trealla/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/va/vaults/package.nix b/pkgs/by-name/va/vaults/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "GTK frontend for encrypted vaults supporting gocryptfs and CryFS for encryption.";
+> +    homepage = "https://mpobaschnig.github.io/vaults/";
+> +    changelog = "https://github.com/mpobaschnig/vaults/releases/tag/${version}";
+> +    license = licenses.gpl3;
+> +    maintainers = with maintainers; [ benneti ];
 
-diff --git a/pkgs/by-name/tr/trealla/package.nix b/pkgs/by-name/tr/trealla/package.nix
-index dfc5929015fa..44ae8b7775b4 100644
---- a/pkgs/by-name/tr/trealla/package.nix
-+++ b/pkgs/by-name/tr/trealla/package.nix
-@@ -17,13 +17,13 @@
- assert lib.elem lineEditingLibrary [ "isocline" "readline" ];
- stdenv.mkDerivation (finalAttrs: {
-   pname = "trealla";
--  version = "2.31.6";
-+  version = "2.32.13";
- 
-   src = fetchFromGitHub {
-     owner = "trealla-prolog";
-     repo = "trealla";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-gptWmATDwcSOUE5YYLEi6r/gVIVk0+nCeynxhD1ra/c=";
-+    hash = "sha256-Meyy6muzJt/Lg76sa+nwZXCOhfeMTwO4VYTXO/o20XI=";
-   };
- 
-   postPatch = ''
+done, I did not expect it should be set if it is the same as pname (as it defaults to pname afaik)

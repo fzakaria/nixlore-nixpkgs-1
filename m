@@ -1,40 +1,49 @@
-From: "Sebastian Gabriel Trzpiot" <dev@trzpiot.de>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-azuretools.vscode-docker: 1.24.0 -> 1.29.0
-Date: Sat, 30 Dec 2023 07:14:32 +0000
-Message-ID: <277674.patch.36ef69e87daa@nixpkgs.nixlore.dev>
-In-Reply-To: <277674@nixpkgs.nixlore.dev>
-References: <277674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] twm: 0.8.1 -> 0.8.2
+Date: Sat, 30 Dec 2023 07:21:09 +0000
+Message-ID: <277675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277674/commits/36ef69e87daa9c5abca04587696396bed73a05e1
-X-GitHub-Login: trzpiot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277675
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/microsoft/vscode-docker/releases/tag/v1.29.0
-- https://github.com/microsoft/vscode-docker/compare/v1.24.0...v1.29.0
----
- pkgs/applications/editors/vscode/extensions/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index d7df2dac1b5a..13d78959c5eb 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2392,10 +2392,13 @@ let
-         mktplcRef = {
-           name = "vscode-docker";
-           publisher = "ms-azuretools";
--          version = "1.24.0";
--          sha256 = "sha256-zZ34KQrRPqVbfGdpYACuLMiMj4ZIWSnJIPac1yXD87k=";
-+          version = "1.29.0";
-+          sha256 = "sha256-mVRsVsolXj31WhbWnt3Xml+NnIq7Q2uHhUUd1zgW42c=";
-         };
-         meta = {
-+          description = "Docker Extension for Visual Studio Code";
-+          homepage = "https://github.com/microsoft/vscode-docker";
-+          changelog = "https://marketplace.visualstudio.com/items/ms-azuretools.vscode-docker/changelog";
-           license = lib.licenses.mit;
-         };
-       };
+Updates [twm](https://github.com/vinnymeller/twm) from 0.8.1 -> 0.8.2
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277675
+base-commit: 15e70943fd8c6f9da2ab0ad09d8d616598d151e3

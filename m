@@ -1,15 +1,27 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] templ: init at 0.2.476
-Date: Sat, 30 Dec 2023 02:21:43 +0000
-Message-ID: <275851.r1799270459@nixpkgs.nixlore.dev>
-In-Reply-To: <275851@nixpkgs.nixlore.dev>
-References: <275851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.graphene: fix build
+Date: Sat, 30 Dec 2023 02:38:52 +0000
+Message-ID: <275856.rc1438460703@nixpkgs.nixlore.dev>
+In-Reply-To: <275856.patch.1f6fe852a6b8@nixpkgs.nixlore.dev>
+References: <275856@nixpkgs.nixlore.dev> <275856.patch.1f6fe852a6b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275851#pullrequestreview-1799270459
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275856#discussion_r1438460703
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the contribution, just a few comments.
+> diff --git a/pkgs/development/libraries/graphene/default.nix b/pkgs/development/libraries/graphene/default.nix
+> @@ -11,18 +11,22 @@
+> [...]
+>  stdenv.mkDerivation rec {
+>    pname = "graphene";
+>    version = "1.10.8";
+>  
+> -  outputs = [ "out" "dev" "devdoc" ]
+> +  outputs = [ "out" "dev" ]
+> +    ++ lib.optionals withDocumentation [ "devdoc" ]
+>      ++ lib.optionals (stdenv.hostPlatform == stdenv.buildPlatform) [ "installedTests" ];
+
+Maybe make this also dependent on `withIntrospection` since the installed tests will be broken without the wrapping.

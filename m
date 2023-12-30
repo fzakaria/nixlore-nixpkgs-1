@@ -1,69 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.app-model: 0.2.2 -> 0.2.4
-Date: Sat, 30 Dec 2023 12:58:07 +0000
-Message-ID: <277722.patch.2de6cfbc4d58@nixpkgs.nixlore.dev>
-In-Reply-To: <277722@nixpkgs.nixlore.dev>
-References: <277722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ansible_2_16: init at 2.16.2; ansible_2_13: remove
+Date: Sat, 30 Dec 2023 12:59:08 +0000
+Message-ID: <277719.c1872523507@nixpkgs.nixlore.dev>
+In-Reply-To: <277719@nixpkgs.nixlore.dev>
+References: <277719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277722/commits/2de6cfbc4d580ae15a10c81f3cecd7e2e1d06d80
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277719#issuecomment-1872523507
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyapp-kit/app-model/compare/refs/tags/v0.2.2...v0.2.4
+Result of `nixpkgs-review pr 277719` at 32cf1b2f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/pyapp-kit/app-model/blob/v0.2.4/CHANGELOG.md
----
- .../python-modules/app-model/default.nix           | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+  2 packages failed to build:
 
-diff --git a/pkgs/development/python-modules/app-model/default.nix b/pkgs/development/python-modules/app-model/default.nix
-index 1371cc72de3b..c4b0f14dc4c4 100644
---- a/pkgs/development/python-modules/app-model/default.nix
-+++ b/pkgs/development/python-modules/app-model/default.nix
-@@ -1,28 +1,29 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, hatch-vcs
-+, hatchling
- , in-n-out
- , psygnal
- , pydantic
-+, pydantic-compat
- , pytestCheckHook
- , pythonOlder
- , typing-extensions
--, hatch-vcs
--, hatchling
- }:
- 
- buildPythonPackage rec {
-   pname = "app-model";
--  version = "0.2.2";
--  format = "pyproject";
-+  version = "0.2.4";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "pyapp-kit";
--    repo = pname;
-+    repo = "app-model";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-vo10BHUzvYlldAqTw/1LxgvSXgTM3LAls9jQIeB5LcU=";
-+    hash = "sha256-idie99ditHJG/6rv97LDaF71iTjjgJyhLiTrbkQmbts=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
-@@ -35,6 +36,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     psygnal
-     pydantic
-+    pydantic-compat
-     in-n-out
-     typing-extensions
-   ];
+- python310Packages.pytest-ansible <https://gist.github.com/natsukium/291d3ce539472b81e26ba8f66f421ae3>
+- python311Packages.pytest-ansible <https://gist.github.com/natsukium/07883dc01df843f891ed3f16af01a826>
+
+  18 packages built successfully:
+
+- ansible (python311Packages.ansible-core)
+- ansible-later
+- ansible-lint
+- ansible_2_15
+- kargo
+- molecule (python311Packages.molecule)
+- python310Packages.ansible-compat
+- python310Packages.ansible-core
+- python310Packages.ansible-kernel
+- python310Packages.ansible-runner
+- python310Packages.ansible-vault-rw
+- python310Packages.molecule
+- python310Packages.pytest-testinfra
+- python311Packages.ansible-compat
+- python311Packages.ansible-kernel
+- python311Packages.ansible-runner
+- python311Packages.ansible-vault-rw
+- python311Packages.pytest-testinfra

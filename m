@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: fix ipv6 detection compile error in configure script
-Date: Sat, 30 Dec 2023 18:13:36 +0000
-Message-ID: <277471.c1872577221@nixpkgs.nixlore.dev>
-In-Reply-To: <277471@nixpkgs.nixlore.dev>
-References: <277471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pint: 0.22 -> 0.23
+Date: Sat, 30 Dec 2023 18:35:30 +0000
+Message-ID: <277337.c1872580703@nixpkgs.nixlore.dev>
+In-Reply-To: <277337@nixpkgs.nixlore.dev>
+References: <277337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277471#issuecomment-1872577221
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277337#issuecomment-1872580703
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/curl/curl/commit/ae75db3527461248b0a7b1686df52200d28d83b9.patch
-
-Would pulling this patch be sufficient? I see the checked in patch only changes `configure.ac`, rather than both `configure` and `configure.ac`.
+Upstream doesn't mention any backwards incompatible changes, and CI is completely green, and changes are rather trivial, so I'm merging.

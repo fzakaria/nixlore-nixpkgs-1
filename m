@@ -1,27 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/archisteamfarm: don't use asf abbreviation for more clarity
-Date: Sat, 30 Dec 2023 13:56:23 +0000
-Message-ID: <272147.rc1438606695@nixpkgs.nixlore.dev>
-In-Reply-To: <272147.rc1437737782@nixpkgs.nixlore.dev>
-References: <272147@nixpkgs.nixlore.dev> <272147.rc1437737782@nixpkgs.nixlore.dev>
+Date: Sat, 30 Dec 2023 14:03:35 +0000
+Message-ID: <272147.c1872533804@nixpkgs.nixlore.dev>
+In-Reply-To: <272147@nixpkgs.nixlore.dev>
+References: <272147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272147#discussion_r1438606695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272147#issuecomment-1872533804
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/archisteamfarm.nix b/nixos/modules/services/games/archisteamfarm.nix
-> @@ -163,29 +166,29 @@ in
-> [...]
->          after = [ "network.target" ];
->          wantedBy = [ "multi-user.target" ];
->  
->          serviceConfig = mkMerge [
-> -          (mkIf (cfg.dataDir == "/var/lib/asf") {
-> -            StateDirectory = "asf";
-> +          (mkIf (cfg.dataDir == stateDirectory) {
-> +            StateDirectory = "archisteamfarm";
-
-That's odd. Is your state version is 24.05?
+Reproduced the eval error locally with `nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f . -qaP --xml --out-path --show-trace --no-allow-import-from-derivation --meta --show-trace >/dev/null`. It does not occur on the parent commit.

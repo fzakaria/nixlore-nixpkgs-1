@@ -1,17 +1,22 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaults: init at 0.6.1
-Date: Sat, 30 Dec 2023 20:15:00 +0000
-Message-ID: <277746.r1799586007@nixpkgs.nixlore.dev>
-In-Reply-To: <277746@nixpkgs.nixlore.dev>
-References: <277746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oatmeal: init at 0.12.3
+Date: Sat, 30 Dec 2023 20:22:26 +0000
+Message-ID: <277622.rc1438705653@nixpkgs.nixlore.dev>
+In-Reply-To: <277622.patch.ed41690b2fdb@nixpkgs.nixlore.dev>
+References: <277622@nixpkgs.nixlore.dev> <277622.patch.ed41690b2fdb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277746#pullrequestreview-1799586007
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277622#discussion_r1438705653
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5006,6 +5006,15 @@
+>        fingerprint = "9484 44FC E03B 05BA 5AB0  591E C37B 1C1D 44C7 86EE";
+>      }];
+>    };
+> +  dustinblackman = {
 
-Reviewed-by: Lurkki14 <Lurkki14@users.noreply.github.com>
+Please, add yourself to maintainers list as separate commit.

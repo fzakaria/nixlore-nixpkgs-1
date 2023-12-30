@@ -1,19 +1,27 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sing-box: 1.7.6 -> 1.7.7
-Date: Sat, 30 Dec 2023 05:54:37 +0000
-Message-ID: <277652.r1799415036@nixpkgs.nixlore.dev>
-In-Reply-To: <277652@nixpkgs.nixlore.dev>
-References: <277652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mgitstatus: init at 2.2
+Date: Sat, 30 Dec 2023 05:57:05 +0000
+Message-ID: <277597.rc1438476689@nixpkgs.nixlore.dev>
+In-Reply-To: <277597.rc1438395650@nixpkgs.nixlore.dev>
+References: <277597@nixpkgs.nixlore.dev> <277597.rc1438395650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277652#pullrequestreview-1799415036
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277597#discussion_r1438476689
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mg/mgitstatus/package.nix b/pkgs/by-name/mg/mgitstatus/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin $out/man/man1
+> +    install -m 755 mgitstatus $out/bin/${pname}
+> +    install mgitstatus.1 $out/man/man1
 
-Only suggestion that is not mandatory would be to add a `meta.mainProgram`. But changes LGTM.
-
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+That is what should happen, IMO. Which means I probably should update the `man` install command to explicitly specify `pname` as well.

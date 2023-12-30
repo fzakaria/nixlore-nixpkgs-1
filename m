@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "antheas" <antheas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kode-mono: 1.018 -> 1.201
-Date: Sat, 30 Dec 2023 10:17:11 +0000
-Message-ID: <277700.patch.7beadc875db9@nixpkgs.nixlore.dev>
-In-Reply-To: <277700@nixpkgs.nixlore.dev>
-References: <277700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] handheld-daemon: init at 1.1.0
+Date: Sat, 30 Dec 2023 10:20:31 +0000
+Message-ID: <277661.rc1438545843@nixpkgs.nixlore.dev>
+In-Reply-To: <277661.patch.b960a217bd35@nixpkgs.nixlore.dev>
+References: <277661@nixpkgs.nixlore.dev> <277661.patch.b960a217bd35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277700/commits/7beadc875db9ed5296ad22cb954202a27281ecfc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661#discussion_r1438545843
+X-GitHub-Login: antheas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/kode-mono/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    hidapi=${hidapi}/lib/
+> +    test -d $hidapi || { echo "ERROR: $hidapi doesn't exist, please update/fix this build expression."; exit 1; }
+> +    sed -i -e "s|libhidapi|$hidapi/libhidapi|" src/hhd/controller/lib/hid.py
+> +  '';
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/lib/udev/
+> +    cp -r $src/usr/lib/udev/rules.d $out/lib/udev/rules.d
 
-diff --git a/pkgs/data/fonts/kode-mono/default.nix b/pkgs/data/fonts/kode-mono/default.nix
-index 3210633a7c0f..9792590c46d3 100644
---- a/pkgs/data/fonts/kode-mono/default.nix
-+++ b/pkgs/data/fonts/kode-mono/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "kode-mono";
--  version = "1.018";
-+  version = "1.201";
- 
-   src = fetchzip {
-     url = "https://github.com/isaozler/kode-mono/releases/download/${finalAttrs.version}/kode-mono-fonts.zip";
--    hash = "sha256-ITz37lO0+bQd156WKBT8bcz8571kMiJGKepGCCVxaJU=";
-+    hash = "sha256-ssrs79Rg4izFCI2j6jHkFvBLcMgwIm3NAQzeX7QRMTE=";
-     stripRoot = false;
-   };
- 
+Make sure the output path does not need /usr, because on arch and fedora it does.

@@ -1,41 +1,57 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "LukasKnuth" <LukasKnuth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octodns: move pytestCheckHook to nativeCheckInputs
-Date: Sat, 30 Dec 2023 16:19:59 +0000
-Message-ID: <277747.patch.bda241c1be94@nixpkgs.nixlore.dev>
-In-Reply-To: <277747@nixpkgs.nixlore.dev>
-References: <277747@nixpkgs.nixlore.dev>
+Subject: Netdata: agent was built with --disable-cloud
+Date: Sat, 30 Dec 2023 16:22:05 +0000
+Message-ID: <277748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277747/commits/bda241c1be949d710146f5f7768cd5cb8120671b
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277748
+X-GitHub-Login: LukasKnuth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/octodns/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+### Describe the bug
+The netdata agent installed by the `netdata` package can not be connected to the Netdata Cloud offering. It will fail with the error message:
 
-diff --git a/pkgs/tools/networking/octodns/default.nix b/pkgs/tools/networking/octodns/default.nix
-index 56226c29d0e9..21b554aaf063 100644
---- a/pkgs/tools/networking/octodns/default.nix
-+++ b/pkgs/tools/networking/octodns/default.nix
-@@ -32,7 +32,6 @@ buildPythonPackage rec {
-   nativeBuildInputs = [
-     setuptools
-     wheel
--    pytestCheckHook
-   ];
- 
-   propagatedBuildInputs = [
-@@ -44,6 +43,10 @@ buildPythonPackage rec {
-     pyyaml
-   ];
- 
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-   pythonImportsCheck = [ "octodns" ];
- 
-   passthru.withProviders = ps: let
+> This agent was built with --disable-cloud and cannot be claimed
+
+### Steps To Reproduce
+
+**Either** follow the "adding node" steps at https://wiki.nixos.org/wiki/Netdata, the last step will fail with the above error.
+
+**Or** use the following nix config:
+
+```
+config.services.netdata = {
+  enable = true;
+  claimTokenFile = "/home/lukas/netdata-token.txt";
+};
+```
+
+When applying the config, the `netdata.service` will fail to start and `journalctl -xeu netdata.service` will show the same error message as above.
+
+### Expected behavior
+The netdata service registers with the cloud and becomes available.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"aarch64-linux"`
+ - host os: `Linux 6.1.69, NixOS, 23.11 (Tapir), 23.11.2217.d02d818f22c7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/277748

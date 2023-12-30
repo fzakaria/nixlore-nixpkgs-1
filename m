@@ -1,54 +1,75 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] linux: avoid re-adding unsupported kernel branches (4.14) in this case in updater scripts
-Date: Sat, 30 Dec 2023 11:36:42 +0000
-Message-ID: <277708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linux/hardened: read min supported kernel from kernels-org.json
+Date: Sat, 30 Dec 2023 11:36:43 +0000
+Message-ID: <277708.patch.af7fc05959a5@nixpkgs.nixlore.dev>
+In-Reply-To: <277708@nixpkgs.nixlore.dev>
+References: <277708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277708/commits/af7fc05959a5962d25275bb451d4f943443a7746
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This one isn't 4.14 anymore and that should've been updated while
+removing 4.14, but is easy to miss.
 
-As pointed out by @alyssais : https://github.com/NixOS/nixpkgs/pull/274275#issuecomment-1872198407
+Since it's not expected that we have versions older than the oldest
+mainline version from `kernels-org.json`, determine the minimum
+supported version by reading it from there.
 
-* Added a textfile indicating the oldest supported kernel branch (currently 4.19) and use that for the hardened updater: fd6404922513bded6ee3d3db11fe96724aa9892a
-* Also take oldest supported branch into account when generating kernels-org.json: cdbffe4c58426b4e7adf8e4302ce4654bca6cd08
-* Remove leftover 4.14 information.
-* <del>Decided to also push the kernel updates that I made while testing the script :) </del> done in #278085
+Also, this means lesser places to update when dropping old kernels.
 
-## Things done
+This needs an additional change for the mainline updater to make sure
+that no older versions appear there[1]. This will be implemented in
+the next commit.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1] At the time of implementing this, the oldest supported kernel was
+    4.19, however 4.14 wasn't EOL yet and thus still picked up by the
+    mainline updater.
 ---
+ pkgs/os-specific/linux/kernel/hardened/update.py | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277708
-base-commit: 9c56ece502191959e5dffcfbd0055c8ccc1a2f0a
+diff --git a/pkgs/os-specific/linux/kernel/hardened/update.py b/pkgs/os-specific/linux/kernel/hardened/update.py
+index ce54c2980758..cb624ebe86b9 100755
+--- a/pkgs/os-specific/linux/kernel/hardened/update.py
++++ b/pkgs/os-specific/linux/kernel/hardened/update.py
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env nix-shell
+-#! nix-shell -i python -p "python3.withPackages (ps: [ps.pygithub])" git gnupg
++#! nix-shell -i python -p "python3.withPackages (ps: [ps.pygithub ps.packaging])" git gnupg
+ 
+ # This is automatically called by ../update.sh.
+ 
+@@ -27,6 +27,8 @@ from typing import (
+ from github import Github
+ from github.GitRelease import GitRelease
+ 
++from packaging.version import parse as parse_version, Version
++
+ VersionComponent = Union[int, str]
+ Version = List[VersionComponent]
+ 
+@@ -39,6 +41,11 @@ Patch = TypedDict("Patch", {
+ })
+ 
+ 
++def read_min_kernel_branch() -> List[str]:
++    with open(NIXPKGS_KERNEL_PATH / "kernels-org.json") as f:
++        return list(parse_version(sorted(json.load(f).keys())[0]).release)
++
++
+ @dataclass
+ class ReleaseInfo:
+     version: Version
+@@ -51,7 +58,7 @@ NIXPKGS_PATH = HERE.parents[4]
+ HARDENED_GITHUB_REPO = "anthraxx/linux-hardened"
+ HARDENED_TRUSTED_KEY = HERE / "anthraxx.asc"
+ HARDENED_PATCHES_PATH = HERE / "patches.json"
+-MIN_KERNEL_VERSION: Version = [4, 14]
++MIN_KERNEL_VERSION: Version = read_min_kernel_branch()
+ 
+ 
+ def run(*args: Union[str, Path]) -> subprocess.CompletedProcess[bytes]:

@@ -1,27 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dustinblackman" <dustinblackman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aioftp: 0.21.4 -> 0.22.2
-Date: Sat, 30 Dec 2023 17:29:55 +0000
-Message-ID: <277755.c1872570225@nixpkgs.nixlore.dev>
-In-Reply-To: <277755@nixpkgs.nixlore.dev>
-References: <277755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oatmeal: init at 0.12.3
+Date: Sat, 30 Dec 2023 17:31:04 +0000
+Message-ID: <277622.c1872570395@nixpkgs.nixlore.dev>
+In-Reply-To: <277622@nixpkgs.nixlore.dev>
+References: <277622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277755#issuecomment-1872570225
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277622#issuecomment-1872570395
+X-GitHub-Login: dustinblackman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277755` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Thank you for your contribution. Please keep the maintainer addition and the package addition commits separate.
 
-  2 packages failed to build:
 
-- python311Packages.sunpy
-- python311Packages.sunpy.dist
+@WolfangAukang I appreciate the feedback! With the comment from @onemoresuza, I'm going to rework this to play nice with `buildRustPackage`
 
-  4 packages built:
+> I've made some changes based on your branch
 
-- python311Packages.aioftp
-- python311Packages.aioftp.dist
-- python311Packages.parfive
-- python311Packages.parfive.dist
+@onemoresuza This is great stuff, thanks a lot! The patch file you've put in is quite large, I think I can make changes to make this better! Let's keep chatting in https://github.com/dustinblackman/oatmeal/issues/7

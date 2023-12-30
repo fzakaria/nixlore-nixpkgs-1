@@ -1,15 +1,20 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Image repart improvements
-Date: Sat, 30 Dec 2023 00:38:20 +0000
-Message-ID: <277633.c1872407302@nixpkgs.nixlore.dev>
-In-Reply-To: <277633@nixpkgs.nixlore.dev>
-References: <277633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] build-support/emacs: refactor
+Date: Sat, 30 Dec 2023 00:46:35 +0000
+Message-ID: <277634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277633#issuecomment-1872407302
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277634
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test appliance-repart-image
+Bot-based backport to `release-23.11`, triggered by a label in #277327.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277634
+base-commit: 780debeb3c33da05aaeacae91d935edca83991f0

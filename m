@@ -1,42 +1,31 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] renode-unstable: init at 1.14.0+20231229gita76dac0ae
-Date: Sat, 30 Dec 2023 18:01:43 +0000
-Message-ID: <277761.patch.db4f3f38315b@nixpkgs.nixlore.dev>
-In-Reply-To: <277761@nixpkgs.nixlore.dev>
-References: <277761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hysteria: 2.2.2 -> 2.2.3
+Date: Sat, 30 Dec 2023 18:04:21 +0000
+Message-ID: <277696.rc1438672161@nixpkgs.nixlore.dev>
+In-Reply-To: <277696.rc1438609389@nixpkgs.nixlore.dev>
+References: <277696@nixpkgs.nixlore.dev> <277696.rc1438609389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277761/commits/db4f3f38315b4b953d58a47440901a1ff10bc318
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277696#discussion_r1438672161
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- pkgs/by-name/re/renode-unstable/package.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
- create mode 100644 pkgs/by-name/re/renode-unstable/package.nix
+> diff --git a/pkgs/tools/networking/hysteria/default.nix b/pkgs/tools/networking/hysteria/default.nix
+> @@ -4,16 +4,16 @@
+> [...]
+> +    hash = "sha256-xvnshGDQ69yXZ5BnEYAhoJOXG0uZ0lZRnp/rdnmNAkE=";
+>    };
+>  
+> -  vendorHash = "sha256-ErU1yEtSuMVkoJv9hyaE4OZS5o7GxuleoK0Q9BI2skw=";
+> +  vendorHash = "sha256-zjj5MhCVQbsLwZs7LcGhozXGmfzFrDipNsEswiseMYI=";
+>    proxyVendor = true;
+>  
+>    ldflags = [
 
-diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
-new file mode 100644
-index 000000000000..b94692a119ac
---- /dev/null
-+++ b/pkgs/by-name/re/renode-unstable/package.nix
-@@ -0,0 +1,16 @@
-+{ renode
-+, fetchurl
-+, buildUnstable ? true
-+}:
-+
-+(renode.override {
-+  inherit buildUnstable;
-+}).overrideAttrs (finalAttrs: _: {
-+  pname = "renode-unstable";
-+  version = "1.14.0+20231229gita76dac0ae";
-+
-+  src = fetchurl {
-+    url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-portable.tar.gz";
-+    hash = "sha256-fvwNN3sT8VZ7XJPrfpAbjSiuAB274QhuPeekwz0AU3c=";
-+  };
-+})
+> The `hysteria version` output does not seem to provide the right version.
+> 
+> IMHO, maybe we might need check again `-X main.appVersion=${version}` and probably replace it with `-X cmd.appVersion`.
+
+Thanks!

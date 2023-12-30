@@ -1,15 +1,17 @@
-From: "shikanime" <shikanime@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] crc: 2.15.0 -> 2.30.0, fix build and update, refactor
-Date: Sat, 30 Dec 2023 15:37:09 +0000
-Message-ID: <277701.c1872550328@nixpkgs.nixlore.dev>
-In-Reply-To: <277701@nixpkgs.nixlore.dev>
-References: <277701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mgitstatus: init at 2.2
+Date: Sat, 30 Dec 2023 15:41:31 +0000
+Message-ID: <277597.r1799567462@nixpkgs.nixlore.dev>
+In-Reply-To: <277597@nixpkgs.nixlore.dev>
+References: <277597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277701#issuecomment-1872550328
-X-GitHub-Login: shikanime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277597#pullrequestreview-1799567462
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@katexochen You're right, it's my bad, I completely missed the invitation on a couple of occasions. It isn't really obvious, afaik the missing Microshift was the only problem that prevented the package to run properly, before it was using CDK.
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>

@@ -1,55 +1,83 @@
 From: "Guanpeng Xu" <herberteuler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/23] yourkit-java: convert profiler.ico into a PNG file
-Date: Sat, 30 Dec 2023 23:21:29 +0000
-Message-ID: <277811.patch.935e4b3ba2a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/23] yourkit-java: refactor
+Date: Sat, 30 Dec 2023 23:21:30 +0000
+Message-ID: <277811.patch.606bfe729898@nixpkgs.nixlore.dev>
 In-Reply-To: <277811@nixpkgs.nixlore.dev>
 References: <277811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277811/commits/935e4b3ba2a2fcf307e350f7e9f09b7c87ef9be6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277811/commits/606bfe729898d3733c24dbb42e0804d81da2fd03
 X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/yourkit-java/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../tools/yourkit-java/default.nix            | 21 ++++++++++---------
+ .../yourkit-java/forbid-desktop-item-creation |  7 +++----
+ 2 files changed, 14 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/development/tools/yourkit-java/default.nix b/pkgs/development/tools/yourkit-java/default.nix
-index b1e37a507b3e..f52b82059528 100644
+index f52b82059528..b60f0904de4f 100644
 --- a/pkgs/development/tools/yourkit-java/default.nix
 +++ b/pkgs/development/tools/yourkit-java/default.nix
-@@ -2,6 +2,7 @@
- , lib
- , stdenv
- , copyDesktopItems
-+, imagemagick
- , makeDesktopItem
- , jre
- }:
-@@ -36,9 +37,9 @@ stdenv.mkDerivation rec {
-     hash = "sha256-fJk39cQEU924FViCwTcISIyhiwJEviVeqxLiNQifRis=";
+@@ -14,23 +14,23 @@ let
+             else if system == "aarch64=linux" then "arm64"
+             else throw "Unsupported system";
+ 
++  version = "2023.9-b103";
++
+   desktopItem = makeDesktopItem {
+-    name = "Yourkit JavaProfiler";
+-    exec = "yourkit-java-profiler";
+-    comment = "Award winning, fully featured low overhead profiler for Java EE and Java SE platforms";
+-    desktopName = "YourKit JavaProfiler";
+     type = "Application";
++    name = "Yourkit Java Profiler " + version;
++    exec = "yourkit-java-profiler";
+     icon = "yourkit-java-profiler";
++    categories = [ "Development" "Java" "Profiling" ];
+     terminal = false;
+-    categories = [ "Development" ];
+-    startupWMClass = "yourkit-java-profiler";
+-    startupNotify = false;
++    startupWMClass = "YourKit Java Profiler";
++    desktopName = "YourKit Java Profiler";
    };
+ in
+ stdenv.mkDerivation rec {
+-  pname = "yourkit-java";
++  inherit version;
  
--  buildInputs = [ jre ];
-+  nativeBuildInputs = [ copyDesktopItems imagemagick ];
+-  version = "2023.9-b103";
++  pname = "yourkit-java";
  
--  nativeBuildInputs = [ copyDesktopItems ];
-+  buildInputs = [ jre ];
- 
-   desktopItems = [ desktopItem ];
- 
-@@ -54,7 +55,11 @@ stdenv.mkDerivation rec {
-     for i in attach integrate profiler; do
-         mv $out/bin/$i.sh $out/bin/yourkit-java-$i
-     done
--    mv $out/bin/profiler.ico $out/bin/yourkit-java-profiler.ico
-+    mkdir -p $out/share/icons
-+    convert $out/bin/profiler.ico\[0] \
-+            -size 256x256 \
-+            $out/share/icons/yourkit-java-profiler.png
-+    rm $out/bin/profiler.ico
-     sed -i -e 's|JAVA_EXE="$YD/jre64/bin/java"|JAVA_EXE=${jre}/bin/java|' \
+   src = fetchzip {
+     url = "https://download.yourkit.com/yjp/${vPath version}/YourKit-JavaProfiler-${version}-${arch}.zip";
+@@ -64,7 +64,8 @@ stdenv.mkDerivation rec {
          $out/bin/yourkit-java-profiler
      # Use our desktop item, which will be purged when this package
+     # gets removed
+-    sed -i -e "2isource $out/bin/forbid-desktop-item-creation" \
++    sed -i -e "/^YD=/isource $out/bin/forbid-desktop-item-creation\\
++        " \
+         $out/bin/yourkit-java-profiler
+ 
+     runHook postInstall
+diff --git a/pkgs/development/tools/yourkit-java/forbid-desktop-item-creation b/pkgs/development/tools/yourkit-java/forbid-desktop-item-creation
+index 2c496d13f513..4b5ba60c606b 100644
+--- a/pkgs/development/tools/yourkit-java/forbid-desktop-item-creation
++++ b/pkgs/development/tools/yourkit-java/forbid-desktop-item-creation
+@@ -1,9 +1,8 @@
+-CONFIG_DIR=$HOME/.yjp/config
+-if [ ! -d $CONFIG_DIR ]; then
+-    mkdir -p $CONFIG_DIR
++if [ ! -d $YS ]; then
++    mkdir -p $YS
+ fi
+ 
+-REGISTRY=$CONFIG_DIR/registry8.xml
++REGISTRY=$YS/registry8.xml
+ if [ ! -e $REGISTRY ]; then
+     cat >$REGISTRY <<EOF
+ <?xml version="1.0" encoding="UTF-8" standalone="no"?>

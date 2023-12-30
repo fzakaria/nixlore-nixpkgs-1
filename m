@@ -1,136 +1,51 @@
-From: "happysalada" <raphael@megzari.com>
+From: "Ferdi265" <Ferdi265@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: fix cuda support; integrate upstream
-Date: Sat, 30 Dec 2023 11:49:03 +0000
-Message-ID: <277709.patch.47fc482e58db@nixpkgs.nixlore.dev>
-In-Reply-To: <277709@nixpkgs.nixlore.dev>
-References: <277709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wl-mirror: 0.14.2 -> 0.15.0
+Date: Sat, 30 Dec 2023 11:57:07 +0000
+Message-ID: <277710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277709/commits/47fc482e58db71ece395f385d9cd3eebfa235911
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277710
+X-GitHub-Login: Ferdi265
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-cpp/package.nix | 61 +++++++++++++++------------
- 1 file changed, 33 insertions(+), 28 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index ee23810c3547..85ddf9c2dd6f 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -5,7 +5,6 @@
- , fetchpatch
- , nix-update-script
- , stdenv
--, symlinkJoin
- 
- , config
- , cudaSupport ? config.cudaSupport
-@@ -17,30 +16,19 @@
- , openclSupport ? false
- , clblast
- 
--, openblasSupport ? !rocmSupport
-+, blasSupport ? !rocmSupport && !cudaSupport
- , openblas
- , pkg-config
-+, metalSupport ? stdenv.isDarwin && stdenv.isAarch64 && !openclSupport
- }:
- 
--assert lib.assertMsg
--  (lib.count lib.id [openclSupport openblasSupport rocmSupport] == 1)
--  "llama-cpp: exactly one  of openclSupport, openblasSupport and rocmSupport should be enabled";
--
- let
--  cudatoolkit_joined = symlinkJoin {
--    name = "${cudaPackages.cudatoolkit.name}-merged";
--    paths = [
--      cudaPackages.cudatoolkit.lib
--      cudaPackages.cudatoolkit.out
--    ] ++ lib.optionals (lib.versionOlder cudaPackages.cudatoolkit.version "11") [
--      # for some reason some of the required libs are in the targets/x86_64-linux
--      # directory; not sure why but this works around it
--      "${cudaPackages.cudatoolkit}/targets/${stdenv.system}"
--    ];
--  };
--  metalSupport = stdenv.isDarwin && stdenv.isAarch64;
-+  # It's necessary to consistently use backendStdenv when building with CUDA support,
-+  # otherwise we get libstdc++ errors downstream.
-+  # cuda imposes an upper bound on the gcc version, e.g. the latest gcc compatible with cudaPackages_11 is gcc11
-+  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
- in
--stdenv.mkDerivation (finalAttrs: {
-+effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
-   version = "1710";
- 
-@@ -67,25 +55,42 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace '[bundle pathForResource:@"ggml-metal" ofType:@"metal"];' "@\"$out/bin/ggml-metal.metal\";"
-   '';
- 
--  nativeBuildInputs = [ cmake ] ++ lib.optionals openblasSupport [ pkg-config ];
-+  nativeBuildInputs = [ cmake ] ++ lib.optionals blasSupport [ pkg-config ] ++ lib.optionals cudaSupport [
-+    cudaPackages.cuda_nvcc
- 
--  buildInputs = lib.optionals metalSupport
-+    # TODO: Replace with autoAddDriverRunpath
-+    # once https://github.com/NixOS/nixpkgs/pull/275241 has been merged
-+    cudaPackages.autoAddOpenGLRunpathHook
-+  ];
-+
-+  buildInputs = lib.optionals effectiveStdenv.isDarwin
-     (with darwin.apple_sdk.frameworks; [
-       Accelerate
-       CoreGraphics
-       CoreVideo
-       Foundation
--      MetalKit
-     ])
--  ++ lib.optionals cudaSupport [
--    cudatoolkit_joined
--  ] ++ lib.optionals rocmSupport [
-+  ++ lib.optionals metalSupport (with darwin.apple_sdk.frameworks; [
-+    MetalKit
-+  ])
-+  ++ lib.optionals cudaSupport (with cudaPackages; [
-+    cuda_cccl.dev # <nv/target>
-+
-+    # A temporary hack for reducing the closure size, remove once cudaPackages
-+    # have stopped using lndir: https://github.com/NixOS/nixpkgs/issues/271792
-+    cuda_cudart.dev
-+    cuda_cudart.lib
-+    cuda_cudart.static
-+    libcublas.dev
-+    libcublas.lib
-+    libcublas.static
-+  ]) ++ lib.optionals rocmSupport [
-     rocmPackages.clr
-     rocmPackages.hipblas
-     rocmPackages.rocblas
-   ] ++ lib.optionals openclSupport [
-     clblast
--  ] ++ lib.optionals openblasSupport [
-+  ] ++ lib.optionals blasSupport [
-     openblas
-   ];
- 
-@@ -109,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals openclSupport [
-     "-DLLAMA_CLBLAST=ON"
-   ]
--  ++ lib.optionals openblasSupport [
-+  ++ lib.optionals blasSupport [
-     "-DLLAMA_BLAS=ON"
-     "-DLLAMA_BLAS_VENDOR=OpenBLAS"
-   ];
-@@ -140,7 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = licenses.mit;
-     mainProgram = "llama-cpp-main";
-     maintainers = with maintainers; [ dit7ya elohmeier ];
--    broken = stdenv.isDarwin && stdenv.isx86_64;
-+    broken = (effectiveStdenv.isDarwin && effectiveStdenv.isx86_64) || lib.count lib.id [openclSupport blasSupport rocmSupport cudaSupport] == 0;
-     platforms = platforms.unix;
-   };
- })
+This PR updates wl-mirror to release [0.15.0](https://github.com/Ferdi265/wl-mirror/releases/tag/v0.15.0); notable new features are the `--fullscreen` and `--fullscreen-output` options.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@Synthetica9 @twitchyliquid64
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277710
+base-commit: 92574976de5a256639268160dc9ade98d512fe67

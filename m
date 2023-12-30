@@ -1,19 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: fix ipv6 detection compile error in configure script
-Date: Sat, 30 Dec 2023 18:40:12 +0000
-Message-ID: <277471.r1799579548@nixpkgs.nixlore.dev>
-In-Reply-To: <277471@nixpkgs.nixlore.dev>
-References: <277471@nixpkgs.nixlore.dev>
+Subject: Re: Pianoteq stopped working with Pipewire after upgrade to Nixos-23-11
+Date: Sat, 30 Dec 2023 19:15:27 +0000
+Message-ID: <277373.c1872586946@nixpkgs.nixlore.dev>
+In-Reply-To: <277373@nixpkgs.nixlore.dev>
+References: <277373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277471#pullrequestreview-1799579548
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277373#issuecomment-1872586946
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Two great reasons this is written the way that it is.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Never used Pipewire personally... I replaced my sound config with yours and I got no sound at all. Pavucontrol says "Establishing connection to PulseAudio. Please wait".
+BTW https://wiki.nixos.org/wiki/PipeWire says to set `sound.enabled = false;` unlike your config... I tried that too and still got no sound :man_shrugging:

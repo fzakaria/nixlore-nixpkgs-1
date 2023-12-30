@@ -1,19 +1,21 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mullvad: 2023.5 -> 2023.6
-Date: Sat, 30 Dec 2023 21:39:36 +0000
-Message-ID: <277268.r1799590617@nixpkgs.nixlore.dev>
-In-Reply-To: <277268@nixpkgs.nixlore.dev>
-References: <277268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: add palette-nvim and obsidian-nvim
+Date: Sat, 30 Dec 2023 21:55:39 +0000
+Message-ID: <277537.c1872613852@nixpkgs.nixlore.dev>
+In-Reply-To: <277537@nixpkgs.nixlore.dev>
+References: <277537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277268#pullrequestreview-1799590617
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277537#issuecomment-1872613852
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 277537` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for the PR! I've verified I can now use Mullvad with these changes.
+  3 packages built:
 
-Reviewed-by: msfjarvis <msfjarvis@users.noreply.github.com>
+- vimPlugins.obsidian-nvim
+- vimPlugins.palette-nvim
+- vimPlugins.veil-nvim

@@ -1,15 +1,15 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: 2.1.2 -> 2.2.1
-Date: Sat, 30 Dec 2023 19:31:17 +0000
-Message-ID: <277340.c1872589403@nixpkgs.nixlore.dev>
-In-Reply-To: <277340@nixpkgs.nixlore.dev>
-References: <277340@nixpkgs.nixlore.dev>
+Subject: Re: Isso cannot write to database despite permissions being correct
+Date: Sat, 30 Dec 2023 19:56:16 +0000
+Message-ID: <277199.c1872593633@nixpkgs.nixlore.dev>
+In-Reply-To: <277199@nixpkgs.nixlore.dev>
+References: <277199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277340#issuecomment-1872589403
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277199#issuecomment-1872593633
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[2.2.1 was released](https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.2.1) in the meantime which fixed a regression in 2.2.0.
+cc @asbachb, author of the module

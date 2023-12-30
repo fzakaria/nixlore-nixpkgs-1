@@ -1,27 +1,15 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaults: init at 0.6.1
-Date: Sat, 30 Dec 2023 18:18:17 +0000
-Message-ID: <277746.rc1438675608@nixpkgs.nixlore.dev>
-In-Reply-To: <277746.patch.67d6a417bf07@nixpkgs.nixlore.dev>
-References: <277746@nixpkgs.nixlore.dev> <277746.patch.67d6a417bf07@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] renode-unstable: init at 1.14.0+20231229gita76dac0ae, renode: init at 1.14.0
+Date: Sat, 30 Dec 2023 18:19:01 +0000
+Message-ID: <277761.c1872578165@nixpkgs.nixlore.dev>
+In-Reply-To: <277761@nixpkgs.nixlore.dev>
+References: <277761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277746#discussion_r1438675608
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277761#issuecomment-1872578165
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vaults/package.nix b/pkgs/by-name/va/vaults/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "GTK frontend for encrypted vaults supporting gocryptfs and CryFS for encryption.";
-> +    homepage = "https://mpobaschnig.github.io/vaults/";
-> +    changelog = "https://github.com/mpobaschnig/vaults/releases/tag/${version}";
-> +    license = licenses.gpl3;
-> +    maintainers = with maintainers; [ benneti ];
-
-`meta.mainProgram` should be set
+If @katyo and @thoughtpolice are interested in co-maintaining it, they are more than welcome. Would either of you be interested in doing so?

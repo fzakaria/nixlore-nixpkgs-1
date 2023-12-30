@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] filebot: 5.1.1 -> 5.1.2
-Date: Sat, 30 Dec 2023 15:21:41 +0000
-Message-ID: <274955.merged.1703949701@nixpkgs.nixlore.dev>
-In-Reply-To: <274955@nixpkgs.nixlore.dev>
-References: <274955@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=E2=80=9Cnix-env_--upgrade=E2=80=9D_says_=E2=80=9CUnsupport?= =?utf-8?q?ed_Nix_system:_aarch64-darwin=E2=80=9D?=
+Date: Sat, 30 Dec 2023 18:11:30 +0000
+Message-ID: <274817.c1872576910@nixpkgs.nixlore.dev>
+In-Reply-To: <274817@nixpkgs.nixlore.dev>
+References: <274817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274955
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274817#issuecomment-1872576910
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 02f138bb9f7d88a4126612286bfc7703e56ac90e.
+Over on #276413, @holymonson notes that the problems seems to have been introduced in 8e800cedaf24f5ad9717463b809b0beef7677000.

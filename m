@@ -1,58 +1,64 @@
 From: "Brenton Simpson" <appsforartists@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] handheld-daemon: use kebab-case instead of camelCase for service name
-Date: Sat, 30 Dec 2023 06:11:23 +0000
-Message-ID: <277661.patch.f571033ce013@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] handheld-daemon: 1.0.8 -> 1.1.0
+Date: Sat, 30 Dec 2023 06:11:24 +0000
+Message-ID: <277661.patch.f939675e04ac@nixpkgs.nixlore.dev>
 In-Reply-To: <277661@nixpkgs.nixlore.dev>
 References: <277661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661/commits/f571033ce013a416c744bd3d3ffc0fe525dbe3a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661/commits/f939675e04ac34d91b2d549a105de4b7b1446255
 X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2405.section.md   | 2 +-
- nixos/modules/services/hardware/handheld-daemon.nix | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ha/handheld-daemon/package.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 3ddc2f781bd9..994f64215461 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -22,7 +22,7 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
--- [Handheld Daemon](https://github.com/hhd-dev/hhd), support for gaming handhelds like the Legion Go, ROG Ally, and GPD Win. Available as [services.handheldDaemon](#opt-services.handheldDaemon.enable).
-+- [Handheld Daemon](https://github.com/hhd-dev/hhd), support for gaming handhelds like the Legion Go, ROG Ally, and GPD Win. Available as [services.handheld-daemon](#opt-services.handheld-daemon.enable).
- 
- - [Guix](https://guix.gnu.org), a functional package manager inspired by Nix. Available as [services.guix](#opt-services.guix.enable).
- 
-diff --git a/nixos/modules/services/hardware/handheld-daemon.nix b/nixos/modules/services/hardware/handheld-daemon.nix
-index a513ed7ddf8e..81859bf5b122 100644
---- a/nixos/modules/services/hardware/handheld-daemon.nix
-+++ b/nixos/modules/services/hardware/handheld-daemon.nix
-@@ -4,10 +4,10 @@
- , ...
+diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
+index f590665a8292..e037c4da7086 100644
+--- a/pkgs/by-name/ha/handheld-daemon/package.nix
++++ b/pkgs/by-name/ha/handheld-daemon/package.nix
+@@ -1,19 +1,21 @@
+ { config
+ , fetchFromGitHub
+ , hidapi
++, kmod
+ , lib
+ , python3
++, toybox
  }:
- with lib; let
--  cfg = config.services.handheldDaemon;
-+  cfg = config.services.handheld-daemon;
- in
- {
--  options.services.handheldDaemon = {
-+  options.services.handheld-daemon = {
-     enable = mkEnableOption "Enable Handheld Daemon";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "handheld-daemon";
+-  version = "1.0.8";
++  version = "1.1.0";
+   format = "pyproject";
  
-     user = mkOption {
-@@ -23,7 +23,7 @@ in
-     services.udev.packages = [ pkgs.handheld-daemon ];
-     systemd.packages = [ pkgs.handheld-daemon ];
+   src = fetchFromGitHub {
+     owner = "hhd-dev";
+     repo = "hhd";
+-    rev = "6cb83a9833eebc81bd27bed57eb68ece15cdd7a6";
+-    hash = "sha256-YfBi5UKaB+v+eDI8rcvqkogAYRU2kTc0NqvakhKxBOE=";
++    rev = "abe34c6841476f5b41afe30ee18ff3e510402d68";
++    hash = "sha256-ovLC1BQ98jUaDEMPBzWma4TYSzTF+yE/cMemFdJmqlE=";
+   };
  
--    systemd.services.handheldDaemon = {
-+    systemd.services.handheld-daemon = {
-       description = "Handheld Daemon";
+   pythonPath = with python3.pkgs; [
+@@ -22,12 +24,11 @@ python3.pkgs.buildPythonApplication rec {
+     rich
+   ];
  
-       wantedBy = [ "multi-user.target" ];
+-  nativeBuildInputs = with python3.pkgs; [
+-    setuptools
+-  ];
+-
+-  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3.pkgs; [
+     hidapi
++    kmod
++    setuptools
++    toybox
+   ];
+ 
+   # handheld-daemon contains a fork of the python module `hid`, so this hook

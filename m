@@ -1,27 +1,27 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/pam: Add option for ssh-agent auth's trusted authorized_keys files
-Date: Sat, 30 Dec 2023 21:33:12 +0000
-Message-ID: <277620.rc1438721765@nixpkgs.nixlore.dev>
-In-Reply-To: <277620.rc1438439789@nixpkgs.nixlore.dev>
-References: <277620@nixpkgs.nixlore.dev> <277620.rc1438439789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaults: init at 0.6.1
+Date: Sat, 30 Dec 2023 21:33:41 +0000
+Message-ID: <277746.rc1438721862@nixpkgs.nixlore.dev>
+In-Reply-To: <277746.rc1438675608@nixpkgs.nixlore.dev>
+References: <277746@nixpkgs.nixlore.dev> <277746.rc1438675608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277620#discussion_r1438721765
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277746#discussion_r1438721862
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -1031,6 +1031,24 @@ in
+> diff --git a/pkgs/by-name/va/vaults/package.nix b/pkgs/by-name/va/vaults/package.nix
+> @@ -0,0 +1,85 @@
 > [...]
-> +          the keys that will be trusted by the `pam_ssh_agent_auth` module.
+> +  ];
 > +
-> +          The following patterns are expanded when interpreting the path:
-> +          - `%f` and `%H` respectively expand to the fully-qualified and short hostname ;
-> +          - `%u` expands to the username ;
-> +          - `~` or `%h` expands to the user's home directory.
-> +
-> +          **NOTE: Trusting `authorized_keys` files in the user's home directory is an insecure configuration.**
+> +  meta = with lib; {
+> +    description = "GTK frontend for encrypted vaults supporting gocryptfs and CryFS for encryption.";
+> +    homepage = "https://mpobaschnig.github.io/vaults/";
+> +    changelog = "https://github.com/mpobaschnig/vaults/releases/tag/${version}";
+> +    license = licenses.gpl3;
+> +    maintainers = with maintainers; [ benneti ];
 
-Thanks, I had forgotten about this  ^^'
+The "defaults to pname" is now urban legend.

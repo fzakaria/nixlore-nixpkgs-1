@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "shirok1" <shirok1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bravado-core: 6.1.0 -> 6.6.1
-Date: Sat, 30 Dec 2023 15:14:12 +0000
-Message-ID: <276750.merged.1703949252@nixpkgs.nixlore.dev>
-In-Reply-To: <276750@nixpkgs.nixlore.dev>
-References: <276750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dosbox-staging: fix Darwin build
+Date: Sat, 30 Dec 2023 15:14:27 +0000
+Message-ID: <276944.c1872546299@nixpkgs.nixlore.dev>
+In-Reply-To: <276944@nixpkgs.nixlore.dev>
+References: <276944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276750
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276944#issuecomment-1872546299
+X-GitHub-Login: shirok1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c73edc4d261808d2e08641ebfbda8548d75def5b.
+@AndersonTorres

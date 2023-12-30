@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/logseq-webapp: init; logseq-webapp: init at 0.10.3
-Date: Sat, 30 Dec 2023 12:00:33 +0000
-Message-ID: <273532.c1872514025@nixpkgs.nixlore.dev>
-In-Reply-To: <273532@nixpkgs.nixlore.dev>
-References: <273532@nixpkgs.nixlore.dev>
+Subject: Re: Opt-in for running `installCheckPhase` on cross builds
+Date: Sat, 30 Dec 2023 14:34:26 +0000
+Message-ID: <273110.c1872539085@nixpkgs.nixlore.dev>
+In-Reply-To: <273110@nixpkgs.nixlore.dev>
+References: <273110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273532#issuecomment-1872514025
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273110#issuecomment-1872539085
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I tried to compile from source but unfortunately it is very difficult. I'll have a look if there might be something to configure in the web app and update this PR
+> IMO emulation is a fragile hack, and we should only be using it where it's absolutely necessary. I don't think install checks rise to that bar.
+
+Sounds reasonable and understandable, but wanted to bring it up before deciding things on my own there because I didn't feel qualified to judge that on my own given that I'm not too experienced in tinkering with CPU arch emulators.
+
+For @roberth's suggestion there's #273815 for discussion already, so I'd close this now, thanks!

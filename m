@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "luleyleo" <luleyleo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.graphene: fix build
-Date: Sat, 30 Dec 2023 02:38:52 +0000
-Message-ID: <275856.rc1438460703@nixpkgs.nixlore.dev>
-In-Reply-To: <275856.patch.1f6fe852a6b8@nixpkgs.nixlore.dev>
-References: <275856@nixpkgs.nixlore.dev> <275856.patch.1f6fe852a6b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] templ: init at 0.2.476
+Date: Sat, 30 Dec 2023 09:59:17 +0000
+Message-ID: <275851.rc1438538686@nixpkgs.nixlore.dev>
+In-Reply-To: <275851.rc1438457431@nixpkgs.nixlore.dev>
+References: <275851@nixpkgs.nixlore.dev> <275851.rc1438457431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275856#discussion_r1438460703
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275851#discussion_r1438538686
+X-GitHub-Login: luleyleo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/graphene/default.nix b/pkgs/development/libraries/graphene/default.nix
-> @@ -11,18 +11,22 @@
+> diff --git a/pkgs/development/tools/templ/default.nix b/pkgs/development/tools/templ/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
->  stdenv.mkDerivation rec {
->    pname = "graphene";
->    version = "1.10.8";
->  
-> -  outputs = [ "out" "dev" "devdoc" ]
-> +  outputs = [ "out" "dev" ]
-> +    ++ lib.optionals withDocumentation [ "devdoc" ]
->      ++ lib.optionals (stdenv.hostPlatform == stdenv.buildPlatform) [ "installedTests" ];
+> +    "postgres"
+> +    "orm"
+> +    "database"
+> +    "postgresql"
+> +    "mssql"
+> +    "sqlite3"
+> +    "sqlboiler"
+> +  ];
 
-Maybe make this also dependent on `withIntrospection` since the installed tests will be broken without the wrapping.
+Ah, they were leftovers from the app I based this off from. I've removed them.

@@ -1,48 +1,71 @@
-From: "lsf1re" <lsf1re@users.noreply.github.com>
+From: "Little Starfire" <ltstf1re@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neonmodem: init at 1.0.4
-Date: Sat, 30 Dec 2023 06:08:02 +0000
-Message-ID: <277660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neonmodem: init at 1.0.4
+Date: Sat, 30 Dec 2023 06:08:03 +0000
+Message-ID: <277660.patch.7712838f289f@nixpkgs.nixlore.dev>
+In-Reply-To: <277660@nixpkgs.nixlore.dev>
+References: <277660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277660/commits/7712838f289f3c823eade15e30e263f00016e52f
 X-GitHub-Login: lsf1re
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Neon Modem Overdrive
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ne/neonmodem/package.nix | 46 +++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/ne/neonmodem/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277660
-base-commit: 413b4dddcf16f300dd9c7330c8fe13e04e71e445
+diff --git a/pkgs/by-name/ne/neonmodem/package.nix b/pkgs/by-name/ne/neonmodem/package.nix
+new file mode 100644
+index 000000000000..364a84580fcd
+--- /dev/null
++++ b/pkgs/by-name/ne/neonmodem/package.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++}:
++
++buildGoModule rec {
++  pname = "neonmodem";
++  version = "1.0.4";
++
++  src = fetchFromGitHub {
++    owner = "mrusme";
++    repo = "neonmodem";
++    rev = "v${version}";
++    hash = "sha256-gc3uPck+2ecqpRtnkvjlTX6H4Dsvn4iynhZEJsNO1bo=";
++  };
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  vendorHash = "sha256-EGltrOKPHpgRNYspIv7LuGJ6SvCtp7TGap/DBa8yHZg=";
++
++  ldflags = [
++    "-w"
++    "-s"
++    "-X github.com/mrusme/neonmodem/config.VERSION=v${version}"
++  ];
++
++  postInstall = ''
++    export HOME=$(mktemp -d)
++    mkdir -p $HOME/.cache
++    touch $HOME/.cache/neonmodem.log # must create this file or neonmodem will not generate completitions
++    installShellCompletion --cmd neonmodem \
++      --bash <($out/bin/neonmodem completion bash) \
++      --fish <($out/bin/neonmodem completion fish) \
++      --zsh <($out/bin/neonmodem completion zsh)
++  '';
++
++  meta = with lib; {
++    description = "Neon Modem Overdrive";
++    homepage = "https://neonmodem.com/";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ ltstf1re ];
++  };
++}

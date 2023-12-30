@@ -1,17 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fagg" <fagg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.pytest-mock
-Date: Sat, 30 Dec 2023 05:42:26 +0000
-Message-ID: <277591.c1872459725@nixpkgs.nixlore.dev>
-In-Reply-To: <277591@nixpkgs.nixlore.dev>
-References: <277591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtsam: init at 4.2
+Date: Sat, 30 Dec 2023 05:47:08 +0000
+Message-ID: <277630.c1872460235@nixpkgs.nixlore.dev>
+In-Reply-To: <277630@nixpkgs.nixlore.dev>
+References: <277630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277591#issuecomment-1872459725
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277630#issuecomment-1872460235
+X-GitHub-Login: fagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python 3.12 support on master is not yet stable.
-Many packages will be available with python3.12 when the current staging-next cycle is merged into master.
-https://nixpk.gs/pr-tracker.html?pr=271586
+> Were you able to build this from source? I see the process according to the documentation is straightforward, so it could be worthy to try it.
+
+Yes.

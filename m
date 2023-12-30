@@ -1,77 +1,40 @@
 From: "Isidor Zeuner" <nix@quidecco.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] alsa-lib: provide wrapper for run-time access to plugins
-Date: Sat, 30 Dec 2023 21:22:44 +0000
-Message-ID: <277793.patch.26ae57c0161c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] timidity: fix ALSA plugins load path
+Date: Sat, 30 Dec 2023 21:22:45 +0000
+Message-ID: <277793.patch.16ed8f4973aa@nixpkgs.nixlore.dev>
 In-Reply-To: <277793@nixpkgs.nixlore.dev>
 References: <277793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277793/commits/26ae57c0161ce22f385896f2f1aced6cb0ede9fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277793/commits/16ed8f4973aac8b42b0e499c3f9b40c29f45535a
 X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../al/alsa-lib-with-plugins/package.nix      | 52 +++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/al/alsa-lib-with-plugins/package.nix
+ pkgs/tools/misc/timidity/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/al/alsa-lib-with-plugins/package.nix b/pkgs/by-name/al/alsa-lib-with-plugins/package.nix
-new file mode 100644
-index 000000000000..4388884f75a6
---- /dev/null
-+++ b/pkgs/by-name/al/alsa-lib-with-plugins/package.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, pkgs
-+, alsa-lib
-+, plugins ? [ pkgs.alsa-plugins ]
-+, lndir
-+, symlinkJoin
-+, runCommand
-+}:
-+let
-+  merged = symlinkJoin { name = "alsa-plugins-merged"; paths = plugins; };
-+in
-+runCommand "${alsa-lib.pname}-${alsa-lib.version}" {
-+  meta = with lib; {
-+    description = "wrapper to ease access to ALSA plugins";
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ gm6k ];
-+  };
-+  outputs = alsa-lib.outputs;
-+} (
-+    (
-+      lib.concatMapStringsSep "\n" (
-+        output: ''
-+          mkdir ${builtins.placeholder output}
-+          ${lndir}/bin/lndir ${lib.attrByPath [output] null alsa-lib} \
-+            ${builtins.placeholder output}
-+        ''
-+      ) alsa-lib.outputs
-+    ) + ''
-+    cp -r ${merged}/lib/alsa-lib $out/lib
-+    (
-+      echo $out | wc -c
-+      echo ${alsa-lib} | wc -c
-+    ) | xargs echo | grep -q "^\(.*\) \1$" || (
-+      echo cannot binary patch
-+      exit 1
-+    )
-+    rm $out/lib/libasound.la
-+    rm $out/lib/libasound.so.?.?.?
-+    rm $dev/lib/pkgconfig/alsa.pc
-+    rm $dev/nix-support/propagated-build-inputs
-+    cp ${alsa-lib}/lib/libasound.la $out/lib
-+    cp ${alsa-lib}/lib/libasound.so.?.?.? $out/lib
-+    cp ${alsa-lib.dev}/lib/pkgconfig/alsa.pc $dev/lib/pkgconfig
-+    cp ${alsa-lib.dev}/nix-support/propagated-build-inputs $dev/nix-support
-+    sed -i \
-+        $out/lib/libasound.la \
-+        $out/lib/libasound.so.?.?.? \
-+        $dev/lib/pkgconfig/alsa.pc \
-+        $dev/nix-support/propagated-build-inputs \
-+      -e "s@${alsa-lib}@$out@g"
-+  ''
-+)
+diff --git a/pkgs/tools/misc/timidity/default.nix b/pkgs/tools/misc/timidity/default.nix
+index 65d154476f02..9f189f0e30f6 100644
+--- a/pkgs/tools/misc/timidity/default.nix
++++ b/pkgs/tools/misc/timidity/default.nix
+@@ -7,7 +7,7 @@
+ , libobjc
+ , libjack2
+ , ncurses
+-, alsa-lib
++, alsa-lib-with-plugins
+ , buildPackages
+ }:
+ 
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     libjack2
+     ncurses
+   ] ++ lib.optionals stdenv.isLinux [
+-    alsa-lib
++    alsa-lib-with-plugins
+   ] ++ lib.optionals stdenv.isDarwin [
+     CoreAudio
+     libobjc

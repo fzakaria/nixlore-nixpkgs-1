@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Libargon2 does not properly update LD_LIBRARY_PATH (Fatal error: exception Dl.DL_error("libargon2.so.1: cannot open shared object file: No such file or directory"))
-Date: Sat, 30 Dec 2023 07:48:01 +0000
-Message-ID: <277559.c1872476559@nixpkgs.nixlore.dev>
-In-Reply-To: <277559@nixpkgs.nixlore.dev>
-References: <277559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: 3.34.1 -> 3.34.2
+Date: Sat, 30 Dec 2023 07:48:18 +0000
+Message-ID: <277598.merged.1703922498@nixpkgs.nixlore.dev>
+In-Reply-To: <277598@nixpkgs.nixlore.dev>
+References: <277598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277559#issuecomment-1872476559
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277598
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It installs without fail
-
-How are you installing libargon? And can you provide a sample nix expression that reproduces this issue?
+Merged into master as 3c992ffd301946108fb5a23172b07b192fa28213.

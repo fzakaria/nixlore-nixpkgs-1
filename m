@@ -1,17 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "sielicki" <sielicki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/switch-to-configuration: add sysinit-reactivation.target
-Date: Fri, 29 Dec 2023 00:25:12 +0000
-Message-ID: <271067.r1798529376@nixpkgs.nixlore.dev>
-In-Reply-To: <271067@nixpkgs.nixlore.dev>
-References: <271067@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Homarr
+Date: Sat, 30 Dec 2023 04:42:31 +0000
+Message-ID: <271344.c1872450898@nixpkgs.nixlore.dev>
+In-Reply-To: <271344@nixpkgs.nixlore.dev>
+References: <271344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271067#pullrequestreview-1798529376
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271344#issuecomment-1872450898
+X-GitHub-Login: sielicki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+took a quick look at this, probably blocked by https://github.com/NixOS/nixpkgs/issues/254369

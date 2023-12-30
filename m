@@ -1,15 +1,27 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htmx-lsp: init at 0.1.0
-Date: Sat, 30 Dec 2023 07:26:24 +0000
-Message-ID: <277475.c1872473555@nixpkgs.nixlore.dev>
-In-Reply-To: <277475@nixpkgs.nixlore.dev>
-References: <277475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treedome: init at 0.3.3
+Date: Sat, 30 Dec 2023 07:41:36 +0000
+Message-ID: <277459.rc1438495564@nixpkgs.nixlore.dev>
+In-Reply-To: <277459.rc1438466041@nixpkgs.nixlore.dev>
+References: <277459@nixpkgs.nixlore.dev> <277459.rc1438466041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277475#issuecomment-1872473555
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277459#discussion_r1438495564
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao thanks, change made. Is there somewhere I should be looking to be aware of changes like the `pkgs/by-name` hierarchy (assuming its relatively new)? This is the first I'd heard of it
+> diff --git a/pkgs/by-name/tr/treedome/package.nix b/pkgs/by-name/tr/treedome/package.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  # WEBKIT_DISABLE_COMPOSITING_MODE essential in NVIDIA + compositor https://github.com/NixOS/nixpkgs/issues/212064#issuecomment-1400202079
+> +  postFixup = ''
+> +    wrapProgram "$out/bin/treedome" \
+> +      --set WEBKIT_DISABLE_COMPOSITING_MODE 1
+
+Should occur as soon as its opened

@@ -1,49 +1,88 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ansible_2_13: remove
-Date: Sat, 30 Dec 2023 12:45:08 +0000
-Message-ID: <277719.patch.5ea284d4f402@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.pytest-ansible: 4.1.1 -> 24.1.1
+Date: Sat, 30 Dec 2023 12:45:09 +0000
+Message-ID: <277719.patch.722d7cdbb427@nixpkgs.nixlore.dev>
 In-Reply-To: <277719@nixpkgs.nixlore.dev>
 References: <277719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277719/commits/5ea284d4f402aea4e9a1cbc6fb735d7bb98c8d4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277719/commits/722d7cdbb42712097b7f186c7f1a62935985f6b0
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/aliases.nix      | 1 +
- pkgs/top-level/all-packages.nix | 7 -------
- 2 files changed, 1 insertion(+), 7 deletions(-)
+Diff: https://github.com/ansible/pytest-ansible/compare/refs/tags/v4.1.1...v24.1.1
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1ac9881862f3..399ef302fe6d 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -70,6 +70,7 @@ mapAliases ({
-   amtk = throw "amtk has been renamed to libgedit-amtk and is now maintained by Gedit Technology"; # Added 2023-12-31
-   angelfish = libsForQt5.kdeGear.angelfish; # Added 2021-10-06
-   ansible_2_12 = throw "Ansible 2.12 goes end of life in 2023/05 and can't be supported throughout the 23.05 release cycle"; # Added 2023-05-16
-+  ansible_2_13 = throw "Ansible 2.13 goes end of life in 2023/11"; # Added 2023-12-30
-   apacheAnt_1_9 = throw "Ant 1.9 has been removed since it's not used in nixpkgs anymore"; # Added 2023-11-12
-   antimicroX = antimicrox; # Added 2021-10-31
-   arcanPackages = throw "arcanPackages was removed and its sub-attributes were promoted to top-level"; # Added 2023-11-26
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index af30b8c5b60c..175c25638e68 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18275,13 +18275,6 @@ with pkgs;
-       hash = "sha256-ThuzNPDDImq0jFme/knNX+A/JdRVi8BsJ0reK6PiV2o=";
-     };
-   }));
--  ansible_2_13 = python3Packages.toPythonApplication (python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
--    version = "2.13.10";
--    src = oldAttrs.src.override {
--      inherit version;
--      hash = "sha256-1LQKSq+GDe9sLJ6K1SAfhoPj59fY4hRjxtWepPixLfc=";
--    };
--  }));
+Changelog: https://github.com/ansible-community/pytest-ansible/releases/tag/v24.1.1
+---
+ .../python-modules/pytest-ansible/default.nix   | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-ansible/default.nix b/pkgs/development/python-modules/pytest-ansible/default.nix
+index 1a83d0ed064f..705c578f3bd5 100644
+--- a/pkgs/development/python-modules/pytest-ansible/default.nix
++++ b/pkgs/development/python-modules/pytest-ansible/default.nix
+@@ -1,29 +1,30 @@
+ { lib
+ , stdenv
++, ansible-compat
+ , ansible-core
+ , buildPythonPackage
+ , coreutils
+ , fetchFromGitHub
++, packaging
+ , pytest
+ , pytestCheckHook
+ , pythonOlder
+ , setuptools
+ , setuptools-scm
+-, wheel
+ }:
  
-   ansible-doctor = callPackage ../tools/admin/ansible/doctor.nix { };
+ buildPythonPackage rec {
+   pname = "pytest-ansible";
+-  version = "4.1.1";
+-  format = "pyproject";
++  version = "24.1.1";
++  pyproject = true;
  
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchFromGitHub {
+     owner = "ansible";
+     repo = "pytest-ansible";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-51DQ+NwD454XaYLuRxriuWRZ8uTSX3ZpadXdxs7FspQ=";
++    hash = "sha256-UPQx+CGJgaK4XVNngtzzncSueQN9LWh1gMmH5nGtPNk=";
+   };
+ 
+   postPatch = ''
+@@ -34,7 +35,6 @@ buildPythonPackage rec {
+   nativeBuildInputs = [
+     setuptools
+     setuptools-scm
+-    wheel
+   ];
+ 
+   buildInputs = [
+@@ -43,6 +43,8 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     ansible-core
++    ansible-compat
++    packaging
+   ];
+ 
+   nativeCheckInputs = [
+@@ -77,6 +79,9 @@ buildPythonPackage rec {
+     # These tests fail in the Darwin sandbox
+     "tests/test_adhoc.py"
+     "tests/test_adhoc_result.py"
++  ] ++ lib.optionals (lib.versionAtLeast ansible-core.version "2.16") [
++    # Test fail in the NixOS environment
++    "tests/test_adhoc.py"
+   ];
+ 
+   pythonImportsCheck = [

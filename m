@@ -1,70 +1,51 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: opencv4.tests: passthru tests broken
-Date: Sat, 30 Dec 2023 23:23:36 +0000
-Message-ID: <277812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libminc: 2.4.05 -> 2.4.06
+Date: Sat, 30 Dec 2023 23:25:44 +0000
+Message-ID: <277813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277812
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277813
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-Encountered by Ofborg in https://github.com/NixOS/nixpkgs/pull/274860
+Routine update.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-```bash
-❯ nix run github:Mic92/nix-fast-build -- --flake github:NixOS/nixpkgs/master#legacyPackages.x86_64-linux.opencv4.tests
-/build/source/modules/calib3d/test/test_usac.cpp:224: Failure                                                                                                                                                        
-Expected: (num_found_inliers) > (0.8 * inl_size), actual: 17 vs 539.2                                                                                                                                                
-[  FAILED  ] Calib3d/usac_Essential.accuracy/3, where GetParam() = USAC_FAST (67 ms)                                                                                                                                 
-[ RUN      ] Calib3d/usac_Essential.accuracy/4, where GetParam() = USAC_MAGSAC                                                                                                                                       
-/build/source/modules/calib3d/test/test_usac.cpp:224: Failure
-Expected: (num_found_inliers) > (0.8 * inl_size), actual: 33 vs 420
-/build/source/modules/calib3d/test/test_usac.cpp:224: Failure
-Expected: (num_found_inliers) > (0.8 * inl_size), actual: 25 vs 539.2
-/build/source/modules/calib3d/test/test_usac.cpp:224: Failure
-Expected: (num_found_inliers) > (0.8 * inl_size), actual: 20 vs 779.2
-[  FAILED  ] Calib3d/usac_Essential.accuracy/4, where GetParam() = USAC_MAGSAC (66 ms)
-[ RUN      ] Calib3d/usac_Essential.maxiters/0, where GetParam() = USAC_DEFAULT
-[       OK ] Calib3d/usac_Essential.maxiters/0 (5 ms) 
-...
-[----------] 10 tests from Calib3d/usac_Essential (336 ms total)
+The dependency tree is now too large for `nixpkgs-review` to build on my laptop but all the direct dependencies build fine.
 
-[----------] Global test environment tear-down
-[==========] 151 tests from 63 test cases ran. (36441 ms total)
-[  PASSED  ] 147 tests.
-[  FAILED  ] 4 tests, listed below:
-[  FAILED  ] usac_testUsacParams.accuracy
-[  FAILED  ] Calib3d/usac_Essential.accuracy/0, where GetParam() = USAC_DEFAULT
-[  FAILED  ] Calib3d/usac_Essential.accuracy/3, where GetParam() = USAC_FAST
-[  FAILED  ] Calib3d/usac_Essential.accuracy/4, where GetParam() = USAC_MAGSAC
-...
-```
-### Notify maintainers
+## Things done
 
-@basvandijk
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-❯ nix flake metadata github:NixOS/nixpkgs/master
-Resolved URL:  github:NixOS/nixpkgs/master
-Locked URL:    github:NixOS/nixpkgs/9f434bd436e2bb5615827469ed651e30c26daada
-Description:   A collection of packages for the Nix package manager
-Path:          /nix/store/5aaqkp98b98zyjvmq594a7lnyxbhw8hy-source
-Revision:      9f434bd436e2bb5615827469ed651e30c26daada
-Last modified: 2023-12-30 22:22:45
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/277812
+GitHub: https://github.com/NixOS/nixpkgs/pull/277813
+base-commit: 9f434bd436e2bb5615827469ed651e30c26daada

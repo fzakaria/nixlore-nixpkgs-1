@@ -1,31 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rasmus-kirk" <rasmus-kirk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] universal-android-debloater: init at 0.6.1
-Date: Fri, 29 Dec 2023 18:07:22 +0000
-Message-ID: <269661.rc1438359496@nixpkgs.nixlore.dev>
-In-Reply-To: <269661.rc1437989684@nixpkgs.nixlore.dev>
-References: <269661@nixpkgs.nixlore.dev> <269661.rc1437989684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/flood: init
+Date: Sat, 30 Dec 2023 07:12:07 +0000
+Message-ID: <269726.c1872471153@nixpkgs.nixlore.dev>
+In-Reply-To: <269726@nixpkgs.nixlore.dev>
+References: <269726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269661#discussion_r1438359496
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269726#issuecomment-1872471153
+X-GitHub-Login: rasmus-kirk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/universal-android-debloater/package.nix b/pkgs/by-name/un/universal-android-debloater/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +
-> +  preCheck = ''
-> +    export HOME="$(mktemp -d)"
-> +  '';
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/uad_gui \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ fontconfig freetype libglvnd xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrandr ]} \
+Just a suggestion, but maybe add a `dataDir` or option like with `services.rtorrent.dataDir`? If I have lots of services running, I much prefer configuring the stateful directories myself. Take a look at #277220 for this.
 
-> Can we avoid LD_LIBRARY_PATH somehow?
+Also, do we not need to create the flood user and group in this module? Something like:
 
-This suggestion is crazy and will probably blow up lots of things started from that shell.
+```nix
+    users.users = mkIf (cfg.user == "flood") {
+      flood = {
+        group = cfg.group;
+        isSystemUser = true;
+      };
+    };
 
-I think we can keep it for the wrapper if there is no good alternative.
+    users.groups = mkIf (cfg.group == "flood") {
+      flood = {};
+    };
+```

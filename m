@@ -1,51 +1,61 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] semantik: 1.2.7 -> 1.2.10
-Date: Sat, 30 Dec 2023 01:28:16 +0000
-Message-ID: <277641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] semantik: 1.2.7 -> 1.2.10
+Date: Sat, 30 Dec 2023 01:28:17 +0000
+Message-ID: <277641.patch.b4ec17e29184@nixpkgs.nixlore.dev>
+In-Reply-To: <277641@nixpkgs.nixlore.dev>
+References: <277641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277641/commits/b4ec17e29184219379df59a6989206a5afbd6a01
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-fixes https://github.com/NixOS/nixpkgs/issues/277452
-
-also unmark broken on aarch64-linux
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/semantik/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277641
-base-commit: 32f27641a0ffc60ef734b2ea338fe5eb56cd6641
+diff --git a/pkgs/applications/office/semantik/default.nix b/pkgs/applications/office/semantik/default.nix
+index 5ceb37b411c1..94179a31e6d7 100644
+--- a/pkgs/applications/office/semantik/default.nix
++++ b/pkgs/applications/office/semantik/default.nix
+@@ -2,7 +2,6 @@
+ , lib
+ , mkDerivation
+ , fetchFromGitLab
+-, fetchpatch
+ , wafHook
+ , pkg-config
+ , cmake
+@@ -26,21 +25,16 @@
+ 
+ mkDerivation rec {
+   pname = "semantik";
+-  version = "1.2.7";
++  version = "1.2.10";
+ 
+   src = fetchFromGitLab {
+     owner = "ita1024";
+     repo = "semantik";
+     rev = "semantik-${version}";
+-    sha256 = "sha256-aXOokji6fYTpaeI/IIV+5RnTE2Cm8X3WfADf4Uftkss=";
++    hash = "sha256-qJ6MGxnxXcibF2qXZ2w7Ey/aBIEIx8Gg0dM2PnCl09Y=";
+   };
+ 
+   patches = [
+-    (fetchpatch {
+-      name = "fix-kdelibs4support.patch";
+-      url = "https://gitlab.com/ita1024/semantik/-/commit/a991265bd6e3ed6541f8ec099420bc08cc62e30c.patch";
+-      sha256 = "sha256-E4XjdWfUnqhmFJs9ORznHoXMDS9zHWNXvQIKKkN4AAo=";
+-    })
+     ./qt5.patch
+   ];
+ 
+@@ -96,5 +90,6 @@ mkDerivation rec {
+     homepage = "https://waf.io/semantik.html";
+     maintainers = [ maintainers.shamilton ];
+     platforms = platforms.linux;
++    mainProgram = "semantik";
+   };
+ }

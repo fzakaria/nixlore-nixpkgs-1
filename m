@@ -1,76 +1,49 @@
-From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] makeNugetSource: Avoid infinite recursion in meta
-Date: Sat, 30 Dec 2023 00:48:29 +0000
-Message-ID: <277635.patch.8a281b0de82a@nixpkgs.nixlore.dev>
-In-Reply-To: <277635@nixpkgs.nixlore.dev>
-References: <277635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] erlang: follow up 276984
+Date: Sat, 30 Dec 2023 00:48:34 +0000
+Message-ID: <277636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277635/commits/8a281b0de82a083a116dae586238095ba6f9ad1a
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277636
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../dotnet/make-nuget-source/default.nix      | 41 +++++++++----------
- 1 file changed, 19 insertions(+), 22 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/build-support/dotnet/make-nuget-source/default.nix b/pkgs/build-support/dotnet/make-nuget-source/default.nix
-index 48de65e8a881..1eda71ffb53a 100644
---- a/pkgs/build-support/dotnet/make-nuget-source/default.nix
-+++ b/pkgs/build-support/dotnet/make-nuget-source/default.nix
-@@ -5,34 +5,31 @@
- , deps ? []
- }:
- 
--let
--  nuget-source = stdenvNoCC.mkDerivation {
--    inherit name;
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  inherit name;
- 
--    nativeBuildInputs = [ python3 ];
-+  nativeBuildInputs = [ python3 ];
- 
--    buildCommand = ''
--      mkdir -p $out/{lib,share}
-+  buildCommand = ''
-+    mkdir -p $out/{lib,share}
- 
--      # use -L to follow symbolic links. When `projectReferences` is used in
--      # buildDotnetModule, one of the deps will be a symlink farm.
--      find -L ${lib.concatStringsSep " " deps} -type f -name '*.nupkg' -exec \
--        ln -s '{}' -t $out/lib ';'
-+    # use -L to follow symbolic links. When `projectReferences` is used in
-+    # buildDotnetModule, one of the deps will be a symlink farm.
-+    find -L ${lib.concatStringsSep " " deps} -type f -name '*.nupkg' -exec \
-+      ln -s '{}' -t $out/lib ';'
- 
--      # Generates a list of all licenses' spdx ids, if available.
--      # Note that this currently ignores any license provided in plain text (e.g. "LICENSE.txt")
--      python ${./extract-licenses-from-nupkgs.py} $out/lib > $out/share/licenses
--    '';
-+    # Generates a list of all licenses' spdx ids, if available.
-+    # Note that this currently ignores any license provided in plain text (e.g. "LICENSE.txt")
-+    python ${./extract-licenses-from-nupkgs.py} $out/lib > $out/share/licenses
-+  '';
- 
--    meta.description = description;
--  } // { # We need data from `$out` for `meta`, so we have to use overrides as to not hit infinite recursion.
--    meta = nuget-source.meta // {
--      licenses = let
--        # TODO: avoid IFD
--        depLicenses = lib.splitString "\n" (builtins.readFile "${nuget-source}/share/licenses");
-+  meta = {
-+    inherit description;
-+    licenses = let
-+      # TODO: avoid IFD
-+      depLicenses = lib.splitString "\n" (builtins.readFile "${finalAttrs.finalPackage}/share/licenses");
-       in lib.flatten (lib.forEach depLicenses (spdx:
-         lib.optionals (spdx != "") (lib.getLicenseFromSpdxId spdx)
-       ));
--    };
-   };
--in nuget-source
-+})
+Avoid repetition to improve code quality
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277636
+base-commit: 21d3b6284c75a138ecf35b948eaa58ca8ab879e3

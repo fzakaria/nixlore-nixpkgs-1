@@ -1,98 +1,49 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adtool: remove
-Date: Sat, 30 Dec 2023 03:30:20 +0000
-Message-ID: <277648.patch.fe2283f43508@nixpkgs.nixlore.dev>
-In-Reply-To: <277648@nixpkgs.nixlore.dev>
-References: <277648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sea-orm-cli: fix website link
+Date: Sat, 30 Dec 2023 03:38:19 +0000
+Message-ID: <277649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277648/commits/fe2283f43508bc8f5dbacaee42ec60d163db631f
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277649
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/adtool/default.nix | 46 -----------------------------
- pkgs/top-level/aliases.nix          |  1 +
- pkgs/top-level/all-packages.nix     |  2 --
- 3 files changed, 1 insertion(+), 48 deletions(-)
- delete mode 100644 pkgs/tools/admin/adtool/default.nix
+## Description of changes
 
-diff --git a/pkgs/tools/admin/adtool/default.nix b/pkgs/tools/admin/adtool/default.nix
-deleted file mode 100644
-index 62d6fa3803e3..000000000000
---- a/pkgs/tools/admin/adtool/default.nix
-+++ /dev/null
-@@ -1,46 +0,0 @@
--{ lib, stdenv, fetchurl, openldap }:
--
--stdenv.mkDerivation rec {
--  pname = "adtool";
--  version = "1.3.3";
--
--  src = fetchurl {
--    url = "https://gp2x.org/adtool/${pname}-${version}.tar.gz";
--    sha256  = "1awmpjamrwivi69i0j2fyrziy9s096ckviqd9c4llc3990mfsn4n";
--  };
--
--  configureFlags = [
--    "--sysconfdir=/etc"
--  ];
--
--  installFlags = [
--    "sysconfdir=$(out)/etc"
--  ];
--
--  buildInputs = [ openldap ];
--
--  # Workaround build failure on -fno-common toolchains like upstream
--  # gcc-10. Otherwise build fails as:
--  #   ld: ../../src/lib/libactive_directory.a(active_directory.o):/build/adtool-1.3.3/src/lib/active_directory.h:31:
--  #     multiple definition of `system_config_file'; adtool.o:/build/adtool-1.3.3/src/tools/../../src/lib/active_directory.h:31: first defined here
--  env.NIX_CFLAGS_COMPILE = "-fcommon";
--
--  enableParallelBuilding = true;
--
--  postInstall = ''
--    mkdir -p $out/share/doc/adtool
--    mv $out/etc/* $out/share/doc/adtool
--    rmdir $out/etc
--  '';
--
--  # It requires an LDAP server for tests
--  doCheck = false;
--
--  meta = with lib; {
--    description = "Active Directory administration utility for Unix";
--    homepage = "https://gp2x.org/adtool";
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ peterhoeg ];
--    broken = true; # does not link against recent libldap versions and unmaintained since 2017
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 300b15940cdf..0a3cf4cb1696 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -57,6 +57,7 @@ mapAliases ({
- 
-   AusweisApp2 = ausweisapp; # Added 2023-11-08
-   a4term = a4; # Added 2023-10-06
-+  adtool = throw "'adtool' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-12-30
-   aether = throw "aether has been removed from nixpkgs; upstream unmaintained, security issues"; # Added 2023-10-03
-   airfield = throw "airfield has been removed due to being unmaintained"; # Added 2023-05-19
-   alertmanager-bot = throw "alertmanager-bot is broken and has been archived by upstream" ; # Added 2023-07-28
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9498eeb390a6..56e5475ea122 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18281,8 +18281,6 @@ with pkgs;
- 
-   adreaper = callPackage ../tools/security/adreaper { };
- 
--  adtool = callPackage ../tools/admin/adtool { };
--
-   aeron = callPackage ../servers/aeron { };
- 
-   inherit (callPackage ../development/tools/alloy { })
+The link without the "www." part leads to a 404 page.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277649
+base-commit: 9fafaa30660e204bb27a35b3c608f03609705a5d

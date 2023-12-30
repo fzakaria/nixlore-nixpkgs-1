@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] catppuccin-gtk: add "float" as a tweak option
-Date: Sat, 30 Dec 2023 01:31:23 +0000
-Message-ID: <277458.c1872418851@nixpkgs.nixlore.dev>
-In-Reply-To: <277458@nixpkgs.nixlore.dev>
-References: <277458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyspellchecker: 0.7.2 -> 0.7.3
+Date: Sat, 30 Dec 2023 01:32:08 +0000
+Message-ID: <277444.r1799268046@nixpkgs.nixlore.dev>
+In-Reply-To: <277444@nixpkgs.nixlore.dev>
+References: <277444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277458#issuecomment-1872418851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277444#pullrequestreview-1799268046
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow the commit message conventions in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

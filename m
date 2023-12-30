@@ -1,12 +1,12 @@
 From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treedome: init at 0.3.3
-Date: Sat, 30 Dec 2023 07:42:06 +0000
-Message-ID: <277459.rc1438495694@nixpkgs.nixlore.dev>
+Date: Sat, 30 Dec 2023 08:47:07 +0000
+Message-ID: <277459.rc1438515940@nixpkgs.nixlore.dev>
 In-Reply-To: <277459.rc1438468114@nixpkgs.nixlore.dev>
 References: <277459@nixpkgs.nixlore.dev> <277459.rc1438468114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277459#discussion_r1438495694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277459#discussion_r1438515940
 X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    packageJSON = "${src}/package.json";
 
-~~You mean yarn.lock?~~
+btw, what about the yarn.lock, should I do the same too?
 
-ok I get it
+update:
+guess not https://github.com/NixOS/nixpkgs/blob/890d5d2b2a2cc2e7b026ff4882095874c29d0f6e/pkgs/development/tools/prettierd/default.nix#L20-L23

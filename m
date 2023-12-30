@@ -1,27 +1,29 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colstr: init at 1.0.0
-Date: Sat, 30 Dec 2023 11:37:38 +0000
-Message-ID: <276491.rc1438567505@nixpkgs.nixlore.dev>
-In-Reply-To: <276491.rc1436151627@nixpkgs.nixlore.dev>
-References: <276491@nixpkgs.nixlore.dev> <276491.rc1436151627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/roundcube: update nginx configuration
+Date: Sat, 30 Dec 2023 12:01:49 +0000
+Message-ID: <276496.rc1438574451@nixpkgs.nixlore.dev>
+In-Reply-To: <276496.rc1438374310@nixpkgs.nixlore.dev>
+References: <276496@nixpkgs.nixlore.dev> <276496.rc1438374310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276491#discussion_r1438567505
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276496#discussion_r1438574451
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/colstr/package.nix b/pkgs/by-name/co/colstr/package.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
+> @@ -142,26 +148,23 @@ in
 > [...]
-> +  pname = "colstr";
-> +  version = "1.0.0";
-> +
-> +  src = fetchFromGitea {
-> +    domain = "git.sleeping.town";
-> +    owner = "wonder";
-> +    repo = "colstr";
-> +    rev = version;
+> -          forceSSL = mkDefault true;
+> -          enableACME = mkDefault true;
+> +          root = cfg.package;
+>            locations."/" = {
+> -            root = cfg.package;
+>              index = "index.php";
+>              extraConfig = ''
+> -              location ~* \.php(/|$) {
 
-I don't feel like there is a shared opinion in the discussion about what to use now.
+> What we should do here though is to return a 404 on stuff that shouldn't be served, i.e. `bin`/`COPYING`/etc.. See also https://wiki.archlinux.org/title/Roundcube.
+
+Update.

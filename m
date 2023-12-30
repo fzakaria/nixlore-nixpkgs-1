@@ -1,38 +1,32 @@
 From: "Guanpeng Xu" <herberteuler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/23] yourkit-java: simplify the definition of arch
-Date: Sat, 30 Dec 2023 23:21:26 +0000
-Message-ID: <277811.patch.9283dcc91df8@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/23] yourkit-java: change the references to profiler.sh
+Date: Sat, 30 Dec 2023 23:21:27 +0000
+Message-ID: <277811.patch.b8ae983352a6@nixpkgs.nixlore.dev>
 In-Reply-To: <277811@nixpkgs.nixlore.dev>
 References: <277811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277811/commits/9283dcc91df816cb29f39c9fade5c1d8ea477f6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277811/commits/b8ae983352a67e50949886a600bfb8f66ee54b9f
 X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/yourkit-java/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/tools/yourkit-java/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/tools/yourkit-java/default.nix b/pkgs/development/tools/yourkit-java/default.nix
-index 22b446afb948..3d872d5e50b9 100644
+index 3d872d5e50b9..5448937a0393 100644
 --- a/pkgs/development/tools/yourkit-java/default.nix
 +++ b/pkgs/development/tools/yourkit-java/default.nix
-@@ -8,11 +8,10 @@
- let
-   vPath = v: lib.elemAt (lib.splitString "-" v) 0;
+@@ -47,6 +47,9 @@ stdenv.mkDerivation rec {
  
--  arch = if stdenv.targetPlatform.system == "x86_64-linux"
--         then "x64"
--         else if stdenv.targetPlatform.system == "aarch64-linux"
--         then "arm64"
--         else throw "Unsupported system";
-+  arch = let inherit (stdenv.targetPlatform) system;
-+         in if system == "x86_64-linux" then "x64"
-+            else if system == "aarch64=linux" then "arm64"
-+            else throw "Unsupported system";
- 
-   desktopItem = makeDesktopItem {
-     name = "Yourkit JavaProfiler";
+     mkdir -p $out
+     cp -pr bin lib license.html license-redist.txt probes samples $out
++    for i in attach integrate; do
++        sed -i -e 's|profiler.sh|yourkit-java-profiler|' $out/bin/$i.sh
++    done
+     for i in attach integrate profiler; do
+         mv $out/bin/$i.sh $out/bin/yourkit-java-$i
+     done

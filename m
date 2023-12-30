@@ -1,20 +1,17 @@
-From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS won't resume from `swapDevice` if `boot.initrd.systemd` is enabled
-Date: Sat, 30 Dec 2023 14:43:14 +0000
-Message-ID: <273053.c1872540583@nixpkgs.nixlore.dev>
-In-Reply-To: <273053@nixpkgs.nixlore.dev>
-References: <273053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Release 23.05] vaultwarden: Add VW_VERSION env to fix version detection
+Date: Sat, 30 Dec 2023 15:20:43 +0000
+Message-ID: <272572.r1799566046@nixpkgs.nixlore.dev>
+In-Reply-To: <272572@nixpkgs.nixlore.dev>
+References: <272572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273053#issuecomment-1872540583
-X-GitHub-Login: alexshpilkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272572#pullrequestreview-1799566046
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I'm currently using the following simple workaround for when there is in fact only one swap device in the system and no guessing by the initrd should be necessary:
+Approved.
 
-```nix
-boot.resumeDevice =
-  lib.mkIf (builtins.length config.swapDevices == 1) (builtins.head config.swapDevices).device;
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

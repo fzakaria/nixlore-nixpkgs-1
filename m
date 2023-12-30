@@ -1,49 +1,121 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P." <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weasis: init at 4.2.1
-Date: Sat, 30 Dec 2023 03:19:32 +0000
-Message-ID: <277646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weasis: init at 4.2.1
+Date: Sat, 30 Dec 2023 03:19:33 +0000
+Message-ID: <277646.patch.5369d84405a1@nixpkgs.nixlore.dev>
+In-Reply-To: <277646@nixpkgs.nixlore.dev>
+References: <277646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277646/commits/5369d84405a1bbd74393d1634ef8f412f2a38d26
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Weasis is a DICOM viewer available as a desktop application or as a web-based application.](https://github.com/nroduit/Weasis). Currently packaging it as a desktop application.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/we/weasis/package.nix | 80 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  4 ++
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/by-name/we/weasis/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277646
-base-commit: 63c4175cb0fb03cab301d7ba058e4937bec464e2
+diff --git a/pkgs/by-name/we/weasis/package.nix b/pkgs/by-name/we/weasis/package.nix
+new file mode 100644
+index 000000000000..4e15d43524fb
+--- /dev/null
++++ b/pkgs/by-name/we/weasis/package.nix
+@@ -0,0 +1,80 @@
++{ lib
++, stdenv
++, fetchzip
++, jre
++, copyDesktopItems
++, makeDesktopItem
++}:
++
++let
++  throwSystem = throw "Unsupported system: ${stdenv.system}";
++  platform = {
++    "x86_64-linux" = "linux-x86-64";
++  }.${stdenv.system} or throwSystem;
++
++in stdenv.mkDerivation rec {
++  pname = "weasis";
++  version = "4.2.1";
++
++  # Their build instructions indicate to use the packaging script
++  src = fetchzip {
++    url = "https://github.com/nroduit/Weasis/releases/download/v${version}/weasis-native.zip";
++    hash = "sha256-HDlylpe8cHZRaIXndfGh6XmUn8o2PQB1Av7hLCp679U=";
++    stripRoot = false;
++  };
++
++  nativeBuildInputs = [
++    copyDesktopItems
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "DICOMizer";
++      exec = "Dicomizer";
++      icon = "Dicomizer";
++      desktopName = "DICOMizer";
++      comment = "Convert standard images into DICOM";
++    })
++    (makeDesktopItem {
++      name = "Weasis";
++      exec = "Weasis";
++      icon = "Weasis";
++      desktopName = "Weasis";
++      comment = meta.description;
++    })
++  ];
++
++  postPatch = ''
++    patchShebangs ./build/script/package-weasis.sh
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    ./build/script/package-weasis.sh --no-installer --jdk ${jre}
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/{applications,pixmaps}
++
++    mv weasis-${platform}-jdk${lib.versions.major jre.version}-${version}/Weasis/* $out/
++    mv $out/lib/*.png $out/share/pixmaps/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Multipurpose standalone and web-based DICOM viewer with a highly modular architecture";
++    homepage = "https://weasis.org";
++    # Using changelog from releases as it is more accurate
++    changelog = "https://github.com/nroduit/Weasis/releases/tag/v${version}";
++    license = with lib.licenses; [ asl20 epl20 ];
++    maintainers = [ lib.maintainers.wolfangaukang ];
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "Weasis";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f49a57136e8a..3a18672b0e56 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41811,6 +41811,10 @@ with pkgs;
+ 
+   nix-store-gcs-proxy = callPackage ../tools/nix/nix-store-gcs-proxy { };
+ 
++  weasis = callPackage ../by-name/we/weasis/package.nix {
++    jre = jdk21;
++  };
++
+   webwormhole = callPackage ../tools/networking/webwormhole { };
+ 
+   werf = callPackage ../applications/networking/cluster/werf { };

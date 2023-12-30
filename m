@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: change position acmeLocation in nginx configuration
-Date: Sat, 30 Dec 2023 21:54:12 +0000
-Message-ID: <276260.c1872613709@nixpkgs.nixlore.dev>
-In-Reply-To: <276260@nixpkgs.nixlore.dev>
-References: <276260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: Add assertion for SSH-agent auth
+Date: Sat, 30 Dec 2023 22:20:03 +0000
+Message-ID: <276499.c1872617056@nixpkgs.nixlore.dev>
+In-Reply-To: <276499@nixpkgs.nixlore.dev>
+References: <276499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276260#issuecomment-1872613709
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276499#issuecomment-1872617056
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test acme
+Rebased to address merge conflict

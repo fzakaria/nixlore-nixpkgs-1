@@ -1,15 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libphonenumber: included libgeocoding is not reproducible
-Date: Sat, 30 Dec 2023 05:30:50 +0000
-Message-ID: <276443.c1872458258@nixpkgs.nixlore.dev>
-In-Reply-To: <276443@nixpkgs.nixlore.dev>
-References: <276443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.1.8 -> 0.1.9
+Date: Sat, 30 Dec 2023 06:48:05 +0000
+Message-ID: <276066.merged.1703918885@nixpkgs.nixlore.dev>
+In-Reply-To: <276066@nixpkgs.nixlore.dev>
+References: <276066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276443#issuecomment-1872458258
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276066
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated bug title to match the actual derivation attrpath. Not sure why the pname for `libphonenumber` is just `phonenumber`, we should fix that...
+Merged into master as 15e70943fd8c6f9da2ab0ad09d8d616598d151e3.

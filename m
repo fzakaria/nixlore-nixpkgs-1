@@ -1,17 +1,25 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: capitalise startupWMClass desktop attribute
-Date: Sat, 30 Dec 2023 22:12:07 +0000
-Message-ID: <277784.r1799592423@nixpkgs.nixlore.dev>
-In-Reply-To: <277784@nixpkgs.nixlore.dev>
-References: <277784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] renode-unstable: init at 1.14.0+20231229gita76dac0ae, renode: init at 1.14.0
+Date: Sat, 30 Dec 2023 22:13:43 +0000
+Message-ID: <277761.rc1438731102@nixpkgs.nixlore.dev>
+In-Reply-To: <277761.patch.3e98c29d350f@nixpkgs.nixlore.dev>
+References: <277761@nixpkgs.nixlore.dev> <277761.patch.3e98c29d350f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277784#pullrequestreview-1799592423
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277761#discussion_r1438731102
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
+> @@ -0,0 +1,109 @@
+> +{ stdenv
+> +, lib
+> +, fetchurl
+> +, autoPatchelfHook
+> +, writeScript
+> +
 
-Reviewed-by: Ralith <Ralith@users.noreply.github.com>
+```suggestion
+```

@@ -1,27 +1,30 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Image repart improvements
-Date: Sat, 30 Dec 2023 03:07:05 +0000
-Message-ID: <277633.rc1438462829@nixpkgs.nixlore.dev>
-In-Reply-To: <277633.rc1438454887@nixpkgs.nixlore.dev>
-References: <277633@nixpkgs.nixlore.dev> <277633.rc1438454887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib: 1.8.22 -> 1.8.23
+Date: Sat, 30 Dec 2023 03:19:09 +0000
+Message-ID: <277645.c1872438903@nixpkgs.nixlore.dev>
+In-Reply-To: <277645@nixpkgs.nixlore.dev>
+References: <277645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277633#discussion_r1438462829
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277645#issuecomment-1872438903
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
-> @@ -95,6 +95,40 @@ in
-> [...]
->      };
->  
-> +    compression = lib.mkOption {
-> +      description = "Image compression";
-> +      default = { };
-> +      type = lib.types.submodule ({ config, ... }: {
-> +        options = {
-> +          enable = lib.mkEnableOption (lib.mdDoc "Image compression");
+Result of `nixpkgs-review pr 277645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fair enough!
+  1 package marked as broken and skipped:
+
+- pidginPackages.tdlib-purple
+
+  8 packages built:
+
+- emacsPackages.telega
+- python310Packages.python-telegram
+- python310Packages.python-telegram.dist
+- python311Packages.python-telegram
+- python311Packages.python-telegram.dist
+- tdlib
+- tg
+- tg.dist

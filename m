@@ -1,23 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.asyncsleepiq: 1.4.0 -> 1.4.1
-Date: Sat, 30 Dec 2023 22:31:48 +0000
-Message-ID: <277798.c1872618594@nixpkgs.nixlore.dev>
-In-Reply-To: <277798@nixpkgs.nixlore.dev>
-References: <277798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtsam: init at 4.2
+Date: Sat, 30 Dec 2023 22:38:30 +0000
+Message-ID: <277630.rc1438736668@nixpkgs.nixlore.dev>
+In-Reply-To: <277630.patch.e29dbd9a5e4f@nixpkgs.nixlore.dev>
+References: <277630@nixpkgs.nixlore.dev> <277630.patch.e29dbd9a5e4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277798#issuecomment-1872618594
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277630#discussion_r1438736668
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277798` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/gt/gtsam/package.nix b/pkgs/by-name/gt/gtsam/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "gtsam";
+> +  version = "4.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "borglab";
+> +    repo = "gtsam";
+> +    rev = "${version}";
 
-  5 packages built:
-
-- home-assistant-component-tests.sleepiq
-- python310Packages.asyncsleepiq
-- python310Packages.asyncsleepiq.dist
-- python311Packages.asyncsleepiq
-- python311Packages.asyncsleepiq.dist
+```suggestion
+    rev = version;
+```

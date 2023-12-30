@@ -1,17 +1,35 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.9.4 -> 0.9.5
-Date: Sat, 30 Dec 2023 22:59:48 +0000
-Message-ID: <277732.r1799594566@nixpkgs.nixlore.dev>
-In-Reply-To: <277732@nixpkgs.nixlore.dev>
-References: <277732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.datetime: 5.2 -> 5.4
+Date: Sat, 30 Dec 2023 23:12:29 +0000
+Message-ID: <277806.c1872623750@nixpkgs.nixlore.dev>
+In-Reply-To: <277806@nixpkgs.nixlore.dev>
+References: <277806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277732#pullrequestreview-1799594566
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277806#issuecomment-1872623750
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 277806` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+  17 packages built:
+
+- home-assistant-custom-components.waste_collection_schedule
+- python310Packages.avidtools
+- python310Packages.avidtools.dist
+- python310Packages.datetime
+- python310Packages.datetime.dist
+- python310Packages.finvizfinance
+- python310Packages.finvizfinance.dist
+- python310Packages.icalevents
+- python310Packages.icalevents.dist
+- python311Packages.avidtools
+- python311Packages.avidtools.dist
+- python311Packages.datetime
+- python311Packages.datetime.dist
+- python311Packages.finvizfinance
+- python311Packages.finvizfinance.dist
+- python311Packages.icalevents
+- python311Packages.icalevents.dist

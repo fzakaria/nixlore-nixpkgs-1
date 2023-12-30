@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-sliding-sync: rename, init dendrite
-Date: Sat, 30 Dec 2023 01:24:47 +0000
-Message-ID: <276407.merged.1703899487@nixpkgs.nixlore.dev>
-In-Reply-To: <276407@nixpkgs.nixlore.dev>
-References: <276407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papermc: provide multiple versions
+Date: Sat, 30 Dec 2023 01:49:17 +0000
+Message-ID: <276292.r1799269422@nixpkgs.nixlore.dev>
+In-Reply-To: <276292@nixpkgs.nixlore.dev>
+References: <276292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276407
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276292#pullrequestreview-1799269422
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a8d35315adbc0cc4f8f6dac94892b702552a264.
+Approved.
+
+Thank you so much for the patience @MayNiklas.
+
+Everything here looks good to me!
+
+Reviewed-by: aaronjanse <aaronjanse@users.noreply.github.com>

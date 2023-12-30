@@ -1,15 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Isso cannot write to database despite permissions being correct
-Date: Sat, 30 Dec 2023 19:56:16 +0000
-Message-ID: <277199.c1872593633@nixpkgs.nixlore.dev>
-In-Reply-To: <277199@nixpkgs.nixlore.dev>
-References: <277199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bruno: 1.5.0 -> 1.5.1
+Date: Sat, 30 Dec 2023 20:37:44 +0000
+Message-ID: <277522.c1872601793@nixpkgs.nixlore.dev>
+In-Reply-To: <277522@nixpkgs.nixlore.dev>
+References: <277522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277199#issuecomment-1872593633
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277522#issuecomment-1872601793
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @asbachb, author of the module
+Result of `nixpkgs-review pr 277522` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bruno

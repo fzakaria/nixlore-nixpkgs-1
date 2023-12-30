@@ -1,27 +1,31 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtsam: init at 4.2
-Date: Sat, 30 Dec 2023 08:30:09 +0000
-Message-ID: <277630.rc1438510807@nixpkgs.nixlore.dev>
-In-Reply-To: <277630.patch.e29dbd9a5e4f@nixpkgs.nixlore.dev>
-References: <277630@nixpkgs.nixlore.dev> <277630.patch.e29dbd9a5e4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] archivebox: 0.6.2 -> 0.7.2
+Date: Sat, 30 Dec 2023 08:31:04 +0000
+Message-ID: <277647.rc1438511143@nixpkgs.nixlore.dev>
+In-Reply-To: <277647.patch.db0c2f5db4ba@nixpkgs.nixlore.dev>
+References: <277647@nixpkgs.nixlore.dev> <277647.patch.db0c2f5db4ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277630#discussion_r1438510807
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277647#discussion_r1438511143
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gt/gtsam/package.nix b/pkgs/by-name/gt/gtsam/package.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/applications/misc/archivebox/default.nix b/pkgs/applications/misc/archivebox/default.nix
+> @@ -34,38 +40,47 @@ let
 > [...]
-> +, metis
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "gtsam";
-> +  version = "4.2";
-> +
-> +  src = fetchurl {
+>      };
+>    };
+>  in
+>  
+>  python.pkgs.buildPythonApplication rec {
+>    pname = "archivebox";
+> -  version = "0.6.2";
+> +  version = "0.7.1";
 
-please use fetchFromGithub
+```suggestion
+pyproject = true;
+
+```
+Usually you'll have to set `nativeBuildInputs`.

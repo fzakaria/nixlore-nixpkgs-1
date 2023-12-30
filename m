@@ -1,19 +1,60 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [23.11] merkuro-calendar segfaults
-Date: Sat, 30 Dec 2023 17:50:39 +0000
-Message-ID: <277742.c1872573466@nixpkgs.nixlore.dev>
-In-Reply-To: <277742@nixpkgs.nixlore.dev>
-References: <277742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.11] squid: add patches for several CVEs
+Date: Sat, 30 Dec 2023 17:55:55 +0000
+Message-ID: <277760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277742#issuecomment-1872573466
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277760
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Runs ok for me.
-What DE are you running it under?
-What display server (X vs. wayland)?
-Do you have any logs / console output?
-Are there any relevant coredumps? (e.g. `journalctl -xet systemd-coredump`)
+## Description of changes
+
+_Some_ of the CVEs from https://megamansec.github.io/Squid-Security-Audit/ have been addressed with patches that are available for 5.x, so although it's not a complete fix, we should still probably apply them:
+
+https://nvd.nist.gov/vuln/detail/CVE-2023-46847
+https://nvd.nist.gov/vuln/detail/CVE-2023-50269
+https://nvd.nist.gov/vuln/detail/CVE-2023-49285
+https://nvd.nist.gov/vuln/detail/CVE-2023-46848
+https://nvd.nist.gov/vuln/detail/CVE-2023-46724
+https://nvd.nist.gov/vuln/detail/CVE-2023-46846
+
+Also change `knownVulnerabilities` to explicitly name those CVEs we know aren't addressed in this version. There are still some issues mentioned in https://megamansec.github.io/Squid-Security-Audit/ that are un-numbered (or mis-numbered) where the status is unclear.
+
+I wonder if we should backport the bump in #273464 as `squid_6`? cc @wahjava
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277760
+base-commit: ab3d01706825b1291a77187f2756c8fac3da2ca9

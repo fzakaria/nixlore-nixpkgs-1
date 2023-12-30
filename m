@@ -1,46 +1,26 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "snaar" <snaar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quicktun: fix cross compilation, add missing runHook
-Date: Sat, 30 Dec 2023 16:31:24 +0000
-Message-ID: <277749.patch.cbe332499368@nixpkgs.nixlore.dev>
-In-Reply-To: <277749@nixpkgs.nixlore.dev>
-References: <277749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] far2l: 2.4.1 -> 2.5.3
+Date: Sat, 30 Dec 2023 16:35:48 +0000
+Message-ID: <277687.rc1438649405@nixpkgs.nixlore.dev>
+In-Reply-To: <277687.rc1438565338@nixpkgs.nixlore.dev>
+References: <277687@nixpkgs.nixlore.dev> <277687.rc1438565338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277749/commits/cbe33249936895d999eafa9d8ad6a16d42ca91f5
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277687#discussion_r1438649405
+X-GitHub-Login: snaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/quicktun/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/far2l/default.nix b/pkgs/applications/misc/far2l/default.nix
+> @@ -53,7 +48,10 @@ stdenv.mkDerivation rec {
+>      MULTIARC = withMultiArc;
+>      NETROCKS = withNetRocks;
+>      PYTHON = withPython;
+> -  };
+> +  } ++ lib.optional withPython [
+> +    "-DVIRTUAL_PYTHON=python"
+> +    "-DVIRTUAL_PYTHON_VERSION=python"
+> +  ];
 
-diff --git a/pkgs/tools/networking/quicktun/default.nix b/pkgs/tools/networking/quicktun/default.nix
-index 2c1799387df8..2c28e3665698 100644
---- a/pkgs/tools/networking/quicktun/default.nix
-+++ b/pkgs/tools/networking/quicktun/default.nix
-@@ -15,11 +15,22 @@ stdenv.mkDerivation {
- 
-   buildInputs = [ libsodium ];
- 
--  buildPhase = "bash build.sh";
-+  postPatch = ''
-+    substituteInPlace build.sh \
-+      --replace "cc=\"cc\"" "cc=\"$CC\""
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    bash build.sh
-+    runHook postBuild
-+  '';
- 
-   installPhase = ''
-+    runHook preInstall
-     rm out/quicktun*tgz
-     install -vD out/quicktun* -t $out/bin
-+    runHook postInstall
-   '';
- 
-   passthru.tests.quicktun = nixosTests.quicktun;
+updated, thanks

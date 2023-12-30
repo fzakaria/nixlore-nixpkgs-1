@@ -1,29 +1,47 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sing-box: set meta.mainProgram
-Date: Sat, 30 Dec 2023 04:42:31 +0000
-Message-ID: <277652.patch.9267f03edf26@nixpkgs.nixlore.dev>
-In-Reply-To: <277652@nixpkgs.nixlore.dev>
-References: <277652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.rdkit: 2023.09.1 -> 2023.09.3; coordgenlibs: fix build with clang
+Date: Sat, 30 Dec 2023 04:53:16 +0000
+Message-ID: <277651.c1872452185@nixpkgs.nixlore.dev>
+In-Reply-To: <277651@nixpkgs.nixlore.dev>
+References: <277651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277652/commits/9267f03edf26e2d2be1206fd92fe9ff5b128ce9f
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277651#issuecomment-1872452185
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/sing-box/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 277651` at 07964df9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/sing-box/default.nix b/pkgs/tools/networking/sing-box/default.nix
-index e54885698f47..0310829c5c29 100644
---- a/pkgs/tools/networking/sing-box/default.nix
-+++ b/pkgs/tools/networking/sing-box/default.nix
-@@ -68,5 +68,6 @@ buildGoModule rec {
-     description = "The universal proxy platform";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ nickcao ];
-+    mainProgram = "sing-box";
-   };
- }
+  5 packages built successfully:
+
+- coordgenlibs
+- python310Packages.meeko
+- python310Packages.rdkit
+- python311Packages.meeko
+- python311Packages.rdkit
+
+--------
+
+Result of `nixpkgs-review pr 277651` at 07964df9 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- coordgenlibs
+- python310Packages.meeko
+- python310Packages.rdkit
+- python311Packages.meeko
+- python311Packages.rdkit
+
+--------
+
+Result of `nixpkgs-review pr 277651` at 07964df9 run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- coordgenlibs
+- python310Packages.meeko
+- python310Packages.rdkit
+- python311Packages.meeko
+- python311Packages.rdkit

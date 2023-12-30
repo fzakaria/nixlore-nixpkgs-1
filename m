@@ -1,53 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [23.11] merkuro-calendar segfaults
-Date: Sat, 30 Dec 2023 16:06:29 +0000
-Message-ID: <277742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oatmeal: init at 0.12.3
+Date: Sat, 30 Dec 2023 16:10:38 +0000
+Message-ID: <277622.c1872556955@nixpkgs.nixlore.dev>
+In-Reply-To: <277622@nixpkgs.nixlore.dev>
+References: <277622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277742
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277622#issuecomment-1872556955
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+@dustinblackman, I've made some changes based on your branch to make `oatmeal` build from source on `nixpkgs`. It's on [this branch](https://github.com/onemoresuza/nixpkgs/commit/8596b022ba020ec6b1c2a0a4454fa72fd890bea3).
 
-merkuro-calendar segfaults.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `merkuro-calendar`
-2. segfault
-
-### Expected behavior
-
-merkuro starts.
-
-### Notify maintainers
-
-@Thra11 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.69, NixOS, 23.11 (Tapir), 23.11.git.d02d818f22c7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(m): `""`
- - channels(root): `""`
- - nixpkgs: `/var/src/nixpkgs`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/277742
+I've had to patch the `build.rs` file to remove network access from within the build process, since the nix sandbox does not allow it; thus, both the themes and the syntaxes are now downloaded by nix.

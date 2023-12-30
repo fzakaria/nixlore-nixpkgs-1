@@ -1,70 +1,49 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python311Packages.rdkit: 2023.09.1 -> 2023.09.3
-Date: Sat, 30 Dec 2023 04:40:33 +0000
-Message-ID: <277651.patch.07964df9f555@nixpkgs.nixlore.dev>
-In-Reply-To: <277651@nixpkgs.nixlore.dev>
-References: <277651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sing-box: 1.7.6 -> 1.7.7
+Date: Sat, 30 Dec 2023 04:42:29 +0000
+Message-ID: <277652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277651/commits/07964df9f55546110cc02f6a648a2ad0dfc84fd5
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277652
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rdkit/rdkit/compare/Release_2023_09_1...Release_2023_09_3
+Diff: https://github.com/SagerNet/sing-box/compare/v1.7.6...v1.7.7
 
-Changelog: https://github.com/rdkit/rdkit/releases/tag/Release_2023_09_3
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/rdkit/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rdkit/default.nix b/pkgs/development/python-modules/rdkit/default.nix
-index 56cca6c1af85..7d0632ebc836 100644
---- a/pkgs/development/python-modules/rdkit/default.nix
-+++ b/pkgs/development/python-modules/rdkit/default.nix
-@@ -5,7 +5,7 @@
- , cmake
- , comic-neue
- , boost
--, catch2
-+, catch2_3
- , inchi
- , cairo
- , eigen
-@@ -42,8 +42,8 @@ let
- in
- buildPythonPackage rec {
-   pname = "rdkit";
--  version = "2023.09.1";
--  format = "other";
-+  version = "2023.09.3";
-+  pyproject = false;
- 
-   src =
-     let
-@@ -53,7 +53,7 @@ buildPythonPackage rec {
-       owner = pname;
-       repo = pname;
-       rev = "Release_${versionTag}";
--      hash = "sha256-qaYD/46oCTnso1FbD08zr2JuatKmSSqNBhOYlfeIiAA=";
-+      hash = "sha256-bewOdmpnm6cArD5iaMKNqT8z4GUIpih+JzJ+wdo/lrI=";
-     };
- 
-   unpackPhase = ''
-@@ -84,6 +84,7 @@ buildPythonPackage rec {
-   buildInputs = [
-     boost
-     cairo
-+    catch2_3
-   ] ++ lib.optionals (stdenv.system == "x86_64-darwin") [
-     memorymappingHook
-   ];
-@@ -109,7 +110,6 @@ buildPythonPackage rec {
-   '';
- 
-   cmakeFlags = [
--    "-DCATCH_DIR=${catch2}/include/catch2"
-     "-DINCHI_LIBRARY=${inchi}/lib/libinchi.so"
-     "-DINCHI_LIBRARIES=${inchi}/lib/libinchi.so"
-     "-DINCHI_INCLUDE_DIR=${inchi}/include/inchi"
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277652
+base-commit: 9fafaa30660e204bb27a35b3c608f03609705a5d

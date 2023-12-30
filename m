@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/archisteamfarm: don't use asf abbreviation for more clarity
-Date: Fri, 29 Dec 2023 18:09:28 +0000
-Message-ID: <272147.rc1438360136@nixpkgs.nixlore.dev>
+Date: Sat, 30 Dec 2023 13:56:23 +0000
+Message-ID: <272147.rc1438606695@nixpkgs.nixlore.dev>
 In-Reply-To: <272147.rc1437737782@nixpkgs.nixlore.dev>
 References: <272147@nixpkgs.nixlore.dev> <272147.rc1437737782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272147#discussion_r1438360136
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272147#discussion_r1438606695
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          (mkIf (cfg.dataDir == stateDirectory) {
 > +            StateDirectory = "archisteamfarm";
 
-Tested on my deployment and it was a noop.
+That's odd. Is your state version is 24.05?

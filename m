@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envfs: 1.0.2 -> 1.0.3
-Date: Fri, 29 Dec 2023 23:55:34 +0000
-Message-ID: <277553.merged.1703894134@nixpkgs.nixlore.dev>
-In-Reply-To: <277553@nixpkgs.nixlore.dev>
-References: <277553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
+Date: Sat, 30 Dec 2023 00:12:04 +0000
+Message-ID: <277394.rc1438445700@nixpkgs.nixlore.dev>
+In-Reply-To: <277394.rc1437950187@nixpkgs.nixlore.dev>
+References: <277394@nixpkgs.nixlore.dev> <277394.rc1437950187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277553
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#discussion_r1438445700
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95e64993338571677c2af816112d57f5ac426dc1.
+> diff --git a/pkgs/development/python-modules/naked/default.nix b/pkgs/development/python-modules/naked/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +
+> +  postPatch = ''
+> +  rm tests/test_NETWORK* -rf # no internet in sandbox
+> +
+> +  # TODO: disable only specific broken tests
+> +  rm tests/test_SYSTEM.py
+> +  rm tests/test_TYPES.py
+> +  rm tests/test_SHELL.py
+
+#TIL didn't know about that

@@ -1,28 +1,28 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] renode-unstable: init at 1.14.0+20231229gita76dac0ae, renode: init at 1.14.0
-Date: Sat, 30 Dec 2023 21:28:25 +0000
-Message-ID: <277761.rc1438720749@nixpkgs.nixlore.dev>
-In-Reply-To: <277761.patch.3e98c29d350f@nixpkgs.nixlore.dev>
-References: <277761@nixpkgs.nixlore.dev> <277761.patch.3e98c29d350f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaults: init at 0.6.1
+Date: Sat, 30 Dec 2023 21:30:27 +0000
+Message-ID: <277746.rc1438721143@nixpkgs.nixlore.dev>
+In-Reply-To: <277746.patch.67d6a417bf07@nixpkgs.nixlore.dev>
+References: <277746@nixpkgs.nixlore.dev> <277746.patch.67d6a417bf07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277761#discussion_r1438720749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277746#discussion_r1438721143
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
-> @@ -0,0 +1,109 @@
+> diff --git a/pkgs/by-name/va/vaults/package.nix b/pkgs/by-name/va/vaults/package.nix
+> @@ -0,0 +1,86 @@
 > [...]
-> +    psutil
-> +    pyyaml
-> +    requests
-> +    robotframework
-> +  ];
+> +  pname = "vaults";
+> +  version = "0.6.1";
 > +
-> +in
-> +
+> +  src = fetchFromGitHub {
+> +    owner = "mpobaschnig";
+> +    repo = "Vaults";
+> +    rev = version;
+> +    fetchSubmodules = false;
 
 ```suggestion
 ```

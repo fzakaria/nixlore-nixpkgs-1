@@ -1,27 +1,26 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treedome: init at 0.3.3
-Date: Sat, 30 Dec 2023 10:41:56 +0000
-Message-ID: <277459.rc1438552290@nixpkgs.nixlore.dev>
-In-Reply-To: <277459.rc1438465330@nixpkgs.nixlore.dev>
-References: <277459@nixpkgs.nixlore.dev> <277459.rc1438465330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.eiswarnung: 1.2.0 -> 2.0.0
+Date: Sat, 30 Dec 2023 11:24:20 +0000
+Message-ID: <277267.rc1438564268@nixpkgs.nixlore.dev>
+In-Reply-To: <277267.rc1437541009@nixpkgs.nixlore.dev>
+References: <277267@nixpkgs.nixlore.dev> <277267.rc1437541009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277459#discussion_r1438552290
-X-GitHub-Login: tengkuizdihar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277267#discussion_r1438564268
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/treedome/package.nix b/pkgs/by-name/tr/treedome/package.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +      export HOME=$(mktemp -d)
-> +      yarn --offline run build
-> +
-> +      mkdir -p $out/dist
-> +      cp -r dist/** $out/dist
-> +    '';
-> +
-> +    distPhase = "true";
+> diff --git a/pkgs/development/python-modules/eiswarnung/default.nix b/pkgs/development/python-modules/eiswarnung/default.nix
+> @@ -13,7 +13,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "eiswarnung";
+> -  version = "1.2.0";
+> +  version = "2.0.0";
+>    format = "pyproject";
+>  
+>    disabled = pythonOlder "3.9";
 
-in unrelated note, ofborg seems to successfully made the package, yey
+Thanks

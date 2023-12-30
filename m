@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fontconfig:_2.14.2_=E2=86=92_2.15.0?=
-Date: Sat, 30 Dec 2023 01:37:02 +0000
-Message-ID: <277627.r1799268440@nixpkgs.nixlore.dev>
-In-Reply-To: <277627@nixpkgs.nixlore.dev>
-References: <277627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.opensensemap-api: 0.3.1 -> 0.3.2
+Date: Sat, 30 Dec 2023 01:37:10 +0000
+Message-ID: <277603.merged.1703900230@nixpkgs.nixlore.dev>
+In-Reply-To: <277603@nixpkgs.nixlore.dev>
+References: <277603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277627#pullrequestreview-1799268440
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277603
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Merged into master as c92d4146d61ce42746df1a2f1b3c8dec5ca78281.

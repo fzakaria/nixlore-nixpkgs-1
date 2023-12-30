@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aiogram: fix build failure, add passthru.updateScript
-Date: Sat, 30 Dec 2023 05:26:46 +0000
-Message-ID: <277655.c1872457457@nixpkgs.nixlore.dev>
-In-Reply-To: <277655@nixpkgs.nixlore.dev>
-References: <277655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtsam: init at 4.2
+Date: Sat, 30 Dec 2023 05:26:49 +0000
+Message-ID: <277630.r1799351420@nixpkgs.nixlore.dev>
+In-Reply-To: <277630@nixpkgs.nixlore.dev>
+References: <277630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277655#issuecomment-1872457457
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277630#pullrequestreview-1799351420
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The first commit is cherry-picked from #275797 to try to fix borgo eval, not sure if that's the best way to handle it?
+Changes requested.
+
+Were you able to build this from source? I see the process according to the documentation is straightforward, so it could be worthy to try it.

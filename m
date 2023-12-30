@@ -1,49 +1,53 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtraceevent: 1.8.0 -> 1.8.1
-Date: Sat, 30 Dec 2023 12:44:10 +0000
-Message-ID: <277718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtraceevent: 1.8.0 -> 1.8.1
+Date: Sat, 30 Dec 2023 12:44:11 +0000
+Message-ID: <277718.patch.5b0b0c79e184@nixpkgs.nixlore.dev>
+In-Reply-To: <277718@nixpkgs.nixlore.dev>
+References: <277718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277718/commits/5b0b0c79e184be517522863174870f2cc3868431
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 While at it added a trivial updater.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/libtraceevent/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277718
-base-commit: 48d6f26deb058a929061d71fbc7807edd037f5f5
+diff --git a/pkgs/os-specific/linux/libtraceevent/default.nix b/pkgs/os-specific/linux/libtraceevent/default.nix
+index 25b96fe00a5f..74d7ce3a9153 100644
+--- a/pkgs/os-specific/linux/libtraceevent/default.nix
++++ b/pkgs/os-specific/linux/libtraceevent/default.nix
+@@ -1,13 +1,13 @@
+-{ lib, stdenv, fetchgit, pkg-config, asciidoc, xmlto, docbook_xml_dtd_45, docbook_xsl, meson, ninja, cunit }:
++{ lib, stdenv, fetchgit, pkg-config, asciidoc, xmlto, docbook_xml_dtd_45, docbook_xsl, meson, ninja, cunit, gitUpdater }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libtraceevent";
+-  version = "1.8.0";
++  version = "1.8.1";
+ 
+   src = fetchgit {
+     url = "https://git.kernel.org/pub/scm/libs/libtrace/libtraceevent.git";
+     rev = "libtraceevent-${version}";
+-    sha256 = "sha256-l1x9tiHKhfdetlnn9S/EfpcHDzZqiTOrdFhHQtOC6Do=";
++    hash = "sha256-zib2IrgtaDGDEO/2Kp9ytHuceW/7slRPDUClYgqemOE=";
+   };
+ 
+   postPatch = ''
+@@ -23,6 +23,12 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+   checkInputs = [ cunit ];
+ 
++  passthru.updateScript = gitUpdater {
++    # No nicer place to find latest release.
++    url = "https://git.kernel.org/pub/scm/libs/libtrace/libtraceevent.git";
++    rev-prefix = "libtraceevent-";
++  };
++
+   meta = with lib; {
+     description = "Linux kernel trace event library";
+     homepage    = "https://git.kernel.org/pub/scm/libs/libtrace/libtraceevent.git/";

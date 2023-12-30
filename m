@@ -1,85 +1,47 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lbzip2: apply implicit function definition patch; fix darwin
-Date: Sat, 30 Dec 2023 00:49:56 +0000
-Message-ID: <277638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lbzip2: apply implicit function definition patch; fix darwin
+Date: Sat, 30 Dec 2023 00:49:57 +0000
+Message-ID: <277638.patch.eb2b02456ec1@nixpkgs.nixlore.dev>
+In-Reply-To: <277638@nixpkgs.nixlore.dev>
+References: <277638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277638/commits/eb2b02456ec19e26e5b21dc71729f9bbda2b73db
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-apply patch https://github.com/kjn/lbzip2/pull/33 to fix darwin build
-
-https://hydra.nixos.org/build/244010095
-
-Result of `nixpkgs-review pr 277638` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  19 packages built:
-
-- lbzip2
-- python310Packages.condaInstallHook
-- python310Packages.torchWithRocm
-- python310Packages.torchWithRocm.cxxdev
-- python310Packages.torchWithRocm.dev
-- python310Packages.torchWithRocm.dist
-- python310Packages.torchWithRocm.lib
-- python311Packages.condaInstallHook
-- python311Packages.torchWithRocm
-- python311Packages.torchWithRocm.cxxdev
-- python311Packages.torchWithRocm.dev
-- python311Packages.torchWithRocm.dist
-- python311Packages.torchWithRocm.lib
-- rocmPackages.migraphx
-- rocmPackages.miopen (rocmPackages.miopen-hip)
-- rocmPackages.miopen-opencl
-- rocmPackages.mivisionx (rocmPackages.mivisionx-hip)
-- rocmPackages.mivisionx-cpu
-- rocmPackages.mivisionx-opencl
-
+https://github.com/kjn/lbzip2/pull/33
 ---
+ pkgs/tools/compression/lbzip2/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Result of `nixpkgs-review pr 277638` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- lbzip2
-- python310Packages.condaInstallHook
-- python311Packages.condaInstallHook
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277638
-base-commit: 21d3b6284c75a138ecf35b948eaa58ca8ab879e3
+diff --git a/pkgs/tools/compression/lbzip2/default.nix b/pkgs/tools/compression/lbzip2/default.nix
+index 6d4017ac62ca..2e7557a310e5 100644
+--- a/pkgs/tools/compression/lbzip2/default.nix
++++ b/pkgs/tools/compression/lbzip2/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, gnulib, perl, autoconf, automake }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, gnulib, perl, autoconf, automake }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "lbzip2";
+@@ -11,6 +11,17 @@ stdenv.mkDerivation rec {
+     sha256 = "1h321wva6fp6khz6x0i6rqb76xh327nw6v5jhgjpcckwdarj5jv8";
+   };
+ 
++  patches = [
++    # This avoids an implicit function declaration when building gnulib's
++    # xmalloc.c, addressing a build failure with future compiler version.
++    # https://github.com/kjn/lbzip2/pull/33
++    (fetchpatch {
++      name = "GNULIB_XALLOC_DIE.patch";
++      url = "https://github.com/kjn/lbzip2/commit/32b5167940ec817e454431956040734af405a9de.patch";
++      hash = "sha256-YNgmkh4bksIq5kBgZP+8o97aMm9CzFZldfUW6L5DGXk=";
++    })
++  ];
++
+   buildInputs = [ gnulib perl ];
+   nativeBuildInputs = [ autoconf automake ];
+ 

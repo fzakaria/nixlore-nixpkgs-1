@@ -1,23 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.gardena-bluetooth: init at 1.4.1
-Date: Sat, 30 Dec 2023 18:50:25 +0000
-Message-ID: <275476.c1872583075@nixpkgs.nixlore.dev>
-In-Reply-To: <275476@nixpkgs.nixlore.dev>
-References: <275476@nixpkgs.nixlore.dev>
+Date: Sat, 30 Dec 2023 18:55:20 +0000
+Message-ID: <275476.rc1438684499@nixpkgs.nixlore.dev>
+In-Reply-To: <275476.patch.7e54887353cd@nixpkgs.nixlore.dev>
+References: <275476@nixpkgs.nixlore.dev> <275476.patch.7e54887353cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275476#issuecomment-1872583075
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275476#discussion_r1438684499
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275476` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/gardena-bluetooth/default.nix b/pkgs/development/python-modules/gardena-bluetooth/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "gardena-bluetooth";
+> +  version = "1.4.1";
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.7";
 
-  5 packages built:
-
-- home-assistant-component-tests.gardena_bluetooth
-- python310Packages.gardena-bluetooth
-- python310Packages.gardena-bluetooth.dist
-- python311Packages.gardena-bluetooth
-- python311Packages.gardena-bluetooth.dist
+https://github.com/elupus/gardena-bluetooth/blob/1.4.1/pyproject.toml#L13

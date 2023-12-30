@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flake: allow specifying the lib argument to nixosSystem
-Date: Sat, 30 Dec 2023 10:26:53 +0000
-Message-ID: <273942.c1872500283@nixpkgs.nixlore.dev>
-In-Reply-To: <273942@nixpkgs.nixlore.dev>
-References: <273942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.reload: init at `unstable-2022-01-27`
+Date: Sat, 30 Dec 2023 23:48:47 +0000
+Message-ID: <273859.c1872627832@nixpkgs.nixlore.dev>
+In-Reply-To: <273859@nixpkgs.nixlore.dev>
+References: <273859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273942#issuecomment-1872500283
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273859#issuecomment-1872627832
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @r-vdp
+Updated as upstream set a license

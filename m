@@ -1,22 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/gnupg: drop references to gtk2; pinentry-*: build dependent variant with an override instead of choosing the output
-Date: Sat, 30 Dec 2023 11:33:40 +0000
-Message-ID: <277221.rc1438566568@nixpkgs.nixlore.dev>
-In-Reply-To: <277221.patch.1de7c1d89ca2@nixpkgs.nixlore.dev>
-References: <277221@nixpkgs.nixlore.dev> <277221.patch.1de7c1d89ca2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-signal: 0.4.3 -> unstable-2023-12-30
+Date: Sat, 30 Dec 2023 11:47:56 +0000
+Message-ID: <277367.rc1438570330@nixpkgs.nixlore.dev>
+In-Reply-To: <277367.patch.9d764b9e6bd4@nixpkgs.nixlore.dev>
+References: <277367@nixpkgs.nixlore.dev> <277367.patch.9d764b9e6bd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277221#discussion_r1438566568
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277367#discussion_r1438570330
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pinentry/default.nix b/pkgs/tools/security/pinentry/default.nix
-> @@ -22,6 +22,7 @@ let
->        lib.optionalString (flag != null)
->          (lib.enableFeature (lib.elem f enabledFlavors) ("pinentry-" + flag));
->  
-> +  # keep in sync with programs.gnupg.agent.pinentryFlavor
+> diff --git a/pkgs/by-name/li/libsignal-ffi/package.nix b/pkgs/by-name/li/libsignal-ffi/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +      "boring-3.1.0" = "sha256-R6hh4K57mgV10nuVcMZETvxlQsMsmGapgCQ7pjuognk=";
+> +      "curve25519-dalek-4.1.1" = "sha256-p9Vx0lAaYILypsI4/RVsHZLOqZKaa4Wvf7DanLA38pc=";
+> +    };
+> +  };
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    cargo build --release -p libsignal-ffi
 
-How about putting in this package an `assert lib.attrNames flavorInfo == import ./flavor-list.nix;`, so that you can import that file from NixOS?
+Rather than overriding the `buildPhase` entirely, this can be done with `cargoBuildFlags = [ "-p" "libsignal-ffi" ];`.

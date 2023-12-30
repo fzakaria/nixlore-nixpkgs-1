@@ -1,51 +1,46 @@
-From: "Prunkles" <Prunkles@users.noreply.github.com>
+From: "Prunkles" <prunkles.dreemurr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nuget-to-nix: Add `/` before `base_address` for better nuget implementation support
-Date: Sat, 30 Dec 2023 10:23:25 +0000
-Message-ID: <277702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nuget-to-nix: Add `/` before `base_address` for better nuget implementation support
+Date: Sat, 30 Dec 2023 10:23:26 +0000
+Message-ID: <277702.patch.4186be150a43@nixpkgs.nixlore.dev>
+In-Reply-To: <277702@nixpkgs.nixlore.dev>
+References: <277702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277702/commits/4186be150a43d013310065431c122b3d28481a4c
 X-GitHub-Login: Prunkles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
 Some NuGet implementations, i.e. BaGet (https://github.com/loic-sharma/BaGet) do not put a trailing slash in paths from the index, forming wrong urls (like `https://baget.example.com/v3/packagemy.package.name/....nupkg`, with that squashed `packagemy.package.name` instead of `package/my.package.name`).
-While the nuget.org itself is resistant to multiple slashes in paths (like `https://api.nuget.org/v3-flatcontainer//my.package.name/....nupkg`) (and I guess the majority of implementations too), so we can put an extra `/` to ensure it will work in any case.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+While the nuget.org itself is resistant to multiple slashes in paths (like `https://api.nuget.org/v3-flatcontainer//my.package.name/....nupkg`) (and I guess the majority of implementations too), so we can put extra `/` to ensure it will work in any case.
 ---
+ pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277702
-base-commit: 1fd120c2be391e78289a56c363e85a4d7f0e27c9
+diff --git a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
+index 34c42929857d..e36d27942e5a 100755
+--- a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
++++ b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
+@@ -26,9 +26,11 @@ mapfile -t sources < <(dotnet nuget list source --format short | awk '/^E / { pr
+ declare -A base_addresses
+ 
+ for index in "${sources[@]}"; do
+-  base_addresses[$index]=$(
++  base_address=$(
+     curl --compressed --netrc -fsL "$index" | \
+       jq -r '.resources[] | select(."@type" == "PackageBaseAddress/3.0.0")."@id"')
++  base_address="${base_address%/}" # Remove a trailing slash if exists
++  base_addresses[$index]="$base_address"
+ done
+ 
+ echo "{ fetchNuGet }: ["
+@@ -45,7 +47,7 @@ for package in *; do
+ 
+     used_source="$(jq -r '.source' "$version"/.nupkg.metadata)"
+     for source in "${sources[@]}"; do
+-      url="${base_addresses[$source]}$package/$version/$package.$version.nupkg"
++      url="${base_addresses[$source]}/$package/$version/$package.$version.nupkg"
+       if [[ "$source" == "$used_source" ]]; then
+         sha256="$(nix-hash --type sha256 --flat --base32 "$version/$package.$version".nupkg)"
+         found=true

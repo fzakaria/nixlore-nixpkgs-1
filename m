@@ -1,17 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: luksroot: Use keyctl over ramfs
-Date: Fri, 29 Dec 2023 23:40:03 +0000
-Message-ID: <273591.c1872391873@nixpkgs.nixlore.dev>
-In-Reply-To: <273591@nixpkgs.nixlore.dev>
-References: <273591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] moodle: 4.1.4 -> 4.1.7
+Date: Sat, 30 Dec 2023 15:26:40 +0000
+Message-ID: <273638.r1799566466@nixpkgs.nixlore.dev>
+In-Reply-To: <273638@nixpkgs.nixlore.dev>
+References: <273638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273591#issuecomment-1872391873
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273638#pullrequestreview-1799566466
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stackcoder It's likely we'll have to deprecate the old yubikey and gpg things along with scripted stage 1. They're *very obscure* in terms of implementation anyway. systemd-initrd makes it very easy to use FIDO2 though, so I hope we have most users covered that way.
+Approved.
 
-Anyway, yes, systemd-initrd does already use the kernel keyring for exactly this purpose.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

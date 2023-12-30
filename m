@@ -1,15 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] openbb-terminal: init at 3.2.4
-Date: Fri, 29 Dec 2023 19:12:54 +0000
-Message-ID: <274139.c1872285583@nixpkgs.nixlore.dev>
-In-Reply-To: <274139@nixpkgs.nixlore.dev>
-References: <274139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnulib: Fix path to perl in prefix-gnulib-mk
+Date: Sat, 30 Dec 2023 01:26:42 +0000
+Message-ID: <274161.c1872417967@nixpkgs.nixlore.dev>
+In-Reply-To: <274161@nixpkgs.nixlore.dev>
+References: <274161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274139#issuecomment-1872285583
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274161#issuecomment-1872417967
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am on 23.11 now... but the issue is that this should actually not change the build of this PR, right? Because it is hermetic anyways...
+> Is there anything from nixpkgs that comes to your mind, that would change PATH in a way that it is no longer found by prefix-gnulib-mk?
+
+In the sandbox it is cleared.
+
+> Is there a way in nixpkgs with which `perl` could be substituted for a valid absolute path to the perl executable on the current system (for me on macos `/usr/bin/perl`)?
+
+We should probably replace the shebang on line 1 with a perl shebang to avoid this hackery.

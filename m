@@ -1,15 +1,15 @@
-From: "mihaimaruseac" <mihaimaruseac@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudachi-rs: 0.6.7 -> 0.6.8
-Date: Sat, 30 Dec 2023 15:08:38 +0000
-Message-ID: <276827.c1872545324@nixpkgs.nixlore.dev>
-In-Reply-To: <276827@nixpkgs.nixlore.dev>
-References: <276827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.bravado-core: 6.1.0 -> 6.6.1
+Date: Sat, 30 Dec 2023 15:14:12 +0000
+Message-ID: <276750.merged.1703949252@nixpkgs.nixlore.dev>
+In-Reply-To: <276750@nixpkgs.nixlore.dev>
+References: <276750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276827#issuecomment-1872545324
-X-GitHub-Login: mihaimaruseac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276750
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, it was a good comment pointing me to the parts I was doing wrong.
+Merged into master as c73edc4d261808d2e08641ebfbda8548d75def5b.

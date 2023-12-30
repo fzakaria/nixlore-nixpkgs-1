@@ -1,51 +1,72 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Image repart improvements
-Date: Sat, 30 Dec 2023 00:38:08 +0000
-Message-ID: <277633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/version: add options to identify images
+Date: Sat, 30 Dec 2023 00:38:09 +0000
+Message-ID: <277633.patch.1e70382b81de@nixpkgs.nixlore.dev>
+In-Reply-To: <277633@nixpkgs.nixlore.dev>
+References: <277633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277633/commits/1e70382b81def87bd4d273a6ef504eae754450f2
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Adds a way to identify images in os-release
-- Adds a version option to image.repart and wires this up with the new way to identify images
-- Adds options to enable compression on the images
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is useful when building appliance images that use among other
+things partition based A/B updates.
 ---
+ nixos/modules/misc/version.nix | 34 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277633
-base-commit: d3ccd6d349800cb698e60958215b360459f19ee9
+diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+index 45dbf45b3ae7..4b33a2e3151a 100644
+--- a/nixos/modules/misc/version.nix
++++ b/nixos/modules/misc/version.nix
+@@ -28,6 +28,8 @@ let
+     DOCUMENTATION_URL = lib.optionalString (cfg.distroId == "nixos") "https://nixos.org/learn.html";
+     SUPPORT_URL = lib.optionalString (cfg.distroId == "nixos") "https://nixos.org/community.html";
+     BUG_REPORT_URL = lib.optionalString (cfg.distroId == "nixos") "https://github.com/NixOS/nixpkgs/issues";
++    IMAGE_ID = lib.optionalString (config.system.image.id != null) config.system.image.id;
++    IMAGE_VERSION = lib.optionalString (config.system.image.version != null) config.system.image.version;
+   } // lib.optionalAttrs (cfg.variant_id != null) {
+     VARIANT_ID = cfg.variant_id;
+   };
+@@ -110,6 +112,38 @@ in
+       example = "installer";
+     };
+ 
++    image = {
++
++      id = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
++        default = null;
++        description = lib.mdDoc ''
++          Image identifier.
++
++          This corresponds to the IMAGE_ID field in os-release. See the
++          upstream docs for more details on valid characters for this field:
++          https://www.freedesktop.org/software/systemd/man/latest/os-release.html#IMAGE_ID=
++
++          You would only want to set this option if you're build NixOS appliance images.
++        '';
++      };
++
++      version = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
++        default = null;
++        description = lib.mdDoc ''
++          Image version.
++
++          This corresponds to the IMAGE_VERSION field in os-release. See the
++          upstream docs for more details on valid characters for this field:
++          https://www.freedesktop.org/software/systemd/man/latest/os-release.html#IMAGE_VERSION=
++
++          You would only want to set this option if you're build NixOS appliance images.
++        '';
++      };
++
++    };
++
+     stateVersion = mkOption {
+       type = types.str;
+       # TODO Remove this and drop the default of the option so people are forced to set it.

@@ -1,44 +1,58 @@
 From: "Brenton Simpson" <appsforartists@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] handheld-daemon: 0.27 -> 1.0.8
-Date: Sat, 30 Dec 2023 06:11:22 +0000
-Message-ID: <277661.patch.52f22bfc57df@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] handheld-daemon: use kebab-case instead of camelCase for service name
+Date: Sat, 30 Dec 2023 06:11:23 +0000
+Message-ID: <277661.patch.f571033ce013@nixpkgs.nixlore.dev>
 In-Reply-To: <277661@nixpkgs.nixlore.dev>
 References: <277661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661/commits/52f22bfc57dff00a93343e30a42e434b68062196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661/commits/f571033ce013a416c744bd3d3ffc0fe525dbe3a9
 X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/handheld-daemon/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md   | 2 +-
+ nixos/modules/services/hardware/handheld-daemon.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
-index b8b14d85f45b..f590665a8292 100644
---- a/pkgs/by-name/ha/handheld-daemon/package.nix
-+++ b/pkgs/by-name/ha/handheld-daemon/package.nix
-@@ -3,18 +3,17 @@
- , hidapi
- , lib
- , python3
--,
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 3ddc2f781bd9..994f64215461 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -22,7 +22,7 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+-- [Handheld Daemon](https://github.com/hhd-dev/hhd), support for gaming handhelds like the Legion Go, ROG Ally, and GPD Win. Available as [services.handheldDaemon](#opt-services.handheldDaemon.enable).
++- [Handheld Daemon](https://github.com/hhd-dev/hhd), support for gaming handhelds like the Legion Go, ROG Ally, and GPD Win. Available as [services.handheld-daemon](#opt-services.handheld-daemon.enable).
+ 
+ - [Guix](https://guix.gnu.org), a functional package manager inspired by Nix. Available as [services.guix](#opt-services.guix.enable).
+ 
+diff --git a/nixos/modules/services/hardware/handheld-daemon.nix b/nixos/modules/services/hardware/handheld-daemon.nix
+index a513ed7ddf8e..81859bf5b122 100644
+--- a/nixos/modules/services/hardware/handheld-daemon.nix
++++ b/nixos/modules/services/hardware/handheld-daemon.nix
+@@ -4,10 +4,10 @@
+ , ...
  }:
- python3.pkgs.buildPythonApplication rec {
-   pname = "handheld-daemon";
--  version = "0.2.7";
-+  version = "1.0.8";
-   format = "pyproject";
+ with lib; let
+-  cfg = config.services.handheldDaemon;
++  cfg = config.services.handheld-daemon;
+ in
+ {
+-  options.services.handheldDaemon = {
++  options.services.handheld-daemon = {
+     enable = mkEnableOption "Enable Handheld Daemon";
  
-   src = fetchFromGitHub {
-     owner = "hhd-dev";
-     repo = "hhd";
--    rev = "ccae6b207cadfbdaef292270c4fc6c855f71ba03";
--    hash = "sha256-+tyiXOvZXLbomhgFRKUNKGbkkkOxQKdk/kjeWZ4pvO0=";
-+    rev = "6cb83a9833eebc81bd27bed57eb68ece15cdd7a6";
-+    hash = "sha256-YfBi5UKaB+v+eDI8rcvqkogAYRU2kTc0NqvakhKxBOE=";
-   };
+     user = mkOption {
+@@ -23,7 +23,7 @@ in
+     services.udev.packages = [ pkgs.handheld-daemon ];
+     systemd.packages = [ pkgs.handheld-daemon ];
  
-   pythonPath = with python3.pkgs; [
+-    systemd.services.handheldDaemon = {
++    systemd.services.handheld-daemon = {
+       description = "Handheld Daemon";
+ 
+       wantedBy = [ "multi-user.target" ];

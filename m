@@ -1,102 +1,41 @@
 From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libcxx-{15,16,etc} segfault when multiple libcxx loaded
-Date: Sat, 30 Dec 2023 22:19:50 +0000
-Message-ID: <269548.c1872617013@nixpkgs.nixlore.dev>
+Date: Sun, 31 Dec 2023 00:37:53 +0000
+Message-ID: <269548.c1872636729@nixpkgs.nixlore.dev>
 In-Reply-To: <269548@nixpkgs.nixlore.dev>
 References: <269548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269548#issuecomment-1872617013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269548#issuecomment-1872636729
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Neither of those worked directly, but I did have some luck with:
-```nix
-# shell.nix
-{pkgs ? import <nixpkgs> {}}:
-let
-  dltest = pkgs.callPackage (
-    { lib
-    , runCommandCC
-    , writeText
-    , libcxx
-    }:
-    let
-      name = "dltest";
-      code = writeText "${name}.c" ''
-        #include <dlfcn.h>
-        #include <stdio.h>
+Failed on the latter. These pop on missing symbols while building lld. I thought maybe I had fixed this by adding the namespace to lld as well, but I was just confusing two of three lld builds--one succeeds, one fails, and one is later in the process.
 
-        int
-        main(int argc, const char **argv)
-        {
-            int numFailed = 0;
-            for (int i = 1; i < argc; i++) {
-              int failed = dlopen(argv[i], RTLD_LOCAL | RTLD_LAZY) == 0;
-              numFailed += failed;
-              fprintf(stderr, "dlopen %s: %s\n", argv[i], failed ? "failed" : "succeeded");
-            }
-            return numFailed;
-        }
-      '';
-    in
-      runCommandCC name {src = code;} ''
-        mkdir -p "$out"/bin
-        cc -Wall -Werror -O2 -o "$out/bin/${name}" "$src" -ldl -L${lib.getLib libcxx}/lib -lc++
-      ''
-  ) {
-    libcxx = pkgs.llvmPackages_16.libcxx.overrideAttrs (old: {
-      cmakeFlags = old.cmakeFlags ++ [
-        "-DLIBCXX_ABI_NAMESPACE=__nix"
-      ];
-    });
-  };
-
-  shell =
-  let
-    inherit (pkgs) lib stdenv mkShell writeShellScriptBin;
-    ext = stdenv.hostPlatform.extensions.sharedLibrary;
-    libpath = ver:
-      let libcxx = pkgs.${"llvmPackages_${toString ver}"}.libcxx.overrideAttrs (old: {
-          cmakeFlags = old.cmakeFlags ++ [
-            "-DLIBCXX_ABI_NAMESPACE=__nix${toString ver}"
-          ];
-      }); in
-      "${lib.getLib libcxx}/lib/libc++${ext}" + lib.optionalString stdenv.isLinux ".1";
-    versions = lib.range 15 16;
-  in
-    mkShell {
-      packages = [
-        dltest
-        (writeShellScriptBin "runtests" ''
-          DYLD_PRINT_INITIALIZERS=1 ${lib.getBin dltest}/bin/dltest ${toString (map libpath versions)}
-        '')
-      ];
-      shellHook = "runtests";
-    };
-in
-  shell
-```
-I'm not sure how well this test mirrors reality, but it yielded:
+The one that succeeds is first below:
 ```console
-...
--- Installing: /nix/store/dn60a1f690403ip7fnnpnlk2k4vk16bj-libcxx-16.0.6/lib/libc++experimental.a
-post-installation fixup
-/nix/store/dn60a1f690403ip7fnnpnlk2k4vk16bj-libcxx-16.0.6/lib/libc++.1.0.dylib: fixing dylib
-checking for references to /private/tmp/nix-build-libcxx-16.0.6.drv-1/ in /nix/store/dn60a1f690403ip7fnnpnlk2k4vk16bj-libcxx-16.0.6...
-patching script interpreter paths in /nix/store/dn60a1f690403ip7fnnpnlk2k4vk16bj-libcxx-16.0.6
-stripping (with command strip and flags -S) in  /nix/store/dn60a1f690403ip7fnnpnlk2k4vk16bj-libcxx-16.0.6/lib
-checking for references to /private/tmp/nix-build-libcxx-16.0.6.drv-1/ in /nix/store/10dv0z5xrfaiybi1d1qwkzix1vcmfrd8-libcxx-16.0.6-dev...
-patching script interpreter paths in /nix/store/10dv0z5xrfaiybi1d1qwkzix1vcmfrd8-libcxx-16.0.6-dev
-building '/nix/store/w4b32bwimihjhb4q6h999hclzswnj6mg-runtests.drv'...
-dyld: calling initializer function 0x7fff66c506b5 in /usr/lib/libSystem.B.dylib
-dyld: calling initializer function 0x1055d3770 in /nix/store/api4m8lkvqyj939234fmbgbwwmkp2j7x-libcxx-16.0.6/lib/libc++.1.0.dylib
-dyld: calling initializer function 0x7fff66f4a6f8 in /usr/lib/libc++.1.dylib
-dyld: calling initializer function 0x10573c110 in /nix/store/1mk47dp3jgm02gigc5j65lckafai97kr-libcxx-15.0.7/lib/libc++.dylib
-dlopen /nix/store/1mk47dp3jgm02gigc5j65lckafai97kr-libcxx-15.0.7/lib/libc++.dylib: succeeded
-dyld: calling initializer function 0x105890660 in /nix/store/dn60a1f690403ip7fnnpnlk2k4vk16bj-libcxx-16.0.6/lib/libc++.dylib
-dlopen /nix/store/dn60a1f690403ip7fnnpnlk2k4vk16bj-libcxx-16.0.6/lib/libc++.dylib: succeeded
+succeeds: $ nix why-depends /nix/store/nkr6afk4xrhyf17v3g6f6d9jx4yfn399-nix-2.18.1.drv /nix/store/q14nwr8bii9n47gx5zm0jg81xaani1k5-lld-16.0.6.drv --extra-experimental-features nix-command
+/nix/store/nkr6afk4xrhyf17v3g6f6d9jx4yfn399-nix-2.18.1.drv
+└───/nix/store/ncq012mndj4zrs0996162clfp2cysp1n-stdenv-darwin.drv
+    └───/nix/store/5w0as5w8c6mdxyg73pk4as2pflv23jxp-Libsystem-1238.60.2.drv
+        └───/nix/store/cjcc12khsgv5a9l8ysix2i5ka8ig6zw1-cctools-llvm-16.0.6-973.0.1.drv
+            └───/nix/store/vx982ya6v945skbgv02r2h0cyrzqfc12-llvm-binutils-16.0.6.drv
+                └───/nix/store/q14nwr8bii9n47gx5zm0jg81xaani1k5-lld-16.0.6.drv
+
+fails: $ nix why-depends /nix/store/nkr6afk4xrhyf17v3g6f6d9jx4yfn399-nix-2.18.1.drv /nix/store/w2g253cjvqx72jpnzp3plfmms0y27sv4-lld-16.0.6.drv --extra-experimental-features nix-command
+/nix/store/nkr6afk4xrhyf17v3g6f6d9jx4yfn399-nix-2.18.1.drv
+└───/nix/store/4j9rd7f5iph2mi19m445p1zndm0xbr59-curl-8.4.0.drv
+    └───/nix/store/ha5i97gnbaw6fk7nj06ipbg706ndxsvg-libidn2-2.3.4.drv
+        └───/nix/store/k9ncc6560004520vq0z7kq9q95ql9mf2-bootstrap-stage4-clang-wrapper-16.0.6.drv
+            └───/nix/store/gh1zg6jgcf1ynv3yvanny7083mcwd1nh-cctools-binutils-darwin-wrapper-16.0.6-973.0.1.drv
+                └───/nix/store/gh27i2fbyg07hx29hknaykc6yd1z12fq-cctools-binutils-darwin-16.0.6-973.0.1.drv
+                    └───/nix/store/kwdrw3fzlg48x5dx9c66z3j5w56mwkgq-cctools-llvm-16.0.6-973.0.1.drv
+                        └───/nix/store/gdw5ajlqd5gqnhkrbdv2cqhxn13v9p0f-llvm-binutils-16.0.6.drv
+                            └───/nix/store/w2g253cjvqx72jpnzp3plfmms0y27sv4-lld-16.0.6.drv
+not run: $ nix why-depends /nix/store/nkr6afk4xrhyf17v3g6f6d9jx4yfn399-nix-2.18.1.drv /nix/store/6yb687yf2b2mwn1s84fwpsnjfd5v9i7j-lld-16.0.6.drv --extra-experimental-features nix-command 
+/nix/store/nkr6afk4xrhyf17v3g6f6d9jx4yfn399-nix-2.18.1.drv
+└───/nix/store/ncq012mndj4zrs0996162clfp2cysp1n-stdenv-darwin.drv
+    └───/nix/store/6yb687yf2b2mwn1s84fwpsnjfd5v9i7j-lld-16.0.6.drv
 ```
-I'm trying to apply a hardcoded version of this (i.e., `"-DLIBCXX_ABI_NAMESPACE=__nix16"`) on top of a nixpkgs forked off from `nixpkgs-23.11-darwin` @ 473ed42912f3 to see if it can fix the nix segfault I've been seeing. So far I've had to apply it to libcxx and lld. This is on a spare 2013 air, so it'll probably take an age :)

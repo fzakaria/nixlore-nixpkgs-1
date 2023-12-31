@@ -1,75 +1,61 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "DominicWrege" <DominicWrege@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_7/7]_gnome-latex:_3.44.0_=E2=86=92_3.46.0?=
-Date: Sun, 31 Dec 2023 11:44:06 +0000
-Message-ID: <277896.patch.fd522475ce53@nixpkgs.nixlore.dev>
-In-Reply-To: <277896@nixpkgs.nixlore.dev>
-References: <277896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pocketbase: 0.20.1 -> 0.20.2
+Date: Sun, 31 Dec 2023 11:44:16 +0000
+Message-ID: <277897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277896/commits/fd522475ce533de20f65142d75a9af6d59b38e89
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277897
+X-GitHub-Login: DominicWrege
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/swilmet/gnome-latex/-/compare/3.44.0...3.46.0
----
- pkgs/applications/editors/gnome-latex/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/gnome-latex/default.nix b/pkgs/applications/editors/gnome-latex/default.nix
-index 90b145c50330..8962629c8bdc 100644
---- a/pkgs/applications/editors/gnome-latex/default.nix
-+++ b/pkgs/applications/editors/gnome-latex/default.nix
-@@ -8,10 +8,10 @@
- , wrapGAppsHook
- , gsettings-desktop-schemas
- , gspell
--, gtksourceview4
-+, libgedit-amtk
-+, libgedit-gtksourceview
- , libgee
- , tepl
--, amtk
- , gnome
- , glib
- , pkg-config
-@@ -21,12 +21,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "3.44.0";
-+  version = "3.46.0";
-   pname = "gnome-latex";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "iL1TQL0ox+0Bx5ZqOgBzK72QJ3PfWsZZvmrRGAap50Q=";
-+    sha256 = "1nVVY5sqFaiuvVTzNTVORP40MxQ648s8ynqOJvgRKto=";
-   };
- 
-   nativeBuildInputs = [
-@@ -41,12 +41,12 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    amtk
-     gnome.adwaita-icon-theme
-     glib
-     gsettings-desktop-schemas
-     gspell
--    gtksourceview4
-+    libgedit-amtk
-+    libgedit-gtksourceview
-     libgee
-     libxml2
-     tepl
-@@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://wiki.gnome.org/Apps/GNOME-LaTeX";
-     description = "A LaTeX editor for the GNOME desktop";
--    maintainers = [ maintainers.manveru ];
-+    maintainers = with maintainers; [ manveru bobby285271 ];
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-     mainProgram = "gnome-latex";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+## Pre-merge build results
+
+We have automatically built all packages that will get rebuilt due to
+this change.
+
+This gives evidence on whether the upgrade will break dependent packages.
+Note sometimes packages show up as failed to build independent of the
+change, simply because they are already broken on the target branch.
+
+Result of nixpkgs-review run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+1 package built:
+
+    pocketbase
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277897
+base-commit: 2749ef997c87acf503af2db5c3ff87edc7a13460

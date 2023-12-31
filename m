@@ -1,15 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.datetime: 5.2 -> 5.4
-Date: Sun, 31 Dec 2023 10:05:09 +0000
-Message-ID: <277806.merged.1704017109@nixpkgs.nixlore.dev>
-In-Reply-To: <277806@nixpkgs.nixlore.dev>
-References: <277806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.heatzypy: 2.1.9 -> 2.2.0
+Date: Sun, 31 Dec 2023 10:05:15 +0000
+Message-ID: <277877.c1872910327@nixpkgs.nixlore.dev>
+In-Reply-To: <277877@nixpkgs.nixlore.dev>
+References: <277877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277877#issuecomment-1872910327
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 960ba6ce545e07c260631c543833863d495f5cc3.
+Result of `nixpkgs-review pr 277877` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python311Packages.heatzypy
+- python311Packages.heatzypy.dist

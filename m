@@ -1,31 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libvirt-glib:_4.0.0_=E2=86=92_5.0.0?=
-Date: Sun, 31 Dec 2023 14:34:02 +0000
-Message-ID: <277930.c1872963425@nixpkgs.nixlore.dev>
-In-Reply-To: <277930@nixpkgs.nixlore.dev>
-References: <277930@nixpkgs.nixlore.dev>
+Subject: Package request: Moneydance
+Date: Sun, 31 Dec 2023 14:36:26 +0000
+Message-ID: <277931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277930#issuecomment-1872963425
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277931
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat looks like this also builds with `-Werror` (IIRC this is Vala thing):
+**Project description**
 
-```
-../libvirt-gconfig/libvirt-gconfig-object.c: In function 'gvir_config_object_validate':
-../libvirt-gconfig/libvirt-gconfig-object.c:200:37: error: passing argument 2 of 'xmlSetStructuredErrorFunc' from incompatible pointer type [-Werror=incompatible-pointer-types]
-  200 |     xmlSetStructuredErrorFunc(NULL, gvir_xml_structured_error_nop);
-      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-      |                                     |
-      |                                     void (*)(void *, xmlError *) {aka void (*)(void *, struct _xmlError *)}
-In file included from /nix/store/0ip1hyvhbyzk4xzbzqcbhzzw0kmf0xqb-libxml2-2.12.3-dev/include/libxml2/libxml/relaxng.h:14,
-                 from ../libvirt-gconfig/libvirt-gconfig-object.c:28:
-/nix/store/0ip1hyvhbyzk4xzbzqcbhzzw0kmf0xqb-libxml2-2.12.3-dev/include/libxml2/libxml/xmlerror.h:898:57: note: expected 'xmlStructuredErrorFunc' {aka 'void (*)(void *, const struct _xmlError *)'} but argument is of type 'void (*)(void *, xmlError *)' {aka 'void (*)(void *, struct _xmlError *)'}
-  898 |                                  xmlStructuredErrorFunc handler);
-      |                                  ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
-```
+Moneydance is an easy to use and full-featured personal finance app that doesn't compromise your privacy. With Moneydance, your data is private, encrypted, and never shared.
 
-This bump appears to fix that.
+**Metadata**
+
+* homepage URL: https://infinitekind.com/moneydance
+* source URL: -
+* license: proprietary - [Moneydance License](https://infinitekind.com/moneydance-end-user-license-agreement)
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/277931

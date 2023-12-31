@@ -1,27 +1,23 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.66.2 -> 0.67.0
-Date: Sun, 31 Dec 2023 09:32:33 +0000
-Message-ID: <277775.r1799630189@nixpkgs.nixlore.dev>
-In-Reply-To: <277775@nixpkgs.nixlore.dev>
-References: <277775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.boschshcpy: 0.2.83 -> 0.2.84
+Date: Sun, 31 Dec 2023 09:36:57 +0000
+Message-ID: <277871.c1872905019@nixpkgs.nixlore.dev>
+In-Reply-To: <277871@nixpkgs.nixlore.dev>
+References: <277871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277775#pullrequestreview-1799630189
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277871#issuecomment-1872905019
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 277871` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The changes look good to me, and the program runs smoothly. Thank you for the update!
+  5 packages built:
 
----
-
-Result of `nixpkgs-review pr 277775` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- portfolio
-
-Reviewed-by: kilianar <kilianar@users.noreply.github.com>
+- home-assistant-component-tests.bosch_shc
+- python310Packages.boschshcpy
+- python310Packages.boschshcpy.dist
+- python311Packages.boschshcpy
+- python311Packages.boschshcpy.dist

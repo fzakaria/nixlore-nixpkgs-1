@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codeium-vim: patch to use nix's codeium
-Date: Sun, 31 Dec 2023 15:30:39 +0000
-Message-ID: <277892.c1872976043@nixpkgs.nixlore.dev>
-In-Reply-To: <277892@nixpkgs.nixlore.dev>
-References: <277892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carapace: fix cross compilation
+Date: Sun, 31 Dec 2023 15:33:56 +0000
+Message-ID: <277614.merged.1704036836@nixpkgs.nixlore.dev>
+In-Reply-To: <277614@nixpkgs.nixlore.dev>
+References: <277614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277892#issuecomment-1872976043
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277614
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is the kind of things that break easily, could you add a test that fails without the patch ? might be tricky since codium might try to phone home. If they expose some API to check if the binary is available, you could use that.
+Merged into master as 5967b036e7ee8e3d567ef4f3f37709ae45253dfb.

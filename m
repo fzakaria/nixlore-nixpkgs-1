@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] python3Packages.pypdf: add patch for CVE-2023-46250
-Date: Sun, 31 Dec 2023 21:27:07 +0000
-Message-ID: <277946.merged.1704058027@nixpkgs.nixlore.dev>
-In-Reply-To: <277946@nixpkgs.nixlore.dev>
-References: <277946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenmath: unstable-2023-12-12 -> unstable-2023-12-31
+Date: Sun, 31 Dec 2023 21:35:50 +0000
+Message-ID: <277963.r1799692939@nixpkgs.nixlore.dev>
+In-Reply-To: <277963@nixpkgs.nixlore.dev>
+References: <277963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277946
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277963#pullrequestreview-1799692939
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 758f7e454abb3752eee99414a923223abd54e425.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

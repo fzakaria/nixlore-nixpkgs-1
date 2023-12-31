@@ -1,15 +1,27 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] handheld-daemon: init at 1.1.0
-Date: Sun, 31 Dec 2023 01:24:41 +0000
-Message-ID: <277661.c1872642392@nixpkgs.nixlore.dev>
-In-Reply-To: <277661@nixpkgs.nixlore.dev>
-References: <277661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frequest: init at 1.2a
+Date: Sun, 31 Dec 2023 01:24:47 +0000
+Message-ID: <277814.rc1438769537@nixpkgs.nixlore.dev>
+In-Reply-To: <277814.patch.d5294127e999@nixpkgs.nixlore.dev>
+References: <277814@nixpkgs.nixlore.dev> <277814.patch.d5294127e999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661#issuecomment-1872642392
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277814#discussion_r1438769537
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I don't know why that random `hugo` commit is showing up in this PR.  I'll rebase to whatever `master` is at when this is ready to land.)
+> diff --git a/pkgs/by-name/fr/frequest/package.nix b/pkgs/by-name/fr/frequest/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  version = version;
+> +
+> +  srcs = [
+> +    src
+> +    commonLibsSrc
+> +    commonUtilsSrc
+> +  ];
+> +  sourceRoot = src.name;
+
+Isn't this the default?

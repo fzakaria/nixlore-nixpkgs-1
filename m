@@ -1,29 +1,19 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: 0.10.1 -> 0.10.3
-Date: Sat, 30 Dec 2023 12:49:22 +0000
-Message-ID: <274180.r1799555492@nixpkgs.nixlore.dev>
-In-Reply-To: <274180@nixpkgs.nixlore.dev>
-References: <274180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: fix build for riscv32
+Date: Sun, 31 Dec 2023 00:05:55 +0000
+Message-ID: <274225.r1799597332@nixpkgs.nixlore.dev>
+In-Reply-To: <274225@nixpkgs.nixlore.dev>
+References: <274225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274180#pullrequestreview-1799555492
-X-GitHub-Login: dixslyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274225#pullrequestreview-1799597332
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Electron 27.2.0 has finally made it to the binary cache.
+LGTM on the LLVM diff and systemd diff. Didn't test it yet.
 
-Triggered a re-index of my graph and I don't see any errors. LGTM.
-
----
-
-Result of `nixpkgs-review pr 274180` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- logseq
-
-Reviewed-by: dixslyf <dixslyf@users.noreply.github.com>
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

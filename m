@@ -1,13 +1,13 @@
-From: "Rookeur" <Rookeur@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mu-editor: init at 1.1.0-alpha.2
-Date: Sun, 31 Dec 2023 12:21:58 +0000
-Message-ID: <277443.rc1438875319@nixpkgs.nixlore.dev>
+Date: Sun, 31 Dec 2023 12:25:38 +0000
+Message-ID: <277443.rc1438875892@nixpkgs.nixlore.dev>
 In-Reply-To: <277443.rc1438293775@nixpkgs.nixlore.dev>
 References: <277443@nixpkgs.nixlore.dev> <277443.rc1438293775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277443#discussion_r1438875319
-X-GitHub-Login: Rookeur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277443#discussion_r1438875892
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    };
 > +  rookeur = {
 
-@piegamesde sorry for the misunderstanding i have split the commit
+No worries. Tbh, the misunderstanding was not your fault.

@@ -1,17 +1,18 @@
-From: "spencerpogo" <spencerpogo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwninit: 3.3.0 -> 3.3.1
-Date: Sun, 31 Dec 2023 21:52:24 +0000
-Message-ID: <277848.r1799693599@nixpkgs.nixlore.dev>
-In-Reply-To: <277848@nixpkgs.nixlore.dev>
-References: <277848@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.pytest-mock
+Date: Sun, 31 Dec 2023 21:55:44 +0000
+Message-ID: <277591.c1873043556@nixpkgs.nixlore.dev>
+In-Reply-To: <277591@nixpkgs.nixlore.dev>
+References: <277591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277848#pullrequestreview-1799693599
-X-GitHub-Login: spencerpogo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277591#issuecomment-1873043556
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> How can I tell whether a package in master is "stable"?
 
-Reviewed-by: spencerpogo <spencerpogo@users.noreply.github.com>
+According to the docs, Python packages are supported for 3.10 and 3.11. Once #275620 is merged it will be 3.11 and 3.12.
+EDIT: Actually I can't find that information in the docs right now. @mweinelt We should probably add it.

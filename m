@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "augustebaum" <augustebaum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Roxterm: update and adopt
-Date: Sun, 31 Dec 2023 16:37:16 +0000
-Message-ID: <276338.merged.1704040636@nixpkgs.nixlore.dev>
-In-Reply-To: <276338@nixpkgs.nixlore.dev>
-References: <276338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] django-currentuser: init at 0.6.1
+Date: Sun, 31 Dec 2023 17:35:08 +0000
+Message-ID: <276157.rc1438912199@nixpkgs.nixlore.dev>
+In-Reply-To: <276157.rc1436093396@nixpkgs.nixlore.dev>
+References: <276157@nixpkgs.nixlore.dev> <276157.rc1436093396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276338
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276157#discussion_r1438912199
+X-GitHub-Login: augustebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 139d58a77d6ef013f451a9621bd287df804db54b.
+> diff --git a/pkgs/development/python-modules/django-currentuser/default.nix b/pkgs/development/python-modules/django-currentuser/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ hatchling ];
+> +
+> +  propagatedBuildInputs = [ django ];
+> +
+> +  # Running `python manage.py test testapp` as in `make test` fails:
+> +  # ModuleNotFoundError: No module named 'testapp'
+> +  doCheck = false;
+
+Solved by adding `PYTHONPATH=tests:$PYTHONPATH` to `preCheck`. Thanks, @imincik!

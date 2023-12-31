@@ -1,44 +1,29 @@
-From: "spacebanana420" <spacebanana420@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Libreoffice fails to launch
-Date: Sun, 31 Dec 2023 11:48:17 +0000
-Message-ID: <277900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.undetected-chromedriver: init at 3.5.4
+Date: Sun, 31 Dec 2023 11:49:33 +0000
+Message-ID: <277808.rc1438870844@nixpkgs.nixlore.dev>
+In-Reply-To: <277808.rc1438752466@nixpkgs.nixlore.dev>
+References: <277808@nixpkgs.nixlore.dev> <277808.rc1438752466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277900
-X-GitHub-Login: spacebanana420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277808#discussion_r1438870844
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Libreoffice instances (writer, calc, etc) fail to launch. When launching the instances or trying to open a document file with them, the Libreoffice banner/loading bar shows up for a short moment and then goes away, no libreoffice process was hanging when I checked with htop. If you launch ```libreoffice``` through the terminal, there's no error output.
+> diff --git a/pkgs/development/python-modules/undetected-chromedriver/default.nix b/pkgs/development/python-modules/undetected-chromedriver/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    homepage = "https://github.com/UltrafunkAmsterdam/undetected-chromedriver";
+> +    changelog = "https://github.com/ultrafunkamsterdam/undetected-chromedriver/blob/master/README.md";
+> +    license = licenses.gpl3Only;
+> +    description = ''
+> +      Selenium.webdriver.Chrome replacement with compatiblity for Brave, and other Chromium based browsers.
+> +    '';
+> +    maintainers = with maintainers; [ liammurphy14 ];
+> +  };
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add ```libreoffice``` to your system packages
-2. Attempt to launch Libreoffice
+This... is a case we never considered, because normally nix packages try to make themselves self-contained. A package that downloads binaries at runtime and runs them is a bit of an anathema to nix packaging, though I realize this package has Reasons for doing it.
 
-### Expected behavior
-Libreoffice is supposed to load and open.
-
-### Additional context
-Package ```libreoffice-qt``` didn't work either.
-
-### Notify maintainers
-@7c6f434c
-
-### Metadata
-```console
-[space@CirnOS:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.8, NixOS, 23.11 (Tapir), 23.11.2217.d02d818f22c7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(space): `"nixos"`
- - channels(root): `"nixos-23.11, unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/277900
+For now I would personally mark this as `binaryNativeCode` with a comment explaining the weirdness. That probably most closely captures the intent of most `NIXPKGS_ALLOW_NONSOURCE` users.

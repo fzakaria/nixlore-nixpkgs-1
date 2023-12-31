@@ -1,26 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python311Packages.reolink-aio: 0.8.4 -> 0.8.5
-Date: Sun, 31 Dec 2023 09:02:22 +0000
-Message-ID: <277820.c1872880946@nixpkgs.nixlore.dev>
-In-Reply-To: <277820@nixpkgs.nixlore.dev>
-References: <277820@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.pyside6: Include missing wheels and scripts
+Date: Sun, 31 Dec 2023 09:03:15 +0000
+Message-ID: <277849.c1872881755@nixpkgs.nixlore.dev>
+In-Reply-To: <277849@nixpkgs.nixlore.dev>
+References: <277849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277820#issuecomment-1872880946
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277849#issuecomment-1872881755
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277820` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Build scripts: https://github.com/pyside/pyside-setup/blob/dev/build_scripts/__init__.py
 
-  1 package failed to build:
-
-- home-assistant-component-tests.reolink
-
-  4 packages built:
-
-- python310Packages.reolink-aio
-- python310Packages.reolink-aio.dist
-- python311Packages.reolink-aio
-- python311Packages.reolink-aio.dist
+I have also found that what `entry_points.txt` is pointing to `scripts.pyside_tool` when the file actually resides in [`sources.pyside_tool`](https://github.com/pyside/pyside-setup/blob/dev/sources/pyside-tools/pyside_tool.py)

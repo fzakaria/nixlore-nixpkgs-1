@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libks: 1.8.2 -> 2.0.3
-Date: Sun, 31 Dec 2023 14:52:58 +0000
-Message-ID: <276069.merged.1704034378@nixpkgs.nixlore.dev>
-In-Reply-To: <276069@nixpkgs.nixlore.dev>
-References: <276069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hareThirdParty.hare-ssh: init at unstable-2023-11-16
+Date: Sun, 31 Dec 2023 14:54:36 +0000
+Message-ID: <276437.r1799663957@nixpkgs.nixlore.dev>
+In-Reply-To: <276437@nixpkgs.nixlore.dev>
+References: <276437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276069
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276437#pullrequestreview-1799663957
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b84bbdf6e126c9ebb2fbeeb5cfa1af0f7b197381.
+Please rebase and add the suggestions, should be good afterwards.

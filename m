@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiounifi: 67 -> 68
-Date: Sun, 31 Dec 2023 01:08:23 +0000
-Message-ID: <277756.merged.1703984903@nixpkgs.nixlore.dev>
-In-Reply-To: <277756@nixpkgs.nixlore.dev>
-References: <277756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioairzone-cloud: 0.3.7 -> 0.3.8
+Date: Sun, 31 Dec 2023 01:08:43 +0000
+Message-ID: <277801.merged.1703984923@nixpkgs.nixlore.dev>
+In-Reply-To: <277801@nixpkgs.nixlore.dev>
+References: <277801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277801
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e196c8632eb82fc6459c356214a4b89ab6d1c69.
+Merged into master as 08ccaaf73c75c94521085d287b1cecdd8db10bef.

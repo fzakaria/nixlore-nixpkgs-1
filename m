@@ -1,24 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyunifiprotect: 4.22.3 -> 4.22.4
-Date: Sun, 31 Dec 2023 09:27:55 +0000
-Message-ID: <277852.c1872903242@nixpkgs.nixlore.dev>
-In-Reply-To: <277852@nixpkgs.nixlore.dev>
-References: <277852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] squid: add patches for several CVEs
+Date: Sun, 31 Dec 2023 09:29:33 +0000
+Message-ID: <277760.r1799629874@nixpkgs.nixlore.dev>
+In-Reply-To: <277760@nixpkgs.nixlore.dev>
+References: <277760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277852#issuecomment-1872903242
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277760#pullrequestreview-1799629874
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277852` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
-
-- python310Packages.pyunifiprotect
-- python310Packages.pyunifiprotect.dist
-- python311Packages.pyunifiprotect
-- python311Packages.pyunifiprotect.dist
-- unifi-protect-backup
-- unifi-protect-backup.dist
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>

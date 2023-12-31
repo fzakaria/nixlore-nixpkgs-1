@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "macaquinyho" <macaquinyho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hareThirdParty.hare-png: init at unstable-2023-09-09
-Date: Sun, 31 Dec 2023 18:42:38 +0000
-Message-ID: <272001.c1873014943@nixpkgs.nixlore.dev>
-In-Reply-To: <272001@nixpkgs.nixlore.dev>
-References: <272001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] bluez: cherry-pick upstream fix for devices not pairing sometimes
+Date: Sun, 31 Dec 2023 20:36:10 +0000
+Message-ID: <271864.c1873033914@nixpkgs.nixlore.dev>
+In-Reply-To: <271864@nixpkgs.nixlore.dev>
+References: <271864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272001#issuecomment-1873014943
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271864#issuecomment-1873033914
+X-GitHub-Login: macaquinyho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/adding-dependencies-dependencies-to-harepath/37582/1
+Can this be backported to 23.11? Seems like an important fix.

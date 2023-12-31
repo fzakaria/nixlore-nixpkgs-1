@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.11] telegram-desktop: 4.12.2 -> 4.13.1
-Date: Sun, 31 Dec 2023 17:38:17 +0000
-Message-ID: <277952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] telegram-desktop.tg_owt: unstable-2023-11-17 -> unstable-2023-12-21
+Date: Sun, 31 Dec 2023 17:38:18 +0000
+Message-ID: <277952.patch.6601ff68767f@nixpkgs.nixlore.dev>
+In-Reply-To: <277952@nixpkgs.nixlore.dev>
+References: <277952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277952/commits/6601ff68767fa5da336ddd4af8c0281d20960a95
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #276810.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Diff: https://github.com/desktop-app/tg_owt/compare/76a3513d7f25d6623d92463fbe6470d9001b66a8...afd9d5d31798d3eacf9ed6c30601e91d0f1e4d60
+(cherry picked from commit b442b2a9b54a4100dd564e370ebd3ad2f0d8e25c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/277952
-base-commit: 578e7f89d6ad99dc0eec3774a0237570cec2161c
+ .../instant-messengers/telegram/telegram-desktop/tg_owt.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
+index 1964925924cd..b9059e17bc26 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "tg_owt";
+-  version = "unstable-2023-11-17";
++  version = "unstable-2023-12-21";
+ 
+   src = fetchFromGitHub {
+     owner = "desktop-app";
+     repo = "tg_owt";
+-    rev = "76a3513d7f25d6623d92463fbe6470d9001b66a8";
+-    sha256 = "sha256-nubFELIHxn9yQiFGDqcYtVN9rjXizzkiV07ypWY9v48=";
++    rev = "afd9d5d31798d3eacf9ed6c30601e91d0f1e4d60";
++    sha256 = "sha256-/1cghoxmm+6uFEUgCjh1Xhb0CTnd1XAq1M21FruDRek=";
+     fetchSubmodules = true;
+   };
+ 

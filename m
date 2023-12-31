@@ -1,19 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] maltego: init at 4.6.0
-Date: Sun, 31 Dec 2023 23:17:19 +0000
-Message-ID: <277983.c1873053466@nixpkgs.nixlore.dev>
-In-Reply-To: <277983@nixpkgs.nixlore.dev>
-References: <277983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] extism-cli: 0.1.0 -> 0.3.8
+Date: Sun, 31 Dec 2023 23:23:46 +0000
+Message-ID: <277606.r1799697294@nixpkgs.nixlore.dev>
+In-Reply-To: <277606@nixpkgs.nixlore.dev>
+References: <277606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277983#issuecomment-1873053466
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277606#pullrequestreview-1799697294
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277983` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- maltego
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

@@ -1,25 +1,23 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] jj: init at 1.9.2
-Date: Sun, 31 Dec 2023 16:34:29 +0000
-Message-ID: <277941.r1799675880@nixpkgs.nixlore.dev>
-In-Reply-To: <277941@nixpkgs.nixlore.dev>
-References: <277941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Add YourKit-JavaProfiler
+Date: Sun, 31 Dec 2023 16:39:53 +0000
+Message-ID: <277811.rc1438907195@nixpkgs.nixlore.dev>
+In-Reply-To: <277811.rc1438863796@nixpkgs.nixlore.dev>
+References: <277811@nixpkgs.nixlore.dev> <277811.rc1438863796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277941#pullrequestreview-1799675880
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277811#discussion_r1438907195
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20451,6 +20451,8 @@ with pkgs;
+>  
+>    yodl = callPackage ../development/tools/misc/yodl { };
+>  
+> +  yourkit-java = callPackage ../development/tools/yourkit-java { };
+> +
 
-Result of `nixpkgs-review pr 277941` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- jj
-
-lgtm
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+I made `jre` an overridable argument to the derivation definition instead to provide more flexibility to the users but simultaneously make it necessary to add a top-level entry explicitly. As a result, moving to `by-name` seems less appealing.

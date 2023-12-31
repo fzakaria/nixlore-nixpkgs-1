@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.django-reversion: 5.0.8 -> 5.0.10
-Date: Sun, 31 Dec 2023 06:18:45 +0000
-Message-ID: <277164.merged.1704003525@nixpkgs.nixlore.dev>
-In-Reply-To: <277164@nixpkgs.nixlore.dev>
-References: <277164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5: refactor to reduce downstream closure size
+Date: Sun, 31 Dec 2023 07:25:18 +0000
+Message-ID: <277224.c1872769463@nixpkgs.nixlore.dev>
+In-Reply-To: <277224@nixpkgs.nixlore.dev>
+References: <277224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277164
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277224#issuecomment-1872769463
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0a8daf6fbeded552e919db55199665f34333bbc.
+Hmm, well this branch was based on the merge-base of staging and master so that shouldn't be an issue if you're testing the branch head. AFAIR nixpkgs-review uses a merge commit so maybe that's why you're noticing caching issues with that tool, idk if that's configurable. It should be feasible to build all the changed derivations vs. `HEAD^`.

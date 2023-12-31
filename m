@@ -1,26 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] handheld-daemon: init at 1.1.0
-Date: Sun, 31 Dec 2023 23:46:46 +0000
-Message-ID: <277661.rc1438940487@nixpkgs.nixlore.dev>
-In-Reply-To: <277661.rc1438876524@nixpkgs.nixlore.dev>
-References: <277661@nixpkgs.nixlore.dev> <277661.rc1438876524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/doc: avoid bash argument list size limit
+Date: Sun, 31 Dec 2023 23:52:41 +0000
+Message-ID: <277969.merged.1704066761@nixpkgs.nixlore.dev>
+In-Reply-To: <277969@nixpkgs.nixlore.dev>
+References: <277969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661#discussion_r1438940487
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277969
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -1360,6 +1360,11 @@
->        fingerprint = "BF8B F725 DA30 E53E 7F11  4ED8 AAA5 0652 F047 9205";
->      }];
->    };
-> +  appsforartists = {
-> +    github = "appsforartists";
-> +    githubId = 926648;
-> +    name = "Brenton Simpson";
-> +  };
-
-oh wait maybe I misremembered :see_no_evil:
+Merged into release-23.11 as 2993587994d3a1fe702de185188095e570d319cb.

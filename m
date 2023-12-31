@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jiten: cherry-pick test fix from upstream
-Date: Sun, 31 Dec 2023 03:21:10 +0000
-Message-ID: <274349.merged.1703992870@nixpkgs.nixlore.dev>
-In-Reply-To: <274349@nixpkgs.nixlore.dev>
-References: <274349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] morgen: 3.0.1 -> 3.1.6
+Date: Sun, 31 Dec 2023 13:27:33 +0000
+Message-ID: <274212.rc1438884106@nixpkgs.nixlore.dev>
+In-Reply-To: <274212.patch.852831a9cd67@nixpkgs.nixlore.dev>
+References: <274212@nixpkgs.nixlore.dev> <274212.patch.852831a9cd67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274349
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274212#discussion_r1438884106
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c87f08eebfce02460438ca1b8efea4f97b797683.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -9214,6 +9214,12 @@
+> [...]
+>      name = "Julien Urraca";
+>    };
+> +  justanotherariel = {
+> +    email = "ariel@ebersberger.io";
+> +    github = "justanotherariel";
+> +    githubId = 31776703;
+> +    name = "Ariel Ebersberger";
+> +  };
+
+I think I missed this the first time around, but this should go into it's own commit called: `maintainers: add justanotherariel`

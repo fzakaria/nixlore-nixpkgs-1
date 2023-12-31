@@ -1,17 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] squid: add patches for several CVEs
-Date: Sun, 31 Dec 2023 09:29:33 +0000
-Message-ID: <277760.r1799629874@nixpkgs.nixlore.dev>
-In-Reply-To: <277760@nixpkgs.nixlore.dev>
-References: <277760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.11] curl: fix ipv6 detection compile error in configure script
+Date: Sun, 31 Dec 2023 09:32:19 +0000
+Message-ID: <277878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277760#pullrequestreview-1799629874
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277878
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-23.11`, triggered by a label in #277471.
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277878
+base-commit: c2c13c0201ff118b58c3950f4d76aee19da6b048

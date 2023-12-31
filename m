@@ -1,43 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.heatzypy: 2.1.9 -> 2.2.0
-Date: Sun, 31 Dec 2023 09:22:32 +0000
-Message-ID: <277877.patch.91d347dd8717@nixpkgs.nixlore.dev>
-In-Reply-To: <277877@nixpkgs.nixlore.dev>
-References: <277877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pam: Add option for ssh-agent auth's trusted authorized_keys files
+Date: Sun, 31 Dec 2023 09:26:01 +0000
+Message-ID: <277620.rc1438852939@nixpkgs.nixlore.dev>
+In-Reply-To: <277620.patch.9ed1423dcf61@nixpkgs.nixlore.dev>
+References: <277620@nixpkgs.nixlore.dev> <277620.patch.9ed1423dcf61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277877/commits/91d347dd8717adec115923d96e5bac64b6aca7ba
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277620#discussion_r1438852939
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Cyr-ius/heatzypy/compare/refs/tags/2.1.9...2.2.0
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -655,7 +655,7 @@ let
+>              config_file = "/etc/security/pam_mysql.conf";
+>            }; }
+>            { name = "ssh_agent_auth"; enable = config.security.pam.enableSSHAgentAuth && cfg.sshAgentAuth; control = "sufficient"; modulePath = "${pkgs.pam_ssh_agent_auth}/libexec/pam_ssh_agent_auth.so"; settings = {
 
-Changelog: https://github.com/cyr-ius/heatzypy/releases/tag/2.2.0
----
- pkgs/development/python-modules/heatzypy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/heatzypy/default.nix b/pkgs/development/python-modules/heatzypy/default.nix
-index 1a71c5d17939..9093afc2353a 100644
---- a/pkgs/development/python-modules/heatzypy/default.nix
-+++ b/pkgs/development/python-modules/heatzypy/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "heatzypy";
--  version = "2.1.9";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "Cyr-ius";
-     repo = "heatzypy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-O2HtCaNtBvjhjlSXLRhEuilI8z7nGgzFa8USYiHfZ+E=";
-+    hash = "sha256-Q6v1Ob1PY8tpMnd8hchepq983dsZ6lJPCKz83RRwL3w=";
-   };
- 
-   postPatch = ''
+Maybe `config.security.pam.enableSSHAgentAuth` should be renamed to `config.security.pam.sshAgentAuth.enable`.

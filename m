@@ -1,31 +1,35 @@
-From: "nicoo" <nicoo@mur.at>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mpvScripts.buildLua: Output error message to stderr
-Date: Sun, 31 Dec 2023 11:28:20 +0000
-Message-ID: <277894.patch.f6c1faecc64d@nixpkgs.nixlore.dev>
-In-Reply-To: <277894@nixpkgs.nixlore.dev>
-References: <277894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pydantic-compat: init at 0.1.2, python311Packages.app-model: 0.2.2 -> 0.2.4
+Date: Sun, 31 Dec 2023 11:33:11 +0000
+Message-ID: <277722.c1872926663@nixpkgs.nixlore.dev>
+In-Reply-To: <277722@nixpkgs.nixlore.dev>
+References: <277722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277894/commits/f6c1faecc64deee095d651c2d6ffad60cf2b8e46
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277722#issuecomment-1872926663
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/buildLua.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 277722` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/mpv/scripts/buildLua.nix b/pkgs/applications/video/mpv/scripts/buildLua.nix
-index 84cf6ec52ef3..8db7d4b1aa3c 100644
---- a/pkgs/applications/video/mpv/scripts/buildLua.nix
-+++ b/pkgs/applications/video/mpv/scripts/buildLua.nix
-@@ -53,7 +53,7 @@ lib.makeOverridable (args: stdenvNoCC.mkDerivation (extendedBy
-         }
-         [ ${with builtins; toString (length extraScripts)} -eq 0 ] || {
-           echo "mpvScripts.buildLua does not support 'extraScripts'" \
--               "when 'scriptPath' is a directory"
-+               "when 'scriptPath' is a directory" >&2
-           exit 1
-         }
-         mkdir -p "${scriptsDir}"
+  6 packages marked as broken and skipped:
+
+- napari
+- napari.dist
+- python310Packages.napari
+- python310Packages.napari.dist
+- python311Packages.napari
+- python311Packages.napari.dist
+
+  8 packages built:
+
+- python310Packages.app-model
+- python310Packages.app-model.dist
+- python310Packages.pydantic-compat
+- python310Packages.pydantic-compat.dist
+- python311Packages.app-model
+- python311Packages.app-model.dist
+- python311Packages.pydantic-compat
+- python311Packages.pydantic-compat.dist

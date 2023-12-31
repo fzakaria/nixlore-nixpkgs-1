@@ -1,19 +1,22 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: fix build for riscv32
-Date: Sun, 31 Dec 2023 00:05:55 +0000
-Message-ID: <274225.r1799597332@nixpkgs.nixlore.dev>
-In-Reply-To: <274225@nixpkgs.nixlore.dev>
-References: <274225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jiten: cherry-pick test fix from upstream
+Date: Sun, 31 Dec 2023 03:20:55 +0000
+Message-ID: <274349.c1872658655@nixpkgs.nixlore.dev>
+In-Reply-To: <274349@nixpkgs.nixlore.dev>
+References: <274349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274225#pullrequestreview-1799597332
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274349#issuecomment-1872658655
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 274349` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM on the LLVM diff and systemd diff. Didn't test it yet.
+  2 packages built:
 
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+- jiten
+- jiten.dist
+
+Patch LGTM and tried jiten with `--help` and `jmdict`. Thanks you for the support from upstream!

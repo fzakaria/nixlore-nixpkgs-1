@@ -1,40 +1,42 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mandown: 1.6.0 -> 1.6.1
-Date: Sun, 31 Dec 2023 11:21:51 +0000
-Message-ID: <277893.patch.b7b7339aa84d@nixpkgs.nixlore.dev>
-In-Reply-To: <277893@nixpkgs.nixlore.dev>
-References: <277893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mpvScripts.buildLua: make `extraScripts` accept directories, preserve mode
+Date: Sun, 31 Dec 2023 11:28:18 +0000
+Message-ID: <277894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277893/commits/b7b7339aa84de6398b56d91041b0398870d715c4
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277894
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/development/python-modules/mandown/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/mandown/default.nix b/pkgs/development/python-modules/mandown/default.nix
-index ccc0e99b5111..8ecdedfa2b50 100644
---- a/pkgs/development/python-modules/mandown/default.nix
-+++ b/pkgs/development/python-modules/mandown/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "mandown";
--  version = "1.6.0";
-+  version = "1.6.1";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "potatoeggy";
-     repo = "mandown";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2kFzB1xLVEvO7Vo39lwQsVirRY6Z8GMczWK2b1oVYTg=";
-+    hash = "sha256-vf7BCreRb77QkurZJ5cKCVxZe+fErd7/6NQTupa4Xao=";
-   };
- 
-   nativeBuildInputs = [
+In `mpvScripts.buildLua`'s `installPhase`:
+- Handle `extraScripts` separately from `scriptPath`, using `cp -a`
+  this makes directories work in `extraScripts`, and preserve file modes (so executables don't need to be chmod'ed in `postInstall`)
+- Output error message about `extraScripts` to stderr
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested compilation of all affected packages using `nixpkgs-review`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  Only difference in outputs are the input hashes (based on `diff -r`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277894
+base-commit: aa606b10cc142ada35360bb0b2218cbf57a27cf3

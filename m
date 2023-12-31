@@ -1,29 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.zha-quirks: 0.0.108 -> 0.0.109
-Date: Sun, 31 Dec 2023 00:58:23 +0000
-Message-ID: <277290.c1872639222@nixpkgs.nixlore.dev>
-In-Reply-To: <277290@nixpkgs.nixlore.dev>
-References: <277290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treedome: init at 0.3.3
+Date: Sun, 31 Dec 2023 01:08:04 +0000
+Message-ID: <277459.c1872640449@nixpkgs.nixlore.dev>
+In-Reply-To: <277459@nixpkgs.nixlore.dev>
+References: <277459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277290#issuecomment-1872639222
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277459#issuecomment-1872640449
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277290` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+bumping this PR, need review/approval/merge
+have tested this locally and OK
 
-  11 packages built:
-
-- home-assistant-component-tests.hassio
-- home-assistant-component-tests.homeassistant_green
-- home-assistant-component-tests.homeassistant_hardware
-- home-assistant-component-tests.homeassistant_sky_connect
-- home-assistant-component-tests.homeassistant_yellow
-- home-assistant-component-tests.otbr
-- home-assistant-component-tests.zha
-- python310Packages.zha-quirks
-- python310Packages.zha-quirks.dist
-- python311Packages.zha-quirks
-- python311Packages.zha-quirks.dist
+CC: @Sorixelle @AndersonTorres @nagy @kilianar

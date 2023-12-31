@@ -1,50 +1,31 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/fetchgithub: fix metadata eval for arguments without locations
-Date: Sun, 31 Dec 2023 11:45:16 +0000
-Message-ID: <277899.patch.610408381746@nixpkgs.nixlore.dev>
-In-Reply-To: <277899@nixpkgs.nixlore.dev>
-References: <277899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] extism-cli: 0.1.0 -> 0.3.8
+Date: Sun, 31 Dec 2023 11:45:42 +0000
+Message-ID: <277606.rc1438870282@nixpkgs.nixlore.dev>
+In-Reply-To: <277606.patch.c387a33b18f9@nixpkgs.nixlore.dev>
+References: <277606@nixpkgs.nixlore.dev> <277606.patch.c387a33b18f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277899/commits/610408381746ee3e4c5b25f04b6db12c8128299b
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277606#discussion_r1438870282
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change metadata evaluation fails on package like
-`zammad.src` where no fields are defined in `.nix `files:
+> diff --git a/pkgs/development/tools/extism-cli/default.nix b/pkgs/development/tools/extism-cli/default.nix
+> @@ -1,37 +1,29 @@
+> [...]
+> +  doCheck = false; # Tests require network access
+>  
+>    meta = with lib; {
+>      description = "The extism CLI is used to manage Extism installations";
+>      homepage = "https://github.com/extism/cli";
+>      license = licenses.bsd3;
+> -    maintainers = with maintainers; [ ];
+> +    maintainers = with maintainers; [ zshipko ];
 
-    src = fetchFromGitHub (lib.importJSON ./source.json);
-
-There evaluation fails as:
-
-    $ nix-instantiate --strict --eval --expr 'with import ./. {}; zammad.src.meta'
-    error:
-           23|     # to indicate where derivation originates, similar to make-derivation.nix's mkDerivation
-           24|     position = "${position.file}:${toString position.line}";
-             |     ^
-           25|   };
-       error: value is null while a set was expected
-
-After the change evaluation succeeds as:
-
-    $ nix-instantiate --strict --eval --expr 'with import ./. {}; zammad.src.meta'
-    { homepage = "https://github.com/zammad/zammad"; }
----
- pkgs/build-support/fetchgithub/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
-index a2498700b545..231c0fb622b9 100644
---- a/pkgs/build-support/fetchgithub/default.nix
-+++ b/pkgs/build-support/fetchgithub/default.nix
-@@ -19,7 +19,7 @@ let
-   baseUrl = "https://${githubBase}/${owner}/${repo}";
-   newMeta = meta // {
-     homepage = meta.homepage or baseUrl;
--
-+  } // lib.optionalAttrs (position != null) {
-     # to indicate where derivation originates, similar to make-derivation.nix's mkDerivation
-     position = "${position.file}:${toString position.line}";
-   };
+```suggestion
+    mainProgram = "extism";
+    maintainers = with maintainers; [ zshipko ];
+```
+mainProgram is a nice meta attribute allowing things like `lib.getExe` or `nix run` to find a sensible binary.

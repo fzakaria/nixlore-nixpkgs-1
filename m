@@ -1,12 +1,12 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emacsclient-commands: init at unstable-2023-09-22
-Date: Sun, 31 Dec 2023 14:07:22 +0000
-Message-ID: <276376.rc1438889139@nixpkgs.nixlore.dev>
+Date: Sun, 31 Dec 2023 14:07:43 +0000
+Message-ID: <276376.rc1438889176@nixpkgs.nixlore.dev>
 In-Reply-To: <276376.patch.34d44e4c8fe4@nixpkgs.nixlore.dev>
 References: <276376@nixpkgs.nixlore.dev> <276376.patch.34d44e4c8fe4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276376#discussion_r1438889139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276376#discussion_r1438889176
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,10 +17,8 @@ Content-Transfer-Encoding: 8bit
 > +{ pkgs, lib, stdenv, fetchFromGitHub, buildGoModule, runCommandLocal }:
 > +
 > +buildGoModule rec {
-> +  pname = "emacsclient-commands";
-> +  version = "0.0.0-unstable-2023-09-22";
 
 ```suggestion
-  version = "unstable-2023-09-22";
+buildGoModule {
 ```
-I think we should leave out the version since the repo doesn't have any yet.
+you can remove the rec if you hard code the repo name

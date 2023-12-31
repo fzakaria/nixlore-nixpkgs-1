@@ -1,15 +1,30 @@
-From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: OVMF (riscv64-linux)
-Date: Sun, 31 Dec 2023 07:39:32 +0000
-Message-ID: <277051.c1872789311@nixpkgs.nixlore.dev>
-In-Reply-To: <277051@nixpkgs.nixlore.dev>
-References: <277051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maltego: init at 4.6.0
+Date: Sun, 31 Dec 2023 10:56:47 +0000
+Message-ID: <276997.rc1438864209@nixpkgs.nixlore.dev>
+In-Reply-To: <276997.patch.4b1dcd356d0d@nixpkgs.nixlore.dev>
+References: <276997@nixpkgs.nixlore.dev> <276997.patch.4b1dcd356d0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277051#issuecomment-1872789311
-X-GitHub-Login: Noodlez1232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276997#discussion_r1438864209
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I didn't intend to just disappear on this one. Hopefully this gets merged soon though. Thank you @RaitoBezarius
+> diff --git a/pkgs/by-name/ma/maltego/package.nix b/pkgs/by-name/ma/maltego/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://www.maltego.com";
+> +    description = "An open source intelligence and forensics application, enabling to easily gather information about DNS, domains, IP addresses, websites, persons, and so on";
+> +    maintainers = with maintainers; [ emilytrau d3vil0p3r ];
+> +    platforms = platforms.linux ++ platforms.darwin;
+
+```suggestion
+    platforms = with platforms; [ linux darwin ];
+```
+is a bit nicer to read.

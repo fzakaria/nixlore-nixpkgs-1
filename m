@@ -1,12 +1,12 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maltego: init at 4.6.0
-Date: Sun, 31 Dec 2023 10:56:47 +0000
-Message-ID: <276997.rc1438864209@nixpkgs.nixlore.dev>
+Date: Sun, 31 Dec 2023 11:00:02 +0000
+Message-ID: <276997.rc1438864613@nixpkgs.nixlore.dev>
 In-Reply-To: <276997.patch.4b1dcd356d0d@nixpkgs.nixlore.dev>
 References: <276997@nixpkgs.nixlore.dev> <276997.patch.4b1dcd356d0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276997#discussion_r1438864209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276997#discussion_r1438864613
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,18 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ma/maltego/package.nix b/pkgs/by-name/ma/maltego/package.nix
 > @@ -0,0 +1,75 @@
 > [...]
-> +    runHook postInstall
-> +  '';
+> +, gawk
+> +, makeBinaryWrapper
+> +, icoutils
+> +, copyDesktopItems
+> +, makeDesktopItem
+> +}:
 > +
-> +  meta = with lib; {
-> +    homepage = "https://www.maltego.com";
-> +    description = "An open source intelligence and forensics application, enabling to easily gather information about DNS, domains, IP addresses, websites, persons, and so on";
-> +    maintainers = with maintainers; [ emilytrau d3vil0p3r ];
-> +    platforms = platforms.linux ++ platforms.darwin;
+> +stdenv.mkDerivation rec {
 
+We try to avoid the `rec`, and in the case of `mkDerivation` you can do something like this instead:
 ```suggestion
-    platforms = with platforms; [ linux darwin ];
+stdenv.mkDerivation (finalAttrs: {
 ```
-is a bit nicer to read.
+don't forget the closing `)`.
+You can then use finalAttrs.var which is more explicit and less dependent on context.

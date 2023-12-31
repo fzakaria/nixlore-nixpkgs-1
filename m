@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "rgrunbla" <rgrunbla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-cpp: init at 1.13.0
-Date: Sat, 30 Dec 2023 13:45:39 +0000
-Message-ID: <262139.c1872531110@nixpkgs.nixlore.dev>
-In-Reply-To: <262139@nixpkgs.nixlore.dev>
-References: <262139@nixpkgs.nixlore.dev>
+Subject: Re: services.statsd broken
+Date: Sun, 31 Dec 2023 10:43:14 +0000
+Message-ID: <262289.c1872917330@nixpkgs.nixlore.dev>
+In-Reply-To: <262289@nixpkgs.nixlore.dev>
+References: <262289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262139#issuecomment-1872531110
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262289#issuecomment-1872917330
+X-GitHub-Login: rgrunbla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the `singleton.SingletonTest.Uniqueness` test fails on darwin on ofborg. Not sure what it does, but can it be reported upstream and disabled here in the meanwhile?
+> Not sure if it's a good idea to reintroduce it, or to just remove the module.
+
+Reintroducing it might be a good idea for the Mastodon package, as it's the system used to get out performance stats : https://docs.joinmastodon.org/admin/config/#statsd
+
+But then, again, you could just use the prometheus statsd exporter and have the same behaviour.

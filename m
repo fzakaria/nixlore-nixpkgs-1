@@ -1,36 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.8 -> 1.34.11
-Date: Sun, 31 Dec 2023 13:52:35 +0000
-Message-ID: <277923.c1872953990@nixpkgs.nixlore.dev>
-In-Reply-To: <277923@nixpkgs.nixlore.dev>
-References: <277923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: use new variant of http2 option for angie package
+Date: Sun, 31 Dec 2023 13:53:52 +0000
+Message-ID: <277925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277923#issuecomment-1872953990
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277925
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277923` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
+Allow use new variant of http2 option for angie package.
 
-  18 packages built:
+Fix this warning:
+```
+nginx[287552]: angie: [warn] the "listen ... http2" directive is deprecated, use the "http2" directive instead in /etc/nginx/nginx.conf:26
+nginx[287552]: angie: [warn] the "listen ... http2" directive is deprecated, use the "http2" directive instead in /etc/nginx/nginx.conf:27
+```
+## Things done
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python310Packages.boto3-stubs
-- python310Packages.boto3-stubs.dist
-- python310Packages.botocore-stubs
-- python310Packages.botocore-stubs.dist
-- python310Packages.dsnap
-- python310Packages.dsnap.dist
-- python310Packages.types-aiobotocore
-- python310Packages.types-aiobotocore.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.dsnap
-- python311Packages.dsnap.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277925
+base-commit: 9e5f798011ddc44897b9b33f72a04614e9fd89f2

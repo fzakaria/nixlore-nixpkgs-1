@@ -1,22 +1,20 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oatmeal: init at 0.12.3
-Date: Sun, 31 Dec 2023 12:37:35 +0000
-Message-ID: <277622.rc1438877449@nixpkgs.nixlore.dev>
-In-Reply-To: <277622.rc1438705653@nixpkgs.nixlore.dev>
-References: <277622@nixpkgs.nixlore.dev> <277622.rc1438705653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] armitage: init at unstable-2022-12-05
+Date: Sun, 31 Dec 2023 12:40:00 +0000
+Message-ID: <277908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277622#discussion_r1438877449
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277908
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -5006,6 +5006,15 @@
->        fingerprint = "9484 44FC E03B 05BA 5AB0  591E C37B 1C1D 44C7 86EE";
->      }];
->    };
-> +  dustinblackman = {
+Bot-based backport to `release-23.11`, triggered by a label in #185044.
 
-The commit should be called `maintainers: add dustinblackman`.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277908
+base-commit: 32f63574c85fbc80e4ba1fbb932cde9619bad25e

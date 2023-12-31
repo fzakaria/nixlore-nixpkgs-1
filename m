@@ -1,17 +1,22 @@
-From: "zshipko" <zshipko@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] extism-cli: 0.1.0 -> 0.3.8
-Date: Sun, 31 Dec 2023 00:32:14 +0000
-Message-ID: <277606.c1872636085@nixpkgs.nixlore.dev>
-In-Reply-To: <277606@nixpkgs.nixlore.dev>
-References: <277606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.apkinspector: init at 1.2.1
+Date: Sun, 31 Dec 2023 00:32:59 +0000
+Message-ID: <277791.c1872636168@nixpkgs.nixlore.dev>
+In-Reply-To: <277791@nixpkgs.nixlore.dev>
+References: <277791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277606#issuecomment-1872636085
-X-GitHub-Login: zshipko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277791#issuecomment-1872636168
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @zshipko would you like to add yourself as maintainer ?
+Result of `nixpkgs-review pr 277791` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Sure, just added myself as maintainer
+  4 packages built:
+
+- python310Packages.apkinspector
+- python310Packages.apkinspector.dist
+- python311Packages.apkinspector
+- python311Packages.apkinspector.dist

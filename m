@@ -1,45 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypdf: add patch for CVE-2023-46250
-Date: Sun, 31 Dec 2023 16:57:42 +0000
-Message-ID: <277946.patch.86a67a6d56f5@nixpkgs.nixlore.dev>
-In-Reply-To: <277946@nixpkgs.nixlore.dev>
-References: <277946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloat: unstable-2023-10-25 -> unstable-2023-12-28
+Date: Sun, 31 Dec 2023 16:57:45 +0000
+Message-ID: <277840.merged.1704041865@nixpkgs.nixlore.dev>
+In-Reply-To: <277840@nixpkgs.nixlore.dev>
+References: <277840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277946/commits/86a67a6d56f5b37a59e6647b6e927d2ccf119fca
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277840
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pypdf/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index df58a17aee20..d481265f1094 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , pythonOlder
- 
- # build-system
-@@ -37,6 +38,14 @@ buildPythonPackage rec {
-     hash = "sha256-vE5ujknMpufBuwWqtjkLegTRe4eDAvBVPCVM6It2pHQ=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2023-46250.patch";
-+      url = "https://github.com/py-pdf/pypdf/commit/9b23ac3c9619492570011d551d521690de9a3e2d.patch";
-+      hash = "sha256-A6UEJzDAcDBoMirfow7oXLFAaDG/j4QXEHGbHBgoZA4=";
-+    })
-+  ];
-+
-   outputs = [
-     "out"
-     "doc"
+Merged into master as 4a63721f45453930812fe374f36c174abc4871e5.

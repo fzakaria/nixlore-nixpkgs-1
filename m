@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] plasma-workspace: 5.27.9 -> 5.27.9.1
-Date: Sat, 30 Dec 2023 15:38:01 +0000
-Message-ID: <263840.merged.1703950681@nixpkgs.nixlore.dev>
-In-Reply-To: <263840@nixpkgs.nixlore.dev>
-References: <263840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncpamixer: 1.3.3.3 -> 1.3.7
+Date: Sun, 31 Dec 2023 19:09:15 +0000
+Message-ID: <264010.merged.1704049755@nixpkgs.nixlore.dev>
+In-Reply-To: <264010@nixpkgs.nixlore.dev>
+References: <264010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263840
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264010
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 0aad9113182747452dbfc68b93c86e168811fa6c.
+Merged into master as 2207adf4f7d9fa2535bdf77deccf59f74c102a21.

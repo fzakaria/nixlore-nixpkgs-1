@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.heatzypy: 2.1.9 -> 2.2.0
-Date: Sun, 31 Dec 2023 11:18:22 +0000
-Message-ID: <277877.merged.1704021502@nixpkgs.nixlore.dev>
-In-Reply-To: <277877@nixpkgs.nixlore.dev>
-References: <277877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackfire: 2.23.0 -> 2.24.2
+Date: Sun, 31 Dec 2023 11:19:22 +0000
+Message-ID: <277839.r1799641518@nixpkgs.nixlore.dev>
+In-Reply-To: <277839@nixpkgs.nixlore.dev>
+References: <277839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277877
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277839#pullrequestreview-1799641518
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58b93a5be766cb2525fd1ab3b05fade78c8b5ebf.
+Approved.
+
+Reviewed-by: shyim <shyim@users.noreply.github.com>

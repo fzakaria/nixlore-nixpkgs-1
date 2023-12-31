@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: teamspeak_client Hotkey Binding not working
-Date: Sun, 31 Dec 2023 20:10:15 +0000
-Message-ID: <276136.c1873030580@nixpkgs.nixlore.dev>
-In-Reply-To: <276136@nixpkgs.nixlore.dev>
-References: <276136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: change position acmeLocation in nginx configuration
+Date: Sun, 31 Dec 2023 20:23:17 +0000
+Message-ID: <276260.merged.1704054197@nixpkgs.nixlore.dev>
+In-Reply-To: <276260@nixpkgs.nixlore.dev>
+References: <276260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276136#issuecomment-1873030580
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276260
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce; just bound a keyboard button on X11 (i3). My nixpkgs is cfc3698c31b1fb9cdcf10f36c9643460264d0ca8.
-
-It's indeed forced to xcb due to issues in earlier versions. Those might be resolved by now though (I haven't really checked) but that's a separate issue.
+Merged into master as 5ab6191ee560b91b89c8cd6510e41251608cf975.

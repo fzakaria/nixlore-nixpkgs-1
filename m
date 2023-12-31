@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fail2ban: fix default value for banaction-allports
-Date: Sat, 30 Dec 2023 20:58:50 +0000
-Message-ID: <270864.c1872605700@nixpkgs.nixlore.dev>
-In-Reply-To: <270864@nixpkgs.nixlore.dev>
-References: <270864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.zha-quirks: 0.0.106 -> 0.0.107
+Date: Sun, 31 Dec 2023 00:54:45 +0000
+Message-ID: <271036.closed.1703984085@nixpkgs.nixlore.dev>
+In-Reply-To: <271036@nixpkgs.nixlore.dev>
+References: <271036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270864#issuecomment-1872605700
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271036
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #277790
+Closed without merging.

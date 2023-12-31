@@ -1,74 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-translate: 3.12.1 -> 3.13.0
-Date: Sun, 31 Dec 2023 00:48:05 +0000
-Message-ID: <277817.patch.d85fc527b282@nixpkgs.nixlore.dev>
-In-Reply-To: <277817@nixpkgs.nixlore.dev>
-References: <277817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.undetected-chromedriver: init at 3.5.4
+Date: Sun, 31 Dec 2023 00:56:10 +0000
+Message-ID: <277808.c1872638946@nixpkgs.nixlore.dev>
+In-Reply-To: <277808@nixpkgs.nixlore.dev>
+References: <277808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277817/commits/d85fc527b282585ab9c4bfec9210e1b06c9f43f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277808#issuecomment-1872638946
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-translate/blob/v3.13.0/CHANGELOG.md
----
- .../google-cloud-translate/default.nix         | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 277808` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-translate/default.nix b/pkgs/development/python-modules/google-cloud-translate/default.nix
-index bc5ab67b018c..f5ba3c7574d2 100644
---- a/pkgs/development/python-modules/google-cloud-translate/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-translate/default.nix
-@@ -10,20 +10,25 @@
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "google-cloud-translate";
--  version = "3.12.1";
--  format = "setuptools";
-+  version = "3.13.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Zhy4h5qjxjovclo+po+QGZvTVMlcoWnMLoOlEFmH0p4=";
-+    hash = "sha256-H49Kk6SUEwS3JQt/jwtHibbuvFQ9aI+E3fIZQ5Jxs+k=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     google-api-core
-     google-cloud-core
-@@ -34,8 +39,8 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     google-cloud-testutils
-     mock
--    pytestCheckHook
-     pytest-asyncio
-+    pytestCheckHook
-   ];
- 
-   preCheck = ''
-@@ -50,6 +55,11 @@ buildPythonPackage rec {
-     "google.cloud.translate_v3beta1"
-   ];
- 
-+  disabledTests = [
-+    # Tests require PROJECT_ID
-+    "test_list_glossaries"
-+  ];
-+
-   meta = with lib; {
-     description = "Google Cloud Translation API client library";
-     homepage = "https://github.com/googleapis/python-translate";
+  4 packages built:
+
+- python310Packages.undetected-chromedriver
+- python310Packages.undetected-chromedriver.dist
+- python311Packages.undetected-chromedriver
+- python311Packages.undetected-chromedriver.dist

@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] transmission_4-{qt,gtk}: fix darwin build, install darwin application bundle
-Date: Sun, 31 Dec 2023 02:48:37 +0000
-Message-ID: <271650.c1872654730@nixpkgs.nixlore.dev>
-In-Reply-To: <271650@nixpkgs.nixlore.dev>
-References: <271650@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jiten
+Date: Sun, 31 Dec 2023 03:21:12 +0000
+Message-ID: <271600.closed.1703992872@nixpkgs.nixlore.dev>
+In-Reply-To: <271600@nixpkgs.nixlore.dev>
+References: <271600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271650#issuecomment-1872654730
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271600
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar should be good to go with a review. Looks like the CI failure is just due to timeout.
+Closed.

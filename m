@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "majewsky" <majewsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayland-proxy-virtwl: unstable-2023-11-28 -> unstable-2023-12-09
-Date: Sun, 31 Dec 2023 00:56:20 +0000
-Message-ID: <277818.patch.9f675b07fa9c@nixpkgs.nixlore.dev>
-In-Reply-To: <277818@nixpkgs.nixlore.dev>
-References: <277818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] portunus: 2.0.0 -> 2.1.1
+Date: Sun, 31 Dec 2023 00:58:40 +0000
+Message-ID: <277819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277818/commits/9f675b07fa9c1647838ffbaace31b785e0690d12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277819
+X-GitHub-Login: majewsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/wayland-proxy-virtwl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix b/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
-index 5520a79a2f3d..029e30b2645a 100644
---- a/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
-+++ b/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
-@@ -8,13 +8,13 @@
- 
- ocamlPackages.buildDunePackage rec {
-   pname = "wayland-proxy-virtwl";
--  version = "unstable-2023-11-28";
-+  version = "unstable-2023-12-09";
- 
-   src = fetchFromGitHub {
-     owner = "talex5";
-     repo = pname;
--    rev = "1135a2781c37decce9bc5c566a54d8fbffe8aa73";
--    sha256 = "sha256-I3lHB1Y7z/6oNmL2vO/AWaOnpcks7WmqGOdaYtYdxn4=";
-+    rev = "ec052fa0e9ae2b2926afc27e23a50b4d3072e6ac";
-+    sha256 = "sha256-ZWW44hfWs0F4SwwEjx62o/JnuXSrSlq2lrRFRTuPUFE=";
-   };
- 
-   minimalOCamlVersion = "5.0";
+Changelog: <https://github.com/majewsky/portunus/releases/tag/v2.1.0> -- v2.1.1 only fixes a regression that v2.1.0 introduced.
+
+The `postInstall` thing is gone because I changed the package names upstream so that `buildGoModule` does the right thing automatically.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277819
+base-commit: ec3229de332f246e0db444000abca548fe702390

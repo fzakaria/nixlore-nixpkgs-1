@@ -1,15 +1,36 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meli: 0.8.2 -> 0.8.4
-Date: Sun, 31 Dec 2023 14:52:53 +0000
-Message-ID: <277928.c1872967840@nixpkgs.nixlore.dev>
-In-Reply-To: <277928@nixpkgs.nixlore.dev>
-References: <277928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.8 -> 1.34.11
+Date: Sun, 31 Dec 2023 14:54:24 +0000
+Message-ID: <277923.c1872968186@nixpkgs.nixlore.dev>
+In-Reply-To: <277923@nixpkgs.nixlore.dev>
+References: <277923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277928#issuecomment-1872967840
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277923#issuecomment-1872968186
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@toastal I tried implementing fetchFromGitea, which does this, but it seems that their Gitea instance is having some internal problems.
+Result of `nixpkgs-review pr 277923` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  18 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python310Packages.boto3-stubs
+- python310Packages.boto3-stubs.dist
+- python310Packages.botocore-stubs
+- python310Packages.botocore-stubs.dist
+- python310Packages.dsnap
+- python310Packages.dsnap.dist
+- python310Packages.types-aiobotocore
+- python310Packages.types-aiobotocore.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist

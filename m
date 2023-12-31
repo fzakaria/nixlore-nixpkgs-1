@@ -1,50 +1,113 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ibus-engines.cangjie: init at unstable-2023-07-25
-Date: Sun, 31 Dec 2023 08:03:06 +0000
-Message-ID: <277865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibus-engines.cangjie: init at unstable-2023-07-25
+Date: Sun, 31 Dec 2023 08:03:07 +0000
+Message-ID: <277865.patch.520fa986205d@nixpkgs.nixlore.dev>
+In-Reply-To: <277865@nixpkgs.nixlore.dev>
+References: <277865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277865/commits/520fa986205d6a6570c4404e0b17f74c659f158e
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adding an IBus engine for users of the Cangjie and Quick input methods
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ibus-engines/ibus-cangjie/default.nix     | 74 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 76 insertions(+)
+ create mode 100644 pkgs/tools/inputmethods/ibus-engines/ibus-cangjie/default.nix
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-cc libcangjie maintainer @linquize
-cc ibus maintainers @yanalunaterra @ttuegel
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277865
-base-commit: d44d59d2b5bd694cd9d996fd8c51d03e3e9ba7f7
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-cangjie/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-cangjie/default.nix
+new file mode 100644
+index 000000000000..0d7f06039a09
+--- /dev/null
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-cangjie/default.nix
+@@ -0,0 +1,74 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, gettext
++, pkg-config
++, wrapGAppsHook
++, ibus
++, glib
++, gobject-introspection
++, gtk3
++, python3
++, autoreconfHook
++, intltool
++}:
++
++let
++  pythonModules = with python3.pkgs; [
++    pygobject3
++    pycangjie
++    (toPythonModule ibus)
++  ];
++
++  # Upstream builds Python packages as a part of a non-python
++  # autotools build, making it awkward to rely on Nixpkgs Python builders.
++  # Hence we manually set up PYTHONPATH.
++  pythonPath = "$out/${python3.sitePackages}" + ":" + python3.pkgs.makePythonPath pythonModules;
++
++in
++stdenv.mkDerivation {
++  pname = "ibus-cangjie";
++  version = "unstable-2023-07-25";
++
++  src = fetchFromGitHub {
++    owner = "Cangjians";
++    repo = "ibus-cangjie";
++    rev = "46c36f578047bb3cb2ce777217abf528649bc58d";
++    sha256 = "sha256-msVqWougc40bVXIonJA6K/VgurnDeR2TdtGKfd9rzwM=";
++  };
++
++  buildInputs = [
++    glib
++    gtk3
++    ibus
++    python3
++  ] ++ pythonModules;
++
++  nativeBuildInputs = [
++    autoreconfHook
++    intltool
++    gettext
++    gobject-introspection
++    pkg-config
++    wrapGAppsHook
++  ];
++
++  # Upstream builds Python packages as a part of a non-python
++  # autotools build, making it awkward to rely on Nixpkgs Python builders.
++  postInstall = ''
++    gappsWrapperArgs+=(--prefix PYTHONPATH : "${pythonPath}")
++  '';
++
++  postFixup = ''
++    wrapGApp $out/lib/ibus-cangjie/ibus-engine-cangjie
++  '';
++
++  meta = {
++    isIbusEngine = true;
++    description = "An IBus engine for users of the Cangjie and Quick input methods";
++    homepage = "https://github.com/Cangjians/ibus-cangjie";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ adisbladis ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 056bada2b343..b23dc23087a8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7090,6 +7090,8 @@ with pkgs;
+ 
+     bamboo = callPackage ../tools/inputmethods/ibus-engines/ibus-bamboo { };
+ 
++    cangjie = callPackage ../tools/inputmethods/ibus-engines/ibus-cangjie { };
++
+     hangul = callPackage ../tools/inputmethods/ibus-engines/ibus-hangul { };
+ 
+     kkc = callPackage ../tools/inputmethods/ibus-engines/ibus-kkc { };

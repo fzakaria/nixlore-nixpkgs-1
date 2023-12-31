@@ -1,52 +1,63 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cockpit: 306 -> 307
-Date: Sun, 31 Dec 2023 16:04:39 +0000
-Message-ID: <277940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cockpit: 306 -> 307
+Date: Sun, 31 Dec 2023 16:04:40 +0000
+Message-ID: <277940.patch.823ca129c50a@nixpkgs.nixlore.dev>
+In-Reply-To: <277940@nixpkgs.nixlore.dev>
+References: <277940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277940/commits/823ca129c50a150505d6485de1ed23e32c7b1f70
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-It seems that upstream is backporting some changes and the new version was lower than the old version.
-
-This PR addresses properly the latest version.
-
-Closes: https://github.com/NixOS/nixpkgs/pull/277876
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ pkgs/by-name/co/cockpit/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277940
-base-commit: 79b42007faf67d2dd13a6761b8356f941116dc10
+diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
+index 94ecb85b3357..0b8f7b8931ee 100644
+--- a/pkgs/by-name/co/cockpit/package.nix
++++ b/pkgs/by-name/co/cockpit/package.nix
+@@ -30,7 +30,6 @@
+ , pkg-config
+ , polkit
+ , python3Packages
+-, ripgrep
+ , runtimeShell
+ , systemd
+ , udev
+@@ -45,13 +44,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "cockpit";
+-  version = "306";
++  version = "307";
+ 
+   src = fetchFromGitHub {
+     owner = "cockpit-project";
+     repo = "cockpit";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-RB5RpwFTi//XNIIm/86JR4Jo3q5nuoW6ruH05JSfMSk=";
++    hash = "sha256-6z3IAEc+qzh02g1uTaO6LdLD09eYE/5P8Gg7KW3jlvY=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -71,7 +70,6 @@ stdenv.mkDerivation rec {
+     pythonWithGobject.python
+     python3Packages.setuptools
+     systemd
+-    ripgrep
+     xmlto
+   ];
+ 
+@@ -197,7 +195,6 @@ stdenv.mkDerivation rec {
+     glib-networking
+     openssh
+     python3Packages.pytest
+-    python3Packages.vulture
+   ];
+   checkPhase = ''
+     export GIO_EXTRA_MODULES=$GIO_EXTRA_MODULES:${glib-networking}/lib/gio/modules

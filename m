@@ -1,20 +1,29 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meli: 0.8.2 -> 0.8.4
-Date: Sun, 31 Dec 2023 14:49:45 +0000
-Message-ID: <277928.c1872967136@nixpkgs.nixlore.dev>
-In-Reply-To: <277928@nixpkgs.nixlore.dev>
-References: <277928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] show-midi: init at 0.8.0
+Date: Sun, 31 Dec 2023 14:51:04 +0000
+Message-ID: <277901.rc1438894581@nixpkgs.nixlore.dev>
+In-Reply-To: <277901.rc1438892025@nixpkgs.nixlore.dev>
+References: <277901@nixpkgs.nixlore.dev> <277901.rc1438892025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277928#issuecomment-1872967136
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277901#discussion_r1438894581
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```sh-session
-$ meli --version
-meli 0.8.4
-```
+> diff --git a/pkgs/by-name/sh/show-midi/package.nix b/pkgs/by-name/sh/show-midi/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    libXcursor
+> +  ];
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  makeFlags = [
+> +    "-C"
+> +    "Builds/LinuxMakefile"
 
-builds fine
+`"-C" "Builds/LinuxMakefile"` doesn't work well with the auto-formatter, but I can do `"-C Builds/LinuxMakefile"`.
+
+I did try `makefile = "..."`, but it doesn't change the working directory, which is needed.

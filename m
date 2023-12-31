@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtx: add simple version test
-Date: Sun, 31 Dec 2023 20:00:38 +0000
-Message-ID: <277525.r1799688268@nixpkgs.nixlore.dev>
-In-Reply-To: <277525@nixpkgs.nixlore.dev>
-References: <277525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OVMF: support `riscv64` suffix
+Date: Sun, 31 Dec 2023 20:22:18 +0000
+Message-ID: <277186.merged.1704054138@nixpkgs.nixlore.dev>
+In-Reply-To: <277186@nixpkgs.nixlore.dev>
+References: <277186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277525#pullrequestreview-1799688268
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277186
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Merged into master as 8eee165da0f983ab85da8a95846d2aca6641003b.

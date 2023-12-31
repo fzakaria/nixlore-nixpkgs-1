@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libdwarf: 0.4.2 -> 0.9.0
-Date: Sun, 31 Dec 2023 11:21:59 +0000
-Message-ID: <276946.c1872924642@nixpkgs.nixlore.dev>
-In-Reply-To: <276946@nixpkgs.nixlore.dev>
-References: <276946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maltego: init at 4.6.0
+Date: Sun, 31 Dec 2023 11:25:55 +0000
+Message-ID: <276997.rc1438867945@nixpkgs.nixlore.dev>
+In-Reply-To: <276997.patch.4b1dcd356d0d@nixpkgs.nixlore.dev>
+References: <276997@nixpkgs.nixlore.dev> <276997.patch.4b1dcd356d0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276946#issuecomment-1872924642
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276997#discussion_r1438867945
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ma/maltego/package.nix b/pkgs/by-name/ma/maltego/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://www.maltego.com";
+> +    description = "An open source intelligence and forensics application, enabling to easily gather information about DNS, domains, IP addresses, websites, persons, and so on";
+> +    maintainers = with maintainers; [ emilytrau d3vil0p3r ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3178
+did you ask @emilytrau if she is fine being added as a maintainer?

@@ -1,15 +1,19 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/stub-ld: init module
-Date: Sun, 31 Dec 2023 20:26:56 +0000
-Message-ID: <269551.c1873032818@nixpkgs.nixlore.dev>
+Date: Sun, 31 Dec 2023 20:32:16 +0000
+Message-ID: <269551.c1873033463@nixpkgs.nixlore.dev>
 In-Reply-To: <269551@nixpkgs.nixlore.dev>
 References: <269551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1873032818
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269551#issuecomment-1873033463
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't include a way to turn off the `ldso.nix` module entirely, as my assumption was that any custom setups could provide their own files to the `environment.ldso` and `environment.ldso32` options to declaratively set up their own loaders, as this PR changed the `nix-ld` module to do. Is that not enough for your usecase for some reason?
+For $reasons I'm setting this stuff up in activation scripts on work machines, and trying to fit that back into derivations is going to be messy. Frankly I just don't have the time or motivation for these kinds of changes at the moment, so I'm reverting my nixpkgs for now.
+
+For what it's worth, disabling this via `disabledModules` also doesn't work easily, because options related to the `ldso` module are used outside of it.
+
+I understand the motivation behind this and it's of course a good idea to make an easy declarative setup available for simple use-cases, but - as is my usual criticism - things like this should always provide an escape hatch.

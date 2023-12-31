@@ -1,24 +1,27 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mu-editor: init at 1.1.0-alpha.2
-Date: Sun, 31 Dec 2023 11:42:51 +0000
-Message-ID: <277443.rc1438869966@nixpkgs.nixlore.dev>
-In-Reply-To: <277443.rc1438293775@nixpkgs.nixlore.dev>
-References: <277443@nixpkgs.nixlore.dev> <277443.rc1438293775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-signal: 0.4.3 -> unstable-2023-12-30
+Date: Sun, 31 Dec 2023 11:48:58 +0000
+Message-ID: <277367.rc1438870746@nixpkgs.nixlore.dev>
+In-Reply-To: <277367.patch.fdce1bcd0919@nixpkgs.nixlore.dev>
+References: <277367@nixpkgs.nixlore.dev> <277367.patch.fdce1bcd0919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277443#discussion_r1438869966
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277367#discussion_r1438870746
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -15870,6 +15870,15 @@
->      githubId = 1312525;
->      name = "Rongcui Dong";
+> @@ -13246,6 +13246,13 @@
+> [...]
 >    };
-> +  rookeur = {
+> +  niklaskorz = {
+> +    name = "Niklas Korz";
+> +    email = "niklas@niklaskorz.de";
+> +    matrix = "@niklaskorz:korz.dev";
+> +    github = "niklaskorz";
+> +    githubId = 590517;
+> +  };
 
-@AndersonTorres if you are taking the effort to review pull requests, please do it properly and at the very least take the time to write a proper sentence.
-
-@Rookeur adding yourself as maintainer needs to be split into its own commit. This has not been done yet, so I've unresolved this thread again.
+this should be it's own commit called: `maintainers: add niklaskorz`

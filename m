@@ -1,43 +1,17 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] renode-unstable: init at 1.14.0+20231229gita76dac0ae
-Date: Sun, 31 Dec 2023 10:15:51 +0000
-Message-ID: <277886.patch.d87a6d92af79@nixpkgs.nixlore.dev>
-In-Reply-To: <277886@nixpkgs.nixlore.dev>
-References: <277886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pam: Add option for ssh-agent auth's trusted authorized_keys files
+Date: Sun, 31 Dec 2023 10:18:27 +0000
+Message-ID: <277620.c1872913039@nixpkgs.nixlore.dev>
+In-Reply-To: <277620@nixpkgs.nixlore.dev>
+References: <277620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277886/commits/d87a6d92af79b5e0d51c2cd5301ec4ba3f775aef
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277620#issuecomment-1872913039
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
-(cherry picked from commit db4f3f38315b4b953d58a47440901a1ff10bc318)
----
- pkgs/by-name/re/renode-unstable/package.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
- create mode 100644 pkgs/by-name/re/renode-unstable/package.nix
+Rebased following #266332 being merged
 
-diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
-new file mode 100644
-index 000000000000..b94692a119ac
---- /dev/null
-+++ b/pkgs/by-name/re/renode-unstable/package.nix
-@@ -0,0 +1,16 @@
-+{ renode
-+, fetchurl
-+, buildUnstable ? true
-+}:
-+
-+(renode.override {
-+  inherit buildUnstable;
-+}).overrideAttrs (finalAttrs: _: {
-+  pname = "renode-unstable";
-+  version = "1.14.0+20231229gita76dac0ae";
-+
-+  src = fetchurl {
-+    url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-portable.tar.gz";
-+    hash = "sha256-fvwNN3sT8VZ7XJPrfpAbjSiuAB274QhuPeekwz0AU3c=";
-+  };
-+})
+~~@ofborg test nixosTests.ssh-agent-auth~~

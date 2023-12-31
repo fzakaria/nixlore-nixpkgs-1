@@ -1,110 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudatext-qt: 1.202.1 -> 1.206.2
-Date: Sun, 31 Dec 2023 09:54:54 +0000
-Message-ID: <277882.patch.380ae6ae093b@nixpkgs.nixlore.dev>
-In-Reply-To: <277882@nixpkgs.nixlore.dev>
-References: <277882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.sensorpush-ble: 1.5.5 -> 1.6.1, python311Packages.habluetooth: 2.0.0 -> 2.0.1
+Date: Sun, 31 Dec 2023 10:01:18 +0000
+Message-ID: <277883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277882/commits/380ae6ae093b7525d54d7053cf0d6054c6c52cc4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277883
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/editors/cudatext/default.nix |  4 +--
- pkgs/applications/editors/cudatext/deps.json  | 32 +++++++++----------
- 2 files changed, 18 insertions(+), 18 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/cudatext/default.nix b/pkgs/applications/editors/cudatext/default.nix
-index 37b79d9815c3..df65b6b29cee 100644
---- a/pkgs/applications/editors/cudatext/default.nix
-+++ b/pkgs/applications/editors/cudatext/default.nix
-@@ -38,13 +38,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "cudatext";
--  version = "1.202.1";
-+  version = "1.206.2";
- 
-   src = fetchFromGitHub {
-     owner = "Alexey-T";
-     repo = "CudaText";
-     rev = version;
--    hash = "sha256-ZFMO986D4RtrTnLFdcL0a2BNjcsB+9pIolylblku7j4=";
-+    hash = "sha256-5w50ccOw8CzYcK6HBVkpMRB8GpfQS1oAiO4ObrYA9Rc=";
-   };
- 
-   patches = [ ./proc_globdata.patch ];
-diff --git a/pkgs/applications/editors/cudatext/deps.json b/pkgs/applications/editors/cudatext/deps.json
-index 3a1e643c6f7f..51f1d6f2819f 100644
---- a/pkgs/applications/editors/cudatext/deps.json
-+++ b/pkgs/applications/editors/cudatext/deps.json
-@@ -6,33 +6,33 @@
-   },
-   "ATBinHex-Lazarus": {
-     "owner": "Alexey-T",
--    "rev": "2023.08.12",
--    "hash": "sha256-dEwz052aYcJtKpRcP8t7gE2RHuHPQ4T0zHFMv6zVZ6g="
-+    "rev": "2023.12.02",
-+    "hash": "sha256-13GSOxzt+yQQ3CvLRvBvlEe5dxqI//0SzspxxoOVZ10="
-   },
-   "ATFlatControls": {
-     "owner": "Alexey-T",
--    "rev": "2023.10.30",
--    "hash": "sha256-fuTQnnuWjIsABx457y+n6luLxQf+b9TiZGLXYjNsUrw="
-+    "rev": "2023.12.23",
-+    "hash": "sha256-E41AZUOmYjUZTPho4IF+oI8Yvry3PJjbfzJWATqHA3I="
-   },
-   "ATSynEdit": {
-     "owner": "Alexey-T",
--    "rev": "2023.11.23",
--    "hash": "sha256-LGYGCxEPdZL4BU3TGiFxydu7AN8g5kqOdW+dcbiCf7E="
-+    "rev": "2023.12.24",
-+    "hash": "sha256-AXvHr5AyDV5DccYw5+ZQWaEeeW339U0Y8BNSSGup7NQ="
-   },
-   "ATSynEdit_Cmp": {
-     "owner": "Alexey-T",
--    "rev": "2023.05.31",
--    "hash": "sha256-QXu/p3o0RSwMyntFYrjIQBtOBGvL9rAsINaglG3fZvo="
-+    "rev": "2023.12.15",
-+    "hash": "sha256-x0HrW/G2ky59XHwvdjS7aVjNlTm2+n7IIgWrwxGaiak="
-   },
-   "EControl": {
-     "owner": "Alexey-T",
--    "rev": "2023.11.16",
--    "hash": "sha256-FxUV+K9JRsdr0xqQzvg1UI4bBHyhqxiVoPN58h2+WVg="
-+    "rev": "2023.12.15.2",
-+    "hash": "sha256-63U5AB07l+4/HBZGYVarHd6Z8ek3+jGkpzt4g55pLVo="
-   },
-   "ATSynEdit_Ex": {
-     "owner": "Alexey-T",
--    "rev": "2023.11.23",
--    "hash": "sha256-RNXP8O3UF+hwA3TNzLorZqlt04Idnc4Z9LA87JJSsZE="
-+    "rev": "2023.12.24",
-+    "hash": "sha256-tlkWZUJhCoVHLT7fLL06VhTK7ESp2hNb06Kb0+6z1xQ="
-   },
-   "Python-for-Lazarus": {
-     "owner": "Alexey-T",
-@@ -41,8 +41,8 @@
-   },
-   "Emmet-Pascal": {
-     "owner": "Alexey-T",
--    "rev": "2023.08.12",
--    "hash": "sha256-s9ZKrL+XIWIwejnLz+uuyDbbDuOZLJhiuiMChKB4Reg="
-+    "rev": "2023.12.02",
-+    "hash": "sha256-NDYhjmVGiw9UKfOQhXLdJiTaGZeTs8kr2hBujI2s+3E="
-   },
-   "CudaText-lexers": {
-     "owner": "Alexey-T",
-@@ -51,7 +51,7 @@
-   },
-   "bgrabitmap": {
-     "owner": "bgrabitmap",
--    "rev": "v11.5.6",
--    "hash": "sha256-7TuHCCaH8/RxiVQmDILPW4T6op/XW6djwA5iSh/Yb5w="
-+    "rev": "v11.5.8",
-+    "hash": "sha256-YibwdhlgjgI30gqYsKchgDPlOSpBiDBDJNlUDFMygGs="
-   }
- }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277883
+base-commit: eae82ed71467a19374437376fbb7f5e3ad486aeb

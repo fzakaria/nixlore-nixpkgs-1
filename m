@@ -1,27 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bruno: package from source
-Date: Sun, 31 Dec 2023 18:35:09 +0000
-Message-ID: <261139.rc1438917421@nixpkgs.nixlore.dev>
-In-Reply-To: <261139.rc1438913313@nixpkgs.nixlore.dev>
-References: <261139@nixpkgs.nixlore.dev> <261139.rc1438913313@nixpkgs.nixlore.dev>
+Date: Sun, 31 Dec 2023 21:51:06 +0000
+Message-ID: <261139.r1799693545@nixpkgs.nixlore.dev>
+In-Reply-To: <261139@nixpkgs.nixlore.dev>
+References: <261139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261139#discussion_r1438917421
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261139#pullrequestreview-1799693545
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
-> @@ -1,62 +1,123 @@
-> [...]
-> +      startupWMClass = "Bruno";
-> +    })
->    ];
->  
-> -  runtimeDependencies = [ (lib.getLib systemd) ];
-> +  postPatch = ''
-> +    substituteInPlace scripts/build-electron.sh \
-> +      --replace 'if [ "$1" == "snap" ]; then' 'exit 0; echo foi; if [ "$1" == "snap" ]; then'
+Approved.
 
-Solved
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

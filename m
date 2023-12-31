@@ -1,115 +1,79 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] libgedit-gtksourceview: init at 299.0.5
-Date: Sun, 31 Dec 2023 11:44:03 +0000
-Message-ID: <277896.patch.0e4d873e289b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/7]_tepl:_6.4.0_=E2=86=92_6.8.0?=
+Date: Sun, 31 Dec 2023 11:44:04 +0000
+Message-ID: <277896.patch.f0283e42848c@nixpkgs.nixlore.dev>
 In-Reply-To: <277896@nixpkgs.nixlore.dev>
 References: <277896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277896/commits/0e4d873e289beaba632bec8eca8887fd952b6a80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277896/commits/f0283e42848cc1fa1e990260f099b3092bdb50c5
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version scheme is now documented in upstream README.md, which suggests
-that even 299.x.y can be stable as long as minor version is even.
+https://gitlab.gnome.org/swilmet/tepl/-/compare/6.4.0...6.8.0
 ---
- .../nix-share-path.patch                      | 11 +++
- .../li/libgedit-gtksourceview/package.nix     | 69 +++++++++++++++++++
- 2 files changed, 80 insertions(+)
- create mode 100644 pkgs/by-name/li/libgedit-gtksourceview/nix-share-path.patch
- create mode 100644 pkgs/by-name/li/libgedit-gtksourceview/package.nix
+ pkgs/development/libraries/tepl/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/li/libgedit-gtksourceview/nix-share-path.patch b/pkgs/by-name/li/libgedit-gtksourceview/nix-share-path.patch
-new file mode 100644
-index 000000000000..a35d9a88d0df
---- /dev/null
-+++ b/pkgs/by-name/li/libgedit-gtksourceview/nix-share-path.patch
-@@ -0,0 +1,11 @@
-+--- a/gtksourceview/gtksourceutils.c
-++++ b/gtksourceview/gtksourceutils.c
-+@@ -232,6 +232,8 @@
-+ 							 NULL));
-+ 	}
-+ 
-++	g_ptr_array_add (dirs, g_build_filename (DATADIR, GSV_DATA_SUBDIR, basename, NULL));
-++
-+ 	g_ptr_array_add (dirs, NULL);
-+ 
-+ 	return (gchar **) g_ptr_array_free (dirs, FALSE);
-diff --git a/pkgs/by-name/li/libgedit-gtksourceview/package.nix b/pkgs/by-name/li/libgedit-gtksourceview/package.nix
-new file mode 100644
-index 000000000000..3de70506f330
---- /dev/null
-+++ b/pkgs/by-name/li/libgedit-gtksourceview/package.nix
-@@ -0,0 +1,69 @@
+diff --git a/pkgs/development/libraries/tepl/default.nix b/pkgs/development/libraries/tepl/default.nix
+index 796810ade97a..5ceb76b9bf7f 100644
+--- a/pkgs/development/libraries/tepl/default.nix
++++ b/pkgs/development/libraries/tepl/default.nix
+@@ -1,14 +1,15 @@
+-{ lib, stdenv
 +{ stdenv
 +, lib
-+, fetchFromGitHub
-+, docbook-xsl-nons
-+, gobject-introspection
-+, gtk-doc
-+, meson
-+, ninja
-+, pkg-config
-+, libxml2
-+, glib
-+, gtk3
-+, shared-mime-info
-+, gitUpdater
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libgedit-gtksourceview";
-+  version = "299.0.5";
-+
-+  outputs = [ "out" "dev" "devdoc" ];
-+
-+  src = fetchFromGitHub {
-+    owner = "gedit-technology";
-+    repo = "libgedit-gtksourceview";
-+    rev = finalAttrs.version;
-+    hash = "sha256-PQ7cpul9h1JzywDWm9YyD95B1ONSdUUk0EQJMEGoRN0=";
-+  };
-+
-+  patches = [
-+    # By default, the library loads syntaxes from XDG_DATA_DIRS and user directory
-+    # but not from its own datadr (it assumes it will be in XDG_DATA_DIRS).
-+    # Since this is not generally true with Nix, let’s add $out/share unconditionally.
-+    ./nix-share-path.patch
-+  ];
-+
-+  nativeBuildInputs = [
-+    docbook-xsl-nons
-+    gobject-introspection
-+    gtk-doc
-+    meson
-+    ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libxml2
-+  ];
-+
-+  propagatedBuildInputs = [
-+    # Required by libgedit-gtksourceview-300.pc
-+    glib
-+    gtk3
-+    # Used by gtk_source_language_manager_guess_language
-+    shared-mime-info
-+  ];
-+
-+  passthru.updateScript = gitUpdater {
-+    odd-unstable = true;
-+  };
-+
-+  meta = with lib; {
-+    description = "Source code editing widget for GTK";
-+    homepage = "https://github.com/gedit-technology/libgedit-gtksourceview";
-+    license = licenses.lgpl21Plus;
-+    maintainers = with maintainers; [ bobby285271 ];
-+    platforms = platforms.linux;
-+  };
-+})
+ , fetchurl
+ , meson
+ , mesonEmulatorHook
+ , ninja
+-, amtk
+ , gnome
+ , gobject-introspection
+ , gtk3
+-, gtksourceview4
+ , icu
++, libgedit-amtk
++, libgedit-gtksourceview
+ , pkg-config
+ , gtk-doc
+ , docbook-xsl-nons
+@@ -16,13 +17,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tepl";
+-  version = "6.4.0";
++  version = "6.8.0";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "XlayBmnQzwX6HWS1jIw0LFkVgSLcUYEA0JPVnfm4cyE=";
++    sha256 = "Rubl8b/bxS5ZVvBq3VdenHaXxnPVPTgD3+do9JC1YPA=";
+   };
+ 
+   strictDeps = true;
+@@ -42,9 +43,9 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    amtk
+-    gtksourceview4
+     gtk3
++    libgedit-amtk
++    libgedit-gtksourceview
+   ];
+ 
+   doCheck = false;
+@@ -62,7 +63,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://wiki.gnome.org/Projects/Tepl";
+     description = "Text editor product line";
+-    maintainers = [ maintainers.manveru ];
++    maintainers = with maintainers; [ manveru bobby285271 ];
+     license = licenses.lgpl3Plus;
+     platforms = platforms.linux;
+   };

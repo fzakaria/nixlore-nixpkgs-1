@@ -1,31 +1,24 @@
-From: "Quantenzitrone" <quantenzitrone@protonmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: update email of quantenzitrone
-Date: Sun, 31 Dec 2023 14:54:39 +0000
-Message-ID: <277935.patch.21a92ecda481@nixpkgs.nixlore.dev>
-In-Reply-To: <277935@nixpkgs.nixlore.dev>
-References: <277935@nixpkgs.nixlore.dev>
+Subject: Re: [23.11] merkuro-calendar segfaults
+Date: Sun, 31 Dec 2023 15:02:47 +0000
+Message-ID: <277742.c1872969944@nixpkgs.nixlore.dev>
+In-Reply-To: <277742@nixpkgs.nixlore.dev>
+References: <277742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277935/commits/21a92ecda481e84fac1ec9fbba260887dd48a508
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277742#issuecomment-1872969944
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I have
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 80512da44dbf..f4221f9807c4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15137,7 +15137,7 @@
-     name = "Jonathan Wright";
-   };
-   quantenzitrone = {
--    email = "quantenzitrone@protonmail.com";
-+    email = "nix@dev.quantenzitrone.eu";
-     github = "quantenzitrone";
-     githubId = 74491719;
-     matrix = "@quantenzitrone:matrix.org";
+```console
+$ echo $LANG
+de_DE.UTF-8
+$ echo $LANGUAGE
+de
+```
+
+With `LANGUAGE=C merkuro-calendar` everything seems to work.

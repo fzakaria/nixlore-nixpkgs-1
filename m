@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: 2.1.2 -> 2.2.1
-Date: Sun, 31 Dec 2023 03:06:11 +0000
-Message-ID: <277340.r1799605165@nixpkgs.nixlore.dev>
-In-Reply-To: <277340@nixpkgs.nixlore.dev>
-References: <277340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.django-reversion: 5.0.8 -> 5.0.10
+Date: Sun, 31 Dec 2023 04:03:54 +0000
+Message-ID: <277164.c1872664355@nixpkgs.nixlore.dev>
+In-Reply-To: <277164@nixpkgs.nixlore.dev>
+References: <277164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277340#pullrequestreview-1799605165
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277164#issuecomment-1872664355
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 277164` at 1c51b3ca run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+  2 packages built successfully:
+
+- python310Packages.django-reversion
+- python311Packages.django-reversion

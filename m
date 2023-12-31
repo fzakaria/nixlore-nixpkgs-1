@@ -1,55 +1,78 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypdf: 3.16.0 -> 3.17.4
-Date: Sun, 31 Dec 2023 12:56:26 +0000
-Message-ID: <277910.patch.3d0cc02a4662@nixpkgs.nixlore.dev>
-In-Reply-To: <277910@nixpkgs.nixlore.dev>
-References: <277910@nixpkgs.nixlore.dev>
+Subject: Etcher uses an EOL version of Electron
+Date: Sun, 31 Dec 2023 12:56:51 +0000
+Message-ID: <277911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277910/commits/3d0cc02a4662094c457389f345c633de484f0920
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277911
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pypdf/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index df58a17aee20..368acdb76407 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -19,13 +19,14 @@
- , pillow
- 
- # tests
-+, fpdf2
- , pytestCheckHook
- , pytest-timeout
- }:
- 
- buildPythonPackage rec {
-   pname = "pypdf";
--  version = "3.16.0";
-+  version = "3.17.4";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-@@ -34,7 +35,7 @@ buildPythonPackage rec {
-     rev = "refs/tags/${version}";
-     # fetch sample files used in tests
-     fetchSubmodules = true;
--    hash = "sha256-vE5ujknMpufBuwWqtjkLegTRe4eDAvBVPCVM6It2pHQ=";
-+    hash = "sha256-2FKTBN1VZX0LGiDEghix4DBt1gO9NRNB/lAUefu5EUA=";
-   };
- 
-   outputs = [
-@@ -75,6 +76,7 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    (fpdf2.overridePythonAttrs { doCheck = false; })  # avoid reference loop
-     pytestCheckHook
-     pytest-timeout
-   ] ++ passthru.optional-dependencies.full;
+Etcher uses the dependency "Electron" and this one is at 27.1.3 currently.
+Still, when adding Etcher to my configuration, I get this:
+```
+error:
+       … while calling the 'head' builtin
+
+         at /nix/store/7m4g91qi56yyfmdx71gzna9rij42yb80-nixos-23.11/nixos/lib/attrsets.nix:922:11:
+
+          921|         || pred here (elemAt values 1) (head values) then
+          922|           head values
+             |           ^
+          923|         else
+
+       … while evaluating the attribute 'value'
+
+         at /nix/store/7m4g91qi56yyfmdx71gzna9rij42yb80-nixos-23.11/nixos/lib/modules.nix:807:9:
+
+          806|     in warnDeprecation opt //
+          807|       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |         ^
+          808|         inherit (res.defsFinal') highestPrio;
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: Package ‘electron-19.1.9’ in /nix/store/7m4g91qi56yyfmdx71gzna9rij42yb80-nixos-23.11/nixos/pkgs/development/tools/electron/binary/generic.nix:35 is marked as insecure, refusing to evaluate.
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+1. See the version of Electron:
+
+![Screenshot_20231231_134932](https://github.com/NixOS/nixpkgs/assets/6344099/9a558e65-9f4e-4a31-a745-8740162bd3eb)
+
+2. See it being used:
+
+https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/tools/misc/etcher/default.nix#L10
+
+3. Try to rebuild NixOS with Etcher
+
+### Expected behavior
+
+Etcher works
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.8, NixOS, 23.11 (Tapir), 23.11.2217.d02d818f22c7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(cosmos): `""`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/277911

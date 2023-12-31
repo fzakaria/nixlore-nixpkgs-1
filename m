@@ -1,57 +1,40 @@
-From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/libvirtd: support out-of-tree vhost-user drivers
-Date: Sun, 31 Dec 2023 06:34:55 +0000
-Message-ID: <277845.patch.e81ec01c0045@nixpkgs.nixlore.dev>
-In-Reply-To: <277845@nixpkgs.nixlore.dev>
-References: <277845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.thunar: 4.18.9 -> 4.18.10
+Date: Sun, 31 Dec 2023 06:41:58 +0000
+Message-ID: <277846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277845/commits/e81ec01c0045dbadfaf2cba3a3ae5d20dd6734aa
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277846
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add an option allowing packages containing out-of-tree vhost-user drivers for
-QEMU to be specified. The relevant configurations are then linked at runtime
-where libvirt expects them.
-An example use case for this is virtiofs.
----
- nixos/modules/virtualisation/libvirtd.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+https://gitlab.xfce.org/xfce/thunar/-/compare/thunar-4.18.9...thunar-4.18.10
 
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index e195ff937d68..217242a8fbd2 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -116,6 +116,15 @@ let
-           QEMU's swtpm options.
-         '';
-       };
-+
-+      vhostUserPackages = mkOption {
-+        type = types.listOf types.package;
-+        default = [ ];
-+        example = lib.literalExpression "[ pkgs.virtiofsd ]";
-+        description = lib.mdDoc ''
-+          Packages containing out-of-tree vhost-user drivers.
-+        '';
-+      };
-     };
-   };
- 
-@@ -502,6 +511,14 @@ in
-     # https://libvirt.org/daemons.html#monolithic-systemd-integration
-     systemd.sockets.libvirtd.wantedBy = [ "sockets.target" ];
- 
-+    systemd.tmpfiles.rules = let
-+      vhostUserCollection = pkgs.buildEnv {
-+        name = "vhost-user";
-+        paths = cfg.qemu.vhostUserPackages;
-+        pathsToLink = [ "/share/qemu/vhost-user" ];
-+      };
-+    in [ "L+ /var/lib/qemu/vhost-user - - - - ${vhostUserCollection}/share/qemu/vhost-user" ];
-+
-     security.polkit = {
-       enable = true;
-       extraConfig = ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277846
+base-commit: a0a8daf6fbeded552e919db55199665f34333bbc

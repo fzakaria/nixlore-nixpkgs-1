@@ -1,22 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mu-editor: init at 1.1.0-alpha.2
-Date: Sun, 31 Dec 2023 12:25:38 +0000
-Message-ID: <277443.rc1438875892@nixpkgs.nixlore.dev>
-In-Reply-To: <277443.rc1438293775@nixpkgs.nixlore.dev>
-References: <277443@nixpkgs.nixlore.dev> <277443.rc1438293775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hareThirdParty.hare-ev: unstable-2023-10-31 -> unstable-2023-12-04
+Date: Sun, 31 Dec 2023 12:33:44 +0000
+Message-ID: <277222.r1799650246@nixpkgs.nixlore.dev>
+In-Reply-To: <277222@nixpkgs.nixlore.dev>
+References: <277222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277443#discussion_r1438875892
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277222#pullrequestreview-1799650246
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -15870,6 +15870,15 @@
->      githubId = 1312525;
->      name = "Rongcui Dong";
->    };
-> +  rookeur = {
+Approved.
 
-No worries. Tbh, the misunderstanding was not your fault.
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

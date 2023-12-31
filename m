@@ -1,121 +1,118 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.pillow-jpls: init at 1.3.2
-Date: Sun, 31 Dec 2023 18:27:50 +0000
-Message-ID: <277954.patch.09a086209247@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.highdicom: init at 0.22.0
+Date: Sun, 31 Dec 2023 18:27:51 +0000
+Message-ID: <277954.patch.87e591d63b59@nixpkgs.nixlore.dev>
 In-Reply-To: <277954@nixpkgs.nixlore.dev>
 References: <277954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277954/commits/09a086209247c1b813f04dd31d96dd357bd7efea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277954/commits/87e591d63b5964ae5dd725fbcdeaf0c650eeb356
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pillow-jpls/default.nix    | 82 +++++++++++++++++++
+ .../python-modules/highdicom/default.nix      | 79 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 84 insertions(+)
- create mode 100644 pkgs/development/python-modules/pillow-jpls/default.nix
+ 2 files changed, 81 insertions(+)
+ create mode 100644 pkgs/development/python-modules/highdicom/default.nix
 
-diff --git a/pkgs/development/python-modules/pillow-jpls/default.nix b/pkgs/development/python-modules/pillow-jpls/default.nix
+diff --git a/pkgs/development/python-modules/highdicom/default.nix b/pkgs/development/python-modules/highdicom/default.nix
 new file mode 100644
-index 000000000000..e6d65ac381f0
+index 000000000000..b4420e6de9d4
 --- /dev/null
-+++ b/pkgs/development/python-modules/pillow-jpls/default.nix
-@@ -0,0 +1,82 @@
++++ b/pkgs/development/python-modules/highdicom/default.nix
+@@ -0,0 +1,79 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, fetchPypi
-+, fetchpatch
 +, pythonOlder
 +, pytestCheckHook
-+, cmake
-+, ninja
-+, scikit-build-core
-+, charls
-+, eigen
-+, fmt
 +, numpy
 +, pillow
-+, pybind11
-+, setuptools
-+, pathspec
-+, pyproject-metadata
-+, setuptools_scm
++, pillow-jpls
++, pydicom
++, pylibjpeg
++, pylibjpeg-libjpeg
 +}:
 +
++let
++  test_data = fetchFromGitHub {
++    owner = "pydicom";
++    repo = "pydicom-data";
++    rev = "cbb9b2148bccf0f550e3758c07aca3d0e328e768";
++    hash = "sha256-nF/j7pfcEpWHjjsqqTtIkW8hCEbuQ3J4IxpRk0qc1CQ=";
++  };
++in
 +buildPythonPackage rec {
-+  pname = "pillow-jpls";
-+  version = "1.3.2";
++  pname = "highdicom";
++  version = "0.22.0";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
-+    owner = "planetmarshall";
-+    repo = "pillow-jpls";
++    owner = "MGHComputationalPathology";
++    repo = "highdicom";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-Rc4/S8BrYoLdn7eHDBaoUt1Qy+h0TMAN5ixCAuRmfPU=";
++    hash = "sha256-KHSJWEnm8u0xHkeeLF/U7MY4FfiWb6Q0GQQy2w1mnKw=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml --replace '"conan~=2.0.16",' ""
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pybind11
-+    scikit-build-core
-+    setuptools
-+    setuptools_scm
-+  ];
-+  buildInputs = [
-+    charls
-+    eigen
-+    fmt
-+  ];
 +  propagatedBuildInputs = [
 +    numpy
 +    pillow
-+    pathspec
-+    pyproject-metadata
++    pillow-jpls
++    pydicom
 +  ];
 +
-+  pypaBuildFlags = [ "-C" "cmake.args='--preset=sysdeps'" ];
-+  dontUseCmakeConfigure = true;
++  passthru.optional-dependencies = {
++    libjpeg = [
++      pylibjpeg
++      pylibjpeg-libjpeg
++      #pylibjpeg-openjpeg  # not in nixpkgs yet
++    ];
++  };
 +
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  checkInputs = [
++  nativeCheckInputs = [
 +    pytestCheckHook
-+  ];
-+  # prevent importing from build during test collection:
-+  preCheck = ''rm -rf pillow_jpls'';
++  ] ++ passthru.optional-dependencies.libjpeg;
++  preCheck = ''
++    export HOME=$TMP/test-home
++    mkdir -p $HOME/.pydicom/
++    ln -s ${test_data}/data_store/data $HOME/.pydicom/data
++  '';
 +
 +  pythonImportsCheck = [
-+    "pillow_jpls"
++    "highdicom"
++    "highdicom.legacy"
++    "highdicom.ann"
++    "highdicom.ko"
++    "highdicom.pm"
++    "highdicom.pr"
++    "highdicom.seg"
++    "highdicom.sr"
++    "highdicom.sc"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A JPEG-LS plugin for the Python Pillow library";
-+    homepage = "https://github.com/planetmarshall/pillow-jpls";
-+    license = licenses.bsd3;
++    description = "High-level DICOM abstractions for Python";
++    homepage = "https://highdicom.readthedocs.io";
++    changelog = "https://github.com/ImagingDataCommons/highdicom/releases/tag/v${version}";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ bcdarwin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6e023b5a2663..e0770a070f22 100644
+index e0770a070f22..5c1433702c0e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9259,6 +9259,8 @@ self: super: with self; {
+@@ -5110,6 +5110,8 @@ self: super: with self; {
  
-   pillow-heif = callPackage ../development/python-modules/pillow-heif { };
+   hickle = callPackage ../development/python-modules/hickle { };
  
-+  pillow-jpls = callPackage ../development/python-modules/pillow-jpls { };
++  highdicom = callPackage ../development/python-modules/highdicom { };
 +
-   pillow-simd = callPackage ../development/python-modules/pillow-simd {
-       inherit (pkgs) freetype libjpeg zlib libtiff libwebp tcl lcms2 tk;
-       inherit (pkgs.xorg) libX11;
+   hid = callPackage ../development/python-modules/hid {
+     inherit (pkgs) hidapi;
+   };

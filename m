@@ -1,24 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [23.11] merkuro-calendar segfaults
-Date: Sun, 31 Dec 2023 15:02:47 +0000
-Message-ID: <277742.c1872969944@nixpkgs.nixlore.dev>
-In-Reply-To: <277742@nixpkgs.nixlore.dev>
-References: <277742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gprename: init at 20230429
+Date: Sun, 31 Dec 2023 15:06:00 +0000
+Message-ID: <277935.c1872970677@nixpkgs.nixlore.dev>
+In-Reply-To: <277935@nixpkgs.nixlore.dev>
+References: <277935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277742#issuecomment-1872969944
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277935#issuecomment-1872970677
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have
+Result of `nixpkgs-review pr 277935` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```console
-$ echo $LANG
-de_DE.UTF-8
-$ echo $LANGUAGE
-de
-```
+  1 package built:
 
-With `LANGUAGE=C merkuro-calendar` everything seems to work.
+- gprename

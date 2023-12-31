@@ -1,15 +1,17 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: suport "all" in galliumDrivers and vulkanDrivers; purge enableOpenCL
-Date: Sat, 30 Dec 2023 21:54:43 +0000
-Message-ID: <274479.closed.1703973283@nixpkgs.nixlore.dev>
-In-Reply-To: <274479@nixpkgs.nixlore.dev>
-References: <274479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kas: init at 4.1
+Date: Sun, 31 Dec 2023 09:43:47 +0000
+Message-ID: <274549.c1872906313@nixpkgs.nixlore.dev>
+In-Reply-To: <274549@nixpkgs.nixlore.dev>
+References: <274549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274479
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274549#issuecomment-1872906313
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3177

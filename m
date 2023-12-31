@@ -1,63 +1,68 @@
-From: "outfoxxed" <outfoxxed@outfoxxed.me>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/acpid: minor refactoring
-Date: Sun, 31 Dec 2023 11:44:31 +0000
-Message-ID: <277898.patch.91654aa90672@nixpkgs.nixlore.dev>
-In-Reply-To: <277898@nixpkgs.nixlore.dev>
-References: <277898@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_build-support/fetchgithub:_fix_metadata_eval_for_ar?= =?utf-8?q?guments_without_lo=E2=80=A6?=
+Date: Sun, 31 Dec 2023 11:45:15 +0000
+Message-ID: <277899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277898/commits/91654aa906727b647903535a33add492606084c4
-X-GitHub-Login: outfoxxed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277899
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/acpid.nix | 13 +++++++------
- pkgs/os-specific/linux/acpid/default.nix  |  1 +
- 2 files changed, 8 insertions(+), 6 deletions(-)
+…cations
 
-diff --git a/nixos/modules/services/hardware/acpid.nix b/nixos/modules/services/hardware/acpid.nix
-index f288ac30ce1c..ad7b5f285e4f 100644
---- a/nixos/modules/services/hardware/acpid.nix
-+++ b/nixos/modules/services/hardware/acpid.nix
-@@ -14,12 +14,13 @@ let
-     '';
- 
-     mkHandler = name: handler: ''
--      echo "event=${handler.event}" > "$out/handlers/${name}"
--      echo "action=$out/scripts/${name}.sh" >> "$out/handlers/${name}"
-+      {
-+        echo "event=${handler.event}"
-+        echo "action=$out/scripts/${name}.sh"
-+      } > "$out/handlers/${name}"
-     '';
--  in pkgs.runCommand "acpi-events" { preferLocalBuild = true; } ''
--    mkdir -p $out/scripts
--    mkdir -p $out/handlers
-+  in pkgs.runCommandLocal "acpi-events" {} ''
-+    mkdir -p $out/scripts $out/handlers
-     ${concatStringsSep "\n" (mapAttrsToList mkScript handlers)}
-     ${concatStringsSep "\n" (mapAttrsToList mkHandler handlers)}
-   '';
-@@ -139,7 +140,7 @@ let
-       script = ''
-         ln -s /run /var/run || true
- 
--        ${cfg.package}/bin/acpid \
-+        ${lib.getExe cfg.package} \
-           --foreground \
-           --netlink \
-           --confdir "${acpiConfFor cfg}/handlers" \
-diff --git a/pkgs/os-specific/linux/acpid/default.nix b/pkgs/os-specific/linux/acpid/default.nix
-index 8f981ec401bc..81f74ac060ba 100644
---- a/pkgs/os-specific/linux/acpid/default.nix
-+++ b/pkgs/os-specific/linux/acpid/default.nix
-@@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://sourceforge.net/projects/acpid2/";
-     description = "A daemon for delivering ACPI events to userspace programs";
-+    mainProgram = "acpid";
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-   };
+Without the change metadata evaluation fails on package like `zammad.src` where no fields are defined in `.nix `files:
+
+    src = fetchFromGitHub (lib.importJSON ./source.json);
+
+There evaluation fails as:
+
+    $ nix-instantiate --strict --eval --expr 'with import ./. {}; zammad.src.meta'
+    error:
+           23|     # to indicate where derivation originates, similar to make-derivation.nix's mkDerivation
+           24|     position = "${position.file}:${toString position.line}";
+             |     ^
+           25|   };
+       error: value is null while a set was expected
+
+After the change evaluation succeeds as:
+
+    $ nix-instantiate --strict --eval --expr 'with import ./. {}; zammad.src.meta'
+    { homepage = "https://github.com/zammad/zammad"; }
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277899
+base-commit: 2749ef997c87acf503af2db5c3ff87edc7a13460

@@ -1,55 +1,51 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squeezelite: 1.9.9.1449 -> 1.9.9.1461
-Date: Sun, 31 Dec 2023 22:45:28 +0000
-Message-ID: <277979.patch.c6cd316f56ca@nixpkgs.nixlore.dev>
-In-Reply-To: <277979@nixpkgs.nixlore.dev>
-References: <277979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] photocollage: init at 1.4.6
+Date: Sun, 31 Dec 2023 22:47:21 +0000
+Message-ID: <277980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277979/commits/c6cd316f56ca1709c3d139a0e64ec6f345cc725e
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277980
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/slimserver.nix                      | 4 ++--
- pkgs/applications/audio/squeezelite/default.nix | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/nixos/tests/slimserver.nix b/nixos/tests/slimserver.nix
-index c3f7b6fde4de..6455de14dd0b 100644
---- a/nixos/tests/slimserver.nix
-+++ b/nixos/tests/slimserver.nix
-@@ -39,8 +39,8 @@ import ./make-test-python.nix ({ pkgs, ...} : {
- 
-       with subtest("squeezelite player successfully connects to slimserver"):
-           machine.wait_for_unit("squeezelite.service")
--          machine.wait_until_succeeds("journalctl -u squeezelite.service | grep 'slimproto:937 connected'")
--          player_mac = machine.wait_until_succeeds("journalctl -eu squeezelite.service | grep 'sendHELO:148 mac:'").strip().split(" ")[-1]
-+          machine.wait_until_succeeds("journalctl -u squeezelite.service | grep 'slimproto:.* connected'")
-+          player_mac = machine.wait_until_succeeds("journalctl -eu squeezelite.service | grep 'sendHELO:.* mac:'").strip().split(" ")[-1]
-           player_id = machine.succeed(f"curl http://localhost:9000/jsonrpc.js -g -X POST -d '{json.dumps(rpc_get_player)}'")
-           assert player_mac == json.loads(player_id)["result"]["_id"], "squeezelite player not found"
-     '';
-diff --git a/pkgs/applications/audio/squeezelite/default.nix b/pkgs/applications/audio/squeezelite/default.nix
-index 0f3b8be11c08..5226ad4d195b 100644
---- a/pkgs/applications/audio/squeezelite/default.nix
-+++ b/pkgs/applications/audio/squeezelite/default.nix
-@@ -44,13 +44,13 @@ stdenv.mkDerivation {
-   pname = binName;
-   # versions are specified in `squeezelite.h`
-   # see https://github.com/ralph-irving/squeezelite/issues/29
--  version = "1.9.9.1449";
-+  version = "1.9.9.1461";
- 
-   src = fetchFromGitHub {
-     owner = "ralph-irving";
-     repo = "squeezelite";
--    rev = "8581aba8b1b67af272b89b62a7a9b56082307ab6";
--    hash = "sha256-/qyoc0/7Q8yiu5AhuLQFUiE88wf+/ejHjSucjpoN5bI=";
-+    rev = "b19b1dff7afdc8aa8295e1d873a889ba47a6ec57";
-+    hash = "sha256-jgN5TNz0l5YC57N2OWR82dvahda49eq+hLsPR1MdLRI=";
-   };
- 
-   buildInputs = [ flac libmad libvorbis mpg123 ]
+Graphical tool to make photo collage posters
+
+Should also close https://github.com/NixOS/nixpkgs/pull/210567 .
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277980
+base-commit: 2d473213c5c181c6cad186a788414845901f3daf

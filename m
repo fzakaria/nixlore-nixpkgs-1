@@ -1,32 +1,47 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] door-knocker: adopt
-Date: Sun, 31 Dec 2023 14:02:23 +0000
-Message-ID: <277927.patch.7888f6be39e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] door-knocker: 0.4.1 -> 0.4.2
+Date: Sun, 31 Dec 2023 14:02:24 +0000
+Message-ID: <277927.patch.40fb5aa1139a@nixpkgs.nixlore.dev>
 In-Reply-To: <277927@nixpkgs.nixlore.dev>
 References: <277927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277927/commits/7888f6be39e9aa33e1c97c395e3db2948bf58558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277927/commits/40fb5aa1139a2ff3c2e19dc308ed1810e92d06ae
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ab8b565b5ed7337b8735656f7d92a57423b96f9)
+(cherry picked from commit 8547ba30a26c8d3610939a143be2968dbe5d872c)
 ---
- pkgs/by-name/do/door-knocker/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/do/door-knocker/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/do/door-knocker/package.nix b/pkgs/by-name/do/door-knocker/package.nix
-index 4eca54240ea8..74fc5e6470cf 100644
+index 74fc5e6470cf..30e78a72ddd2 100644
 --- a/pkgs/by-name/do/door-knocker/package.nix
 +++ b/pkgs/by-name/do/door-knocker/package.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Tool to check the availability of portals";
-     homepage = "https://codeberg.org/tytan652/door-knocker";
+@@ -14,14 +14,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "door-knocker";
+-  version = "0.4.1";
++  version = "0.4.2";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "tytan652";
+     repo = "door-knocker";
+     rev = finalAttrs.version;
+-    hash = "sha256-cJmb/T156K+nISPQImBFkF3OMg/gPpgz0jGVM7gCbP8=";
++    hash = "sha256-9kCEPo+rlR344uPGhuWxGq6dAPgyCFEQ1XPGkLfp/bA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -45,5 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
      license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ jtojnar ];
-+    maintainers = with maintainers; [ symphorien ];
+     maintainers = with maintainers; [ symphorien ];
      platforms = platforms.linux;
++    mainProgram = "door-knocker";
    };
  })

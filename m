@@ -1,17 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] advcpmv: new package
-Date: Sun, 31 Dec 2023 15:19:42 +0000
-Message-ID: <272535.r1799668823@nixpkgs.nixlore.dev>
-In-Reply-To: <272535@nixpkgs.nixlore.dev>
-References: <272535@nixpkgs.nixlore.dev>
+Date: Sun, 31 Dec 2023 19:59:29 +0000
+Message-ID: <272535.rc1438924508@nixpkgs.nixlore.dev>
+In-Reply-To: <272535.rc1438897987@nixpkgs.nixlore.dev>
+References: <272535@nixpkgs.nixlore.dev> <272535.rc1438897987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272535#pullrequestreview-1799668823
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272535#discussion_r1438924508
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ad/advcpmv/package.nix b/pkgs/by-name/ad/advcpmv/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +      rev = "a1f8b505e691737db2f7f2b96275802c45f65c59";
+> +      hash = "sha256-IHfMu6PyGRPc87J/hbxMUdosmLq13K0oWa5fPLWKOvo=";
+> +    };
+> +    patch-file = advcpmv-data.src + "/advcpmv-${advcpmv-data.version}.patch";
+> +  };
+> +  coreutilsNoSingleBinary = coreutils.override { singleBinary = false; };
+> +in
+> +assert (advcpmv-data.coreutils-version == coreutils.version);
 
-Reviewed-by: lucasew <lucasew@users.noreply.github.com>
+Explain.

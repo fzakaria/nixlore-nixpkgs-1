@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] transmission_4-{qt,gtk}: fix darwin build, install darwin application bundle
-Date: Sun, 31 Dec 2023 07:23:07 +0000
-Message-ID: <271650.r1799617235@nixpkgs.nixlore.dev>
-In-Reply-To: <271650@nixpkgs.nixlore.dev>
-References: <271650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hareThirdParty.hare-png: init at unstable-2023-09-09
+Date: Sun, 31 Dec 2023 18:42:38 +0000
+Message-ID: <272001.c1873014943@nixpkgs.nixlore.dev>
+In-Reply-To: <272001@nixpkgs.nixlore.dev>
+References: <272001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271650#pullrequestreview-1799617235
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272001#issuecomment-1873014943
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This needs to be revisited..
+https://discourse.nixos.org/t/adding-dependencies-dependencies-to-harepath/37582/1

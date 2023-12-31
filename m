@@ -1,19 +1,15 @@
-From: "rgrunbla" <rgrunbla@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.statsd broken
-Date: Sun, 31 Dec 2023 10:43:14 +0000
-Message-ID: <262289.c1872917330@nixpkgs.nixlore.dev>
-In-Reply-To: <262289@nixpkgs.nixlore.dev>
-References: <262289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] bazel_7: init at 7.0.0
+Date: Sun, 31 Dec 2023 12:58:52 +0000
+Message-ID: <262152.c1872942915@nixpkgs.nixlore.dev>
+In-Reply-To: <262152@nixpkgs.nixlore.dev>
+References: <262152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262289#issuecomment-1872917330
-X-GitHub-Login: rgrunbla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262152#issuecomment-1872942915
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure if it's a good idea to reintroduce it, or to just remove the module.
-
-Reintroducing it might be a good idea for the Mastodon package, as it's the system used to get out performance stats : https://docs.joinmastodon.org/admin/config/#statsd
-
-But then, again, you could just use the prometheus statsd exporter and have the same behaviour.
+@name-snrl I have fixed that use case, because I needed the files it bundled. I cannot however support all repository_rule attributes, so the script should be made more robust to failure. I have improved that a bit.

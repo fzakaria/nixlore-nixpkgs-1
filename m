@@ -1,62 +1,58 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Thiago-Assis-T" <Thiago-Assis-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Guidelines / Recommendations for when to configure nginx in a service module?
-Date: Sun, 31 Dec 2023 02:36:30 +0000
-Message-ID: <277723.c1872652777@nixpkgs.nixlore.dev>
-In-Reply-To: <277723@nixpkgs.nixlore.dev>
-References: <277723@nixpkgs.nixlore.dev>
+Subject: theHarvester missing ujson dependency
+Date: Sun, 31 Dec 2023 02:46:57 +0000
+Message-ID: <277829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277723#issuecomment-1872652777
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277829
+X-GitHub-Login: Thiago-Assis-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> prohibit modules to provide nginx configurations for services that have their own server builtin (e.g. nodejs, uwsgi, Go/Rust binaries).
+### Describe the bug
+After build, whent running the application, it complains about a ModuleNotFoundError, ujson module.
 
-I would probably add to that if the config is just proxyPass. Those could still require plentiful of locations. Also configuring TLS for each of those services is a pain and just using nginx for everything is easier.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install [theHarvester](https://search.nixos.org/packages?channel=23.11&from=0&size=50&sort=relevance&type=packages&query=theharvester) application
+2. run the application
 
-> * we may want to consider doing that in its own module (something like `services.nginx-vhosts.matrix-synapse`?
+### Expected behavior
+The application, runs and initializes with no problems.
 
-I don't think we gain much by that move other than that it might be forgotten to be updated.
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/104371494/a444f603-99c8-4588-a6dd-f14428194591)
 
-> That way it might also be possible to point the proxyPass to a different machine).
+### Additional context
+it happend on stable and unstable with the samoe output (didn't test on the deprecated)
 
-That should probably be some kind of variable or nginx should be of the freeform type.
-Also I don't want to support more remote types of deployment because we don't have full control over that in code.
+I took a look at the nix build file, and indeed the dependency is missing, i assume it would be a simple fix, just by adding it, however I don't feel confident on submitting a pr for that...
 
-> either provide the standard configuration from upstream or try to do as few things as possible.
-> 
->     * does that mean we still enable TLS by default?
+### Notify maintainers
+@c0bw3b
+@fabaff
+@treemo
 
-Upstreams default vary from pretty good to outright dangerous and bad. Just copying upstream will usually not do it especially if we run postgres and phpfpm instead of dusted apache.
-
-Also nudging people to do TLS is probably a good idea.
-
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.69, NixOS, 23.11 (Tapir), 23.11.20231225.d02d818`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 ---
 
-I think most problems we have boil down to nginx not being of a freeform type and having way to many specific settings for specific things that in the end just concats strings. 
+Add a :+1: [reaction] to [issues you find important].
 
-Many of nginx' settings can only be set once per layer and otherwise crash nginx outright. It should be pretty easy to convert those to a freeform type. Some settings like add_header can be defined multiple times. If we had a type we could replace all the extraConfig and common options with, then extending the nginx config would be easy and providing good defaults, too.
-
-Then we could easily implement options like HSTS by default by creating a new option which writes into every block where headers are added.
-
-Right now the recommended* options already have that problem. If you need to change any option in there, you need to turn of the config, cop it's content and change the one setting you wanted to change.
-
-(Sidenote: I also recently noticed that headers are not propagated down layers and if a new add_header is written, then all before are ignored.)
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-If we rewrite the nginx module to freeform, we probably need some more sophisticated types which know at which level they are (http,server,location,etc), if the option is valid for there (we could only do that for the most common ones), if it can be written once or multiple times and then we could move all the specifics like ACME into smaller submodules which use those types.
-
----
-
-Or maybe we just write down what modules are expected to do with nginx configs and that except location blocks and the necessary configuration nothing should be added.
-
----
-
-I've just recently discovered that you can easily expand the virtualHost/locations options in your own modules https://github.com/SuperSandro2000/nixos-modules/blob/master/modules/nginx.nix#L77-L79 .
-
-Maybe doing this as an addon to the nginx module would also be an idea?
-
-I really don't know whats the best option, but we should kick out some of the feature creep we have accumulated over the years.
+GitHub: https://github.com/NixOS/nixpkgs/issues/277829

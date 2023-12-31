@@ -1,32 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Remove caadar from maintainers
-Date: Sun, 31 Dec 2023 10:54:05 +0000
-Message-ID: <277735.c1872919425@nixpkgs.nixlore.dev>
-In-Reply-To: <277735@nixpkgs.nixlore.dev>
-References: <277735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Add YourKit-JavaProfiler
+Date: Sun, 31 Dec 2023 10:54:27 +0000
+Message-ID: <277811.rc1438863796@nixpkgs.nixlore.dev>
+In-Reply-To: <277811.patch.9b6920dedf22@nixpkgs.nixlore.dev>
+References: <277811@nixpkgs.nixlore.dev> <277811.patch.9b6920dedf22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277735#issuecomment-1872919425
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277811#discussion_r1438863796
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You ignored @piegamesde commment about not moving packages to by-name so it's easier to view the diff.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20451,6 +20451,8 @@ with pkgs;
+>  
+>    yodl = callPackage ../development/tools/misc/yodl { };
+>  
+> +  yourkit-java = callPackage ../development/tools/yourkit-java { };
+> +
 
-No, I didn't.
-
-This PR is way easier to read than before, where the blob couldn't be differentiated.
-The migrations to by-name were split in dedicated commits, separated from the other ones that rewrite the expressions. 
-That reduces the "noise" of delete-and-rewrite.
-
-Further, GitHub allows to view the commits individually.
-
-Further, let's pick the comment of piegamesde:
-
-https://github.com/NixOS/nixpkgs/pull/277446#issuecomment-1872534816
-
-> I think that separating out the commits which move the files into by-name would be a good idea, so that the diff renders cleanly in GitHub.
-
-And I have followed their advice here by splitting the files being moved.
-Even if the squashed view provided by default from GitHub interface is not compact, the separated commits can be read cleanly, as said before.
+You can also add the package to a [by-name](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md) directory instead.

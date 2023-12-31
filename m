@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.rdkit: 2023.09.1 -> 2023.09.3; coordgenlibs: fix build with clang
-Date: Sun, 31 Dec 2023 01:02:03 +0000
-Message-ID: <277651.merged.1703984523@nixpkgs.nixlore.dev>
-In-Reply-To: <277651@nixpkgs.nixlore.dev>
-References: <277651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] handheld-daemon: init at 1.1.0
+Date: Sun, 31 Dec 2023 01:04:04 +0000
+Message-ID: <277661.c1872639889@nixpkgs.nixlore.dev>
+In-Reply-To: <277661@nixpkgs.nixlore.dev>
+References: <277661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277651
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661#issuecomment-1872639889
+X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c10df0fb3ee43920a8752957e0e268cbdde2abc6.
+Bundling from PyPi is certainly an option.  I chose git because it makes it easier to test new versions before they land in PyPi.  It's pinned to a commit and verified with a hash, so I don't think it adds any vulnerabilities.

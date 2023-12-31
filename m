@@ -1,47 +1,78 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tinyxml: adopted by AndersonTorres
-Date: Sun, 31 Dec 2023 17:37:08 +0000
-Message-ID: <277951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tinyxml-2: refactor
+Date: Sun, 31 Dec 2023 17:37:09 +0000
+Message-ID: <277951.patch.51013d947e3e@nixpkgs.nixlore.dev>
+In-Reply-To: <277951@nixpkgs.nixlore.dev>
+References: <277951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277951/commits/51013d947e3e3c99aebb0ee2bee7d05e35c4b2df
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- finalAttrs design pattern
+- change pname
+- update meta
+  - homepage
+  - maintainers
+  - changelog
 ---
+ .../libraries/tinyxml-2/default.nix           | 31 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277951
-base-commit: 59f2c2e0bed5690dd97cb53262a30dcdb01854c1
+diff --git a/pkgs/development/libraries/tinyxml-2/default.nix b/pkgs/development/libraries/tinyxml-2/default.nix
+index 5e63893bb232..33ec1340528e 100644
+--- a/pkgs/development/libraries/tinyxml-2/default.nix
++++ b/pkgs/development/libraries/tinyxml-2/default.nix
+@@ -1,30 +1,37 @@
+-{ lib, stdenv, fetchFromGitHub, cmake }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++}:
+ 
+-stdenv.mkDerivation rec {
+-  pname = "tinyxml-2";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "tinyxml2";
+   version = "10.0.0";
+ 
+   src = fetchFromGitHub {
+-    repo = "tinyxml2";
+     owner = "leethomason";
+-    rev = version;
+-    sha256 = "sha256-9xrpPFMxkAecg3hMHzzThuy0iDt970Iqhxs57Od+g2g=";
++    repo = "tinyxml2";
++    rev = finalAttrs.version;
++    hash = "sha256-9xrpPFMxkAecg3hMHzzThuy0iDt970Iqhxs57Od+g2g=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+   cmakeFlags = [
+-    # the cmake package does not handle absolute CMAKE_INSTALL_INCLUDEDIR correctly
+-    # (setting it to an absolute path causes include files to go to $out/$out/include,
+-    #  because the absolute path is interpreted with root at $out).
++    # the cmake package does not handle absolute CMAKE_INSTALL_INCLUDEDIR
++    # correctly (setting it to an absolute path causes include files to go to
++    # $out/$out/include, because the absolute path is interpreted with root at
++    # $out).
+     "-DCMAKE_INSTALL_INCLUDEDIR=include"
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+   ];
+ 
+   meta = {
+     description = "A simple, small, efficient, C++ XML parser";
+-    homepage = "https://www.grinninglizard.com/tinyxml2/index.html";
++    homepage = "https://github.com/leethomason/tinyxml2";
++    changelog = "https://github.com/leethomason/tinyxml2/releases/tag/${finalAttrs.src.rev}";
++    license = with lib.licenses; [ zlib ];
++    maintainers = with lib.maintainers; [ AndersonTorres ];
+     platforms = lib.platforms.unix;
+-    license = lib.licenses.zlib;
+   };
+-}
++})

@@ -1,161 +1,36 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocenaudio: 3.13.2 -> 3.13.3
-Date: Sun, 31 Dec 2023 13:51:25 +0000
-Message-ID: <277924.patch.33a7967d6d67@nixpkgs.nixlore.dev>
-In-Reply-To: <277924@nixpkgs.nixlore.dev>
-References: <277924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.8 -> 1.34.11
+Date: Sun, 31 Dec 2023 13:52:35 +0000
+Message-ID: <277923.c1872953990@nixpkgs.nixlore.dev>
+In-Reply-To: <277923@nixpkgs.nixlore.dev>
+References: <277923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277924/commits/33a7967d6d674d703727beccc947ce0b081b1d5b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277923#issuecomment-1872953990
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cbebe20369066f66d88473da8116e9e71b65ce06)
----
- pkgs/applications/audio/ocenaudio/default.nix | 55 ------------------
- pkgs/by-name/oc/ocenaudio/package.nix         | 58 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 58 insertions(+), 57 deletions(-)
- delete mode 100644 pkgs/applications/audio/ocenaudio/default.nix
- create mode 100644 pkgs/by-name/oc/ocenaudio/package.nix
+Result of `nixpkgs-review pr 277923` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/ocenaudio/default.nix b/pkgs/applications/audio/ocenaudio/default.nix
-deleted file mode 100644
-index daafc48deb7a..000000000000
---- a/pkgs/applications/audio/ocenaudio/default.nix
-+++ /dev/null
-@@ -1,55 +0,0 @@
--{ stdenv
--, lib
--, fetchurl
--, autoPatchelfHook
--, dpkg
--, qt5
--, libjack2
--, alsa-lib
--, bzip2
--, libpulseaudio }:
--
--stdenv.mkDerivation rec {
--  pname = "ocenaudio";
--  version = "3.13.2";
--
--  src = fetchurl {
--    url = "https://www.ocenaudio.com/downloads/index.php/ocenaudio_debian9_64.deb?version=${version}";
--    sha256 = "sha256-ITlnOrreZHTH8NDjx/hQzEV3toAwaM2bWFLqMf3btNE=";
--  };
--
--  nativeBuildInputs = [
--    autoPatchelfHook
--    qt5.qtbase
--    qt5.wrapQtAppsHook
--    libjack2
--    libpulseaudio
--    bzip2
--    alsa-lib
--  ];
--
--  buildInputs = [ dpkg ];
--
--  dontUnpack = true;
--  dontBuild = true;
--  dontStrip = true;
--
--  installPhase = ''
--    mkdir -p $out
--    dpkg -x $src $out
--    cp -av $out/opt/ocenaudio/* $out
--    rm -rf $out/opt
--
--    # Create symlink bzip2 library
--    ln -s ${bzip2.out}/lib/libbz2.so.1 $out/lib/libbz2.so.1.0
--  '';
--
--  meta = with lib; {
--    description = "Cross-platform, easy to use, fast and functional audio editor";
--    homepage = "https://www.ocenaudio.com";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    license = licenses.unfree;
--    platforms = [ "x86_64-linux" ];
--    maintainers = with maintainers; [ onny ];
--  };
--}
-diff --git a/pkgs/by-name/oc/ocenaudio/package.nix b/pkgs/by-name/oc/ocenaudio/package.nix
-new file mode 100644
-index 000000000000..155be35c9229
---- /dev/null
-+++ b/pkgs/by-name/oc/ocenaudio/package.nix
-@@ -0,0 +1,58 @@
-+{ stdenv
-+, lib
-+, fetchurl
-+, autoPatchelfHook
-+, dpkg
-+, qt5
-+, libjack2
-+, alsa-lib
-+, bzip2
-+, libpulseaudio
-+, xz
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ocenaudio";
-+  version = "3.13.3";
-+
-+  src = fetchurl {
-+    url = "https://www.ocenaudio.com/downloads/index.php/ocenaudio_debian9_64.deb?version=${version}";
-+    hash = "sha256-B0+NyFZ9c0ljzYMJm3741TpoxFS0Zo6hxzhadYFofSA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    alsa-lib
-+    autoPatchelfHook
-+    bzip2
-+    libjack2
-+    libpulseaudio
-+    qt5.qtbase
-+    qt5.wrapQtAppsHook
-+    xz
-+  ];
-+
-+  buildInputs = [ dpkg ];
-+
-+  dontUnpack = true;
-+  dontBuild = true;
-+  dontStrip = true;
-+
-+  installPhase = ''
-+    mkdir -p $out
-+    dpkg -x $src $out
-+    cp -av $out/opt/ocenaudio/* $out
-+    rm -rf $out/opt
-+
-+    # Create symlink bzip2 library
-+    ln -s ${bzip2.out}/lib/libbz2.so.1 $out/lib/libbz2.so.1.0
-+  '';
-+
-+  meta = with lib; {
-+    description = "Cross-platform, easy to use, fast and functional audio editor";
-+    homepage = "https://www.ocenaudio.com";
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    license = licenses.unfree;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ onny ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 058d79a44753..b0fbc5cebb97 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34144,8 +34144,6 @@ with pkgs;
- 
-   nwg-wrapper = callPackage ../applications/misc/nwg-wrapper { };
- 
--  ocenaudio = callPackage ../applications/audio/ocenaudio { };
--
-   ocm = callPackage ../applications/networking/cluster/ocm { };
- 
-   odo = callPackage ../applications/networking/cluster/odo { };
+  18 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python310Packages.boto3-stubs
+- python310Packages.boto3-stubs.dist
+- python310Packages.botocore-stubs
+- python310Packages.botocore-stubs.dist
+- python310Packages.dsnap
+- python310Packages.dsnap.dist
+- python310Packages.types-aiobotocore
+- python310Packages.types-aiobotocore.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist

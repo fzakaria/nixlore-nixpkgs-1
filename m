@@ -1,47 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] x16-emulator: 44 -> 46
-Date: Sun, 31 Dec 2023 02:11:29 +0000
-Message-ID: <277826.patch.37d0689f152b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x16-emulator: 44 -> 46
+Date: Sun, 31 Dec 2023 02:20:21 +0000
+Message-ID: <277826.c1872650815@nixpkgs.nixlore.dev>
 In-Reply-To: <277826@nixpkgs.nixlore.dev>
 References: <277826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277826/commits/37d0689f152bb29d68ce9800b4f49a3cfa9e625b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277826#issuecomment-1872650815
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/commanderx16/emulator.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Oh no! No! God please no!
 
-diff --git a/pkgs/applications/emulators/commanderx16/emulator.nix b/pkgs/applications/emulators/commanderx16/emulator.nix
-index 9da865057739..747bbb81131c 100644
---- a/pkgs/applications/emulators/commanderx16/emulator.nix
-+++ b/pkgs/applications/emulators/commanderx16/emulator.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "x16-emulator";
--  version = "44";
-+  version = "46";
- 
-   src = fetchFromGitHub {
-     owner = "X16Community";
-     repo = "x16-emulator";
-     rev = "r${finalAttrs.version}";
--    hash = "sha256-NDtfbhqGldxtvWQf/t6UnMRjI2DR7JYKbm2KFAMZhHY=";
-+    hash = "sha256-cYr6s69eua1hCFqNkcomZDK9akxBqMTIaGqOl/YX2kc=";
-   };
- 
-   postPatch = ''
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook preInstall
- 
-     install -Dm 755 -t $out/bin/ x16emu
--    install -Dm 444 -t $out/share/doc/x16-emulator/ README.md
-+    install -Dm 464 -t $out/share/doc/x16-emulator/ README.md
- 
-     runHook postInstall
-   '';
+This is the third time ryanbot tries to update the package I am updating!

@@ -1,47 +1,124 @@
-From: "hitsmaxft" <hitsmaxft@users.noreply.github.com>
+From: "hitsmaxft" <mfthits@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] arthas cli
-Date: Sun, 31 Dec 2023 12:30:23 +0000
-Message-ID: <277907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] add arthas
+Date: Sun, 31 Dec 2023 12:30:24 +0000
+Message-ID: <277907.patch.5fb4229d9771@nixpkgs.nixlore.dev>
+In-Reply-To: <277907@nixpkgs.nixlore.dev>
+References: <277907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277907/commits/5fb4229d97718d077e5065f88dc8d25d439e43b4
 X-GitHub-Login: hitsmaxft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/java/arthas/builder.sh | 34 +++++++++++
+ .../development/tools/java/arthas/default.nix | 57 +++++++++++++++++++
+ 2 files changed, 91 insertions(+)
+ create mode 100644 pkgs/development/tools/java/arthas/builder.sh
+ create mode 100644 pkgs/development/tools/java/arthas/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277907
-base-commit: 77e107f0d1cd9e15f5b8a703a2d4a57c921edcac
+diff --git a/pkgs/development/tools/java/arthas/builder.sh b/pkgs/development/tools/java/arthas/builder.sh
+new file mode 100644
+index 000000000000..a160d9aaf43e
+--- /dev/null
++++ b/pkgs/development/tools/java/arthas/builder.sh
+@@ -0,0 +1,34 @@
++
++unset PATH
++
++for p in $baseInputs $buildInputs; do
++  if [ -d $p/bin ]; then
++    export PATH="$p/bin${PATH:+:}$PATH"
++  fi
++  if [ -d $p/lib/pkgconfig ]; then
++    export PKG_CONFIG_PATH="$p/lib/pkgconfig${PKG_CONFIG_PATH:+:}$PKG_CONFIG_PATH"
++  fi
++done
++
++if [ -e .attrs.sh ]; then source .attrs.sh; fi
++source $stdenv/setup
++
++unpackPhase
++
++mkdir -p $out/arthas
++
++
++echo "binPath: ${binPATH}"
++
++echo $src
++ls -alh $src
++
++cp -r $src/* $out/arthas
++
++export baseDir="$out/arthas"
++
++makeWrapper $baseDir/as.sh $out/bin/as --set-default JAVA_HOME "$jdk" 
++
++makeWrapper $baseDir/as.sh $out/bin/arthas --set-default JAVA_HOME "$jdk"
++
++runHook postInstall
+diff --git a/pkgs/development/tools/java/arthas/default.nix b/pkgs/development/tools/java/arthas/default.nix
+new file mode 100644
+index 000000000000..fba2b22030b1
+--- /dev/null
++++ b/pkgs/development/tools/java/arthas/default.nix
+@@ -0,0 +1,57 @@
++
++{ pkgs ? import <nixpkgs> { system = builtins.currentSystem; }
++, lib ? pkgs.lib
++, stdenv ? pkgs.stdenv
++, fetchurl? pkgs.fetchurl
++, fetchzip? pkgs.fetchzip
++, jdk? pkgs.jdk
++, makeWrapper ? pkgs.makeWrapper
++}:
++stdenv.mkDerivation rec {
++  pname = "arthas";
++  version = "3.7.1";
++
++  inherit jdk;
++
++  inherit (pkgs)  gawk gnused gnugrep inetutils curl;
++
++  baseInputs = with pkgs; [gawk  inetutils curl];
++
++  src = fetchzip {
++      url = "https://github.com/alibaba/arthas/releases/download/arthas-all-${version}/arthas-bin.zip";
++      hash = "sha256-dN50xjQqfo17QwaQSSPcaHo3p6AfsGRQjRJ3MSwAbLg=";
++      # curlOptsList = ["-x" "http://127.0.0.1:7890"];
++      stripRoot=false;
++  };
++
++  builder = "${pkgs.bash}/bin/bash";
++  args = [./builder.sh ];
++
++
++  postInstall = ''
++        wrapProgram $out/arthas/as.sh \
++    --set PATH ${lib.makeBinPath [
++      pkgs.bash
++      pkgs.gawk
++      pkgs.gnugrep
++      pkgs.curl
++      pkgs.unzip
++      pkgs.inetutils
++      jdk
++      pkgs.coreutils
++    ]}
++'';
++
++  nativeBuildInputs = [ makeWrapper ];
++
++
++  system = builtins.currentSystem;
++
++  meta = with lib; {
++      description = "Java Diagnostic Tool,Arthas allows developers to troubleshoot production issues for Java applications without modifying code or restarting servers.";
++      homepage = "https://arthas.aliyun.com/";
++      license = licenses.apache;
++      platforms = platforms.mesaPlatforms;
++      maintainers = with maintainers; [ hitsmaxft ];
++  };
++  }

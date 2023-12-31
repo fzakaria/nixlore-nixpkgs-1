@@ -1,43 +1,20 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipcat: 0.15.0 -> 0.16.0
-Date: Sun, 31 Dec 2023 14:01:06 +0000
-Message-ID: <277926.patch.82558eb0e838@nixpkgs.nixlore.dev>
-In-Reply-To: <277926@nixpkgs.nixlore.dev>
-References: <277926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.11] door-knocker: init at 0.4.1
+Date: Sun, 31 Dec 2023 14:02:21 +0000
+Message-ID: <277927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277926/commits/82558eb0e83824447930a6766d93e0e37aee5508
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277927
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/xrelkd/clipcat/compare/v0.15.0...v0.16.0
----
- pkgs/applications/misc/clipcat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #268155.
 
-diff --git a/pkgs/applications/misc/clipcat/default.nix b/pkgs/applications/misc/clipcat/default.nix
-index 64a3c4f3f893..539798647d1a 100644
---- a/pkgs/applications/misc/clipcat/default.nix
-+++ b/pkgs/applications/misc/clipcat/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "clipcat";
--  version = "0.15.0";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "xrelkd";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-NuljH6cqgdtTJDkNv4w44s1UM4/R1gmpVyWpCzCJ3DU=";
-+    hash = "sha256-9BilasXc/3FFPcKAgPvc0hIHP7NbOqRD8ZwIMRc/Y3M=";
-   };
- 
--  cargoHash = "sha256-5+qa9/QGZyZBaO2kbvpP7Ybs1EXIO1MlPFm0PDTNqCQ=";
-+  cargoHash = "sha256-zkeKhi0DiYqA5+KiU77ZJXRyhLUKVDmHvF7TG1URzo4=";
- 
-   nativeBuildInputs = [
-     protobuf
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/277927
+base-commit: c144c799b2fcfdad250b9e1fc782daabf4a57600

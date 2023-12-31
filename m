@@ -1,51 +1,66 @@
-From: "majewsky" <majewsky@users.noreply.github.com>
+From: "Stefan Majewsky" <majewsky@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] portunus: 2.0.0 -> 2.1.1
-Date: Sun, 31 Dec 2023 00:58:40 +0000
-Message-ID: <277819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] portunus: 2.0.0 -> 2.1.1
+Date: Sun, 31 Dec 2023 00:58:41 +0000
+Message-ID: <277819.patch.3c05138a5c1d@nixpkgs.nixlore.dev>
+In-Reply-To: <277819@nixpkgs.nixlore.dev>
+References: <277819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277819/commits/3c05138a5c1d82cd77c6c8bf8826156ca6940bea
 X-GitHub-Login: majewsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Changelog: <https://github.com/majewsky/portunus/releases/tag/v2.1.0>
 
-Changelog: <https://github.com/majewsky/portunus/releases/tag/v2.1.0> -- v2.1.1 only fixes a regression that v2.1.0 introduced.
-
-The `postInstall` thing is gone because I changed the package names upstream so that `buildGoModule` does the right thing automatically.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+v2.1.1 only fixes a regression that v2.1.0 introduced.
 ---
+ nixos/doc/manual/release-notes/rl-2405.section.md | 2 +-
+ pkgs/servers/portunus/default.nix                 | 9 ++-------
+ 2 files changed, 3 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/277819
-base-commit: ec3229de332f246e0db444000abca548fe702390
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index a1d26f6a12f7..51e1d4369509 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -102,7 +102,7 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+   The `nimPackages` and `nim2Packages` sets have been removed.
+   See https://nixos.org/manual/nixpkgs/unstable#nim for more information.
+ 
+-- [Portunus](https://github.com/majewsky/portunus) has been updated to 2.0.
++- [Portunus](https://github.com/majewsky/portunus) has been updated to major version 2.
+   This version of Portunus supports strong password hashes, but the legacy hash SHA-256 is also still supported to ensure a smooth migration of existing user accounts.
+   After upgrading, follow the instructions on the [upstream release notes](https://github.com/majewsky/portunus/releases/tag/v2.0.0) to upgrade all user accounts to strong password hashes.
+   Support for weak password hashes will be removed in NixOS 24.11.
+diff --git a/pkgs/servers/portunus/default.nix b/pkgs/servers/portunus/default.nix
+index f42888cbd32a..6bd70ae5519f 100644
+--- a/pkgs/servers/portunus/default.nix
++++ b/pkgs/servers/portunus/default.nix
+@@ -6,24 +6,19 @@
+ 
+ buildGoModule rec {
+   pname = "portunus";
+-  version = "2.0.0";
++  version = "2.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "majewsky";
+     repo = "portunus";
+     rev = "v${version}";
+-    sha256 = "sha256-jicqH31Q+kDkOvtCg+HStQ4LUUzKm5ZO4utnAkCOLvY=";
++    sha256 = "sha256-+pMMIutj+OWKZmOYH5NuA4a7aS5CD+33vAEC9bJmyfM=";
+   };
+ 
+   buildInputs = [ libxcrypt-legacy ];
+ 
+   vendorHash = null;
+ 
+-  postInstall = ''
+-    mv $out/bin/{,portunus-}orchestrator
+-    mv $out/bin/{,portunus-}server
+-  '';
+-
+   meta = with lib; {
+     description = "Self-contained user/group management and authentication service";
+     homepage = "https://github.com/majewsky/portunus";

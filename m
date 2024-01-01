@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openresty: 1.21.4.1 -> 1.21.4.3
-Date: Mon, 01 Jan 2024 14:32:44 +0000
-Message-ID: <263279.c1873351445@nixpkgs.nixlore.dev>
-In-Reply-To: <263279@nixpkgs.nixlore.dev>
-References: <263279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] dart: Use Nix instead of Pub
+Date: Mon, 01 Jan 2024 22:18:11 +0000
+Message-ID: <263345.rc1439091819@nixpkgs.nixlore.dev>
+In-Reply-To: <263345.rc1377378758@nixpkgs.nixlore.dev>
+References: <263345@nixpkgs.nixlore.dev> <263345.rc1377378758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263279#issuecomment-1873351445
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263345#discussion_r1439091819
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #278073
+> diff --git a/pkgs/build-support/dart/pub2nix/pubspec-lock.nix b/pkgs/build-support/dart/pub2nix/pubspec-lock.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +  dependencies = lib.foldlAttrs
+> +    (dependencies: name: details: dependencies // { ${dependencyTypes.${details.dependency}} = dependencies.${dependencyTypes.${details.dependency}} ++ [ name ]; })
+> +    (lib.genAttrs (builtins.attrValues dependencyTypes) (dependencyType: [ ]))
+> +    pubspecLock.packages;
+> +
+> +  mkHostedDependencySource = name: details:
+> +    let
+> +      archive = fetchurl {
+
+Looks good to me

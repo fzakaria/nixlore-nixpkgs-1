@@ -1,49 +1,31 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg_6: make patch unconditional
-Date: Mon, 01 Jan 2024 16:23:38 +0000
-Message-ID: <278089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg_6: make patch unconditional
+Date: Mon, 01 Jan 2024 16:23:39 +0000
+Message-ID: <278089.patch.0ff6a0bdaed9@nixpkgs.nixlore.dev>
+In-Reply-To: <278089@nixpkgs.nixlore.dev>
+References: <278089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278089/commits/0ff6a0bdaed9f6b6fc799f429a28f25519082b12
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is a follow up PR to feedback at https://github.com/NixOS/nixpkgs/pull/276925#discussion_r1436599228 to apply the patch unconditionally.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/ffmpeg/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278089
-base-commit: 1606d72fc345426fa7d0711c7e265028cd92d75e
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 8b810120b80b..fe9f9a4e76a6 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -356,7 +356,7 @@ stdenv.mkDerivation (finalAttrs: {
+         hash = "sha256-FQV9/PiarPXCm45ldtCsxGHjlrriL8DKpn1LaKJ8owI=";
+       }
+     )
+-    ++ (lib.optional (stdenv.isDarwin && lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2")
++    ++ (lib.optional (lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2")
+       { # this can be removed post 6.1
+         name = "fix_build_failure_due_to_PropertyKey_EncoderID";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/cb049d377f54f6b747667a93e4b719380c3e9475";

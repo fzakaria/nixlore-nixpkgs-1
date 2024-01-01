@@ -1,51 +1,89 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildGoModule: warn if `-trimpath` or `-mod=` is used, remove explicit usage
-Date: Mon, 01 Jan 2024 18:37:43 +0000
-Message-ID: <278115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildGoModule: warn if `-trimpath` or `-mod=` is used in GOFLAGS
+Date: Mon, 01 Jan 2024 18:37:44 +0000
+Message-ID: <278115.patch.63a052eb5759@nixpkgs.nixlore.dev>
+In-Reply-To: <278115@nixpkgs.nixlore.dev>
+References: <278115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278115/commits/63a052eb57590c79a94372af7bc329e698dec5ba
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Follow up to https://github.com/NixOS/nixpkgs/pull/276685
-
-Adding warnings if `-trimpath` or `-mod=` is explicitly set, as these flags are controlled by the builder.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/go/module.nix  | 10 ++++++++--
+ pkgs/build-support/go/package.nix |  7 +++++--
+ 2 files changed, 13 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278115
-base-commit: 8f72bd17eae0d1a7fcb63e3f1a3baa7dadebef68
+diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+index 153b675d48ae..7d2960f699dc 100644
+--- a/pkgs/build-support/go/module.nix
++++ b/pkgs/build-support/go/module.nix
+@@ -41,6 +41,8 @@
+ 
+ , ldflags ? [ ]
+ 
++, GOFLAGS ? [ ]
++
+   # needed for buildFlags{,Array} warning
+ , buildFlags ? ""
+ , buildFlagsArray ? ""
+@@ -153,11 +155,13 @@ let
+ 
+     inherit (go) GOOS GOARCH;
+ 
+-    GOFLAGS = lib.optionals (!proxyVendor) [ "-mod=vendor" ] ++ lib.optionals (!allowGoReference) [ "-trimpath" ];
++    GOFLAGS = GOFLAGS
++      ++ lib.optional (!proxyVendor) "-mod=vendor"
++      ++ lib.optional (!allowGoReference) "-trimpath";
+     inherit CGO_ENABLED enableParallelBuilding GO111MODULE GOTOOLCHAIN;
+ 
+     # If not set to an explicit value, set the buildid empty for reproducibility.
+-    ldflags = ldflags ++ lib.optionals (!lib.any (lib.hasPrefix "-buildid=") ldflags) [ "-buildid=" ];
++    ldflags = ldflags ++ lib.optional (!lib.any (lib.hasPrefix "-buildid=") ldflags) "-buildid=";
+ 
+     configurePhase = args.configurePhase or (''
+       runHook preConfigure
+@@ -307,4 +311,6 @@ lib.warnIf (args' ? vendorSha256) "`vendorSha256` is deprecated. Use `vendorHash
+ lib.warnIf (buildFlags != "" || buildFlagsArray != "")
+   "Use the `ldflags` and/or `tags` attributes instead of `buildFlags`/`buildFlagsArray`"
+ lib.warnIf (builtins.elem "-buildid=" ldflags) "`-buildid=` is set by default as ldflag by buildGoModule"
++lib.warnIf (builtins.elem "-trimpath" GOFLAGS) "`-trimpath` is added by default to GOFLAGS by buildGoModule when allowGoReference isn't set to true"
++lib.warnIf (lib.any (lib.hasPrefix "-mod=") GOFLAGS) "use `proxyVendor` to control Go module/vendor behavior instead of setting `-mod=` in GOFLAGS"
+   package
+diff --git a/pkgs/build-support/go/package.nix b/pkgs/build-support/go/package.nix
+index 8ca5ca0dca01..94a459c267f3 100644
+--- a/pkgs/build-support/go/package.nix
++++ b/pkgs/build-support/go/package.nix
+@@ -39,6 +39,8 @@
+ 
+ , ldflags ? [ ]
+ 
++, GOFLAGS ? [ ]
++
+ # needed for buildFlags{,Array} warning
+ , buildFlags ? ""
+ , buildFlagsArray ? ""
+@@ -89,12 +91,12 @@ let
+ 
+     GO111MODULE = "off";
+     GOTOOLCHAIN = "local";
+-    GOFLAGS = lib.optionals (!allowGoReference) [ "-trimpath" ];
++    GOFLAGS = GOFLAGS ++ lib.optional (!allowGoReference)  "-trimpath" ;
+ 
+     GOARM = toString (lib.intersectLists [(stdenv.hostPlatform.parsed.cpu.version or "")] ["5" "6" "7"]);
+ 
+     # If not set to an explicit value, set the buildid empty for reproducibility.
+-    ldflags = ldflags ++ lib.optionals (!lib.any (lib.hasPrefix "-buildid=") ldflags) [ "-buildid=" ];
++    ldflags = ldflags ++ lib.optional (!lib.any (lib.hasPrefix "-buildid=") ldflags) "-buildid=";
+ 
+     configurePhase = args.configurePhase or (''
+       runHook preConfigure
+@@ -286,4 +288,5 @@ in
+ lib.warnIf (buildFlags != "" || buildFlagsArray != "")
+   "Use the `ldflags` and/or `tags` attributes instead of `buildFlags`/`buildFlagsArray`"
+ lib.warnIf (builtins.elem "-buildid=" ldflags) "`-buildid=` is set by default as ldflag by buildGoModule"
++lib.warnIf (builtins.elem "-trimpath" GOFLAGS) "`-trimpath` is added by default to GOFLAGS by buildGoModule when allowGoReference isn't set to true"
+   package

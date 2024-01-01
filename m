@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.importCargoLock: fix workspace_root detection
-Date: Mon, 01 Jan 2024 15:42:50 +0000
-Message-ID: <276072.merged.1704123770@nixpkgs.nixlore.dev>
-In-Reply-To: <276072@nixpkgs.nixlore.dev>
-References: <276072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi7: 7.5.187 -> 7.5.187-f57f5bf7ab
+Date: Mon, 01 Jan 2024 18:31:54 +0000
+Message-ID: <276171.r1799849837@nixpkgs.nixlore.dev>
+In-Reply-To: <276171@nixpkgs.nixlore.dev>
+References: <276171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276072
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276171#pullrequestreview-1799849837
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cbe5542b8773690359fcd6bfec41d130ed99b72.
+Approved.
+
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>

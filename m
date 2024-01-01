@@ -1,22 +1,23 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vdr: updates 2023/12
-Date: Mon, 01 Jan 2024 14:24:36 +0000
-Message-ID: <277792.rc1439036982@nixpkgs.nixlore.dev>
-In-Reply-To: <277792.rc1439035781@nixpkgs.nixlore.dev>
-References: <277792@nixpkgs.nixlore.dev> <277792.rc1439035781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dump1090: 8.2 -> 9.0
+Date: Mon, 01 Jan 2024 14:33:25 +0000
+Message-ID: <278008.r1799815810@nixpkgs.nixlore.dev>
+In-Reply-To: <278008@nixpkgs.nixlore.dev>
+References: <278008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277792#discussion_r1439036982
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278008#pullrequestreview-1799815810
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/vdr.nix b/nixos/modules/services/hardware/vdr.nix
-> @@ -45,6 +45,7 @@ in {
->      systemd.services.vdr = {
->        description = "VDR";
->        wantedBy = [ "multi-user.target" ];
-> +      after = [ "network.target" ];
+Approved.
 
-network.target, we should guaranty, that all network cards are initialized and during shutdown, the service is stopped before network cards going down.
+Result of `nixpkgs-review pr 278008` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dump1090
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

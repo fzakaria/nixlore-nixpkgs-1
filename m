@@ -1,15 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/c2fmzq-server: allow multiple freeform settings
-Date: Mon, 01 Jan 2024 20:41:42 +0000
-Message-ID: <277783.c1873473138@nixpkgs.nixlore.dev>
-In-Reply-To: <277783@nixpkgs.nixlore.dev>
-References: <277783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 6.5.3206.39 -> 6.5.3206.48
+Date: Mon, 01 Jan 2024 20:49:24 +0000
+Message-ID: <277805.merged.1704142164@nixpkgs.nixlore.dev>
+In-Reply-To: <277805@nixpkgs.nixlore.dev>
+References: <277805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277783#issuecomment-1873473138
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277805
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test c2fmzq
+Merged into master as c653984c878a6fe77e91b3c0856bd6c236dc8734.

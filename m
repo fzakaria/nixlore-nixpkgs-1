@@ -1,12 +1,12 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dump1090: 8.2 -> 9.0
-Date: Mon, 01 Jan 2024 06:05:22 +0000
-Message-ID: <278008.patch.eeae22cecc71@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dump1090: fix build on darwin
+Date: Mon, 01 Jan 2024 06:05:23 +0000
+Message-ID: <278008.patch.8345efdaae25@nixpkgs.nixlore.dev>
 In-Reply-To: <278008@nixpkgs.nixlore.dev>
 References: <278008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278008/commits/eeae22cecc71765269b3e7f46a2cc9a4fa35eb24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278008/commits/8345efdaae25188aba8123cdafd3b623e0631aac
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,18 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/radio/dump1090/default.nix b/pkgs/applications/radio/dump1090/default.nix
-index f4f049818e3d..fcb925aafb01 100644
+index fcb925aafb01..94d844aba8c5 100644
 --- a/pkgs/applications/radio/dump1090/default.nix
 +++ b/pkgs/applications/radio/dump1090/default.nix
-@@ -11,13 +11,13 @@
+@@ -31,9 +31,9 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optional stdenv.isLinux limesuite;
  
- stdenv.mkDerivation rec {
-   pname = "dump1090";
--  version = "8.2";
-+  version = "9.0";
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang
+-    "-Wno-implicit-function-declaration -Wno-int-conversion";
++    "-Wno-implicit-function-declaration -Wno-int-conversion -Wno-unknown-warning-option";
  
-   src = fetchFromGitHub {
-     owner = "flightaware";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-SUvK9XTXIDimEMEnORnp/Af/F030TZTxLI43Jzz31Js=";
-+    sha256 = "sha256-rc4mg+Px+0p2r38wxIah/rHqWjHSU0+KCPgqj/Gl3oo=";
-   };
+-  buildFlags = [ "dump1090" "view1090" ];
++  buildFlags = [ "DUMP1090_VERSION=${version}" "dump1090" "view1090" ];
  
-   nativeBuildInputs = [ pkg-config ];
+   doCheck = true;
+ 

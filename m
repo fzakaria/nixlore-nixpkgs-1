@@ -1,19 +1,29 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtksourceview4: Backport Nix syntax highlighting support
-Date: Mon, 01 Jan 2024 14:57:03 +0000
-Message-ID: <278038.c1873359934@nixpkgs.nixlore.dev>
-In-Reply-To: <278038@nixpkgs.nixlore.dev>
-References: <278038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dc3dd: init at 7.3.1
+Date: Mon, 01 Jan 2024 15:02:29 +0000
+Message-ID: <277966.rc1439043217@nixpkgs.nixlore.dev>
+In-Reply-To: <277966.rc1439041044@nixpkgs.nixlore.dev>
+References: <277966@nixpkgs.nixlore.dev> <277966.rc1439041044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278038#issuecomment-1873359934
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277966#discussion_r1439043217
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I filed the backport for both [gtksourceview4](https://gitlab.gnome.org/GNOME/gtksourceview/-/merge_requests/350/diffs) and [libgedit-gtksourceview](https://github.com/gedit-technology/libgedit-gtksourceview/pull/6/files).
+> diff --git a/pkgs/by-name/dc/dc3dd/package.nix b/pkgs/by-name/dc/dc3dd/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  buildInputs = [ perl538Packages.LocaleGettext ];
+> +
+> +  makeFlags = [
+> +    "PREFIX=$out"
+> +  ];
+> +
+> +  configurePlatforms = [ "build" ];
 
-> since it is not sure when a new release would happen.
+I was studying the Nix manual for **configurePlatforms** that provides **build**. According to the build information of the tool in [BlackArch](https://github.com/BlackArch/blackarch/blob/master/packages/dc3dd/PKGBUILD), I see that for non-i686 and non-x86_64, it invokes `./configure --build=arm`, so I'm thinking the correct usage for configure Platforms is to use it as `configurePlatforms = [ "build" ];`.
 
-No new release [for a year](https://gitlab.gnome.org/GNOME/gtksourceview/-/tags?sort=updated_desc&search=4.) already it seems :upside_down_face:
+About `"PREFIX=$out"` in `makeFlags`, if it is by default set as `$out` when not set, I can delete it.

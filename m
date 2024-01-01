@@ -1,19 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dump1090: 8.2 -> 9.0
-Date: Mon, 01 Jan 2024 14:54:38 +0000
-Message-ID: <278008.c1873359025@nixpkgs.nixlore.dev>
-In-Reply-To: <278008@nixpkgs.nixlore.dev>
-References: <278008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtksourceview4: Backport Nix syntax highlighting support
+Date: Mon, 01 Jan 2024 14:57:03 +0000
+Message-ID: <278038.c1873359934@nixpkgs.nixlore.dev>
+In-Reply-To: <278038@nixpkgs.nixlore.dev>
+References: <278038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278008#issuecomment-1873359025
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278038#issuecomment-1873359934
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278008` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I filed the backport for both [gtksourceview4](https://gitlab.gnome.org/GNOME/gtksourceview/-/merge_requests/350/diffs) and [libgedit-gtksourceview](https://github.com/gedit-technology/libgedit-gtksourceview/pull/6/files).
 
-  1 package built:
+> since it is not sure when a new release would happen.
 
-- dump1090
+No new release [for a year](https://gitlab.gnome.org/GNOME/gtksourceview/-/tags?sort=updated_desc&search=4.) already it seems :upside_down_face:

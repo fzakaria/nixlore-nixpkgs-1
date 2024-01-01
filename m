@@ -1,29 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "shirok1" <shirok1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] dosbox-staging: fix Darwin build
-Date: Mon, 01 Jan 2024 19:46:35 +0000
-Message-ID: <276944.rc1439076702@nixpkgs.nixlore.dev>
-In-Reply-To: <276944.patch.83cc44ebd923@nixpkgs.nixlore.dev>
-References: <276944@nixpkgs.nixlore.dev> <276944.patch.83cc44ebd923@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jan 2024 19:49:02 +0000
+Message-ID: <276944.rc1439076948@nixpkgs.nixlore.dev>
+In-Reply-To: <276944.rc1439076592@nixpkgs.nixlore.dev>
+References: <276944@nixpkgs.nixlore.dev> <276944.rc1439076592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276944#discussion_r1439076702
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276944#discussion_r1439076948
+X-GitHub-Login: shirok1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ii/iir1/package.nix b/pkgs/by-name/ii/iir1/package.nix
-> @@ -4,25 +4,26 @@
-> [...]
-> +    rev = finalAttrs.version;
->      hash = "sha256-T8gl51IkZIGq+6D5ge4Kb3wm5aw7Rhphmnf6TTGwHbs=";
->    };
->  
->    nativeBuildInputs = [ cmake ];
->  
->    meta = {
-> +    homepage = "http://berndporr.github.io/iir1/";
+> diff --git a/pkgs/by-name/do/dosbox-staging/package.nix b/pkgs/by-name/do/dosbox-staging/package.nix
+> @@ -57,6 +58,39 @@ stdenv.mkDerivation (finalAttrs: {
+>        hash = "sha256-WtTVSWWSlfXrdPVsnlDe4P5K/Fnj4QsOzx3Wo/Kusmg=";
+>        includes = [ "src/gui/meson.build" ];
+>      })
+> +  ]
+> +  # Pagesize detection via syscall; remove when next stable version arrives
+> +  ++ [
+> +    (fetchpatch {
+> +      # Added as a parent commit of 7e20f6e
 
-```suggestion
-    homepage = "https://berndporr.github.io/iir1/";
-```
+The full hash is show in the diff's URL

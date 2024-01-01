@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] winhelpcgi: remove override libpng
-Date: Sun, 31 Dec 2023 18:30:10 +0000
-Message-ID: <270123.merged.1704047410@nixpkgs.nixlore.dev>
-In-Reply-To: <270123@nixpkgs.nixlore.dev>
-References: <270123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: postpone optionsDocBook deprecation one release cycle
+Date: Mon, 01 Jan 2024 16:34:17 +0000
+Message-ID: <270093.c1873392585@nixpkgs.nixlore.dev>
+In-Reply-To: <270093@nixpkgs.nixlore.dev>
+References: <270093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270123
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270093#issuecomment-1873392585
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66bdfb68062196fe0429bc9106f2bdaeeef90a18.
+@bjornfor can this be closed then?

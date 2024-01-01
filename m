@@ -1,29 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmarc-report-converter: init at 0.6.5
-Date: Mon, 01 Jan 2024 02:06:00 +0000
-Message-ID: <277524.rc1438949668@nixpkgs.nixlore.dev>
-In-Reply-To: <277524.rc1438938685@nixpkgs.nixlore.dev>
-References: <277524@nixpkgs.nixlore.dev> <277524.rc1438938685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] update-melpa: try to fix some compatiblility issues on cl-lib and url-retrive.
+Date: Mon, 01 Jan 2024 03:16:51 +0000
+Message-ID: <277455.c1873126460@nixpkgs.nixlore.dev>
+In-Reply-To: <277455@nixpkgs.nixlore.dev>
+References: <277455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277524#discussion_r1438949668
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277455#issuecomment-1873126460
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dm/dmarc-report-converter/package.nix b/pkgs/by-name/dm/dmarc-report-converter/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "tierpod";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-4rAQhZmqYldilCKomBfuyqS0vcUg5yS4nqp84XSjam4=";
-> +  };
-> +
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-![image](https://github.com/NixOS/nixpkgs/assets/80165193/9c26f381-3bbc-48cb-b99d-cd74b3a236c7)
-
-the version string here is missing some go packages like for example: `pkgs/tools/networking/containerlab/default.nix` are adding this using ldflags.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3183

@@ -1,25 +1,52 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: fix waylandSupported=false to actually disable wayland
-Date: Mon, 01 Jan 2024 18:13:57 +0000
-Message-ID: <277807.c1873425281@nixpkgs.nixlore.dev>
-In-Reply-To: <277807@nixpkgs.nixlore.dev>
-References: <277807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
+Date: Mon, 01 Jan 2024 18:40:46 +0000
+Message-ID: <278003.c1873433914@nixpkgs.nixlore.dev>
+In-Reply-To: <278003@nixpkgs.nixlore.dev>
+References: <278003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277807#issuecomment-1873425281
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#issuecomment-1873433914
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> From a user's perspective: there's a `nixos` module called `services.calibre-server`, which would be nice to run on a headless _server_.
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-278003-2/nixpkgs]$ nix-build -A python3.pkgs.pysqlite3
+/nix/store/3zr7vy8q4k177axrizlmpi4scspvr39k-python3.11-pysqlite3-0.5.2
+[nix-shell:~/.cache/nixpkgs-review/pr-278003-2/nixpkgs]$ tree /nix/store/3zr7vy8q4k177axrizlmpi4scspvr39k-python3.11-pysqlite3-0.5.2
+/nix/store/3zr7vy8q4k177axrizlmpi4scspvr39k-python3.11-pysqlite3-0.5.2
+├── lib
+│   └── python3.11
+│       └── site-packages
+│           ├── pysqlite3
+│           │   ├── __init__.py
+│           │   ├── __pycache__
+│           │   │   ├── __init__.cpython-311.opt-1.pyc
+│           │   │   ├── __init__.cpython-311.pyc
+│           │   │   ├── dbapi2.cpython-311.opt-1.pyc
+│           │   │   └── dbapi2.cpython-311.pyc
+│           │   ├── _sqlite3.cpython-311-x86_64-linux-gnu.so
+│           │   └── dbapi2.py
+│           └── pysqlite3-0.5.2.dist-info
+│               ├── LICENSE
+│               ├── METADATA
+│               ├── RECORD
+│               ├── WHEEL
+│               └── top_level.txt
+└── nix-support
+    └── propagated-build-inputs
 
-Then it is the responsibility of the `calibre-server` package. If we do not like that it depends on a “headful” dependency, the solution should be removing it completely, not trying  to whittle it down to a useless state.
+7 directories, 13 files
+```
 
-We can, of course, discuss compromises when the proper solution (i.e. full removal) turns out to be not feasible, but it cannot come before the infeasibility has been demonstrated.
+So far, so good.
 
-> And this PR only fixes the functionality that's already intended in the derivation
+```
+Python 3.11.6 (main, Oct  2 2023, 13:45:54) [GCC 12.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import pysqlite3
+```
 
-https://github.com/NixOS/nixpkgs/commit/d756aee6f6f38fac8980627f670b8ffadb20fe53 was introduced in time Wayland support was still relatively new (it was actually broken for two months without anyone noticing because https://github.com/NixOS/nixpkgs/commit/325cfb219280bb9f6a5be39290750775572156fd forgot to add wayland-protocols dependency) so I would not take it being part of the arguments for “intents of the derivation”. We typically only keep feature arguments for dependencies that are big or otherwise problematic and this might have just slipped our attention.
-
-I just do not see disabling Wayland support as something desirable, especially when the removal of X11 support from leaf packages might actually become a reality in 2024.
+Okay, yes, it works. Well, imports.

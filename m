@@ -1,19 +1,23 @@
-From: "antheas" <antheas@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] handheld-daemon: init at 1.1.0
-Date: Mon, 01 Jan 2024 14:09:37 +0000
-Message-ID: <277661.c1873343435@nixpkgs.nixlore.dev>
-In-Reply-To: <277661@nixpkgs.nixlore.dev>
-References: <277661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vdr: updates 2023/12
+Date: Mon, 01 Jan 2024 14:17:21 +0000
+Message-ID: <277792.rc1439035781@nixpkgs.nixlore.dev>
+In-Reply-To: <277792.patch.1c326dcb4f7a@nixpkgs.nixlore.dev>
+References: <277792@nixpkgs.nixlore.dev> <277792.patch.1c326dcb4f7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661#issuecomment-1873343435
-X-GitHub-Login: antheas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277792#discussion_r1439035781
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The udev rules are not installed properly. Also mind that you have to reload them or reboot for them to work.
+> diff --git a/nixos/modules/services/hardware/vdr.nix b/nixos/modules/services/hardware/vdr.nix
+> @@ -45,6 +45,7 @@ in {
+>      systemd.services.vdr = {
+>        description = "VDR";
+>        wantedBy = [ "multi-user.target" ];
+> +      after = [ "network.target" ];
 
-The udev rules do two things now for hhd: fix the hidraw issue and disable the accelerometer for screen orientation (which causes issues).
-
-What you are experiencing is a symptom of the rules not being installed.
+Do you mean `network.target` or rather `network-online.target`?
+See https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/

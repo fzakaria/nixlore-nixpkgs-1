@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cansina: init at 0.9
-Date: Mon, 01 Jan 2024 11:29:19 +0000
-Message-ID: <278048.c1873286617@nixpkgs.nixlore.dev>
-In-Reply-To: <278048@nixpkgs.nixlore.dev>
-References: <278048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meli: 0.8.2 -> 0.8.4
+Date: Mon, 01 Jan 2024 11:37:07 +0000
+Message-ID: <277928.c1873289180@nixpkgs.nixlore.dev>
+In-Reply-To: <277928@nixpkgs.nixlore.dev>
+References: <277928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278048#issuecomment-1873286617
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277928#issuecomment-1873289180
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278048` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> @arthsmn fetchFromGitea is just a wrapper around fetchzip I believe which would point to that same archive, but nbd. Happy to see the quick merge :)
 
-  2 packages built:
-
-- cansina
-- cansina.dist
+Yeah I know, the problem is with upstream server.

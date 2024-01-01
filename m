@@ -1,49 +1,75 @@
-From: "icewind1991" <icewind1991@users.noreply.github.com>
+From: "Robin Appelman" <robin@icewind.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] to-html: 0.1.4 -> 0.1.5
-Date: Mon, 01 Jan 2024 19:13:26 +0000
-Message-ID: <278124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] to-html: 0.1.4 -> 0.1.5
+Date: Mon, 01 Jan 2024 19:13:27 +0000
+Message-ID: <278124.patch.7f7d67bb967a@nixpkgs.nixlore.dev>
+In-Reply-To: <278124@nixpkgs.nixlore.dev>
+References: <278124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278124/commits/7f7d67bb967a711e915ac2efc7401e2013bfb5d7
 X-GitHub-Login: icewind1991
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Changelog](https://github.com/Aloso/to-html/blob/main/CHANGELOG.md)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/to-html/cargo-lock.patch | 22 ++++++++++++++++++++++
+ pkgs/tools/text/to-html/default.nix      |  8 +++++---
+ 2 files changed, 27 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/tools/text/to-html/cargo-lock.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278124
-base-commit: 4e025c4b6b11c25e5f62a43d872f0c2dc4738a18
+diff --git a/pkgs/tools/text/to-html/cargo-lock.patch b/pkgs/tools/text/to-html/cargo-lock.patch
+new file mode 100644
+index 000000000000..e5aaa1eab706
+--- /dev/null
++++ b/pkgs/tools/text/to-html/cargo-lock.patch
+@@ -0,0 +1,22 @@
++diff --git a/Cargo.lock b/Cargo.lock
++index 48cd347..24663f7 100644
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -13,7 +13,7 @@ dependencies = [
++ 
++ [[package]]
++ name = "ansi-to-html"
++-version = "0.2.0"
+++version = "0.2.1"
++ dependencies = [
++  "insta",
++  "once_cell",
++@@ -489,7 +489,7 @@ dependencies = [
++ 
++ [[package]]
++ name = "to-html"
++-version = "0.1.4"
+++version = "0.1.5"
++ dependencies = [
++  "ansi-to-html",
++  "basic-toml",
+diff --git a/pkgs/tools/text/to-html/default.nix b/pkgs/tools/text/to-html/default.nix
+index 0b49fd8be2b1..c890a3e6fa16 100644
+--- a/pkgs/tools/text/to-html/default.nix
++++ b/pkgs/tools/text/to-html/default.nix
+@@ -4,17 +4,19 @@
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+-  version = "0.1.4";
++  version = "0.1.5";
+   pname = "to-html";
+ 
+   src = fetchFromGitHub {
+     owner = "Aloso";
+     repo = "to-html";
+     rev = "v${version}";
+-    hash = "sha256-zkTBjsMFhRz7lVRh8i+XkaJ/qWmTAMPnkH5aDhbHf8U=";
++    hash = "sha256-NNukUzL6S+Vc57OUYt6wcQU7zvCZplQfFWeIB0KEeZo=";
+   };
+ 
+-  cargoHash = "sha256-hXc+lB3DKnRZkp1U5wW/vPKSZ0c1UknQCAxDfE7Eubg=";
++  cargoHash = "sha256-1E6HawenMSRtgOoGcp8m3iTAg8B/Jce84vpo/tFl6Jc=";
++
++  cargoPatches = [ ./cargo-lock.patch ];
+ 
+   # Requires external resources
+   doCheck = false;

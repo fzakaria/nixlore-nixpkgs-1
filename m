@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/matter-server: init
-Date: Mon, 01 Jan 2024 00:35:09 +0000
-Message-ID: <264087.rc1438943889@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jan 2024 01:44:33 +0000
+Message-ID: <264087.rc1438948294@nixpkgs.nixlore.dev>
 In-Reply-To: <264087.rc1438938908@nixpkgs.nixlore.dev>
 References: <264087@nixpkgs.nixlore.dev> <264087.rc1438938908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264087#discussion_r1438943889
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264087#discussion_r1438948294
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    name = "Matt Leon";
 > +  };
 
-We are not telling people what maintainer name they have to choose, so please don't.
+https://github.com/NixOS/nixpkgs/blob/684e1e86e2eff075300c5e59b4588e80e7ab188f/maintainers/maintainer-list.nix#L34

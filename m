@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libedit: 20221030-3.1 -> 20230828-3.1
-Date: Mon, 01 Jan 2024 11:27:19 +0000
-Message-ID: <278049.patch.f04e34f7a7c1@nixpkgs.nixlore.dev>
-In-Reply-To: <278049@nixpkgs.nixlore.dev>
-References: <278049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cansina: init at 0.9
+Date: Mon, 01 Jan 2024 11:29:19 +0000
+Message-ID: <278048.c1873286617@nixpkgs.nixlore.dev>
+In-Reply-To: <278048@nixpkgs.nixlore.dev>
+References: <278048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278049/commits/f04e34f7a7c1a27b3e0cdb4323c4cfed2bedb6f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278048#issuecomment-1873286617
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libedit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 278048` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libedit/default.nix b/pkgs/development/libraries/libedit/default.nix
-index f0eb267b05b5..749a913da9f1 100644
---- a/pkgs/development/libraries/libedit/default.nix
-+++ b/pkgs/development/libraries/libedit/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libedit";
--  version = "20221030-3.1";
-+  version = "20230828-3.1";
- 
-   src = fetchurl {
-     url = "https://thrysoee.dk/editline/${pname}-${version}.tar.gz";
--    sha256 = "sha256-8JJaWt9LG/EW7hl2a32qdmkXrsGYdHlDscTt9npL4rs=";
-+    sha256 = "sha256-TugYK25WkpDn0fRPD3jayHFrNfZWt2Uo9pnGnJiBTa0=";
-   };
- 
-   outputs = [ "out" "dev" ];
+  2 packages built:
+
+- cansina
+- cansina.dist

@@ -1,33 +1,18 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/network-interfaces: remove network-interfaces.target
-Date: Mon, 01 Jan 2024 09:44:03 +0000
-Message-ID: <272169.rc1438994905@nixpkgs.nixlore.dev>
-In-Reply-To: <272169.rc1438942648@nixpkgs.nixlore.dev>
-References: <272169@nixpkgs.nixlore.dev> <272169.rc1438942648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/96] haskellPackages: update stackage and hackage
+Date: Mon, 01 Jan 2024 14:29:27 +0000
+Message-ID: <272097.c1873350265@nixpkgs.nixlore.dev>
+In-Reply-To: <272097@nixpkgs.nixlore.dev>
+References: <272097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272169#discussion_r1438994905
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272097#issuecomment-1873350265
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -451,6 +451,21 @@ in
-> [...]
->  
-> +    assertions = concatLists (
-> +      mapAttrsToList
-> +        (name: service:
-> +          map (message: {
-> +            assertion = false;
-> +            inherit message;
-> +          }) (concatLists [
-
-> assertion = false
-
-I don't know the impact of adding a lot of assertions (as there would be one for every system service)
-
-> concatLists
-
-This is copied from the warnings above, to support multiple assertions later.
+@rvl 
+* remove from broken.yaml
+* regenerate hackage-packages.nix
+* sometimes this will pull in unrelated changes which had not been applied yet but that is generally fine. To reduce that effect use --fast for the regeneration script.

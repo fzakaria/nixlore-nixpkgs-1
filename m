@@ -1,27 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dc3dd: init at 7.3.1
-Date: Mon, 01 Jan 2024 23:05:46 +0000
-Message-ID: <277966.rc1439096901@nixpkgs.nixlore.dev>
-In-Reply-To: <277966.rc1439079546@nixpkgs.nixlore.dev>
-References: <277966@nixpkgs.nixlore.dev> <277966.rc1439079546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gprename: init at 20230429
+Date: Mon, 01 Jan 2024 23:09:26 +0000
+Message-ID: <277935.c1873518077@nixpkgs.nixlore.dev>
+In-Reply-To: <277935@nixpkgs.nixlore.dev>
+References: <277935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277966#discussion_r1439096901
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277935#issuecomment-1873518077
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dc/dc3dd/package.nix b/pkgs/by-name/dc/dc3dd/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +      hash = "sha256-SYDoqGlsROHX1a0jJX11F+yp6CeFK+tZbYOOnScC6Ig=";
-> +  };
-> +
-> +  preConfigure = ''
-> +    chmod +x configure
-> +  '';
-> +
-> +  buildInputs = [ perl538Packages.LocaleGettext ];
+I'm really confused, in the shell resulting from `nixpkgs-review pr 277935` gprename crashes, I can't figure out how to reproduce the crash with the normal build package. I:
+- rebased to current master
+- started gprename with an empty environment like this: 
+`env --ignore-environment WAYLAND_DISPLAY=$WAYLAND_DISPLAY DISPLAY=$DISPLAY HOME=$HOME result/bin/gprename`
 
-No other Perl version works?
+What else could be the cause?

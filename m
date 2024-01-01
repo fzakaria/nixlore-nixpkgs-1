@@ -1,51 +1,96 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nix: add workaround for https://github.com/NixOS/nix/issues/9487
-Date: Mon, 01 Jan 2024 13:35:50 +0000
-Message-ID: <278064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nix: add workaround for https://github.com/NixOS/nix/issues/9487
+Date: Mon, 01 Jan 2024 13:35:51 +0000
+Message-ID: <278064.patch.5b274d5f017b@nixpkgs.nixlore.dev>
+In-Reply-To: <278064@nixpkgs.nixlore.dev>
+References: <278064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278064/commits/5b274d5f017ba4d610e495a6fae8a193966e9d25
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Nix has a suprising behavior where if the option `extra-foo` is set before `foo`, then setting `foo` overwrites the setting for `extra-foo`. This is reported as https://github.com/NixOS/nix/issues/9487, and will likely not be fixed any time soon.
 
 This works around this issue by always putting `extra-*` settings after non-extra ones in the nixos-generated `/etc/nix.conf`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/nix.nix |  9 ++++++++-
+ nixos/tests/all-tests.nix    |  1 +
+ nixos/tests/nix-config.nix   | 18 ++++++++++++++++++
+ 3 files changed, 27 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/nix-config.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278064
-base-commit: 52fd6a495ef34922c005455052916f9f7dd33bd6
+diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
+index 2769d8b25ef6..dc39b06013d8 100644
+--- a/nixos/modules/config/nix.nix
++++ b/nixos/modules/config/nix.nix
+@@ -14,8 +14,10 @@ let
+     concatStringsSep
+     boolToString
+     escape
++    filterAttrs
+     floatToString
+     getVersion
++    hasPrefix
+     isBool
+     isDerivation
+     isFloat
+@@ -95,14 +97,19 @@ let
+ 
+       mkKeyValuePairs = attrs: concatStringsSep "\n" (mapAttrsToList mkKeyValue attrs);
+ 
++      isExtra = key: hasPrefix "extra-" key;
++
+     in
+     pkgs.writeTextFile {
+       name = "nix.conf";
++      # workaround for https://github.com/NixOS/nix/issues/9487
++      # extra-* settings must come after their non-extra counterpart
+       text = ''
+         # WARNING: this file is generated from the nix.* options in
+         # your NixOS configuration, typically
+         # /etc/nixos/configuration.nix.  Do not edit it!
+-        ${mkKeyValuePairs cfg.settings}
++        ${mkKeyValuePairs (filterAttrs (key: value: !(isExtra key)) cfg.settings)}
++        ${mkKeyValuePairs (filterAttrs (key: value: isExtra key) cfg.settings)}
+         ${cfg.extraOptions}
+       '';
+       checkPhase = lib.optionalString cfg.checkConfig (
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 6c0655288c87..10d1986988e6 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -596,6 +596,7 @@ in {
+   nginx-variants = handleTest ./nginx-variants.nix {};
+   nifi = handleTestOn ["x86_64-linux"] ./web-apps/nifi.nix {};
+   nitter = handleTest ./nitter.nix {};
++  nix-config = handleTest ./nix-config.nix {};
+   nix-ld = handleTest ./nix-ld.nix {};
+   nix-serve = handleTest ./nix-serve.nix {};
+   nix-serve-ssh = handleTest ./nix-serve-ssh.nix {};
+diff --git a/nixos/tests/nix-config.nix b/nixos/tests/nix-config.nix
+new file mode 100644
+index 000000000000..907e886def35
+--- /dev/null
++++ b/nixos/tests/nix-config.nix
+@@ -0,0 +1,18 @@
++import ./make-test-python.nix ({ pkgs, ... }:
++{
++  name = "nix-config";
++  nodes.machine = { pkgs, ... }: {
++    nix.settings = {
++      nix-path = [ "nonextra=/etc/value.nix" ];
++      extra-nix-path = [ "extra=/etc/value.nix" ];
++    };
++    environment.etc."value.nix".text = "42";
++  };
++  testScript = ''
++    start_all()
++    machine.wait_for_unit("nix-daemon.socket")
++    # regression test for the workaround for https://github.com/NixOS/nix/issues/9487
++    print(machine.succeed("nix-instantiate --find-file extra"))
++    print(machine.succeed("nix-instantiate --find-file nonextra"))
++  '';
++})

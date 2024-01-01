@@ -1,15 +1,17 @@
-From: "snaar" <snaar@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] far2l: 2.4.1 -> 2.5.3
-Date: Mon, 01 Jan 2024 00:08:57 +0000
-Message-ID: <277836.c1873062363@nixpkgs.nixlore.dev>
-In-Reply-To: <277836@nixpkgs.nixlore.dev>
-References: <277836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codux: 15.16.2 -> 15.17.2
+Date: Mon, 01 Jan 2024 00:17:08 +0000
+Message-ID: <277988.r1799699822@nixpkgs.nixlore.dev>
+In-Reply-To: <277988@nixpkgs.nixlore.dev>
+References: <277988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277836#issuecomment-1873062363
-X-GitHub-Login: snaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277988#pullrequestreview-1799699822
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This probably qualifies for backport, since current version (2.4.1) dumps core for me every so often on 23.11 (I can reproduce it reliably).
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

@@ -1,83 +1,50 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libcxx-{15,16,etc} segfault when multiple libcxx loaded
-Date: Sun, 31 Dec 2023 22:37:41 +0000
-Message-ID: <269548.c1873048484@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jan 2024 08:39:39 +0000
+Message-ID: <269548.c1873226666@nixpkgs.nixlore.dev>
 In-Reply-To: <269548@nixpkgs.nixlore.dev>
 References: <269548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269548#issuecomment-1873048484
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269548#issuecomment-1873226666
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch lets me build libc++ with `LIBCXX_ABI_NAMESPACE=__nix`.
+patch works on x86-64 11.7.10 on master @ fa094c6dd42f8e62334a146e463e3e4684d405c0.  with no patch, python `import requests` segfaults. when using patch, `import requests` succeeds. 
+```console
+$ nix-shell -I nixpkgs=./unpatched -p 'python3.withPackages(p: [p.requests])' --run 'python -c "import requests; exit()"'
+/private/tmp/nix-shell-50410-0/rc: line 3: 50416 Segmentation fault: 11  python -c "import requests; exit()"
+$ nix-shell -I nixpkgs=./patched -p 'python3.withPackages(p: [p.requests])' --run 'python -c "import requests; exit()"'
+$
+```
+test case from the opening comment of bug report also fixed for libcxx-16-0.6 (note libcxx-15.0.7 is not patched)
+```console
+***** testing dlopen of libcxx ****
+dlopen /nix/store/3vgjjc8dhdazx4bxsamr8765ang66nfx-libcxx-6.0.1/lib/libc++.dylib: succeeded
+dlopen /nix/store/jyqqw1v1nqwwh804cc3piwxafwz28j8k-libcxx-7.1.0/lib/libc++.dylib: succeeded
+dlopen /nix/store/cbjzgibqfikbj4s75126ki2rk8fg3pv9-libcxx-8.0.1/lib/libc++.dylib: succeeded
+dlopen /nix/store/qpi6yv0x5r1wqhwqdzbkrkx7hyq714ia-libcxx-9.0.1/lib/libc++.dylib: succeeded
+dlopen /nix/store/gkw121rm91qmad6qw05qqlvbxl1r1qy4-libcxx-10.0.1/lib/libc++.dylib: succeeded
+dlopen /nix/store/j6whmbi6xdr55gxl4s9qqjqi62kvagn6-libcxx-11.1.0/lib/libc++.dylib: succeeded
+dlopen /nix/store/xz4bbl2ifh47vmj6wgjfn0gdx5nq409n-libcxx-12.0.1/lib/libc++.dylib: succeeded
+dlopen /nix/store/vxxkdhhdqm5gk4lpxvkjpqbw28z9fgi5-libcxx-13.0.1/lib/libc++.dylib: succeeded
+dlopen /nix/store/4kg7hq00vbn9d8qydypi1rwfvj834d0p-libcxx-14.0.6/lib/libc++.dylib: succeeded
+/nix/store/yl4b1fqyrp6yv9514q17n7gc0jd39dh6-runtests/bin/runtests: line 3: 94133 Segmentation fault: 11  dltest_$x
+dltest_15 failed with 139
+dlopen /nix/store/jhzsigl1fnq7bs9xa2yqgydndnbmd1kz-libcxx-16.0.6/lib/libc++.dylib: succeeded
+***** testing dlopen of libcxx when linked to executable *****
+dlopen /nix/store/3vgjjc8dhdazx4bxsamr8765ang66nfx-libcxx-6.0.1/lib/libc++.dylib: succeeded
+dlopen /nix/store/jyqqw1v1nqwwh804cc3piwxafwz28j8k-libcxx-7.1.0/lib/libc++.dylib: succeeded
+dlopen /nix/store/cbjzgibqfikbj4s75126ki2rk8fg3pv9-libcxx-8.0.1/lib/libc++.dylib: succeeded
+dlopen /nix/store/qpi6yv0x5r1wqhwqdzbkrkx7hyq714ia-libcxx-9.0.1/lib/libc++.dylib: succeeded
+dlopen /nix/store/gkw121rm91qmad6qw05qqlvbxl1r1qy4-libcxx-10.0.1/lib/libc++.dylib: succeeded
+dlopen /nix/store/j6whmbi6xdr55gxl4s9qqjqi62kvagn6-libcxx-11.1.0/lib/libc++.dylib: succeeded
+dlopen /nix/store/xz4bbl2ifh47vmj6wgjfn0gdx5nq409n-libcxx-12.0.1/lib/libc++.dylib: succeeded
+dlopen /nix/store/vxxkdhhdqm5gk4lpxvkjpqbw28z9fgi5-libcxx-13.0.1/lib/libc++.dylib: succeeded
+dlopen /nix/store/4kg7hq00vbn9d8qydypi1rwfvj834d0p-libcxx-14.0.6/lib/libc++.dylib: succeeded
+dlopen /nix/store/v1cr8zqni615r6fr1j6kgwxrjpmqsm0m-libcxx-15.0.7/lib/libc++.dylib: succeeded
+dlopen /nix/store/jhzsigl1fnq7bs9xa2yqgydndnbmd1kz-libcxx-16.0.6/lib/libc++.dylib: succeeded
 
-```patch
-diff --git a/pkgs/development/compilers/llvm/16/libcxx/default.nix b/pkgs/development/compilers/llvm/16/libcxx/default.nix
-index 78cd632024cd..c3e7c336c9a3 100644
---- a/pkgs/development/compilers/llvm/16/libcxx/default.nix
-+++ b/pkgs/development/compilers/llvm/16/libcxx/default.nix
-@@ -74,6 +74,8 @@ stdenv.mkDerivation rec {
-     "-DLLVM_ENABLE_RUNTIMES=libcxx"
-     "-DLIBCXX_CXX_ABI=${if headersOnly then "none" else libcxx_cxx_abi_opt}"
-   ] ++ lib.optional (!headersOnly && cxxabi.libName == "c++abi") "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${cxxabi.dev}/include/c++/v1"
-+    # Avoid conflicts with the system libc++ on Darwin.
-+    ++ lib.optional stdenv.hostPlatform.isDarwin "-DLIBCXX_ABI_NAMESPACE=__nix"
-     ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
-     ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
-       "-DLIBCXX_USE_COMPILER_RT=ON"
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index c94c56daae1c..3a76adaa1456 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -870,8 +873,8 @@ in
- 
-       darwin = super.darwin.overrideScope (selfDarwin: superDarwin: {
-         inherit (prevStage.darwin)
--          Libsystem configd darwin-stubs launchd locale print-reexports rewrite-tbd
--          signingUtils sigtool;
-+          Libsystem cctools cctools-llvm cctools-port configd darwin-stubs launchd locale
-+          print-reexports rewrite-tbd signingUtils sigtool;
- 
-         # Rewrap binutils so it uses the rebuilt Libsystem.
-         binutils = superDarwin.binutils.override {
-@@ -882,9 +885,6 @@ in
-         } // {
-           passthru = { inherit (prevStage.bintools.passthru) isFromBootstrapFiles; };
-         };
--
--        # Avoid building unnecessary Python dependencies due to building LLVM manpages.
--        cctools-llvm = superDarwin.cctools-llvm.override { enableManpages = false; };
-       });
- 
-       llvmPackages = super.llvmPackages // (
-@@ -960,10 +960,10 @@ in
-     ]);
- 
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage.darwin; [
--      locale print-reexports rewrite-tbd sigtool
-+      cctools locale print-reexports rewrite-tbd sigtool
-     ]);
-     assert lib.all isBuiltByNixpkgsCompiler (with prevStage.darwin; [
--      binutils-unwrapped cctools libtapi
-+      binutils-unwrapped libtapi
-     ]);
- 
-     assert (! useAppleSDKLibs) -> lib.all isBuiltByBootstrapFilesCompiler (with prevStage.darwin; [ configd ]);
-@@ -999,9 +999,12 @@ in
- 
-       darwin = super.darwin.overrideScope (selfDarwin: superDarwin: {
-         inherit (prevStage.darwin)
--          CF Libsystem binutils binutils-unwrapped cctools cctools-llvm cctools-port configd
-+          CF Libsystem binutils binutils-unwrapped configd
-           darwin-stubs dyld launchd libclosure libdispatch libobjc libtapi locale objc4
-           postLinkSignHook print-reexports rewrite-tbd signingUtils sigtool;
-+
-+        # Avoid building unnecessary Python dependencies due to building LLVM manpages.
-+        cctools-llvm = superDarwin.cctools-llvm.override { enableManpages = false; };
-       });
- 
-       llvmPackages = super.llvmPackages // (
 ```

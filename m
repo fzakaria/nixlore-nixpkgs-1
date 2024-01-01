@@ -1,19 +1,16 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] licensure: Init at 0.3.2
-Date: Mon, 01 Jan 2024 14:07:16 +0000
-Message-ID: <276339.r1799811586@nixpkgs.nixlore.dev>
-In-Reply-To: <276339@nixpkgs.nixlore.dev>
-References: <276339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lapack-reference: 3.11 -> 3.12.0
+Date: Mon, 01 Jan 2024 14:32:00 +0000
+Message-ID: <276548.c1873351184@nixpkgs.nixlore.dev>
+In-Reply-To: <276548@nixpkgs.nixlore.dev>
+References: <276548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276339#pullrequestreview-1799811586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276548#issuecomment-1873351184
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The build fails on Darwin. There are two options:
-1. If you know how to fix the build on Darwin, please fix it.
-2. Simply add `platforms = platforms.linux` to the meta field to limit the build to Linux.
+The header files from `lapack-reference`  are exposed in via the wrapper, hence the large number of rebuilds. The new functions introduced in lapack-reference-3.12.0 are already present in the latest OpenBlas. I thus expect no problems.
+I picked a few packages depending `lapack`, which did not reveal any problems.

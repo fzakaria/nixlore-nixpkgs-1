@@ -1,20 +1,19 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "birkb" <birkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gprename: init at 20230429
-Date: Mon, 01 Jan 2024 23:09:26 +0000
-Message-ID: <277935.c1873518077@nixpkgs.nixlore.dev>
-In-Reply-To: <277935@nixpkgs.nixlore.dev>
-References: <277935@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: drbd-utils
+Date: Mon, 01 Jan 2024 23:12:19 +0000
+Message-ID: <277921.c1873518914@nixpkgs.nixlore.dev>
+In-Reply-To: <277921@nixpkgs.nixlore.dev>
+References: <277921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277935#issuecomment-1873518077
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277921#issuecomment-1873518914
+X-GitHub-Login: birkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm really confused, in the shell resulting from `nixpkgs-review pr 277935` gprename crashes, I can't figure out how to reproduce the crash with the normal build package. I:
-- rebased to current master
-- started gprename with an empty environment like this: 
-`env --ignore-environment WAYLAND_DISPLAY=$WAYLAND_DISPLAY DISPLAY=$DISPLAY HOME=$HOME result/bin/gprename`
+Have you used the `master` branch or `23.11` to test that? Which bash version was used for the build?
 
-What else could be the cause?
+> I am not sure renaming the package isn't going to break anyone's usecase. 🤷
+
+True that is a risk. I have only found the `ocf-resource-agents` package using drbd and i have updated it, but i would still break the configs of the users. Let's see if i can find a better way to have utils and optionally the driver.

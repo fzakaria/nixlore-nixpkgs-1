@@ -1,49 +1,199 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Libedit: update and adopt
-Date: Mon, 01 Jan 2024 13:14:13 +0000
-Message-ID: <278061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libedit: migrate to by-name hierarchy
+Date: Mon, 01 Jan 2024 13:14:14 +0000
+Message-ID: <278061.patch.7047d0dbf873@nixpkgs.nixlore.dev>
+In-Reply-To: <278061@nixpkgs.nixlore.dev>
+References: <278061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278061/commits/7047d0dbf873f5c9e5e08227e12a52f4edd24351
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Picking https://github.com/NixOS/nixpkgs/pull/278049
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libedit/01-cygwin.patch       | 25 +++++++++++
+ pkgs/by-name/li/libedit/package.nix           | 43 +++++++++++++++++++
+ .../libraries/libedit/01-cygwin.patch         | 25 -----------
+ .../development/libraries/libedit/default.nix | 43 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 68 insertions(+), 70 deletions(-)
+ create mode 100644 pkgs/by-name/li/libedit/01-cygwin.patch
+ create mode 100644 pkgs/by-name/li/libedit/package.nix
+ delete mode 100644 pkgs/development/libraries/libedit/01-cygwin.patch
+ delete mode 100644 pkgs/development/libraries/libedit/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278061
-base-commit: 6d11c074e2e86a7ad05d6f944bfbe7bb7558d108
+diff --git a/pkgs/by-name/li/libedit/01-cygwin.patch b/pkgs/by-name/li/libedit/01-cygwin.patch
+new file mode 100644
+index 000000000000..33bd39ed61e5
+--- /dev/null
++++ b/pkgs/by-name/li/libedit/01-cygwin.patch
+@@ -0,0 +1,25 @@
++--- libedit-20120311-3.0/src/chartype.h	2012-03-11 10:54:58.000000000 +0100
+++++ libedit-20120311-3.0/src/chartype.h	2012-05-03 19:00:20.651847423 +0200
++@@ -56,9 +56,11 @@
++ /* Oh for a <uchar.h> with char32_t and __STDC_UTF_32__ in it...
++  * ref: ISO/IEC DTR 19769
++  */
+++#ifndef __CYGWIN__
++ #if WCHAR_MAX < INT32_MAX
++ #warning Build environment does not support non-BMP characters
++ #endif
+++#endif
++ 
++ #ifndef HAVE_WCSDUP
++ wchar_t *wcsdup(const wchar_t *s);
++--- libedit-20120311-3.0/src/editline/readline.h	2011-02-26 23:42:59.000000000 +0100
+++++ libedit-20120311-3.0/src/editline/readline.h	2012-05-03 19:00:49.211244803 +0200
++@@ -75,7 +75,7 @@ typedef KEYMAP_ENTRY *Keymap;
++ 
++ #ifndef CTRL
++ #include <sys/ioctl.h>
++-#if !defined(__sun) && !defined(__hpux) && !defined(_AIX)
+++#if !defined(__sun) && !defined(__hpux) && !defined(_AIX) && !defined(__CYGWIN__)
++ #include <sys/ttydefaults.h>
++ #endif
++ #ifndef CTRL
+diff --git a/pkgs/by-name/li/libedit/package.nix b/pkgs/by-name/li/libedit/package.nix
+new file mode 100644
+index 000000000000..97636e36e848
+--- /dev/null
++++ b/pkgs/by-name/li/libedit/package.nix
+@@ -0,0 +1,43 @@
++{ lib, stdenv, fetchurl, ncurses }:
++
++stdenv.mkDerivation rec {
++  pname = "libedit";
++  version = "20230828-3.1";
++
++  src = fetchurl {
++    url = "https://thrysoee.dk/editline/${pname}-${version}.tar.gz";
++    sha256 = "sha256-TugYK25WkpDn0fRPD3jayHFrNfZWt2Uo9pnGnJiBTa0=";
++  };
++
++  outputs = [ "out" "dev" ];
++
++  # Have `configure' avoid `/usr/bin/nroff' in non-chroot builds.
++  # NROFF = "${groff}/bin/nroff";
++
++  # GCC automatically include `stdc-predefs.h` while Clang does not do
++  # this by default. While Musl is ISO 10646 compliant, doesn't define
++  # __STDC_ISO_10646__. This definition is in `stdc-predefs.h` that's
++  # why libedit builds just fine with GCC and Musl.
++  # There is a DR to fix this issue with Clang which is not merged
++  # yet.
++  # https://reviews.llvm.org/D137043
++  env.NIX_CFLAGS_COMPILE =
++    lib.optionalString (stdenv.targetPlatform.isMusl && stdenv.cc.isClang)
++      "-D__STDC_ISO_10646__=201103L";
++
++  patches = [ ./01-cygwin.patch ];
++
++  propagatedBuildInputs = [ ncurses ];
++
++  postInstall = ''
++    find $out/lib -type f | grep '\.\(la\|pc\)''$' | xargs sed -i \
++      -e 's,-lncurses[a-z]*,-L${ncurses.out}/lib -lncursesw,g'
++  '';
++
++  meta = with lib; {
++    homepage = "http://www.thrysoee.dk/editline/";
++    description = "A port of the NetBSD Editline library (libedit)";
++    license = licenses.bsd3;
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/development/libraries/libedit/01-cygwin.patch b/pkgs/development/libraries/libedit/01-cygwin.patch
+deleted file mode 100644
+index 33bd39ed61e5..000000000000
+--- a/pkgs/development/libraries/libedit/01-cygwin.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+---- libedit-20120311-3.0/src/chartype.h	2012-03-11 10:54:58.000000000 +0100
+-+++ libedit-20120311-3.0/src/chartype.h	2012-05-03 19:00:20.651847423 +0200
+-@@ -56,9 +56,11 @@
+- /* Oh for a <uchar.h> with char32_t and __STDC_UTF_32__ in it...
+-  * ref: ISO/IEC DTR 19769
+-  */
+-+#ifndef __CYGWIN__
+- #if WCHAR_MAX < INT32_MAX
+- #warning Build environment does not support non-BMP characters
+- #endif
+-+#endif
+- 
+- #ifndef HAVE_WCSDUP
+- wchar_t *wcsdup(const wchar_t *s);
+---- libedit-20120311-3.0/src/editline/readline.h	2011-02-26 23:42:59.000000000 +0100
+-+++ libedit-20120311-3.0/src/editline/readline.h	2012-05-03 19:00:49.211244803 +0200
+-@@ -75,7 +75,7 @@ typedef KEYMAP_ENTRY *Keymap;
+- 
+- #ifndef CTRL
+- #include <sys/ioctl.h>
+--#if !defined(__sun) && !defined(__hpux) && !defined(_AIX)
+-+#if !defined(__sun) && !defined(__hpux) && !defined(_AIX) && !defined(__CYGWIN__)
+- #include <sys/ttydefaults.h>
+- #endif
+- #ifndef CTRL
+diff --git a/pkgs/development/libraries/libedit/default.nix b/pkgs/development/libraries/libedit/default.nix
+deleted file mode 100644
+index 97636e36e848..000000000000
+--- a/pkgs/development/libraries/libedit/default.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{ lib, stdenv, fetchurl, ncurses }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "libedit";
+-  version = "20230828-3.1";
+-
+-  src = fetchurl {
+-    url = "https://thrysoee.dk/editline/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-TugYK25WkpDn0fRPD3jayHFrNfZWt2Uo9pnGnJiBTa0=";
+-  };
+-
+-  outputs = [ "out" "dev" ];
+-
+-  # Have `configure' avoid `/usr/bin/nroff' in non-chroot builds.
+-  # NROFF = "${groff}/bin/nroff";
+-
+-  # GCC automatically include `stdc-predefs.h` while Clang does not do
+-  # this by default. While Musl is ISO 10646 compliant, doesn't define
+-  # __STDC_ISO_10646__. This definition is in `stdc-predefs.h` that's
+-  # why libedit builds just fine with GCC and Musl.
+-  # There is a DR to fix this issue with Clang which is not merged
+-  # yet.
+-  # https://reviews.llvm.org/D137043
+-  env.NIX_CFLAGS_COMPILE =
+-    lib.optionalString (stdenv.targetPlatform.isMusl && stdenv.cc.isClang)
+-      "-D__STDC_ISO_10646__=201103L";
+-
+-  patches = [ ./01-cygwin.patch ];
+-
+-  propagatedBuildInputs = [ ncurses ];
+-
+-  postInstall = ''
+-    find $out/lib -type f | grep '\.\(la\|pc\)''$' | xargs sed -i \
+-      -e 's,-lncurses[a-z]*,-L${ncurses.out}/lib -lncursesw,g'
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "http://www.thrysoee.dk/editline/";
+-    description = "A port of the NetBSD Editline library (libedit)";
+-    license = licenses.bsd3;
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3dc56522e660..06864dbd09dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22601,8 +22601,6 @@ with pkgs;
+ 
+   libebur128 = callPackage ../development/libraries/libebur128 { };
+ 
+-  libedit = callPackage ../development/libraries/libedit { };
+-
+   libei = callPackage ../development/libraries/libei { };
+ 
+   libelf = callPackage ../development/libraries/libelf { };

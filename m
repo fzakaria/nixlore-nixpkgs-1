@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.sanic-testing: 23.6.0 -> 23.12.0
-Date: Mon, 01 Jan 2024 06:56:24 +0000
-Message-ID: <278020.patch.5c0f124b277e@nixpkgs.nixlore.dev>
-In-Reply-To: <278020@nixpkgs.nixlore.dev>
-References: <278020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plocate: 1.1.19 -> 1.1.20
+Date: Mon, 01 Jan 2024 06:58:24 +0000
+Message-ID: <278012.r1799735143@nixpkgs.nixlore.dev>
+In-Reply-To: <278012@nixpkgs.nixlore.dev>
+References: <278012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278020/commits/5c0f124b277e70c76fea147975152e239621304a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278012#pullrequestreview-1799735143
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sanic-testing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/sanic-testing/default.nix b/pkgs/development/python-modules/sanic-testing/default.nix
-index 8ebdeef2c86f..e29ad8eb3c4f 100644
---- a/pkgs/development/python-modules/sanic-testing/default.nix
-+++ b/pkgs/development/python-modules/sanic-testing/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "sanic-testing";
--  version = "23.6.0";
-+  version = "23.12.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "sanic-org";
-     repo = "sanic-testing";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-WDiEuve9P9fLHxpK0UjxhbZUmWXtP+DV7e6OT19TASs=";
-+    hash = "sha256-pFsGB0QDeO/iliHOitHqBIQtDlwRgFg8nhgMLsopoec=";
-   };
- 
-   outputs = [
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,15 +1,27 @@
-From: "acarrico" <acarrico@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Builds abcde with patches for single track CDs and genre 255 issues
-Date: Mon, 01 Jan 2024 21:58:47 +0000
-Message-ID: <278150.c1873496454@nixpkgs.nixlore.dev>
-In-Reply-To: <278150@nixpkgs.nixlore.dev>
-References: <278150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hyprprop: init at 1.0-20230314
+Date: Mon, 01 Jan 2024 21:59:06 +0000
+Message-ID: <278114.rc1439089842@nixpkgs.nixlore.dev>
+In-Reply-To: <278114.patch.3a12c0243122@nixpkgs.nixlore.dev>
+References: <278114@nixpkgs.nixlore.dev> <278114.patch.3a12c0243122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278150#issuecomment-1873496454
-X-GitHub-Login: acarrico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278114#discussion_r1439089842
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gebner, [upstream](https://git.einval.com/cgi-bin/gitweb.cgi?p=abcde.git;a=summary) doesn't have these changes, but I [sent a message to the mailing list](https://lists.einval.com/pipermail/abcde-users/2024-January/000452.html) asking about releasing these fixes.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -14045,6 +14045,12 @@
+> [...]
+>      name = "Pacien Tran-Girard";
+>    };
+> +  pacificviking = {
+> +    email = "johnhaoallwood@gmail.com";
+> +    github = "PacificViking";
+> +    githubId = 32098177;
+> +    name = "John Hao";
+> +  };
+
+please split this into it's own commit called `maintainers: add pacificviking`

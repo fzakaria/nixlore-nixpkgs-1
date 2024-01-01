@@ -1,47 +1,28 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-memcached: add key reverse dependencies to passthru.tests
-Date: Mon, 01 Jan 2024 17:25:57 +0000
-Message-ID: <278101.patch.55038d6e033e@nixpkgs.nixlore.dev>
-In-Reply-To: <278101@nixpkgs.nixlore.dev>
-References: <278101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p11-kit: Fix builds on non-NixOS systems (single-user install)
+Date: Mon, 01 Jan 2024 17:27:50 +0000
+Message-ID: <278099.rc1439062465@nixpkgs.nixlore.dev>
+In-Reply-To: <278099.patch.a9323a371bf6@nixpkgs.nixlore.dev>
+References: <278099@nixpkgs.nixlore.dev> <278099.patch.a9323a371bf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278101/commits/55038d6e033eac11edc54e0ce5c739f7962b9754
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278099#discussion_r1439062465
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-memcached/default.nix       | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+> diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
+> @@ -63,6 +63,13 @@ stdenv.mkDerivation rec {
+>      ]))
+>    ];
+>  
+> +  # Tests run in fakeroot for non-root users
+> +  preCheck = ''
 
-diff --git a/pkgs/development/python-modules/python-memcached/default.nix b/pkgs/development/python-modules/python-memcached/default.nix
-index 27a9eed537bb..faf9701f4e0a 100644
---- a/pkgs/development/python-modules/python-memcached/default.nix
-+++ b/pkgs/development/python-modules/python-memcached/default.nix
-@@ -4,6 +4,13 @@
- , six
- , mock
- , pytestCheckHook
-+
-+# for passthru.tests
-+, cachy
-+, cherrypy
-+, freeipa
-+, pymemcache
-+, ws4py
- }:
- 
- buildPythonPackage rec {
-@@ -32,6 +39,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "memcache" ];
- 
-+  passthru.tests = {
-+    inherit cachy cherrypy freeipa pymemcache ws4py;
-+  };
-+
-   meta = with lib; {
-     description = "Pure python memcached client";
-     homepage = "https://github.com/linsomniac/python-memcached";
+Make is clearer so that it does not get accidentally removed again:
+
+```suggestion
+  preCheck = ''
+    # Tests run in fakeroot for non-root users (with Nix single-user install)
+```

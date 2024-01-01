@@ -1,45 +1,27 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "PacificViking" <PacificViking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nfs-utils: 2.6.2 -> 2.6.4
-Date: Mon, 01 Jan 2024 22:47:40 +0000
-Message-ID: <278160.patch.77a9ff828141@nixpkgs.nixlore.dev>
-In-Reply-To: <278160@nixpkgs.nixlore.dev>
-References: <278160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hyprprop: init at 1.0-20230314
+Date: Mon, 01 Jan 2024 22:52:20 +0000
+Message-ID: <278114.rc1439095078@nixpkgs.nixlore.dev>
+In-Reply-To: <278114.rc1439075165@nixpkgs.nixlore.dev>
+References: <278114@nixpkgs.nixlore.dev> <278114.rc1439075165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278160/commits/77a9ff828141014626776aebdb5f9065ceeda9f9
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278114#discussion_r1439095078
+X-GitHub-Login: PacificViking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nfs-utils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/wayland/hyprevents/default.nix b/pkgs/tools/wayland/hyprevents/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  src = fetchgit {
+> +    url = "https://github.com/vilari-mickopf/hyprevents";
+> +    rev = "95426ae4dac70c6e6ed67918dbf3bdedfdf28f37";
+> +    sha256 = "sha256-SLt2ukCJbfkvnGLgy9x7/3BoI2OqC4VIdgM5z768EXc=";
+> +  };
+> +
+> +  patches = [ ./0001-move-event_loader-event_handler-make-it-executable.patch ];
 
-diff --git a/pkgs/os-specific/linux/nfs-utils/default.nix b/pkgs/os-specific/linux/nfs-utils/default.nix
-index 684e94671a79..6c98882c7b49 100644
---- a/pkgs/os-specific/linux/nfs-utils/default.nix
-+++ b/pkgs/os-specific/linux/nfs-utils/default.nix
-@@ -10,11 +10,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "nfs-utils";
--  version = "2.6.2";
-+  version = "2.6.4";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/nfs-utils/${version}/${pname}-${version}.tar.xz";
--    hash = "sha256-UgCHPoHE1hDiRi/CYv4YE18tvni3l5+VrM0VmuZNUBE=";
-+    hash = "sha256-AbOw+5x9C7q/URTHNlQgMHSMeI7C/Zc0dEIB6bChEZ0=";
-   };
- 
-   # libnfsidmap is built together with nfs-utils from the same source,
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
-       substituteInPlace systemd/nfs-utils.service \
-         --replace "/bin/true" "${coreutils}/bin/true"
- 
--      substituteInPlace tools/nfsrahead/Makefile.in \
-+      substituteInPlace tools/nfsrahead/Makefile.in systemd/Makefile.in \
-         --replace "/usr/lib/udev/rules.d/" "$out/lib/udev/rules.d/"
- 
-       substituteInPlace utils/mount/Makefile.in \
+Sorry... this comment was hidden for some reason. I should probably try but the projects' maintainer doesn't seem active?

@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.8 -> 1.34.11
-Date: Mon, 01 Jan 2024 19:02:18 +0000
-Message-ID: <277923.merged.1704135738@nixpkgs.nixlore.dev>
-In-Reply-To: <277923@nixpkgs.nixlore.dev>
-References: <277923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arping: 2.23 -> 2.24
+Date: Mon, 01 Jan 2024 19:09:59 +0000
+Message-ID: <278006.c1873443442@nixpkgs.nixlore.dev>
+In-Reply-To: <278006@nixpkgs.nixlore.dev>
+References: <278006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277923
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278006#issuecomment-1873443442
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d64f2d314d4e228b816143f12d1a7bb3a6d8fa6.
+Result of `nixpkgs-review pr 278006` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- arping

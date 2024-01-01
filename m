@@ -1,10 +1,12 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtksourceview4: Backport Nix syntax highlighting support
-Date: Mon, 01 Jan 2024 09:54:27 +0000
-Message-ID: <278038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtksourceview4: Backport Nix syntax highlighting support
+Date: Mon, 01 Jan 2024 09:54:28 +0000
+Message-ID: <278038.patch.ed9ebf8375f1@nixpkgs.nixlore.dev>
+In-Reply-To: <278038@nixpkgs.nixlore.dev>
+References: <278038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278038/commits/ed9ebf8375f14c8a4b5d296c9bd92ff69cca3a8c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 This brings the support to editors that haven't ported to GTK4.
 
-I am looking at https://gitlab.gnome.org/GNOME/gtksourceview/-/tree/master/data/language-specs and most files are not changed for six years so I assume no breaking changes for these specs are made so far.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I am looking at https://gitlab.gnome.org/GNOME/gtksourceview/-/tree/master/data/language-specs
+and most files are not changed for six years so I assume no breaking changes for these specs
+are made so far.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/278038
-base-commit: b813848d317724cb98c76bf2a70d839cb666bdb1
+ pkgs/development/libraries/gtksourceview/4.x.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/development/libraries/gtksourceview/4.x.nix b/pkgs/development/libraries/gtksourceview/4.x.nix
+index e824e1ed9c67..df66d4b9eb72 100644
+--- a/pkgs/development/libraries/gtksourceview/4.x.nix
++++ b/pkgs/development/libraries/gtksourceview/4.x.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch2
+ , meson
+ , ninja
+ , pkg-config
+@@ -40,6 +41,19 @@ stdenv.mkDerivation (finalAttrs: {
+     # but not from its own datadr (it assumes it will be in XDG_DATA_DIRS).
+     # Since this is not generally true with Nix, let’s add $out/share unconditionally.
+     ./4.x-nix_share_path.patch
++
++    # nix.lang: Add Nix syntax highlighting
++    # https://gitlab.gnome.org/GNOME/gtksourceview/-/merge_requests/303
++    (fetchpatch2 {
++      url = "https://gitlab.gnome.org/GNOME/gtksourceview/-/commit/685b3bd08869c2aefe33fad696a7f5f2dc831016.patch";
++      hash = "sha256-yeYXJ2l/QS857C4UXOnMFyh0JsptA0TQt0lfD7wN5ic=";
++    })
++
++    # nix.lang: fix section name
++    (fetchpatch2 {
++      url = "https://gitlab.gnome.org/GNOME/gtksourceview/-/commit/1dbbb01da98140e0b2d5d0c6c2df29247650ed83.patch";
++      hash = "sha256-6HxLKQyI5DDvmKhmldQlwVPV62RfFa2gwWbcHA2cICs=";
++    })
+   ];
+ 
+   nativeBuildInputs = [

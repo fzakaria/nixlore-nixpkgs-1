@@ -1,48 +1,36 @@
-From: "nrabulinski" <nrabulinski@users.noreply.github.com>
+From: =?utf-8?q?Nikodem_Rabuli=C5=84ski?= <nikodem@rabulinski.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sqlelf: init at 0.3
-Date: Mon, 01 Jan 2024 21:18:53 +0000
-Message-ID: <278142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add nrabulinski
+Date: Mon, 01 Jan 2024 21:18:54 +0000
+Message-ID: <278142.patch.3828c71016bf@nixpkgs.nixlore.dev>
+In-Reply-To: <278142@nixpkgs.nixlore.dev>
+References: <278142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278142/commits/3828c71016bf1740696f004a05d28548bce2109f
 X-GitHub-Login: nrabulinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added [sqlelf](https://github.com/fzakaria/sqlelf) - a tool that utilizes SQLite's virtual table functionality to allow you to explore Linux ELF objects through SQL.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278142
-base-commit: ee291783e509f809c0c5e2c4050ea9edcfd6c4f6
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 70ee9c0121c6..21004f0fddbe 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13545,6 +13545,13 @@
+     githubId = 13149442;
+     name = "Nico Pulido-Mateo";
+   };
++  nrabulinski = {
++    email = "1337-nix@nrab.lol";
++    matrix = "@niko:nrab.lol";
++    github = "nrabulinski";
++    githubId = 24574288;
++    name = "Nikodem Rabuliński";
++  };
+   nrdxp = {
+     email = "tim.deh@pm.me";
+     matrix = "@timdeh:matrix.org";

@@ -1,27 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dc3dd: init at 7.3.1
-Date: Mon, 01 Jan 2024 14:52:36 +0000
-Message-ID: <277966.rc1439041044@nixpkgs.nixlore.dev>
-In-Reply-To: <277966.patch.98b95224c810@nixpkgs.nixlore.dev>
-References: <277966@nixpkgs.nixlore.dev> <277966.patch.98b95224c810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dump1090: 8.2 -> 9.0
+Date: Mon, 01 Jan 2024 14:54:38 +0000
+Message-ID: <278008.c1873359025@nixpkgs.nixlore.dev>
+In-Reply-To: <278008@nixpkgs.nixlore.dev>
+References: <278008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277966#discussion_r1439041044
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278008#issuecomment-1873359025
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dc/dc3dd/package.nix b/pkgs/by-name/dc/dc3dd/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  buildInputs = [ perl538Packages.LocaleGettext ];
-> +
-> +  makeFlags = [
-> +    "PREFIX=$out"
-> +  ];
-> +
-> +  configurePlatforms = [ "build" ];
+Result of `nixpkgs-review pr 278008` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Why?
+  1 package built:
+
+- dump1090

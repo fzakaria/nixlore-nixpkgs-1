@@ -1,15 +1,29 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtksourceview4: Backport Nix syntax highlighting support
-Date: Mon, 01 Jan 2024 15:58:42 +0000
-Message-ID: <278038.merged.1704124722@nixpkgs.nixlore.dev>
-In-Reply-To: <278038@nixpkgs.nixlore.dev>
-References: <278038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
+Date: Mon, 01 Jan 2024 15:59:18 +0000
+Message-ID: <278003.rc1439050672@nixpkgs.nixlore.dev>
+In-Reply-To: <278003.rc1438961720@nixpkgs.nixlore.dev>
+References: <278003@nixpkgs.nixlore.dev> <278003.rc1438961720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278038
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#discussion_r1439050672
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8707a6c48264842e3c1e3137b1fd302f84103a3b.
+> diff --git a/pkgs/development/python-modules/pysqlite3/default.nix b/pkgs/development/python-modules/pysqlite3/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +, sqlite
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pysqlite3";
+> +  version = "0.5.2";
+> +
+> +  src = fetchPypi {
+
+From my experience, it is common for pypi uploads to miss sources for tests and documentation, so I default to GitHub tarballs.
+
+And git is better idea of `source` than `derivative tarball on pypi`, imho.

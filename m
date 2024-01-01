@@ -1,54 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang_25: 25.3.2.7 -> 25.3.2.8
-Date: Mon, 01 Jan 2024 15:59:23 +0000
-Message-ID: <277974.c1873380971@nixpkgs.nixlore.dev>
-In-Reply-To: <277974@nixpkgs.nixlore.dev>
-References: <277974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonarr: 3.0.10.1567 -> 4.0.0.748
+Date: Mon, 01 Jan 2024 16:01:06 +0000
+Message-ID: <278050.c1873381598@nixpkgs.nixlore.dev>
+In-Reply-To: <278050@nixpkgs.nixlore.dev>
+References: <278050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277974#issuecomment-1873380971
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278050#issuecomment-1873381598
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277974` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  36 packages built:
-
-- akkoma
-- cl
-- couchdb3
-- elixir (elixir_1_15)
-- elixir-ls
-- elixir_1_10
-- elixir_1_11
-- elixir_1_12
-- elixir_1_13
-- elixir_1_14
-- elixir_1_16
-- elvis-erlang
-- erlang (erlang_25)
-- erlang-ls
-- erlang_javac
-- erlang_nox
-- erlang_odbc
-- erlang_odbc_javac
-- erlfmt
-- lfe (lfe_2_1)
-- livebook
-- mercury
-- mix2nix
-- mobilizon
-- notmuch-bower
-- plausible
-- pleroma
-- rabbitmq-server
-- rabbitmq-server.doc
-- rabbitmq-server.man
-- rebar
-- rebar3
-- sonic-pi
-- tsung
-- wings
-- yaws
+Open questions from my side:
+- The 4.x release claims to not need mono, so I tried switching the wrapper script to `dotnet-runtime` like `radarr`, but didn't get it working, and in the meantime the program appears to launch find as-is
+- Unsure if the on-disk config is compatible, and whether it's therefore potentially necessary to tag the config version

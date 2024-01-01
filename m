@@ -1,51 +1,45 @@
 From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nfs-utils: enable ldap support
-Date: Mon, 01 Jan 2024 22:47:39 +0000
-Message-ID: <278160.patch.8327423a8154@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nfs-utils: 2.6.2 -> 2.6.4
+Date: Mon, 01 Jan 2024 22:47:40 +0000
+Message-ID: <278160.patch.77a9ff828141@nixpkgs.nixlore.dev>
 In-Reply-To: <278160@nixpkgs.nixlore.dev>
 References: <278160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278160/commits/8327423a815403ffd1309373f28a1f5ce8dd0e8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278160/commits/77a9ff828141014626776aebdb5f9065ceeda9f9
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nfs-utils/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/nfs-utils/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/nfs-utils/default.nix b/pkgs/os-specific/linux/nfs-utils/default.nix
-index 4fde1dcf910d..684e94671a79 100644
+index 684e94671a79..6c98882c7b49 100644
 --- a/pkgs/os-specific/linux/nfs-utils/default.nix
 +++ b/pkgs/os-specific/linux/nfs-utils/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, fetchpatch, lib, pkg-config, util-linux, libcap, libtirpc, libevent
- , sqlite, libkrb5, kmod, libuuid, keyutils, lvm2, systemd, coreutils, tcp_wrappers
--, python3, buildPackages, nixosTests, rpcsvc-proto
--, enablePython ? true
-+, python3, buildPackages, nixosTests, rpcsvc-proto, openldap
-+, enablePython ? true, enableLdap ? true
- }:
+@@ -10,11 +10,11 @@ in
  
- let
-@@ -26,7 +26,8 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     libtirpc libcap libevent sqlite lvm2
-     libuuid keyutils libkrb5 tcp_wrappers
--  ] ++ lib.optional enablePython python3;
-+  ] ++ lib.optional enablePython python3
-+    ++ lib.optional enableLdap  openldap;
+ stdenv.mkDerivation rec {
+   pname = "nfs-utils";
+-  version = "2.6.2";
++  version = "2.6.4";
  
-   enableParallelBuilding = true;
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/nfs-utils/${version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-UgCHPoHE1hDiRi/CYv4YE18tvni3l5+VrM0VmuZNUBE=";
++    hash = "sha256-AbOw+5x9C7q/URTHNlQgMHSMeI7C/Zc0dEIB6bChEZ0=";
+   };
  
-@@ -47,7 +48,7 @@ stdenv.mkDerivation rec {
-       "--with-pluginpath=${placeholder "lib"}/lib/libnfsidmap" # this installs libnfsidmap
-       "--with-rpcgen=${buildPackages.rpcsvc-proto}/bin/rpcgen"
-       "--with-modprobedir=${placeholder "out"}/etc/modprobe.d"
--    ];
-+    ] ++ lib.optional enableLdap "--with-ldap";
+   # libnfsidmap is built together with nfs-utils from the same source,
+@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
+       substituteInPlace systemd/nfs-utils.service \
+         --replace "/bin/true" "${coreutils}/bin/true"
  
-   patches = lib.optionals stdenv.hostPlatform.isMusl [
-     # http://openwall.com/lists/musl/2015/08/18/10
+-      substituteInPlace tools/nfsrahead/Makefile.in \
++      substituteInPlace tools/nfsrahead/Makefile.in systemd/Makefile.in \
+         --replace "/usr/lib/udev/rules.d/" "$out/lib/udev/rules.d/"
+ 
+       substituteInPlace utils/mount/Makefile.in \

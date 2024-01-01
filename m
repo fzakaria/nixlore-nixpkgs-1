@@ -1,69 +1,53 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pharo: 10.0.8 -> 10.0.9-de76067
-Date: Mon, 01 Jan 2024 10:10:25 +0000
-Message-ID: <278043.patch.9adac31d352a@nixpkgs.nixlore.dev>
-In-Reply-To: <278043@nixpkgs.nixlore.dev>
-References: <278043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aaxtomp3: fix eval for non-glibc targets
+Date: Mon, 01 Jan 2024 10:18:31 +0000
+Message-ID: <278044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278043/commits/9adac31d352adcd62d95a9a74c30259fa48075ee
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278044
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/pharo/package.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+Without the change the eval fails as:
 
-diff --git a/pkgs/by-name/ph/pharo/package.nix b/pkgs/by-name/ph/pharo/package.nix
-index dd505def7162..aaf9a2762ddd 100644
---- a/pkgs/by-name/ph/pharo/package.nix
-+++ b/pkgs/by-name/ph/pharo/package.nix
-@@ -2,7 +2,7 @@
- , stdenv
- , cairo
- , cmake
--, fetchurl
-+, fetchzip
- , freetype
- , libffi
- , libgit2
-@@ -12,18 +12,17 @@
- , openssl
- , pixman
- , SDL2
--, unzip
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "pharo";
--  version = "10.0.8";
-+  version = "10.0.9-de76067";
- 
--  src = fetchurl {
-+  src = fetchzip {
-     # It is necessary to download from there instead of from the repository because that archive
-     # also contains artifacts necessary for the bootstrapping.
--    url = "https://files.pharo.org/vm/pharo-spur64-headless/Linux-x86_64/source/PharoVM-10.0.8-b323c5f-Linux-x86_64-c-src.zip";
--    hash = "sha256-5IHymk6yl3pMLG3FeM4nqos0yLYMa3B2+hYW08Yo1V0=";
-+    url = "https://files.pharo.org/vm/pharo-spur64-headless/Linux-x86_64/source/PharoVM-${finalAttrs.version}-Linux-x86_64-c-src.zip";
-+    hash = "sha256-INeQGYCxBu7DvFmlDRXO0K2nhxcd9K9Xwp55iNdlvhk=";
-   };
- 
-   strictDeps = true;
-@@ -43,7 +42,6 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [
-     cmake
-     makeBinaryWrapper
--    unzip
-   ];
- 
-   cmakeFlags = [
-@@ -94,4 +92,4 @@ stdenv.mkDerivation {
-     mainProgram = "pharo";
-     platforms = lib.platforms.linux;
-   };
--}
-+})
+    $ nix build --no-link -f. pkgsCross.aarch64-android.aaxtomp3
+    error:
+       error: cannot coerce null to a string
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278044
+base-commit: b813848d317724cb98c76bf2a70d839cb666bdb1

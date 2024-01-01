@@ -1,23 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: fix waylandSupported=false to actually disable wayland
-Date: Mon, 01 Jan 2024 16:34:47 +0000
-Message-ID: <277807.c1873392734@nixpkgs.nixlore.dev>
-In-Reply-To: <277807@nixpkgs.nixlore.dev>
-References: <277807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonarr: 3.0.10.1567 -> 4.0.0.748
+Date: Mon, 01 Jan 2024 16:35:01 +0000
+Message-ID: <278050.rc1439056192@nixpkgs.nixlore.dev>
+In-Reply-To: <278050.patch.40a57ba84bdd@nixpkgs.nixlore.dev>
+References: <278050@nixpkgs.nixlore.dev> <278050.patch.40a57ba84bdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277807#issuecomment-1873392734
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278050#discussion_r1439056192
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> choose rendering backends for (GUI) **frameworks** such as `gtk` and `Qt` should IMHO mean that we can opt out of the backends at the granularity level that is supported by the build configuration
+> diff --git a/pkgs/servers/sonarr/default.nix b/pkgs/servers/sonarr/default.nix
+> @@ -1,12 +1,28 @@
+> [...]
+> +  }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+> +
+> +  hash = {
+> +    x64-linux_hash = "sha256-XCCqAMxaOk9vGlTDHv7MB6VhTx0ODDTuPxkfvTBeJDk=";
+> +    arm64-linux_hash = "sha256-4jQzgjicPh4AmO2jY3h8YXlTlvIbk4uyDxMpOQtm+HI=";
+> +    x64-osx_hash = "sha256-MYLbAg9oCjWaZEMnSBmLEDEpab9vvcJjI8P8Fdmhmzs=";
+> +    arm64-osx_hash = "sha256-FyHffgNVoS/HPXz2YQGyxRowT04VFKtWZYEvsBZ9t4E=";
+> +  }."${arch}-${os}_hash";
 
-I disagree. Unless there is a compelling use case, the added complexity is not worth it IMO.
-
-> This is needed for things to work in `noXlibs = true` envs, which is a valid use case.
-> 
-> I suspect there are quite many packages that have a single code-base for client and server use (in my case `calibre`), that are intended for optional headless usage but based on `Qt` or `gtk`, since these are frameworks doing more than just UI stuff. This is needed for things to work in noXlibs = true envs, which is a valid use case.
-
-I am not familiar with the internal organization of Qt frameworks but at least for GNOME platform, there is a strict separation between GUI in GTK and non-graphical code in GLib, GObject and Gio libraries. So if a program supports a headless use, it would be possible to build it without GTK.
+nit: the `_hash` suffix seems superfluous, why not make the keys just `${arch}-${os}`.

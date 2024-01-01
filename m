@@ -1,27 +1,41 @@
-From: "PacificViking" <PacificViking@users.noreply.github.com>
+From: "mcmah309" <mcmah309@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hyprprop: init at 1.0-20230314
-Date: Mon, 01 Jan 2024 22:15:16 +0000
-Message-ID: <278114.rc1439091501@nixpkgs.nixlore.dev>
-In-Reply-To: <278114.rc1439089842@nixpkgs.nixlore.dev>
-References: <278114@nixpkgs.nixlore.dev> <278114.rc1439089842@nixpkgs.nixlore.dev>
+Subject: Package request: nvidia-ctk
+Date: Mon, 01 Jan 2024 22:19:26 +0000
+Message-ID: <278155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278114#discussion_r1439091501
-X-GitHub-Login: PacificViking
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278155
+X-GitHub-Login: mcmah309
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -14045,6 +14045,12 @@
-> [...]
->      name = "Pacien Tran-Girard";
->    };
-> +  pacificviking = {
-> +    email = "johnhaoallwood@gmail.com";
-> +    github = "PacificViking";
-> +    githubId = 32098177;
-> +    name = "John Hao";
-> +  };
+**Project description**
 
-Good point, thanks. (that was an accidental ping from the rebase sorry about that.. I'm converting to a draft to avoid that happening again)
+The NVIDIA Container Toolkit CLI `nvidia-ctk` provides a number of utilities that are useful for working with the NVIDIA Container Toolkit.
+
+**Metadata**
+
+* homepage URL: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
+* source URL: https://github.com/NVIDIA/nvidia-container-toolkit/tree/a2262d00cc6d98ac2e95ae2f439e699a7d64dc17/cmd/nvidia-ctk
+* license: Apache License
+* platforms: linux
+
+---
+
+**More Info**
+Looks some of the related tools for the container runtime.
+https://github.com/NVIDIA/nvidia-container-toolkit/tree/a2262d00cc6d98ac2e95ae2f439e699a7d64dc17/cmd
+
+Have already been included.
+https://search.nixos.org/packages?channel=unstable&show=nvidia-podman&from=0&size=50&sort=relevance&type=packages&query=podman+nvidia+docker
+https://search.nixos.org/packages?channel=unstable&show=nvidia-docker&from=0&size=50&sort=relevance&type=packages&query=podman+nvidia+docker
+But not `nvidia-ctk`.
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/278155

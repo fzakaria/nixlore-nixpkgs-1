@@ -1,56 +1,46 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghc810: drop unevaluatable packages
-Date: Mon, 01 Jan 2024 14:15:28 +0000
-Message-ID: <278069.patch.e649d536183f@nixpkgs.nixlore.dev>
-In-Reply-To: <278069@nixpkgs.nixlore.dev>
-References: <278069@nixpkgs.nixlore.dev>
+Subject: Error message: OpenGL 32 Bit support on Raspberry Pi
+Date: Mon, 01 Jan 2024 14:21:39 +0000
+Message-ID: <278070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278069/commits/e649d536183f9839afe0f42fec628bfbd0af0271
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278070
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`haskell.packages.ghc810` has a few packages that fails to evaluate by
-referring non-existent attributes. This turns evaluation attempts into
-unrecoverable errors.
+## Problem
 
-Before the change an attempt to instantiate all `ghc810` packages failed
-as:
+Currently, the error message that you get, if you try to build a system with Steam, or another service that uses hardware.opengl with driSupport32Bit on the Raspberry Pi or a similar system, does suggests that you are on a 32 Bit system, although you are not.
 
-    $ nix-instantiate --strict --eval --expr 'with import ./. {}; lib.mapAttrs (n: v: builtins.tryEval (lib.isDerivation v)) haskell.packages.ghc810'
-    error:
-       error: attribute 'stylish-haskell_0_14_3_0' missing
-       at pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix:114:33:
+The error message is currently pretty confusing, also because Steam or whatever else is using this option, is not specifically named in the error message.
 
-          113|   hlint = self.hlint_3_4_1;
-          114|   stylish-haskell = doJailbreak self.stylish-haskell_0_14_3_0;
-             |                                 ^
-          115|
-       Did you mean stylish-haskell_0_14_4_0?
+It simply says "[This does not make sense on 32 Bit systems](https://github.com/NixOS/nixpkgs/blob/32f63574c85fbc80e4ba1fbb932cde9619bad25e/nixos/modules/hardware/opengl.nix#L132-L139)" despite you being on an AARCH64.
 
-The change drops overrides that refer non-existent packages.
+## Proposal
+
+Add another error message, that says "This application is not compatible with ARM systems".
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
 ---
- .../development/haskell-modules/configuration-ghc-8.10.x.nix | 5 -----
- 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index c541c852df36..1647987c6b21 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -105,14 +105,9 @@ self: super: {
-   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_2_1_1;
-   ghc-lib = doDistribute self.ghc-lib_9_2_8_20230729;
- 
--  mod = super.mod_0_1_2_2;
-   path-io = doJailbreak super.path-io;
- 
--
--  ormolu = self.ormolu_0_5_0_1;
--  fourmolu = dontCheck self.fourmolu_0_9_0_0;
-   hlint = self.hlint_3_4_1;
--  stylish-haskell = doJailbreak self.stylish-haskell_0_14_3_0;
- 
-   mime-string = disableOptimization super.mime-string;
- 
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/278070

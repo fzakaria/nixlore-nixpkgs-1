@@ -1,47 +1,82 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <crazysnob@live.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
-Date: Mon, 01 Jan 2024 04:05:59 +0000
-Message-ID: <278003@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] python3.pkgs.pysqlite3: init at 0.5.2
+Date: Mon, 01 Jan 2024 04:06:00 +0000
+Message-ID: <278003.patch.a1e8b6808301@nixpkgs.nixlore.dev>
+In-Reply-To: <278003@nixpkgs.nixlore.dev>
+References: <278003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003/commits/a1e8b68083010162212c956b9f21be977aa73668
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Update default.nix
 
-## Things done
+Update default.nix
 
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Update default.nix
 
+Update default.nix
+
+Update python-packages.nix
 ---
+ .../python-modules/pysqlite3/default.nix      | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysqlite3/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278003
-base-commit: 8f3c9dec12d8eafaa09de23e7f737d95eaf640ff
+diff --git a/pkgs/development/python-modules/pysqlite3/default.nix b/pkgs/development/python-modules/pysqlite3/default.nix
+new file mode 100644
+index 000000000000..16e9e82c607b
+--- /dev/null
++++ b/pkgs/development/python-modules/pysqlite3/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, python
++, sqlite
++}:
++
++buildPythonPackage rec {
++  pname = "pysqlite3";
++  version = "0.5.2";
++
++  src = fetchFromGitHub {
++    owner = "coleifer";
++    repo = "pysqlite3";
++    rev = "${version}";
++    hash = "sha256-Ik//afKc7v1iBRGwOZrQbbMsHmdH5FptS9EAldhKRmk=";
++  };
++
++  buildInputs = [
++    sqlite
++  ];
++
++  postInstall = ''
++    rm -rf $out/${python.sitePackages}/tests
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/coleifer/pysqlite3";
++    description = "SQLite3 DB-API 2.0 driver from Python 3";
++    mainProgram = "pysqlite3";
++    maintainers = with maintainers; [ d3vil0p3r ];
++    license = licenses.zlib;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9b3fbbeb286a..660af204a6e4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11287,6 +11287,8 @@ self: super: with self; {
+     inherit (pkgs) sqlcipher;
+   };
+ 
++  pysqlite3 = callPackage ../development/python-modules/pysqlite3 { };
++
+   pysqueezebox = callPackage ../development/python-modules/pysqueezebox { };
+ 
+   pysrim = callPackage ../development/python-modules/pysrim { };

@@ -1,15 +1,19 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmarc-report-converter: init at 0.6.5
-Date: Mon, 01 Jan 2024 17:04:33 +0000
-Message-ID: <277524.r1799840220@nixpkgs.nixlore.dev>
-In-Reply-To: <277524@nixpkgs.nixlore.dev>
-References: <277524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.python-memcached: 1.59 -> 1.60
+Date: Mon, 01 Jan 2024 17:37:53 +0000
+Message-ID: <277428.r1799843774@nixpkgs.nixlore.dev>
+In-Reply-To: <277428@nixpkgs.nixlore.dev>
+References: <277428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277524#pullrequestreview-1799840220
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277428#pullrequestreview-1799843774
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last thing missing is to rename the commit for the package addition to `dmarc-report-converter: init at 0.6.5` so it follows our commit naming scheme
+Approved.
+
+Cherry-picked to master for testing, built packages from  #278101 on macos 12 x86_64 & nixos x86_64 successfully.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

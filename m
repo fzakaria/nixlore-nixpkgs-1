@@ -1,53 +1,245 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pharo: 10.0.8 -> 10.0.9-de76067
-Date: Mon, 01 Jan 2024 10:10:23 +0000
-Message-ID: <278043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pharo: cleanup, add more library paths to wrapper
+Date: Mon, 01 Jan 2024 10:10:24 +0000
+Message-ID: <278043.patch.b756f2aaefc6@nixpkgs.nixlore.dev>
+In-Reply-To: <278043@nixpkgs.nixlore.dev>
+References: <278043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278043/commits/b756f2aaefc6920647f159cba79519f1132bdf67
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Pharo is a Smalltalk environment.
-
-Cleanup the `pharo` package, move missing runtime dependencies from `nativeBuildInputs` to `buildInputs`, update sources.
-
-I ran some of the internal tests. An FFI test fails, but not due to a link/load error. 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ph/pharo/package.nix  |  97 +++++++++++++++++++++++++++
+ pkgs/development/pharo/default.nix | 101 -----------------------------
+ pkgs/top-level/all-packages.nix    |   2 -
+ 3 files changed, 97 insertions(+), 103 deletions(-)
+ create mode 100644 pkgs/by-name/ph/pharo/package.nix
+ delete mode 100644 pkgs/development/pharo/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278043
-base-commit: b813848d317724cb98c76bf2a70d839cb666bdb1
+diff --git a/pkgs/by-name/ph/pharo/package.nix b/pkgs/by-name/ph/pharo/package.nix
+new file mode 100644
+index 000000000000..dd505def7162
+--- /dev/null
++++ b/pkgs/by-name/ph/pharo/package.nix
+@@ -0,0 +1,97 @@
++{ lib
++, stdenv
++, cairo
++, cmake
++, fetchurl
++, freetype
++, libffi
++, libgit2
++, libpng
++, libuuid
++, makeBinaryWrapper
++, openssl
++, pixman
++, SDL2
++, unzip
++}:
++
++stdenv.mkDerivation {
++  pname = "pharo";
++  version = "10.0.8";
++
++  src = fetchurl {
++    # It is necessary to download from there instead of from the repository because that archive
++    # also contains artifacts necessary for the bootstrapping.
++    url = "https://files.pharo.org/vm/pharo-spur64-headless/Linux-x86_64/source/PharoVM-10.0.8-b323c5f-Linux-x86_64-c-src.zip";
++    hash = "sha256-5IHymk6yl3pMLG3FeM4nqos0yLYMa3B2+hYW08Yo1V0=";
++  };
++
++  strictDeps = true;
++
++  buildInputs = [
++    cairo
++    freetype
++    libffi
++    libgit2
++    libpng
++    libuuid
++    openssl
++    pixman
++    SDL2
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    makeBinaryWrapper
++    unzip
++  ];
++
++  cmakeFlags = [
++    # Necessary to perform the bootstrapping without already having Pharo available.
++    "-DGENERATED_SOURCE_DIR=."
++    "-DALWAYS_INTERACTIVE=ON"
++    "-DBUILD_IS_RELEASE=ON"
++    "-DGENERATE_SOURCES=OFF"
++    # Prevents CMake from trying to download stuff.
++    "-DBUILD_BUNDLE=OFF"
++  ];
++
++  installPhase =
++    let
++      library_path = lib.strings.makeLibraryPath [
++        "$out"
++        cairo
++        freetype
++        libgit2
++        SDL2
++      ];
++    in
++    ''
++      runHook preInstall
++
++      cmake --build . --target=install
++      mkdir -p "$out/lib"
++      mkdir "$out/bin"
++      cp build/vm/*.so* "$out/lib/"
++      cp build/vm/pharo "$out/bin/pharo"
++      patchelf --allowed-rpath-prefixes "$NIX_STORE" --shrink-rpath "$out/bin/pharo"
++      wrapProgram "$out/bin/pharo" --set LD_LIBRARY_PATH "${library_path}"
++
++      runHook postInstall
++    '';
++
++  meta = {
++    description = "Clean and innovative Smalltalk-inspired environment";
++    homepage = "https://pharo.org";
++    license = lib.licenses.mit;
++    longDescription = ''
++      Pharo's goal is to deliver a clean, innovative, free open-source
++      Smalltalk-inspired environment. By providing a stable and small core
++      system, excellent dev tools, and maintained releases, Pharo is an
++      attractive platform to build and deploy mission critical applications.
++    '';
++    maintainers = with lib.maintainers; [ ehmry ];
++    mainProgram = "pharo";
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/development/pharo/default.nix b/pkgs/development/pharo/default.nix
+deleted file mode 100644
+index 3c17b2bd7933..000000000000
+--- a/pkgs/development/pharo/default.nix
++++ /dev/null
+@@ -1,101 +0,0 @@
+-{ cairo
+-, cmake
+-, fetchurl
+-, freetype
+-, gcc
+-, git
+-, gnumake
+-, lib
+-, libffi
+-, libgit2
+-, libpng
+-, libuuid
+-, makeBinaryWrapper
+-, openssl
+-, pixman
+-, runtimeShell
+-, SDL2
+-, stdenv
+-, unzip
+-}:
+-let
+-  inherit (lib.strings) makeLibraryPath;
+-  pharo-sources = fetchurl {
+-    # It is necessary to download from there instead of from the repository because that archive
+-    # also contains artifacts necessary for the bootstrapping.
+-    url = "https://files.pharo.org/vm/pharo-spur64-headless/Linux-x86_64/source/PharoVM-10.0.8-b323c5f-Linux-x86_64-c-src.zip";
+-    hash = "sha256-5IHymk6yl3pMLG3FeM4nqos0yLYMa3B2+hYW08Yo1V0=";
+-  };
+-  library_path = makeLibraryPath [
+-    libgit2
+-    SDL2
+-    cairo
+-    "$out"
+-  ];
+-in
+-stdenv.mkDerivation {
+-  pname = "pharo";
+-  version = "10.0.8";
+-  src = pharo-sources;
+-
+-  buildInputs = [
+-    cairo
+-    libgit2
+-    libpng
+-    pixman
+-    SDL2
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    freetype
+-    gcc
+-    git
+-    gnumake
+-    libffi
+-    libuuid
+-    makeBinaryWrapper
+-    openssl
+-    pixman
+-    SDL2
+-    unzip
+-  ];
+-
+-  cmakeFlags = [
+-    # Necessary to perform the bootstrapping without already having Pharo available.
+-    "-DGENERATED_SOURCE_DIR=."
+-    "-DALWAYS_INTERACTIVE=ON"
+-    "-DBUILD_IS_RELEASE=ON"
+-    "-DGENERATE_SOURCES=OFF"
+-    # Prevents CMake from trying to download stuff.
+-    "-DBUILD_BUNDLE=OFF"
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    cmake --build . --target=install
+-    mkdir -p "$out/lib"
+-    mkdir "$out/bin"
+-    cp build/vm/*.so* "$out/lib/"
+-    cp build/vm/pharo "$out/bin/pharo"
+-    patchelf --allowed-rpath-prefixes "$NIX_STORE" --shrink-rpath "$out/bin/pharo"
+-    wrapProgram "$out/bin/pharo" --set LD_LIBRARY_PATH "${library_path}"
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "Clean and innovative Smalltalk-inspired environment";
+-    homepage = "https://pharo.org";
+-    license = licenses.mit;
+-    longDescription = ''
+-      Pharo's goal is to deliver a clean, innovative, free open-source
+-      Smalltalk-inspired environment. By providing a stable and small core
+-      system, excellent dev tools, and maintained releases, Pharo is an
+-      attractive platform to build and deploy mission critical applications.
+-    '';
+-    maintainers = [ ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a509bf8a4995..5f27b187c503 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18221,8 +18221,6 @@ with pkgs;
+ 
+   rappel = callPackage ../development/misc/rappel { };
+ 
+-  pharo = callPackage ../development/pharo { };
+-
+   protege-distribution = callPackage ../development/web/protege-distribution { };
+ 
+   publii = callPackage ../development/web/publii {};

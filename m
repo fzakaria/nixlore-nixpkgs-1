@@ -1,15 +1,27 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus: 1.5.28 -> 1.5.29
-Date: Mon, 01 Jan 2024 01:37:38 +0000
-Message-ID: <277423.c1873094078@nixpkgs.nixlore.dev>
-In-Reply-To: <277423@nixpkgs.nixlore.dev>
-References: <277423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dmarc-report-converter: init at 0.6.5
+Date: Mon, 01 Jan 2024 01:59:19 +0000
+Message-ID: <277524.rc1438949150@nixpkgs.nixlore.dev>
+In-Reply-To: <277524.rc1438938685@nixpkgs.nixlore.dev>
+References: <277524@nixpkgs.nixlore.dev> <277524.rc1438938685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277423#issuecomment-1873094078
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277524#discussion_r1438949150
+X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On it.
+> diff --git a/pkgs/by-name/dm/dmarc-report-converter/package.nix b/pkgs/by-name/dm/dmarc-report-converter/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "tierpod";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-4rAQhZmqYldilCKomBfuyqS0vcUg5yS4nqp84XSjam4=";
+> +  };
+> +
+
+Can you please explain this a bit further or show me an example?

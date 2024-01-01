@@ -1,145 +1,47 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] fish: 3.6.4 -> 3.7.0
-Date: Mon, 01 Jan 2024 18:40:52 +0000
-Message-ID: <278105.c1873433947@nixpkgs.nixlore.dev>
-In-Reply-To: <278105@nixpkgs.nixlore.dev>
-References: <278105@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_iterm2:_3.4.22_=E2=86=92_3.4.23?=
+Date: Mon, 01 Jan 2024 18:43:17 +0000
+Message-ID: <278118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278105#issuecomment-1873433947
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278118
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think the failing darwin plugins are new, since I've experienced it before with fzf-fish.
+## Description of changes
+[Changelog](https://iterm2.com/downloads.html)
 
-Result of `nixpkgs-review pr 278105` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  25 packages built:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batpipe
-- bat-extras.batwatch
-- bat-extras.prettybat
-- direnv
-- fish
-- fish.doc
-- fishPlugins.bass
-- fishPlugins.done
-- fishPlugins.fishtape
-- fishPlugins.fishtape_3
-- fishPlugins.fzf-fish
-- fishPlugins.humantime-fish
-- fishPlugins.pure
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-- nix-direnv
-- oh-my-fish
-- rtx
-- swaynotificationcenter
-- vimPlugins.direnv-vim
+## Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Result of `nixpkgs-review pr 278105` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Add a :+1: [reaction] to [pull requests you find important].
 
-  25 packages built:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batpipe
-- bat-extras.batwatch
-- bat-extras.prettybat
-- direnv
-- fish
-- fish.doc
-- fishPlugins.bass
-- fishPlugins.done
-- fishPlugins.fishtape
-- fishPlugins.fishtape_3
-- fishPlugins.fzf-fish
-- fishPlugins.humantime-fish
-- fishPlugins.pure
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-- nix-direnv
-- oh-my-fish
-- rtx
-- swaynotificationcenter
-- vimPlugins.direnv-vim
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Result of `nixpkgs-review pr 278105` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages failed to build:
-
-- fishPlugins.fishtape_3
-- fishPlugins.fzf-fish
-- fishPlugins.pure
-
-  21 packages built:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batpipe
-- bat-extras.batwatch
-- bat-extras.prettybat
-- direnv
-- fish
-- fish.doc
-- fishPlugins.bass
-- fishPlugins.done
-- fishPlugins.fishtape
-- fishPlugins.humantime-fish
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-- nix-direnv
-- oh-my-fish
-- rtx
-- vimPlugins.direnv-vim
-
----
-
-Result of `nixpkgs-review pr 278105` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages failed to build:
-
-- fishPlugins.fishtape_3
-- fishPlugins.fzf-fish
-- fishPlugins.pure
-
-  21 packages built:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batpipe
-- bat-extras.batwatch
-- bat-extras.prettybat
-- direnv
-- fish
-- fish.doc
-- fishPlugins.bass
-- fishPlugins.done
-- fishPlugins.fishtape
-- fishPlugins.humantime-fish
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-- nix-direnv
-- oh-my-fish
-- rtx
-- vimPlugins.direnv-vim
+GitHub: https://github.com/NixOS/nixpkgs/pull/278118
+base-commit: 8f3c9dec12d8eafaa09de23e7f737d95eaf640ff

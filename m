@@ -1,15 +1,16 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gofumpt: 0.31 -> 0.5.0
-Date: Mon, 01 Jan 2024 14:32:49 +0000
-Message-ID: <273394.closed.1704119569@nixpkgs.nixlore.dev>
-In-Reply-To: <273394@nixpkgs.nixlore.dev>
-References: <273394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installation-device: remove warning about mdadm
+Date: Mon, 01 Jan 2024 18:40:41 +0000
+Message-ID: <273308.c1873433891@nixpkgs.nixlore.dev>
+In-Reply-To: <273308@nixpkgs.nixlore.dev>
+References: <273308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273394
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273308#issuecomment-1873433891
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-23.11`:
+- #278117

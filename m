@@ -1,15 +1,17 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "luleyleo" <luleyleo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunacy: init at 9.4.2.5022
-Date: Mon, 01 Jan 2024 18:13:36 +0000
-Message-ID: <278108.r1799846935@nixpkgs.nixlore.dev>
-In-Reply-To: <278108@nixpkgs.nixlore.dev>
-References: <278108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] templ: 0.2.476 -> 0.2.501
+Date: Mon, 01 Jan 2024 18:18:27 +0000
+Message-ID: <278081.r1799848364@nixpkgs.nixlore.dev>
+In-Reply-To: <278081@nixpkgs.nixlore.dev>
+References: <278081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278108#pullrequestreview-1799846935
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278081#pullrequestreview-1799848364
+X-GitHub-Login: luleyleo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: luleyleo <luleyleo@users.noreply.github.com>

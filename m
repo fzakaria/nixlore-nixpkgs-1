@@ -1,23 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.openllm: fix `optional-dependencies` attribute
-Date: Mon, 01 Jan 2024 07:36:45 +0000
-Message-ID: <277751.rc1438977700@nixpkgs.nixlore.dev>
-In-Reply-To: <277751.patch.251590ee69d5@nixpkgs.nixlore.dev>
-References: <277751@nixpkgs.nixlore.dev> <277751.patch.251590ee69d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy2Packages.attrs: fix `tests` eval
+Date: Mon, 01 Jan 2024 07:37:53 +0000
+Message-ID: <277741.r1799741180@nixpkgs.nixlore.dev>
+In-Reply-To: <277741@nixpkgs.nixlore.dev>
+References: <277741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277751#discussion_r1438977700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277741#pullrequestreview-1799741180
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openllm/default.nix b/pkgs/development/python-modules/openllm/default.nix
-> @@ -91,7 +91,7 @@ buildPythonPackage rec {
->        # diffusers
->        soundfile
->        transformers
-> -    ] ++ transformers.optional-dependencies.agents;
-> +    ];
+Approved.
 
-Did you look into if we could add that field instead?
+I would recommend to change the affected package to python2Packages as pypy* is generally not great maintained.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

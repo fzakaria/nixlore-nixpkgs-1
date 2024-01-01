@@ -1,49 +1,38 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] davinci-resolve: fix desktop item, fix mainProgram for studio variant
-Date: Mon, 01 Jan 2024 23:29:32 +0000
-Message-ID: <278164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] davinci-resolve: Fix incorrect fields in desktop item
+Date: Mon, 01 Jan 2024 23:29:33 +0000
+Message-ID: <278164.patch.e3bb70e23b02@nixpkgs.nixlore.dev>
+In-Reply-To: <278164@nixpkgs.nixlore.dev>
+References: <278164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278164/commits/e3bb70e23b029ff58d8d9c6797982b545a99bf7e
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Should fix https://github.com/NixOS/nixpkgs/issues/278133. Unfortunately no icon file, perhaps it’s somewhere, but I just looked for “icon” files in the drv output and came up with only seemingly-irrelevant results.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- The exec was wrong—perhaps correct once-upon-a-time, but no more
+- Differentiate for studio version
 ---
+ pkgs/applications/video/davinci-resolve/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278164
-base-commit: b096ab1a29e019705a9d989ca0a6f4178212aac9
+diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
+index bca8bc1e48ed..86ff8786e566 100644
+--- a/pkgs/applications/video/davinci-resolve/default.nix
++++ b/pkgs/applications/video/davinci-resolve/default.nix
+@@ -165,10 +165,10 @@ let
+ 
+       desktopItems = [
+         (makeDesktopItem {
+-          name = "davinci-resolve";
+-          desktopName = "Davinci Resolve";
++          name = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
++          desktopName = "Davinci Resolve${lib.optionalString studioVariant " Studio"}";
+           genericName = "Video Editor";
+-          exec = "resolve";
++          exec = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
+           # icon = "DV_Resolve";
+           comment = "Professional video editing, color, effects and audio post-processing";
+           categories = [

@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maltego: init at 4.6.0
-Date: Mon, 01 Jan 2024 16:50:25 +0000
-Message-ID: <276997.rc1439057992@nixpkgs.nixlore.dev>
-In-Reply-To: <276997.patch.4b1dcd356d0d@nixpkgs.nixlore.dev>
-References: <276997@nixpkgs.nixlore.dev> <276997.patch.4b1dcd356d0d@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jan 2024 16:56:15 +0000
+Message-ID: <276997.rc1439058691@nixpkgs.nixlore.dev>
+In-Reply-To: <276997.rc1439057992@nixpkgs.nixlore.dev>
+References: <276997@nixpkgs.nixlore.dev> <276997.rc1439057992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276997#discussion_r1439057992
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276997#discussion_r1439058691
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      exec = finalAttrs.meta.mainProgram;
 > +      icon = finalAttrs.pname;
 
-I don't think the icon file is following pname. Also this meta programming is usually unecessary and just complicates things.
+We can replace those `finalAttrs.xxx` to the actual strings.

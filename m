@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] update-melpa: try to fix some compatiblility issues on cl-lib and url-retrive.
-Date: Mon, 01 Jan 2024 03:16:51 +0000
-Message-ID: <277455.c1873126460@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jan 2024 04:09:22 +0000
+Message-ID: <277455.r1799717804@nixpkgs.nixlore.dev>
 In-Reply-To: <277455@nixpkgs.nixlore.dev>
 References: <277455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277455#issuecomment-1873126460
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277455#pullrequestreview-1799717804
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3183
+Reviewed-by: lafrenierejm <lafrenierejm@users.noreply.github.com>

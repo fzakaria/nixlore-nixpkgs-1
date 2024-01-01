@@ -1,29 +1,54 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
-Date: Mon, 01 Jan 2024 15:59:18 +0000
-Message-ID: <278003.rc1439050672@nixpkgs.nixlore.dev>
-In-Reply-To: <278003.rc1438961720@nixpkgs.nixlore.dev>
-References: <278003@nixpkgs.nixlore.dev> <278003.rc1438961720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_25: 25.3.2.7 -> 25.3.2.8
+Date: Mon, 01 Jan 2024 15:59:23 +0000
+Message-ID: <277974.c1873380971@nixpkgs.nixlore.dev>
+In-Reply-To: <277974@nixpkgs.nixlore.dev>
+References: <277974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#discussion_r1439050672
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277974#issuecomment-1873380971
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysqlite3/default.nix b/pkgs/development/python-modules/pysqlite3/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +, sqlite
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pysqlite3";
-> +  version = "0.5.2";
-> +
-> +  src = fetchPypi {
+Result of `nixpkgs-review pr 277974` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-From my experience, it is common for pypi uploads to miss sources for tests and documentation, so I default to GitHub tarballs.
+  36 packages built:
 
-And git is better idea of `source` than `derivative tarball on pypi`, imho.
+- akkoma
+- cl
+- couchdb3
+- elixir (elixir_1_15)
+- elixir-ls
+- elixir_1_10
+- elixir_1_11
+- elixir_1_12
+- elixir_1_13
+- elixir_1_14
+- elixir_1_16
+- elvis-erlang
+- erlang (erlang_25)
+- erlang-ls
+- erlang_javac
+- erlang_nox
+- erlang_odbc
+- erlang_odbc_javac
+- erlfmt
+- lfe (lfe_2_1)
+- livebook
+- mercury
+- mix2nix
+- mobilizon
+- notmuch-bower
+- plausible
+- pleroma
+- rabbitmq-server
+- rabbitmq-server.doc
+- rabbitmq-server.man
+- rebar
+- rebar3
+- sonic-pi
+- tsung
+- wings
+- yaws

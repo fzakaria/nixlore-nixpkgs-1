@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-23.11] gofumpt: 0.3.1 -> 0.5.0, refactor
-Date: Mon, 01 Jan 2024 14:30:35 +0000
-Message-ID: <274492.closed.1704119435@nixpkgs.nixlore.dev>
-In-Reply-To: <274492@nixpkgs.nixlore.dev>
-References: <274492@nixpkgs.nixlore.dev>
+Subject: Re: rustPlatform: unsupported features causing build failure
+Date: Mon, 01 Jan 2024 15:42:51 +0000
+Message-ID: <274490.closed.1704123771@nixpkgs.nixlore.dev>
+In-Reply-To: <274490@nixpkgs.nixlore.dev>
+References: <274490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274492
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274490
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

@@ -1,38 +1,28 @@
-From: "Yongun Seong" <nevivurn@nevi.dev>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsvm: fix shared library filename
-Date: Mon, 01 Jan 2024 12:07:59 +0000
-Message-ID: <278051.patch.c685acbdccb5@nixpkgs.nixlore.dev>
-In-Reply-To: <278051@nixpkgs.nixlore.dev>
-References: <278051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gprename: init at 20230429
+Date: Mon, 01 Jan 2024 12:10:18 +0000
+Message-ID: <277935.rc1439016402@nixpkgs.nixlore.dev>
+In-Reply-To: <277935.patch.934dd380bf23@nixpkgs.nixlore.dev>
+References: <277935@nixpkgs.nixlore.dev> <277935.patch.934dd380bf23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278051/commits/c685acbdccb5899a5d68d74d44d82f81c54ca1d2
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277935#discussion_r1439016402
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libsvm/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gp/gprename/package.nix b/pkgs/by-name/gp/gprename/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +    moreutils
+> +  ];
+> +
+> +  postPatch = ''
+> +    # dont do desktop-file-install and update-desktop-database
 
-diff --git a/pkgs/development/libraries/libsvm/default.nix b/pkgs/development/libraries/libsvm/default.nix
-index ca97bdbec891..cd14660fb9f7 100644
---- a/pkgs/development/libraries/libsvm/default.nix
-+++ b/pkgs/development/libraries/libsvm/default.nix
-@@ -29,12 +29,13 @@ stdenv.mkDerivation rec {
-     let
-       libSuff = stdenv.hostPlatform.extensions.sharedLibrary;
-       soVersion = "3";
-+      libName = if stdenv.isDarwin then "libsvm.${soVersion}${libSuff}" else "libsvm${libSuff}.${soVersion}";
-     in
-     ''
-       runHook preInstall
- 
--      install -D libsvm.so.${soVersion} $out/lib/libsvm.${soVersion}${libSuff}
--      ln -s $out/lib/libsvm.${soVersion}${libSuff} $out/lib/libsvm${libSuff}
-+      install -D libsvm.so.${soVersion} $out/lib/${libName}
-+      ln -s $out/lib/${libName} $out/lib/libsvm${libSuff}
- 
-       install -Dt $bin/bin/ svm-scale svm-train svm-predict
- 
+```suggestion
+```

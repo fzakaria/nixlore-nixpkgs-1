@@ -1,38 +1,83 @@
 From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.oelint-parser: 2.12.3 -> 2.13.3
-Date: Mon, 01 Jan 2024 21:21:31 +0000
-Message-ID: <278144.patch.3664b7b8cb61@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bitbake-language-server: 0.0.6 -> 0.0.7
+Date: Mon, 01 Jan 2024 21:21:32 +0000
+Message-ID: <278144.patch.c42cd5e32c1c@nixpkgs.nixlore.dev>
 In-Reply-To: <278144@nixpkgs.nixlore.dev>
 References: <278144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278144/commits/3664b7b8cb618ca790e19349b0b1bc8ada486708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278144/commits/c42cd5e32c1c87d29b4d7c16feef8b7bc7c08cef
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/oelint-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../bi/bitbake-language-server/package.nix    | 33 +++----------------
+ 1 file changed, 5 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oelint-parser/default.nix b/pkgs/development/python-modules/oelint-parser/default.nix
-index 6b415cf9f52a..28119b04eed3 100644
---- a/pkgs/development/python-modules/oelint-parser/default.nix
-+++ b/pkgs/development/python-modules/oelint-parser/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/bi/bitbake-language-server/package.nix b/pkgs/by-name/bi/bitbake-language-server/package.nix
+index 8d314053e7bc..4847f3464b0d 100644
+--- a/pkgs/by-name/bi/bitbake-language-server/package.nix
++++ b/pkgs/by-name/bi/bitbake-language-server/package.nix
+@@ -2,55 +2,32 @@
+ , nix-update-script
+ , python3
+ , fetchFromGitHub
+-, cmake
+-, ninja
+ }:
+-let
+-  tree-sitter-bitbake = fetchFromGitHub {
+-    owner = "amaanq";
+-    repo = "tree-sitter-bitbake";
+-    rev = "v1.0.0";
+-    hash = "sha256-HfWUDYiBCmtlu5fFX287BSDHyCiD7gqIVFDTxH5APAE=";
+-  };
+-in
++
+ python3.pkgs.buildPythonApplication rec {
+   pname = "bitbake-language-server";
+-  version = "0.0.6";
++  version = "0.0.7";
+   format = "pyproject";
  
- buildPythonPackage rec {
-   pname = "oelint-parser";
--  version = "2.12.3";
-+  version = "2.13.3";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "oelint_parser";
--    hash = "sha256-fzHEy9/BxstPAYhVTG0o7Gn2D9UKuSZvI0X5ynZ+oEk=";
-+    hash = "sha256-pjonw0VZlDK3xf8cfgn+qT4jZSYD8wRSDLz1Go9Y5so=";
+   src = fetchFromGitHub {
+     owner = "Freed-Wu";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-UOeOvaQplDn7jM+3sUZip1f05TbczoaRQKMxVm+euDU=";
++    hash = "sha256-FQKZtrzfjEkAIyzrJvI7qiB4gV2yAH9w1fwO6oLPhNc=";
    };
  
-   buildInputs = [ pip ];
+   nativeBuildInputs = with python3.pkgs; [
+-    cmake
+-    ninja
+-    pathspec
+-    pyproject-metadata
+-    scikit-build-core
+     setuptools-scm
++    setuptools-generate
+   ];
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+-    lsprotocol
+-    platformdirs
++    oelint-parser
+     pygls
+-    tree-sitter
+   ];
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+-  # The scikit-build-core runs CMake internally so we must let it run the configure step itself.
+-  dontUseCmakeConfigure = true;
+-  SKBUILD_CMAKE_ARGS = lib.strings.concatStringsSep ";" [
+-    "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
+-    "-DFETCHCONTENT_QUIET=OFF"
+-    "-DFETCHCONTENT_SOURCE_DIR_TREE-SITTER-BITBAKE=${tree-sitter-bitbake}"
+-  ];
+-
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = with lib; {

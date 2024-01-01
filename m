@@ -1,34 +1,30 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] davinci-resolve: Copy desktop item to FHS env
-Date: Mon, 01 Jan 2024 23:29:34 +0000
-Message-ID: <278164.patch.d19f0f5b15f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] davinci-resolve: Fix incorrect mainProgram for studio
+Date: Mon, 01 Jan 2024 23:29:35 +0000
+Message-ID: <278164.patch.51e585c4763a@nixpkgs.nixlore.dev>
 In-Reply-To: <278164@nixpkgs.nixlore.dev>
 References: <278164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278164/commits/d19f0f5b15f663df3dcb3ff93b46ef028b87a8af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278164/commits/51e585c4763a378e14f1bccc0743c6bc2b3af47c
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/davinci-resolve/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/video/davinci-resolve/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
-index 86ff8786e566..c65e5a652841 100644
+index c65e5a652841..381fa3e04c8c 100644
 --- a/pkgs/applications/video/davinci-resolve/default.nix
 +++ b/pkgs/applications/video/davinci-resolve/default.nix
-@@ -254,6 +254,11 @@ buildFHSEnv {
-     ''
-   }";
- 
-+  extraInstallCommands = ''
-+    mkdir -p $out/share/applications
-+    ln -s ${davinci}/share/applications/*.desktop $out/share/applications/
-+  '';
-+
-   passthru = {
-     inherit davinci;
-     updateScript = lib.getExe (writeShellApplication {
+@@ -289,6 +289,6 @@ buildFHSEnv {
+     maintainers = with maintainers; [ amarshall jshcmpbll orivej ];
+     platforms = [ "x86_64-linux" ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    mainProgram = "davinci-resolve";
++    mainProgram = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
+   };
+ }

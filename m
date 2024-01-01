@@ -1,8 +1,8 @@
 From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: ALVR
-Date: Mon, 01 Jan 2024 16:29:48 +0000
-Message-ID: <278019.closed.1704126588@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jan 2024 16:29:57 +0000
+Message-ID: <278019.closed.1704126597@nixpkgs.nixlore.dev>
 In-Reply-To: <278019@nixpkgs.nixlore.dev>
 References: <278019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

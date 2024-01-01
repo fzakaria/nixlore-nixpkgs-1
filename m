@@ -1,92 +1,152 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "Doosty" <Doosty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tecla: refactor and adopt
-Date: Mon, 01 Jan 2024 13:46:26 +0000
-Message-ID: <278066.patch.d5524221a8a6@nixpkgs.nixlore.dev>
-In-Reply-To: <278066@nixpkgs.nixlore.dev>
-References: <278066@nixpkgs.nixlore.dev>
+Subject: Apache Guacamole Extensions
+Date: Mon, 01 Jan 2024 13:49:01 +0000
+Message-ID: <278067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278066/commits/d5524221a8a6dbee7d2719141772c055db2b2a45
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278067
+X-GitHub-Login: Doosty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- finalAttrs design pattern
-- split man output
-- update meta
-  - license
-  - longDescription
-  - changelog
-- adoption by AndersonTorres
----
- pkgs/by-name/te/tecla/package.nix | 44 ++++++++++++++++++++++++++-----
- 1 file changed, 37 insertions(+), 7 deletions(-)
+## Problem
 
-diff --git a/pkgs/by-name/te/tecla/package.nix b/pkgs/by-name/te/tecla/package.nix
-index 4c6ec8e01691..03631469889b 100644
---- a/pkgs/by-name/te/tecla/package.nix
-+++ b/pkgs/by-name/te/tecla/package.nix
-@@ -1,14 +1,19 @@
--{ lib, stdenv, fetchurl }:
-+{ lib
-+, stdenv
-+, fetchurl
-+}:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "tecla";
-   version = "1.6.3";
- 
-   src = fetchurl {
--    url = "https://www.astro.caltech.edu/~mcs/tecla/libtecla-${version}.tar.gz";
--    sha256 = "06pfq5wa8d25i9bdjkp4xhms5101dsrbg82riz7rz1a0a32pqxgj";
-+    url = "https://www.astro.caltech.edu/~mcs/tecla/libtecla-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-8nV8xVBAhZ/Pj1mgt7JuAYSiK+zkTtlWikU0pHjB7ho=";
-   };
- 
-+  outputs = [ "out" "man" ];
-+
-   postPatch = ''
-     substituteInPlace install-sh \
-       --replace "stripprog=" "stripprog=\$STRIP # "
-@@ -19,10 +24,35 @@ stdenv.mkDerivation rec {
-   };
- 
-   meta = {
--    description = "Command-line editing library";
-     homepage = "https://www.astro.caltech.edu/~mcs/tecla/";
--    license = "as-is";
-+    description = "Command-line editing library";
-+    longDescription = ''
-+       The tecla library provides UNIX and LINUX programs with interactive
-+       command line editing facilities, similar to those of the UNIX tcsh
-+       shell. In addition to simple command-line editing, it supports recall of
-+       previously entered command lines, TAB completion of file names or other
-+       tokens, and in-line wild-card expansion of filenames. The internal
-+       functions which perform file-name completion and wild-card expansion are
-+       also available externally for optional use by programs.
-+
-+       In addition, the library includes a path-searching module. This allows an
-+       application to provide completion and lookup of files located in UNIX
-+       style paths. Although not built into the line editor by default, it can
-+       easily be called from custom tab-completion callback functions. This was
-+       originally conceived for completing the names of executables and
-+       providing a way to look up their locations in the user's PATH environment
-+       variable, but it can easily be asked to look up and complete other types
-+       of files in any list of directories.
-+
-+       Note that special care has been taken to allow the use of this library in
-+       threaded programs. The option to enable this is discussed in the
-+       Makefile, and specific discussions of thread safety are presented in the
-+       included man pages.
-+    '';
-+    changelog = "https://sites.astro.caltech.edu/~mcs/tecla/release.html";
-+    license = with lib.licenses; [ mit ];
-     mainProgram = "enhance";
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-     platforms = lib.platforms.unix;
-   };
--}
-+})
+Extensions need to be manually installed, there is no existing module to enable them easily.
+
+## Proposal
+
+Add documentation on how to install them or create packages&modules to handle all existing extensions.
+
+## My current way of installing them
+
+If anyone is interested how to install two extensions which i believe should be already included by default (postgres and oidc auth), can look at the following:
+```nix
+# NOTES:
+# - this will install pgsql and oidc auth extensions, import the base pgsql schema and create user guacadmin:guacadmin
+# - to ensure a clean state wipe `/tomcat/webapps/guacamole` and clear out the pgsql database, but make sure it exists
+# - oidc auth has a tiny 'Sign in with OpenID' button at the bottom left of the login page
+# - for viewing logs use `sudo watch -n 2 tail -n 20 /var/tomcat/logs/catalina.out`
+
+{ config, pkgs, ... }:
+let
+  app = "guacamole";
+  guacVer = config.services.guacamole-client.package.version;
+  pgsqlVer = "42.7.1"; # https://jdbc.postgresql.org/download/#latest-versions
+
+  pgsqlDriverSrc = pkgs.fetchurl {
+    url = "https://jdbc.postgresql.org/download/postgresql-${pgsqlVer}.jar";
+    sha256 = "sha256-SbupwyANT2Suc5A9Vs4b0Jx0UX3+May0R0VQa0/O3lM=";
+  };
+
+  pgsqlExtension = pkgs.stdenv.mkDerivation {
+    name = "guacamole-auth-jdbc-postgresql-${guacVer}";
+    src = pkgs.fetchurl {
+      url = "https://dlcdn.apache.org/guacamole/${guacVer}/binary/guacamole-auth-jdbc-${guacVer}.tar.gz";
+      sha256 = "sha256-9Fc2so62ZHt+sNK0gzHhLlpDJmH2ERW2PRoFpb0gJE0=";
+    };
+    phases = "unpackPhase installPhase";
+    unpackPhase = ''
+      tar -xzf $src
+    '';
+    installPhase = ''
+      mkdir -p $out
+      cp -r guacamole-auth-jdbc-${guacVer}/postgresql/* $out
+    '';
+  };
+
+  oidcExtension = pkgs.stdenv.mkDerivation {
+    name = "guacamole-auth-sso-openid-${guacVer}";
+    src = pkgs.fetchurl {
+      url = "https://dlcdn.apache.org/guacamole/${guacVer}/binary/guacamole-auth-sso-${guacVer}.tar.gz";
+      sha256 = "sha256-2Kptu0yRBPbF+reEOyO1DDK4RPZ8lTTjFrjQ5d+M/Oo=";
+    };
+    phases = "unpackPhase installPhase";
+    unpackPhase = ''
+      tar -xzf $src
+    '';
+    installPhase = ''
+      mkdir -p $out
+      cp guacamole-auth-sso-${guacVer}/openid/guacamole-auth-sso-openid-${guacVer}.jar $out
+    '';
+  };
+
+  psql = "${pkgs.postgresql}/bin/psql";
+  cat = "${pkgs.coreutils-full}/bin/cat";
+in
+{
+  imports = [ ./config-traefik.nix ];
+
+  services.guacamole-client = {
+    enable = true;
+    enableWebserver = true;
+    package = pkgs.guacamole-client;
+    settings = {
+      guacd-hostname = "192.168.12.241";
+      guacd-port = 4822;
+      domain = "echoinstruments.eu";
+      extension-priority = "*, openid";
+      postgresql-hostname = "localhost";
+      postgresql-database = app;
+      postgresql-username = app;
+      postgresql-password = "";
+      openid-authorization-endpoint = "https://authentik.mydomain.eu/application/o/authorize/";
+      openid-client-id = "redacted";
+      openid-issuer = "https://authentik.mydomain.eu/application/o/guacamole-remote-desktop/";
+      openid-jwks-endpoint = "https://authentik.mydomain.eu/application/o/guacamole-remote-desktop/jwks/";
+      openid-redirect-uri = "https://guacamole.echoinstruments.eu/";
+    };
+  };
+
+  environment.etc."guacamole/extensions/guacamole-auth-sso-openid-${guacVer}.jar".source =
+    "${oidcExtension}/guacamole-auth-sso-openid-${guacVer}.jar";
+
+  environment.etc."guacamole/lib/postgresql-${pgsqlVer}.jar".source = pgsqlDriverSrc;
+
+  environment.etc."guacamole/extensions/guacamole-auth-jdbc-postgresql-${guacVer}.jar".source =
+    "${pgsqlExtension}/guacamole-auth-jdbc-postgresql-${guacVer}.jar";
+    
+  systemd.services."guacamole-pgsql-schema-import" = {
+    enable = true;
+    requires = [ "postgresql.service" ];
+    after = [ "postgresql.service" ];
+    wantedBy = [ "tomcat.service" "multi-user.target" ]; # ??
+    script = ''
+        echo "[guacamole-bootstrapper] Info: checking if database '${app}' exists but is empty..."
+        output=$(${psql} -U ${app} -c "\dt" 2>&1)
+        if [[ $output == "Did not find any relations." ]]; then
+          echo "[guacamole-bootstrapper] Info: installing guacamole postgres database schema..."
+          ${cat} ${pgsqlExtension}/schema/*.sql | ${psql} -U ${app} -d ${app} -f -
+        fi
+    '';
+  };
+
+  services.postgresql = {
+    enableTCPIP = true;
+    port = 5432;
+    authentication = pkgs.lib.mkOverride 10 ''
+      #type database  DBuser  auth-method
+      local all       all     trust
+      #type database DBuser origin-address auth-method
+      host  all      all    127.0.0.1/32   trust
+    '';
+    ensureDatabases = [
+      app
+    ];
+    ensureUsers = [
+      {
+        name = app;
+        ensureDBOwnership = true; # same name db
+      }
+    ];
+  };
+
+  systemd.services."tomcat" = {
+    requires = [ "postgresql.service" ];
+    after = [ "postgresql.service" ];
+  };
+}
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/278067

@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: fix cuda support
-Date: Mon, 01 Jan 2024 15:33:31 +0000
-Message-ID: <277709.merged.1704123211@nixpkgs.nixlore.dev>
-In-Reply-To: <277709@nixpkgs.nixlore.dev>
-References: <277709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quartus-prime-lite: 20.1.1.720 -> 22.1std.2.922
+Date: Mon, 01 Jan 2024 15:35:12 +0000
+Message-ID: <277610.merged.1704123312@nixpkgs.nixlore.dev>
+In-Reply-To: <277610@nixpkgs.nixlore.dev>
+References: <277610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277610
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 001d4966e8e490f7d0ce642458a085e5b2bfbf35.
+Merged into master as 2b01ba92d5dbc20a63443d3afab49121c9413ccb.

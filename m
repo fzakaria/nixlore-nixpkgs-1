@@ -1,17 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
-Date: Mon, 01 Jan 2024 17:18:16 +0000
-Message-ID: <278003.c1873407167@nixpkgs.nixlore.dev>
-In-Reply-To: <278003@nixpkgs.nixlore.dev>
-References: <278003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_24: 24.3.4.14 -> 24.3.4.15
+Date: Mon, 01 Jan 2024 17:18:36 +0000
+Message-ID: <277970.merged.1704129516@nixpkgs.nixlore.dev>
+In-Reply-To: <277970@nixpkgs.nixlore.dev>
+References: <277970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#issuecomment-1873407167
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277970
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think RFC140 is there yet. You need to add `callPackage` into https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/python-packages.nix. Try to keep sorta-alphabetic, although it is already a mess.
-
-And commit subject/PR title will be `python3.pkgs.pysqlite3: init at 0.5.2`. Tooling, including `nixpkgs-review` is using commit subject as guidance on what to build/rebuild.
+Merged into master as 4b81c5f745092a139a79f6f3cebc53864fc0808b.

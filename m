@@ -1,76 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] micropad: 4.4.0 -> 4.5.1
-Date: Mon, 01 Jan 2024 21:19:16 +0000
-Message-ID: <278143.patch.5a5d3a22af6f@nixpkgs.nixlore.dev>
-In-Reply-To: <278143@nixpkgs.nixlore.dev>
-References: <278143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bitbake-language-server: 0.0.6 -> 0.0.7, python310Packages.oelint-parser: 2.12.3 -> 2.13.3
+Date: Mon, 01 Jan 2024 21:21:30 +0000
+Message-ID: <278144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278143/commits/5a5d3a22af6f6cc8eb27cbb934d59e6004d3f62a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278144
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/micropad/default.nix  | 8 ++++----
- pkgs/applications/office/micropad/package.json | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/office/micropad/default.nix b/pkgs/applications/office/micropad/default.nix
-index 8a1b435cf2d4..c693d83c7cfe 100644
---- a/pkgs/applications/office/micropad/default.nix
-+++ b/pkgs/applications/office/micropad/default.nix
-@@ -15,25 +15,25 @@ let
- in
-   mkYarnPackage rec {
-     pname = "micropad";
--    version = "4.4.0";
-+    version = "4.5.1";
- 
-     src = fetchFromGitHub {
-       owner = "MicroPad";
-       repo = "Micropad-Electron";
-       rev = "v${version}";
--      hash = "sha256-VK3sSXYW/Dev7jCdkgrU9PXFbJ6+R2hy6QMRjj6bJ5M=";
-+      hash = "sha256-z+g+FwmoX4Qqf+v4BVLCtfrXwGiAUFlPLQQhp2CMhLU=";
-     };
- 
-     micropad-core = fetchzip {
-       url = "https://github.com/MicroPad/MicroPad-Core/releases/download/v${version}/micropad.tar.xz";
--      hash = "sha256-KfS13p+mjIh7VShVCT6vFuQY0e/EO/sENOx4GPAORHU=";
-+      hash = "sha256-y13PVA/AKKsc5q7NDwZFasb7fOo+56IW8qbTbsm2WWc=";
-     };
- 
-     packageJSON = ./package.json;
- 
-     offlineCache = fetchYarnDeps {
-       yarnLock = "${src}/yarn.lock";
--      hash = "sha256-8M0VZI5I4fLoLLmXkIVeCqouww+CyiXbd+vJc8+2tIs=";
-+      hash = "sha256-ESYSHuHLNsn3EYKIe2p0kg142jyC0USB+Ef//oGeF08=";
-     };
- 
-     nativeBuildInputs = [ copyDesktopItems makeWrapper ]
-diff --git a/pkgs/applications/office/micropad/package.json b/pkgs/applications/office/micropad/package.json
-index 9c392b08205a..8e1ca96a0519 100644
---- a/pkgs/applications/office/micropad/package.json
-+++ b/pkgs/applications/office/micropad/package.json
-@@ -1,6 +1,6 @@
- {
-   "name": "micropad",
--  "version": "4.4.0",
-+  "version": "4.5.1",
-   "description": "A powerful note-taking app that helps you organise + take notes without restrictions.",
-   "main": "main.js",
-   "scripts": {
-@@ -28,8 +28,8 @@
-     "@types/mime": "^3.0.1",
-     "@types/node": "^18.7.18",
-     "@types/typo-js": "^1.2.1",
--    "electron": "^27.0.2",
--    "electron-builder": "^24.6.4",
-+    "electron": "^28.1.0",
-+    "electron-builder": "^24.9.1",
-     "typescript": "~5.2.2"
-   },
-   "dependencies": {
+The new `bitbake-language-server` release uses `oelint-parser`, but it requires the 2.13.x release so the update.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278144
+base-commit: 66ea36d4d3c40d88118df80d4a78c39fb115f52a

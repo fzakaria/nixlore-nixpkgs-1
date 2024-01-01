@@ -1,67 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cansina: init at 0.9
-Date: Mon, 01 Jan 2024 11:08:26 +0000
-Message-ID: <278048.patch.2e55cb9b289c@nixpkgs.nixlore.dev>
-In-Reply-To: <278048@nixpkgs.nixlore.dev>
-References: <278048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
+Date: Mon, 01 Jan 2024 11:09:30 +0000
+Message-ID: <278003.rc1439007284@nixpkgs.nixlore.dev>
+In-Reply-To: <278003.rc1438961720@nixpkgs.nixlore.dev>
+References: <278003@nixpkgs.nixlore.dev> <278003.rc1438961720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278048/commits/2e55cb9b289cef71a988fbaf0db4a4c12ee6a7c6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#discussion_r1439007284
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Web Content Discovery Tool
+> diff --git a/pkgs/development/python-modules/pysqlite3/default.nix b/pkgs/development/python-modules/pysqlite3/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +, sqlite
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pysqlite3";
+> +  version = "0.5.2";
+> +
+> +  src = fetchPypi {
 
-https://github.com/deibit/cansina
----
- pkgs/by-name/ca/cansina/package.nix | 39 +++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/ca/cansina/package.nix
-
-diff --git a/pkgs/by-name/ca/cansina/package.nix b/pkgs/by-name/ca/cansina/package.nix
-new file mode 100644
-index 000000000000..11e8d9fad487
---- /dev/null
-+++ b/pkgs/by-name/ca/cansina/package.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "cansina";
-+  version = "0.9";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "deibit";
-+    repo = "cansina";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-vDlYJSRBVFtEdE/1bN8PniFYkpggIKMcEakphHmaTos=";
-+  };
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    asciitree
-+    requests
-+  ];
-+
-+  pythonImportsCheck = [
-+    "cansina"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Web Content Discovery Tool";
-+    homepage = "https://github.com/deibit/cansina";
-+    changelog = "https://github.com/deibit/cansina/blob/${version}/CHANGELOG.md";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+    mainProgram = "cansina";
-+  };
-+}
+Thank you for the suggestion. Why should I use `fetchFromGitHub` instead of `fetchPypi` for this kind of packages?

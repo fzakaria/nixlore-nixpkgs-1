@@ -1,30 +1,21 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/oomd: add missing section to use slice
-Date: Mon, 01 Jan 2024 21:33:39 +0000
-Message-ID: <278147.patch.27468aae9608@nixpkgs.nixlore.dev>
-In-Reply-To: <278147@nixpkgs.nixlore.dev>
-References: <278147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlelf: init at 0.3
+Date: Mon, 01 Jan 2024 21:34:04 +0000
+Message-ID: <278142.r1799868169@nixpkgs.nixlore.dev>
+In-Reply-To: <278142@nixpkgs.nixlore.dev>
+References: <278142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278147/commits/27468aae960881071e431e734fbba10fb800a574
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278142#pullrequestreview-1799868169
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/systemd/oomd.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/nixos/modules/system/boot/systemd/oomd.nix b/nixos/modules/system/boot/systemd/oomd.nix
-index 2697b3207ee2..000b18c01609 100644
---- a/nixos/modules/system/boot/systemd/oomd.nix
-+++ b/nixos/modules/system/boot/systemd/oomd.nix
-@@ -61,6 +61,7 @@ in {
-     };
-     systemd.user.units."slice" = lib.mkIf cfg.enableUserSlices {
-       text = ''
-+        [Slice]
-         ManagedOOMMemoryPressure=kill
-         ManagedOOMMemoryPressureLimit=80%
-       '';
+Hi, welcome to nixpkgs!
+This is some awesome work, very clean :D
+Don't really have anything to complain about.
+
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>

@@ -1,17 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [24.05] nixos/release: drop i686-linux support
-Date: Mon, 01 Jan 2024 14:32:43 +0000
-Message-ID: <266164.c1873351440@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jan 2024 18:27:47 +0000
+Message-ID: <266164.c1873429644@nixpkgs.nixlore.dev>
 In-Reply-To: <266164@nixpkgs.nixlore.dev>
 References: <266164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266164#issuecomment-1873351440
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266164#issuecomment-1873429644
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you think we need some kind of wider feedback from community before proceeding with reducing i686 builds? I'm interested in this, because I believe it would noticeably ease burden on our build infra (especially the NixOS tests seem like a bad tradeoff for i686).
+Our [RFC](https://github.com/NixOS/rfcs/blob/master/rfcs/0046-platform-support-tiers.md#tier-3-1) says that stdenv for i686 should be a channel blocker.  That sounds fine to me, as we still want to keep building packages like wine or steam anyway.  But to keep the promise, we'd need to amend the channel blocking set. 
 
-No, I think we can proceed at dropping i686-linux now.
+- `tested` in nixos/release-combined.nix
+  EDIT: added i686 mesa in there within this PR.
+- and perhaps also `unstable` in pkgs/top-level/release.nix &ndash; otherwise I don't think this promise was (and will be) kept for the `nixpkgs-unstable` channel

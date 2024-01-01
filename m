@@ -1,12 +1,12 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] linux_testing: 6.7-rc7 -> 6.7-rc8
-Date: Mon, 01 Jan 2024 15:54:13 +0000
-Message-ID: <278085.patch.8a201b3ab68b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] linux_6_6: 6.6.8 -> 6.6.9
+Date: Mon, 01 Jan 2024 15:54:14 +0000
+Message-ID: <278085.patch.1557004f61c4@nixpkgs.nixlore.dev>
 In-Reply-To: <278085@nixpkgs.nixlore.dev>
 References: <278085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278085/commits/8a201b3ab68ba7397649641d4b4acb030af2068f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278085/commits/1557004f61c46cd0a6c496c46fc95a227da9f580
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,16 +17,16 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 13fd2ed4d371..d0534cc6afe1 100644
+index d0534cc6afe1..22dbf7c82599 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "6.7-rc7",
--        "hash": "sha256:1w1np05mqyviykj0gyx6z2l9ql4f909dy0ximh0gkcpkgy6zz9qc"
-+        "version": "6.7-rc8",
-+        "hash": "sha256:02drhwl3f53y97gimgclz61zsa57v29vphkbrzr4cwmz4sh1vngk"
+@@ -32,7 +32,7 @@
+         "hash": "sha256:0iaaqdkszmfarvjfszc9rf7y9zsv3w82934xmvmzmsbiz86547ca"
      },
-     "6.5": {
-         "version": "6.5.13",
+     "6.6": {
+-        "version": "6.6.8",
+-        "hash": "sha256:05i4ayj9wyjkd1s8ixx7bxwcyagqyx8rhj1zvbc3cjqyw4sc8djh"
++        "version": "6.6.9",
++        "hash": "sha256:1cs8ym3yq9czjx6sbxpmn16l6a577mc4c1ff7nk1p2gw1jpnbg4f"
+     }
+ }

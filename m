@@ -1,19 +1,17 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dq: 20230101 -> 20240101
-Date: Mon, 01 Jan 2024 13:02:07 +0000
-Message-ID: <278052.c1873319178@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jan 2024 13:10:26 +0000
+Message-ID: <278052.r1799801570@nixpkgs.nixlore.dev>
 In-Reply-To: <278052@nixpkgs.nixlore.dev>
 References: <278052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278052#issuecomment-1873319178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278052#pullrequestreview-1799801570
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278052` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- dq
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

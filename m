@@ -1,18 +1,17 @@
-From: "danilo-alm" <danilo-alm@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Snapshot cannot play camera stream
-Date: Mon, 01 Jan 2024 01:08:53 +0000
-Message-ID: <261217.c1873082766@nixpkgs.nixlore.dev>
-In-Reply-To: <261217@nixpkgs.nixlore.dev>
-References: <261217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bruno: package from source
+Date: Mon, 01 Jan 2024 10:32:21 +0000
+Message-ID: <261139.r1799772496@nixpkgs.nixlore.dev>
+In-Reply-To: <261139@nixpkgs.nixlore.dev>
+References: <261139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261217#issuecomment-1873082766
-X-GitHub-Login: danilo-alm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261139#pullrequestreview-1799772496
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably not a Nix problem, the same is happening with me on Arch. Starting from terminal triggered a pop up asking for camera access, but nothing changed. After the pop up, "Camera" (snapshot) was listed untoggled (no access) under settings -> privacy -> cameras; I checked it but nothing changed again.
+Approved.
 
-edit: I forgot to mention: cheese works as expected.
-edit: for some reason, it's working fine after reboot. No upgrade was performed.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

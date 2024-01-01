@@ -1,47 +1,103 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Tecla: adopt
-Date: Mon, 01 Jan 2024 13:46:24 +0000
-Message-ID: <278066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tecla: migrate to by-name hierarchy
+Date: Mon, 01 Jan 2024 13:46:25 +0000
+Message-ID: <278066.patch.c427b7a82456@nixpkgs.nixlore.dev>
+In-Reply-To: <278066@nixpkgs.nixlore.dev>
+References: <278066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278066/commits/c427b7a82456779d703e9f5f048467b6fb6872e6
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/te/tecla/package.nix            | 28 ++++++++++++++++++++
+ pkgs/development/libraries/tecla/default.nix | 28 --------------------
+ pkgs/top-level/all-packages.nix              |  2 --
+ 3 files changed, 28 insertions(+), 30 deletions(-)
+ create mode 100644 pkgs/by-name/te/tecla/package.nix
+ delete mode 100644 pkgs/development/libraries/tecla/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278066
-base-commit: d7c5da1fa12af001be104bdd22582d0ef3e8282d
+diff --git a/pkgs/by-name/te/tecla/package.nix b/pkgs/by-name/te/tecla/package.nix
+new file mode 100644
+index 000000000000..4c6ec8e01691
+--- /dev/null
++++ b/pkgs/by-name/te/tecla/package.nix
+@@ -0,0 +1,28 @@
++{ lib, stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  pname = "tecla";
++  version = "1.6.3";
++
++  src = fetchurl {
++    url = "https://www.astro.caltech.edu/~mcs/tecla/libtecla-${version}.tar.gz";
++    sha256 = "06pfq5wa8d25i9bdjkp4xhms5101dsrbg82riz7rz1a0a32pqxgj";
++  };
++
++  postPatch = ''
++    substituteInPlace install-sh \
++      --replace "stripprog=" "stripprog=\$STRIP # "
++  '';
++
++  env = lib.optionalAttrs stdenv.cc.isClang {
++    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
++  };
++
++  meta = {
++    description = "Command-line editing library";
++    homepage = "https://www.astro.caltech.edu/~mcs/tecla/";
++    license = "as-is";
++    mainProgram = "enhance";
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/development/libraries/tecla/default.nix b/pkgs/development/libraries/tecla/default.nix
+deleted file mode 100644
+index 4c6ec8e01691..000000000000
+--- a/pkgs/development/libraries/tecla/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib, stdenv, fetchurl }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "tecla";
+-  version = "1.6.3";
+-
+-  src = fetchurl {
+-    url = "https://www.astro.caltech.edu/~mcs/tecla/libtecla-${version}.tar.gz";
+-    sha256 = "06pfq5wa8d25i9bdjkp4xhms5101dsrbg82riz7rz1a0a32pqxgj";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace install-sh \
+-      --replace "stripprog=" "stripprog=\$STRIP # "
+-  '';
+-
+-  env = lib.optionalAttrs stdenv.cc.isClang {
+-    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
+-  };
+-
+-  meta = {
+-    description = "Command-line editing library";
+-    homepage = "https://www.astro.caltech.edu/~mcs/tecla/";
+-    license = "as-is";
+-    mainProgram = "enhance";
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a509bf8a4995..d9003358c6e6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25323,8 +25323,6 @@ with pkgs;
+ 
+   tdlib = callPackage ../development/libraries/tdlib { };
+ 
+-  tecla = callPackage ../development/libraries/tecla { };
+-
+   tectonic = callPackage ../tools/typesetting/tectonic/wrapper.nix { };
+ 
+   tectonic-unwrapped = callPackage ../tools/typesetting/tectonic {

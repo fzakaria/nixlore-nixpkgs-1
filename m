@@ -1,27 +1,22 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hyprprop: init at 1.0-20230314
-Date: Mon, 01 Jan 2024 21:59:06 +0000
-Message-ID: <278114.rc1439089842@nixpkgs.nixlore.dev>
-In-Reply-To: <278114.patch.3a12c0243122@nixpkgs.nixlore.dev>
-References: <278114@nixpkgs.nixlore.dev> <278114.patch.3a12c0243122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlelf: init at 0.3
+Date: Mon, 01 Jan 2024 22:02:24 +0000
+Message-ID: <278142.c1873497404@nixpkgs.nixlore.dev>
+In-Reply-To: <278142@nixpkgs.nixlore.dev>
+References: <278142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278114#discussion_r1439089842
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278142#issuecomment-1873497404
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -14045,6 +14045,12 @@
-> [...]
->      name = "Pacien Tran-Girard";
->    };
-> +  pacificviking = {
-> +    email = "johnhaoallwood@gmail.com";
-> +    github = "PacificViking";
-> +    githubId = 32098177;
-> +    name = "John Hao";
-> +  };
+> These comments are in line with the [python packaging documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-function-buildpythonpackage-function), so they are fine and should stay.
 
-please split this into it's own commit called `maintainers: add pacificviking`
+This is an example code, indeed a typical tutorial, with a clear intention of teaching.
+Such comments in tutorial code are not meant to be replicated on production code.
+Comments in production code have another different purpose, namely to provide useful info about the code that is not obvious by a mere reading.
+An example is the one right before `disabledTestPaths`.
+
+On the other hand, your next suggestion of using `with python3Packages` will obviate this.

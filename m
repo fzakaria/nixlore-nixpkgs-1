@@ -1,19 +1,28 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] functionalplus: 0.2.20-p0 -> 0.2.22
-Date: Mon, 01 Jan 2024 19:15:54 +0000
-Message-ID: <278096.c1873445417@nixpkgs.nixlore.dev>
-In-Reply-To: <278096@nixpkgs.nixlore.dev>
-References: <278096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hyprprop: init at 1.0-20230314
+Date: Mon, 01 Jan 2024 19:17:50 +0000
+Message-ID: <278114.rc1439073822@nixpkgs.nixlore.dev>
+In-Reply-To: <278114.r1799854526@nixpkgs.nixlore.dev>
+References: <278114@nixpkgs.nixlore.dev> <278114.r1799854526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278096#issuecomment-1873445417
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278114#discussion_r1439073822
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278096` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/wayland/hyprevents/default.nix b/pkgs/tools/wayland/hyprevents/default.nix
+> @@ -0,0 +1,40 @@
+> +{ fetchgit, lib, makeWrapper, stdenv, hyprland, bash }:
 
-  1 package built:
-
-- functionalplus
+Nit: Separate lines makes this easier to diff later
+```suggestion
+{ fetchgit
+, lib
+, makeWrapper
+, stdenv
+, hyprland
+, bash
+}:
+```

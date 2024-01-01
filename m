@@ -1,51 +1,61 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] c-blosc: 1.21.1 -> 1.21.5
-Date: Mon, 01 Jan 2024 16:55:33 +0000
-Message-ID: <278095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] c-blosc: 1.21.1 -> 1.21.5
+Date: Mon, 01 Jan 2024 16:55:34 +0000
+Message-ID: <278095.patch.18ee31152a86@nixpkgs.nixlore.dev>
+In-Reply-To: <278095@nixpkgs.nixlore.dev>
+References: <278095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278095/commits/18ee31152a86519ecf045c9bf4580a0b5c8ac245
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This hasn't been updated in quite a while.
-
-There's also now a c-blosc2 which we should create a package for. Not sure how compatible it is - it's maintained in a different tree.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/libraries/c-blosc/default.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278095
-base-commit: e55b4c1ec75d032bbe0d28f70260fbdb3f7fbbe5
+diff --git a/pkgs/development/libraries/c-blosc/default.nix b/pkgs/development/libraries/c-blosc/default.nix
+index b03f3be904cb..7add6c636a70 100644
+--- a/pkgs/development/libraries/c-blosc/default.nix
++++ b/pkgs/development/libraries/c-blosc/default.nix
+@@ -1,16 +1,28 @@
+-{ lib, stdenv, fetchFromGitHub, cmake }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "c-blosc";
+-  version = "1.21.1";
++  version = "1.21.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Blosc";
+     repo = "c-blosc";
+     rev = "v${version}";
+-    sha256 = "sha256-6SKEyciwDOxcbO8chvmxrLCxLkc93zxo6eH0c/lRyT8=";
++    sha256 = "sha256-bz922lWiap3vMy8qS9dmXa8zUg5NJlg0bx3+/xz7QAk=";
+   };
+ 
++  # https://github.com/NixOS/nixpkgs/issues/144170
++  postPatch = ''
++    sed -i -E \
++      -e '/^libdir[=]/clibdir=@CMAKE_INSTALL_FULL_LIBDIR@' \
++      -e '/^includedir[=]/cincludedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@' \
++      blosc.pc.in
++  '';
++
+   nativeBuildInputs = [ cmake ];
+ 
+   meta = with lib; {
+@@ -18,5 +30,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.blosc.org";
+     license = licenses.bsd3;
+     platforms = platforms.all;
++    maintainers = with maintainers; [ ris ];
+   };
+ }

@@ -1,51 +1,35 @@
-From: "PacificViking" <PacificViking@users.noreply.github.com>
+From: "John Hao" <johnhaoallwood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] hyprprop: init at 1.0-20230314
-Date: Mon, 01 Jan 2024 18:35:02 +0000
-Message-ID: <278114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add pacificviking
+Date: Mon, 01 Jan 2024 18:35:03 +0000
+Message-ID: <278114.patch.3a12c0243122@nixpkgs.nixlore.dev>
+In-Reply-To: <278114@nixpkgs.nixlore.dev>
+References: <278114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278114/commits/3a12c0243122af23226b3fe58852485335566146
 X-GitHub-Login: PacificViking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added hyprprop and its dependency hyprevents
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Note: hyprevents is probably only ever used for hyprprop, and I didn't test it independently of hyprprop. I'm only keeping them separate because its how packages work, hence the same pull request for the two packages.
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278114
-base-commit: f33605f8138bcbd90f27af19c83c8cee1647a778
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d274e79238f1..118d6998e48a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14008,6 +14008,12 @@
+     githubId = 1449319;
+     name = "Pacien Tran-Girard";
+   };
++  pacificviking = {
++    email = "johnhaoallwood@gmail.com";
++    github = "PacificViking";
++    githubId = 32098177;
++    name = "John Hao";
++  };
+   pacman99 = {
+     email = "pachum99@gmail.com";
+     matrix = "@pachumicchu:myrdd.info";

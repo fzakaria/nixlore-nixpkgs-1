@@ -1,26 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p11-kit: Fix builds on non-NixOS systems (single-user install)
-Date: Mon, 01 Jan 2024 17:14:39 +0000
-Message-ID: <278099.rc1439060857@nixpkgs.nixlore.dev>
-In-Reply-To: <278099.patch.a9323a371bf6@nixpkgs.nixlore.dev>
-References: <278099@nixpkgs.nixlore.dev> <278099.patch.a9323a371bf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bookletimposer: remove + maintainer email address update
+Date: Mon, 01 Jan 2024 17:17:04 +0000
+Message-ID: <278100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278099#discussion_r1439060857
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278100
+X-GitHub-Login: necessarily-equal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
-> @@ -63,6 +63,13 @@ stdenv.mkDerivation rec {
->      ]))
->    ];
->  
-> +  # Tests run in fakeroot for non-root users
-> +  preCheck = ''
-> +    if [ "$(id -u)" != "0" ]; then
+## Description of changes
 
-Does this break things if we set this variable always? Otherwise people on just nixos cannot know, if it continue to works on other platforms.
+As the NixOS package maintainer, I recommend deleting the BookletImposer package. This PR deletes BookletImposer, as it is now broken both on unstable and 23.11, and seems unmaintained.
 
-Alsop lease follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) when naming your commits.
+The package stopped working with PyPDF 3.0, which NixOS now uses. The forge is now down, and I tried contacting the author by mail without answer as of today. I think removing this package from unstable and 23.11 makes sense.
+
+## Things done
+
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+## Questions
+
+1. Should I delete the package in stable as well? In that case, can somebody add the "stable-backport" label to this PR? (I assume this would cherry-pick cleanly)
+2. Under which section should I add an entry in the release notes? I don't see a "breaking change" or "package removal" section here: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md
+3. If we backport this to stable, should this also be added to the 23.11 release notes?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278100
+base-commit: f1b28a69e1fe9552dd238a78586f76b3a89463a2

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] miniaudicle: 1.5.0.7 -> 1.5.2.0
-Date: Mon, 01 Jan 2024 15:08:13 +0000
-Message-ID: <278041.merged.1704121693@nixpkgs.nixlore.dev>
-In-Reply-To: <278041@nixpkgs.nixlore.dev>
-References: <278041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] squid: add patches for several CVEs
+Date: Mon, 01 Jan 2024 15:08:46 +0000
+Message-ID: <277760.merged.1704121726@nixpkgs.nixlore.dev>
+In-Reply-To: <277760@nixpkgs.nixlore.dev>
+References: <277760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278041
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277760
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 3dcd0fd6ae6d73a3b57a0d5e400c09566de994bf.
+Merged into release-23.11 as 6848b2dbe15a275425680d61a63b0d37bf7e5e23.

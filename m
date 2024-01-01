@@ -1,26 +1,19 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tftui: init at v0.9
-Date: Mon, 01 Jan 2024 15:06:43 +0000
-Message-ID: <272013.r1799822684@nixpkgs.nixlore.dev>
-In-Reply-To: <272013@nixpkgs.nixlore.dev>
-References: <272013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] slurm: 23.02.6.1 -> 23.11.0.1
+Date: Mon, 01 Jan 2024 16:21:42 +0000
+Message-ID: <271865.r1799833209@nixpkgs.nixlore.dev>
+In-Reply-To: <271865@nixpkgs.nixlore.dev>
+References: <271865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272013#pullrequestreview-1799822684
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271865#pullrequestreview-1799833209
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Result of `nixpkgs-review pr 272013` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Yes, I don't see any reason to hold this
 
-  2 packages built:
-
-- tftui
-- tftui.dist
-
-Otherwise lgtm.
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>

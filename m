@@ -1,32 +1,45 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kiwitalk: init at 0.5.1
-Date: Mon, 01 Jan 2024 21:55:54 +0000
-Message-ID: <269182.rc1439089480@nixpkgs.nixlore.dev>
-In-Reply-To: <269182.patch.937e233218b9@nixpkgs.nixlore.dev>
-References: <269182@nixpkgs.nixlore.dev> <269182.patch.937e233218b9@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jan 2024 21:59:30 +0000
+Message-ID: <269182.r1799870187@nixpkgs.nixlore.dev>
+In-Reply-To: <269182@nixpkgs.nixlore.dev>
+References: <269182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269182#discussion_r1439089480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269182#pullrequestreview-1799870187
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kiwitalk/package.nix b/pkgs/by-name/ki/kiwitalk/package.nix
-> @@ -0,0 +1,137 @@
-> [...]
-> +    mv target/release/bundle/deb/*/data/usr/ $out
-> +  '';
-> +
-> +  postInstall = ''
-> +    install -DT backend/bin/app/icons/512x512.png $out/share/icons/hicolor/512x512/apps/kiwi-talk.png
-> +    install -DT backend/bin/app/icons/256x256.png $out/share/icons/hicolor/256x256/apps/kiwi-talk.png
-> +    install -DT backend/bin/app/icons/128x128.png $out/share/icons/hicolor/128x128/apps/kiwi-talk.png
-> +    install -DT backend/bin/app/icons/32x32.png $out/share/icons/hicolor/32x32/apps/kiwi-talk.png
+Result of `nixpkgs-review pr 269182` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    install -Dm644 -T backend/bin/app/icons/512x512.png $out/share/icons/hicolor/512x512/apps/kiwi-talk.png
-    install -Dm644 -T backend/bin/app/icons/256x256.png $out/share/icons/hicolor/256x256/apps/kiwi-talk.png
-    install -Dm644 -T backend/bin/app/icons/128x128.png $out/share/icons/hicolor/128x128/apps/kiwi-talk.png
-    install -Dm644 -T backend/bin/app/icons/32x32.png $out/share/icons/hicolor/32x32/apps/kiwi-talk.png
+  1 package built:
+
+- kiwitalk
+
+Looks mostly good to me, just
+
+1. the icons seem to have the executable bit set, see the code suggestion
+2. there is a duplicate desktop entry:
 ```
+[nix-shell:/dev/shm/nixpkgs-review/pr-269182-1]$ cat results/kiwitalk/share/applications/kiwi-talk.desktop
+[Desktop Entry]
+Categories=Network;
+Exec=kiwi-talk
+Icon=kiwi-talk
+Name=KiwiTalk
+Terminal=false
+Type=Application
+
+[nix-shell:/dev/shm/nixpkgs-review/pr-269182-1]$ cat results/kiwitalk/share/applications/KiwiTalk.desktop
+[Desktop Entry]
+Categories=Network;InstantMessaging
+Comment=An UNOFFICIAL cross-platform KakaoTalk client
+Exec=kiwi-talk
+Icon=kiwi-talk
+Name=KiwiTalk
+Type=Application
+Version=1.4
+```
+can the one you don't make in the derivation be removed?

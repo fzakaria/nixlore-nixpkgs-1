@@ -1,22 +1,23 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "ppenguin" <ppenguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sonarr: 3.0.10.1567 -> 4.0.0.748
-Date: Mon, 01 Jan 2024 17:32:38 +0000
-Message-ID: <278050.c1873412025@nixpkgs.nixlore.dev>
-In-Reply-To: <278050@nixpkgs.nixlore.dev>
-References: <278050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: fix waylandSupported=false to actually disable wayland
+Date: Mon, 01 Jan 2024 17:33:34 +0000
+Message-ID: <277807.c1873412327@nixpkgs.nixlore.dev>
+In-Reply-To: <277807@nixpkgs.nixlore.dev>
+References: <277807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278050#issuecomment-1873412025
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277807#issuecomment-1873412327
+X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've force-pushed a couple of changes trying to get this to run on my `aarch64-linux` machine, but no success so far. Launching with `mono` reported that the executable was not a valid assembly, but launching the `Sonarr` executable directly doesn't work either because it's dynamically linked:
-```
-Jan 01 16:23:24 media NzbDrone[397086]: Could not start dynamically linked executable: /nix/store/kppfskw8fwm6gsdhj594lla9vnnmnaii-sonarr-4.0.0.748/bin/Sonarr
-Jan 01 16:23:24 media NzbDrone[397086]: NixOS cannot run dynamically linked executables intended for generic
-Jan 01 16:23:24 media NzbDrone[397086]: linux environments out of the box. For more information, see:
-Jan 01 16:23:24 media NzbDrone[397086]: https://nix.dev/permalink/stub-ld
-```
-In an ideal world we'd just build from source, but that started to feel painful. I pushed my changes [to a branch](https://github.com/NixOS/nixpkgs/compare/master...purcell:sonarr-build-from-source) in case anyone is interested.
+> I disagree. Unless there is a compelling use case, the added complexity is not worth it IMO.
+
+From a user's perspective: there's a `nixos` module called `services.calibre-server`, which would be nice to run on a headless *server*. It depends on `Qt` and somehow also (indirectly) on `gtk3` (see below). IMHO it's a reasonable expectation that such modules can be activated without pulling in (a huge number of) unnecessary dependencies. So one could consider that a good UX of enabling anything under `services.*` that is not primarily DE-related while remaining "headless" (i.e. without installing additional UI functionality) is a compelling use case?
+
+And this PR only fixes the functionality that's already intended in the derivation, plus (to be fair) trying to pose a counter-argument to the proposed revert of the `*Supported` pkg arguments. (I do get the strong case against complexity and Gentoo-style "USE-flags", but I also strongly believe `nixpkgs` needs to support a number of "lean/optimised" use profiles (such as e.g. "headless", "wayland", "X"), which seems to be a road we're already on for a long time, it's just not enforced consistently. So maybe we need (additionally) an agreement in `nixpkgs` about "standardised/sanctioned" USE-flags-style boolean package arguments?)
+
+> I am not familiar with the internal organization of Qt frameworks but at least for GNOME platform, there is a strict separation between GUI in GTK and non-graphical code in GLib, GObject and Gio libraries. So if a program supports a headless use, it would be possible to build it without GTK.
+
+In the case triggering this issue, in fact `gtk3` apparently was being pulled in by `Qt` somehow (or maybe via `qtmultimedia <- gstreamer`?), but the target host is headless, and got by fine with `noXlibs` and without any `gtk`/`wayland`/etc. runtime stuff until now.

@@ -1,49 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 120.0.2210.77 -> 120.0.2210.144
-Date: Mon, 01 Jan 2024 21:24:22 +0000
-Message-ID: <278145.patch.97b2b4452e51@nixpkgs.nixlore.dev>
-In-Reply-To: <278145@nixpkgs.nixlore.dev>
-References: <278145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud: update apps, add user_oidc
+Date: Mon, 01 Jan 2024 21:25:15 +0000
+Message-ID: <278136.r1799867216@nixpkgs.nixlore.dev>
+In-Reply-To: <278136@nixpkgs.nixlore.dev>
+References: <278136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278145/commits/97b2b4452e5139c21af21daa8140d9bb78d8e750
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278136#pullrequestreview-1799867216
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-index d9dea8f312ec..ae312d92368c 100644
---- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-+++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-@@ -1,20 +1,20 @@
- {
-   stable = import ./browser.nix {
-     channel = "stable";
--    version = "120.0.2210.77";
-+    version = "120.0.2210.144";
-     revision = "1";
--    hash = "sha256-mSIx/aYutmA/hGycNapvm8/BnADtXA6NRlMmns+yM5k=";
-+    hash = "sha256-O/7LdopcMfSYx8cg9BNDU6KxbPfnF9rYXD7Q6jugBLU=";
-   };
-   beta = import ./browser.nix {
-     channel = "beta";
--    version = "121.0.2277.4";
-+    version = "121.0.2277.71";
-     revision = "1";
--    hash = "sha256-Qn0H5JUMZUASqfaJfM1cpKj9E6XHjArvZ3jE+GpREOs=";
-+    hash = "sha256-PsfUZJ5ftHxSFGaXjzFMEff7Czfq88yL31mqNkFilNM=";
-   };
-   dev = import ./browser.nix {
-     channel = "dev";
--    version = "121.0.2277.4";
-+    version = "122.0.2348.0";
-     revision = "1";
--    hash = "sha256-41hOoZANy5hWrHAzxZGLX69apNMoAn7PiarWl6wicPA=";
-+    hash = "sha256-Vsnrc43d70fLDncMeQeYhZJhnYex2LsIV1U2KPlkP9U=";
-   };
- }
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

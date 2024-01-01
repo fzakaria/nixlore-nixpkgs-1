@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud: update apps, add user_oidc
-Date: Mon, 01 Jan 2024 21:25:15 +0000
-Message-ID: <278136.r1799867216@nixpkgs.nixlore.dev>
-In-Reply-To: <278136@nixpkgs.nixlore.dev>
-References: <278136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlelf: init at 0.3
+Date: Mon, 01 Jan 2024 21:27:02 +0000
+Message-ID: <278142.rc1439086876@nixpkgs.nixlore.dev>
+In-Reply-To: <278142.r1799867423@nixpkgs.nixlore.dev>
+References: <278142@nixpkgs.nixlore.dev> <278142.r1799867423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278136#pullrequestreview-1799867216
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278142#discussion_r1439086876
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/sqlelf/default.nix b/pkgs/development/tools/sqlelf/default.nix
+> @@ -0,0 +1,68 @@
+> +{ lib
+> +, stdenv
+> +, buildPythonPackage
+> +, fetchPypi
+> +
+> +# build-system
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+```
+
+The comment adds no useful info.

@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] haskellPackages.{repa,hip}: Apply build fixes
-Date: Mon, 01 Jan 2024 13:44:04 +0000
-Message-ID: <276275.c1873334243@nixpkgs.nixlore.dev>
-In-Reply-To: <276275@nixpkgs.nixlore.dev>
-References: <276275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] nixos/network-interfaces: add warning if network-interfaces.target is used
+Date: Mon, 01 Jan 2024 13:53:39 +0000
+Message-ID: <276493.c1873337609@nixpkgs.nixlore.dev>
+In-Reply-To: <276493@nixpkgs.nixlore.dev>
+References: <276493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276275#issuecomment-1873334243
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276493#issuecomment-1873337609
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we maybe do this via the "inherit trick" so that Nix does not silently override potential other repa overrides in the file?
+Adding warnings on things that work on a stable release goes against what I expect of a stable release.

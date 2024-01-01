@@ -1,15 +1,19 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] maltego: init at 4.6.0
-Date: Mon, 01 Jan 2024 00:03:35 +0000
-Message-ID: <277983.merged.1704067415@nixpkgs.nixlore.dev>
-In-Reply-To: <277983@nixpkgs.nixlore.dev>
-References: <277983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/maintainer-list.nix: Update details for OPNA2608
+Date: Mon, 01 Jan 2024 00:06:37 +0000
+Message-ID: <277989.r1799699150@nixpkgs.nixlore.dev>
+In-Reply-To: <277989@nixpkgs.nixlore.dev>
+References: <277989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277989#pullrequestreview-1799699150
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as bd39e4e241aa5aabbb27307709aef511592cb9e5.
+Approved.
+
+:transgender_flag:
+
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>

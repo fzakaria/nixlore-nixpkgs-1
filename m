@@ -1,29 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apt-mirror: init at 0.5.4
-Date: Mon, 01 Jan 2024 23:13:42 +0000
-Message-ID: <278162.rc1439097659@nixpkgs.nixlore.dev>
-In-Reply-To: <278162.rc1439097234@nixpkgs.nixlore.dev>
-References: <278162@nixpkgs.nixlore.dev> <278162.rc1439097234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeInitrdNGTool: 0.1.0 -> 0.1.0
+Date: Mon, 01 Jan 2024 23:14:05 +0000
+Message-ID: <278128.merged.1704150845@nixpkgs.nixlore.dev>
+In-Reply-To: <278128@nixpkgs.nixlore.dev>
+References: <278128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278162#discussion_r1439097659
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278128
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apt-mirror/package.nix b/pkgs/by-name/ap/apt-mirror/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    install -m 644 mirror.list $out/etc/mirror.list
-> +    mkdir -p $out/var/spool/apt-mirror/{mirror,skel,var}
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A small tool that provides ability to mirror any parts (or even all) of Debian and Ubuntu GNU/Linux distributions or any other apt sources which typically provided by open source developers";
-
-`"A tool that provides the ability to mirror any parts of Debian and Ubuntu distributions or any other apt sources"`
-
-What about this?
+Merged into master as 1570f54b759525cea158866fd1ba9a64e87c2545.

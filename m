@@ -1,15 +1,15 @@
-From: "Doosty" <Doosty@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Traefik plugins do not work
-Date: Sat, 30 Dec 2023 23:58:52 +0000
-Message-ID: <265496.reopened.1703980732@nixpkgs.nixlore.dev>
-In-Reply-To: <265496@nixpkgs.nixlore.dev>
-References: <265496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcman: init at 0.3.0
+Date: Mon, 01 Jan 2024 18:29:30 +0000
+Message-ID: <265394.c1873430142@nixpkgs.nixlore.dev>
+In-Reply-To: <265394@nixpkgs.nixlore.dev>
+References: <265394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265496
-X-GitHub-Login: Doosty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265394#issuecomment-1873430142
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Superseded by #278113

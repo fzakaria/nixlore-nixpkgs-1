@@ -1,26 +1,17 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
-Date: Mon, 01 Jan 2024 18:04:29 +0000
-Message-ID: <278003.c1873421981@nixpkgs.nixlore.dev>
-In-Reply-To: <278003@nixpkgs.nixlore.dev>
-References: <278003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonarr: 3.0.10.1567 -> 4.0.0.748
+Date: Mon, 01 Jan 2024 18:06:06 +0000
+Message-ID: <278050.c1873422700@nixpkgs.nixlore.dev>
+In-Reply-To: <278050@nixpkgs.nixlore.dev>
+References: <278050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#issuecomment-1873421981
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278050#issuecomment-1873422700
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds fine, but fails to import for me:
-```
->>> import pysqlite3
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "/nix/store/3zr7vy8q4k177axrizlmpi4scspvr39k-python3.11-pysqlite3-0.5.2/lib/python3.11/site-packages/pysqlite3/__init__.py", line 23, in <module>
-    from pysqlite3.dbapi2 import *
-  File "/nix/store/3zr7vy8q4k177axrizlmpi4scspvr39k-python3.11-pysqlite3-0.5.2/lib/python3.11/site-packages/pysqlite3/dbapi2.py", line 28, in <module>
-    from pysqlite3._sqlite3 import *
-ModuleNotFoundError: No module named 'pysqlite3._sqlite3'
-```
-Looks like C plugin is not built/installed properly
+I think I have this working now, using the `dotnet-runtime` to run the DLL, and adding the necessary runtime dependencies (`ffmpeg`, as suggested, plus `icu` and `openssl`). And I applied the `inherit hash` suggestion too. So this feels in reasonable shape to me now.
+
+I also added a release note to flag the potential config issue, and rebased against `master`.

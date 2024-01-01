@@ -1,25 +1,42 @@
-From: "DaKingof" <DaKingof@users.noreply.github.com>
+From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plasma-Browser-Integration Vivaldi not working
-Date: Mon, 01 Jan 2024 18:20:26 +0000
-Message-ID: <278111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unvanquished: 0.54.0 -> 0.54.1
+Date: Mon, 01 Jan 2024 18:21:07 +0000
+Message-ID: <278112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278111
-X-GitHub-Login: DaKingof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278112
+X-GitHub-Login: necessarily-equal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the error ```Failed to connect to the native host.
-Make sure the 'plasma-browser-integration' package is installed correctly and that you are running Plasma 5.13 or later.``` whenever I click the icon for the extension.
+## Description of changes
 
-It seems to work partially. On my phone, I can skip through videos, but I cannot change the volume.
+https://unvanquished.net/unvanquished-0-54-1-is-here/
 
-![image](https://github.com/NixOS/nixpkgs/assets/31186364/72ff0367-c824-4a32-9526-f539e01679d6)
+The API is compatible, so we don't *need* to backport to stable
 
-I am using Plasma desktop and have the libforqt5 version installed as a system package.
+## Things done
 
-I'm not sure if this is some setup I did, but it's been like this for a while. I also tried removing all of my Vivaldi files and starting from scratch and the same issue is present regardless if Vivaldi is a fresh install or not.
+- Built on platform(s)
+  - [x] x86_64-linux
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested basic functionality of client binary file by playing a networked game (`./result/bin/unvanquished`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking -> I don't believe this needs release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/278111
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278112
+base-commit: 8f3c9dec12d8eafaa09de23e7f737d95eaf640ff

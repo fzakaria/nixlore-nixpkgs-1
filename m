@@ -1,36 +1,22 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "jonathanlking" <jonathanlking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jool: 4.1.10 -> 4.1.11
-Date: Mon, 01 Jan 2024 17:38:59 +0000
-Message-ID: <278104.patch.16abe54f9bb4@nixpkgs.nixlore.dev>
-In-Reply-To: <278104@nixpkgs.nixlore.dev>
-References: <278104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p11-kit: Fix builds on non-NixOS systems (single-user install)
+Date: Mon, 01 Jan 2024 17:41:28 +0000
+Message-ID: <278099.rc1439063956@nixpkgs.nixlore.dev>
+In-Reply-To: <278099.rc1439063600@nixpkgs.nixlore.dev>
+References: <278099@nixpkgs.nixlore.dev> <278099.rc1439063600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278104/commits/16abe54f9bb4a088a06104157c60dde8ee0f1c71
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278099#discussion_r1439063956
+X-GitHub-Login: jonathanlking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/jool/source.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
+> @@ -63,6 +63,13 @@ stdenv.mkDerivation rec {
+>      ]))
+>    ];
+>  
+> +  preCheck = ''
 
-diff --git a/pkgs/os-specific/linux/jool/source.nix b/pkgs/os-specific/linux/jool/source.nix
-index d98747d890ec..59c224cef6dc 100644
---- a/pkgs/os-specific/linux/jool/source.nix
-+++ b/pkgs/os-specific/linux/jool/source.nix
-@@ -1,11 +1,11 @@
- { fetchFromGitHub }:
- 
- rec {
--  version = "4.1.10";
-+  version = "4.1.11";
-   src = fetchFromGitHub {
-     owner = "NICMx";
-     repo = "Jool";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-98XbBdSmgcepPZxX6hoPim+18lHLbrjqlbipB92nyAc=";
-+    hash = "sha256-fTYUdtU51/zOBbd568QtfUYnqWl+ZN9uSbE29tJC6UM=";
-   };
- }
+No problem, thanks for the suggestions! 🙂

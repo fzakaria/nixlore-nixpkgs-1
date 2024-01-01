@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.fabricmanager: deprecate phases
-Date: Mon, 01 Jan 2024 19:43:41 +0000
-Message-ID: <269080.c1873454260@nixpkgs.nixlore.dev>
-In-Reply-To: <269080@nixpkgs.nixlore.dev>
-References: <269080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kiwitalk: init at 0.5.1
+Date: Mon, 01 Jan 2024 21:53:58 +0000
+Message-ID: <269182.rc1439089244@nixpkgs.nixlore.dev>
+In-Reply-To: <269182.patch.937e233218b9@nixpkgs.nixlore.dev>
+References: <269182@nixpkgs.nixlore.dev> <269182.patch.937e233218b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269080#issuecomment-1873454260
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269182#discussion_r1439089244
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ki/kiwitalk/package.nix b/pkgs/by-name/ki/kiwitalk/package.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "An UNOFFICIAL cross-platform KakaoTalk client written in TypeScript & Rust (SolidJS, tauri)";
+> +    homepage = "https://github.com/KiwiTalk/KiwiTalk";
+> +    maintainers = with maintainers; [ honnip ];
+> +    license = licenses.asl20;
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3189
+```suggestion
+    platforms = platforms.linux ++ platforms.darwin;
+    mainProgram = "kiwi-talk";
+```

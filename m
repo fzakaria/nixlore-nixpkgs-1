@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outfox: init at 0.5.0-pre042
-Date: Mon, 01 Jan 2024 18:47:54 +0000
-Message-ID: <277255.c1873436098@nixpkgs.nixlore.dev>
-In-Reply-To: <277255@nixpkgs.nixlore.dev>
-References: <277255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mu-editor: init at 1.1.0-alpha.2
+Date: Mon, 01 Jan 2024 19:39:03 +0000
+Message-ID: <277443.rc1439075917@nixpkgs.nixlore.dev>
+In-Reply-To: <277443.patch.2d82fc0fd14d@nixpkgs.nixlore.dev>
+References: <277443@nixpkgs.nixlore.dev> <277443.patch.2d82fc0fd14d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277255#issuecomment-1873436098
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277443#discussion_r1439075917
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/pgzero/default.nix b/pkgs/development/python-modules/pgzero/default.nix
+> @@ -0,0 +1,36 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchPypi
+> +, python3Packages
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3188
+Using python3Packages is strictly forbidden in pythonPackages, use the package variables directly.

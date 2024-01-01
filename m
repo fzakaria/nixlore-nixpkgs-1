@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_libgedit-amtk:_5.6.1_=E2=86=92_5.8.0,_renamed_f?= =?utf-8?q?rom_amtk?=
-Date: Mon, 01 Jan 2024 09:26:20 +0000
-Message-ID: <277896.merged.1704101180@nixpkgs.nixlore.dev>
-In-Reply-To: <277896@nixpkgs.nixlore.dev>
-References: <277896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dc3dd: init at 7.3.1
+Date: Mon, 01 Jan 2024 09:27:56 +0000
+Message-ID: <277966.rc1438992709@nixpkgs.nixlore.dev>
+In-Reply-To: <277966.rc1438943507@nixpkgs.nixlore.dev>
+References: <277966@nixpkgs.nixlore.dev> <277966.rc1438943507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277896
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277966#discussion_r1438992709
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0964ea74a1ffa513074e19fe3b5615a66b3f41c.
+> diff --git a/pkgs/by-name/dc/dc3dd/package.nix b/pkgs/by-name/dc/dc3dd/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    if stdenv.hostPlatform.isi686 && stdenv.hostPlatform.isx86_64
+> +    then
+> +      ./configure --prefix=$out
+> +    else
+> +      ./configure --build=arm --prefix=$out
+
+At first glances could `configurePlatforms` (if needed combined with `configureFlags`) help  to keep the arch selection simpler.

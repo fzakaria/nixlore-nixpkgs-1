@@ -1,40 +1,64 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse: 23.10.3.5 -> 23.10.5.20
-Date: Mon, 01 Jan 2024 14:52:07 +0000
-Message-ID: <278075.patch.5a9696c05465@nixpkgs.nixlore.dev>
-In-Reply-To: <278075@nixpkgs.nixlore.dev>
-References: <278075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.packages.ghc98: drop unevaluatable packages
+Date: Mon, 01 Jan 2024 14:54:06 +0000
+Message-ID: <278076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278075/commits/5a9696c054653b28066a27001f159ce5985bf22e
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278076
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/clickhouse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`haskell.packages.ghc98` has a few packages that fails to evaluate by referring non-existent attributes. This turns evaluation attempts into unrecoverable errors.
 
-diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
-index 19a0b5e92340..a378862854d5 100644
---- a/pkgs/servers/clickhouse/default.nix
-+++ b/pkgs/servers/clickhouse/default.nix
-@@ -28,7 +28,7 @@ let
-     else llvmPackages.stdenv).mkDerivation;
- in mkDerivation rec {
-   pname = "clickhouse";
--  version = "23.10.3.5";
-+  version = "23.10.5.20";
- 
-   src = fetchFromGitHub rec {
-     owner = "ClickHouse";
-@@ -36,7 +36,7 @@ in mkDerivation rec {
-     rev = "v${version}-stable";
-     fetchSubmodules = true;
-     name = "clickhouse-${rev}.tar.gz";
--    hash = "sha256-H3nIhBydLBxSesGrvqmwHmBoQGCGQlWgVVUudKLLkIY=";
-+    hash = "sha256-H/3ElWNJ3s36xRi1YpZhZ+O1Q2rVAC7hPYhn7RxWutU=";
-     postFetch = ''
-       # delete files that make the source too big
-       rm -rf $out/contrib/llvm-project/llvm/test
+Before the change an attempt to instantiate all `ghc98` packages failed as:
+
+    $ nix-instantiate --strict --eval --expr 'with import ./. {}; lib.mapAttrs (n: v: builtins.tryEval (lib.isDerivation v)) haskell.packages.ghc98'
+    error:
+       error: function 'anonymous lambda' called without required argument 'system-cxx-std-lib'
+
+    at pkgs/development/haskell-modules/hackage-packages.nix:272997:6:
+
+        272996|   "simdutf" = callPackage
+        272997|     ({ mkDerivation, base, hspec, hspec-discover, system-cxx-std-lib }:
+             |      ^
+        272998|      mkDerivation {
+
+The change follows ghc96 defitnition of `system-cxx-std-lib = null;`.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278076
+base-commit: d705c5379715c8061856e80f2e5e4c4b3d3e7232

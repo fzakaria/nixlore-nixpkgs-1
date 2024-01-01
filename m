@@ -1,47 +1,52 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] persistent-cache-cpp: Fetch patch for leveldb dependency propagation
-Date: Mon, 01 Jan 2024 19:46:27 +0000
-Message-ID: <278125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] persistent-cache-cpp: Fetch patch for leveldb dependency propagation
+Date: Mon, 01 Jan 2024 19:46:28 +0000
+Message-ID: <278125.patch.4e2cc76adaef@nixpkgs.nixlore.dev>
+In-Reply-To: <278125@nixpkgs.nixlore.dev>
+References: <278125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278125/commits/4e2cc76adaef51156bf50e96cbf6e107afe5c4a8
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pe/persistent-cache-cpp/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278125
-base-commit: 4e025c4b6b11c25e5f62a43d872f0c2dc4738a18
+diff --git a/pkgs/by-name/pe/persistent-cache-cpp/package.nix b/pkgs/by-name/pe/persistent-cache-cpp/package.nix
+index c7d212a477af..7dfd1810b917 100644
+--- a/pkgs/by-name/pe/persistent-cache-cpp/package.nix
++++ b/pkgs/by-name/pe/persistent-cache-cpp/package.nix
+@@ -57,13 +57,18 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-2/6EYBh71S4dzqWEde+3dLOGp015fN6IifAj1bI1XAI=";
+     })
+ 
+-    # Enable linking based on stdenv (static or dynamic)
++    # Enable linking based on stdenv (static or dynamic), only propagate leveldb link requirement when linked statically
+     # Remove when https://gitlab.com/ubports/development/core/lib-cpp/persistent-cache-cpp/-/merge_requests/16 merged & in release
+     (fetchpatch {
+       name = "0004-persistent-cache-cpp-Un-hardcode-static-linking.patch";
+       url = "https://gitlab.com/OPNA2608/persistent-cache-cpp/-/commit/45cd84fe76e3a0e1da41a662df695009a6f4f07e.patch";
+       hash = "sha256-1UjdhzrjnIUO1ySaZTm0vkdNgok0RNlGtNOWUoAUlzU=";
+     })
++    (fetchpatch {
++      name = "0005-persistent-cache-cpp-Propagate-leveldb-dependency-only-when-needed.patch";
++      url = "https://gitlab.com/OPNA2608/persistent-cache-cpp/-/commit/6204b65df32360a7e358558041219a867652c429.patch";
++      hash = "sha256-cIewdtF0OdQuLz94KNY2HL8XZp1IaKlZz2hNlMvKLw4=";
++    })
+   ];
+ 
+   postPatch = ''
+@@ -87,9 +92,6 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     boost
+     lomiri.cmake-extras
+-  ];
+-
+-  propagatedBuildInputs = [
+     leveldb
+   ];
+ 

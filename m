@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-23.11] wasmer: 4.2.1 -> 4.2.5
-Date: Mon, 01 Jan 2024 16:58:04 +0000
-Message-ID: <278086.r1799839445@nixpkgs.nixlore.dev>
+Date: Mon, 01 Jan 2024 16:59:03 +0000
+Message-ID: <278086.merged.1704128343@nixpkgs.nixlore.dev>
 In-Reply-To: <278086@nixpkgs.nixlore.dev>
 References: <278086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278086#pullrequestreview-1799839445
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278086
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into release-23.11 as 5ba7e238c89b363f30c7e2127d5b2023f8bc6182.

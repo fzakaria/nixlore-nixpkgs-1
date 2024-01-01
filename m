@@ -1,50 +1,44 @@
-From: "kouyk" <kouyk@users.noreply.github.com>
+From: "Steven Kou" <skykinetic@stevenkou.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] joplin-desktop: 2.13.11 -> 2.13.12
-Date: Mon, 01 Jan 2024 23:47:09 +0000
-Message-ID: <278168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] joplin-desktop: 2.13.11 -> 2.13.12
+Date: Mon, 01 Jan 2024 23:47:10 +0000
+Message-ID: <278168.patch.659aa8347368@nixpkgs.nixlore.dev>
+In-Reply-To: <278168@nixpkgs.nixlore.dev>
+References: <278168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278168/commits/659aa83473683d086fac9d8310c99d7a1719d535
 X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upstream fixed the following:
-- Fixed: Fix importing certain ENEX notes that include invalid tables
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/joplin-desktop/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278168
-base-commit: aeca39024902034d198ac955cab5196b3729511c
+diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
+index c00b2aecd740..376038f46cc9 100644
+--- a/pkgs/applications/misc/joplin-desktop/default.nix
++++ b/pkgs/applications/misc/joplin-desktop/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   pname = "joplin-desktop";
+-  version = "2.13.11";
++  version = "2.13.12";
+ 
+   inherit (stdenv.hostPlatform) system;
+   throwSystem = throw "Unsupported system: ${system}";
+@@ -16,9 +16,9 @@ let
+   src = fetchurl {
+     url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}${suffix}";
+     sha256 = {
+-      x86_64-linux = "sha256-YkNtvgPAYD7Rw72QoMHqRN24K1RB1GR8W9ka8wCUA8w=";
+-      x86_64-darwin = "sha256-/T8OkTIIQ6ApnL0y5+xRdkQlByzXSwrpw5wXqbhoSoE=";
+-      aarch64-darwin = "sha256-OM+Le2c1esvE8+QwAMpXc03yLUwxibKRRc37WaTGnTs=";
++      x86_64-linux = "sha256-h+aprE7D2bZcKgBoOKwPGgiM2Yo05c3TZaR1elOsp70=";
++      x86_64-darwin = "sha256-4VHipPJ3Tkf7NSy7sytk793ApOQm7cRsl5DNO0xjpIw=";
++      aarch64-darwin = "sha256-LW7myTExWblFDke/o/E7tNBRBrkyNkOvnHiztIT7x3Q=";
+     }.${system} or throwSystem;
+   };
+ 

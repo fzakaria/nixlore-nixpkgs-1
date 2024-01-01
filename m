@@ -1,25 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.openllm: fix `optional-dependencies` attribute
-Date: Mon, 01 Jan 2024 17:11:08 +0000
-Message-ID: <277751.rc1439060495@nixpkgs.nixlore.dev>
-In-Reply-To: <277751.rc1438977700@nixpkgs.nixlore.dev>
-References: <277751@nixpkgs.nixlore.dev> <277751.rc1438977700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
+Date: Mon, 01 Jan 2024 17:13:26 +0000
+Message-ID: <278003.c1873405562@nixpkgs.nixlore.dev>
+In-Reply-To: <278003@nixpkgs.nixlore.dev>
+References: <278003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277751#discussion_r1439060495
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#issuecomment-1873405562
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openllm/default.nix b/pkgs/development/python-modules/openllm/default.nix
-> @@ -91,7 +91,7 @@ buildPythonPackage rec {
->        # diffusers
->        soundfile
->        transformers
-> -    ] ++ transformers.optional-dependencies.agents;
-> +    ];
-
-Sounds good. I'll give it a go. Converting to draft for now. If it works we might need to revert the other two PRs:
-- https://github.com/NixOS/nixpkgs/pull/277788
-- https://github.com/NixOS/nixpkgs/pull/277777
+Result of `nixpkgs-review pr 278003` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)

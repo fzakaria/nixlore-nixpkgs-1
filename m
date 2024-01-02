@@ -1,50 +1,63 @@
-From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
+From: "voidzero" <voidzero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mkNugetSource: Allow passing arbitrary stdenv.mkDerivation attrs
-Date: Tue, 02 Jan 2024 10:27:58 +0000
-Message-ID: <278242.patch.928d66083e5b@nixpkgs.nixlore.dev>
-In-Reply-To: <278242@nixpkgs.nixlore.dev>
-References: <278242@nixpkgs.nixlore.dev>
+Subject: Build failure: PHP 8.3 with php-acpu
+Date: Tue, 02 Jan 2024 10:35:40 +0000
+Message-ID: <278243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278242/commits/928d66083e5bae2f4d2ef622a2d53b3ac8760297
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278243
+X-GitHub-Login: voidzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows things such as
+### Steps To Reproduce
 
-    mkNugetSource {
-        name = "foo-nuget-source";
-        deps = [ ... ];
-        meta = {
-            hydraPlatforms = [ ];
-        };
-    }
+I have this in my flake:
+```
+  environment.systemPackages = [
+    pkgs.nodejs
+    pkgs.nodePackages.node-pre-gyp
+    (pkgs.php83.buildEnv {
+      extensions = ({enabled, all}: enabled ++ (with all; [
+        apcu
+        bcmath
+        gmp
+        imagick
+        opcache
+        pdo
+        pdo_pgsql
+        redis
+      ]));
+      extraConfig = ''
+        apc.enable_cli = 1
+      '';
+    })
+  ];
+```
+### Build log
+
+https://gist.github.com/voidzero/596e5d1c9ef60aa552a30fbc540ce367#file-php_test_results_20231230_2225-txt-L288
+
+### Additional context
+
+NixOS 23.11.
+
+### Notify maintainers
+
+@aanderse @drupol @etu @Ma27 @talyz
+
+### Metadata
+
+The metadata from nix-info -m is not relevant as I am currently on 23.05 but performing an upgrade to 23.11. The system is x86_64-linux. multi-user and sandbox are yes.
+
+Workaround: This issue does not occur on php82 so I'll be using that for now.
+
 ---
- pkgs/build-support/dotnet/make-nuget-source/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/dotnet/make-nuget-source/default.nix b/pkgs/build-support/dotnet/make-nuget-source/default.nix
-index 6964627a8398..4cf9c1a7412a 100644
---- a/pkgs/build-support/dotnet/make-nuget-source/default.nix
-+++ b/pkgs/build-support/dotnet/make-nuget-source/default.nix
-@@ -3,9 +3,10 @@
- { name
- , description ? ""
- , deps ? []
--}:
-+, ...
-+}@args:
- 
--stdenvNoCC.mkDerivation {
-+stdenvNoCC.mkDerivation (lib.recursiveUpdate {
-   inherit name;
- 
-   nativeBuildInputs = [ python3 ];
-@@ -24,4 +25,4 @@ stdenvNoCC.mkDerivation {
-   '';
- 
-   meta.description = description;
--}
-+} (removeAttrs args [ "name" "description" "deps" ]))
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/278243

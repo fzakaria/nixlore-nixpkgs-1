@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.cloup: 3.0.3 -> 3.0.4
-Date: Tue, 02 Jan 2024 14:58:38 +0000
-Message-ID: <278291.patch.6ea3b0e0630b@nixpkgs.nixlore.dev>
-In-Reply-To: <278291@nixpkgs.nixlore.dev>
-References: <278291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] obs-studio-plugins.obs-replay-source: 1.6.12 -> 1.6.13
+Date: Tue, 02 Jan 2024 14:58:56 +0000
+Message-ID: <278290.c1874133568@nixpkgs.nixlore.dev>
+In-Reply-To: <278290@nixpkgs.nixlore.dev>
+References: <278290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278291/commits/6ea3b0e0630bd07d119c8e413952280aa953ba38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278290#issuecomment-1874133568
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cloup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes the build of package.
 
-diff --git a/pkgs/development/python-modules/cloup/default.nix b/pkgs/development/python-modules/cloup/default.nix
-index 091677c5faf4..1efe85a5dca4 100644
---- a/pkgs/development/python-modules/cloup/default.nix
-+++ b/pkgs/development/python-modules/cloup/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "cloup";
--  version = "3.0.3";
-+  version = "3.0.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-5b13idF8DelxOaxeuK+ML42Wotg2PoQRIk32JaaFjSE=";
-+    hash = "sha256-ZYER4vSbglaoItrF+gIFv2QQn978Q185kjSQoysT7Ak=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/exeldro/obs-replay-source/compare/1.6.12...1.6.13

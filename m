@@ -1,17 +1,20 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.sumneko.lua: 3.6.19 -> 3.7.3
-Date: Tue, 02 Jan 2024 18:42:52 +0000
-Message-ID: <278309.r1800855684@nixpkgs.nixlore.dev>
-In-Reply-To: <278309@nixpkgs.nixlore.dev>
-References: <278309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixos/tor: fix transport plugin exe name
+Date: Tue, 02 Jan 2024 18:43:53 +0000
+Message-ID: <278324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278309#pullrequestreview-1800855684
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278324
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #276159.
 
-Reviewed-by: lblasc <lblasc@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278324
+base-commit: f59585d2895e9e8d0ef625e38465e355bb3df533

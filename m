@@ -1,45 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlas: 0.16.0 -> 0.17.0
-Date: Tue, 02 Jan 2024 07:22:56 +0000
-Message-ID: <278218.patch.b462bbfc5d20@nixpkgs.nixlore.dev>
-In-Reply-To: <278218@nixpkgs.nixlore.dev>
-References: <278218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fish: 3.6.4 -> 3.7.0
+Date: Tue, 02 Jan 2024 07:24:39 +0000
+Message-ID: <278159.r1800026934@nixpkgs.nixlore.dev>
+In-Reply-To: <278159@nixpkgs.nixlore.dev>
+References: <278159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278218/commits/b462bbfc5d20aca4716ff7fc7954df0ebb0f721f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278159#pullrequestreview-1800026934
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/atlas/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/database/atlas/default.nix b/pkgs/development/tools/database/atlas/default.nix
-index 30824da948be..ec464d1921ef 100644
---- a/pkgs/development/tools/database/atlas/default.nix
-+++ b/pkgs/development/tools/database/atlas/default.nix
-@@ -2,19 +2,19 @@
- 
- buildGoModule rec {
-   pname = "atlas";
--  version = "0.16.0";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "ariga";
-     repo = "atlas";
-     rev = "v${version}";
--    hash = "sha256-v+LhyuUSKyZtCkNE/IBJs3dk3vkqKHvCNyaW+Wxp8oY=";
-+    hash = "sha256-PLwUaj/2WnVTBA+f+OT9RxnGPYL/fwn4Ga4aCWfFNIY=";
-   };
- 
-   modRoot = "cmd/atlas";
- 
-   proxyVendor = true;
--  vendorHash = "sha256-vkMZ7yscLg+y3tvU4AGR+L70xwqYsKVvE+Oe4+aUlv8=";
-+  vendorHash = "sha256-A7OPGi/FbixBh+o4hGaktmUODFTQo7BytpM0CN5jLWw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Builds & runs for me
+
+Reviewed-by: toastal <toastal@users.noreply.github.com>

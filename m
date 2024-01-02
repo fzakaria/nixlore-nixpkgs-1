@@ -1,31 +1,17 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Image repart improvements
-Date: Tue, 02 Jan 2024 19:14:15 +0000
-Message-ID: <277633.rc1439739822@nixpkgs.nixlore.dev>
-In-Reply-To: <277633.patch.a34af9a9556e@nixpkgs.nixlore.dev>
-References: <277633@nixpkgs.nixlore.dev> <277633.patch.a34af9a9556e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] handheld-daemon: init at 1.1.0
+Date: Tue, 02 Jan 2024 19:14:26 +0000
+Message-ID: <277661.c1874438180@nixpkgs.nixlore.dev>
+In-Reply-To: <277661@nixpkgs.nixlore.dev>
+References: <277661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277633#discussion_r1439739822
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661#issuecomment-1874438180
+X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-> @@ -110,6 +112,38 @@ in
->        example = "installer";
->      };
->  
-> +    image = {
-> +
-> +      id = lib.mkOption {
-> +        type = lib.types.nullOr lib.types.str;
+You mean [this](https://github.com/NixOS/nixpkgs/pull/277661/files#diff-f464e6d989b2b7d3440aed1647719963646e20cbadd10466b7ccf7ecd5d2f411R19)?  It's been there since the beginning, but I guess the `%i` isn't working.
 
-The manpage says:
-
-> A lower-case string (no spaces or other characters outside of 0–9, a–z, ".", "_" and "-")
-
-```suggestion
-        type = types.nullOr (types.strMatching "^[a-z0-9._-]+$");
-```
+I can add a config value to pass in `userName`.

@@ -1,92 +1,77 @@
 From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] jupyter-console.mkConsole: moved to jupyterLib
-Date: Tue, 02 Jan 2024 17:25:59 +0000
-Message-ID: <278315.patch.cb1e1c53a279@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] doc: add a jupyter section
+Date: Tue, 02 Jan 2024 17:26:00 +0000
+Message-ID: <278315.patch.ff1bd4acae2d@nixpkgs.nixlore.dev>
 In-Reply-To: <278315@nixpkgs.nixlore.dev>
 References: <278315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278315/commits/cb1e1c53a2796f644daa37ede2e62d4cf2e49774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278315/commits/ff1bd4acae2d4d3d72779da98e66e90a0ded573c
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... though I've let the reference accessible (for now) in
-jupyter-console. I hope to remove `jupyter-console.mkConsole` in a next PR after more
-discussions, possibly along with `withSingleKernel` ?
----
- pkgs/applications/editors/jupyter/console.nix | 26 +++----------------
- pkgs/applications/editors/jupyter/lib.nix     | 16 ++++++++++++
- 2 files changed, 19 insertions(+), 23 deletions(-)
+we have many kernels available and nixpkgs should be a good way to
+configure software as complex as jupyter.
+Right now our API is not straightforward and thus needs documenting.
+This is not the final doc, it's an initial PR to bootstrap the effort
+and refine the nixpkgs API for jupyter.
 
-diff --git a/pkgs/applications/editors/jupyter/console.nix b/pkgs/applications/editors/jupyter/console.nix
-index 06bc82a1780b..9b358d3f83eb 100644
---- a/pkgs/applications/editors/jupyter/console.nix
-+++ b/pkgs/applications/editors/jupyter/console.nix
-@@ -1,36 +1,16 @@
- { python3
- , jupyter-kernel
-+, jupyterLib
- , lib
- }:
--
--let
--  mkConsole = {
--    definitions ? jupyter-kernel.default
--    , kernel ? null
--  }:
--    (python3.buildEnv.override {
--      extraLibs = [ python3.pkgs.jupyter-console ];
--      makeWrapperArgs = [
--        "--set JUPYTER_PATH ${jupyter-kernel.create { inherit definitions; }}"
--      ] ++ lib.optionals (kernel != null) [
--        "--add-flags --kernel"
--        "--add-flags ${kernel}"
--      ];
--    }).overrideAttrs (oldAttrs: {
--      # To facilitate running nix run .#jupyter-console
--      meta = oldAttrs.meta // { mainProgram = "jupyter-console"; };
--    });
--
--in
--
- {
-   # Build a console derivation with an arbitrary set of definitions, and an optional kernel to use.
-   # If the kernel argument is not supplied, Jupyter console will pick a kernel to run from the ones
-   # available on the system.
--  inherit mkConsole;
-+  inherit (jupyterLib) mkConsole;
- 
-   # An ergonomic way to start a console with a single kernel.
--  withSingleKernel = definition: mkConsole {
-+  withSingleKernel = definition: jupyterLib.mkConsole {
-     definitions = lib.listToAttrs [(lib.nameValuePair definition.language definition)];
-     kernel = definition.language;
-   };
-diff --git a/pkgs/applications/editors/jupyter/lib.nix b/pkgs/applications/editors/jupyter/lib.nix
-index 1388ab90301d..aa36dcf13179 100644
---- a/pkgs/applications/editors/jupyter/lib.nix
-+++ b/pkgs/applications/editors/jupyter/lib.nix
-@@ -61,5 +61,21 @@
-       logo64 = "${env}/${env.sitePackages}/ipykernel/resources/logo-64x64.png";
-     };
- 
-+  mkConsole = {
-+    definitions ? jupyter-kernel.default
-+    , kernel ? null
-+  }:
-+    (python3.buildEnv.override {
-+      extraLibs = [ python3.pkgs.jupyter-console ];
-+      makeWrapperArgs = [
-+        "--set JUPYTER_PATH ${jupyter-kernel.create { inherit definitions; }}"
-+      ] ++ lib.optionals (kernel != null) [
-+        "--add-flags --kernel"
-+        "--add-flags ${kernel}"
-+      ];
-+    }).overrideAttrs (oldAttrs: {
-+      # To facilitate running nix run .#jupyter-console
-+      meta = oldAttrs.meta // { mainProgram = "jupyter-console"; };
-+    });
- 
- }
+future work: document how to wrap jupyter-notebook
+---
+ doc/packages/index.md           |  1 +
+ doc/packages/jupyter.section.md | 32 ++++++++++++++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 doc/packages/jupyter.section.md
+
+diff --git a/doc/packages/index.md b/doc/packages/index.md
+index 1f45018ffc4a..3b50f72f9b9f 100644
+--- a/doc/packages/index.md
++++ b/doc/packages/index.md
+@@ -13,6 +13,7 @@ firefox.section.md
+ fish.section.md
+ fuse.section.md
+ ibus.section.md
++jupyter.section.md
+ kakoune.section.md
+ linux.section.md
+ locales.section.md
+diff --git a/doc/packages/jupyter.section.md b/doc/packages/jupyter.section.md
+new file mode 100644
+index 000000000000..562a356d9e5a
+--- /dev/null
++++ b/doc/packages/jupyter.section.md
+@@ -0,0 +1,32 @@
++# jupyter {#sec-jupyter}
++
++Jupyter has different frontends that can be configured: jupyter-console and
++jupyter-notebook. The approach is the same:
++1. create a folder that contains all the jupyter kernels
++2. wrap the executables
++
++```nix
++let
++  definitions = {
++      python = jupyterLib.mkKernelFromPythonEnv (python3.withPackages(ps: [
++      ps.numpy ]);
++      haskell = jupyterLib.mkKernelFromHaskellEnv (pkgs.haskellPackages.ghcWithPackages(hs: [ hs.aeson
++      ]);
++      # ... and all other kernels you are interested in
++  };
++  myKernels = jupyter-kernel.create {
++    inherit definitions;
++  };
++in
++  # pseudocode, real code in next sections
++  jupyter frontend wrapped with JUPYTER_PATH=myKernels
++```
++
++
++## How to run jupyter-console with arbitrary kernels ? {#sec-jupyter-console}
++
++```nix
++myJupyterConsole = jupyter-console.mkConsole {
++  inherit definitions;
++}
++```

@@ -1,17 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tavimori" <tavimori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixseparatedebuginfod: init at 0.3.0, plus module and nixos test
-Date: Mon, 01 Jan 2024 18:11:30 +0000
-Message-ID: <271030.r1799847561@nixpkgs.nixlore.dev>
-In-Reply-To: <271030@nixpkgs.nixlore.dev>
-References: <271030@nixpkgs.nixlore.dev>
+Subject: Re: ModemManager.service does not start automatically by enabling the service
+Date: Tue, 02 Jan 2024 14:39:05 +0000
+Message-ID: <270809.c1874107535@nixpkgs.nixlore.dev>
+In-Reply-To: <270809@nixpkgs.nixlore.dev>
+References: <270809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271030#pullrequestreview-1799847561
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270809#issuecomment-1874107535
+X-GitHub-Login: tavimori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I found that in my case, the `ModemManager` fails to execute the fcc-unlock-script because the unlock script of `105b:e0ab` device uses qmi interfaces and require PATH of libqmi to be added to the service. 
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+The following service config works in my setup:
+
+```
+  systemd.services.ModemManager = {
+    enable = lib.mkForce true;
+    path = [ pkgs.libqmi ]; # required by fcc-unlock-script of 105b:e0ab
+    wantedBy = [ "multi-user.target" "network.target" ];
+  };
+```

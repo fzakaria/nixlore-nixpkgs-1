@@ -1,51 +1,58 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bitwarden: fix build; 2023.12.0 -> 2023.12.1
-Date: Tue, 02 Jan 2024 14:53:03 +0000
-Message-ID: <278289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bitwarden: Filter patches for cargo sourceRoot
+Date: Tue, 02 Jan 2024 14:53:04 +0000
+Message-ID: <278289.patch.9201c2e674f2@nixpkgs.nixlore.dev>
+In-Reply-To: <278289@nixpkgs.nixlore.dev>
+References: <278289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278289/commits/9201c2e674f2a6985f115b04159023be9199f341
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Since we pass `sourceRoot` to `fetchCargoTarball`, any patches that
+affect files outside of that `sourceRoot` will fail to apply. So map
+each patch to remove any diff hunks outside that `sourceRoot`.
 
-See commit message for details. Cherry-picked upgrade commit from https://github.com/NixOS/nixpkgs/pull/277134 for simplicity.
-
-closes https://github.com/NixOS/nixpkgs/pull/277134
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This was only working before due to the FOD being cached from before
+such problematic patches were added (in commit
+333dadbe66d8b97cc27b9806d869e615ecc05b37).
 ---
+ pkgs/tools/security/bitwarden/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278289
-base-commit: 2a3aa4d85bd0e26f6616e6c26de4de88acafc166
+diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
+index c08da90f59b4..7c2554f6365e 100644
+--- a/pkgs/tools/security/bitwarden/default.nix
++++ b/pkgs/tools/security/bitwarden/default.nix
+@@ -16,8 +16,10 @@
+ , moreutils
+ , napi-rs-cli
+ , nodejs_18
++, patchutils_0_4_2
+ , pkg-config
+ , python3
++, runCommand
+ , rustc
+ , rustPlatform
+ }:
+@@ -55,7 +57,16 @@ in buildNpmPackage rec {
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     name = "${pname}-${version}";
+-    inherit patches src;
++    inherit src;
++    patches = map
++      (patch: runCommand
++        (builtins.baseNameOf patch)
++        { nativeBuildInputs = [ patchutils_0_4_2 ]; }
++        ''
++          < ${patch} filterdiff -p1 --include=${lib.escapeShellArg cargoRoot}'/*' > $out
++        ''
++      )
++      patches;
+     patchFlags = [ "-p4" ];
+     sourceRoot = "${src.name}/${cargoRoot}";
+     hash = "sha256-pCy3hGhI3mXm4uTOaFMykOzJqK2PC0t0hE8MrJKtA/k=";

@@ -1,17 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] obs-studio-plugins.obs-replay-source: 1.6.12 -> 1.6.13
-Date: Tue, 02 Jan 2024 14:58:56 +0000
-Message-ID: <278290.c1874133568@nixpkgs.nixlore.dev>
-In-Reply-To: <278290@nixpkgs.nixlore.dev>
-References: <278290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bleak-esphome: 0.4.0 -> 0.4.1
+Date: Tue, 02 Jan 2024 14:58:59 +0000
+Message-ID: <278261.c1874133627@nixpkgs.nixlore.dev>
+In-Reply-To: <278261@nixpkgs.nixlore.dev>
+References: <278261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278290#issuecomment-1874133568
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278261#issuecomment-1874133627
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build of package.
-
-https://github.com/exeldro/obs-replay-source/compare/1.6.12...1.6.13
+Superseded by #278272

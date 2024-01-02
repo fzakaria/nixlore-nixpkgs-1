@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] obs-studio-plugins.obs-replay-source: 1.6.12 -> 1.6.13
-Date: Tue, 02 Jan 2024 16:34:19 +0000
-Message-ID: <278290.merged.1704213259@nixpkgs.nixlore.dev>
-In-Reply-To: <278290@nixpkgs.nixlore.dev>
-References: <278290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-forgit: 23.09.0 -> 24.01.0
+Date: Tue, 02 Jan 2024 16:38:06 +0000
+Message-ID: <278083.merged.1704213486@nixpkgs.nixlore.dev>
+In-Reply-To: <278083@nixpkgs.nixlore.dev>
+References: <278083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278083
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as f5db607a6d5b5d3b08f71169079a2b2746198833.
+Merged into master as f01121fe73b330fe3a786ca6423d21c39ae69d87.

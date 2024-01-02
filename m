@@ -1,21 +1,17 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/c2fmzq-server: allow multiple freeform settings
-Date: Tue, 02 Jan 2024 08:06:43 +0000
-Message-ID: <277783.r1800059485@nixpkgs.nixlore.dev>
-In-Reply-To: <277783@nixpkgs.nixlore.dev>
-References: <277783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonarr: 3.0.10.1567 -> 4.0.0.748
+Date: Tue, 02 Jan 2024 08:27:48 +0000
+Message-ID: <278050.c1873729375@nixpkgs.nixlore.dev>
+In-Reply-To: <278050@nixpkgs.nixlore.dev>
+References: <278050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277783#pullrequestreview-1800059485
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278050#issuecomment-1873729375
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the extra data point, @dacioromero.
 
-LGTM :ok_hand: 
-
-@ofborg test c2fmzq
-
-Reviewed-by: hmenke <hmenke@users.noreply.github.com>
+Seems to still be happily running for me without issues, so I think this is ready for review and potential merge.

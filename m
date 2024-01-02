@@ -1,29 +1,45 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apt-mirror: init at 0.5.4
-Date: Tue, 02 Jan 2024 10:47:52 +0000
-Message-ID: <278162.rc1439335777@nixpkgs.nixlore.dev>
-In-Reply-To: <278162.rc1439305850@nixpkgs.nixlore.dev>
-References: <278162@nixpkgs.nixlore.dev> <278162.rc1439305850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fish: 3.6.4 -> 3.7.0
+Date: Tue, 02 Jan 2024 10:49:09 +0000
+Message-ID: <278159.c1873870370@nixpkgs.nixlore.dev>
+In-Reply-To: <278159@nixpkgs.nixlore.dev>
+References: <278159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278162#discussion_r1439335777
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278159#issuecomment-1873870370
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apt-mirror/package.nix b/pkgs/by-name/ap/apt-mirror/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A tool that provides the ability to mirror any parts of apt sources";
-> +    homepage = "https://github.com/apt-mirror/apt-mirror";
-> +    changelog = "https://github.com/apt-mirror/apt-mirror/blob/${src.rev}/CHANGELOG";
-> +    license = licenses.gpl2Only;
-> +    maintainers = with maintainers; [ ];
+Result of `nixpkgs-review pr 278159` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Technically it is set - to an empty set. :)
+  27 packages built:
 
-On the other hand, I believe it can be adopted by another person, not necessarily the OC.
+- bat-extras.batdiff
+- bat-extras.batgrep
+- bat-extras.batman
+- bat-extras.batpipe
+- bat-extras.batwatch
+- bat-extras.prettybat
+- direnv
+- fish
+- fish.doc
+- fishPlugins.bass
+- fishPlugins.done
+- fishPlugins.fishtape
+- fishPlugins.fishtape_3
+- fishPlugins.fzf-fish
+- fishPlugins.humantime-fish
+- fishPlugins.pure
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
+- nix-direnv
+- oh-my-fish
+- rtx
+- swaynotificationcenter
+- tests.writers.bin.fish
+- tests.writers.simple.fish
+- vimPlugins.direnv-vim

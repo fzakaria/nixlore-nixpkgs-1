@@ -1,15 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nginxModules.echo: 0.62 -> 0.63, nginxModules.lua: 0.10.22 -> 0.10.26
-Date: Tue, 02 Jan 2024 15:46:07 +0000
-Message-ID: <277450.c1874195405@nixpkgs.nixlore.dev>
-In-Reply-To: <277450@nixpkgs.nixlore.dev>
-References: <277450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mullvad: 2023.5 -> 2023.6
+Date: Tue, 02 Jan 2024 15:53:40 +0000
+Message-ID: <277268.r1800636993@nixpkgs.nixlore.dev>
+In-Reply-To: <277268@nixpkgs.nixlore.dev>
+References: <277268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277450#issuecomment-1874195405
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277268#pullrequestreview-1800636993
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius What more do you need from the commit messages than the version changes? I see the version bump, the diff seems to clean some unneeded patches. I see similar commits all the time in nixpkgs.
+Approved.
+
+Seems to build and run fine, thanks!
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>

@@ -1,20 +1,41 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Potential utility to install package icons
-Date: Tue, 02 Jan 2024 11:16:04 +0000
-Message-ID: <278256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apt-mirror: init at 0.5.4
+Date: Tue, 02 Jan 2024 11:20:36 +0000
+Message-ID: <278162.rc1439359002@nixpkgs.nixlore.dev>
+In-Reply-To: <278162.rc1439305850@nixpkgs.nixlore.dev>
+References: <278162@nixpkgs.nixlore.dev> <278162.rc1439305850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278256
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278162#discussion_r1439359002
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having recently learnt about [`installShellFiles` hook](https://github.com/NixOS/nixpkgs/blob/f459921fa4f1990d81b7e5fa768b08b66bde3c9f/doc/hooks/installShellFiles.section.md), I think there should be one for installing icons as well.
+> diff --git a/pkgs/by-name/ap/apt-mirror/package.nix b/pkgs/by-name/ap/apt-mirror/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A tool that provides the ability to mirror any parts of apt sources";
+> +    homepage = "https://github.com/apt-mirror/apt-mirror";
+> +    changelog = "https://github.com/apt-mirror/apt-mirror/blob/${src.rev}/CHANGELOG";
+> +    license = licenses.gpl2Only;
+> +    maintainers = with maintainers; [ ];
 
-Since a lot of derivations install `*.desktop` files (using the convenient `copyDesktopItems` and `makeDesktopItem` combo), they also need to install the corresponding icons; and this is done currently with either `cp` or `install` into `$out/share/icons/hicolor/*/apps`.
+@arthsmn you have created this PR to address https://github.com/NixOS/nixpkgs/issues/276763
+but actually is have no experience with apt-mirror ? ( which is totally fine )
 
-I think this can be simplified by making available an `installIcon` command, much like `installManPage`. Just wanted to get comments on this; if it gets somewhere, I could PR the concluded changes.
+then we need to disambiguate what 
+```
+meta.maintainers must be set
+```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/278256
+means.
+
+I always interpreted it as `maintainers` must be set to something other than empty list. After we find the answer  we should update documentation after this to remove ambiguation.
+
+so whats the correct interpretation. maybe @Janik-Haag @natsukium  can help ? 
+
+EDIT: i embarrassingly misspelled @natsukium's username

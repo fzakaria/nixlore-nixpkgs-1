@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smc-manjari: init at 2.200
-Date: Fri, 29 Dec 2023 17:51:20 +0000
-Message-ID: <264540.c1872245086@nixpkgs.nixlore.dev>
-In-Reply-To: <264540@nixpkgs.nixlore.dev>
-References: <264540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lpd8editor: init at v0.0.16
+Date: Tue, 02 Jan 2024 18:49:25 +0000
+Message-ID: <264389.c1874412346@nixpkgs.nixlore.dev>
+In-Reply-To: <264389@nixpkgs.nixlore.dev>
+References: <264389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264540#issuecomment-1872245086
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264389#issuecomment-1874412346
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved. Can't merge though (no permission).
+Applied the suggested changes and re-checked that it still builds.

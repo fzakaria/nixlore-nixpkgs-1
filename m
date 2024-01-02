@@ -1,27 +1,29 @@
-From: "running-grass" <running-grass@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.codeium: init at 1.6.13
-Date: Tue, 02 Jan 2024 06:51:31 +0000
-Message-ID: <278201.rc1439189246@nixpkgs.nixlore.dev>
-In-Reply-To: <278201.rc1439186756@nixpkgs.nixlore.dev>
-References: <278201@nixpkgs.nixlore.dev> <278201.rc1439186756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunacy: init at 9.4.2.5022
+Date: Tue, 02 Jan 2024 06:51:48 +0000
+Message-ID: <278108.rc1439189356@nixpkgs.nixlore.dev>
+In-Reply-To: <278108.patch.e63e189658a3@nixpkgs.nixlore.dev>
+References: <278108@nixpkgs.nixlore.dev> <278108.patch.e63e189658a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278201#discussion_r1439189246
-X-GitHub-Login: running-grass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278108#discussion_r1439189356
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/by-name/lu/lunacy/package.nix b/pkgs/by-name/lu/lunacy/package.nix
+> @@ -0,0 +1,107 @@
 > [...]
+> +  '';
 > +
-> +  meta = pkgs.codeium.meta // {
-> +    description = "Free, ultrafast Copilot alternative for Emacs";
-> +    homepage = "https://github.com/Exafunction/codeium.el";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ running-grass ];
-> +    platforms = pkgs.codeium.meta.platforms;
-> +    sourceProvenance = with lib.sourceTypes; [
+> +  meta = with lib; {
+> +    description = "Free design software that keeps your flow with AI tools and built-in graphics";
+> +    homepage = "https://icons8.com/lunacy";
+> +    changelog = "https://lunacy.docs.icons8.com/release-notes/";
+> +    license = licenses.unfree;
+> +    maintainers = with maintainers; [ eliandoran ];
 
-ok
+```suggestion
+    maintainers = [ maintainers.eliandoran ];
+```

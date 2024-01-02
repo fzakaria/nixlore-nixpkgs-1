@@ -1,21 +1,22 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sudo: add isc and bsd1 license and remove sudo license
-Date: Tue, 02 Jan 2024 22:02:58 +0000
-Message-ID: <278356.c1874619973@nixpkgs.nixlore.dev>
-In-Reply-To: <278356@nixpkgs.nixlore.dev>
-References: <278356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland: 0.33.1 -> 0.34.0
+Date: Tue, 02 Jan 2024 22:04:47 +0000
+Message-ID: <278347.rc1439903968@nixpkgs.nixlore.dev>
+In-Reply-To: <278347.rc1439902651@nixpkgs.nixlore.dev>
+References: <278347@nixpkgs.nixlore.dev> <278347.rc1439902651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278356#issuecomment-1874619973
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278347#discussion_r1439903968
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick look around other distros:
-- Debian, Fedora: marked as "ISC".
-- Alpine: marked as "custom ISC".
-- Arch: marked as "custom".
-- Gentoo: marked as "ISC" but with a comment saying it's "ISC-style".
-- Guix: marked as X11 license, which is just wrong.
-- FreeBSD: marked as "sudo license".
+> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
+> @@ -66,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        --replace "@HASH@" '${finalAttrs.src.rev}' \
+>        --replace "@BRANCH@" "" \
+>        --replace "@MESSAGE@" "" \
+> +      --replace "@DATE@" "20231206" \
+
+Done! Thanks for your time (:

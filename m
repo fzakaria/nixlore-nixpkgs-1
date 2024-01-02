@@ -1,27 +1,26 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "genofire" <genofire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-settings-daemon: init at unstable-2023-12-29
-Date: Tue, 02 Jan 2024 22:30:59 +0000
-Message-ID: <266360.rc1439918236@nixpkgs.nixlore.dev>
-In-Reply-To: <266360.rc1436632543@nixpkgs.nixlore.dev>
-References: <266360@nixpkgs.nixlore.dev> <266360.rc1436632543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-greeter: init at unstable-2023-11-08
+Date: Tue, 02 Jan 2024 22:53:41 +0000
+Message-ID: <266138.c1874659943@nixpkgs.nixlore.dev>
+In-Reply-To: <266138@nixpkgs.nixlore.dev>
+References: <266138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266360#discussion_r1439918236
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266138#issuecomment-1874659943
+X-GitHub-Login: genofire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-settings-daemon/package.nix b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    repo = pname;
-> +    rev = "29b47fed5f64e1f2ee3494d9230256c9fb1873aa";
-> +    hash = "sha256-+AAy8iVYCCJUVsA5oDRsWu9tYF6x1m4yiebw5CTz4i0=";
-> +  };
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +  };
+How to use it?
 
-Fixed & changed
+the following does not work:
+```nix
+{pkgs, ...}:
+{
+  services.greetd = {
+    enable = true;
+    pkgs.cosmic-greeter;
+  };
+}
+``

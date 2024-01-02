@@ -1,26 +1,21 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: 0.33.1 -> 0.34.0
-Date: Tue, 02 Jan 2024 22:02:28 +0000
-Message-ID: <278347.rc1439902651@nixpkgs.nixlore.dev>
-In-Reply-To: <278347.patch.0f1983e8a2d4@nixpkgs.nixlore.dev>
-References: <278347@nixpkgs.nixlore.dev> <278347.patch.0f1983e8a2d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sudo: add isc and bsd1 license and remove sudo license
+Date: Tue, 02 Jan 2024 22:02:58 +0000
+Message-ID: <278356.c1874619973@nixpkgs.nixlore.dev>
+In-Reply-To: <278356@nixpkgs.nixlore.dev>
+References: <278356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278347#discussion_r1439902651
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278356#issuecomment-1874619973
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
-> @@ -66,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
->        --replace "@HASH@" '${finalAttrs.src.rev}' \
->        --replace "@BRANCH@" "" \
->        --replace "@MESSAGE@" "" \
-> +      --replace "@DATE@" "20231206" \
-
-My bad, I was not explicit enough. In the flake we use ISO 8601 formatting, so in my case the output looks like `Date: 2023-12-27`.
-
-I think it's more readable this way :)
-
-EDIT: Also, that date is wrong, it should be `2024-01-01`.
+Quick look around other distros:
+- Debian, Fedora: marked as "ISC".
+- Alpine: marked as "custom ISC".
+- Arch: marked as "custom".
+- Gentoo: marked as "ISC" but with a comment saying it's "ISC-style".
+- Guix: marked as X11 license, which is just wrong.
+- FreeBSD: marked as "sudo license".

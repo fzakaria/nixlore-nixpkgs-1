@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "quexten" <quexten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crosvm: 119.0 -> unstable-2024-01-02
-Date: Tue, 02 Jan 2024 22:24:12 +0000
-Message-ID: <278359.c1874637382@nixpkgs.nixlore.dev>
-In-Reply-To: <278359@nixpkgs.nixlore.dev>
-References: <278359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goldwarden: init at 0.2.7
+Date: Tue, 02 Jan 2024 22:25:24 +0000
+Message-ID: <278362.c1874638347@nixpkgs.nixlore.dev>
+In-Reply-To: <278362@nixpkgs.nixlore.dev>
+References: <278362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278359#issuecomment-1874637382
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278362#issuecomment-1874638347
+X-GitHub-Login: quexten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then you probably want #275820 :)
+Oh, since I do see darwin listed above, I will note that while packages are built for darwin in the project's GitHub CI at the moment, they are very much untested and some features are missing. I'm not sure they should be released for darwin just yet until more testing has been done there. https://github.com/quexten/goldwarden/issues/4

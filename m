@@ -1,12 +1,12 @@
 From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] goldwarden: init at 0.2.7
-Date: Tue, 02 Jan 2024 23:32:30 +0000
-Message-ID: <278362.rc1439945346@nixpkgs.nixlore.dev>
-In-Reply-To: <278362.rc1439939553@nixpkgs.nixlore.dev>
-References: <278362@nixpkgs.nixlore.dev> <278362.rc1439939553@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jan 2024 23:32:55 +0000
+Message-ID: <278362.rc1439945523@nixpkgs.nixlore.dev>
+In-Reply-To: <278362.rc1439940569@nixpkgs.nixlore.dev>
+References: <278362@nixpkgs.nixlore.dev> <278362.rc1439940569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278362#discussion_r1439945346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278362#discussion_r1439945523
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/go/goldwarden/package.nix b/pkgs/by-name/go/goldwarden/package.nix
 > @@ -0,0 +1,45 @@
 > [...]
-> +    install -Dm644 $src/resources/com.quexten.goldwarden.policy $out/usr/share/polkit-1/actions/com.quexten.goldwarden.policy
-> +  '';
+> +    hash = "sha256-OXJovoJ2+YIMqzoG6J2LlxUC5DMZRAdEl+ZEv6PDXlI=";
+> +  };
 > +
-> +  meta = with lib; {
-> +    description = "A feature-packed Bitwarden compatible desktop integration";
-> +    homepage = "https://github.com/quexten/goldwarden";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ ];
+> +  vendorHash = "sha256-1Px60+f23qoP5eEOUC3WG5vKJYjbD3bPOrDyBpXlMT0=";
+> +
+> +  ldflags = [ "-s" "-w" ];
+> +
+> +  nativeBuildInputs = [makeWrapper];
 
-Sorry, forgot. Done.
+Done.

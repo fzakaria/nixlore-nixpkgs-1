@@ -1,13 +1,13 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
-Date: Tue, 02 Jan 2024 00:39:39 +0000
-Message-ID: <278003.rc1439107720@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jan 2024 00:46:04 +0000
+Message-ID: <278003.rc1439108621@nixpkgs.nixlore.dev>
 In-Reply-To: <278003.rc1439079637@nixpkgs.nixlore.dev>
 References: <278003@nixpkgs.nixlore.dev> <278003.rc1439079637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#discussion_r1439107720
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#discussion_r1439108621
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-Fixed. I added only `pythonImportsCheckHook ` because `pythonImportCheckHook ` does not exist.
+Oh, sorry, copy-paste error.

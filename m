@@ -1,118 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] fish: 3.6.4 -> 3.7.0
-Date: Tue, 02 Jan 2024 20:55:03 +0000
-Message-ID: <278316.r1801032659@nixpkgs.nixlore.dev>
-In-Reply-To: <278316@nixpkgs.nixlore.dev>
-References: <278316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sane: add nixos test
+Date: Tue, 02 Jan 2024 20:56:59 +0000
+Message-ID: <278131.rc1439839265@nixpkgs.nixlore.dev>
+In-Reply-To: <278131.rc1439087401@nixpkgs.nixlore.dev>
+References: <278131@nixpkgs.nixlore.dev> <278131.rc1439087401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278316#pullrequestreview-1801032659
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278131#discussion_r1439839265
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/sane.nix b/nixos/tests/sane.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    # scan with the webcam
+> +    machine.succeed("scanimage -o /tmp/scan.png >&2")
+> +    machine.copy_from_vm("/tmp/scan.png", "scan")
+> +
+> +    # the image should contain "${text}"
+> +    output = machine.succeed("tesseract /tmp/scan.png -")
+> +    print(output)
+> +    assert "${text}" in output
 
-Result of `nixpkgs-review pr 278316` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  17 packages built:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batpipe
-- bat-extras.batwatch
-- bat-extras.prettybat
-- direnv
-- fish
-- fish.doc
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-- oh-my-fish
-- rtx
-- swaynotificationcenter
-- vimPlugins.direnv-vim
-
------
-
-Result of `nixpkgs-review pr 278316` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  26 packages built:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batpipe
-- bat-extras.batwatch
-- bat-extras.prettybat
-- direnv
-- fish
-- fish.doc
-- fishPlugins.bass
-- fishPlugins.done
-- fishPlugins.fishtape
-- fishPlugins.fishtape_3
-- fishPlugins.fzf-fish
-- fishPlugins.humantime-fish
-- fishPlugins.pure
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-- oh-my-fish
-- rtx
-- swaynotificationcenter
-- tests.writers.bin.fish
-- tests.writers.simple.fish
-- vimPlugins.direnv-vim
-
----
-
-Result of `nixpkgs-review pr 278316` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages built:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batpipe
-- bat-extras.batwatch
-- bat-extras.prettybat
-- direnv
-- fish
-- fish.doc
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-- oh-my-fish
-- rtx
-- vimPlugins.direnv-vim
-
----
-
-Result of `nixpkgs-review pr 278316` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages built:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batpipe
-- bat-extras.batwatch
-- bat-extras.prettybat
-- direnv
-- fish
-- fish.doc
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-- oh-my-fish
-- rtx
-- vimPlugins.direnv-vim
-
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+done

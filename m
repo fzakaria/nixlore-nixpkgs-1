@@ -1,51 +1,75 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.sharp-aquos-rc: init at 0.4
-Date: Tue, 02 Jan 2024 02:01:48 +0000
-Message-ID: <278178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.sharp-aquos-rc: init at 0.4
+Date: Tue, 02 Jan 2024 02:01:49 +0000
+Message-ID: <278178.patch.bde0a4ee577e@nixpkgs.nixlore.dev>
+In-Reply-To: <278178@nixpkgs.nixlore.dev>
+References: <278178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278178/commits/bde0a4ee577e200628811a3ad95e8b36020206ec
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Add `sharp_aquos_rc` version `0.4`
-- Update `home-assistant` component packages
-  - `aquostv` integration is now supported
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/sharp-aquos-rc/default.nix | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sharp-aquos-rc/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278178
-base-commit: 2cfc714455a9eb004aa7152fe86f2d3edbc9c0b7
+diff --git a/pkgs/development/python-modules/sharp-aquos-rc/default.nix b/pkgs/development/python-modules/sharp-aquos-rc/default.nix
+new file mode 100644
+index 000000000000..5dc7580467e8
+--- /dev/null
++++ b/pkgs/development/python-modules/sharp-aquos-rc/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, pyyaml
++}:
++
++buildPythonPackage rec {
++  pname = "sharp-aquos-rc";
++  version = "0.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jmoore987";
++    repo = "sharp_aquos_rc";
++    rev = "refs/tags/${version}";
++    hash = "sha256-w/XA58iT/pmNCy9up5fayjxBsevzgr8ImKgPiNtYHAM=";
++  };
++
++  nativeBuildInputs = [ setuptools ];
++
++  propagatedBuildInputs = [ pyyaml ];
++
++  # No tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "sharp_aquos_rc" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/jmoore987/sharp_aquos_rc";
++    description = "Control Sharp Aquos SmartTVs through the IP interface";
++    changelog = "https://github.com/jmoore987/sharp_aquos_rc/releases/tag/${version}";
++    maintainers = with maintainers; [ jamiemagee ];
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b7c97525ccd5..661cf99e93f0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13186,6 +13186,8 @@ self: super: with self; {
+ 
+   sharkiq = callPackage ../development/python-modules/sharkiq { };
+ 
++  sharp-aquos-rc = callPackage ../development/python-modules/sharp-aquos-rc { };
++
+   shazamio = callPackage ../development/python-modules/shazamio { };
+ 
+   sh = callPackage ../development/python-modules/sh { };

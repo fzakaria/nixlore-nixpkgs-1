@@ -1,68 +1,47 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libewf: 20201230 -> 20231119
-Date: Tue, 02 Jan 2024 21:44:59 +0000
-Message-ID: <278358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libewf: 20201230 -> 20231119
+Date: Tue, 02 Jan 2024 21:45:00 +0000
+Message-ID: <278358.patch.22c5bf064115@nixpkgs.nixlore.dev>
+In-Reply-To: <278358@nixpkgs.nixlore.dev>
+References: <278358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278358/commits/22c5bf064115a2f4b247fb0aeb188e6f5ca01556
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes: #278341
-
-18 packages built:
-cutter
-cutterPlugins.jsdec
-cutterPlugins.rz-ghidra
-diffoscope diffoscope.dist
-diffoscope.man
-iaito
-libewf
-python310Packages.r2pipe
-python310Packages.r2pipe.dist
-python311Packages.r2pipe
-python311Packages.r2pipe.dist
-radare2
-rizin
-rizinPlugins.rz-ghidra
-sleuthkit
-testdisk
-testdisk-qt
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libewf/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278358
-base-commit: 63346afdb84343873a5ea407279dc6a111f7e2e2
+diff --git a/pkgs/development/libraries/libewf/default.nix b/pkgs/development/libraries/libewf/default.nix
+index c7311d166b33..101f8f16a3f4 100644
+--- a/pkgs/development/libraries/libewf/default.nix
++++ b/pkgs/development/libraries/libewf/default.nix
+@@ -1,22 +1,14 @@
+ { fetchurl, fetchpatch, lib, stdenv, zlib, openssl, libuuid, pkg-config, bzip2 }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "20201230";
++  version = "20231119";
+   pname = "libewf";
+ 
+   src = fetchurl {
+     url = "https://github.com/libyal/libewf/releases/download/${version}/libewf-experimental-${version}.tar.gz";
+-    hash = "sha256-10r4jPzsA30nHQzjdg/VkwTG1PwOskwv8Bra34ZPMgc=";
++    hash = "sha256-7AjUEaXasOzJV9ErZK2a4HMTaqhcBbLKd8M+A5SbKrc=";
+   };
+ 
+-  patches = [
+-    # fix build with OpenSSL 3.0
+-    (fetchpatch {
+-      url = "https://github.com/libyal/libewf/commit/033ea5b4e5f8f1248f74a2ec61fc1be183c6c46b.patch";
+-      hash = "sha256-R4+NO/91kiZP48SJyVF9oYjKCg1h/9Kh8/0VOEmJXPQ=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ zlib openssl libuuid ]
+     ++ lib.optionals stdenv.isDarwin [ bzip2 ];

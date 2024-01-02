@@ -1,15 +1,17 @@
-From: "quexten" <quexten@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: goldwarden
+Subject: Re: [PATCH 0/1] libbfio: init at 20221025
 Date: Tue, 02 Jan 2024 20:25:38 +0000
-Message-ID: <278180.c1874509551@nixpkgs.nixlore.dev>
-In-Reply-To: <278180@nixpkgs.nixlore.dev>
-References: <278180@nixpkgs.nixlore.dev>
+Message-ID: <278343.c1874509558@nixpkgs.nixlore.dev>
+In-Reply-To: <278343@nixpkgs.nixlore.dev>
+References: <278343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278180#issuecomment-1874509551
-X-GitHub-Login: quexten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278343#issuecomment-1874509558
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, very cool that someone is looking into packaging one of my projects on nixos. I don't use nixos myself, but if there is anything I can do to help, feel free to ping me :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3198

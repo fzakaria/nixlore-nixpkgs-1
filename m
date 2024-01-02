@@ -1,24 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ha-mqtt-discoverable: 0.13.0 -> 0.13.1
-Date: Tue, 02 Jan 2024 14:00:56 +0000
-Message-ID: <278275.c1874062021@nixpkgs.nixlore.dev>
-In-Reply-To: <278275@nixpkgs.nixlore.dev>
-References: <278275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-gtk: add "float" as a tweak option
+Date: Tue, 02 Jan 2024 14:01:35 +0000
+Message-ID: <278266.r1800469600@nixpkgs.nixlore.dev>
+In-Reply-To: <278266@nixpkgs.nixlore.dev>
+References: <278266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278275#issuecomment-1874062021
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278266#pullrequestreview-1800469600
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278275` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
-
-- ha-mqtt-discoverable-cli
-- ha-mqtt-discoverable-cli.dist
-- python310Packages.ha-mqtt-discoverable
-- python310Packages.ha-mqtt-discoverable.dist
-- python311Packages.ha-mqtt-discoverable
-- python311Packages.ha-mqtt-discoverable.dist
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

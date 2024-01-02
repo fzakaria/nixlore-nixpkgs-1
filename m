@@ -1,44 +1,17 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Image repart improvements
-Date: Tue, 02 Jan 2024 19:25:45 +0000
-Message-ID: <277633.r1800883695@nixpkgs.nixlore.dev>
-In-Reply-To: <277633@nixpkgs.nixlore.dev>
-References: <277633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quartus-prime-lite: 20.1.1.720 -> 22.1std.2.922
+Date: Tue, 02 Jan 2024 19:28:16 +0000
+Message-ID: <277610.c1874452583@nixpkgs.nixlore.dev>
+In-Reply-To: <277610@nixpkgs.nixlore.dev>
+References: <277610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277633#pullrequestreview-1800883695
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277610#issuecomment-1874452583
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I think it is quartus itself (not nixpkgs wrappers) that set LD_LIBRARY_PATH, so it might require patching to fix.
 
-It would be nice if we could also have the NixOS test check the values in `/etc/os-release`:
-
-```patch
-diff --git a/nixos/tests/appliance-repart-image.nix b/nixos/tests/appliance-repart-image.nix
-index c845b65aab04..ff329b25bfeb 100644
---- a/nixos/tests/appliance-repart-image.nix
-+++ b/nixos/tests/appliance-repart-image.nix
-@@ -36,6 +36,9 @@ in
-       };
-     };
-
-+    system.image.id = "appliance-test_0159.id";
-+    system.image.version = "appliance-test_0159.version";
-+
-     image.repart = {
-       name = "appliance-gpt-image";
-       partitions = {
-@@ -112,5 +115,10 @@ in
-     assert "${bootLoaderConfigPath}" in bootctl_status
-     assert "${kernelPath}" in bootctl_status
-     assert "${initrdPath}" in bootctl_status
-+
-+    os_release = machine.succeed("cat /etc/os-release")
-+    assert 'IMAGE_ID="appliance-test_0159.id"' in os_release
-+    assert 'IMAGE_VERSION="appliance-test_0159.version"' in os_release
-   '';
- }
-```
+Can xdg.portal.xdgOpenUsePortal be of help here (on NixOS at least)?

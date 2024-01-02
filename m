@@ -1,15 +1,20 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_nixops=5Funstable_2023-10-26_=E2=86=92_2023?= =?utf-8?q?-12-17?=
-Date: Tue, 02 Jan 2024 10:55:28 +0000
-Message-ID: <278250.c1873877123@nixpkgs.nixlore.dev>
-In-Reply-To: <278250@nixpkgs.nixlore.dev>
-References: <278250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] microsoft-edge: 119.0.2151.72 -> 120.0.2210.61
+Date: Tue, 02 Jan 2024 10:56:54 +0000
+Message-ID: <278251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278250#issuecomment-1873877123
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278251
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900
+Bot-based backport to `release-23.11`, triggered by a label in #273872.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278251
+base-commit: 3da785eeaad3d604ee3bccc0a3f07bfd11cb355a

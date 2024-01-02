@@ -1,17 +1,36 @@
-From: "Linschlager" <Linschlager@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2023.3.1 -> 2023.3.2
-Date: Tue, 02 Jan 2024 20:24:04 +0000
-Message-ID: <277573.c1874508003@nixpkgs.nixlore.dev>
-In-Reply-To: <277573@nixpkgs.nixlore.dev>
-References: <277573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
+Date: Tue, 02 Jan 2024 20:44:06 +0000
+Message-ID: <278003.rc1439802934@nixpkgs.nixlore.dev>
+In-Reply-To: <278003.rc1439079637@nixpkgs.nixlore.dev>
+References: <278003@nixpkgs.nixlore.dev> <278003.rc1439079637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277573#issuecomment-1874508003
-X-GitHub-Login: Linschlager
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#discussion_r1439802934
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Like #273957 this only updates the binaries. Source builds are marked as 2023.3.2, but are actually still 2023.2.2. See #275418 and [this readme](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/jetbrains/readme.md?rgh-link-date=2023-12-30T13%3A47%3A46Z).
+> diff --git a/pkgs/development/python-modules/pysqlite3/default.nix b/pkgs/development/python-modules/pysqlite3/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  buildInputs = [
+> +    sqlite
+> +  ];
+> +
+> +  postInstall = ''
+> +    rm -rf $out/${python.sitePackages}/tests
+> +  '';
+> +
 
-While that is correct - this PR updates all the binary tools, which are most of them. The additional topic of source builds is already covered in the PR you linked: https://github.com/NixOS/nixpkgs/pull/275418, so I don't see a reason to duplicate this work now.
+Sounds plausible. When I try to debug this kind of issues, I do following:
+
+```
+$ nix repl .
+> :sh python3.pkgs.pysqlite3 # attribute path of package you are debugging
+# That opens bash shell with environment mostly identical to build one
+$ mkdir /tmp/sandbox && cd /tmp/sandbox
+$ genericBuilder
+# See it fail and now you can look around and interactively poke at things until they start working.
+```

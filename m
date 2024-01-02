@@ -1,78 +1,50 @@
 From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mkNugetSource: Remove meta.licenses attribute
-Date: Tue, 02 Jan 2024 10:27:57 +0000
-Message-ID: <278242.patch.5fb3301dad4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mkNugetSource: Allow passing arbitrary stdenv.mkDerivation attrs
+Date: Tue, 02 Jan 2024 10:27:58 +0000
+Message-ID: <278242.patch.928d66083e5b@nixpkgs.nixlore.dev>
 In-Reply-To: <278242@nixpkgs.nixlore.dev>
 References: <278242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278242/commits/5fb3301dad4ff5c41342d7c961bd4590e343e332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278242/commits/928d66083e5bae2f4d2ef622a2d53b3ac8760297
 X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- It's useless. The correct attribute name would be `license` and not
-  `licenses`. Meaning setting this never did anything useful.
-- It used IFD in its implementation, meaning to know what the licenses
-  of a nuget source are, you first had to build that nuget source. This
-  defeats the point of having license checks in the first place.
-- IFD is not allowed by the nixpkgs CI and build farm anyway.
+This allows things such as
+
+    mkNugetSource {
+        name = "foo-nuget-source";
+        deps = [ ... ];
+        meta = {
+            hydraPlatforms = [ ];
+        };
+    }
 ---
- .../dotnet/make-nuget-source/default.nix      | 41 +++++++------------
- 1 file changed, 15 insertions(+), 26 deletions(-)
+ pkgs/build-support/dotnet/make-nuget-source/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/build-support/dotnet/make-nuget-source/default.nix b/pkgs/build-support/dotnet/make-nuget-source/default.nix
-index 48de65e8a881..6964627a8398 100644
+index 6964627a8398..4cf9c1a7412a 100644
 --- a/pkgs/build-support/dotnet/make-nuget-source/default.nix
 +++ b/pkgs/build-support/dotnet/make-nuget-source/default.nix
-@@ -5,34 +5,23 @@
+@@ -3,9 +3,10 @@
+ { name
+ , description ? ""
  , deps ? []
- }:
+-}:
++, ...
++}@args:
  
--let
--  nuget-source = stdenvNoCC.mkDerivation {
--    inherit name;
-+stdenvNoCC.mkDerivation {
-+  inherit name;
+-stdenvNoCC.mkDerivation {
++stdenvNoCC.mkDerivation (lib.recursiveUpdate {
+   inherit name;
  
--    nativeBuildInputs = [ python3 ];
-+  nativeBuildInputs = [ python3 ];
+   nativeBuildInputs = [ python3 ];
+@@ -24,4 +25,4 @@ stdenvNoCC.mkDerivation {
+   '';
  
--    buildCommand = ''
--      mkdir -p $out/{lib,share}
-+  buildCommand = ''
-+    mkdir -p $out/{lib,share}
- 
--      # use -L to follow symbolic links. When `projectReferences` is used in
--      # buildDotnetModule, one of the deps will be a symlink farm.
--      find -L ${lib.concatStringsSep " " deps} -type f -name '*.nupkg' -exec \
--        ln -s '{}' -t $out/lib ';'
-+    # use -L to follow symbolic links. When `projectReferences` is used in
-+    # buildDotnetModule, one of the deps will be a symlink farm.
-+    find -L ${lib.concatStringsSep " " deps} -type f -name '*.nupkg' -exec \
-+      ln -s '{}' -t $out/lib ';'
- 
--      # Generates a list of all licenses' spdx ids, if available.
--      # Note that this currently ignores any license provided in plain text (e.g. "LICENSE.txt")
--      python ${./extract-licenses-from-nupkgs.py} $out/lib > $out/share/licenses
--    '';
-+    # Generates a list of all licenses' spdx ids, if available.
-+    # Note that this currently ignores any license provided in plain text (e.g. "LICENSE.txt")
-+    python ${./extract-licenses-from-nupkgs.py} $out/lib > $out/share/licenses
-+  '';
- 
--    meta.description = description;
--  } // { # We need data from `$out` for `meta`, so we have to use overrides as to not hit infinite recursion.
--    meta = nuget-source.meta // {
--      licenses = let
--        # TODO: avoid IFD
--        depLicenses = lib.splitString "\n" (builtins.readFile "${nuget-source}/share/licenses");
--      in lib.flatten (lib.forEach depLicenses (spdx:
--        lib.optionals (spdx != "") (lib.getLicenseFromSpdxId spdx)
--      ));
--    };
--  };
--in nuget-source
-+  meta.description = description;
-+}
+   meta.description = description;
+-}
++} (removeAttrs args [ "name" "description" "deps" ]))

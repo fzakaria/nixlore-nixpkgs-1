@@ -1,51 +1,110 @@
-From: "smasher164" <smasher164@users.noreply.github.com>
+From: "Akhil Indurti" <aindurti@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flint3: init at 3.0.1
-Date: Tue, 02 Jan 2024 04:31:30 +0000
-Message-ID: <278189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flint3: init at 3.0.1
+Date: Tue, 02 Jan 2024 04:31:31 +0000
+Message-ID: <278189.patch.56189df7452e@nixpkgs.nixlore.dev>
+In-Reply-To: <278189@nixpkgs.nixlore.dev>
+References: <278189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278189/commits/56189df7452e9a6446c80678ae7fae5de7d423ad
 X-GitHub-Login: smasher164
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Flint 3 breaks backwards compatibility with Flint 2, so I'm defining a new package.
-The build instructions say to execute `bootstrap.sh` which internally runs `autoreconf`,
-so I didn't add the hook.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/flint/3.nix | 71 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 +
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/libraries/flint/3.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278189
-base-commit: 2c5a053a9bc4cee1cd31a39cccf525b4fc56ea01
+diff --git a/pkgs/development/libraries/flint/3.nix b/pkgs/development/libraries/flint/3.nix
+new file mode 100644
+index 000000000000..99b7942973aa
+--- /dev/null
++++ b/pkgs/development/libraries/flint/3.nix
+@@ -0,0 +1,71 @@
++{ lib
++, stdenv
++, fetchurl
++, gmp
++, mpfr
++, ntl
++, autoconf
++, automake
++, gettext
++, libtool
++, openblas ? null, blas, lapack
++, withBlas ? true
++, withNtl ? true
++}:
++
++assert withBlas -> openblas != null && blas.implementation == "openblas" && lapack.implementation == "openblas";
++
++stdenv.mkDerivation rec {
++  pname = "flint3";
++  version = "3.0.1";
++
++  src = fetchurl {
++    url = "https://www.flintlib.org/flint-${version}.tar.gz";
++    sha256 = "sha256-ezEaAFA6hjiB64F32+uEMi8pOZ89fXLzsaTJuh1XlLQ=";
++  };
++
++  propagatedBuildInputs = [
++    autoconf
++    automake
++    gettext
++    libtool
++  ];
++
++  buildInputs = [
++    gmp
++    mpfr
++  ] ++ lib.optionals withBlas [
++    openblas
++  ] ++ lib.optionals withNtl [
++    ntl
++  ];
++
++  # We're not using autoreconfHook because flint's bootstrap
++  # script calls autoreconf, among other things.
++  preConfigurePhase = ''
++    echo "Executing bootstrap.sh"
++    ./bootstrap.sh
++  '';
++
++  configureFlags = [
++    "--with-gmp=${gmp}"
++    "--with-mpfr=${mpfr}"
++  ] ++ lib.optionals withBlas [
++    "--with-blas=${openblas}"
++  ] ++ lib.optionals withNtl [
++    "--with-ntl=${ntl}"
++  ];
++
++  enableParallelBuilding = true;
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "Fast Library for Number Theory";
++    license = licenses.gpl2Plus;
++    maintainers = teams.sage.members;
++    platforms = platforms.unix;
++    homepage = "https://www.flintlib.org/";
++    downloadPage = "https://www.flintlib.org/downloads.html";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d4778d42ec69..d4fe5a11f1cf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21279,6 +21279,8 @@ with pkgs;
+ 
+   flint = callPackage ../development/libraries/flint { };
+ 
++  flint3 = callPackage ../development/libraries/flint/3.nix { };
++
+   flite = callPackage ../development/libraries/flite { };
+ 
+   fltk13 = callPackage ../development/libraries/fltk {

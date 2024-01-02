@@ -1,50 +1,57 @@
-From: "Guillaume Maudoux" <guillaume.maudoux@tweag.io>
+From: "Dmitry Ivankov" <boltzmannrain@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/40] bazel_7: 7.0.0rc2 -> 7.0.0rc7
-Date: Tue, 02 Jan 2024 08:20:13 +0000
-Message-ID: <278226.patch.0a314d35f661@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/40] bazel_7: fix darwin compilation with CLang 16 & recent nixpkgs/master
+Date: Tue, 02 Jan 2024 08:20:14 +0000
+Message-ID: <278226.patch.2bbff60dbc57@nixpkgs.nixlore.dev>
 In-Reply-To: <278226@nixpkgs.nixlore.dev>
 References: <278226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278226/commits/0a314d35f66172976f9f0beee4516bc3b22d8d13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278226/commits/2bbff60dbc5777f60bb0e4f9a4621409d5cb270a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4d54ca897b34cc8870f20ad73f52bcfc0b340451)
+Workaround for #166205 similar to
+https://github.com/NixOS/nixpkgs/commit/51451ac4069e18b5813b38d57cb68cd72b7ec51e
+
+And warning fix similar to `bazel_6` fix for
+```
+external/upb~0.0.0-20220923-a547704/upb/mini_table.c:634:14: error: defining a type within '__builtin_offsetof' is a Clang extension [-Werror,-Wgnu-offsetof-extensions]
+  UPB_ASSERT(UPB_ALIGN_OF(upb_StringView) ==
+             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
+
+(cherry picked from commit 306e8eaf537440f3d28f32720b27f6288627125b)
 ---
- .../tools/build-managers/bazel/bazel_7/default.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../tools/build-managers/bazel/bazel_7/default.nix          | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-index 3bea4a37709d..2f948ebe7e15 100644
+index 2f948ebe7e15..af2f79c5fe41 100644
 --- a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
 +++ b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-@@ -59,14 +59,14 @@
+@@ -270,6 +270,8 @@ stdenv.mkDerivation rec {
  
- let
-   #version = "7.0.0-pre.20231011.2";
--  version = "7.0.0rc2";
-+  version = "7.0.0rc7";
-   sourceRoot = ".";
+   postPatch =
+     let
++      # Workaround for https://github.com/NixOS/nixpkgs/issues/166205
++      nixpkgs166205ldflag = lib.optionalString stdenv.cc.isClang "-l${stdenv.cc.libcxx.cxxabi.libName}";
+       darwinPatches = ''
+         bazelLinkFlags () {
+           eval set -- "$NIX_LDFLAGS"
+@@ -284,11 +286,13 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
-     #url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
-     #hash = "sha256-3kwNnFPGyRLBKSSzsa+pTNAHowH+fLjtwxiSY8RkbQc=";
--    url = "https://releases.bazel.build/7.0.0/rc2/bazel-${version}-dist.zip";
--    hash = "sha256-vUKMJ7jrcB5bupGHMDxEBE8U8kghq+RQ0+mYNYbYQws=";
-+    url = "https://releases.bazel.build/7.0.0/rc7/bazel-${version}-dist.zip";
-+    hash = "sha256-stJ/X8kqeqKUXAtH4doaXv04f5Kl6FPycGZdEgRDj1Y=";
-   };
+         # Framework search paths aren't added by bintools hook
+         # https://github.com/NixOS/nixpkgs/pull/41914
+-        export NIX_LDFLAGS+=" -F${CoreFoundation}/Library/Frameworks -F${CoreServices}/Library/Frameworks -F${Foundation}/Library/Frameworks -F${IOKit}/Library/Frameworks"
++        export NIX_LDFLAGS+=" -F${CoreFoundation}/Library/Frameworks -F${CoreServices}/Library/Frameworks -F${Foundation}/Library/Frameworks -F${IOKit}/Library/Frameworks ${nixpkgs166205ldflag}"
  
-   # Use builtins.fetchurl to avoid IFD, in particular on hydra
-@@ -74,7 +74,7 @@ let
-     #url = "https://raw.githubusercontent.com/bazelbuild/bazel/${version}/MODULE.bazel.lock";
-     #sha256 = "sha256:0wdwkfq3mrg4dxvmq2prdsj1i5jyql8jc2wf3wx948cnc10pbfy7";
-     url = "https://raw.githubusercontent.com/bazelbuild/bazel/release-${version}/MODULE.bazel.lock";
--    sha256 = "sha256:1cp5dp3q8ck2w6x2lddij0pk9kikfh17sb1msxia4nsqjk2yj24j";
-+    sha256 = "sha256:15yfks5j63ak3gwjr7iggxybwvd1qvpp2mc4ndsmlacmwl4yj4z7";
-   };
+         # libcxx includes aren't added by libcxx hook
+         # https://github.com/NixOS/nixpkgs/pull/41589
+         export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem ${lib.getDev libcxx}/include/c++/v1"
++        # for CLang 16 compatibility in external/upb dependency
++        export NIX_CFLAGS_COMPILE+=" -Wno-gnu-offsetof-extensions"
  
-   # Two-in-one format
+         # This variable is used by bazel to propagate env vars for homebrew,
+         # which is exactly what we need too.

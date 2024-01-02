@@ -1,15 +1,15 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcman: init at 0.3.0
-Date: Mon, 01 Jan 2024 18:29:32 +0000
-Message-ID: <265394.closed.1704133772@nixpkgs.nixlore.dev>
-In-Reply-To: <265394@nixpkgs.nixlore.dev>
-References: <265394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] gnupg: 2.4.1 -> 2.4.3
+Date: Tue, 02 Jan 2024 12:39:03 +0000
+Message-ID: <265294.c1873977239@nixpkgs.nixlore.dev>
+In-Reply-To: <265294@nixpkgs.nixlore.dev>
+References: <265294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265394
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265294#issuecomment-1873977239
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg eval

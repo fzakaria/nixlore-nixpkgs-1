@@ -1,51 +1,38 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "rafaelrc7" <contact@rafaelrc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goimapnotify: 2.3.9 -> 2.3.10
-Date: Tue, 02 Jan 2024 14:38:00 +0000
-Message-ID: <278286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goimapnotify: 2.3.9 -> 2.3.10
+Date: Tue, 02 Jan 2024 14:38:01 +0000
+Message-ID: <278286.patch.ad6b3d734f68@nixpkgs.nixlore.dev>
+In-Reply-To: <278286@nixpkgs.nixlore.dev>
+References: <278286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278286/commits/ad6b3d734f68ce3ee459fed7d857b407f28559f9
 X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Diff: [https://gitlab.com/shackra/goimapnotify/-/compare/2.3.9...2.3.10?from_project_id=3978569&straight=false](https://gitlab.com/shackra/goimapnotify/-/compare/2.3.9...2.3.10?from_project_id=3978569&straight=false)
-
-STARTTLS support was implemented.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/goimapnotify/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278286
-base-commit: 2a3aa4d85bd0e26f6616e6c26de4de88acafc166
+diff --git a/pkgs/tools/networking/goimapnotify/default.nix b/pkgs/tools/networking/goimapnotify/default.nix
+index a62f3e3ce467..288bfd4f1a79 100644
+--- a/pkgs/tools/networking/goimapnotify/default.nix
++++ b/pkgs/tools/networking/goimapnotify/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "goimapnotify";
+-  version = "2.3.9";
++  version = "2.3.10";
+ 
+   src = fetchFromGitLab {
+     owner = "shackra";
+     repo = "goimapnotify";
+     rev = version;
+-    sha256 = "sha256-BsoLoCOP6B9WaLBFF/1esPOj+0Rz0jkDJ8XjzirsCoU=";
++    sha256 = "sha256-RGEHKOmJqy9Cz5GWfck3VBZD6Q3DySoTYg0+Do4sy/4=";
+   };
+ 
+   vendorHash = "sha256-DphGe9jbKo1aIfpF5kRYNSn/uIYHaRMrygda5t46svw=";

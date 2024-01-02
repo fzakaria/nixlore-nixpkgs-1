@@ -1,27 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
-Date: Tue, 02 Jan 2024 10:26:19 +0000
-Message-ID: <278003.rc1439318866@nixpkgs.nixlore.dev>
-In-Reply-To: <278003.rc1439079637@nixpkgs.nixlore.dev>
-References: <278003@nixpkgs.nixlore.dev> <278003.rc1439079637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flare-signal: 0.11.0 -> 0.11.1
+Date: Tue, 02 Jan 2024 10:28:29 +0000
+Message-ID: <277967.merged.1704191309@nixpkgs.nixlore.dev>
+In-Reply-To: <277967@nixpkgs.nixlore.dev>
+References: <277967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#discussion_r1439318866
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277967
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysqlite3/default.nix b/pkgs/development/python-modules/pysqlite3/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  buildInputs = [
-> +    sqlite
-> +  ];
-> +
-> +  postInstall = ''
-> +    rm -rf $out/${python.sitePackages}/tests
-> +  '';
-> +
-
-Fixed @KAction
+Merged into master as f459921fa4f1990d81b7e5fa768b08b66bde3c9f.

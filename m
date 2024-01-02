@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 28.0.0 -> 28.0.1
-Date: Tue, 02 Jan 2024 10:12:00 +0000
-Message-ID: <276154.c1873830206@nixpkgs.nixlore.dev>
-In-Reply-To: <276154@nixpkgs.nixlore.dev>
-References: <276154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi7: 7.5.187 -> 7.5.187-f57f5bf7ab
+Date: Tue, 02 Jan 2024 10:25:39 +0000
+Message-ID: <276171.r1800218339@nixpkgs.nixlore.dev>
+In-Reply-To: <276171@nixpkgs.nixlore.dev>
+References: <276171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276154#issuecomment-1873830206
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276171#pullrequestreview-1800218339
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please always update `nextcloudPackages` when you update nextcloud.
+Approved.
+
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>

@@ -1,22 +1,20 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.FinanceQuote: 1.58 -> 1.59
-Date: Tue, 02 Jan 2024 17:41:44 +0000
-Message-ID: <278305.c1874340628@nixpkgs.nixlore.dev>
-In-Reply-To: <278305@nixpkgs.nixlore.dev>
-References: <278305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] chromium: use llvm 17
+Date: Tue, 02 Jan 2024 17:42:39 +0000
+Message-ID: <278317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278305#issuecomment-1874340628
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278317
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278305` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #274863.
 
-  4 packages built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- perl536Packages.FinanceQuote
-- perl536Packages.FinanceQuote.devdoc
-- perl538Packages.FinanceQuote
-- perl538Packages.FinanceQuote.devdoc
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278317
+base-commit: 4da42e77ffa61fc721b3cdc2424c6b0e0e3cc8d4

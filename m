@@ -1,27 +1,30 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Add YourKit-JavaProfiler
-Date: Tue, 02 Jan 2024 18:36:49 +0000
-Message-ID: <277811.rc1439714087@nixpkgs.nixlore.dev>
-In-Reply-To: <277811.rc1439713436@nixpkgs.nixlore.dev>
-References: <277811@nixpkgs.nixlore.dev> <277811.rc1439713436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Image repart improvements
+Date: Tue, 02 Jan 2024 19:09:05 +0000
+Message-ID: <277633.rc1439736447@nixpkgs.nixlore.dev>
+In-Reply-To: <277633.patch.a34af9a9556e@nixpkgs.nixlore.dev>
+References: <277633@nixpkgs.nixlore.dev> <277633.patch.a34af9a9556e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277811#discussion_r1439714087
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277633#discussion_r1439736447
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/yourkit-java/default.nix b/pkgs/development/tools/yourkit-java/default.nix
-> @@ -0,0 +1,70 @@
+> diff --git a/nixos/modules/image/repart-image.nix b/nixos/modules/image/repart-image.nix
+> @@ -75,6 +95,17 @@ runCommand name
 > [...]
-> +    desktopName = "YourKit JavaProfiler";
-> +    type = "Application";
-> +    icon = "yourkit-java-profiler";
-> +    terminal = false;
-> +    categories = [ "Development" ];
-> +    startupWMClass = "yourkit-java-profiler";
-> +    startupNotify = false;
-> +  };
+> -    image.raw \
+> +    ${imageFile} \
+>      | tee repart-output.json
+> +
+> +  # Compression is implemented in the same derivation as opposed to in a
+> +  # separate derivation to allow users to save disk space. Disk images are
+> +  # already very space intensive so we want to allow users to mitigate this.
+> +  if [[ ${toString compression.enable} ]]; then
 
-Unless it can be convinced not to create that desktop file, of course.
+To fix the error:
+```suggestion
+  if ${lib.boolToString compression.enable}; then
+```

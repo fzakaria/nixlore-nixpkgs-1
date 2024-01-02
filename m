@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunacy: init at 9.4.2.5022
-Date: Tue, 02 Jan 2024 10:55:06 +0000
-Message-ID: <278108.r1800253362@nixpkgs.nixlore.dev>
-In-Reply-To: <278108@nixpkgs.nixlore.dev>
-References: <278108@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_nixops=5Funstable_2023-10-26_=E2=86=92_2023?= =?utf-8?q?-12-17?=
+Date: Tue, 02 Jan 2024 10:55:28 +0000
+Message-ID: <278250.c1873877123@nixpkgs.nixlore.dev>
+In-Reply-To: <278250@nixpkgs.nixlore.dev>
+References: <278250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278108#pullrequestreview-1800253362
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278250#issuecomment-1873877123
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+@K900

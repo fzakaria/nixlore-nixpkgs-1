@@ -1,49 +1,36 @@
-From: "elesiuta" <elesiuta@users.noreply.github.com>
+From: "Eric Lesiuta" <elesiuta@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] picosnitch: 1.0.1 -> 1.0.3
-Date: Tue, 02 Jan 2024 21:38:49 +0000
-Message-ID: <278355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] picosnitch: 1.0.1 -> 1.0.3
+Date: Tue, 02 Jan 2024 21:38:50 +0000
+Message-ID: <278355.patch.575db93887dc@nixpkgs.nixlore.dev>
+In-Reply-To: <278355@nixpkgs.nixlore.dev>
+References: <278355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278355/commits/575db93887dc3fed90284dc2783ad35514995e93
 X-GitHub-Login: elesiuta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/elesiuta/picosnitch/releases
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/picosnitch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278355
-base-commit: f52e3720ff5383f6e756c3cad96d76a2201725af
+diff --git a/pkgs/tools/networking/picosnitch/default.nix b/pkgs/tools/networking/picosnitch/default.nix
+index ddd07d28f292..6007d3ec227f 100644
+--- a/pkgs/tools/networking/picosnitch/default.nix
++++ b/pkgs/tools/networking/picosnitch/default.nix
+@@ -6,11 +6,11 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "picosnitch";
+-  version = "1.0.1";
++  version = "1.0.3";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "5d427eb46de448e4109f68ed435dd38426df8200aea5bb668639aabe1f0b4580";
++    sha256 = "78285e91b5c4d8e07529a34a7c3fe606acb6f950ee3cc78bb6c346bc2195b68a";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [

@@ -1,27 +1,17 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "w3irdrobot" <w3irdrobot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apt-mirror: init at 0.5.4
-Date: Tue, 02 Jan 2024 00:45:49 +0000
-Message-ID: <278162.rc1439108531@nixpkgs.nixlore.dev>
-In-Reply-To: <278162.rc1439097234@nixpkgs.nixlore.dev>
-References: <278162@nixpkgs.nixlore.dev> <278162.rc1439097234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] himalaya 0.7.1 -> 1.0.0-beta
+Date: Tue, 02 Jan 2024 00:45:52 +0000
+Message-ID: <278163.c1873545412@nixpkgs.nixlore.dev>
+In-Reply-To: <278163@nixpkgs.nixlore.dev>
+References: <278163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278162#discussion_r1439108531
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278163#issuecomment-1873545412
+X-GitHub-Login: w3irdrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apt-mirror/package.nix b/pkgs/by-name/ap/apt-mirror/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    install -m 644 mirror.list $out/etc/mirror.list
-> +    mkdir -p $out/var/spool/apt-mirror/{mirror,skel,var}
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A small tool that provides ability to mirror any parts (or even all) of Debian and Ubuntu GNU/Linux distributions or any other apt sources which typically provided by open source developers";
+@kirillrdy thank you. sorry I'm new to nix, nixos, and the release cycle in general. I'll close this since it's EOL. 
 
-I liked your suggestion, applied.
+as for breaking changes, would that just require a different PR to backport to 23.11? the config changes in the application are what caused the breaking changes. just trying to understand how those still on 23.11 might get 1.0.0

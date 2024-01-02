@@ -1,31 +1,36 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sudo: add isc and bsd1 license and remove sudo license
-Date: Tue, 02 Jan 2024 21:43:16 +0000
-Message-ID: <278356.patch.329b240f3ca9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib/licenses: remove sudo license
+Date: Tue, 02 Jan 2024 21:43:17 +0000
+Message-ID: <278356.patch.7f78d098c361@nixpkgs.nixlore.dev>
 In-Reply-To: <278356@nixpkgs.nixlore.dev>
 References: <278356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278356/commits/329b240f3ca93d64a4e017f3a565663d7ab555a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278356/commits/7f78d098c361c2030e7148a784f979da31f7a79f
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Its the ISC license and not just the ISC-like
 ---
- pkgs/tools/security/sudo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/licenses.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index 0f1cc974b4b3..92c49fb29d6b 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -82,7 +82,7 @@ stdenv.mkDerivation rec {
-       '';
-     homepage = "https://www.sudo.ws/";
-     # From https://www.sudo.ws/about/license/
--    license = with licenses; [ sudo bsd2 bsd3 zlib ];
-+    license = with licenses; [ isc bsd1 bsd2 bsd3 zlib ];
-     maintainers = with maintainers; [ delroth ];
-     platforms = platforms.linux;
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 8dc01e560746..837bbf3ddc90 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -1073,12 +1073,6 @@ in mkLicense lset) ({
+     url = "https://github.com/thestk/stk/blob/master/LICENSE";
    };
+ 
+-  sudo = {
+-    shortName = "sudo";
+-    fullName = "Sudo License (ISC-style)";
+-    url = "https://www.sudo.ws/about/license/";
+-  };
+-
+   sustainableUse = {
+     shortName = "sustainable";
+     fullName = "Sustainable Use License";

@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pybase64: 1.3.1 -> 1.3.2
-Date: Tue, 02 Jan 2024 06:50:31 +0000
-Message-ID: <278212.patch.1f3f621c5d47@nixpkgs.nixlore.dev>
-In-Reply-To: <278212@nixpkgs.nixlore.dev>
-References: <278212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.codeium: init at 1.6.13
+Date: Tue, 02 Jan 2024 06:50:36 +0000
+Message-ID: <278201.rc1439188876@nixpkgs.nixlore.dev>
+In-Reply-To: <278201.rc1439185181@nixpkgs.nixlore.dev>
+References: <278201@nixpkgs.nixlore.dev> <278201.rc1439185181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278212/commits/1f3f621c5d473f8480e86f4a8814e3150fe276dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278201#discussion_r1439188876
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pybase64/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  '';
+> +
+> +  meta = pkgs.codeium.meta // {
+> +    description = "Free, ultrafast Copilot alternative for Emacs";
+> +    homepage = "https://github.com/Exafunction/codeium.el";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ running-grass ];
+> +    platforms = pkgs.codeium.meta.platforms;
 
-diff --git a/pkgs/development/python-modules/pybase64/default.nix b/pkgs/development/python-modules/pybase64/default.nix
-index d94cdf524d20..944247e1fac9 100644
---- a/pkgs/development/python-modules/pybase64/default.nix
-+++ b/pkgs/development/python-modules/pybase64/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "pybase64";
--  version = "1.3.1";
-+  version = "1.3.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-I0CC/dcDnLdQxkTi03/Ck+c0XqOl8nmrrC9PyWLZuZY=";
-+    hash = "sha256-Mu+ZPFWCHayavXZ+5GVqUBOy7YvxElyruufoTSuZEDg=";
-   };
- 
-   nativeCheckInputs = [
+You're using `codeium.meta` as a base, and merging on custom things on top of that attrset: https://github.com/NixOS/nixpkgs/pull/278201/files#.
+
+This means that `platforms` _already_ has the value of `pkgs.codeium.meta.platforms;`, and you can just remove this line altogether.

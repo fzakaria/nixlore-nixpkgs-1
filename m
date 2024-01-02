@@ -1,57 +1,17 @@
-From: "Dmitry Bogatov" <serenity@kaction.cc>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] at-spi2-core: add flag to disable systemd support
-Date: Tue, 02 Jan 2024 00:08:42 +0000
-Message-ID: <278170.patch.cf0d81236ad0@nixpkgs.nixlore.dev>
-In-Reply-To: <278170@nixpkgs.nixlore.dev>
-References: <278170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tinyssh: 20230101 -> 20240101
+Date: Tue, 02 Jan 2024 00:12:39 +0000
+Message-ID: <278082.c1873537531@nixpkgs.nixlore.dev>
+In-Reply-To: <278082@nixpkgs.nixlore.dev>
+References: <278082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278170/commits/cf0d81236ad02bb844dc284e2c6ea210646aeb11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278082#issuecomment-1873537531
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of assuming that systemd is desired whenever it is availabe, introduce
-flag that allows disabling systemd. This flag is still defaults to true as long
-as systemd is available on the host platform.
+What configuration you are referring to?
 
-This is no-rebuild change.
----
- pkgs/development/libraries/at-spi2-core/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index 7af9edd26865..de2799ed2ece 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -19,6 +19,7 @@
- , libXext
- , gnome
- , systemd
-+, systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd
- }:
- 
- stdenv.mkDerivation rec {
-@@ -50,7 +51,7 @@ stdenv.mkDerivation rec {
-     libXi
-     # libXext is a transitive dependency of libXi
-     libXext
--  ] ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemd) [
-+  ] ++ lib.optionals systemdSupport [
-     # libsystemd is a needed for dbus-broker support
-     systemd
-   ];
-@@ -71,9 +72,11 @@ stdenv.mkDerivation rec {
-     # including the entire dbus closure in libraries linked with
-     # the at-spi2-core libraries.
-     "-Ddbus_daemon=/run/current-system/sw/bin/dbus-daemon"
--  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-+  ] ++ lib.optionals systemdSupport [
-     # Same as the above, but for dbus-broker
-     "-Ddbus_broker=/run/current-system/sw/bin/dbus-broker-launch"
-+  ] ++ lib.optionals (!systemdSupport) [
-+    "-Duse_systemd=false"
-   ];
- 
-   passthru = {
+If you are talking about https://github.com/janmojzis/tinyssh/commit/ebaa1bd23c2c548af70cc8151e85c74f4c8594bb, I can't say anything about the code and how well it fixes CVE.

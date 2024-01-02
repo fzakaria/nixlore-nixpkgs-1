@@ -1,50 +1,111 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shadershark: init at 0.1
-Date: Tue, 02 Jan 2024 00:40:36 +0000
-Message-ID: <278171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shadershark: init at 0.1
+Date: Tue, 02 Jan 2024 00:40:37 +0000
+Message-ID: <278171.patch.c1afdf8afcb2@nixpkgs.nixlore.dev>
+In-Reply-To: <278171@nixpkgs.nixlore.dev>
+References: <278171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278171/commits/c1afdf8afcb2ad9f4982f0f1e2e72043058b4564
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add shader-shark.
-
-This program is basically a playground for GLSL shaders.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ pkgs/by-name/sh/shadershark/package.nix | 63 +++++++++++++++++++++++++
+ pkgs/by-name/sh/shadershark/update.sh   | 14 ++++++
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/sh/shadershark/package.nix
+ create mode 100755 pkgs/by-name/sh/shadershark/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278171
-base-commit: 79701005e5b931b86fe3b090cfceec8f14aa46d2
+diff --git a/pkgs/by-name/sh/shadershark/package.nix b/pkgs/by-name/sh/shadershark/package.nix
+new file mode 100644
+index 000000000000..e27036575be7
+--- /dev/null
++++ b/pkgs/by-name/sh/shadershark/package.nix
+@@ -0,0 +1,63 @@
++{ stdenv
++, lib
++, fetchhg
++, libepoxy
++, xorg
++, libGLU
++, glm
++, pkg-config
++, imagemagick
++, makeWrapper
++, installShellFiles
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "shadershark";
++  version = "0.1";
++
++  src = fetchhg {
++    url = "https://hg.globalcode.info/graphics/shader-shark";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-AYZWfqMckPKgXNIX9kAAv1mvD3opLi5EUElFsigiF3c=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++    installShellFiles
++  ];
++
++  buildInputs = [
++    libepoxy
++    xorg.libX11
++    libGLU
++    glm
++    imagemagick
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/{bin,share/shadershark}
++
++    install -m755 -D build/shader-shark $out/bin
++    cp -r shaders textures $out/share/shadershark
++
++    wrapProgram $out/bin/shader-shark \
++      --set SHADER_SHARK_DATA_DIR $out/share/shadershark
++
++    installShellCompletion --bash --name shader-shark.bash bash-completion.sh
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = [ ./update.sh finalAttrs.src.url ];
++
++  meta = with lib; {
++    mainProgram = "shader-shark";
++    description = "OpenGL/X11 application for GNU/Linux consisting of a single window that shows simple 3D scene of a textured rectangle with applied vertex and fragment shaders (GLSL)";
++    homepage = "https://graphics.globalcode.info/v_0/shader-shark.xhtml";
++    license = licenses.gpl3;
++    maintainers = [ maintainers.lucasew ];
++    platforms = platforms.linux;
++  };
++})
+diff --git a/pkgs/by-name/sh/shadershark/update.sh b/pkgs/by-name/sh/shadershark/update.sh
+new file mode 100755
+index 000000000000..0bd125caac95
+--- /dev/null
++++ b/pkgs/by-name/sh/shadershark/update.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env nix-shell
++#! nix-shell -i bash -p curl common-updater-scripts
++
++set -e
++
++repo_url="$1"; shift
++
++data="$(curl "$repo_url/tags")"
++
++rev="$(echo "$data" | grep '/rev/v' | sed 's;.*/rev/v\([^"]*\)[^$]*;\1;' | head -n 1)"
++echo "new rev: $rev"
++
++update-source-version shadershark "$rev" \
++  --print-changes

@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ndi: 5.5.2 -> 5.6.0
-Date: Tue, 02 Jan 2024 13:36:37 +0000
-Message-ID: <272073.rc1439455703@nixpkgs.nixlore.dev>
-In-Reply-To: <272073.patch.1b25a006dc5f@nixpkgs.nixlore.dev>
-References: <272073@nixpkgs.nixlore.dev> <272073.patch.1b25a006dc5f@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jan 2024 15:27:24 +0000
+Message-ID: <272073.rc1439555645@nixpkgs.nixlore.dev>
+In-Reply-To: <272073.rc1439453972@nixpkgs.nixlore.dev>
+References: <272073@nixpkgs.nixlore.dev> <272073.rc1439453972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272073#discussion_r1439455703
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272073#discussion_r1439555645
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ndi/default.nix b/pkgs/development/libraries/ndi/default.nix
-> @@ -35,20 +40,20 @@ stdenv.mkDerivation rec {
-> [...]
-> +    mv bin/${ndiPlatform} $out/bin
->      for i in $out/bin/*; do
-> +      if [ -L "$i" ]; then continue; fi
->        patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$i"
->      done
->      patchelf --set-rpath "${avahi}/lib:${stdenv.cc.libc}/lib" $out/bin/ndi-record
-> -    mv lib/x86_64-linux-gnu $out/lib
-> +    mv lib/${ndiPlatform} $out/lib
+> diff --git a/pkgs/development/libraries/ndi/version.json b/pkgs/development/libraries/ndi/version.json
+> @@ -1 +1 @@
+> -{"hash": "sha256:70e04c2e7a629a9854de2727e0f978175b7a4ec6cf4cd9799a22390862f6fa27", "version": "5.5.2"}
+> +{"hash": "sha256:4ff4b92f2c5f42d234aa7d142e2de7e9b045c72b46ad5149a459d48efd9218de", "version": "5.6.0"}
 
-Can't we make our life simple here and use a wildcard?
+> Can we just inline this?
+
+I guess it's there because of the python update script.
+Should be easy to replace it.

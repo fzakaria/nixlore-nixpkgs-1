@@ -1,15 +1,19 @@
 From: "running-grass" <running-grass@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacsPackages.codeium: init at 1.6.13
-Date: Tue, 02 Jan 2024 06:10:30 +0000
-Message-ID: <278201.c1873650810@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jan 2024 06:11:36 +0000
+Message-ID: <278201.c1873651295@nixpkgs.nixlore.dev>
 In-Reply-To: <278201@nixpkgs.nixlore.dev>
 References: <278201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278201#issuecomment-1873650810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278201#issuecomment-1873651295
 X-GitHub-Login: running-grass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-close #273977
+Result of `nixpkgs-review pr 278201` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- emacsPackages.codeium

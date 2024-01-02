@@ -1,32 +1,28 @@
-From: "Nanotwerp" <Nanotwerp@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catppuccin-gtk: add "float" as a tweak option
-Date: Tue, 02 Jan 2024 12:14:10 +0000
-Message-ID: <278266.patch.e3b388cd4318@nixpkgs.nixlore.dev>
-In-Reply-To: <278266@nixpkgs.nixlore.dev>
-References: <278266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pspp: 1.6.2 -> 2.0.0
+Date: Tue, 02 Jan 2024 12:15:17 +0000
+Message-ID: <278209.r1800342714@nixpkgs.nixlore.dev>
+In-Reply-To: <278209@nixpkgs.nixlore.dev>
+References: <278209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278266/commits/e3b388cd4318f59313fbd79af4c4c0e93be9861b
-X-GitHub-Login: Nanotwerp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278209#pullrequestreview-1800342714
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/catppuccin/gtk/commit/b75165df4d74323b69a3c15d452f0adf0336adac
----
- pkgs/data/themes/catppuccin-gtk/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/data/themes/catppuccin-gtk/default.nix b/pkgs/data/themes/catppuccin-gtk/default.nix
-index 79e1bca4c4f5..49df77b2adb9 100644
---- a/pkgs/data/themes/catppuccin-gtk/default.nix
-+++ b/pkgs/data/themes/catppuccin-gtk/default.nix
-@@ -16,7 +16,7 @@
- let
-   validAccents = [ "blue" "flamingo" "green" "lavender" "maroon" "mauve" "peach" "pink" "red" "rosewater" "sapphire" "sky" "teal" "yellow" ];
-   validSizes = [ "standard" "compact" ];
--  validTweaks = [ "black" "rimless" "normal" ];
-+  validTweaks = [ "black" "rimless" "normal" "float" ];
-   validVariants = [ "latte" "frappe" "macchiato" "mocha" ];
- 
-   pname = "catppuccin-gtk";
+Quick testing did not show any issue.
+
+Announcement:
+https://lists.gnu.org/archive/html/pspp-announce/2023-12/msg00000.html
+
+Result of `nixpkgs-review pr 278209` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pspp
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

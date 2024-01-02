@@ -1,51 +1,93 @@
-From: "running-grass" <running-grass@users.noreply.github.com>
+From: "running-grass" <hi@grass.show>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.codeium: init at 1.6.13
-Date: Tue, 02 Jan 2024 06:05:28 +0000
-Message-ID: <278201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.codeium: init at 1.6.13
+Date: Tue, 02 Jan 2024 06:05:29 +0000
+Message-ID: <278201.patch.4a703f1081fd@nixpkgs.nixlore.dev>
+In-Reply-To: <278201@nixpkgs.nixlore.dev>
+References: <278201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278201/commits/4a703f1081fdb3736d56f343c0f8689511cc56b3
 X-GitHub-Login: running-grass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Free, ultrafast, extensible AI code completion tool for Emacs
-
-https://github.com/Exafunction/codeium.el
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emacs/elisp-packages/manual-packages.nix  |  2 ++
+ .../manual-packages/codeium/codeium.el.patch  | 18 ++++++++++++
+ .../manual-packages/codeium/default.nix       | 28 +++++++++++++++++++
+ 3 files changed, 48 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/codeium.el.patch
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278201
-base-commit: 2a3d76faafb8c75ba38eac772bf51129f8f72dbc
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index bd0f1114b1cd..8b80cf74fd42 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -17,6 +17,8 @@ in
+ 
+   cask = callPackage ./manual-packages/cask { };
+ 
++  codeium = callPackage ./manual-packages/codeium { };
++
+   consult-gh = callPackage ./manual-packages/consult-gh { };
+ 
+   control-lock = callPackage ./manual-packages/control-lock { };
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/codeium.el.patch b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/codeium.el.patch
+new file mode 100644
+index 000000000000..57975251ef39
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/codeium.el.patch
+@@ -0,0 +1,18 @@
++diff --git a/codeium.el b/codeium.el
++index 669333e..4d5012d 100644
++--- a/codeium.el
+++++ b/codeium.el
++@@ -353,12 +353,7 @@ If you set `codeium-port', it will be used instead and no process will be create
++ 	(pending-table (make-hash-table :test 'eql :weakness nil)) ; requestid that we are waiting for
++ 	)
++ 
++-(codeium-def codeium-command-executable
++-	(expand-file-name
++-		(pcase system-type
++-			('windows-nt "codeium_language_server.exe")
++-			(_ "codeium_language_server"))
++-		(expand-file-name "codeium" user-emacs-directory)))
+++(codeium-def codeium-command-executable "@codeium@")
++ 
++ (codeium-def codeium-enterprise nil)
++ (codeium-def codeium-portal-url "https://www.codeium.com")
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix
+new file mode 100644
+index 000000000000..85bad220bb9c
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix
+@@ -0,0 +1,28 @@
++{ trivialBuild, fetchFromGitHub, pkgs, lib, }:
++trivialBuild {
++  pname = "codeium";
++  version = "1.6.13";
++  src = fetchFromGitHub {
++    owner = "Exafunction";
++    repo = "codeium.el";
++    rev = "1.6.13";
++    hash = "sha256-CjT21GhryO8/iM0Uzm/s/I32WqVo4M3tSlHC06iEDXA=";
++  };
++
++  buildInputs = [ pkgs.codeium ];
++
++  patches = [ ./codeium.el.patch ];
++  postPatch = ''
++    substituteInPlace codeium.el --subst-var-by codeium ${pkgs.codeium}/bin/codeium_language_server
++  '';
++
++  meta = {
++    description = "Free, ultrafast Copilot alternative for Emacs";
++    homepage = "https://github.com/Exafunction/codeium.el";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.running-grass ];
++    platforms = pkgs.codeium.meta.platforms;
++    sourceProvenance = [ lib.sourceTypes.fromSource ];
++  };
++
++}

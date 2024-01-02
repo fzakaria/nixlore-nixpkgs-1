@@ -1,54 +1,35 @@
-From: "mcmah309" <mcmah309@users.noreply.github.com>
+From: "mcmah309" <dillonmcmahon79@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fix: Fix conda-shell environment first creation issue
-Date: Tue, 02 Jan 2024 08:36:44 +0000
-Message-ID: <278230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fix: Fix conda-shell environment first creation issue
+Date: Tue, 02 Jan 2024 08:36:45 +0000
+Message-ID: <278230.patch.0a29d8368f0f@nixpkgs.nixlore.dev>
+In-Reply-To: <278230@nixpkgs.nixlore.dev>
+References: <278230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278230/commits/0a29d8368f0f479a60c535ee580719f9eb68d138
 X-GitHub-Login: mcmah309
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes `conda-shell` issue when creating the first shell.
-
-closes: https://github.com/NixOS/nixpkgs/issues/189839
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@jluttine
-@bhipple
-
 ---
+ pkgs/tools/package-management/conda/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278230
-base-commit: 6786065ebd23800c6673fe80a5c97d3ec9e439d6
+diff --git a/pkgs/tools/package-management/conda/default.nix b/pkgs/tools/package-management/conda/default.nix
+index b20165a07861..6c346bc0e1f2 100644
+--- a/pkgs/tools/package-management/conda/default.nix
++++ b/pkgs/tools/package-management/conda/default.nix
+@@ -77,7 +77,11 @@ in
+       export QTCOMPOSE=${xorg.libX11}/share/X11/locale
+       export LIBARCHIVE=${libarchive.lib}/lib/libarchive.so
+       # Allows `conda activate` to work properly
+-      source ${installationPath}/etc/profile.d/conda.sh
++      condaSh=${installationPath}/etc/profile.d/conda.sh
++      if [ ! -f $condaSh ]; then 
++        conda-install
++      fi
++      source $condaSh
+     '';
+ 
+     runScript = "bash -l";

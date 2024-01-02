@@ -1,27 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.codeium: init at 1.6.13
-Date: Tue, 02 Jan 2024 06:42:05 +0000
-Message-ID: <278201.rc1439185602@nixpkgs.nixlore.dev>
-In-Reply-To: <278201.patch.4a703f1081fd@nixpkgs.nixlore.dev>
-References: <278201@nixpkgs.nixlore.dev> <278201.patch.4a703f1081fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunacy: init at 9.4.2.5022
+Date: Tue, 02 Jan 2024 06:42:16 +0000
+Message-ID: <278108.rc1439185721@nixpkgs.nixlore.dev>
+In-Reply-To: <278108.patch.e63e189658a3@nixpkgs.nixlore.dev>
+References: <278108@nixpkgs.nixlore.dev> <278108.patch.e63e189658a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278201#discussion_r1439185602
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278108#discussion_r1439185721
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/by-name/lu/lunacy/package.nix b/pkgs/by-name/lu/lunacy/package.nix
+> @@ -0,0 +1,107 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Exafunction";
-> +    repo = "codeium.el";
-> +    rev = "1.6.13";
-> +    hash = "sha256-CjT21GhryO8/iM0Uzm/s/I32WqVo4M3tSlHC06iEDXA=";
-> +  };
 > +
-> +  buildInputs = [ pkgs.codeium ];
+> +    patchelf \
+> +      --replace-needed liblttng-ust.so.0 liblttng-ust.so \
+> +      $out/lib/lunacy/libcoreclrtraceptprovider.so
+> +
+> +    # Prepare the desktop icon, the upstream icon is 200x200 but the hicolor theme does not
+> +    # support this resolution. Nearest sizes are 192x192 and 256x256.
+> +    ${imagemagick}/bin/convert "opt/icons8/lunacy/Assets/LunacyLogo.png" -resize 192x192 lunacy.png
 
-It's better to get this from the function argument above.
+Is this needed, see if an SVG exists for it, it would be preferred

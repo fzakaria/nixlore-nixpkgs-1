@@ -1,20 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bookletimposer: remove + maintainer email address update
-Date: Tue, 02 Jan 2024 00:20:52 +0000
-Message-ID: <278100.r1799887644@nixpkgs.nixlore.dev>
-In-Reply-To: <278100@nixpkgs.nixlore.dev>
-References: <278100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.34.0 -> 1.35.0
+Date: Tue, 02 Jan 2024 00:25:06 +0000
+Message-ID: <278059.merged.1704155106@nixpkgs.nixlore.dev>
+In-Reply-To: <278059@nixpkgs.nixlore.dev>
+References: <278059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278100#pullrequestreview-1799887644
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278059
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Given that the git hoster shut down at the end of March 2023 and the maintainer of the package hasn't picked a new one yet, I think it's reasonable to assume that this project is dead.
-See https://web.archive.org/web/20230623172617/https://git.codecoop.org/ and https://so36.net/news/codecoop-migration.html.
-
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+Merged into master as de46920fba03a30b964f6e882057e8109bdfaa52.

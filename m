@@ -1,21 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: PHP 8.3 with php-acpu
-Date: Tue, 02 Jan 2024 11:03:28 +0000
-Message-ID: <278243.c1873885131@nixpkgs.nixlore.dev>
-In-Reply-To: <278243@nixpkgs.nixlore.dev>
-References: <278243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fish: 3.6.4 -> 3.7.0
+Date: Tue, 02 Jan 2024 11:05:39 +0000
+Message-ID: <278159.r1800265449@nixpkgs.nixlore.dev>
+In-Reply-To: <278159@nixpkgs.nixlore.dev>
+References: <278159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278243#issuecomment-1873885131
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278159#pullrequestreview-1800265449
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Approved.
 
-I'm not able to reproduce the issue, therefore could you run this command on your machine?
-```
-nix build --impure --expr "(import <nixpkgs> {}).php83.buildEnv { extensions = ({ enabled, all }: (enabled ++ (with all; [apcu bcmath gmp imagick opcache pdo pdo_pgsql redis]))); extraConfig = ''apcu.enable_cli=1''; }" --show-trace
-```
-Thanks!
+Reviewed-by: mfrw <mfrw@users.noreply.github.com>

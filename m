@@ -1,17 +1,22 @@
-From: "voidzero" <voidzero@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: PHP 8.3 with php-acpu
-Date: Tue, 02 Jan 2024 17:11:17 +0000
-Message-ID: <278243.c1874305418@nixpkgs.nixlore.dev>
-In-Reply-To: <278243@nixpkgs.nixlore.dev>
-References: <278243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.packages.ghcjs: fix unevaluatable packages
+Date: Tue, 02 Jan 2024 17:11:26 +0000
+Message-ID: <278224.rc1439649178@nixpkgs.nixlore.dev>
+In-Reply-To: <278224.rc1439241033@nixpkgs.nixlore.dev>
+References: <278224@nixpkgs.nixlore.dev> <278224.rc1439241033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278243#issuecomment-1874305418
-X-GitHub-Login: voidzero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278224#discussion_r1439649178
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I am indeed on 23.11 so that might explain things, even though I've updated today.
-I'll update again in one week and keep you posted whether it will work now.
-Thanks for helping 😃
+> diff --git a/pkgs/development/haskell-modules/configuration-ghcjs.nix b/pkgs/development/haskell-modules/configuration-ghcjs.nix
+> @@ -18,6 +18,8 @@ self: super:
+>    inherit (self.ghc.bootPkgs)
+>      jailbreak-cabal alex happy gtk2hs-buildtools rehoo hoogle;
+>  
+> +  llvmPackages = null;
+
+It may be nicer to `passthru.llvmPackages = null` in ghcjs?

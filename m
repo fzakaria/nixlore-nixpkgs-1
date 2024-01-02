@@ -1,43 +1,27 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tailscale: 1.56.0 -> 1.56.1
-Date: Tue, 02 Jan 2024 06:44:13 +0000
-Message-ID: <278210.patch.aecedee1ff60@nixpkgs.nixlore.dev>
-In-Reply-To: <278210@nixpkgs.nixlore.dev>
-References: <278210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.codeium: init at 1.6.13
+Date: Tue, 02 Jan 2024 06:45:08 +0000
+Message-ID: <278201.rc1439186756@nixpkgs.nixlore.dev>
+In-Reply-To: <278201.patch.4a703f1081fd@nixpkgs.nixlore.dev>
+References: <278201@nixpkgs.nixlore.dev> <278201.patch.4a703f1081fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278210/commits/aecedee1ff60c45aad9b151358328fa0d03ac170
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278201#discussion_r1439186756
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tailscale/tailscale/compare/v1.56.0...v1.56.1
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-(cherry picked from commit 7a59ba289445c7915d1ba88c80780e0f94a6eceb)
----
- pkgs/servers/tailscale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  meta = pkgs.codeium.meta // {
+> +    description = "Free, ultrafast Copilot alternative for Emacs";
+> +    homepage = "https://github.com/Exafunction/codeium.el";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ running-grass ];
+> +    platforms = pkgs.codeium.meta.platforms;
+> +    sourceProvenance = with lib.sourceTypes; [
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 1b1546427db0..ac8a5b833e1d 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, buildGoModule, fetchFromGitHub, makeWrapper, iptables, iproute2, procps, shadow, getent }:
- 
- let
--  version = "1.56.0";
-+  version = "1.56.1";
- in
- buildGoModule {
-   pname = "tailscale";
-@@ -11,7 +11,7 @@ buildGoModule {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    hash = "sha256-st+s4fJMq1tad6IfPewGnM3LC7JDRoSt0LDV7392Kp4=";
-+    hash = "sha256-kMk5Q/KvNcsohHNLDMmpBm+gUxQEOeO8o/odukcJi0A=";
-   };
-   vendorHash = "sha256-bG/ydsJf2UncOcDo8/BXdvQJO3Mk0tl8JGje1b6kto4=";
- 
+The 'with` here is a bit silly, access attributes directly instead.

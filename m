@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: enable ktls support
-Date: Tue, 02 Jan 2024 12:30:19 +0000
-Message-ID: <278235.c1873968850@nixpkgs.nixlore.dev>
-In-Reply-To: <278235@nixpkgs.nixlore.dev>
-References: <278235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_lqx: 6.6.8-lqx2 -> 6.6.9-lqx1 ; linuxKernel.kernels.linux_zen: 6.6.8-zen1 -> 6.6.9-zen1
+Date: Tue, 02 Jan 2024 12:31:17 +0000
+Message-ID: <278154.r1800360413@nixpkgs.nixlore.dev>
+In-Reply-To: <278154@nixpkgs.nixlore.dev>
+References: <278154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278235#issuecomment-1873968850
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278154#pullrequestreview-1800360413
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I have vague memory of thinking it was enabled already (by default?), but apparently not.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

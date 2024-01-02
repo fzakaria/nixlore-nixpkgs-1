@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] tailscale: 1.54.0 -> 1.56.1
-Date: Tue, 02 Jan 2024 12:28:54 +0000
-Message-ID: <278210.r1800357749@nixpkgs.nixlore.dev>
-In-Reply-To: <278210@nixpkgs.nixlore.dev>
-References: <278210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: enable ktls support
+Date: Tue, 02 Jan 2024 12:30:19 +0000
+Message-ID: <278235.c1873968850@nixpkgs.nixlore.dev>
+In-Reply-To: <278235@nixpkgs.nixlore.dev>
+References: <278235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278210#pullrequestreview-1800357749
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278235#issuecomment-1873968850
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Oh, I have vague memory of thinking it was enabled already (by default?), but apparently not.

@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pipenv-poetry-migrate: 0.5.1 -> 0.5.2
-Date: Tue, 02 Jan 2024 06:40:45 +0000
-Message-ID: <278208.patch.c177a1523c6b@nixpkgs.nixlore.dev>
-In-Reply-To: <278208@nixpkgs.nixlore.dev>
-References: <278208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.codeium: init at 1.6.13
+Date: Tue, 02 Jan 2024 06:40:56 +0000
+Message-ID: <278201.rc1439185181@nixpkgs.nixlore.dev>
+In-Reply-To: <278201.patch.4a703f1081fd@nixpkgs.nixlore.dev>
+References: <278201@nixpkgs.nixlore.dev> <278201.patch.4a703f1081fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278208/commits/c177a1523c6bab9a0c91f5f632df94c0dab0546a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278201#discussion_r1439185181
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pipenv-poetry-migrate/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  '';
+> +
+> +  meta = pkgs.codeium.meta // {
+> +    description = "Free, ultrafast Copilot alternative for Emacs";
+> +    homepage = "https://github.com/Exafunction/codeium.el";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ running-grass ];
+> +    platforms = pkgs.codeium.meta.platforms;
 
-diff --git a/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
-index 1359096853ce..c40bcae0348e 100644
---- a/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
-+++ b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pipenv-poetry-migrate";
--  version = "0.5.1";
-+  version = "0.5.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "yhino";
-     repo = "pipenv-poetry-migrate";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-b1ONVJzwvpuLKAtv2Rk3uUNt85mMChfGrlM+CpPACUw=";
-+    hash = "sha256-bTlDDg3iIab75QynAkXU5u4fgTylPeE6OdiQb8hqP8s=";
-   };
- 
-   nativeBuildInputs = [
+This is redundant since you're already merging with codeium meta.

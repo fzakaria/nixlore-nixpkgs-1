@@ -1,53 +1,29 @@
-From: "TadaCZE" <TadaCZE@users.noreply.github.com>
+From: "seanparsons" <seanparsons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Maliit-keyboard cannot be configured using gsettings
-Date: Tue, 02 Jan 2024 13:35:59 +0000
-Message-ID: <278276@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_keybase/kbfs/keybase-gui_6.2.3_=E2=86=92_6.2.4?=
+Date: Tue, 02 Jan 2024 13:39:33 +0000
+Message-ID: <278277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278276
-X-GitHub-Login: TadaCZE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278277
+X-GitHub-Login: seanparsons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+- Package name: keybase/kbfs/keybase-gui
+- Latest released version: 6.2.4
+- Current version on the unstable channel: 6.2.3
+- Current version on the stable/release channel: 6.2.3
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-The package maliit-keyboard cannot be configured
+It seems this is fairly important as the keybase apps don't work properly now (especially kbfs it seems) because there has been a change of certificate: https://github.com/keybase/client/issues/26088
 
-### Steps To Reproduce
+@Avaq @carlsverre @np @rvolosatovs @Br1ght0ne @kf5grd 
 
-1. Install maliit-keyboard
-2. Open terminal
-3. Type `gsettings set org.maliit.keyboard.maliit theme BreezeDark`
+-----
 
-### Expected behavior
+Note for maintainers: Please tag this issue in your PR.
 
-The setting would be changed
-
-### Actual behavior
-
-The command returns `No schemas installed`
-
-### Additional context
-
-This happens on KDE Plasma, not tested anywhere else
-
-### Notify maintainers
-
-@samueldr
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-tada@tadeck ~ [1]> nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.52-valve10, NixOS, 24.05 (Uakari), 24.05pre562833.5f64a12a7289`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
 Add a :+1: [reaction] to [issues you find important].
@@ -56,4 +32,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/278276
+GitHub: https://github.com/NixOS/nixpkgs/issues/278277

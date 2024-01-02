@@ -1,27 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "yoav-lavi" <yoav-lavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
-Date: Tue, 02 Jan 2024 23:20:59 +0000
-Message-ID: <277394.rc1439940489@nixpkgs.nixlore.dev>
-In-Reply-To: <277394.rc1437948522@nixpkgs.nixlore.dev>
-References: <277394@nixpkgs.nixlore.dev> <277394.rc1437948522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commit-mono: 1.142 -> 1.143
+Date: Tue, 02 Jan 2024 23:53:58 +0000
+Message-ID: <277505.r1801231808@nixpkgs.nixlore.dev>
+In-Reply-To: <277505@nixpkgs.nixlore.dev>
+References: <277505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#discussion_r1439940489
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277505#pullrequestreview-1801231808
+X-GitHub-Login: yoav-lavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hsh/default.nix b/pkgs/development/python-modules/hsh/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +, commandlines
-> +, unittestCheckHook
-> +, pexpect
-> +, naked
-> +, nix-update-script
-> +}:
-> +
-> +buildPythonPackage rec {
+Approved.
 
-Both a library and binary
+Reviewed-by: yoav-lavi <yoav-lavi@users.noreply.github.com>

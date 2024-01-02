@@ -1,15 +1,20 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimir: 2.10.5 -> 2.11.0
-Date: Tue, 02 Jan 2024 11:29:13 +0000
-Message-ID: <278149.merged.1704194953@nixpkgs.nixlore.dev>
-In-Reply-To: <278149@nixpkgs.nixlore.dev>
-References: <278149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] cjson: 1.7.16 -> 1.7.17
+Date: Tue, 02 Jan 2024 11:29:59 +0000
+Message-ID: <278259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278149
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278259
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd645e8668ec6612439a9ee7e71f7eac4099d4f6.
+Bot-based backport to `release-23.11`, triggered by a label in #276957.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278259
+base-commit: 3da785eeaad3d604ee3bccc0a3f07bfd11cb355a

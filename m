@@ -1,28 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "plusgut" <plusgut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mgitstatus: init at 2.2
-Date: Tue, 02 Jan 2024 11:22:28 +0000
-Message-ID: <277597.rc1439360257@nixpkgs.nixlore.dev>
-In-Reply-To: <277597.patch.6d1b499c70e4@nixpkgs.nixlore.dev>
-References: <277597@nixpkgs.nixlore.dev> <277597.patch.6d1b499c70e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marksman: 2023-11-20 -> 2023-12-09
+Date: Tue, 02 Jan 2024 11:23:53 +0000
+Message-ID: <277906.c1873905644@nixpkgs.nixlore.dev>
+In-Reply-To: <277906@nixpkgs.nixlore.dev>
+References: <277906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277597#discussion_r1439360257
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277906#issuecomment-1873905644
+X-GitHub-Login: plusgut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mg/mgitstatus/package.nix b/pkgs/by-name/mg/mgitstatus/package.nix
-> @@ -0,0 +1,37 @@
-> +{ fetchFromGitHub, lib, mgitstatus, stdenv, testers }:
-
-```suggestion
-{ fetchFromGitHub
-, lib
-, mgitstatus
-, stdenv
-, testers
-}:
-```
-
-Small nit to make diffing easier in the future
+@stasjok does that look good to you?

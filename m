@@ -1,16 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fish: 3.6.4 -> 3.7.0
+Subject: [PATCH 0/3] [Backport release-23.11] fish: 3.6.4 -> 3.7.0
 Date: Tue, 02 Jan 2024 17:27:58 +0000
-Message-ID: <278159.c1874325713@nixpkgs.nixlore.dev>
-In-Reply-To: <278159@nixpkgs.nixlore.dev>
-References: <278159@nixpkgs.nixlore.dev>
+Message-ID: <278316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278159#issuecomment-1874325713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278316
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #278316
+Bot-based backport to `release-23.11`, triggered by a label in #278159.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278316
+base-commit: 4da42e77ffa61fc721b3cdc2424c6b0e0e3cc8d4

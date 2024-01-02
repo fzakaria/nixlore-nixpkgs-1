@@ -1,40 +1,25 @@
 From: "Guillaume Maudoux" <guillaume.maudoux@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/40] bazel_7: Check-in the main lockfile
-Date: Tue, 02 Jan 2024 08:20:30 +0000
-Message-ID: <278226.patch.92d7050547e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/40] fixup! bazel_7: Check-in the main lockfile
+Date: Tue, 02 Jan 2024 08:20:31 +0000
+Message-ID: <278226.patch.d8e2972b73db@nixpkgs.nixlore.dev>
 In-Reply-To: <278226@nixpkgs.nixlore.dev>
 References: <278226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278226/commits/92d7050547e4b2ccb4c79d411307b06b09c59303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278226/commits/d8e2972b73dbb22f3e7c33f942b19e090ca6b424
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e8e45bc82ee3fc58c39bb4408acdd92a6840f020)
+(cherry picked from commit 7916e168a86155befb8476796717a8dfddfab449)
 ---
- .../tools/build-managers/bazel/bazel_7/default.nix     | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../bazel/bazel_7/MODULE.bazel.lock           | 8657 +++++++++++++++++
+ 1 file changed, 8657 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/MODULE.bazel.lock
 
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-index 91a97a61a65d..eb66b676836b 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-@@ -55,10 +55,12 @@ let
-   };
- 
-   # Use builtins.fetchurl to avoid IFD, in particular on hydra
--  lockfile = builtins.fetchurl {
--    url = "https://raw.githubusercontent.com/bazelbuild/bazel/release-${version}/MODULE.bazel.lock";
--    sha256 = "sha256-5xPpCeWVKVp1s4RVce/GoW2+fH8vniz5G1MNI4uezpc=";
--  };
-+  #lockfile = builtins.fetchurl {
-+  #  url = "https://raw.githubusercontent.com/bazelbuild/bazel/release-${version}/MODULE.bazel.lock";
-+  #  sha256 = "sha256-5xPpCeWVKVp1s4RVce/GoW2+fH8vniz5G1MNI4uezpc=";
-+  #};
-+  # Use a local copy of the above lockfile to make ofborg happy.
-+  lockfile = ./MODULE.bazel.lock;
- 
-   # Two-in-one format
-   distDir = repoCache;
+[nixlore: this patch is 548804 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/MODULE.bazel.lock b/pkgs/development/tools/build-managers/bazel/bazel_7/MODULE.bazel.lock
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/d8e2972b73dbb22f3e7c33f942b19e090ca6b424.patch

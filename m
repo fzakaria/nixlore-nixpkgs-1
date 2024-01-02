@@ -1,55 +1,93 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] jupyter.lib: init
-Date: Tue, 02 Jan 2024 17:25:55 +0000
-Message-ID: <278315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] jupyter.lib: init
+Date: Tue, 02 Jan 2024 17:25:56 +0000
+Message-ID: <278315.patch.0d302d188bbc@nixpkgs.nixlore.dev>
+In-Reply-To: <278315@nixpkgs.nixlore.dev>
+References: <278315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278315/commits/0d302d188bbc2b2f24e1c6906a0bc5629397997b
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is the first PR of hopefully others trying to tackle issues I mentioned in https://github.com/NixOS/nixpkgs/issues/269331, i.e., improve nixpkgs API regarding jupyter usage and document its usage.
-
-This doesn't do everything I have in mind because I dont want to do N breaking changes before realizing jupyter maintainers disagree with the approach.
-
-My idea is to merge small PRs like this iteratively so we can discuss the changes gradually since we have time until the next release.
-
-For instance the documentation doesn't explain how to create jupyter-notebooks envs but this will be fixed by next release.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Introduce 2 functions to help with creating a jupyter environment:
+- mkKernelFromHaskellEnv
+- mkKernelFromPythonEnv
 ---
+ pkgs/applications/editors/jupyter/lib.nix | 65 +++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/applications/editors/jupyter/lib.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278315
-base-commit: 1d60c664eaf797ac026b06120063450c2214676d
+diff --git a/pkgs/applications/editors/jupyter/lib.nix b/pkgs/applications/editors/jupyter/lib.nix
+new file mode 100644
+index 000000000000..1388ab90301d
+--- /dev/null
++++ b/pkgs/applications/editors/jupyter/lib.nix
+@@ -0,0 +1,65 @@
++{ jupyter-kernel, python3, lib, ...}:
++{
++  /* Generates a kernel definition from a haskell environment
++
++      Example:
++        let ghcEnv = pkgs.haskellPackages.ghcWithPackages (p: [ p.aeson ]);
++        in mkKernelFromHaskellEnv ghcEnv;
++
++      Type:
++        mkKernelFromHaskellEnv :: Derivation -> AttrSet
++  */
++  mkKernelFromHaskellEnv = ghcEnv:
++    let
++      ghcEnv' = ghcEnv.withPackages (p: [ p.ihaskell ]);
++    in
++
++    {
++      displayName = "Haskell";
++      argv = [
++        "${ghcEnv'}/bin/ihaskell"
++        "-l"
++        # the ihaskell flake does `-l $(${env}/bin/ghc --print-libdir`
++        # we guess the path via hardcoded
++        # we can't use name else we get the 'with-packages' suffix
++        "${ghcEnv}/lib/ghc-${ghcEnv.version}"
++        "kernel"
++        "{connection_file}"
++      ];
++      language = "haskell";
++      logo32 = null;
++      logo64 = null;
++    };
++
++
++    /* Generates a kernel definition from a python environment
++    Example:
++      let pyEnv = pkgs.python3.withPackages (p: [ p.numpy ]);
++      in mkKernelFromPythonEnv pyEnv;
++
++    Type:
++      mkKernelFromPythonEnv :: Derivation -> AttrSet
++     */
++    mkKernelFromPythonEnv = env: let
++      env' = env.override(prev: {
++        # fastai
++        extraLibs = prev.extraLibs ++ [ env.python.pkgs.ipykernel ];
++      });
++
++    in
++     {
++      displayName = "Python 3";
++      argv = [
++        env'.interpreter
++        "-m"
++        "ipykernel_launcher"
++        "-f"
++        "{connection_file}"
++      ];
++      language = "python";
++      logo32 = "${env}/${env.sitePackages}/ipykernel/resources/logo-32x32.png";
++      logo64 = "${env}/${env.sitePackages}/ipykernel/resources/logo-64x64.png";
++    };
++
++
++}

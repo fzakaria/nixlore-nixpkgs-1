@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-lib: add Install WantedBy section to make units similar to upstream ones
-Date: Tue, 02 Jan 2024 22:09:39 +0000
-Message-ID: <266370.c1874625835@nixpkgs.nixlore.dev>
-In-Reply-To: <266370@nixpkgs.nixlore.dev>
-References: <266370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-screenshot: init at unstable-2023-11-08
+Date: Tue, 02 Jan 2024 22:30:44 +0000
+Message-ID: <266367.rc1439918056@nixpkgs.nixlore.dev>
+In-Reply-To: <266367.rc1436632093@nixpkgs.nixlore.dev>
+References: <266367@nixpkgs.nixlore.dev> <266367.rc1436632093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266370#issuecomment-1874625835
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266367#discussion_r1439918056
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why only service units? Other unit types have `wantedBy`.
+> diff --git a/pkgs/by-name/co/cosmic-screenshot/package.nix b/pkgs/by-name/co/cosmic-screenshot/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    repo = pname;
+> +    rev = "b413a7128ddcdfb3c63e84bdade5c5b90b163a9a";
+> +    hash = "sha256-SDxBBhmnqNDX95Rb7QiI46sAxrfodB5tSq8AbXAU480=";
+> +  };
+> +
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
+> +  };
 
-Good catch. Made it a bit more generic and added it to more units.
+Fixed

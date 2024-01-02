@@ -1,27 +1,27 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnote: 45.0 -> 45.1
-Date: Mon, 01 Jan 2024 23:56:44 +0000
-Message-ID: <277995.r1799883862@nixpkgs.nixlore.dev>
-In-Reply-To: <277995@nixpkgs.nixlore.dev>
-References: <277995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
+Date: Tue, 02 Jan 2024 00:16:45 +0000
+Message-ID: <278003.rc1439104878@nixpkgs.nixlore.dev>
+In-Reply-To: <278003.rc1439079637@nixpkgs.nixlore.dev>
+References: <278003@nixpkgs.nixlore.dev> <278003.rc1439079637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277995#pullrequestreview-1799883862
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#discussion_r1439104878
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pysqlite3/default.nix b/pkgs/development/python-modules/pysqlite3/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  buildInputs = [
+> +    sqlite
+> +  ];
+> +
+> +  postInstall = ''
+> +    rm -rf $out/${python.sitePackages}/tests
+> +  '';
+> +
 
-Builds ok
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.64, NixOS, 24.05 (Uakari), 24.05.20231201.91050ea`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Reviewed-by: jfvillablanca <jfvillablanca@users.noreply.github.com>
+No, I think you need to add `pythonImportCheckHook` and `pythonImportsCheckHook` into the `nativeBuildInputs`.

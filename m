@@ -1,30 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlelf: init at 0.3
-Date: Tue, 02 Jan 2024 13:59:31 +0000
-Message-ID: <278142.rc1439474104@nixpkgs.nixlore.dev>
-In-Reply-To: <278142.patch.b80606f754b3@nixpkgs.nixlore.dev>
-References: <278142@nixpkgs.nixlore.dev> <278142.patch.b80606f754b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ha-mqtt-discoverable: 0.13.0 -> 0.13.1
+Date: Tue, 02 Jan 2024 14:00:56 +0000
+Message-ID: <278275.c1874062021@nixpkgs.nixlore.dev>
+In-Reply-To: <278275@nixpkgs.nixlore.dev>
+References: <278275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278142#discussion_r1439474104
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278275#issuecomment-1874062021
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sq/sqlelf/package.nix b/pkgs/by-name/sq/sqlelf/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +
-> +  pytestFlagsArray = [
-> +    "-m" "not\\ slow"
-> +  ];
-> +
-> +  preCheck = ''
-> +    for test in tests/*.py; do
-> +      substituteInPlace "$test" \
+Result of `nixpkgs-review pr 278275` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    substituteInPlace tests/*.py \
-```
-this should work, too
+  6 packages built:
+
+- ha-mqtt-discoverable-cli
+- ha-mqtt-discoverable-cli.dist
+- python310Packages.ha-mqtt-discoverable
+- python310Packages.ha-mqtt-discoverable.dist
+- python311Packages.ha-mqtt-discoverable
+- python311Packages.ha-mqtt-discoverable.dist

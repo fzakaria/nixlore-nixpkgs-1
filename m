@@ -1,94 +1,92 @@
 From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] jupyter-all: aliased to jupyter.tests
-Date: Tue, 02 Jan 2024 17:25:58 +0000
-Message-ID: <278315.patch.cece6357b044@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] jupyter-console.mkConsole: moved to jupyterLib
+Date: Tue, 02 Jan 2024 17:25:59 +0000
+Message-ID: <278315.patch.cb1e1c53a279@nixpkgs.nixlore.dev>
 In-Reply-To: <278315@nixpkgs.nixlore.dev>
 References: <278315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278315/commits/cece6357b04448b63720ae12d540813c157aef29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278315/commits/cb1e1c53a2796f644daa37ede2e62d4cf2e49774
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jupyter-all is not really something usable out of the box, mostly
-something used as a test. This PR moves it to jupyter.tests to reflect
-that.
+... though I've let the reference accessible (for now) in
+jupyter-console. I hope to remove `jupyter-console.mkConsole` in a next PR after more
+discussions, possibly along with `withSingleKernel` ?
 ---
- pkgs/applications/editors/jupyter/default.nix       |  3 +++
- pkgs/applications/editors/jupyter/tests/default.nix | 11 +++++++++++
- pkgs/top-level/aliases.nix                          |  1 +
- pkgs/top-level/all-packages.nix                     |  8 --------
- 4 files changed, 15 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/applications/editors/jupyter/tests/default.nix
+ pkgs/applications/editors/jupyter/console.nix | 26 +++----------------
+ pkgs/applications/editors/jupyter/lib.nix     | 16 ++++++++++++
+ 2 files changed, 19 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/applications/editors/jupyter/default.nix b/pkgs/applications/editors/jupyter/default.nix
-index 57122d173a44..2cd17b712b12 100644
---- a/pkgs/applications/editors/jupyter/default.nix
-+++ b/pkgs/applications/editors/jupyter/default.nix
-@@ -3,6 +3,7 @@
+diff --git a/pkgs/applications/editors/jupyter/console.nix b/pkgs/applications/editors/jupyter/console.nix
+index 06bc82a1780b..9b358d3f83eb 100644
+--- a/pkgs/applications/editors/jupyter/console.nix
++++ b/pkgs/applications/editors/jupyter/console.nix
+@@ -1,36 +1,16 @@
  { python3
  , jupyter-kernel
- , definitions ? jupyter-kernel.default
-+, callPackage
++, jupyterLib
+ , lib
  }:
- 
- let
-@@ -12,6 +13,8 @@ let
-     makeWrapperArgs = ["--set JUPYTER_PATH ${jupyterPath}"];
-   }).overrideAttrs(oldAttrs: {
-     meta = oldAttrs.meta // { mainProgram = "jupyter-notebook"; };
-+
-+    passthru.tests = callPackage ./tests {};
-   });
- in
- 
-diff --git a/pkgs/applications/editors/jupyter/tests/default.nix b/pkgs/applications/editors/jupyter/tests/default.nix
-new file mode 100644
-index 000000000000..9d5bdd80aa07
---- /dev/null
-+++ b/pkgs/applications/editors/jupyter/tests/default.nix
-@@ -0,0 +1,11 @@
-+{ pkgs }:
-+{
-+  jupyter-all = pkgs.jupyter.override {
-+    definitions = {
-+      clojure = pkgs.clojupyter.definition;
-+      octave = pkgs.octave-kernel.definition;
-+      # wolfram = wolfram-for-jupyter-kernel.definition; # unfree
-+    };
-+  };
-+
-+}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 79c739e47f89..6b65b3d3f2f4 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -435,6 +435,7 @@ mapAliases ({
-   jfbview = throw "'jfbview' has been removed, because it depends on an outdated and insecure version of mupdf"; # Added 2023-06-27
-   jira-cli = throw "jira-cli was removed because it is no longer maintained"; # Added 2023-02-28
-   join-desktop = throw "'join-desktop' has been removed because it is unmaintained upstream"; # Added 2023-10-04
-+  jupyter-all = jupyter.tests;
- 
-   # Julia
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 06c0f51944ac..5160f14623be 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9723,14 +9723,6 @@ with pkgs;
-   jupyter = callPackage ../applications/editors/jupyter { };
-   jupyterLib = callPackage ../applications/editors/jupyter/lib.nix { };
- 
--  jupyter-all = jupyter.override {
--    definitions = {
--      clojure = clojupyter.definition;
--      octave = octave-kernel.definition;
--      # wolfram = wolfram-for-jupyter-kernel.definition; # unfree
--    };
--  };
 -
-   jupyter-console = callPackage ../applications/editors/jupyter/console.nix { };
+-let
+-  mkConsole = {
+-    definitions ? jupyter-kernel.default
+-    , kernel ? null
+-  }:
+-    (python3.buildEnv.override {
+-      extraLibs = [ python3.pkgs.jupyter-console ];
+-      makeWrapperArgs = [
+-        "--set JUPYTER_PATH ${jupyter-kernel.create { inherit definitions; }}"
+-      ] ++ lib.optionals (kernel != null) [
+-        "--add-flags --kernel"
+-        "--add-flags ${kernel}"
+-      ];
+-    }).overrideAttrs (oldAttrs: {
+-      # To facilitate running nix run .#jupyter-console
+-      meta = oldAttrs.meta // { mainProgram = "jupyter-console"; };
+-    });
+-
+-in
+-
+ {
+   # Build a console derivation with an arbitrary set of definitions, and an optional kernel to use.
+   # If the kernel argument is not supplied, Jupyter console will pick a kernel to run from the ones
+   # available on the system.
+-  inherit mkConsole;
++  inherit (jupyterLib) mkConsole;
  
-   jupyter-kernel = callPackage ../applications/editors/jupyter/kernel.nix { };
+   # An ergonomic way to start a console with a single kernel.
+-  withSingleKernel = definition: mkConsole {
++  withSingleKernel = definition: jupyterLib.mkConsole {
+     definitions = lib.listToAttrs [(lib.nameValuePair definition.language definition)];
+     kernel = definition.language;
+   };
+diff --git a/pkgs/applications/editors/jupyter/lib.nix b/pkgs/applications/editors/jupyter/lib.nix
+index 1388ab90301d..aa36dcf13179 100644
+--- a/pkgs/applications/editors/jupyter/lib.nix
++++ b/pkgs/applications/editors/jupyter/lib.nix
+@@ -61,5 +61,21 @@
+       logo64 = "${env}/${env.sitePackages}/ipykernel/resources/logo-64x64.png";
+     };
+ 
++  mkConsole = {
++    definitions ? jupyter-kernel.default
++    , kernel ? null
++  }:
++    (python3.buildEnv.override {
++      extraLibs = [ python3.pkgs.jupyter-console ];
++      makeWrapperArgs = [
++        "--set JUPYTER_PATH ${jupyter-kernel.create { inherit definitions; }}"
++      ] ++ lib.optionals (kernel != null) [
++        "--add-flags --kernel"
++        "--add-flags ${kernel}"
++      ];
++    }).overrideAttrs (oldAttrs: {
++      # To facilitate running nix run .#jupyter-console
++      meta = oldAttrs.meta // { mainProgram = "jupyter-console"; };
++    });
+ 
+ }

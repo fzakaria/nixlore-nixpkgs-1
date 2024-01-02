@@ -1,17 +1,20 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinyssh: 20230101 -> 20240101
-Date: Tue, 02 Jan 2024 00:12:39 +0000
-Message-ID: <278082.c1873537531@nixpkgs.nixlore.dev>
-In-Reply-To: <278082@nixpkgs.nixlore.dev>
-References: <278082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bookletimposer: remove + maintainer email address update
+Date: Tue, 02 Jan 2024 00:20:52 +0000
+Message-ID: <278100.r1799887644@nixpkgs.nixlore.dev>
+In-Reply-To: <278100@nixpkgs.nixlore.dev>
+References: <278100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278082#issuecomment-1873537531
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278100#pullrequestreview-1799887644
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What configuration you are referring to?
+Approved.
 
-If you are talking about https://github.com/janmojzis/tinyssh/commit/ebaa1bd23c2c548af70cc8151e85c74f4c8594bb, I can't say anything about the code and how well it fixes CVE.
+Given that the git hoster shut down at the end of March 2023 and the maintainer of the package hasn't picked a new one yet, I think it's reasonable to assume that this project is dead.
+See https://web.archive.org/web/20230623172617/https://git.codecoop.org/ and https://so36.net/news/codecoop-migration.html.
+
+Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>

@@ -1,16 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "gmacon" <gmacon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.10.4 -> 2.10.7
-Date: Mon, 01 Jan 2024 21:46:56 +0000
-Message-ID: <272629.c1873493055@nixpkgs.nixlore.dev>
-In-Reply-To: <272629@nixpkgs.nixlore.dev>
-References: <272629@nixpkgs.nixlore.dev>
+Subject: Re: bap: Error loading z3ml on darwin
+Date: Tue, 02 Jan 2024 17:06:01 +0000
+Message-ID: <272953.c1874299152@nixpkgs.nixlore.dev>
+In-Reply-To: <272953@nixpkgs.nixlore.dev>
+References: <272953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272629#issuecomment-1873493055
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272953#issuecomment-1874299152
+X-GitHub-Login: gmacon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #278153
+I thought I would try my hand at bisecting this today, but I was unable to find a good commit. This suggests either
+
+1. this has *never* worked on darwin, or
+2. something about how macOS works has changed, causing the breakage.

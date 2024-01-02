@@ -1,33 +1,36 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbox_3_6: 3.6.6 -> 3.6.9
-Date: Tue, 02 Jan 2024 20:14:25 +0000
-Message-ID: <278340.patch.4e0c1225ea66@nixpkgs.nixlore.dev>
-In-Reply-To: <278340@nixpkgs.nixlore.dev>
-References: <278340@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_libewf_20201230_=E2=86=92_20231119?=
+Date: Tue, 02 Jan 2024 20:14:39 +0000
+Message-ID: <278341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278340/commits/4e0c1225ea66b67df6463c39c878c2d1a5210c3f
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278341
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/netbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: libewf
+- Latest released version: 20231119
 
-diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
-index 4c19eaf0a4d2..245c7591dc73 100644
---- a/pkgs/servers/web-apps/netbox/default.nix
-+++ b/pkgs/servers/web-apps/netbox/default.nix
-@@ -22,8 +22,8 @@ lib.fix (self: {
-   };
- 
-   netbox_3_6 = callPackage generic {
--    version = "3.6.6";
--    hash = "sha256-viC4grOqpWvG2pqcSi+MJykpEXSQYqfpkKF9it9Tj1g=";
-+    version = "3.6.9";
-+    hash = "sha256-R/hcBKrylW3GnEy10DkrLVr8YJtsSCvCP9H9LhafO9I=";
-     extraPatches = [
-       # Allow setting the STATIC_ROOT from within the configuration and setting a custom redis URL
-       ./config.patch
+- Current version on the unstable channel: 20201230
+- Current version on the stable/release channel: 20201230
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@7c6f434c
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/278341

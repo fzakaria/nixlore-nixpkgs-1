@@ -1,29 +1,15 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Obsidian requires Electron 25 now EOL
-Date: Tue, 02 Jan 2024 09:07:05 +0000
-Message-ID: <273611.c1873762729@nixpkgs.nixlore.dev>
-In-Reply-To: <273611@nixpkgs.nixlore.dev>
-References: <273611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catch2_3: 3.4.0 -> 3.5.0
+Date: Tue, 02 Jan 2024 10:02:11 +0000
+Message-ID: <273712.c1873819489@nixpkgs.nixlore.dev>
+In-Reply-To: <273712@nixpkgs.nixlore.dev>
+References: <273712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273611#issuecomment-1873762729
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273712#issuecomment-1873819489
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stumbled across this issue trying to add `obsidian` to my home-manager config using Nix flakes. Thanks for bumping Obsidian to 1.5.3 with https://github.com/NixOS/nixpkgs/pull/277002.
-
-The following snippet added to the flake let me proceed using it:
-
-```
-  nixpkgs = {
-    config = {
-      allowUnfree = true;
-      permittedInsecurePackages = pkgs.lib.optional (pkgs.obsidian.version == "1.5.3") "electron-25.9.0";
-    };
-  };
-
-```
-
-Right now getting the root cause fixed is somewhat _postponed_ by the Obsidian people: https://forum.obsidian.md/t/electron-25-is-now-eol-please-upgrade-to-a-newer-version/72878/4
+@ofborg eval

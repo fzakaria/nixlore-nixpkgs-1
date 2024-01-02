@@ -1,22 +1,17 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "hmanhng" <hmanhng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: 0.33.1 -> 0.34.0
-Date: Tue, 02 Jan 2024 22:04:47 +0000
-Message-ID: <278347.rc1439903968@nixpkgs.nixlore.dev>
-In-Reply-To: <278347.rc1439902651@nixpkgs.nixlore.dev>
-References: <278347@nixpkgs.nixlore.dev> <278347.rc1439902651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zathura: 0.5.2 -> 0.5.4
+Date: Tue, 02 Jan 2024 22:09:22 +0000
+Message-ID: <278352.c1874625571@nixpkgs.nixlore.dev>
+In-Reply-To: <278352@nixpkgs.nixlore.dev>
+References: <278352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278347#discussion_r1439903968
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278352#issuecomment-1874625571
+X-GitHub-Login: hmanhng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
-> @@ -66,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
->        --replace "@HASH@" '${finalAttrs.src.rev}' \
->        --replace "@BRANCH@" "" \
->        --replace "@MESSAGE@" "" \
-> +      --replace "@DATE@" "20231206" \
-
-Done! Thanks for your time (:
+> Build failure seems to be due to `xvfb-run`
+> 
+Sorry I forgot about this package, I'll recreate another pull request

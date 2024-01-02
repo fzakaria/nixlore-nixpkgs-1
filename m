@@ -1,48 +1,33 @@
-From: "YvesStraten" <YvesStraten@users.noreply.github.com>
+From: "YvesStraten" <yves.straten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iina: add wrapper for iina-cli
-Date: Tue, 02 Jan 2024 01:27:16 +0000
-Message-ID: <278174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iina: add wrapper for iina-cli
+Date: Tue, 02 Jan 2024 01:27:17 +0000
+Message-ID: <278174.patch.0397122a6194@nixpkgs.nixlore.dev>
+In-Reply-To: <278174@nixpkgs.nixlore.dev>
+References: <278174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278174/commits/0397122a619447d27730f5954b76d7dbdf165dbb
 X-GitHub-Login: YvesStraten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This PR adds a wrapper for the iina-cli binary to `$out/bin`, mimicking the brew cask. This binary is needed by applications such as [ani-cli](https://github.com/pystardust/ani-cli) as they rely on it to be present in PATH.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/iina/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278174
-base-commit: 14cb8882a6302acc82407574c4a49b68716bf5c6
+diff --git a/pkgs/applications/video/iina/default.nix b/pkgs/applications/video/iina/default.nix
+index 8e317102b365..59e10dccc750 100644
+--- a/pkgs/applications/video/iina/default.nix
++++ b/pkgs/applications/video/iina/default.nix
+@@ -19,8 +19,9 @@ stdenv.mkDerivation rec {
+   sourceRoot = "IINA.app";
+ 
+   installPhase = ''
+-    mkdir -p "$out/Applications/IINA.app"
++    mkdir -p $out/{bin,Applications/IINA.app}
+     cp -R . "$out/Applications/IINA.app"
++    ln -s "$out/Applications/IINA.app/Contents/MacOS/iina-cli" "$out/bin/iina"
+   '';
+ 
+   passthru.updateScript = nix-update-script { };

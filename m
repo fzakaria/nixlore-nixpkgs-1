@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libpng
-Date: Tue, 02 Jan 2024 18:35:36 +0000
-Message-ID: <278130.c1874398516@nixpkgs.nixlore.dev>
-In-Reply-To: <278130@nixpkgs.nixlore.dev>
-References: <278130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.sumneko.lua: 3.6.19 -> 3.7.3
+Date: Tue, 02 Jan 2024 18:42:39 +0000
+Message-ID: <278309.c1874405618@nixpkgs.nixlore.dev>
+In-Reply-To: <278309@nixpkgs.nixlore.dev>
+References: <278309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278130#issuecomment-1874398516
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278309#issuecomment-1874405618
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've seen this happening with libpng on hydra.nixos.org as well, sometime in the past few weeks.  No idea how it happens, though.
+Looks good! Thank you. cc @aanderse

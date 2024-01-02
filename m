@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "duxovni" <duxovni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocket-updater-utility: 2.41.0 -> 2.42.0
-Date: Tue, 02 Jan 2024 04:32:06 +0000
-Message-ID: <278190.patch.1d510dfa0344@nixpkgs.nixlore.dev>
-In-Reply-To: <278190@nixpkgs.nixlore.dev>
-References: <278190@nixpkgs.nixlore.dev>
+Subject: standardnotes 3.181.23 is just a blank window with almost all of the UI missing
+Date: Tue, 02 Jan 2024 04:39:56 +0000
+Message-ID: <278191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278190/commits/1d510dfa034453540721fffaf425da2ae92bb982
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278191
+X-GitHub-Login: duxovni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/games/pocket-updater-utility/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/games/pocket-updater-utility/default.nix b/pkgs/tools/games/pocket-updater-utility/default.nix
-index f477cee54494..bfb863b909b1 100644
---- a/pkgs/tools/games/pocket-updater-utility/default.nix
-+++ b/pkgs/tools/games/pocket-updater-utility/default.nix
-@@ -12,13 +12,13 @@
- 
- buildDotnetModule rec {
-   pname = "pocket-updater-utility";
--  version = "2.41.0";
-+  version = "2.42.0";
- 
-   src = fetchFromGitHub {
-     owner = "mattpannella";
-     repo = "${pname}";
-     rev = "${version}";
--    hash = "sha256-rT4aK+nkqTONvo8HU60R35MWM8odZQUtEPEV/yUZb90=";
-+    hash = "sha256-Xw85xQstGDCJJ0J/WWd36Z1cXUAoIsL8lGcu7vZEWCA=";
-   };
- 
-   buildInputs = [
+When I open standardnotes, I get a blank window with no UI except for the top menu bar.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open standardnotes
+
+### Expected behavior
+I expected standardnotes to have a UI.
+
+### Screenshots
+![Blank standardnotes window](https://github.com/NixOS/nixpkgs/assets/6477010/63733ed1-9eb0-4381-9f48-7811b56ac393)
+
+
+### Additional context
+
+I've confirmed that this issue is still present if I backport standardnotes 3.183.22, the latest upstream version.
+
+If I build a modified derivation that uses the upstream AppImage instead of nixpkgs' electron (essentially, the exact same changes I made in https://github.com/NixOS/nixpkgs/pull/247061), the issue is resolved, so this does seem to be related to nixpkgs electron in some way.
+
+### Notify maintainers
+
+@M-Gregoire @chuangzhu @squalus 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.67-rt20, NixOS, 24.05 (Uakari), 24.05.20231230.b0d36bd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/278191

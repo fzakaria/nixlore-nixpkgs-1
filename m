@@ -1,27 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlelf: init at 0.3
-Date: Tue, 02 Jan 2024 10:04:17 +0000
-Message-ID: <278142.rc1439301371@nixpkgs.nixlore.dev>
-In-Reply-To: <278142.rc1439088374@nixpkgs.nixlore.dev>
-References: <278142@nixpkgs.nixlore.dev> <278142.rc1439088374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Nixos/qbittorrent init
+Date: Tue, 02 Jan 2024 10:07:23 +0000
+Message-ID: <278239.rc1439303792@nixpkgs.nixlore.dev>
+In-Reply-To: <278239.patch.26044dea5c62@nixpkgs.nixlore.dev>
+References: <278239@nixpkgs.nixlore.dev> <278239.patch.26044dea5c62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278142#discussion_r1439301371
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278239#discussion_r1439303792
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sqlelf/default.nix b/pkgs/development/tools/sqlelf/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/nixos/modules/services/torrent/qbittorrent.nix b/nixos/modules/services/torrent/qbittorrent.nix
+> @@ -0,0 +1,150 @@
 > [...]
-> +, sh
-> +
-> +# tests
-> +, pytestCheckHook
-> +, coreutils
-> +}:
-> +
-> +buildPythonPackage rec {
+> +            group = cfg.group;
+> +            argument = "${conf}";
+> +          };
+> +        };
+> +      };
+> +      # following https://github.com/qbittorrent/qBittorrent/blob/master/dist/unix/systemd/qbittorrent-nox%40.service.in
+> +      services.qbittorrent = {
+> +        description = "qbittorrent BitTorrent client";
 
-Only libraries are provided in the `python3Packages` namespace. Application go into top-level, so by-name is fine. I missed the `python3Packages.callPackage` in `all-packages.nix`, which explains the original argument list. Moving to `by-name` is the correct thing to do.
+The qbittorrent-nox package already includes a systemd service, is it necessary to replicate it?

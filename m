@@ -1,50 +1,45 @@
-From: "sinanmohd" <sinanmohd@users.noreply.github.com>
+From: "sinanmohd" <sinan@sinanmohd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/network-interfaces: fix implicit dependency on underlying device
-Date: Tue, 02 Jan 2024 02:35:53 +0000
-Message-ID: <278179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/network-interfaces: fix implicit dependency on underlying device
+Date: Tue, 02 Jan 2024 02:35:54 +0000
+Message-ID: <278179.patch.8314af158f26@nixpkgs.nixlore.dev>
+In-Reply-To: <278179@nixpkgs.nixlore.dev>
+References: <278179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278179/commits/8314af158f26563abf1f3ff4b95812afe8521a37
 X-GitHub-Login: sinanmohd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-the bug causes a hard dependency on an underlying device which might not be valid for all interfaces
-also broke the example for [networking.sits](https://search.nixos.org/options?channel=23.11&show=networking.sits&from=0&size=50&sort=relevance&type=packages&query=networking+sit). this is due to calling hasAttr first and checking for null afterwards, the bug was made more apparent in commit 76a3c30471e57faaa75f4ed957c12f13e9f92d90
-
-Tested in my configuration.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+the bug causes a hard dependency on an underlying device which might not be
+valid for all interfaces, also broke the example for networking.sits. this is
+due to calling hasAttr first and checking for null afterwards, the bug was
+made more apparent in commit 76a3c30
 ---
+ nixos/modules/tasks/network-interfaces-scripted.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278179
-base-commit: 12de57585a8996c2edd17b41cdd3dc95424805be
+diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+index e1ac7f24cb32..2f2d282fbefb 100644
+--- a/nixos/modules/tasks/network-interfaces-scripted.nix
++++ b/nixos/modules/tasks/network-interfaces-scripted.nix
+@@ -70,7 +70,8 @@ let
+         deviceDependency = dev:
+           # Use systemd service if we manage device creation, else
+           # trust udev when not in a container
+-          if (hasAttr dev (filterAttrs (k: v: v.virtual) cfg.interfaces)) ||
++          if (dev == null || dev == "lo") then []
++          else if (hasAttr dev (filterAttrs (k: v: v.virtual) cfg.interfaces)) ||
+              (hasAttr dev cfg.bridges) ||
+              (hasAttr dev cfg.bonds) ||
+              (hasAttr dev cfg.macvlans) ||
+@@ -78,7 +79,7 @@ let
+              (hasAttr dev cfg.vlans) ||
+              (hasAttr dev cfg.vswitches)
+           then [ "${dev}-netdev.service" ]
+-          else optional (dev != null && dev != "lo" && !config.boot.isContainer) (subsystemDevice dev);
++          else optional (!config.boot.isContainer) (subsystemDevice dev);
+ 
+         hasDefaultGatewaySet = (cfg.defaultGateway != null && cfg.defaultGateway.address != "")
+                             || (cfg.enableIPv6 && cfg.defaultGateway6 != null && cfg.defaultGateway6.address != "");

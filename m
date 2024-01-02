@@ -1,42 +1,20 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "haskelious" <haskelious@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
-Date: Tue, 02 Jan 2024 17:53:54 +0000
-Message-ID: <278003.rc1439682296@nixpkgs.nixlore.dev>
-In-Reply-To: <278003.rc1439079637@nixpkgs.nixlore.dev>
-References: <278003@nixpkgs.nixlore.dev> <278003.rc1439079637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quartus-prime-lite: 20.1.1.720 -> 22.1std.2.922
+Date: Tue, 02 Jan 2024 18:06:05 +0000
+Message-ID: <277610.c1874367434@nixpkgs.nixlore.dev>
+In-Reply-To: <277610@nixpkgs.nixlore.dev>
+References: <277610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#discussion_r1439682296
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277610#issuecomment-1874367434
+X-GitHub-Login: haskelious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysqlite3/default.nix b/pkgs/development/python-modules/pysqlite3/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  buildInputs = [
-> +    sqlite
-> +  ];
-> +
-> +  postInstall = ''
-> +    rm -rf $out/${python.sitePackages}/tests
-> +  '';
-> +
-
-@KAction I implemented `unittestCheckHook` and I tried to use this:
-```nix
-  postPatch = ''
-    substituteInPlace pysqlite3/dbapi2.py \
-      --replace pysqlite3._sqlite3 _sqlite3
-  '';
+It looks like the Help links do not manage to open the local web browser due to library errors. This is caused by the value of LD_LIBRARY_PATH in the environment used when quartus opens the browser. I do not know how to fix this in the package.
+As a workaround, I used a custom script that contains
 ```
-As output I get:
+env LD_LIBRARY_PATH= xdg-open $*
 ```
-Ran 0 tests in 0.000s
-
-OK
-Finished executing unittestCheckPhase
-/nix/store/0cjafmr1wmnqk6qw43s9vfbrqpdp8m0a-python3.11-pysqlite3-0.5.2
-```
-but I don't get error. Despite I get 0 tests, is it good?
+and set the path to this script in Tools >> Options >> General >> Internet Connectivity >> Use custom web browser

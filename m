@@ -1,17 +1,31 @@
 From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone: 2.21.0 -> 2.22.0
-Date: Tue, 02 Jan 2024 23:28:58 +0000
-Message-ID: <278320.r1801206817@nixpkgs.nixlore.dev>
-In-Reply-To: <278320@nixpkgs.nixlore.dev>
-References: <278320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netop: init at 0.1.4
+Date: Tue, 02 Jan 2024 23:31:15 +0000
+Message-ID: <278344.rc1439944817@nixpkgs.nixlore.dev>
+In-Reply-To: <278344.rc1439876964@nixpkgs.nixlore.dev>
+References: <278344@nixpkgs.nixlore.dev> <278344.rc1439876964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278320#pullrequestreview-1801206817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278344#discussion_r1439944817
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ne/netop/package.nix b/pkgs/by-name/ne/netop/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-Rnp2VNAi8BNbKqkGFoYUb4C5db5BS1P1cqpWlroTmdQ=";
+> +  };
+> +
+> +  LIBPCAP_LIBDIR = lib.makeLibraryPath [ libpcap ];
+> +  LIBPCAP_VER = libpcap.version;
+> +
+> +  cargoSha256 = "5vbv4w17DdaTKuF3vQOfv74I8hp2Zpsp40ZlF08qWlc=";
 
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+I don't think so?
+
+```
+error: cargoSha256, cargoHash, cargoVendorDir, or cargoLock must be set
+```

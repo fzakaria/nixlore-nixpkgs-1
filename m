@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] davinci-resolve: Remove address
-Date: Tue, 02 Jan 2024 05:05:52 +0000
-Message-ID: <278192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] davinci-resolve: Remove address
+Date: Tue, 02 Jan 2024 05:05:53 +0000
+Message-ID: <278192.patch.164b4d65ff97@nixpkgs.nixlore.dev>
+In-Reply-To: <278192@nixpkgs.nixlore.dev>
+References: <278192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278192/commits/164b4d65ff976c11999172592e634bf3742537f8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #274007.
+Let's not include people's addresses in the repo.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ab382f47ef1ba99449bf6e07a31108e22871fa63)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/278192
-base-commit: ca6d817c97d73864ab14c1d9b5c533f4a9a69ce4
+ pkgs/applications/video/davinci-resolve/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
+index 5b44ddc042a3..334e52e4ddfe 100644
+--- a/pkgs/applications/video/davinci-resolve/default.nix
++++ b/pkgs/applications/video/davinci-resolve/default.nix
+@@ -82,7 +82,6 @@ let
+             "email" = "someone@nixos.org";
+             "phone" = "+31 71 452 5670";
+             "country" = "nl";
+-            "street" = "Hogeweide 346";
+             "state" = "Province of Utrecht";
+             "city" = "Utrecht";
+             "product" = PRODUCT;

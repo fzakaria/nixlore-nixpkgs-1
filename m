@@ -1,15 +1,17 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_lqx: 6.6.8-lqx2 -> 6.6.9-lqx1 ; linuxKernel.kernels.linux_zen: 6.6.8-zen1 -> 6.6.9-zen1
-Date: Tue, 02 Jan 2024 09:27:23 +0000
-Message-ID: <278154.c1873782817@nixpkgs.nixlore.dev>
-In-Reply-To: <278154@nixpkgs.nixlore.dev>
-References: <278154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bookletimposer: remove + maintainer email address update
+Date: Tue, 02 Jan 2024 09:27:46 +0000
+Message-ID: <278100.c1873783191@nixpkgs.nixlore.dev>
+In-Reply-To: <278100@nixpkgs.nixlore.dev>
+References: <278100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278154#issuecomment-1873782817
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278100#issuecomment-1873783191
+X-GitHub-Login: necessarily-equal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding Zen here as 6.6.9-zen1 got pushed a few hours ago.
+For the maintainer thing, the name -> github name correspondance can be seen in [/maintainers/maintainer-list.nix](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix#L536). It's a bit confusing I'll admit.
+
+This also made me notice that this email address was outdated, I've added a commit to fix that if that's ok for you.

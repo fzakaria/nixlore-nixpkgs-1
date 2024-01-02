@@ -1,27 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
-Date: Tue, 02 Jan 2024 20:50:07 +0000
-Message-ID: <278003.rc1439810166@nixpkgs.nixlore.dev>
-In-Reply-To: <278003.rc1439079637@nixpkgs.nixlore.dev>
-References: <278003@nixpkgs.nixlore.dev> <278003.rc1439079637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.boto3-stubs: 1.34.8 -> 1.34.11
+Date: Tue, 02 Jan 2024 20:58:26 +0000
+Message-ID: <277922.closed.1704229106@nixpkgs.nixlore.dev>
+In-Reply-To: <277922@nixpkgs.nixlore.dev>
+References: <277922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#discussion_r1439810166
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277922
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysqlite3/default.nix b/pkgs/development/python-modules/pysqlite3/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  buildInputs = [
-> +    sqlite
-> +  ];
-> +
-> +  postInstall = ''
-> +    rm -rf $out/${python.sitePackages}/tests
-> +  '';
-> +
-
-Mmh... @SuperSandro2000 do you have some ideas?
+Closed without merging.

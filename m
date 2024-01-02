@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "keirlawson" <keirlawson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/nextcloud: fix nginx routing to store and nix apps
-Date: Tue, 02 Jan 2024 13:42:27 +0000
-Message-ID: <277629.merged.1704202947@nixpkgs.nixlore.dev>
-In-Reply-To: <277629@nixpkgs.nixlore.dev>
-References: <277629@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Errands
+Date: Tue, 02 Jan 2024 13:45:26 +0000
+Message-ID: <277705.c1874044932@nixpkgs.nixlore.dev>
+In-Reply-To: <277705@nixpkgs.nixlore.dev>
+References: <277705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277629
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277705#issuecomment-1874044932
+X-GitHub-Login: keirlawson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 38a0681e73968a5550a104b35feaef95b17014f8.
+Per the authors wishes, closing this PR

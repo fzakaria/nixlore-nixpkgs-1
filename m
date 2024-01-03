@@ -1,39 +1,48 @@
-From: "Andrey" <34392986+TrueBad0ur@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] Update pkgs/by-name/ro/rogauracore/package.nix
-Date: Wed, 03 Jan 2024 21:07:23 +0000
-Message-ID: <278570.patch.9ae81ddf1fb6@nixpkgs.nixlore.dev>
-In-Reply-To: <278570@nixpkgs.nixlore.dev>
-References: <278570@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/24] home-assistant: 2023.12.4 -> 2024.1.0
+Date: Wed, 03 Jan 2024 21:07:56 +0000
+Message-ID: <278571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278570/commits/9ae81ddf1fb65e2118a1090ebe78b6c425978e77
-X-GitHub-Login: TrueBad0ur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278571
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
----
- pkgs/by-name/ro/rogauracore/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
+https://www.home-assistant.io/blog/2024/01/03/release-20241/
 
-diff --git a/pkgs/by-name/ro/rogauracore/package.nix b/pkgs/by-name/ro/rogauracore/package.nix
-index 02d5b7dac5e2..a82f61893b52 100644
---- a/pkgs/by-name/ro/rogauracore/package.nix
-+++ b/pkgs/by-name/ro/rogauracore/package.nix
-@@ -40,11 +40,11 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Linux-compatible open-source libusb implementation similar to the ROG Aura Core software";
-     homepage = "https://github.com/wroberts/rogauracore";
--    maintainers = with maintainers; [ truebad0ur ];
--    licenses = licenses.mit;
--    platforms = platforms.linux;
-+    maintainers = with lib.maintainers; [ truebad0ur ];
-+    licenses = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278571
+base-commit: 054533f5c84884e3186a722c07cbb4a6c1a2af19

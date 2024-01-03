@@ -1,22 +1,21 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "messemar" <messemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.packages.ghcjs: fix unevaluatable packages
-Date: Wed, 03 Jan 2024 16:40:45 +0000
-Message-ID: <278224.rc1440663262@nixpkgs.nixlore.dev>
-In-Reply-To: <278224.rc1439241033@nixpkgs.nixlore.dev>
-References: <278224@nixpkgs.nixlore.dev> <278224.rc1439241033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GDM/Gnome: make login screen icon configurable
+Date: Wed, 03 Jan 2024 16:41:19 +0000
+Message-ID: <278516.c1875658477@nixpkgs.nixlore.dev>
+In-Reply-To: <278516@nixpkgs.nixlore.dev>
+References: <278516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278224#discussion_r1440663262
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278516#issuecomment-1875658477
+X-GitHub-Login: messemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghcjs.nix b/pkgs/development/haskell-modules/configuration-ghcjs.nix
-> @@ -18,6 +18,8 @@ self: super:
->    inherit (self.ghc.bootPkgs)
->      jailbreak-cabal alex happy gtk2hs-buildtools rehoo hoogle;
->  
-> +  llvmPackages = null;
+@dasj19 @hedning @bobby285271 @amaxine  I've seen that you are the maintainers of the gnome/gdm package
 
-Switched to `llvmPackages = {};`
+I would love it, if you can have a look.
+
+I see this PR as an proposal, to make gnome/gdm more configurable using nix.
+
+/cc @kaldonir

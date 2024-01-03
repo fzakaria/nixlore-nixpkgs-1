@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qemu: add rutabaga-gfx-ffi support (aka wayland/vulkan forwarding)
-Date: Wed, 03 Jan 2024 09:52:58 +0000
-Message-ID: <275820.c1875100896@nixpkgs.nixlore.dev>
-In-Reply-To: <275820@nixpkgs.nixlore.dev>
-References: <275820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darktable: 4.4.2 -> 4.6.0
+Date: Wed, 03 Jan 2024 10:09:35 +0000
+Message-ID: <275956.r1801709283@nixpkgs.nixlore.dev>
+In-Reply-To: <275956@nixpkgs.nixlore.dev>
+References: <275956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275820#issuecomment-1875100896
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275956#pullrequestreview-1801709283
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if I need to ping someone upstream to get attention.
+Approved.
+
+Tested with photoprism
+
+Reviewed-by: bachp <bachp@users.noreply.github.com>

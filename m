@@ -1,10 +1,12 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "Shelvacu" <github@shelvacu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haproxy: 2.8.4 -> 2.9.1
-Date: Wed, 03 Jan 2024 23:28:03 +0000
-Message-ID: <278594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haproxy: 2.8.4 -> 2.9.1
+Date: Wed, 03 Jan 2024 23:28:04 +0000
+Message-ID: <278594.patch.12d083e109fb@nixpkgs.nixlore.dev>
+In-Reply-To: <278594@nixpkgs.nixlore.dev>
+References: <278594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278594/commits/12d083e109fb857f8803c5f7904464b26c96dd17
 X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,38 +18,66 @@ Update has lots of bugfixes and features and no mention of breaking changes acco
 
 https://www.haproxy.com/blog/announcing-haproxy-2-9
 https://git.haproxy.org/?p=haproxy-2.9.git;a=blob;f=CHANGELOG;h=e555bb8ded0ccfc3e82ba1b6d53d70c49851a196;hb=136dcd404828546ea5d9457eead3ac05182dd496
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html)) (N/A only tested linux)
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [X] `nixosTests.patroni` (I noticed haproxy mentioned in the test file)
-  - [X] `nixosTests.haproxy`
-  I didn't see any other relevant tests
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking (N/A changes are minor)
-  - [ ] (Module updates) Added a release notes entry if the change is significant (N/A)
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module (N/A)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/haproxy/default.nix | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278594
-base-commit: 054533f5c84884e3186a722c07cbb4a6c1a2af19
+diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
+index b603c9a25c79..def4d97ca347 100644
+--- a/pkgs/tools/networking/haproxy/default.nix
++++ b/pkgs/tools/networking/haproxy/default.nix
+@@ -1,13 +1,16 @@
+ { useLua ? true
+ , usePcre ? true
++# QUIC "is currently supported as an experimental feature" so shouldn't be enabled by default
++, useQuicTls ? false
+ , withPrometheusExporter ? true
+ , stdenv
+ , lib
+ , fetchurl
+ , nixosTests
+-, openssl
+ , zlib
+ , libxcrypt
++, openssl ? null
++, quictls ? null
+ , lua5_3 ? null
+ , pcre ? null
+ , systemd ? null
+@@ -15,17 +18,20 @@
+ 
+ assert useLua -> lua5_3 != null;
+ assert usePcre -> pcre != null;
++assert useQuicTls -> quictls != null;
++assert !useQuicTls -> openssl != null;
+ 
+-stdenv.mkDerivation (finalAttrs: {
++let sslPkg = if useQuicTls then quictls else openssl;
++in stdenv.mkDerivation (finalAttrs: {
+   pname = "haproxy";
+-  version = "2.8.4";
++  version = "2.9.1";
+ 
+   src = fetchurl {
+     url = "https://www.haproxy.org/download/${lib.versions.majorMinor finalAttrs.version}/src/haproxy-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-gbrL9Q7G0Pfsqq18A+WZeLADIvva1u1KmJ3TF1S28l0=";
++    hash = "sha256-1YAcdyqrnEP0CWS3sztDiNFLW0V1C+TSZxeFhjzbnxw=";
+   };
+ 
+-  buildInputs = [ openssl zlib libxcrypt ]
++  buildInputs = [ sslPkg zlib libxcrypt ]
+     ++ lib.optional useLua lua5_3
+     ++ lib.optional usePcre pcre
+     ++ lib.optional stdenv.isLinux systemd;
+@@ -41,7 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildFlags = [
+     "USE_OPENSSL=yes"
++    "SSL_LIB=${sslPkg}/lib"
++    "SSL_INC=${sslPkg}/include"
+     "USE_ZLIB=yes"
++  ] ++ lib.optionals useQuicTls [
++    "USE_QUIC=1"
+   ] ++ lib.optionals usePcre [
+     "USE_PCRE=yes"
+     "USE_PCRE_JIT=yes"

@@ -1,45 +1,29 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] normcap: 0.4.4 -> 0.5.2
-Date: Wed, 03 Jan 2024 13:12:59 +0000
-Message-ID: <278448.c1875354601@nixpkgs.nixlore.dev>
-In-Reply-To: <278448@nixpkgs.nixlore.dev>
-References: <278448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
+Date: Wed, 03 Jan 2024 13:14:00 +0000
+Message-ID: <278454.rc1440439601@nixpkgs.nixlore.dev>
+In-Reply-To: <278454.patch.4ebf2b54b095@nixpkgs.nixlore.dev>
+References: <278454@nixpkgs.nixlore.dev> <278454.patch.4ebf2b54b095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278448#issuecomment-1875354601
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#discussion_r1440439601
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I had to add the `substituteInPlace` which is pretty ugly to avoid this error:
+> diff --git a/nixos/modules/services/web-apps/mealie.nix b/nixos/modules/services/web-apps/mealie.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +        # Data directory defined by systemd service
+> +        MEALIE_LOG_FILE = "/var/log/mealie/mealie.log";
+> +        ALEMBIC_CONFIG_FPATH="/var/lib/mealie/alembic.ini";
+> +
+> +        # Default configs
+> +        DEFAULT_GROUP="Home";
+> +        DEFAULT_EMAIL="changeme@example.com";
+> +        DEFAULT_PASSWORD="MyPassword";
 
-This can easily be fixed properly be adding `pytest-cov` to `nativeCheckInputs`:
-```diff
-diff --git a/pkgs/by-name/no/normcap/package.nix b/pkgs/by-name/no/normcap/package.nix
-index 3b538329965d..27ff118ed9a7 100644
---- a/pkgs/by-name/no/normcap/package.nix
-+++ b/pkgs/by-name/no/normcap/package.nix
-@@ -52,13 +52,6 @@ ps.buildPythonApplication rec {
-     ps.toml
-   ];
+Is that the default user's configuration?
 
--  postPatch = ''
--     substituteInPlace pyproject.toml \
--       --replace "\"--cov\"," "" \
--       --replace "\"--cov-report=xml\"," "" \
--       --replace "\"--cov-report=html\"," ""
--  '';
--
-   preFixup = ''
-     makeWrapperArgs+=(
-       "''${qtWrapperArgs[@]}"
-@@ -70,6 +63,7 @@ ps.buildPythonApplication rec {
-   nativeCheckInputs = wrapperDeps ++ [
-     ps.pytestCheckHook
-     ps.pytest-qt
-+    ps.pytest-cov
-     ps.toml
-   ] ++ lib.optionals stdenv.isLinux [
-     ps.pytest-xvfb
-```
+If so, I would add an option e.g: `defaultUserConfigFile` to override this, rather than just use bad defaults.

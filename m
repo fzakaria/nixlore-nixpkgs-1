@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bellows: 0.37.4 -> 0.37.6
-Date: Wed, 03 Jan 2024 20:36:00 +0000
-Message-ID: <278245.closed.1704314160@nixpkgs.nixlore.dev>
-In-Reply-To: <278245@nixpkgs.nixlore.dev>
-References: <278245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: disable output buffering
+Date: Wed, 03 Jan 2024 20:36:12 +0000
+Message-ID: <278223.c1875939324@nixpkgs.nixlore.dev>
+In-Reply-To: <278223@nixpkgs.nixlore.dev>
+References: <278223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278245
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278223#issuecomment-1875939324
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Someone has an idea why this only popped up now? The php.ini file didn't change for a long time and the nextcloud check was only refactored in 28 and the condition very similar to 27.

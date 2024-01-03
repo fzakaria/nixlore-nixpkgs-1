@@ -1,15 +1,55 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.apispec: 6.3.0 -> 6.3.1
-Date: Wed, 03 Jan 2024 19:01:45 +0000
-Message-ID: <277123.merged.1704308505@nixpkgs.nixlore.dev>
-In-Reply-To: <277123@nixpkgs.nixlore.dev>
-References: <277123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai: 1.6.0 -> 1.6.1
+Date: Wed, 03 Jan 2024 19:45:06 +0000
+Message-ID: <277068.c1875879633@nixpkgs.nixlore.dev>
+In-Reply-To: <277068@nixpkgs.nixlore.dev>
+References: <277068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277123
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277068#issuecomment-1875879633
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5aefed58796859efdc846d5de6f02e9b61ab9ec1.
+Result of `nixpkgs-review pr 277068` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- khoj
+- khoj.dist
+
+  2 packages failed to build:
+
+- llm (python311Packages.llm)
+- llm.dist (python311Packages.llm.dist)
+
+  25 packages built:
+
+- chatblade
+- chatblade.dist
+- checkov
+- checkov.dist
+- imaginer
+- open-interpreter
+- open-interpreter.dist
+- openai (python311Packages.openai)
+- openai.dist (python311Packages.openai.dist)
+- pentestgpt
+- pentestgpt.dist
+- python310Packages.guidance
+- python310Packages.guidance.dist
+- python310Packages.litellm
+- python310Packages.litellm.dist
+- python310Packages.minichain
+- python310Packages.minichain.dist
+- python310Packages.openai
+- python310Packages.openai.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- shell-genie
+- shell-genie.dist

@@ -1,19 +1,17 @@
 From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iina: add wrapper for iina-cli
-Date: Wed, 03 Jan 2024 17:16:30 +0000
-Message-ID: <278174.c1875705548@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jan 2024 17:16:39 +0000
+Message-ID: <278174.r1802754763@nixpkgs.nixlore.dev>
 In-Reply-To: <278174@nixpkgs.nixlore.dev>
 References: <278174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278174#issuecomment-1875705548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278174#pullrequestreview-1802754763
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278174` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- iina
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>

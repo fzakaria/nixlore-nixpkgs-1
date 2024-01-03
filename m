@@ -1,17 +1,23 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11.legacy_390: fix bug
-Date: Wed, 03 Jan 2024 22:48:47 +0000
-Message-ID: <277694.rc1441057921@nixpkgs.nixlore.dev>
-In-Reply-To: <277694.rc1440430312@nixpkgs.nixlore.dev>
-References: <277694@nixpkgs.nixlore.dev> <277694.rc1440430312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dc3dd: init at 7.3.1
+Date: Wed, 03 Jan 2024 23:02:16 +0000
+Message-ID: <277966.r1803203944@nixpkgs.nixlore.dev>
+In-Reply-To: <277966@nixpkgs.nixlore.dev>
+References: <277966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277694#discussion_r1441057921
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277966#pullrequestreview-1803203944
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+Approved.
 
-As I just commented we can probably get away with just fixing `340` and `390`, since those are the only affected releases that are in nixpkgs.
+Result of `nixpkgs-review pr 277966` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dc3dd
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

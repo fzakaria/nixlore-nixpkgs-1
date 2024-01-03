@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.qtutilities: 6.13.3 -> 6.13.4
-Date: Wed, 03 Jan 2024 06:21:12 +0000
-Message-ID: <278425.patch.fb09dec74895@nixpkgs.nixlore.dev>
-In-Reply-To: <278425@nixpkgs.nixlore.dev>
-References: <278425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] perlPackages.FinanceQuote: 1.58 -> 1.59
+Date: Wed, 03 Jan 2024 06:22:39 +0000
+Message-ID: <278426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278425/commits/fb09dec748950565760a84e0effdd5196ba15177
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278426
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qtutilities/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #278305.
 
-diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
-index aa0611aaef20..cbbd79eb504f 100644
---- a/pkgs/development/libraries/qtutilities/default.nix
-+++ b/pkgs/development/libraries/qtutilities/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qtutilities";
--  version = "6.13.3";
-+  version = "6.13.4";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = "qtutilities";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/3PEbUMphblB3HgLkDb4l7GykuXL/ZOsKBrs8h72uwE=";
-+    hash = "sha256-AlDPu2mD2OrjBq3tUxQBAoqD32L9MiSjcUNGWzpj/xc=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278426
+base-commit: fc08cc3eb8852fdae00c4720bd1c11a5218e05b4

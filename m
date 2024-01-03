@@ -1,19 +1,27 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/jellyfin: add directory options
-Date: Wed, 03 Jan 2024 02:28:56 +0000
-Message-ID: <277220.c1874777947@nixpkgs.nixlore.dev>
-In-Reply-To: <277220@nixpkgs.nixlore.dev>
-References: <277220@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jan 2024 02:43:43 +0000
+Message-ID: <277220.rc1440017878@nixpkgs.nixlore.dev>
+In-Reply-To: <277220.rc1439909857@nixpkgs.nixlore.dev>
+References: <277220@nixpkgs.nixlore.dev> <277220.rc1439909857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277220#issuecomment-1874777947
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277220#discussion_r1440017878
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welp I struggled with that more than I'd like to have been shown lol. Lesson learnt, test locally always :face_with_spiral_eyes: 
+> diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+> @@ -37,67 +74,73 @@ in
+> [...]
+> -        ];
+> -        SystemCallErrorNumber = "EPERM";
+> +    systemd = {
+> +      tmpfiles.settings.jellyfinDirs = {
+> +        "${cfg.dataDir}"."d" = {
+> +          mode = "0700";
+> +          user = cfg.user;
+> +          group = cfg.group;
 
-also TIL you can merge suggestions right from within GitHubs website.
-
-unrelated question, can you preserve the commit messages of commits which must be squashed? the last few force pushes now feel silly without any immediate context.
+`inherit (cfg) user group;` can be applied to all of the tmpfiles rules

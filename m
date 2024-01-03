@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gjs: remove dependency on gtk3 when tests are disabled; nixos/no-x-libs: add gjs
-Date: Wed, 03 Jan 2024 06:35:21 +0000
-Message-ID: <276773.rc1440113806@nixpkgs.nixlore.dev>
-In-Reply-To: <276773.rc1436151323@nixpkgs.nixlore.dev>
-References: <276773@nixpkgs.nixlore.dev> <276773.rc1436151323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmake2cmake: 1.0.5 -> 1.0.6
+Date: Wed, 03 Jan 2024 07:38:44 +0000
+Message-ID: <276679.rc1440149717@nixpkgs.nixlore.dev>
+In-Reply-To: <276679.rc1436084848@nixpkgs.nixlore.dev>
+References: <276679@nixpkgs.nixlore.dev> <276679.rc1436084848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276773#discussion_r1440113806
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276679#discussion_r1440149717
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
-> @@ -107,12 +107,12 @@ in stdenv.mkDerivation rec {
+> diff --git a/pkgs/tools/misc/qmake2cmake/default.nix b/pkgs/tools/misc/qmake2cmake/default.nix
+> @@ -9,14 +9,15 @@
 > [...]
-> -    installedTestsSchemaDatadir="$installedTests/share/gsettings-schemas/${pname}-${version}"
-> +    installedTestsSchemaDatadir="$installedTests/share/gsettings-schemas/gjs-${finalAttrs.version}"
->      mkdir -p "$installedTestsSchemaDatadir"
->      mv "$installedTests/share/glib-2.0" "$installedTestsSchemaDatadir"
->    '';
+> +  version = "1.0.6";
 >  
-> -  postFixup = ''
-> +  postFixup = lib.optionalString finalAttrs.finalPackage.doCheck ''
+>    src = fetchgit {
+>      url = "https://codereview.qt-project.org/qt/qmake2cmake";
+> -    rev = "v${version}";
+> -    hash = "sha256-6a1CIzHj9kmNgWN6QPNNUbiugkyfSrrIb7Fbz0ocr6o=";
+> +    # untagged release
+> +    rev = "bc52a664a5ac794000ce2bd61714cc69f7f54720";
 
-They are. But installed tests are a separate build output that will be executed by host and need a different way to declare dependencies than build tests.
+I didn't get a reply from upstream, but I see they pushed the tag now and you've already updated the PR to use the tag.

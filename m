@@ -1,24 +1,15 @@
-From: "stgraber" <stgraber@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus: install all shell completions
-Date: Wed, 03 Jan 2024 15:20:32 +0000
-Message-ID: <278484.rc1440575506@nixpkgs.nixlore.dev>
-In-Reply-To: <278484.rc1440516811@nixpkgs.nixlore.dev>
-References: <278484@nixpkgs.nixlore.dev> <278484.rc1440516811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] qt6.qtbase: add patch for CVE-2023-51714
+Date: Wed, 03 Jan 2024 15:21:06 +0000
+Message-ID: <278441.merged.1704295266@nixpkgs.nixlore.dev>
+In-Reply-To: <278441@nixpkgs.nixlore.dev>
+References: <278441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278484#discussion_r1440575506
-X-GitHub-Login: stgraber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278441
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/incus-unwrapped/package.nix b/pkgs/by-name/in/incus-unwrapped/package.nix
-> @@ -77,9 +86,13 @@ buildGoModule rec {
->      '';
-> 
->    postInstall = ''
-> -    installShellCompletion --bash --name incus ./scripts/bash/incus
-> +    installShellCompletion --cmd incus \
-> +      --bash <($out/bin/incus completion bash) \
-
-Yeah, that's the longer term plan, been meaning to look into that for a few years now, if you have some time to spare, we'd definitely welcome the PR :)
+Merged into release-23.11 as ba839a2fbb55ae346b458982a1f4096e68dd7985.

@@ -1,28 +1,15 @@
-From: "RoccoRakete" <RoccoRakete@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: suru-plus-icons
-Date: Wed, 03 Jan 2024 19:59:16 +0000
-Message-ID: <278550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 1.9.10 -> 1.9.11
+Date: Wed, 03 Jan 2024 20:06:55 +0000
+Message-ID: <278474.c1875905598@nixpkgs.nixlore.dev>
+In-Reply-To: <278474@nixpkgs.nixlore.dev>
+References: <278474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278550
-X-GitHub-Login: RoccoRakete
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278474#issuecomment-1875905598
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-A cyberpunkish, elegant, futuristic, macOS-like, Papirus-like and modern Suru icons based on [Suru Icons](https://snwh.org/suru) by Sam Hewitt
-
-**Metadata**
-
-* homepage URL: https://github.com/gusbemacbe/suru-plus
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/278550
+`fwupd` is not relevant on `aarch64-darwin`, is it? Perhaps the `fwupd, fwupd.passthru.tests on aarch64-darwin` CI (currently waiting) can be disabled?

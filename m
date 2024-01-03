@@ -1,26 +1,29 @@
-From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11.legacy_390: fix bug
-Date: Wed, 03 Jan 2024 18:47:31 +0000
-Message-ID: <277694.rc1440803282@nixpkgs.nixlore.dev>
-In-Reply-To: <277694.rc1440434524@nixpkgs.nixlore.dev>
-References: <277694@nixpkgs.nixlore.dev> <277694.rc1440434524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
+Date: Wed, 03 Jan 2024 19:02:12 +0000
+Message-ID: <278003.rc1440821382@nixpkgs.nixlore.dev>
+In-Reply-To: <278003.rc1439079637@nixpkgs.nixlore.dev>
+References: <278003@nixpkgs.nixlore.dev> <278003.rc1439079637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277694#discussion_r1440803282
-X-GitHub-Login: TheBrainScrambler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#discussion_r1440821382
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-> @@ -117,6 +117,14 @@ rec {
->      persistencedSha256 = "sha256-NuqUQbVt80gYTXgIcu0crAORfsj9BCRooyH3Gp1y1ns=";
->  
->      broken = kernel.kernelAtLeast "6.2";
+> diff --git a/pkgs/development/python-modules/pysqlite3/default.nix b/pkgs/development/python-modules/pysqlite3/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  buildInputs = [
+> +    sqlite
+> +  ];
 > +
-> +    # fixes the bug described in https://bbs.archlinux.org/viewtopic.php?pid=2083439#p2083439
-> +    # see https://bbs.archlinux.org/viewtopic.php?pid=2083651#p2083651
-> +    # and https://bbs.archlinux.org/viewtopic.php?pid=2083699#p2083699
-> +    postInstall = ''
+> +  postInstall = ''
+> +    rm -rf $out/${python.sitePackages}/tests
+> +  '';
+> +
 
-I don't know ...
+> Try deleting the pysqlite3 directory from CWD which might shadow the import
+
+@SuperSandro2000 tried with no luck. If I delete it, the test is not run.

@@ -1,18 +1,18 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openai: 1.6.0 -> 1.6.1
-Date: Wed, 03 Jan 2024 19:45:06 +0000
-Message-ID: <277068.c1875879633@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jan 2024 19:49:36 +0000
+Message-ID: <277068.c1875884872@nixpkgs.nixlore.dev>
 In-Reply-To: <277068@nixpkgs.nixlore.dev>
 References: <277068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277068#issuecomment-1875879633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277068#issuecomment-1875884872
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277068` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 277068` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   4 packages marked as broken and skipped:
 
@@ -21,17 +21,17 @@ Result of `nixpkgs-review pr 277068` run on aarch64-darwin [1](https://github.co
 - khoj
 - khoj.dist
 
-  2 packages failed to build:
+  4 packages failed to build:
 
+- checkov
+- checkov.dist
 - llm (python311Packages.llm)
 - llm.dist (python311Packages.llm.dist)
 
-  25 packages built:
+  23 packages built:
 
 - chatblade
 - chatblade.dist
-- checkov
-- checkov.dist
 - imaginer
 - open-interpreter
 - open-interpreter.dist

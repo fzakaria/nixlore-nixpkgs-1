@@ -1,44 +1,42 @@
 From: "Tom Hubrecht" <tom@hubrecht.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] pythonPackages.wtforms-sqlalchemy: init at 0.3.0
-Date: Wed, 03 Jan 2024 12:12:19 +0000
-Message-ID: <278472.patch.03e3b0096ef7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] pythonPackages.indico-fonts: init at 1.2
+Date: Wed, 03 Jan 2024 12:12:20 +0000
+Message-ID: <278472.patch.acc2c17c845a@nixpkgs.nixlore.dev>
 In-Reply-To: <278472@nixpkgs.nixlore.dev>
 References: <278472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278472/commits/03e3b0096ef77a0e9c385e27a0a9c5d9558b29d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278472/commits/acc2c17c845a937492fee9e9ab49e64e80ba934f
 X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wtforms-sqlalchemy/default.nix            | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/wtforms-sqlalchemy/default.nix
+ .../python-modules/indico-fonts/default.nix   | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/indico-fonts/default.nix
 
-diff --git a/pkgs/development/python-modules/wtforms-sqlalchemy/default.nix b/pkgs/development/python-modules/wtforms-sqlalchemy/default.nix
+diff --git a/pkgs/development/python-modules/indico-fonts/default.nix b/pkgs/development/python-modules/indico-fonts/default.nix
 new file mode 100644
-index 000000000000..9ba8f83ba417
+index 000000000000..4a481c526d38
 --- /dev/null
-+++ b/pkgs/development/python-modules/wtforms-sqlalchemy/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/indico-fonts/default.nix
+@@ -0,0 +1,30 @@
 +{ lib
 +, python3
-+, fetchFromGitHub
++, fetchPypi
 +}:
 +
 +python3.pkgs.buildPythonPackage rec {
-+  pname = "wtforms-sqlalchemy";
-+  version = "0.3.0";
++  pname = "indico-fonts";
++  version = "1.2";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "wtforms";
-+    repo = "wtforms-sqlalchemy";
-+    rev = version;
-+    hash = "sha256-x5fDfdf5BoclShrejNYI9Jt7LZiB9Sm5G3hmWvkWdoY=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-bwEh+VYRY2ZXjgR2s+KhZWwUexgMb3C8EXhok23KAD0=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -46,32 +44,26 @@ index 000000000000..9ba8f83ba417
 +    python3.pkgs.wheel
 +  ];
 +
-+  propagatedBuildInputs = [
-+    python3.pkgs.sqlalchemy
-+    python3.pkgs.wtforms
-+  ];
-+
-+  pythonImportsCheck = [ "wtforms_sqlalchemy" ];
++  pythonImportsCheck = [ "indico_fonts" ];
 +
 +  meta = with lib; {
-+    description = "WTForms integration for SQLAlchemy";
-+    homepage = "https://github.com/wtforms/wtforms-sqlalchemy";
-+    changelog = "https://github.com/wtforms/wtforms-sqlalchemy/blob/${src.rev}/CHANGES.rst";
-+    license = licenses.bsd3;
++    description = "Indico - Binary fonts";
++    homepage = "https://pypi.org/project/indico-fonts/";
++    license = with licenses; [ arphicpl ofl wadalab ];
 +    maintainers = with maintainers; [ thubrecht ];
-+    mainProgram = "wtforms-sqlalchemy";
++    mainProgram = "indico-fonts";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 734554ae35b5..7741cca8f0a2 100644
+index 7741cca8f0a2..39d56d0933b1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16761,6 +16761,8 @@ self: super: with self; {
+@@ -5687,6 +5687,8 @@ self: super: with self; {
  
-   wtforms-dateutil = callPackage ../development/python-modules/wtforms-dateutil { };
+   indexed-zstd = callPackage ../development/python-modules/indexed-zstd { inherit (pkgs) zstd; };
  
-+  wtforms-sqlalchemy = callPackage ../development/python-modules/wtforms-sqlalchemy { };
++  indico-fonts = callPackage ../development/python-modules/indico-fonts { };
 +
-   wunsen = callPackage ../development/python-modules/wunsen { };
+   infinity = callPackage ../development/python-modules/infinity { };
  
-   wtf-peewee = callPackage ../development/python-modules/wtf-peewee { };
+   inflect = callPackage ../development/python-modules/inflect { };

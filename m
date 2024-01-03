@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.sqlalchemy_1_4: init at 1.4.51
-Date: Wed, 03 Jan 2024 15:36:48 +0000
-Message-ID: <278396.merged.1704296208@nixpkgs.nixlore.dev>
-In-Reply-To: <278396@nixpkgs.nixlore.dev>
-References: <278396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus: install all shell completions
+Date: Wed, 03 Jan 2024 15:37:58 +0000
+Message-ID: <278484.rc1440594150@nixpkgs.nixlore.dev>
+In-Reply-To: <278484.rc1440516811@nixpkgs.nixlore.dev>
+References: <278484@nixpkgs.nixlore.dev> <278484.rc1440516811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278396
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278484#discussion_r1440594150
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86a3c44b5c3ed3b4f3e5f4a10b26b31d3c3b0d9e.
+> diff --git a/pkgs/by-name/in/incus-unwrapped/package.nix b/pkgs/by-name/in/incus-unwrapped/package.nix
+> @@ -77,9 +86,13 @@ buildGoModule rec {
+>      '';
+> 
+>    postInstall = ''
+> -    installShellCompletion --bash --name incus ./scripts/bash/incus
+> +    installShellCompletion --cmd incus \
+> +      --bash <($out/bin/incus completion bash) \
+
+Reverted for bash until I can dig deeper into the cobra side.

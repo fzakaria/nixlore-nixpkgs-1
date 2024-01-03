@@ -1,52 +1,49 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] encled: init at unstable-2022-07-23
-Date: Wed, 03 Jan 2024 21:42:03 +0000
-Message-ID: <278579.patch.85f4d77dca9d@nixpkgs.nixlore.dev>
-In-Reply-To: <278579@nixpkgs.nixlore.dev>
-References: <278579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.rachiopy: 1.0.3 -> 1.1.0
+Date: Wed, 03 Jan 2024 21:42:43 +0000
+Message-ID: <278580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278579/commits/85f4d77dca9d71cea59a4052866b63b803e2e80e
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278580
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/encled/package.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/en/encled/package.nix
+Diff: https://github.com/rfverbruggen/rachiopy/compare/1.0.3...1.1.0
 
-diff --git a/pkgs/by-name/en/encled/package.nix b/pkgs/by-name/en/encled/package.nix
-new file mode 100644
-index 000000000000..3b4817bfab8e
---- /dev/null
-+++ b/pkgs/by-name/en/encled/package.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, lib, fetchFromGitHub, python3 }:
-+stdenv.mkDerivation {
-+  pname = "encled";
-+  version = "unstable-2022-07-23";
-+
-+  src = fetchFromGitHub {
-+    owner = "amarao";
-+    repo = "sdled";
-+    rev = "60fd6c728112f2f1feb317355bdb1faf9d2f76da";
-+    sha256 = "1qygzjzsv305662317435nsc6r15k7r6qidp48lgspvy9x5xli73";
-+  };
-+
-+  buildInputs = [ python3 ];
-+
-+  dontBuild = true;
-+  installPhase = ''
-+    install -Dm0755 -t $out/bin/ encled
-+    install -Dm0644 -t $out/share/man/man8 encled.8
-+  '';
-+
-+  meta = {
-+    description = "Control fault/locate indicators in disk slots in enclosures";
-+    homepage = "https://github.com/amarao/sdled";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = [ lib.maintainers.lheckemann ];
-+  };
-+}
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278580
+base-commit: 020146194a59f1ec31eece8f7c0ff3643a4af80c

@@ -1,27 +1,19 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apt-mirror: init at 0.5.4
-Date: Wed, 03 Jan 2024 00:53:13 +0000
-Message-ID: <278162.rc1439985995@nixpkgs.nixlore.dev>
-In-Reply-To: <278162.rc1439305850@nixpkgs.nixlore.dev>
-References: <278162@nixpkgs.nixlore.dev> <278162.rc1439305850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-direnv: 3.0.3 -> 3.0.4
+Date: Wed, 03 Jan 2024 00:57:50 +0000
+Message-ID: <278360.c1874736457@nixpkgs.nixlore.dev>
+In-Reply-To: <278360@nixpkgs.nixlore.dev>
+References: <278360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278162#discussion_r1439985995
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278360#issuecomment-1874736457
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apt-mirror/package.nix b/pkgs/by-name/ap/apt-mirror/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A tool that provides the ability to mirror any parts of apt sources";
-> +    homepage = "https://github.com/apt-mirror/apt-mirror";
-> +    changelog = "https://github.com/apt-mirror/apt-mirror/blob/${src.rev}/CHANGELOG";
-> +    license = licenses.gpl2Only;
-> +    maintainers = with maintainers; [ ];
+Result of `nixpkgs-review pr 278360` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for the clarification!
+  1 package built:
+
+- nix-direnv

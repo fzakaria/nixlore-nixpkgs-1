@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portunus: 2.0.0 -> 2.1.1
-Date: Wed, 03 Jan 2024 01:59:21 +0000
-Message-ID: <277819.merged.1704247161@nixpkgs.nixlore.dev>
-In-Reply-To: <277819@nixpkgs.nixlore.dev>
-References: <277819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pam: Add option for ssh-agent auth's trusted authorized_keys files
+Date: Wed, 03 Jan 2024 02:30:47 +0000
+Message-ID: <277620.r1801297048@nixpkgs.nixlore.dev>
+In-Reply-To: <277620@nixpkgs.nixlore.dev>
+References: <277620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277819
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277620#pullrequestreview-1801297048
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c7eb2fd8fcdc4ada671e4252705ba9106843820.
+Approved.
+
+LGTM
+
+Reviewed-by: wrvsrx <wrvsrx@users.noreply.github.com>

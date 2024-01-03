@@ -1,15 +1,17 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kaidan
-Date: Wed, 03 Jan 2024 01:27:22 +0000
-Message-ID: <274285.closed.1704245242@nixpkgs.nixlore.dev>
-In-Reply-To: <274285@nixpkgs.nixlore.dev>
-References: <274285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: 0.10.1 -> 0.10.3
+Date: Wed, 03 Jan 2024 02:01:41 +0000
+Message-ID: <274180.r1801286594@nixpkgs.nixlore.dev>
+In-Reply-To: <274180@nixpkgs.nixlore.dev>
+References: <274180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274180#pullrequestreview-1801286594
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

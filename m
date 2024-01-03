@@ -1,19 +1,25 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dynamodb-local: init at 2023-12-14
-Date: Wed, 03 Jan 2024 09:59:38 +0000
-Message-ID: <278446.r1801692974@nixpkgs.nixlore.dev>
-In-Reply-To: <278446@nixpkgs.nixlore.dev>
-References: <278446@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jan 2024 10:00:06 +0000
+Message-ID: <278446.rc1440266308@nixpkgs.nixlore.dev>
+In-Reply-To: <278446.patch.9e2c7ce1e620@nixpkgs.nixlore.dev>
+References: <278446@nixpkgs.nixlore.dev> <278446.patch.9e2c7ce1e620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278446#pullrequestreview-1801692974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278446#discussion_r1440266308
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/dy/dynamodb-local/package.nix b/pkgs/by-name/dy/dynamodb-local/package.nix
+> @@ -0,0 +1,44 @@
+> +{ lib
+> +, stdenv
+> +, fetchurl
+> +, jre
+> +, makeBinaryWrapper
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
 
-Thanks!
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+I'm wondering if we can use `stdenNoCC` ?

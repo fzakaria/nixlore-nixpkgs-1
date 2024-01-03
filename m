@@ -1,77 +1,87 @@
 From: "Tom Hubrecht" <tom@hubrecht.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] pythonPackages.flask-pluginengine: init at 0.5
-Date: Wed, 03 Jan 2024 12:12:16 +0000
-Message-ID: <278472.patch.44d345d90ccb@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] pythonPackages.pywebpack: init at unstable-2022-06-26
+Date: Wed, 03 Jan 2024 12:12:17 +0000
+Message-ID: <278472.patch.071623b5dcde@nixpkgs.nixlore.dev>
 In-Reply-To: <278472@nixpkgs.nixlore.dev>
 References: <278472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278472/commits/44d345d90ccb97b8f892e18f9f4c86f94d818322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278472/commits/071623b5dcde235436cef81a2179e5dc57c25396
 X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../flask-pluginengine/default.nix            | 38 +++++++++++++++++++
+ .../python-modules/pywebpack/default.nix      | 48 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-pluginengine/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pywebpack/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-pluginengine/default.nix b/pkgs/development/python-modules/flask-pluginengine/default.nix
+diff --git a/pkgs/development/python-modules/pywebpack/default.nix b/pkgs/development/python-modules/pywebpack/default.nix
 new file mode 100644
-index 000000000000..9352ede95cc6
+index 000000000000..39c64dd74b1e
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-pluginengine/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
++++ b/pkgs/development/python-modules/pywebpack/default.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++  fetchpatch,
++  pynpm,
 +}:
 +
 +python3.pkgs.buildPythonPackage rec {
-+  pname = "flask-pluginengine";
-+  version = "0.5";
++  pname = "pywebpack";
++  version = "unstable-2022-06-26";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "indico";
-+    repo = "flask-pluginengine";
-+    rev = "v${version}";
-+    hash = "sha256-O41z1GYA4pau6UP2rw4aU4SMr3sXsn4yd+yMvVNwT0k=";
++    owner = "inveniosoftware";
++    repo = "pywebpack";
++    rev = "0ce57fb8445a1697acd74a1dd2902b9de279b48c";
++    hash = "sha256-Pl3WCjsk4bJ0cHlMPAwGvaBMh8m/QnMyXsO0wgV+wKg=";
 +  };
 +
++  patches =
++    [
++      # npm: change deps merging algorithm
++      (fetchpatch {
++        url = "https://github.com/inveniosoftware/pywebpack/pull/39.patch";
++        hash = "sha256-NN6PBeH4CouyB5X4Uj5hftcshKMserE8U6WdZSDY8rE=";
++      })
++    ];
++
 +  nativeBuildInputs = [
++    python3.pkgs.babel
 +    python3.pkgs.setuptools
 +    python3.pkgs.wheel
-+    python3.pkgs.importlib-metadata
 +  ];
 +
-+  propagatedBuildInputs = [
-+    python3.pkgs.flask
-+  ];
++  propagatedBuildInputs = [ pynpm ];
 +
-+  pythonImportsCheck = [ "flask_pluginengine" ];
++  pythonImportsCheck = [ "pywebpack" ];
 +
 +  meta = with lib; {
-+    description = "Plugin system for Flask applications";
-+    homepage = "https://github.com/indico/flask-pluginengine";
-+    changelog = "https://github.com/indico/flask-pluginengine/blob/${src.rev}/CHANGES.rst";
++    description = "Webpack integration layer for Python";
++    homepage = "https://github.com/inveniosoftware/pywebpack";
++    changelog = "https://github.com/inveniosoftware/pywebpack/blob/${src.rev}/CHANGES.rst";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ thubrecht ];
-+    mainProgram = "flask-pluginengine";
++    mainProgram = "pywebpack";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 496ba79fe6dd..6ecedb275c19 100644
+index 6ecedb275c19..24a1674f73cf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4277,6 +4277,8 @@ self: super: with self; {
+@@ -12571,6 +12571,8 @@ self: super: with self; {
  
-   flask-paranoid = callPackage ../development/python-modules/flask-paranoid { };
+   pyweatherflowudp = callPackage ../development/python-modules/pyweatherflowudp { };
  
-+  flask-pluginengine = callPackage ../development/python-modules/flask-pluginengine { };
++  pywebpack = callPackage ../development/python-modules/pywebpack { };
 +
-   flask-principal = callPackage ../development/python-modules/flask-principal { };
+   pywebpush = callPackage ../development/python-modules/pywebpush { };
  
-   flask-pymongo = callPackage ../development/python-modules/flask-pymongo { };
+   pywebview = callPackage ../development/python-modules/pywebview { };

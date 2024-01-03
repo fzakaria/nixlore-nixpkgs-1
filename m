@@ -1,51 +1,69 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.roslyn-nvim: init at 2023-12-19
-Date: Wed, 03 Jan 2024 16:10:42 +0000
-Message-ID: <278511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.roslyn-nvim: init at 2023-12-19
+Date: Wed, 03 Jan 2024 16:10:43 +0000
+Message-ID: <278511.patch.34c623f8e5e3@nixpkgs.nixlore.dev>
+In-Reply-To: <278511@nixpkgs.nixlore.dev>
+References: <278511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278511/commits/34c623f8e5e35e163b1e949b3b2d1738717a2e99
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add plugin [roslyn.nvim](https://github.com/jmederosalvarado/roslyn.nvim).
-
-I am not sure on how to deal with the dotnet dependency and/or the installation of the associated language server.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 17 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278511
-base-commit: d3a4463894357767968b53d98b3ef791c68dde03
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index ca29768873f2..6ce1a66bc36b 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -16359,5 +16359,17 @@ final: prev:
+     meta.homepage = "https://github.com/jhradilek/vim-snippets/";
+   };
+ 
++  roslyn-nvim = buildVimPlugin {
++    pname = "roslyn-nvim";
++    version = "2023-12-12";
++    src = fetchFromGitHub {
++      owner = "jmederosalvarado";
++      repo = "roslyn.nvim";
++      rev = "3e360ea5a15f3cf7ddef02ff003ef24244cdff3a";
++      sha256 = "sha256-0mvlEE3/qGkv2dLzthWwGgdVTmp2Y/WJLv9ihcPumBo=";
++    };
++    meta.homepage = "https://github.com/jmederosalvarado/roslyn.nvim/";
++  };
++
+ 
+ }
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index ff6ac32f88ca..415c1bfdc45b 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1022,6 +1022,10 @@
+     ];
+   };
+ 
++  roslyn-nvim = super.roslyn-nvim.overrideAttrs {
++    dependencies = with self; [ nvim-lspconfig ];
++  };
++
+   sg-nvim = super.sg-nvim.overrideAttrs (old:
+     let
+       sg-nvim-rust = rustPlatform.buildRustPackage {
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index f3ca9a3ad026..6c68c0ea92b4 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -739,6 +739,7 @@ https://github.com/gu-fan/riv.vim/,,
+ https://github.com/kevinhwang91/rnvimr/,,
+ https://github.com/mfukar/robotframework-vim/,,
+ https://github.com/ron-rs/ron.vim/,,
++https://github.com/jmederosalvarado/roslyn.nvim/,HEAD,
+ https://github.com/keith/rspec.vim/,,
+ https://github.com/ccarpita/rtorrent-syntax-file/,,
+ https://github.com/simrat39/rust-tools.nvim/,,

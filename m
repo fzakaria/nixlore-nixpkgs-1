@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ruby_2_7: remove
-Date: Tue, 02 Jan 2024 23:37:18 +0000
-Message-ID: <270286.merged.1704238638@nixpkgs.nixlore.dev>
-In-Reply-To: <270286@nixpkgs.nixlore.dev>
-References: <270286@nixpkgs.nixlore.dev>
+Subject: Re: run-time regression wezterm since upgrade hyprland/wlroots
+Date: Wed, 03 Jan 2024 00:51:54 +0000
+Message-ID: <270354.c1874733447@nixpkgs.nixlore.dev>
+In-Reply-To: <270354@nixpkgs.nixlore.dev>
+References: <270354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270286
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270354#issuecomment-1874733447
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f0a64976d241a030e7153ba1f7a2bc51391436a.
+Closing because this is an upstream bug not trivial to fix. Recommended upstream fix is too use xwayland

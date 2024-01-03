@@ -1,15 +1,34 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbfio: init at 20221025
-Date: Wed, 03 Jan 2024 21:06:11 +0000
-Message-ID: <278343.c1875971982@nixpkgs.nixlore.dev>
-In-Reply-To: <278343@nixpkgs.nixlore.dev>
-References: <278343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calcoo: make deterministic and clean up
+Date: Wed, 03 Jan 2024 21:08:22 +0000
+Message-ID: <278530.rc1440952435@nixpkgs.nixlore.dev>
+In-Reply-To: <278530.patch.ca8e544e4e3d@nixpkgs.nixlore.dev>
+References: <278530@nixpkgs.nixlore.dev> <278530.patch.ca8e544e4e3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278343#issuecomment-1875971982
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278530#discussion_r1440952435
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278343` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/calcoo/default.nix b/pkgs/applications/misc/calcoo/default.nix
+> @@ -3,34 +3,33 @@
+> [...]
+> -    ./0001-javac-encoding.diff
+> -  ];
+> -
+>    nativeBuildInputs = [
+>      ant
+>      jdk
+>      makeWrapper
+> +    canonicalize-jars-hook
+
+Same TOC:
+
+```suggestion
+    ant
+    canonicalize-jars-hook
+    jdk
+    makeWrapper
+```

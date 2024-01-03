@@ -1,19 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.docker-pycreds: rename from docker_pycreds
-Date: Wed, 03 Jan 2024 20:50:05 +0000
-Message-ID: <278553.r1803049218@nixpkgs.nixlore.dev>
-In-Reply-To: <278553@nixpkgs.nixlore.dev>
-References: <278553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upx: 4.2.1 -> 4.2.2
+Date: Wed, 03 Jan 2024 20:50:58 +0000
+Message-ID: <278548.r1803050184@nixpkgs.nixlore.dev>
+In-Reply-To: <278548@nixpkgs.nixlore.dev>
+References: <278548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278553#pullrequestreview-1803049218
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278548#pullrequestreview-1803050184
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-wandb diff LGTM
-
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>

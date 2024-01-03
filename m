@@ -1,39 +1,15 @@
-From: "arthsmn" <arth.sh@proton.me>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ktls-utils: add passthru.updateScript
-Date: Wed, 03 Jan 2024 11:05:13 +0000
-Message-ID: <278466.patch.737f21efae13@nixpkgs.nixlore.dev>
-In-Reply-To: <278466@nixpkgs.nixlore.dev>
-References: <278466@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell.packages.ghc865Binary.exceptions:_resto?= =?utf-8?q?re_package,_use_0.10.7=E2=80=A6?=
+Date: Wed, 03 Jan 2024 11:05:51 +0000
+Message-ID: <278310.merged.1704279951@nixpkgs.nixlore.dev>
+In-Reply-To: <278310@nixpkgs.nixlore.dev>
+References: <278310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278466/commits/737f21efae138a49a7644448698a7817b950919d
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278310
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kt/ktls-utils/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/kt/ktls-utils/package.nix b/pkgs/by-name/kt/ktls-utils/package.nix
-index 226c00373561..5d773a75ab9e 100644
---- a/pkgs/by-name/kt/ktls-utils/package.nix
-+++ b/pkgs/by-name/kt/ktls-utils/package.nix
-@@ -9,6 +9,7 @@
- , libnl
- , systemd
- , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
-+, nix-update-script
- }:
- 
- stdenv.mkDerivation rec {
-@@ -42,6 +43,8 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
-+  passthru.updateScript = nix-update-script {};
-+
-   meta = with lib; {
-     description = "TLS handshake utilities for in-kernel TLS consumers";
-     homepage = "https://github.com/oracle/ktls-utils";
+Merged into haskell-updates as ee1ff1c7a6132bedd0d05fd634ad682848bf930f.

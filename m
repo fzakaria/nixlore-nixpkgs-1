@@ -1,61 +1,57 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] incus: install all shell completions
-Date: Wed, 03 Jan 2024 13:48:32 +0000
-Message-ID: <278484.patch.21b45f71677f@nixpkgs.nixlore.dev>
-In-Reply-To: <278484@nixpkgs.nixlore.dev>
-References: <278484@nixpkgs.nixlore.dev>
+Subject: glibc 2.37 removed support for `lib/tls` overrides
+Date: Wed, 03 Jan 2024 13:48:42 +0000
+Message-ID: <278485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278484/commits/21b45f71677feefa08c42905a2dd99de5ffa8038
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278485
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/incus-unwrapped/package.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+### Describe the bug
 
-diff --git a/pkgs/by-name/in/incus-unwrapped/package.nix b/pkgs/by-name/in/incus-unwrapped/package.nix
-index 43bf65bef83e..925a485a0723 100644
---- a/pkgs/by-name/in/incus-unwrapped/package.nix
-+++ b/pkgs/by-name/in/incus-unwrapped/package.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildGoModule
- , fetchFromGitHub
-+, fetchpatch
- , acl
- , cowsql
- , hwdata
-@@ -27,6 +28,14 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-YfUvkN1qUS3FFKb1wysg40WcJA8fT9SGDChSdT+xnkc=";
- 
-+  patches = [
-+    # remove with > 0.4.0
-+    (fetchpatch {
-+      url = "https://github.com/lxc/incus/commit/c0200b455a1468685d762649120ce7e2bb25adc9.patch";
-+      hash = "sha256-4fiSv6GcsKpdLh3iNbw3AGuDzcw1EadUvxtSjxRjtTA=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace internal/usbid/load.go \
-       --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
-@@ -77,9 +86,15 @@ buildGoModule rec {
-     '';
- 
-   postInstall = ''
-+    # use custom bash completion as it has extra logic for e.g. instance names
-     installShellCompletion --bash --name incus ./scripts/bash/incus
-+
-+    installShellCompletion --cmd incus \
-+      --fish <($out/bin/incus completion fish) \
-+      --zsh <($out/bin/incus completion zsh)
-   '';
- 
-+
-   passthru = {
-     tests.incus = nixosTests.incus;
- 
+Surfaced by #277694, it appears any application that ships multiple thread-local storage implementations has been broken since #188492 was merged, since it stopped prioritizing the "new" ELF tls variants that used to be packaged in `$lib/lib/tls`.
+
+While most applications now ship these libraries in their default locations, some older applications might still include the legacy tls variant as a default, leading to breakages like mentioned in the PR above.
+
+> Deprecated and removed features, and other changes affecting compatibility:
+>
+> * The dynamic linker no longer loads shared objects from the "tls"  subdirectories on the library search path or the subdirectory that corresponds to the AT_PLATFORM system name, or employs the legacy AT_HWCAP search  mechanism, which was deprecated in version 2.33.
+
+On my personal machine I could only find that older nvidia drivers shipped with these libraries, but it probably needs to be checked against a full hydra build output to find all the packages that are affected.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `❯ find /nix/store -maxdepth 3 -path "*/lib/tls" -type d`
+2. any packages that show up are potentially affected by this change.
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@Ma27 - as the person who made the glibc update PR.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/278485

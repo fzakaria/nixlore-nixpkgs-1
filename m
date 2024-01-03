@@ -1,40 +1,67 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/24] python3Packages.pyprusalink: 1.1.0 -> 2.0.0
-Date: Wed, 03 Jan 2024 21:08:04 +0000
-Message-ID: <278571.patch.08fc3bf51e8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/24] python311Packages.pyprusalink: refactor
+Date: Wed, 03 Jan 2024 21:08:05 +0000
+Message-ID: <278571.patch.c341bc032750@nixpkgs.nixlore.dev>
 In-Reply-To: <278571@nixpkgs.nixlore.dev>
 References: <278571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278571/commits/08fc3bf51e8b2b11ef89ea1173e9942d731c87d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278571/commits/c341bc0327502fd46271be6121c610482738aa67
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyprusalink/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pyprusalink/default.nix        | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyprusalink/default.nix b/pkgs/development/python-modules/pyprusalink/default.nix
-index 97fff5b0687c..0e202217a28a 100644
+index 0e202217a28a..0a1d8afc3bd1 100644
 --- a/pkgs/development/python-modules/pyprusalink/default.nix
 +++ b/pkgs/development/python-modules/pyprusalink/default.nix
-@@ -10,7 +10,7 @@
+@@ -2,16 +2,14 @@
+ , aiohttp
+ , buildPythonPackage
+ , fetchFromGitHub
+-, fetchpatch
+ , pythonOlder
+ , setuptools
+-, wheel
+ }:
  
  buildPythonPackage rec {
    pname = "pyprusalink";
--  version = "1.1.0";
-+  version = "2.0.0";
-   format = "pyproject";
+   version = "2.0.0";
+-  format = "pyproject";
++  pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-XRtbb7kceiqi8pioTWStRo0drCtQfy1t62jCMihlIec=";
-+    hash = "sha256-wboyISggzC50cZ+J/NC0ytWXwCLBmBpP9/MtPkRb+Zs=";
+ 
+@@ -22,18 +20,8 @@ buildPythonPackage rec {
+     hash = "sha256-wboyISggzC50cZ+J/NC0ytWXwCLBmBpP9/MtPkRb+Zs=";
    };
  
-   patches = [
+-  patches = [
+-    # https://github.com/home-assistant-libs/pyprusalink/pull/55
+-    (fetchpatch {
+-      name = "unpin-setuptools-dependency.patch";
+-      url = "https://github.com/home-assistant-libs/pyprusalink/commit/8efc3229c491a1763456f0f4017251d5789c6d0a.patch";
+-      hash = "sha256-kTu1+IwDrcdqelyK/vfhxw8MQBis5I1jag7YTytKQhs=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     setuptools
+-    wheel
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -50,6 +38,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Library to communicate with PrusaLink ";
+     homepage = "https://github.com/home-assistant-libs/pyprusalink";
++    changelog = "https://github.com/home-assistant-libs/pyprusalink/releases/tag/${version}";
+     license = with licenses; [ asl20 ];
+     maintainers = with maintainers; [ fab ];
+   };

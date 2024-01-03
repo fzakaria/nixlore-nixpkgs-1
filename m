@@ -1,41 +1,19 @@
-From: "arthsmn" <arth.sh@proton.me>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.sponsorblock-minimal: add passthru.updateScript
-Date: Wed, 03 Jan 2024 10:59:59 +0000
-Message-ID: <278465.patch.b477edb86bef@nixpkgs.nixlore.dev>
-In-Reply-To: <278465@nixpkgs.nixlore.dev>
-References: <278465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flarectl: 0.84.0 -> 0.85.0
+Date: Wed, 03 Jan 2024 11:01:29 +0000
+Message-ID: <278439.c1875187412@nixpkgs.nixlore.dev>
+In-Reply-To: <278439@nixpkgs.nixlore.dev>
+References: <278439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278465/commits/b477edb86bef55c24673f6a54fa318e671b578cd
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278439#issuecomment-1875187412
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 278439` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix b/pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix
-index f7f8049cbba3..9bf3ea8ea321 100644
---- a/pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix
-+++ b/pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix
-@@ -2,6 +2,7 @@
- , buildLua
- , fetchFromGitea
- , curl
-+, nix-update-script
- }:
- 
- buildLua {
-@@ -22,6 +23,10 @@ buildLua {
-       --replace "curl" "${lib.getExe curl}"
-   '';
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = ["--version=branch"];
-+  };
-+
-   meta = with lib; {
-     description = "A minimal script to skip sponsored segments of YouTube videos";
-     homepage = "https://codeberg.org/jouni/mpv_sponsorblock_minimal";
+  1 package built:
+
+- flarectl

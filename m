@@ -1,17 +1,26 @@
-From: "rbreslow" <rbreslow@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: standardnotes 3.181.23 is just a blank window with almost all of the UI missing
-Date: Wed, 03 Jan 2024 21:51:07 +0000
-Message-ID: <278191.c1876017480@nixpkgs.nixlore.dev>
-In-Reply-To: <278191@nixpkgs.nixlore.dev>
-References: <278191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calcoo: make deterministic and clean up
+Date: Wed, 03 Jan 2024 21:57:04 +0000
+Message-ID: <278530.rc1440999794@nixpkgs.nixlore.dev>
+In-Reply-To: <278530.rc1440937676@nixpkgs.nixlore.dev>
+References: <278530@nixpkgs.nixlore.dev> <278530.rc1440937676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278191#issuecomment-1876017480
-X-GitHub-Login: rbreslow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278530#discussion_r1440999794
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also encountering this issue (on KDE, 3.181.23, latest version of nixpkgs/nixpkgs-unstable):
+> diff --git a/pkgs/applications/misc/calcoo/default.nix b/pkgs/applications/misc/calcoo/default.nix
+> @@ -3,34 +3,33 @@
+>  , fetchzip
+>  , ant
+>  , jdk
+> +, jre
+>  , makeWrapper
+> +, canonicalize-jars-hook
 
-![Screenshot_20240103_165054](https://github.com/NixOS/nixpkgs/assets/1774125/367c6f8b-3fcf-453b-8a59-c2ab4981e052)
+OK, I changed the order around.
+
+btw, that was put as the last in the list because it runs during `fixupPhase`, the last phase usually

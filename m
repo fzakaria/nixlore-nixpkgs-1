@@ -1,15 +1,28 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ytmdl
-Date: Wed, 03 Jan 2024 23:09:20 +0000
-Message-ID: <278376.c1876092314@nixpkgs.nixlore.dev>
-In-Reply-To: <278376@nixpkgs.nixlore.dev>
-References: <278376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlelf: init at 0.3
+Date: Wed, 03 Jan 2024 23:15:05 +0000
+Message-ID: <278142.rc1441079044@nixpkgs.nixlore.dev>
+In-Reply-To: <278142.rc1439473546@nixpkgs.nixlore.dev>
+References: <278142@nixpkgs.nixlore.dev> <278142.rc1439473546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278376#issuecomment-1876092314
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278142#discussion_r1441079044
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisected to 13da729f6ed36982fb2d97bed6d7c3084f6816b7 @marsam
+> diff --git a/pkgs/by-name/sq/sqlelf/package.nix b/pkgs/by-name/sq/sqlelf/package.nix
+> @@ -0,0 +1,62 @@
+> +{ lib
+> +, stdenv
+> +, python3Packages
+> +, fetchPypi
+> +
+> +# ls and cat binaries are referenced in tests
+
+https://github.com/NixOS/nixpkgs/pull/278142#issuecomment-1873501290
+
+> I would like you to refrain from issuing stylistic reviews and leave this to the outcome of https://github.com/NixOS/rfcs/pull/166.
+
+(Unfortunately the RFC does not apply to Bash code, but whatever.)

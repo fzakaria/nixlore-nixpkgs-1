@@ -1,25 +1,29 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastcdr: fix build tests
-Date: Wed, 03 Jan 2024 16:58:14 +0000
-Message-ID: <277300.rc1440680530@nixpkgs.nixlore.dev>
-In-Reply-To: <277300.rc1438581407@nixpkgs.nixlore.dev>
-References: <277300@nixpkgs.nixlore.dev> <277300.rc1438581407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
+Date: Wed, 03 Jan 2024 18:08:46 +0000
+Message-ID: <277394.rc1440755864@nixpkgs.nixlore.dev>
+In-Reply-To: <277394.rc1437948522@nixpkgs.nixlore.dev>
+References: <277394@nixpkgs.nixlore.dev> <277394.rc1437948522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277300#discussion_r1440680530
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#discussion_r1440755864
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fastcdr/default.nix b/pkgs/development/libraries/fastcdr/default.nix
-> @@ -24,8 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->  
->    cmakeFlags = lib.optional (stdenv.hostPlatform.isStatic) "-DBUILD_SHARED_LIBS=OFF"
-> -  # fastcdr doesn't respect BUILD_TESTING
-> -  ++ lib.optional (stdenv.hostPlatform == stdenv.buildPlatform) "-DEPROSIMA_BUILD_TESTS=ON"
-> +  # upstream turns BUILD_TESTING=OFF by default and doesn't honor cmake's default (=ON)
-> +  ++ lib.optional (stdenv.hostPlatform == stdenv.buildPlatform) "-DBUILD_TESTING=ON"
+> diff --git a/pkgs/development/python-modules/hsh/default.nix b/pkgs/development/python-modules/hsh/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +, commandlines
+> +, unittestCheckHook
+> +, pexpect
+> +, naked
+> +, nix-update-script
+> +}:
+> +
+> +buildPythonPackage rec {
 
-Thanks a lot, that worked.
+I added a example script as a `passthru.test`. Also hardcoded the default model paths so it works properly in a derivation.
+
+It has some rough edges but works nice.

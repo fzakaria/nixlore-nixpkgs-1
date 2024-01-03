@@ -1,27 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] regripper: init at unstable-2023-07-23
-Date: Wed, 03 Jan 2024 12:29:03 +0000
-Message-ID: <278373.rc1440398388@nixpkgs.nixlore.dev>
-In-Reply-To: <278373.rc1440382365@nixpkgs.nixlore.dev>
-References: <278373@nixpkgs.nixlore.dev> <278373.rc1440382365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 9.12.2 -> 9.12.3
+Date: Wed, 03 Jan 2024 12:35:33 +0000
+Message-ID: <278455.merged.1704285333@nixpkgs.nixlore.dev>
+In-Reply-To: <278455@nixpkgs.nixlore.dev>
+References: <278455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278373#discussion_r1440398388
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278455
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/perl-modules/Parse-Win32Registry/default.nix b/pkgs/development/perl-modules/Parse-Win32Registry/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +      MODULEBUILDRC=/dev/null
-> +  '';
-> +
-> +  preInstall = ''
-> +    unset INSTALLDIRS DESTDIR PERL5LIB PERL_MM_OPT PERL_LOCAL_LIB_ROOT
-> +  '';
-> +
-> +  enableParallelBuilding = true;
-
-Fixed
+Merged into master as dc0be9f66bd9aabdf356cb991ad3bad3d71b7a39.

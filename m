@@ -1,24 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.asyncsleepiq: 1.4.0 -> 1.4.1
-Date: Wed, 03 Jan 2024 12:49:38 +0000
-Message-ID: <277798.rc1440417700@nixpkgs.nixlore.dev>
-In-Reply-To: <277798.rc1438748137@nixpkgs.nixlore.dev>
-References: <277798@nixpkgs.nixlore.dev> <277798.rc1438748137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3.pkgs.pysqlite3: init at 0.5.2
+Date: Wed, 03 Jan 2024 12:55:06 +0000
+Message-ID: <278003.rc1440422534@nixpkgs.nixlore.dev>
+In-Reply-To: <278003.patch.0af8eaad4448@nixpkgs.nixlore.dev>
+References: <278003@nixpkgs.nixlore.dev> <278003.patch.0af8eaad4448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277798#discussion_r1440417700
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278003#discussion_r1440422534
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/asyncsleepiq/default.nix b/pkgs/development/python-modules/asyncsleepiq/default.nix
-> @@ -7,14 +7,14 @@
->  
->  buildPythonPackage rec {
->    pname = "asyncsleepiq";
-> -  version = "1.4.0";
-> +  version = "1.4.1";
->    format = "setuptools";
+> diff --git a/pkgs/development/python-modules/pysqlite3/default.nix b/pkgs/development/python-modules/pysqlite3/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  preConfigure = ''
+> +    tar xzf $sqlitesrc
+> +    cd sqlite/
+> +    ./configure
+> +    make sqlite3.c
+> +    cp sqlite3.[ch] ../
+> +    cd ../
+> +  '';
 
-Thanks, updated.
+Why can't we use pkgs.sqlite or pkgs.sqlite.src directly?

@@ -1,27 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-12-20
-Date: Wed, 03 Jan 2024 02:23:50 +0000
-Message-ID: <275620.rc1440011812@nixpkgs.nixlore.dev>
-In-Reply-To: <275620.patch.66f39fe75d66@nixpkgs.nixlore.dev>
-References: <275620@nixpkgs.nixlore.dev> <275620.patch.66f39fe75d66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goat-cli: init at 1.1.0
+Date: Wed, 03 Jan 2024 03:07:02 +0000
+Message-ID: <275801.rc1440024892@nixpkgs.nixlore.dev>
+In-Reply-To: <275801.rc1439784062@nixpkgs.nixlore.dev>
+References: <275801@nixpkgs.nixlore.dev> <275801.rc1439784062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275620#discussion_r1440011812
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275801#discussion_r1440024892
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitbake-language-server/package.nix b/pkgs/by-name/bi/bitbake-language-server/package.nix
-> @@ -26,13 +26,7 @@ python3.pkgs.buildPythonApplication rec {
+> diff --git a/pkgs/by-name/go/goat-cli/package.nix b/pkgs/by-name/go/goat-cli/package.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> -  # The scikit-build-core runs CMake internally so we must let it run the configure step itself.
-> -  dontUseCmakeConfigure = true;
-> -  SKBUILD_CMAKE_ARGS = lib.strings.concatStringsSep ";" [
-> -    "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
-> -    "-DFETCHCONTENT_QUIET=OFF"
-> -    "-DFETCHCONTENT_SOURCE_DIR_TREE-SITTER-BITBAKE=${tree-sitter-bitbake}"
-> -  ];
-> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+> +    hash = "sha256-0rOGZEMSPIU3gK31X8uozhMh/82HGbcCpGOGKZ0qvrc=";
+> +  };
+> +
+> +  vendorHash = "sha256-DtEXgGYSkWO876so6LEOkhVwDt/zrflDZdY4O2lz1mw=";
+> +
+> +  patches = [
+> +    ./mock-fix.patch
+> +  ];
 
-This is redundant, since setuptools-scm now has a setupHook setting it.
+Without the patch you should be running into an issue with an undefined import during the `checkPhase` as well as a build failure (like the one present in Ofborg). I've opt'd to just disable checks for the time being in https://github.com/NixOS/nixpkgs/pull/275801/commits/bdb26d9888843a58c8c9819af9035d07fe8504d0

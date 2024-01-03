@@ -1,136 +1,55 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "wfdewith" <wfdewith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/llama-cpp: init
-Date: Wed, 03 Jan 2024 18:23:33 +0000
-Message-ID: <278536.patch.d8bb8a6417b9@nixpkgs.nixlore.dev>
-In-Reply-To: <278536@nixpkgs.nixlore.dev>
-References: <278536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/syncoid: add missing ZFS mount permission
+Date: Wed, 03 Jan 2024 18:23:37 +0000
+Message-ID: <278537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278536/commits/d8bb8a6417b988e416074b0f338a9804deb273ae
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278537
+X-GitHub-Login: wfdewith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/llama-cpp.nix | 111 ++++++++++++++++++++++
- 1 file changed, 111 insertions(+)
- create mode 100644 nixos/modules/services/misc/llama-cpp.nix
+## Description of changes
 
-diff --git a/nixos/modules/services/misc/llama-cpp.nix b/nixos/modules/services/misc/llama-cpp.nix
-new file mode 100644
-index 000000000000..4d76456fb2fd
---- /dev/null
-+++ b/nixos/modules/services/misc/llama-cpp.nix
-@@ -0,0 +1,111 @@
-+{ config, lib, pkgs, utils, ... }:
-+
-+let
-+  cfg = config.services.llama-cpp;
-+in {
-+
-+  options = {
-+
-+    services.llama-cpp = {
-+      enable = lib.mkEnableOption "LLaMA C++ server";
-+
-+      package = lib.mkPackageOption pkgs "llama-cpp" { };
-+
-+      model = lib.mkOption {
-+        type = lib.types.path;
-+        example = "/models/mistral-instruct-7b/ggml-model-q4_0.gguf";
-+        description = "Model path.";
-+      };
-+
-+      extraFlags = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-+        description = "Extra flags passed to llama-cpp-server.";
-+        example = ["-c" "4096" "-ngl" "32" "--numa"];
-+        default = [];
-+      };
-+
-+      host = lib.mkOption {
-+        type = lib.types.str;
-+        default = "127.0.0.1";
-+        example = "0.0.0.0";
-+        description = "IP address the LLaMA C++ server listens on.";
-+      };
-+
-+      port = lib.mkOption {
-+        type = lib.types.port;
-+        default = 8080;
-+        description = "Listen port for LLaMA C++ server.";
-+      };
-+
-+      openFirewall = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = "Open ports in the firewall for LLaMA C++ server.";
-+      };
-+    };
-+
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+
-+    systemd.services.llama-cpp = {
-+      description = "LLaMA C++ server";
-+      after = ["network.target"];
-+      wantedBy = ["multi-user.target"];
-+
-+      serviceConfig = {
-+        Type = "idle";
-+        KillSignal = "SIGINT";
-+        ExecStart = "${cfg.package}/bin/llama-cpp-server --log-disable --host ${cfg.host} --port ${builtins.toString cfg.port} -m ${cfg.model} ${utils.escapeSystemdExecArgs cfg.extraFlags}";
-+        Restart = "on-failure";
-+        RestartSec = 300;
-+
-+        # for GPU acceleration
-+        PrivateDevices = false;
-+
-+        # hardening
-+        DynamicUser = true;
-+        CapabilityBoundingSet = "";
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+        ];
-+        NoNewPrivileges = true;
-+        PrivateMounts = true;
-+        PrivateTmp = true;
-+        PrivateUsers = true;
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectSystem = "strict";
-+        MemoryDenyWriteExecute = true;
-+        LockPersonality = true;
-+        RemoveIPC = true;
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service"
-+          "~@privileged"
-+          "~@resources"
-+        ];
-+        SystemCallErrorNumber = "EPERM";
-+        ProtectProc = "invisible";
-+        ProtectHostname = true;
-+        ProcSubset = "pid";
-+      };
-+    };
-+
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-+      allowedTCPPorts = [ cfg.port ];
-+    };
-+
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ newam ];
-+}
+The Sanoid and Syncoid modules use ZFS permission delegation to grant permissions to the user that executes the commands.
+
+Syncoid creates ZFS snapshots to provide a common starting point for any subsequent synchronization after the initial synchronization. Normally Syncoid only keeps the most recent snapshot and will delete the older ones, which is why by default the `destroy` permission is delegated to the Syncoid user. However, the `destroy` permission also requires the `mount` permission, which is not delegated by default. Without that permission, Syncoid cannot destroy its snapshots. When Syncoid attempts to destroy snapshots without permission, it will not fail entirely, but just print a warning.
+
+The current test suite does not trigger Syncoid destroying a snapshot because it only runs the first synchronization, when there are no Syncoid snapshots to destroy yet. This PR adds a test which will fail without the added `mount` permission.
+
+Note that [`zfs-allow.8`](https://openzfs.github.io/openzfs-docs/man/master/8/zfs-allow.8.html) indicates that the `snapshot` permission also requires the `mount` permission. At least on Linux, this appears not to be the case, otherwise the current tests would have failed already.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278537
+base-commit: 6c80c4ed499c0bd213f5f8bd0a6b3958bc9abbe2

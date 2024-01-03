@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "duxovni" <duxovni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add missing meta.mainProgram
-Date: Wed, 03 Jan 2024 08:24:34 +0000
-Message-ID: <278353.merged.1704270274@nixpkgs.nixlore.dev>
-In-Reply-To: <278353@nixpkgs.nixlore.dev>
-References: <278353@nixpkgs.nixlore.dev>
+Subject: Re: standardnotes 3.181.23 is just a blank window with almost all of the UI missing
+Date: Wed, 03 Jan 2024 08:25:48 +0000
+Message-ID: <278191.c1874998583@nixpkgs.nixlore.dev>
+In-Reply-To: <278191@nixpkgs.nixlore.dev>
+References: <278191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278353
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278191#issuecomment-1874998583
+X-GitHub-Login: duxovni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a898c8af670a69cef2fb2c9b4b18aff26b6a23eb.
+Not a GPU cache issue either; I tried removing the entire `.config/Standard Notes` directory (which includes `.config/Standard Notes/GPUCache`) to make it start over from scratch, nothing changed.

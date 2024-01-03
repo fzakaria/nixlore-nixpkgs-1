@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.vertica-python: 1.3.7 -> 1.3.8
-Date: Wed, 03 Jan 2024 19:23:02 +0000
-Message-ID: <276166.merged.1704309782@nixpkgs.nixlore.dev>
-In-Reply-To: <276166@nixpkgs.nixlore.dev>
-References: <276166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ttls: 1.8.1 -> 1.8.2
+Date: Wed, 03 Jan 2024 19:23:44 +0000
+Message-ID: <276098.c1875854724@nixpkgs.nixlore.dev>
+In-Reply-To: <276098@nixpkgs.nixlore.dev>
+References: <276098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276098#issuecomment-1875854724
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6b945fa4959521a3003680e37f916aa176190fe.
+Already on staging-next.

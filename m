@@ -1,49 +1,29 @@
-From: "winston" <hey@winston.sh>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yabai: 6.0.2 -> 6.0.4
-Date: Wed, 03 Jan 2024 18:33:24 +0000
-Message-ID: <278538.patch.f75c4c3061cd@nixpkgs.nixlore.dev>
-In-Reply-To: <278538@nixpkgs.nixlore.dev>
-References: <278538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fira-math: init at 0.3.4
+Date: Wed, 03 Jan 2024 18:33:32 +0000
+Message-ID: <278225.rc1440787233@nixpkgs.nixlore.dev>
+In-Reply-To: <278225.r1802868906@nixpkgs.nixlore.dev>
+References: <278225@nixpkgs.nixlore.dev> <278225.r1802868906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278538/commits/f75c4c3061cdf71568f418be1ae49cd2499ad210
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278225#discussion_r1440787233
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/yabai/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/data/fonts/fira-math/next.nix b/pkgs/data/fonts/fira-math/next.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    repo = "firamath";
+> +    rev = "4bd85bc943eb6a194cfc090f7e194aa27d8f8419";
+> +    hash = "sha256-1skakzdvzf7nX2un7b9aCSj1pzBAQuueZEU7B1nARa4=";
+> +  };
+> +
+> +  dontUnpack = false;
+> +
+> +  buildInputs = [
 
-diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
-index fd63ee56d98f..f24df323ec02 100644
---- a/pkgs/os-specific/darwin/yabai/default.nix
-+++ b/pkgs/os-specific/darwin/yabai/default.nix
-@@ -17,7 +17,7 @@
- 
- let
-   pname = "yabai";
--  version = "6.0.2";
-+  version = "6.0.4";
- 
-   test-version = testers.testVersion {
-     package = yabai;
-@@ -53,7 +53,7 @@ in
- 
-     src = fetchzip {
-       url = "https://github.com/koekeishiya/yabai/releases/download/v${version}/yabai-v${version}.tar.gz";
--      hash = "sha256-aFM0rtHrHsLEziDWhRwqeCy70dSAOAX4HDpqHqvnoWs=";
-+      hash = "sha256-gxQBZ/7I2TVjoG5a8ea2+W4OwI9pJFbGSbZzcL5JY4Q=";
-     };
- 
-     nativeBuildInputs = [
-@@ -89,7 +89,7 @@ in
-       owner = "koekeishiya";
-       repo = "yabai";
-       rev = "v${version}";
--      hash = "sha256-VI7Gu5Y50Ed65ZUrseMXwmW/iovlRbAJGlPD7Ooajqw=";
-+      hash = "sha256-U2YGgfTfhpmiBiO+S6xpsLrgI+kVUYYGLGjt8KHcBrc=";
-     };
- 
-     nativeBuildInputs = [
+```suggestion
+  nativeBuildInputs = [
+```

@@ -1,17 +1,17 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.05] openssh: 9.3p2 -> 9.6p1
-Date: Wed, 03 Jan 2024 12:08:45 +0000
-Message-ID: <275587.c1875273800@nixpkgs.nixlore.dev>
-In-Reply-To: <275587@nixpkgs.nixlore.dev>
-References: <275587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-12-20
+Date: Wed, 03 Jan 2024 13:52:54 +0000
+Message-ID: <275620.c1875404196@nixpkgs.nixlore.dev>
+In-Reply-To: <275620@nixpkgs.nixlore.dev>
+References: <275620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275587#issuecomment-1875273800
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275620#issuecomment-1875404196
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Closing since NixOS 23.05 is EOL.
-
-Great, now 23.05 users are left without an (arguably) important security update. Even though it was ready for merge almost a week before EOL.
+- [x] `xmlstarlet` on `*-darwin`:
+  https://hydra.nixos.org/build/245492958/nixlog/1/tail
+  https://github.com/NixOS/nixpkgs/pull/278576

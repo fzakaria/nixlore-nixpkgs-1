@@ -1,49 +1,162 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.btsmarthub-devicelist: rename from btsmarthub_devicelist
-Date: Wed, 03 Jan 2024 00:43:52 +0000
-Message-ID: <278382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.btsmarthub-devicelist: rename from btsmarthub_devicelist
+Date: Wed, 03 Jan 2024 00:43:53 +0000
+Message-ID: <278382.patch.8e80dcc0f998@nixpkgs.nixlore.dev>
+In-Reply-To: <278382@nixpkgs.nixlore.dev>
+References: <278382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278382/commits/8e80dcc0f998b71a08d75f04d3937cb5353914bd
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../btsmarthub-devicelist/default.nix         | 44 +++++++++++++++++++
+ .../btsmarthub_devicelist/default.nix         | 44 -------------------
+ .../home-assistant/component-packages.nix     |  2 +-
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 5 files changed, 47 insertions(+), 46 deletions(-)
+ create mode 100644 pkgs/development/python-modules/btsmarthub-devicelist/default.nix
+ delete mode 100644 pkgs/development/python-modules/btsmarthub_devicelist/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278382
-base-commit: 5c82dd8912632aedeab25f77c8e98715d7509aec
+diff --git a/pkgs/development/python-modules/btsmarthub-devicelist/default.nix b/pkgs/development/python-modules/btsmarthub-devicelist/default.nix
+new file mode 100644
+index 000000000000..de5b3b6b6fa8
+--- /dev/null
++++ b/pkgs/development/python-modules/btsmarthub-devicelist/default.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytestCheckHook,
++  pythonOlder,
++  requests,
++  responses,
++}:
++buildPythonPackage rec {
++  pname = "btsmarthub-devicelist";
++  version = "0.2.3";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "jxwolstenholme";
++    repo = "btsmarthub_devicelist";
++    rev = version;
++    hash = "sha256-7ncxCpY+A2SuSFa3k21QchrmFs1dPRUMb1r1z/laa6M=";
++  };
++
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  nativeCheckInputs = [
++    responses
++    requests
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    "test_btsmarthub2_detection_neither_router_present"
++  ];
++
++  meta = with lib; {
++    description = "Retrieve a list of devices from a bt smarthub or bt smarthub 2 on a local network";
++    homepage = "https://github.com/jxwolstenholme/btsmarthub_devicelist";
++    license = licenses.mit;
++    maintainers = with maintainers; [jamiemagee];
++  };
++}
+diff --git a/pkgs/development/python-modules/btsmarthub_devicelist/default.nix b/pkgs/development/python-modules/btsmarthub_devicelist/default.nix
+deleted file mode 100644
+index ea5e61f7a49d..000000000000
+--- a/pkgs/development/python-modules/btsmarthub_devicelist/default.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  pytestCheckHook,
+-  pythonOlder,
+-  requests,
+-  responses,
+-}:
+-buildPythonPackage rec {
+-  pname = "btsmarthub_devicelist";
+-  version = "0.2.3";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "jxwolstenholme";
+-    repo = "btsmarthub_devicelist";
+-    rev = version;
+-    hash = "sha256-7ncxCpY+A2SuSFa3k21QchrmFs1dPRUMb1r1z/laa6M=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    requests
+-  ];
+-
+-  nativeCheckInputs = [
+-    responses
+-    requests
+-    pytestCheckHook
+-  ];
+-
+-  disabledTests = [
+-    "test_btsmarthub2_detection_neither_router_present"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Retrieve a list of devices from a bt smarthub or bt smarthub 2 on a local network";
+-    homepage = "https://github.com/jxwolstenholme/btsmarthub_devicelist";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [jamiemagee];
+-  };
+-}
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 6c8157496d45..93fd470f19f5 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -559,7 +559,7 @@
+     "bt_home_hub_5" = ps: with ps; [
+     ]; # missing inputs: bthomehub5-devicelist
+     "bt_smarthub" = ps: with ps; [
+-      btsmarthub_devicelist
++      btsmarthub-devicelist
+     ];
+     "bthome" = ps: with ps; [
+       aioesphomeapi
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index e816cfe2a9a7..96e6b0ef0c35 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -74,6 +74,7 @@ mapAliases ({
+   buildbot-plugins = throw "use pkgs.buildbot-plugins instead"; # added 2022-04-07
+   buildbot-worker = throw "use pkgs.buildbot-worker instead"; # added 2022-04-07
+   buildbot-pkg = throw "buildbot-pkg has been removed, it's only internally used in buildbot"; # added 2022-04-07
++  btsmarthub_devicelist = btsmarthub-devicelist; # added 2024-01-03
+   bt_proximity = bt-proximity; # added 2021-07-02
+   BTrees = btrees; # added 2023-02-19
+   cacheyou = throw "cacheyou has been removed, as it was no longer used for the only consumer pdm"; # added 2023-12-21
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 590b897eb2ac..f05a124b458d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1713,7 +1713,7 @@ self: super: with self; {
+ 
+   btrfsutil = callPackage ../development/python-modules/btrfsutil { };
+ 
+-  btsmarthub_devicelist = callPackage ../development/python-modules/btsmarthub_devicelist { };
++  btsmarthub-devicelist = callPackage ../development/python-modules/btsmarthub-devicelist { };
+ 
+   btsocket = callPackage ../development/python-modules/btsocket { };
+ 

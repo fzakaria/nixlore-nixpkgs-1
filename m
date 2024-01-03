@@ -1,22 +1,31 @@
-From: "bohanubis" <bohanubis@users.noreply.github.com>
+From: "spiage" <spiage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: add the ability to create an alsa ucm profile and send alsa hints to specific cards
-Date: Wed, 03 Jan 2024 19:29:48 +0000
-Message-ID: <276914.c1875862049@nixpkgs.nixlore.dev>
-In-Reply-To: <276914@nixpkgs.nixlore.dev>
-References: <276914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utf8cpp: 4.0.3 -> 4.0.4
+Date: Wed, 03 Jan 2024 19:29:50 +0000
+Message-ID: <276579.c1875862095@nixpkgs.nixlore.dev>
+In-Reply-To: <276579@nixpkgs.nixlore.dev>
+References: <276579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276914#issuecomment-1875862049
-X-GitHub-Login: bohanubis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276579#issuecomment-1875862095
+X-GitHub-Login: spiage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> well why would it be suspisious if its only allowed by a configuration option
-> also its in the official documentation: https://www.freedesktop.org/wiki/Software/PulseAudio/Backends/ALSA/Profiles/
-> and well I made this issue since well if this can be added natively and not having to create a systemd service for this
-> but anyway thanks
-
-what was said there is false and well what @roastiek is the right way (I didn't understand what he said before sorry) to do stuff I found a way to replicate what I did on arch
-so yeah gonna make a guide tomorrow or the day after tomorrow
-and I don't know probably will close this issue thanks again @roastiek
+I have issue after this commit
+It breaks python3.11-afdko-4.0.0 with
+```
+error: builder for '/nix/store/af6l5pc3zm9zdiamr0q5f9fkr86ql015-python3.11-afdko-4.0.0.drv' failed with exit code 1;
+       last 10 log lines:
+       > ../../nix/store/6dsx7y855a79l3ynz9vpk0y2fddyl5pj-python3.11-setuptools-68.2.2/lib/python3.11/site-packages/pkg_resources/__init__.py:2350
+       >   /nix/store/6dsx7y855a79l3ynz9vpk0y2fddyl5pj-python3.11-setuptools-68.2.2/lib/python3.11/site-packages/pkg_resources/__init__.py:2350: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('fs')`.
+       >   Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+       >     declare_namespace(parent)
+       >
+       > -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+       > =========================== short test summary info ============================
+       > FAILED tests/tx_test.py::test_alt_missing_glyph - AssertionError: assert False
+       > = 1 failed, 1448 passed, 6 skipped, 90 deselected, 8 xfailed, 4 warnings in 70.83s (0:01:10) =
+       > /nix/store/d4jf1cbbk494zwgbqz31pxgigpsbh6w2-stdenv-linux/setup: line 1553: pop_var_context: head of shell_variables not a function context
+       For full logs, run 'nix log /nix/store/af6l5pc3zm9zdiamr0q5f9fkr86ql015-python3.11-afdko-4.0.0.drv'.
+```

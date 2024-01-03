@@ -1,53 +1,183 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python311Packages.sqlalchemy_1_4: init at 1.4.51
-Date: Wed, 03 Jan 2024 02:06:30 +0000
-Message-ID: <278396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python311Packages.sqlalchemy_1_4: init at 1.4.51
+Date: Wed, 03 Jan 2024 02:06:31 +0000
+Message-ID: <278396.patch.ae072812b59c@nixpkgs.nixlore.dev>
+In-Reply-To: <278396@nixpkgs.nixlore.dev>
+References: <278396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278396/commits/ae072812b59cccbc2ffeb63ba6886f3263cf81a4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+We'd rather maintain one version, than have many unmaintained overrides
+throughout nixpkgs.
 
-The removal of sqlalchemy 1.4.x should have been more graceful, since we forced many applications to create overrides, that went out of date quickly.
-
-Reintroduce at 1.4.51 (released an hour ago) and replace outdated overrides.
-
-This version should not be used in the python package set, only in overrides.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Don't use this version for libraries, only for applications.
 ---
+ .../python-modules/sqlalchemy/1_4.nix         | 140 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 142 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sqlalchemy/1_4.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278396
-base-commit: d42bc1bafe74397063f84d819c17de48326c7c8d
+diff --git a/pkgs/development/python-modules/sqlalchemy/1_4.nix b/pkgs/development/python-modules/sqlalchemy/1_4.nix
+new file mode 100644
+index 000000000000..4efdee5927cc
+--- /dev/null
++++ b/pkgs/development/python-modules/sqlalchemy/1_4.nix
+@@ -0,0 +1,140 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++
++# build-system
++, setuptools
++
++# dependencies
++, greenlet
++
++# optionals
++, aiomysql
++, aiosqlite
++, asyncmy
++, asyncpg
++, cx_oracle
++, mariadb
++, mypy
++, mysql-connector
++, mysqlclient
++, pg8000
++, psycopg2
++, psycopg2cffi
++# TODO: pymssql
++, pymysql
++, pyodbc
++# TODO: sqlcipher3
++, typing-extensions
++
++# tests
++, mock
++, pytest-xdist
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "sqlalchemy";
++  version = "1.4.51";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "sqlalchemy";
++    repo = "sqlalchemy";
++    rev = "rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
++    hash = "sha256-KhLSKlQ4xfSh1nsAt+cRO+adh2aj/h/iqV6YmDbz39k=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    greenlet
++  ];
++
++  passthru.optional-dependencies = lib.fix (self: {
++    asyncio = [
++      greenlet
++    ];
++    mypy = [
++      mypy
++    ];
++    mssql = [
++      pyodbc
++    ];
++    mssql_pymysql = [
++      # TODO: pymssql
++    ];
++    mssql_pyodbc = [
++      pyodbc
++    ];
++    mysql = [
++      mysqlclient
++    ];
++    mysql_connector = [
++      mysql-connector
++    ];
++    mariadb_connector = [
++      mariadb
++    ];
++    oracle = [
++      cx_oracle
++    ];
++    postgresql = [
++      psycopg2
++    ];
++    postgresql_pg8000 = [
++      pg8000
++    ];
++    postgresql_asyncpg = [
++      asyncpg
++    ] ++ self.asyncio;
++    postgresql_psycopg2binary = [
++      psycopg2
++    ];
++    postgresql_psycopg2cffi = [
++      psycopg2cffi
++    ];
++    pymysql = [
++      pymysql
++    ];
++    aiomysql = [
++      aiomysql
++    ] ++ self.asyncio;
++    asyncmy = [
++      asyncmy
++    ] ++ self.asyncio;
++    aiosqlite = [
++      aiosqlite
++      typing-extensions
++    ] ++ self.asyncio;
++    sqlcipher = [
++      # TODO: sqlcipher3
++    ];
++  });
++
++  nativeCheckInputs = [
++    pytest-xdist
++    pytestCheckHook
++    mock
++  ];
++
++  disabledTestPaths = [
++    # typing correctness, not interesting
++    "test/ext/mypy"
++    # slow and high memory usage, not interesting
++    "test/aaa_profiling"
++  ];
++
++  pythonImportsCheck = [
++    "sqlalchemy"
++  ];
++
++  meta = with lib; {
++    changelog = "https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_${builtins.replaceStrings [ "." ] [ "_" ] version}";
++    description = "The Database Toolkit for Python";
++    homepage = "https://github.com/sqlalchemy/sqlalchemy";
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5bca030bf240..d6005221828e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13622,6 +13622,8 @@ self: super: with self; {
+ 
+   sqlalchemy = callPackage ../development/python-modules/sqlalchemy { };
+ 
++  sqlalchemy_1_4 = callPackage ../development/python-modules/sqlalchemy/1_4.nix { };
++
+   sqlalchemy-citext = callPackage ../development/python-modules/sqlalchemy-citext { };
+ 
+   sqlalchemy-continuum = callPackage ../development/python-modules/sqlalchemy-continuum { };

@@ -1,17 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "YvesStraten" <YvesStraten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zathura: 0.5.2 -> 0.5.4
-Date: Wed, 03 Jan 2024 02:44:13 +0000
-Message-ID: <278352.r1801299072@nixpkgs.nixlore.dev>
-In-Reply-To: <278352@nixpkgs.nixlore.dev>
-References: <278352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iina: add wrapper for iina-cli
+Date: Wed, 03 Jan 2024 02:57:13 +0000
+Message-ID: <278174.c1874791641@nixpkgs.nixlore.dev>
+In-Reply-To: <278174@nixpkgs.nixlore.dev>
+References: <278174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278352#pullrequestreview-1801299072
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278174#issuecomment-1874791641
+X-GitHub-Login: YvesStraten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would change `tweak(zathura):` in the commit message to `zathura:` so it's easier to search for.
+> seems like [IINA 1.3.4](https://github.com/iina/iina/releases/tag/v1.3.4) was out 2 days ago
 
-Besides that, it seems to work for me. Thanks for contributing and welcome to nixpkgs!
+I did not update the version because usually nixpkgs wants one pr for one purpose

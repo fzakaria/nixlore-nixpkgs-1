@@ -1,15 +1,28 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unpoller: 2.9.2 -> 2.9.5
-Date: Wed, 03 Jan 2024 18:33:50 +0000
-Message-ID: <276540.merged.1704306830@nixpkgs.nixlore.dev>
-In-Reply-To: <276540@nixpkgs.nixlore.dev>
-References: <276540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.xml2rfc: 3.18.2 -> 3.19.0
+Date: Wed, 03 Jan 2024 19:21:12 +0000
+Message-ID: <276179.rc1440842102@nixpkgs.nixlore.dev>
+In-Reply-To: <276179.patch.867d17f20463@nixpkgs.nixlore.dev>
+References: <276179@nixpkgs.nixlore.dev> <276179.patch.867d17f20463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276179#discussion_r1440842102
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1eb654f55aac12afdb38c8c883e269ca3cc460fb.
+> diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
+> @@ -27,7 +27,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "xml2rfc";
+> -  version = "3.18.2";
+> +  version = "3.19.0";
+>    format = "setuptools";
+>  
+>    disabled = pythonOlder "3.7";
+
+```suggestion
+  disabled = pythonOlder "3.8";
+```

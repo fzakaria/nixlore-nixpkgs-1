@@ -1,15 +1,17 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-rebuild: fix issues when using `--target-host`
-Date: Wed, 03 Jan 2024 11:27:05 +0000
-Message-ID: <277642.c1875219224@nixpkgs.nixlore.dev>
-In-Reply-To: <277642@nixpkgs.nixlore.dev>
-References: <277642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pegasus: update unstable-2023-05-22 -> unstable-2023-12-05
+Date: Wed, 03 Jan 2024 11:35:55 +0000
+Message-ID: <277929.c1875229648@nixpkgs.nixlore.dev>
+In-Reply-To: <277929@nixpkgs.nixlore.dev>
+References: <277929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277642#issuecomment-1875219224
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277929#issuecomment-1875229648
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`-tt` breaks the tests so I'm going to switch back to using `-t`, my last commit only fixes a `systemd-run` hang regression that was introduced by adding `-t`, I don't think it fixes #262686
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1350

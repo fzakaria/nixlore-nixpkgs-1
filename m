@@ -1,15 +1,17 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] authentik: init at 2023.10.7
-Date: Tue, 02 Jan 2024 16:45:05 +0000
-Message-ID: <271885.c1874272593@nixpkgs.nixlore.dev>
-In-Reply-To: <271885@nixpkgs.nixlore.dev>
-References: <271885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hareThirdParty.hare-png: init at unstable-2023-09-09
+Date: Wed, 03 Jan 2024 00:57:23 +0000
+Message-ID: <272001.c1874736218@nixpkgs.nixlore.dev>
+In-Reply-To: <272001@nixpkgs.nixlore.dev>
+References: <272001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271885#issuecomment-1874272593
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272001#issuecomment-1874736218
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is already included, see here how I run it: https://github.com/jvanbruegge/lunchbox/blob/master/modules/authentik.nix#L58
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/adding-dependencies-dependencies-to-harepath/37582/3

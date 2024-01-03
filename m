@@ -1,51 +1,41 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Docker fix LimitNOFILE limit
-Date: Wed, 03 Jan 2024 17:43:36 +0000
-Message-ID: <278531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker: fix LimitNOFILE limit
+Date: Wed, 03 Jan 2024 17:43:37 +0000
+Message-ID: <278531.patch.9e93abb2fd8e@nixpkgs.nixlore.dev>
+In-Reply-To: <278531@nixpkgs.nixlore.dev>
+References: <278531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278531/commits/9e93abb2fd8e5b20acfd920cbd514f000374fae6
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for the second time, somebody thought setting the NOFILE limit to `infinity` was a good idea, which breaks a whole lot of systems.
+for the second time, somebody thought setting the NOFILE limit to
+`infinity` was a good idea, which breaks a whole lot of systems.
 
-I can’t easily remove the option like the upstream change does, so for now it sets it to the high-but-bounded number as proposed in the original PR. We are gonna have to remove once the merged PR lands.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I can’t easily remove the option like the upstream change does, so for
+now it sets it to the high-but-bounded number as proposed in the
+original PR. We are gonna have to remove once the merged PR lands.
 ---
+ nixos/modules/virtualisation/docker.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278531
-base-commit: a609dc461f568ecdf78ffa7fd60f6f9cf1a30b15
+diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+index b0d61ee06091..cc58811de6a7 100644
+--- a/nixos/modules/virtualisation/docker.nix
++++ b/nixos/modules/virtualisation/docker.nix
+@@ -193,6 +193,12 @@ in
+             ""
+             "${pkgs.procps}/bin/kill -s HUP $MAINPID"
+           ];
++
++          # Fix from https://github.com/containerd/containerd/pull/4475
++          # (see also https://github.com/containerd/containerd/pull/7566 )
++          # Setting this to infinity breaks e.g. cupsd inside docker
++          # So we reset to the default value.
++          LimitNOFILE = 1048576;
+         };
+ 
+         path = [ pkgs.kmod ] ++ optional (cfg.storageDriver == "zfs") pkgs.zfs

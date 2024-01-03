@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-direnv: 3.0.3 -> 3.0.4
-Date: Wed, 03 Jan 2024 09:50:55 +0000
-Message-ID: <278360.merged.1704275455@nixpkgs.nixlore.dev>
-In-Reply-To: <278360@nixpkgs.nixlore.dev>
-References: <278360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dynamodb-local: init at 2023-12-14
+Date: Wed, 03 Jan 2024 09:52:46 +0000
+Message-ID: <278446.rc1440257624@nixpkgs.nixlore.dev>
+In-Reply-To: <278446.rc1440249547@nixpkgs.nixlore.dev>
+References: <278446@nixpkgs.nixlore.dev> <278446.rc1440249547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278360
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278446#discussion_r1440257624
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a00566cb52ce383dff409a9c381c34d8a87ff453.
+> diff --git a/pkgs/by-name/dy/dynamodb-local/package.nix b/pkgs/by-name/dy/dynamodb-local/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin $out/share/${finalAttrs.pname}
+> +    cp -r DynamoDBLocal* $out/share/${finalAttrs.pname}
+> +
+> +    makeBinaryWrapper ${jre}/bin/java $out/bin/${finalAttrs.pname} \
+> +      --add-flags "-jar $out/share/${finalAttrs.pname}/DynamoDBLocal.jar"
+
+Yes please

@@ -1,30 +1,20 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wofi-emoji doesn't properly embed its dependencies
-Date: Wed, 03 Jan 2024 15:16:27 +0000
-Message-ID: <278502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] bcachefs-tools: 1.3.3 -> 1.3.5
+Date: Wed, 03 Jan 2024 15:16:43 +0000
+Message-ID: <278503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278502
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278503
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Bot-based backport to `release-23.11`, triggered by a label in #273620.
 
-When `wtype` and `wl-copy` are not in system `PATH`, `wofi-emoji` script can't use them. Seems like `buildInputs` is not enough. Maybe using `writeShellApplication` or manually adding a PATH at the beginning of the script would fix the issue.
-
-Also the script is now in a fork: https://github.com/Zeioth/wofi-emoji/
-*Edit: it has been updated in `src` but not in `meta.homepage`*.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Try the script without `wtype` and `wl-copy` in current PATH.
-2. It won't type nor copy the emoji
-
-### Notify maintainers
-
-@ymarkus
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/278502
+GitHub: https://github.com/NixOS/nixpkgs/pull/278503
+base-commit: d45794fd254a7da62cc2d3c4f54a1d65e39760d9

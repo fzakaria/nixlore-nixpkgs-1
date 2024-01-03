@@ -1,15 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elektroid: move to name-based directory package
-Date: Wed, 03 Jan 2024 16:10:45 +0000
-Message-ID: <278461.merged.1704298245@nixpkgs.nixlore.dev>
-In-Reply-To: <278461@nixpkgs.nixlore.dev>
-References: <278461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.packages.ghcjs: fix unevaluatable packages
+Date: Wed, 03 Jan 2024 16:11:16 +0000
+Message-ID: <278224.rc1440632726@nixpkgs.nixlore.dev>
+In-Reply-To: <278224.r1802571811@nixpkgs.nixlore.dev>
+References: <278224@nixpkgs.nixlore.dev> <278224.r1802571811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278461
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278224#discussion_r1440632726
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03530963eadc9870152469633591a8663c82a007.
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -1167,7 +1167,9 @@ rec {
+>    recurseIntoAttrs =
+>      # An attribute set to scan for derivations.
+>      attrs:
+> -    attrs // { recurseForDerivations = true; };
+> +    if (attrs != null)
+> +    then attrs // { recurseForDerivations = true; }
+> +    else null;
+
+I don't think changing `[dont]recurseIntoAttrs` for this is justifiable..

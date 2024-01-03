@@ -1,43 +1,63 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aioelectricitymaps: 0.1.5 -> 0.1.6
-Date: Wed, 03 Jan 2024 13:51:15 +0000
-Message-ID: <278487.patch.5bdb23a53890@nixpkgs.nixlore.dev>
-In-Reply-To: <278487@nixpkgs.nixlore.dev>
-References: <278487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.legacy_340: fix up to kernel 6.7
+Date: Wed, 03 Jan 2024 13:52:08 +0000
+Message-ID: <278476.c1875403196@nixpkgs.nixlore.dev>
+In-Reply-To: <278476@nixpkgs.nixlore.dev>
+References: <278476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278487/commits/5bdb23a53890210b2368ac7085481e422fb03ec6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278476#issuecomment-1875403196
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jpbede/aioelectricitymaps/compare/refs/tags/v0.1.5...v0.1.6
+Result of `nixpkgs-review pr 278476 --extra-nixpkgs-config '{ nvidia.acceptLicense = true; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/jpbede/aioelectricitymaps/releases/tag/v0.1.6
----
- .../development/python-modules/aioelectricitymaps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  10 packages failed to build:
 
-diff --git a/pkgs/development/python-modules/aioelectricitymaps/default.nix b/pkgs/development/python-modules/aioelectricitymaps/default.nix
-index 79a07c06e9e9..1c13880ec497 100644
---- a/pkgs/development/python-modules/aioelectricitymaps/default.nix
-+++ b/pkgs/development/python-modules/aioelectricitymaps/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioelectricitymaps";
--  version = "0.1.5";
-+  version = "0.1.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "jpbede";
-     repo = "aioelectricitymaps";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XJw3oy5IHyXmdoVxSU15dWHcc4Wd435Lyr/wpz53aZI=";
-+    hash = "sha256-SyI+2hxKOiSdx5e+vkHLsIk5xj4gNvmfZTYZ10oJhfc=";
-   };
- 
-   nativeBuildInputs = [
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy340
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy340
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy340
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy340
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy340
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy340.bin
+
+  32 packages built:
+
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy340
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy340
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy340
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy340
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy340
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy340 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy340)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy340.bin (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy340.bin)
+- linuxKernel.packages.linux_6_5.nvidia_x11_legacy340
+- linuxKernel.packages.linux_6_5.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_6_5_hardened.nvidia_x11_legacy340
+- linuxKernel.packages.linux_6_5_hardened.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_6_6.nvidia_x11_legacy340
+- linuxKernel.packages.linux_6_6.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_legacy340
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy340
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy340
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy340
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy340
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy340 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy340)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy340.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy340.bin)
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy340
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy340.bin

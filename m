@@ -1,55 +1,131 @@
-From: "tscolari" <tscolari@users.noreply.github.com>
+From: "Tiago Scolari" <git@tscolari.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add speakeasy-cli package
-Date: Wed, 03 Jan 2024 11:21:08 +0000
-Message-ID: <278467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] speakeasy-cli: Init at 1.129.1
+Date: Wed, 03 Jan 2024 11:21:09 +0000
+Message-ID: <278467.patch.f5b137adf452@nixpkgs.nixlore.dev>
+In-Reply-To: <278467@nixpkgs.nixlore.dev>
+References: <278467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278467/commits/f5b137adf452ed70a87426d7909ec77e61584efb
 X-GitHub-Login: tscolari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
 Source: https://github.com/speakeasy-api/speakeasy
 Homepage: https://www.speakeasyapi.dev
 
-Note that although this is a Golang command, building from source seems to fail because of private dependencies.
+This adds the speakeasy-cli tool (speakeasy binary), which
+is a tool to manage and create SDKs using the Speakeasy API platform.
 
-This installs the binary `speakeasy` that is used to generate and configure SDKs using the speakeasy api service.
-
-## Things done
-
-- Built on platform(s)
-  - [] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Note: that although this is a Golang command, building from source seems
+to fail because of private dependencies.
 ---
+ pkgs/by-name/sp/speakeasy-cli/package.nix | 98 +++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
+ create mode 100644 pkgs/by-name/sp/speakeasy-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278467
-base-commit: f057601e5d78622b320f3cfc041bded930d1fcb0
+diff --git a/pkgs/by-name/sp/speakeasy-cli/package.nix b/pkgs/by-name/sp/speakeasy-cli/package.nix
+new file mode 100644
+index 000000000000..1cc5921c2531
+--- /dev/null
++++ b/pkgs/by-name/sp/speakeasy-cli/package.nix
+@@ -0,0 +1,98 @@
++{ lib
++, stdenv
++, fetchurl
++, unzip
++, nixosTests
++}:
++
++let
++  inherit (stdenv.hostPlatform) system;
++  throwSystem = throw "speakeasy-cli does not support system: ${system}";
++
++  pname = "speakeasy-cli";
++
++  x86_64-darwin-version = "1.129.1";
++  x86_64-darwin-sha256  = "sha256-b1D+Xzrjbp8e5PIc33h8+GLmOi9vlA8owP//Fp/6uXQ=";
++
++  x86_64-linux-version = "1.129.1";
++  x86_64-linux-sha256  = "sha256-Ez1m66IIDOPq+aAuJZGZFkXp+JhtfPe7o1LFiks9ccA=";
++
++  aarch64-darwin-version = "1.129.1";
++  aarch64-darwin-sha256  = "sha256-uLbjUxK2UsCp6Eedf/8b7QgRQJZps9llQBst8NPsFuE=";
++
++  aarch64-linux-version = "1.129.1";
++  aarch64-linux-sha256  = "sha256-INQ3Xc5bYDRX+C+mEPXhRX1DAV8/Ph7IqAzd9ApgGbY=";
++
++  version = {
++    x86_64-darwin   = x86_64-darwin-version;
++    x86_64-linux    = x86_64-linux-version;
++    aarch64-darwin  =  aarch64-darwin-version;
++    aarch64-linux   =  aarch64-linux-version;
++  }.${system} or throwSystem;
++
++  src = let
++    base = "https://github.com/speakeasy-api/speakeasy/releases/download";
++  in {
++    x86_64-darwin = fetchurl {
++      url    = "${base}/v${version}/speakeasy_darwin_amd64.zip";
++      hash   = x86_64-darwin-sha256;
++    };
++    x86_64-linux = fetchurl {
++      url    = "${base}/v${version}/speakeasy_linux_amd64.zip";
++      hash   = x86_64-linux-sha256;
++    };
++    aarch64-darwin = fetchurl {
++      url    = "${base}/v${version}/speakeasy_darwin_arm64.zip";
++      hash   = aarch64-darwin-sha256;
++    };
++    aarch64-linux = fetchurl {
++      url    = "${base}/v${version}/speakeasy_linux_arm64.zip";
++      hash   = aarch64-linux-sha256;
++    };
++  }.${system} or throwSystem;
++
++  meta = with lib; {
++    description = "CLI tool for Speakeasy";
++    mainProgram = "speakeasy";
++    changelog   = "https://github.com/speakeasy-api/speakeasy/releases";
++    platforms   = [ "x86_64-darwin" "x86_64-linux" "aarch64-darwin" "aarch64-linux" ];
++    homepage    = "https://www.speakeasyapi.dev/";
++    license     = licenses.elastic20;
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++  };
++
++in
++
++  stdenv.mkDerivation {
++    inherit pname version src meta;
++
++    nativeBuildInputs = [ unzip ];
++
++    dontConfigure = true;
++    dontBuild = true;
++    dontPatch = true;
++    dontFixup = true;
++
++    unpackPhase = ''
++      runHook preUnpack
++
++      mkdir -p out
++      unzip "${src}" -d ./out
++
++      runHook postUnpack
++    '';
++
++    installPhase = ''
++      runHook preInstall;
++
++      mkdir -p "$out/bin";
++
++      chmod a+x ./out/speakeasy;
++      cp -r ./out/* "$out";
++      mv "$out/speakeasy" "$out/bin/"
++
++      runHook postInstall
++    '';
++
++    passthru.tests = { inherit (nixosTests) speakeasy-cli; };
++  }

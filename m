@@ -1,27 +1,30 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] regripper: init at unstable-2023-07-23
-Date: Wed, 03 Jan 2024 17:21:06 +0000
-Message-ID: <278373.rc1440700946@nixpkgs.nixlore.dev>
-In-Reply-To: <278373.rc1440444437@nixpkgs.nixlore.dev>
-References: <278373@nixpkgs.nixlore.dev> <278373.rc1440444437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.packages.ghcjs: fix unevaluatable packages
+Date: Wed, 03 Jan 2024 17:25:05 +0000
+Message-ID: <278224.rc1440704547@nixpkgs.nixlore.dev>
+In-Reply-To: <278224.rc1439241033@nixpkgs.nixlore.dev>
+References: <278224@nixpkgs.nixlore.dev> <278224.rc1439241033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278373#discussion_r1440700946
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278224#discussion_r1440704547
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/regripper/package.nix b/pkgs/by-name/re/regripper/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "keydet89";
-> +    repo = "RegRipper3.0";
-> +    rev = "cee174fb6f137b14c426e97d17945ddee0d31051";
-> +    sha256 = "sha256-vejIRlcVjxQJpxJabJJcljODYr+lLJjYINVtAPObvkQ=";
-> +  };
-> +
-> +  buildInputs = [ perl perlPackages.Parse-Win32Registry ];
+> diff --git a/pkgs/development/haskell-modules/configuration-ghcjs.nix b/pkgs/development/haskell-modules/configuration-ghcjs.nix
+> @@ -18,6 +18,8 @@ self: super:
+>    inherit (self.ghc.bootPkgs)
+>      jailbreak-cabal alex happy gtk2hs-buildtools rehoo hoogle;
+>  
+> +  llvmPackages = null;
 
-Oh ok. I was thinking that missing dependencies should be inside the same PR with a commit named `perlPackages.ParseWin32Registry: init at 1.1`.
+Switched `ghcjs` to `llvmPackages = null;` and added a check to `configuration-ghc-8.10.x.nix` as:
+
+```nix
+  # ghcjs does not use `llvmPackages` and exposes `null` attribute.
+  llvmPackages =
+    if self.ghc.llvmPackages != null
+    then pkgs.lib.dontRecurseIntoAttrs self.ghc.llvmPackages
+    else null;
+```

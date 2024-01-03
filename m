@@ -1,82 +1,47 @@
-From: "utkarshgupta137" <utkarshgupta137@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 1.17.0 -> 1.17.1
-Date: Wed, 03 Jan 2024 10:44:41 +0000
-Message-ID: <278333.c1875167621@nixpkgs.nixlore.dev>
-In-Reply-To: <278333@nixpkgs.nixlore.dev>
-References: <278333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins: update on 2024-01-03
+Date: Wed, 03 Jan 2024 10:57:28 +0000
+Message-ID: <278464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278333#issuecomment-1875167621
-X-GitHub-Login: utkarshgupta137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278464
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if it is related to this PR, but I'm unable to update to 1.17.1 from 1.17.0 on aarch64-darwin. Getting:
-```
-The following warnings were emitted during compilation:
+## Description of changes
 
-warning: error: unable to open output file '/homeless-shelter/.cache/clang/ModuleCache/I2FLID7C1CDF/Cocoa-3N46Q1ILJJI73.pcm': 'No such file or directory'
-warning: In file included from objc/notify.m:1:
-warning: objc/notify.h:1:9: fatal error: could not build module 'Cocoa'
-warning: #import <Cocoa/Cocoa.h>
-warning:  ~~~~~~~^
-warning: error: unable to open output file '/homeless-shelter/.cache/clang/ModuleCache/I2FLID7C1CDF/CoreServices-2KVNYK9WO8W58.pcm': 'No such file or directory'
-warning: error: unable to open output file '/homeless-shelter/.cache/clang/ModuleCache/I2FLID7C1CDF/Foundation-36W7A6K9XC7LQ.pcm': 'No such file or directory'
-warning: error: unable to open output file '/homeless-shelter/.cache/clang/ModuleCache/I2FLID7C1CDF/ObjectiveC-1MCLJG09OQRJB.pcm': 'No such file or directory'
-warning: 5 errors generated.
+## Things done
 
-error: failed to run custom build command for `mac-notification-sys v0.6.1`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Caused by:
-  process didn't exit successfully: `/private/tmp/nix-build-starship-1.17.1.drv-0/source/target/release/build/mac-notification-sys-03b7cfeae5cf7bc0/build-script-build` (exit status: 1)
-  --- stdout
-  TARGET = Some("aarch64-apple-darwin")
-  OPT_LEVEL = Some("3")
-  HOST = Some("aarch64-apple-darwin")
-  cargo:rerun-if-env-changed=CC_aarch64-apple-darwin
-  CC_aarch64-apple-darwin = None
-  cargo:rerun-if-env-changed=CC_aarch64_apple_darwin
-  CC_aarch64_apple_darwin = None
-  cargo:rerun-if-env-changed=HOST_CC
-  HOST_CC = Some("/nix/store/vwh2qqal1q101wv4jy40giavp73q0msd-clang-wrapper-16.0.6/bin/cc")
-  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
-  CRATE_CC_NO_DEFAULTS = None
-  DEBUG = Some("false")
-  CARGO_CFG_TARGET_FEATURE = Some("aes,crc,dit,dotprod,dpb,dpb2,fcma,fhm,flagm,fp16,frintts,jsconv,lor,lse,neon,paca,pacg,pan,pmuv3,ras,rcpc,rcpc2,rdm,sb,sha2,sha3,ssbs,vh")
-  cargo:rerun-if-env-changed=CFLAGS_aarch64-apple-darwin
-  CFLAGS_aarch64-apple-darwin = None
-  cargo:rerun-if-env-changed=CFLAGS_aarch64_apple_darwin
-  CFLAGS_aarch64_apple_darwin = None
-  cargo:rerun-if-env-changed=HOST_CFLAGS
-  HOST_CFLAGS = None
-  cargo:rerun-if-env-changed=CFLAGS
-  CFLAGS = None
-  running: env -u IPHONEOS_DEPLOYMENT_TARGET "/nix/store/vwh2qqal1q101wv4jy40giavp73q0msd-clang-wrapper-16.0.6/bin/cc" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-arch" "arm64" "-Wall" "-Wextra" "-fmodules" "-Wno-deprecated-declarations" "-mmacos-version-min=11.0" "-o" "/private/tmp/nix-build-starship-1.17.1.drv-0/source/target/aarch64-apple-darwin/release/build/mac-notification-sys-723f11dcedbc426f/out/objc/notify.o" "-c" "objc/notify.
-m"
-  cargo:warning=error: unable to open output file '/homeless-shelter/.cache/clang/ModuleCache/I2FLID7C1CDF/Cocoa-3N46Q1ILJJI73.pcm': 'No such file or directory'
+---
 
-  cargo:warning=In file included from objc/notify.m:1:
+Add a :+1: [reaction] to [pull requests you find important].
 
-  cargo:warning=objc/notify.h:1:9: fatal error: could not build module 'Cocoa'
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  cargo:warning=#import <Cocoa/Cocoa.h>
-
-  cargo:warning= ~~~~~~~^
-
-  cargo:warning=error: unable to open output file '/homeless-shelter/.cache/clang/ModuleCache/I2FLID7C1CDF/CoreServices-2KVNYK9WO8W58.pcm': 'No such file or directory'
-
-  cargo:warning=error: unable to open output file '/homeless-shelter/.cache/clang/ModuleCache/I2FLID7C1CDF/Foundation-36W7A6K9XC7LQ.pcm': 'No such file or directory'
-
-  cargo:warning=error: unable to open output file '/homeless-shelter/.cache/clang/ModuleCache/I2FLID7C1CDF/ObjectiveC-1MCLJG09OQRJB.pcm': 'No such file or directory'
-
-  cargo:warning=5 errors generated.
-
-  exit status: 1
-
-  --- stderr
-
-
-  error occurred: Command env -u IPHONEOS_DEPLOYMENT_TARGET "/nix/store/vwh2qqal1q101wv4jy40giavp73q0msd-clang-wrapper-16.0.6/bin/cc" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-arch" "arm64" "-Wall" "-Wextra" "-fmodules" "-Wno-deprecated-declarations" "-mmacos-version-min=11.0" "-o" "/private/tmp/nix-build-starship-1.17.1.drv-0/source/target/aarch64-apple-darwin/release/build/mac-notification-sys-723f11dcedbc426f/out/objc/notify.o" "-c
-" "objc/notify.m" with args "cc" did not execute successfully (status code exit status: 1).
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278464
+base-commit: 97f2135e6a6a3b85e323e3ede61fb9cec134ba93

@@ -1,49 +1,34 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "Hugh O'Brien" <github@hughobrien.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/invidious: Additional fix for user message on 24.05 changes
-Date: Wed, 03 Jan 2024 15:12:44 +0000
-Message-ID: <278501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/invidious: Additional fix for user message on 24.05 changes
+Date: Wed, 03 Jan 2024 15:12:45 +0000
+Message-ID: <278501.patch.e51c00fb2347@nixpkgs.nixlore.dev>
+In-Reply-To: <278501@nixpkgs.nixlore.dev>
+References: <278501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278501/commits/e51c00fb234718085e10dc00609f22e4746c500e
 X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/278480
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/invidious.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278501
-base-commit: e25ddd0df4c91e0c9dbb42b0c11aa9c677dd17d7
+diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
+index 32158f9575be..359aaabfe673 100644
+--- a/nixos/modules/services/web-apps/invidious.nix
++++ b/nixos/modules/services/web-apps/invidious.nix
+@@ -155,8 +155,9 @@ let
+           to  work, the username used to connect to PostgreSQL must match the database name, that is
+           services.invidious.settings.db.user must match services.invidious.settings.db.dbname.
+           This is the default since NixOS 24.05. For older systems, it is normally safe to manually set
+-          services.invidious.database.user to "invidious" as the new user will be created with permissions
+-          for the existing database. `REASSIGN OWNED BY kemal TO invidious;` may also be needed.
++          the user to "invidious" as the new user will be created with permissions
++          for the existing database. `REASSIGN OWNED BY kemal TO invidious;` may also be needed, it can be
++          run as `sudo -u postgres env psql --user=postgres --dbname=invidious -c 'reassign OWNED BY kemal to invidious;'`.
+         '';
+       }
+     ];

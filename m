@@ -1,30 +1,31 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add speakeasy-cli package
-Date: Wed, 03 Jan 2024 12:05:58 +0000
-Message-ID: <278467.rc1440378444@nixpkgs.nixlore.dev>
-In-Reply-To: <278467@nixpkgs.nixlore.dev>
-References: <278467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] regripper: init at unstable-2023-07-23
+Date: Wed, 03 Jan 2024 12:06:28 +0000
+Message-ID: <278373.rc1440378920@nixpkgs.nixlore.dev>
+In-Reply-To: <278373.r1801878107@nixpkgs.nixlore.dev>
+References: <278373@nixpkgs.nixlore.dev> <278373.r1801878107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278467#discussion_r1440378444
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278373#discussion_r1440378920
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/speakeasy-cli/default.nix b/pkgs/tools/admin/speakeasy-cli/default.nix
-> @@ -0,0 +1,101 @@
+> diff --git a/pkgs/development/perl-modules/Parse-Win32Registry/default.nix b/pkgs/development/perl-modules/Parse-Win32Registry/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
+> +}:
 > +
-> +  meta = with lib; {
-> +    description = "CLI tool for Speakeasy";
-> +    mainProgram = "speakeasy";
-> +    changelog   = "https://github.com/speakeasy-api/speakeasy/releases";
-> +    platforms   = [ "x86_64-darwin" "x86_64-linux" "aarch64-darwin" "aarch64-linux" ];
-> +    homepage    = "https://www.speakeasyapi.dev/";
-> +    license     = licenses.free;
+> +perlPackages.buildPerlPackage rec {
+> +  pname = "Parse-Win32Registry";
+> +  version = "1.1";
+> +
+> +  src = fetchurl {
+> +    url = "https://cpan.metacpan.org/authors/id/J/JM/JMACFARLA/Parse-Win32Registry-${version}.tar.gz";
+
+Maybe we can use the standard mirror alias?
 
 ```suggestion
-    license     = licenses.elastic20;
+    url = "mirror://cpan/authors/id/J/JM/JMACFARLA/Parse-Win32Registry-${version}.tar.gz";
 ```
-This is the correct license.

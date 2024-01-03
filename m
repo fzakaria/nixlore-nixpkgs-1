@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] openresty: 1.21.4.1 -> 1.21.4.3
-Date: Wed, 03 Jan 2024 23:02:50 +0000
-Message-ID: <278073.merged.1704322970@nixpkgs.nixlore.dev>
-In-Reply-To: <278073@nixpkgs.nixlore.dev>
-References: <278073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] davinci-resolve: fix desktop item, fix mainProgram for studio variant
+Date: Wed, 03 Jan 2024 23:03:16 +0000
+Message-ID: <278164.c1876087842@nixpkgs.nixlore.dev>
+In-Reply-To: <278164@nixpkgs.nixlore.dev>
+References: <278164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278073
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278164#issuecomment-1876087842
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 26e9eafae1f68cb6dc34e2f5b6752972b1ca04da.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/davinci-resolve-studio-install-issues/37699/12

@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openresty: 1.21.4.1 -> 1.21.4.3
-Date: Tue, 02 Jan 2024 11:36:23 +0000
-Message-ID: <263279.c1873917855@nixpkgs.nixlore.dev>
-In-Reply-To: <263279@nixpkgs.nixlore.dev>
-References: <263279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "[Backport release-23.05] electron_{22,24}-bin: Mark EOL"
+Date: Wed, 03 Jan 2024 03:49:22 +0000
+Message-ID: <263231.c1874817264@nixpkgs.nixlore.dev>
+In-Reply-To: <263231@nixpkgs.nixlore.dev>
+References: <263231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263279#issuecomment-1873917855
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263231#issuecomment-1874817264
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+Closing since NixOS 23.05 is EOL.

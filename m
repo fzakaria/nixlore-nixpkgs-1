@@ -1,19 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abcl: make deterministic and clean up
-Date: Wed, 03 Jan 2024 21:01:01 +0000
-Message-ID: <278525.r1803061295@nixpkgs.nixlore.dev>
-In-Reply-To: <278525@nixpkgs.nixlore.dev>
-References: <278525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.huum: 0.7.1 -> 0.7.9
+Date: Wed, 03 Jan 2024 21:03:47 +0000
+Message-ID: <278492.merged.1704315827@nixpkgs.nixlore.dev>
+In-Reply-To: <278492@nixpkgs.nixlore.dev>
+References: <278492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278525#pullrequestreview-1803061295
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278492
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: hraban <hraban@users.noreply.github.com>
+Merged into master as d09a05ee11d16e335f51fa455f77b6b764ccebab.

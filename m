@@ -1,27 +1,27 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] regripper: init at unstable-2023-07-23
-Date: Wed, 03 Jan 2024 14:17:19 +0000
-Message-ID: <278373.rc1440503178@nixpkgs.nixlore.dev>
-In-Reply-To: <278373.rc1440444437@nixpkgs.nixlore.dev>
-References: <278373@nixpkgs.nixlore.dev> <278373.rc1440444437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunacy: init at 9.4.2.5022
+Date: Wed, 03 Jan 2024 14:18:25 +0000
+Message-ID: <278108.rc1440504284@nixpkgs.nixlore.dev>
+In-Reply-To: <278108.patch.e63e189658a3@nixpkgs.nixlore.dev>
+References: <278108@nixpkgs.nixlore.dev> <278108.patch.e63e189658a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278373#discussion_r1440503178
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278108#discussion_r1440504284
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/regripper/package.nix b/pkgs/by-name/re/regripper/package.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/by-name/lu/lunacy/package.nix b/pkgs/by-name/lu/lunacy/package.nix
+> @@ -0,0 +1,107 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "keydet89";
-> +    repo = "RegRipper3.0";
-> +    rev = "cee174fb6f137b14c426e97d17945ddee0d31051";
-> +    sha256 = "sha256-vejIRlcVjxQJpxJabJJcljODYr+lLJjYINVtAPObvkQ=";
-> +  };
+> +      --add-needed libSM.so.6 \
+> +      --add-needed libX11.so.6 \
+> +      --add-needed libXcursor.so.1 \
+> +      "$out/lib/lunacy/Lunacy"
 > +
-> +  buildInputs = [ perl perlPackages.Parse-Win32Registry ];
+> +    patchelf \
+> +      --replace-needed liblttng-ust.so.0 liblttng-ust.so \
+> +      $out/lib/lunacy/libcoreclrtraceptprovider.so
 
-@zakame if I use `perlEnv` approach, it will fail if someone wants to test it, because `Parse-Win32Registry` is still not inside nixpkgs repository.
+Could we explain perhaps in a comment why do we use `patchelf` and why `autoPatchelfHook` isn't doing things proper? If you prefer to use `patchelf` manually due to some justified reason, that's also OK, but use the `patchelf` package instead.

@@ -1,19 +1,15 @@
-From: "Hubro" <Hubro@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: bob (neovim)
-Date: Wed, 03 Jan 2024 09:38:21 +0000
-Message-ID: <271480.c1875082045@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jan 2024 09:41:46 +0000
+Message-ID: <271480.c1875086757@nixpkgs.nixlore.dev>
 In-Reply-To: <271480@nixpkgs.nixlore.dev>
 References: <271480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271480#issuecomment-1875082045
-X-GitHub-Login: Hubro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271480#issuecomment-1875086757
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can't https://www.nixhub.io/packages/neovim serve this purpose ? it lists the nixpkgs revision for each version of neovim
-
-Out of curiosity, what would the user experience of swapping between a bunch of Neovim versions be? For example to isolate in which version a bug was introduced?
-
-I assume there's an invocation of `nix run ...` that can specify a specific nixpkgs version, that I would get from the nixhub link?
+@hubro yes, you can run `nix run 'github:nixos/nixpkgs?rev=fd04bea4cbf76f86f244b9e2549fca066db8ddff#neovim'` to run neovim from that revision, which looks good enough IMO. I dont know how bob works but I have my doubts on how it can be better than the `nix run ...` suggestion.

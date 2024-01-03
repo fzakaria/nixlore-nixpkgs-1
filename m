@@ -1,58 +1,47 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongoose: 3.2.1 -> 3.3.0
-Date: Wed, 03 Jan 2024 00:50:07 +0000
-Message-ID: <278386.patch.308bc4d8c0c3@nixpkgs.nixlore.dev>
-In-Reply-To: <278386@nixpkgs.nixlore.dev>
-References: <278386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages_latest.prl-tools: 19.2.0-54827 -> 19.2.1-54832
+Date: Wed, 03 Jan 2024 00:53:07 +0000
+Message-ID: <278387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278386/commits/308bc4d8c0c3489de8f17c890b46d2b8bf2775ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278387
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/math/mongoose/default.nix          | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/science/math/mongoose/default.nix b/pkgs/development/libraries/science/math/mongoose/default.nix
-index 8e872f9f8f07..728dff9aa3e5 100644
---- a/pkgs/development/libraries/science/math/mongoose/default.nix
-+++ b/pkgs/development/libraries/science/math/mongoose/default.nix
-@@ -3,14 +3,15 @@
- , fetchFromGitHub
- , cmake
- , blas
-+, llvmPackages
- }:
- 
- let
--  suitesparseVersion = "7.2.0";
-+  suitesparseVersion = "7.4.0";
- in
- stdenv.mkDerivation {
-   pname = "mongoose";
--  version = "3.2.1";
-+  version = "3.3.0";
- 
-   outputs = [ "bin" "out" "dev" ];
- 
-@@ -18,7 +19,7 @@ stdenv.mkDerivation {
-     owner = "DrTimothyAldenDavis";
-     repo = "SuiteSparse";
-     rev = "v${suitesparseVersion}";
--    hash = "sha256-Ss1R3P1fyRwlGQxJchydV36xLEMAGJabMMiQiKykKrc=";
-+    hash = "sha256-oR/lISsa+0NGueJJyutswxOEQVl8MmSVgb/q3GMUCn4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -27,6 +28,8 @@ stdenv.mkDerivation {
- 
-   buildInputs = [
-     blas
-+  ] ++ lib.optionals stdenv.cc.isClang [
-+    llvmPackages.openmp
-   ];
- 
-   dontUseCmakeConfigure = true;
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278387
+base-commit: 640b51eee9e42c6bb23f0500d21e0c6ebce848d5

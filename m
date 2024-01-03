@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] davinci-resolve: fix desktop item, fix mainProgram for studio variant
-Date: Wed, 03 Jan 2024 23:03:16 +0000
-Message-ID: <278164.c1876087842@nixpkgs.nixlore.dev>
-In-Reply-To: <278164@nixpkgs.nixlore.dev>
-References: <278164@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ytmdl
+Date: Wed, 03 Jan 2024 23:09:20 +0000
+Message-ID: <278376.c1876092314@nixpkgs.nixlore.dev>
+In-Reply-To: <278376@nixpkgs.nixlore.dev>
+References: <278376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278164#issuecomment-1876087842
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278376#issuecomment-1876092314
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/davinci-resolve-studio-install-issues/37699/12
+Bisected to 13da729f6ed36982fb2d97bed6d7c3084f6816b7 @marsam

@@ -1,53 +1,102 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dayon: make deterministic and clean up
-Date: Wed, 03 Jan 2024 17:48:26 +0000
-Message-ID: <278532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dayon: make deterministic and clean up
+Date: Wed, 03 Jan 2024 17:48:27 +0000
+Message-ID: <278532.patch.cfa382c192be@nixpkgs.nixlore.dev>
+In-Reply-To: <278532@nixpkgs.nixlore.dev>
+References: <278532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278532/commits/cfa382c192be459e27ed975a6b64c6c73b4ec2de
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 Changes:
 - use `finalAttrs` instead of `rec`
 - use `canonicalize-jars-hook` (related issue: https://github.com/NixOS/nixpkgs/issues/278518)
 - patch `.desktop` files to find icons
 - add `meta.mainProgram`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/remote/dayon/default.nix       | 31 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278532
-base-commit: d95f2f39621d36c3630a1180fcdc17e1ba4b41a0
+diff --git a/pkgs/applications/networking/remote/dayon/default.nix b/pkgs/applications/networking/remote/dayon/default.nix
+index 843322df55f0..8986eddb5562 100644
+--- a/pkgs/applications/networking/remote/dayon/default.nix
++++ b/pkgs/applications/networking/remote/dayon/default.nix
+@@ -6,16 +6,17 @@
+ , jre
+ , makeWrapper
+ , copyDesktopItems
++, canonicalize-jars-hook
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "dayon";
+   version = "13.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "RetGal";
+     repo = "dayon";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-2Fo+LQvsrDvqEudZxzQBtJHGxrRYUyNyhrPV1xS49pQ=";
+   };
+ 
+@@ -24,6 +25,7 @@ stdenv.mkDerivation rec {
+     jdk
+     makeWrapper
+     copyDesktopItems
++    canonicalize-jars-hook
+   ];
+ 
+   buildPhase = ''
+@@ -32,15 +34,10 @@ stdenv.mkDerivation rec {
+     runHook postBuild
+   '';
+ 
+-  desktopItems = [
+-    "resources/deb/dayon_assisted.desktop"
+-    "resources/deb/dayon_assistant.desktop"
+-  ];
+-
+   installPhase = ''
+     runHook preInstall
++
+     install -Dm644 build/dayon.jar $out/share/dayon/dayon.jar
+-    mkdir -p $out/bin
+     # jre is in PATH because dayon needs keytool to generate certificates
+     makeWrapper ${jre}/bin/java $out/bin/dayon \
+       --prefix PATH : "${lib.makeBinPath [ jre ]}" \
+@@ -52,14 +49,26 @@ stdenv.mkDerivation rec {
+       --prefix PATH : "${lib.makeBinPath [ jre ]}" \
+       --add-flags "-cp $out/share/dayon/dayon.jar mpo.dayon.assistant.AssistantRunner"
+     install -Dm644 resources/dayon.png $out/share/icons/hicolor/128x128/apps/dayon.png
++
+     runHook postInstall
+   '';
+ 
++  desktopItems = [
++    "resources/deb/dayon_assisted.desktop"
++    "resources/deb/dayon_assistant.desktop"
++  ];
++
++  postFixup = ''
++    substituteInPlace $out/share/applications/*.desktop \
++        --replace "/usr/bin/dayon/dayon.png" "dayon"
++  '';
++
+   meta = with lib; {
+-    homepage = "https://retgal.github.io/Dayon/index.html";
+     description = "An easy to use, cross-platform remote desktop assistance solution";
++    homepage = "https://retgal.github.io/Dayon/index.html";
+     license = licenses.gpl3Plus; # https://github.com/RetGal/Dayon/issues/59
+-    platforms = platforms.all;
++    mainProgram = "dayon";
+     maintainers = with maintainers; [ fgaz ];
++    platforms = platforms.all;
+   };
+-}
++})

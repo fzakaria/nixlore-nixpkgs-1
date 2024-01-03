@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groonga: 13.0.9 -> 13.1.0
-Date: Wed, 03 Jan 2024 18:40:42 +0000
-Message-ID: <277248.merged.1704307242@nixpkgs.nixlore.dev>
-In-Reply-To: <277248@nixpkgs.nixlore.dev>
-References: <277248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nb: 7.9.0 -> 7.9.1
+Date: Wed, 03 Jan 2024 18:41:13 +0000
+Message-ID: <277252.merged.1704307273@nixpkgs.nixlore.dev>
+In-Reply-To: <277252@nixpkgs.nixlore.dev>
+References: <277252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277252
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 859c04653c4510a0018d5f76340ff8b26ff68dcd.
+Merged into master as 8f15338c19cc4d290dcd34190a4d64b6f8a024f3.

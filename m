@@ -1,17 +1,17 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunacy: init at 9.4.2.5022
-Date: Wed, 03 Jan 2024 14:48:13 +0000
-Message-ID: <278108.c1875490823@nixpkgs.nixlore.dev>
-In-Reply-To: <278108@nixpkgs.nixlore.dev>
-References: <278108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: change etags for statically compressed files served from store
+Date: Wed, 03 Jan 2024 14:50:57 +0000
+Message-ID: <278380.c1875494984@nixpkgs.nixlore.dev>
+In-Reply-To: <278380@nixpkgs.nixlore.dev>
+References: <278380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278108#issuecomment-1875490823
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278380#issuecomment-1875494984
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Besides the too often `finalAttrs.pname` usage which I think is wrong
+> Do you have a thread where you asked them?
 
-Yes, I made a mistake for that in `mainProgram`; it should be static there. Ref: https://github.com/NixOS/nixpkgs/pull/275550
+Yes, there is a topic, but in a different language.

@@ -1,64 +1,104 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Carlos Alexandro Becker" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastddsgen: 2.5.1 -> 3.2.0
-Date: Wed, 03 Jan 2024 17:34:00 +0000
-Message-ID: <278527@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] overseerr: init at 1.33.2
+Date: Wed, 03 Jan 2024 17:34:01 +0000
+Message-ID: <278526.patch.c3c87b0068f6@nixpkgs.nixlore.dev>
+In-Reply-To: <278526@nixpkgs.nixlore.dev>
+References: <278526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278527
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278526/commits/c3c87b0068f6117ff738062a5a7efc28d63af5d3
+X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* https://github.com/eProsima/Fast-DDS-Gen/releases/tag/v3.0.0
-* https://github.com/eProsima/Fast-DDS-Gen/releases/tag/v3.0.1
-* https://github.com/eProsima/Fast-DDS-Gen/releases/tag/v3.1.0
-* https://github.com/eProsima/Fast-DDS-Gen/releases/tag/v3.2.0
-
-Full diff: https://github.com/eProsima/Fast-DDS-Gen/compare/v2.5.1...v3.2.0
-
-Ping maintainer: @wentasah
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Carlos Alexandro Becker <caarlos0@users.noreply.github.com>
 ---
+ pkgs/by-name/ov/overseerr/package.nix | 78 +++++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 pkgs/by-name/ov/overseerr/package.nix
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- fastddsgen
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278527
-base-commit: 9c5af8a73d6e8031e25b27a8013da6d2f1f4b1bb
+diff --git a/pkgs/by-name/ov/overseerr/package.nix b/pkgs/by-name/ov/overseerr/package.nix
+new file mode 100644
+index 000000000000..d56c78bee5d6
+--- /dev/null
++++ b/pkgs/by-name/ov/overseerr/package.nix
+@@ -0,0 +1,78 @@
++{ lib
++, mkYarnPackage
++, fetchFromGitHub
++, fetchYarnDeps
++, nodejs
++, python3
++, makeWrapper
++}:
++
++mkYarnPackage rec {
++  pname = "overseerr";
++  version = "1.33.2";
++
++  src = fetchFromGitHub {
++    owner = "sct";
++    repo = "overseerr";
++    rev = "v${version}";
++    hash = "sha256-xDzWyU4f56+0Tpk87LpH6zXtxmRxVMCKySCY6WD5go0=";
++  };
++
++
++  offlineCache = fetchYarnDeps {
++    yarnLock = "${src}/yarn.lock";
++    hash = "sha256-SZwhC6djgU5qshtDhQnkz/INeklp/c+BKjn7ao0r5IE=";
++  };
++
++  env = {
++    CYPRESS_INSTALL_BINARY = 0; # cypress tries to download binaries otherwise
++  };
++
++  nativeBuildInputs = [ nodejs makeWrapper ];
++
++  # Fixes "SQLite package has not been found installed" at launch
++  pkgConfig.sqlite3 = {
++    nativeBuildInputs = [ nodejs.pkgs.node-pre-gyp python3 ];
++    postInstall = ''
++      export CPPFLAGS="-I${nodejs}/include/node"
++      node-pre-gyp install --prefer-offline --build-from-source --nodedir=${nodejs}/include/node
++      rm -r build-tmp-napi-v6
++    '';
++  };
++
++  # Fixes MODULE_NOT_FOUND at launch.
++  pkgConfig.bcrypt = {
++    nativeBuildInputs = [ nodejs.pkgs.node-pre-gyp python3 ];
++    postInstall = ''
++      export CPPFLAGS="-I${nodejs}/include/node"
++      node-pre-gyp install --prefer-offline --build-from-source --nodedir=${nodejs}/include/node
++    '';
++  };
++
++  postInstall = ''
++    makeWrapper '${nodejs}/bin/node' "$out/bin/overseerr" \
++      --add-flags "$out/libexec/overseerr/deps/overseerr/dist/index.js" \
++      --set NODE_ENV production
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++    shopt -s dotglob
++    pushd deps/overseerr
++    rm -rf config/
++    yarn --offline build
++    rm -rf .next/cache
++    popd
++    runHook postBuild
++  '';
++
++  distPhase = "true";
++
++  meta = {
++    description = "Request management and media discovery tool for the Plex ecosystem";
++    homepage = "https://github.com/sct/overseerr";
++    license = lib.licenses.mit;
++    mainProgram = "overseerr";
++    maintainers = with lib.maintainers; [ caarlos0 ];
++  };
++}

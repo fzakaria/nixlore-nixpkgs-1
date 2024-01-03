@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proxmark3: 4.17511 -> 4.17768
-Date: Wed, 03 Jan 2024 06:31:51 +0000
-Message-ID: <278428.patch.bc6c04f73c12@nixpkgs.nixlore.dev>
-In-Reply-To: <278428@nixpkgs.nixlore.dev>
-References: <278428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] telegram-desktop: 4.14.1 -> 4.14.2
+Date: Wed, 03 Jan 2024 06:37:17 +0000
+Message-ID: <278370.merged.1704263837@nixpkgs.nixlore.dev>
+In-Reply-To: <278370@nixpkgs.nixlore.dev>
+References: <278370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278428/commits/bc6c04f73c1285e336f140935df2eb113b00d8e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278370
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/proxmark3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/proxmark3/default.nix b/pkgs/tools/security/proxmark3/default.nix
-index 3f6d1754aa23..de586e7e9004 100644
---- a/pkgs/tools/security/proxmark3/default.nix
-+++ b/pkgs/tools/security/proxmark3/default.nix
-@@ -25,13 +25,13 @@
- assert withBlueshark -> stdenv.hostPlatform.isLinux;
- stdenv.mkDerivation rec {
-   pname = "proxmark3";
--  version = "4.17511";
-+  version = "4.17768";
- 
-   src = fetchFromGitHub {
-     owner = "RfidResearchGroup";
-     repo = "proxmark3";
-     rev = "v${version}";
--    hash = "sha256-L842Hvdy3M+k67IPiWMcxxpuD0ggCF7j6TDs8YdISZ4=";
-+    hash = "sha256-4x8GN4Jsk9xqk4MbGu8SpE4Zh0Opb3akCH5NlASzLQo=";
-   };
- 
-   patches = [
+Merged into release-23.11 as a2103ac8a71bfff2b72f1d8eb70b821ae385bc92.

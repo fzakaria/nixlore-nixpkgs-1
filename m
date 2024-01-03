@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update on 2024-01-03
-Date: Wed, 03 Jan 2024 13:59:00 +0000
-Message-ID: <278464.merged.1704290340@nixpkgs.nixlore.dev>
-In-Reply-To: <278464@nixpkgs.nixlore.dev>
-References: <278464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.sqlalchemy_1_4: init at 1.4.51
+Date: Wed, 03 Jan 2024 14:00:31 +0000
+Message-ID: <278396.c1875413961@nixpkgs.nixlore.dev>
+In-Reply-To: <278396@nixpkgs.nixlore.dev>
+References: <278396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278464
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278396#issuecomment-1875413961
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98b304b71014e0bb499c9f8563ff2e4b81eacfda.
+Remaining failures are on the target branch.

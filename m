@@ -1,68 +1,45 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ferdium: fix and simplify update script
-Date: Wed, 03 Jan 2024 13:12:18 +0000
-Message-ID: <278479.patch.86616ae5b0be@nixpkgs.nixlore.dev>
-In-Reply-To: <278479@nixpkgs.nixlore.dev>
-References: <278479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] normcap: 0.4.4 -> 0.5.2
+Date: Wed, 03 Jan 2024 13:12:59 +0000
+Message-ID: <278448.c1875354601@nixpkgs.nixlore.dev>
+In-Reply-To: <278448@nixpkgs.nixlore.dev>
+References: <278448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278479/commits/86616ae5b0bee4815d6d9c24bb591f9ba9ddb7b5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278448#issuecomment-1875354601
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 11cd7aa7d6315780253da131e22f609450fcb7ac)
----
- .../instant-messengers/ferdium/update.sh      | 36 +++----------------
- 1 file changed, 4 insertions(+), 32 deletions(-)
+> I had to add the `substituteInPlace` which is pretty ugly to avoid this error:
 
-diff --git a/pkgs/applications/networking/instant-messengers/ferdium/update.sh b/pkgs/applications/networking/instant-messengers/ferdium/update.sh
-index bb59b7efdffb..baae211ee9bd 100755
---- a/pkgs/applications/networking/instant-messengers/ferdium/update.sh
-+++ b/pkgs/applications/networking/instant-messengers/ferdium/update.sh
-@@ -1,40 +1,12 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p curl gnused nix-prefetch jq
-+#!nix-shell -i bash -p git bash curl jq nix-update
- 
--set -e
-+set -xe
- 
- dirname="$(dirname "$0")"
- 
--updateHash()
--{
--    version=$1
--    arch=$2
+This can easily be fixed properly be adding `pytest-cov` to `nativeCheckInputs`:
+```diff
+diff --git a/pkgs/by-name/no/normcap/package.nix b/pkgs/by-name/no/normcap/package.nix
+index 3b538329965d..27ff118ed9a7 100644
+--- a/pkgs/by-name/no/normcap/package.nix
++++ b/pkgs/by-name/no/normcap/package.nix
+@@ -52,13 +52,6 @@ ps.buildPythonApplication rec {
+     ps.toml
+   ];
+
+-  postPatch = ''
+-     substituteInPlace pyproject.toml \
+-       --replace "\"--cov\"," "" \
+-       --replace "\"--cov-report=xml\"," "" \
+-       --replace "\"--cov-report=html\"," ""
+-  '';
 -
--    hashKey="${arch}-linux_hash"
--
--    url="https://github.com/ferdium/ferdium-app/releases/download/v$version/Ferdium-linux-$version-$arch.deb"
--    hash=$(nix-prefetch-url --type sha256 $url)
--    sriHash="$(nix hash to-sri --type sha256 $hash)"
--
--    sed -i "s|$hashKey = \"[a-zA-Z0-9\/+-=]*\";|$hashKey = \"$sriHash\";|g" "$dirname/default.nix"
--}
--
--updateVersion()
--{
--    sed -i "s/version = \"[0-9.]*\";/version = \"$1\";/g" "$dirname/default.nix"
--}
--
--currentVersion=$(cd $dirname && nix eval --raw -f ../../../../.. ferdium.version)
--
- latestTag=$(curl https://api.github.com/repos/ferdium/ferdium-app/releases/latest | jq -r ".tag_name")
- latestVersion="$(expr $latestTag : 'v\(.*\)')"
- 
--if [[ "$currentVersion" == "$latestVersion" ]]; then
--    echo "Ferdium is up-to-date: ${currentVersion}"
--    exit 0
--fi
--
--updateVersion $latestVersion
--
--updateHash $latestVersion amd64
--updateHash $latestVersion arm64
-+nix-update --version "$latestVersion" --system aarch64-linux --override-filename "$dirname/default.nix" ferdium
-+nix-update --version skip --system x86_64-linux --override-filename "$dirname/default.nix" ferdium
+   preFixup = ''
+     makeWrapperArgs+=(
+       "''${qtWrapperArgs[@]}"
+@@ -70,6 +63,7 @@ ps.buildPythonApplication rec {
+   nativeCheckInputs = wrapperDeps ++ [
+     ps.pytestCheckHook
+     ps.pytest-qt
++    ps.pytest-cov
+     ps.toml
+   ] ++ lib.optionals stdenv.isLinux [
+     ps.pytest-xvfb
+```

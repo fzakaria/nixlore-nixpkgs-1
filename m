@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.python-lsp-black: 1.3.0 -> 2.0.0
-Date: Wed, 03 Jan 2024 20:04:05 +0000
-Message-ID: <275996.merged.1704312245@nixpkgs.nixlore.dev>
-In-Reply-To: <275996@nixpkgs.nixlore.dev>
-References: <275996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.qtawesome: 1.2.3 -> 1.3.0
+Date: Wed, 03 Jan 2024 20:07:23 +0000
+Message-ID: <276015.merged.1704312443@nixpkgs.nixlore.dev>
+In-Reply-To: <276015@nixpkgs.nixlore.dev>
+References: <276015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276015
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7080e16510a3d26579f77b175f2260fa6addc2ea.
+Merged into master as c84c0891a92b5146e0da9649e0affa2b1797bf4c.

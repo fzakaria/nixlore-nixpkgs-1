@@ -1,22 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.packages.ghcjs: fix unevaluatable packages
-Date: Wed, 03 Jan 2024 16:15:14 +0000
-Message-ID: <278224.rc1440636668@nixpkgs.nixlore.dev>
-In-Reply-To: <278224.rc1439241033@nixpkgs.nixlore.dev>
-References: <278224@nixpkgs.nixlore.dev> <278224.rc1439241033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fabric-installer: 0.11.2 -> 1.0.0
+Date: Wed, 03 Jan 2024 16:16:47 +0000
+Message-ID: <278423.r1802587762@nixpkgs.nixlore.dev>
+In-Reply-To: <278423@nixpkgs.nixlore.dev>
+References: <278423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278224#discussion_r1440636668
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278423#pullrequestreview-1802587762
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghcjs.nix b/pkgs/development/haskell-modules/configuration-ghcjs.nix
-> @@ -18,6 +18,8 @@ self: super:
->    inherit (self.ghc.bootPkgs)
->      jailbreak-cabal alex happy gtk2hs-buildtools rehoo hoogle;
->  
-> +  llvmPackages = null;
+Approved.
 
-How about `llvmPackages = {}`?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

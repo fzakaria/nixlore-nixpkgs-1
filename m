@@ -1,104 +1,29 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] guymager: init at 0.8.13
-Date: Wed, 03 Jan 2024 17:38:43 +0000
-Message-ID: <278529.patch.bceebe8702d0@nixpkgs.nixlore.dev>
-In-Reply-To: <278529@nixpkgs.nixlore.dev>
-References: <278529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunacy: init at 9.4.2.5022
+Date: Wed, 03 Jan 2024 17:40:07 +0000
+Message-ID: <278108.rc1440721310@nixpkgs.nixlore.dev>
+In-Reply-To: <278108.rc1439067114@nixpkgs.nixlore.dev>
+References: <278108@nixpkgs.nixlore.dev> <278108.rc1439067114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278529/commits/bceebe8702d0fcf74d4e9cf5295fc4e78c0ea5e8
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278108#discussion_r1440721310
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gu/guymager/package.nix | 79 ++++++++++++++++++++++++++++
- 1 file changed, 79 insertions(+)
- create mode 100644 pkgs/by-name/gu/guymager/package.nix
+> diff --git a/pkgs/by-name/lu/lunacy/package.nix b/pkgs/by-name/lu/lunacy/package.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +  postInstall = ''
+> +    substituteInPlace $out/share/applications/lunacy.desktop \
+> +      --replace "Exec=/opt/icons8/lunacy/Lunacy" "Exec=lunacy" \
+> +      --replace "Icon=/opt/icons8/lunacy/Assets/LunacyLogo.png" "Icon=lunacy"
+> +  '';
+> +
+> +  postFixup = ''
+> +    makeWrapper $out/lib/lunacy/Lunacy $out/bin/lunacy \
 
-diff --git a/pkgs/by-name/gu/guymager/package.nix b/pkgs/by-name/gu/guymager/package.nix
-new file mode 100644
-index 000000000000..27700c07f486
---- /dev/null
-+++ b/pkgs/by-name/gu/guymager/package.nix
-@@ -0,0 +1,79 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  libsForQt5,
-+  dpkg,
-+  parted,
-+  udev,
-+  libewf-legacy,
-+  libbfio,
-+  libguytools,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "guymager";
-+  version = "0.8.13";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/project/guymager/guymager/LatestSource/guymager-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-xDsQ/d6fyfLOr4uXpdoqMljfFrVgQTUu0t2e5opcaRg=";
-+  };
-+
-+  enableParallelBuilding = true;
-+
-+  nativeBuildInputs = [
-+    dpkg
-+    libsForQt5.qmake
-+    libsForQt5.qttools
-+    libsForQt5.wrapQtAppsHook
-+  ];
-+  buildInputs = [
-+    libsForQt5.qtbase
-+    libewf-legacy
-+    libbfio
-+    libguytools
-+    parted
-+    udev
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs compileinfo.sh
-+    substituteInPlace manuals/guymager_body.1 config.cpp \
-+      --replace-fail "/etc/guymager/guymager.cfg" "$out/share/guymager/guymager.cfg"
-+    substituteInPlace compileinfo.sh \
-+      --replace-fail " debian/changelog" "" \
-+      --replace-fail "dpkg-parsechangelog" "dpkg-parsechangelog -l changelog"
-+    substituteInPlace threadscan.cpp \
-+    --replace-fail '/lib,/usr/lib,/usr/lib64,/usr/local/lib' '${
-+      builtins.replaceStrings [ ":" ] [ "," ] (
-+        lib.makeLibraryPath [
-+          udev
-+          parted
-+        ]
-+      )
-+    }'
-+    substituteInPlace org.freedesktop.guymager.policy guymager.pro main.cpp guymager.cfg \
-+      --replace-fail /usr $out
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/{bin,share}
-+    make clean
-+    rm -rf *.cpp *.h *.pro
-+    cp -aR . "$out/share/guymager/"
-+    makeWrapper $out/share/guymager/guymager $out/bin/guymager
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Forensic imager for media acquisition";
-+    mainProgram = "guymager";
-+    homepage = "https://guymager.sourceforge.io";
-+    maintainers = with lib.maintainers; [ d3vil0p3r ];
-+    platforms = lib.platforms.linux;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.gpl2Only;
-+  };
-+})
+Okay yeah I can see that for the `repo` attribute since overriding the `pname` would break the source pull itself. ~~Though, if I were to override the `pname` as a user, I would personally want the name of the binary to change as well. But yeah, this is also up for debate.~~
+
+Edit: Since `mainProgram` points to the main "binary" of the package, overriding `pname` could break some script that depends on `meta.mainProgram` to determine the binary. So this should also remain static.

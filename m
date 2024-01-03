@@ -1,40 +1,19 @@
-From: "K900" <me@0upti.me>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sddm: add package option
-Date: Wed, 03 Jan 2024 14:21:16 +0000
-Message-ID: <278490.patch.06cc32ffc369@nixpkgs.nixlore.dev>
-In-Reply-To: <278490@nixpkgs.nixlore.dev>
-References: <278490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Idris2: introduce `idris2Packages`, `idris2api`, and the `buildIdris` helper.
+Date: Wed, 03 Jan 2024 14:22:58 +0000
+Message-ID: <278391.c1875451880@nixpkgs.nixlore.dev>
+In-Reply-To: <278391@nixpkgs.nixlore.dev>
+References: <278391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278490/commits/06cc32ffc369f37313e0be43986d39442389d6ab
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278391#issuecomment-1875451880
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/display-managers/sddm.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 278391` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
-index 6ca7a4425f89..0576619cc8d2 100644
---- a/nixos/modules/services/x11/display-managers/sddm.nix
-+++ b/nixos/modules/services/x11/display-managers/sddm.nix
-@@ -7,7 +7,7 @@ let
-   cfg = dmcfg.sddm;
-   xEnv = config.systemd.services.display-manager.environment;
- 
--  sddm = pkgs.libsForQt5.sddm;
-+  sddm = cfg.package;
- 
-   iniFmt = pkgs.formats.ini { };
- 
-@@ -108,6 +108,8 @@ in
-         '';
-       };
- 
-+      package = mkPackageOption pkgs [ "plasma5Packages" "sddm" ] {};
-+
-       enableHidpi = mkOption {
-         type = types.bool;
-         default = true;
+  1 package built:
+
+- idris2Packages.idris2

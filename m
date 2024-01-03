@@ -1,19 +1,23 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: 0.30.6 -> 0.30.7
-Date: Wed, 03 Jan 2024 10:41:15 +0000
-Message-ID: <278447.r1801757289@nixpkgs.nixlore.dev>
-In-Reply-To: <278447@nixpkgs.nixlore.dev>
-References: <278447@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell.packages.ghc865Binary.exceptions:_resto?= =?utf-8?q?re_package,_use_0.10.7=E2=80=A6?=
+Date: Wed, 03 Jan 2024 10:42:06 +0000
+Message-ID: <278310.rc1440306887@nixpkgs.nixlore.dev>
+In-Reply-To: <278310.rc1440002866@nixpkgs.nixlore.dev>
+References: <278310@nixpkgs.nixlore.dev> <278310.rc1440002866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278447#pullrequestreview-1801757289
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278310#discussion_r1440306887
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+> @@ -95,7 +95,7 @@ self: super: {
+>    ghc-lib-parser-ex = addBuildDepend self.ghc-lib-parser super.ghc-lib-parser-ex;
+>  
+>    # This became a core library in ghc 8.10., so we don’t have an "exception" attribute anymore.
+> -  exceptions = null;
+> +  exceptions = super.exceptions_0_10_7;
 
-Diff and ofborg LGTM (but still running for darwin...)
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+Sounds good! `nix-instantiate` agrees that hash did not change.

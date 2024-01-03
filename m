@@ -1,32 +1,33 @@
-From: "Andrey" <34392986+TrueBad0ur@users.noreply.github.com>
+From: "TrueBad0ur" <pieceofcakecupofcoffee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] Update pkgs/by-name/ro/rogauracore/package.nix
-Date: Wed, 03 Jan 2024 21:07:20 +0000
-Message-ID: <278570.patch.adfe875b3ee1@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] Restore rogue
+Date: Wed, 03 Jan 2024 21:07:21 +0000
+Message-ID: <278570.patch.c5bcddf67771@nixpkgs.nixlore.dev>
 In-Reply-To: <278570@nixpkgs.nixlore.dev>
 References: <278570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278570/commits/adfe875b3ee1d521823033b7659d45e67601cebc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278570/commits/c5bcddf677712e0be3656c1d52073720ee54700c
 X-GitHub-Login: TrueBad0ur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 ---
- pkgs/by-name/ro/rogauracore/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/ro/rogauracore/package.nix b/pkgs/by-name/ro/rogauracore/package.nix
-index 4ab14c6e4475..8a932e52893b 100644
---- a/pkgs/by-name/ro/rogauracore/package.nix
-+++ b/pkgs/by-name/ro/rogauracore/package.nix
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Linux-compatible open-source libusb implementation similar to the ROG Aura Core software";
-     homepage = "https://github.com/wroberts/rogauracore";
--    maintainers = [ "truebad0ur" ];
-+    maintainers = with maintainers; [ truebad0ur ];
-     licenses = licenses.mit;
-     platforms = platforms.linux;
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca7c5668d37e..9ea6b10849f3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38220,6 +38220,10 @@ with pkgs;
+ 
+   rili = callPackage ../games/rili { };
+ 
++  rogue = callPackage ../games/rogue {
++    ncurses = ncurses5;
++  };
++
+   rocksndiamonds = callPackage ../games/rocksndiamonds { };
+ 
+   rott = callPackage ../games/rott { SDL = SDL_compat; };

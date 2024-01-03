@@ -1,29 +1,58 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunacy: init at 9.4.2.5022
-Date: Wed, 03 Jan 2024 17:40:07 +0000
-Message-ID: <278108.rc1440721310@nixpkgs.nixlore.dev>
-In-Reply-To: <278108.rc1439067114@nixpkgs.nixlore.dev>
-References: <278108@nixpkgs.nixlore.dev> <278108.rc1439067114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calcoo: make deterministic and clean up
+Date: Wed, 03 Jan 2024 17:42:06 +0000
+Message-ID: <278530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278108#discussion_r1440721310
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278530
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lunacy/package.nix b/pkgs/by-name/lu/lunacy/package.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +  postInstall = ''
-> +    substituteInPlace $out/share/applications/lunacy.desktop \
-> +      --replace "Exec=/opt/icons8/lunacy/Lunacy" "Exec=lunacy" \
-> +      --replace "Icon=/opt/icons8/lunacy/Assets/LunacyLogo.png" "Icon=lunacy"
-> +  '';
-> +
-> +  postFixup = ''
-> +    makeWrapper $out/lib/lunacy/Lunacy $out/bin/lunacy \
+## Description of changes
 
-Okay yeah I can see that for the `repo` attribute since overriding the `pname` would break the source pull itself. ~~Though, if I were to override the `pname` as a user, I would personally want the name of the binary to change as well. But yeah, this is also up for debate.~~
+Changes:
+- use `finalAttrs` instead of `rec`
+- shortened `url`
+- use `JAVA_TOOL_OPTIONS` instead of `.patch` file
+- use `canonicalize-jars-hook` (related issue: https://github.com/NixOS/nixpkgs/issues/278518)
+- use `jre` (even though it's usually just the same as `jdk`)
+- use `install` instead of `mkdir` and `mv`
+- remove many `pname` appearances
+- remove `with lib;` from `meta`
+- add `meta.mainProgram` and `meta.changelog`
 
-Edit: Since `mainProgram` points to the main "binary" of the package, overriding `pname` could break some script that depends on `meta.mainProgram` to determine the binary. So this should also remain static.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278530
+base-commit: 020146194a59f1ec31eece8f7c0ff3643a4af80c

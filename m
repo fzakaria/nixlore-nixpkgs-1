@@ -1,68 +1,27 @@
-From: "Leopold Luley" <git@leopoldluley.de>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ory: init at 0.2.2
-Date: Wed, 03 Jan 2024 13:03:00 +0000
-Message-ID: <278477.patch.0f5af6f6b7f6@nixpkgs.nixlore.dev>
-In-Reply-To: <278477@nixpkgs.nixlore.dev>
-References: <278477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
+Date: Wed, 03 Jan 2024 13:03:29 +0000
+Message-ID: <278454.rc1440430075@nixpkgs.nixlore.dev>
+In-Reply-To: <278454.patch.4ebf2b54b095@nixpkgs.nixlore.dev>
+References: <278454@nixpkgs.nixlore.dev> <278454.patch.4ebf2b54b095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278477/commits/0f5af6f6b7f67265520b42a351f5f445a383cf43
-X-GitHub-Login: luleyleo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#discussion_r1440430075
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/or/ory/package.nix | 43 +++++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/or/ory/package.nix
+> diff --git a/nixos/modules/services/web-apps/mealie.nix b/nixos/modules/services/web-apps/mealie.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +    enable = lib.mkEnableOption "Mealie, a recipe manager and meal planner";
+> +
+> +    # TODO allow_signup
+> +
+> +    host = lib.mkOption {
+> +      type = lib.types.str;
+> +      default = "localhost";
+> +      description = "Host on which creating the URL on the service";
 
-diff --git a/pkgs/by-name/or/ory/package.nix b/pkgs/by-name/or/ory/package.nix
-new file mode 100644
-index 000000000000..9c1aff24e6fd
---- /dev/null
-+++ b/pkgs/by-name/or/ory/package.nix
-@@ -0,0 +1,43 @@
-+{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
-+
-+buildGoModule rec {
-+  pname = "ory";
-+  version = "0.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "ory";
-+    repo = "cli";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-5N69/Gv4eYLbZNN+sEx+RcFyhGCT0hUxDCje1qrbWiY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  subPackages = [ "." ];
-+
-+  CGO_ENABLED = 1;
-+
-+  tags = [
-+    "sqlite"
-+  ];
-+
-+  vendorHash = "sha256-J9jyeLIT+1pFnHOUHrzmblVCJikvY05Sw9zMz5qaDOk=";
-+
-+  postInstall = ''
-+    mv $out/bin/cli $out/bin/ory
-+    installShellCompletion --cmd ory \
-+      --bash <($out/bin/ory completion bash) \
-+      --fish <($out/bin/ory completion fish) \
-+      --zsh <($out/bin/ory completion zsh)
-+  '';
-+
-+  meta = with lib; {
-+    mainProgram = "ory";
-+    description = "The Ory CLI";
-+    homepage = "https://www.ory.sh/";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ luleyleo ];
-+  };
-+}
+Is it a listen address? Or for links created on the UI?

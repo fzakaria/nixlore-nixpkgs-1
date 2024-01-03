@@ -1,75 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python311Packages.alembic: adjust dependencies, use pep517 builder
-Date: Wed, 03 Jan 2024 02:06:32 +0000
-Message-ID: <278396.patch.f7c4f8550f1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python39Packages.typeguard: fix build on python<3.10
+Date: Wed, 03 Jan 2024 02:06:33 +0000
+Message-ID: <278396.patch.1697051b339f@nixpkgs.nixlore.dev>
 In-Reply-To: <278396@nixpkgs.nixlore.dev>
 References: <278396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278396/commits/f7c4f8550f1cc5f5ac686fd4b7c6c4b5ca9c8129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278396/commits/1697051b339f21bc404ba25794a2b20fdf2f9301
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/alembic/default.nix        | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/typeguard/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/alembic/default.nix b/pkgs/development/python-modules/alembic/default.nix
-index 36a6bb79bc27..004d025062c9 100644
---- a/pkgs/development/python-modules/alembic/default.nix
-+++ b/pkgs/development/python-modules/alembic/default.nix
-@@ -2,13 +2,21 @@
- , buildPythonPackage
- , fetchPypi
- , pythonOlder
--, mako
--, python-dateutil
--, sqlalchemy
-+
-+# build-system
-+, setuptools
-+
-+# dependencies
- , importlib-metadata
- , importlib-resources
--, pytest-xdist
-+, mako
-+, sqlalchemy
-+, typing-extensions
-+
-+# tests
+diff --git a/pkgs/development/python-modules/typeguard/default.nix b/pkgs/development/python-modules/typeguard/default.nix
+index 23e3bdc5b546..c2eaf3889bf8 100644
+--- a/pkgs/development/python-modules/typeguard/default.nix
++++ b/pkgs/development/python-modules/typeguard/default.nix
+@@ -6,6 +6,7 @@
+ , setuptools-scm
  , pytestCheckHook
-+, pytest-xdist
-+, python-dateutil
- }:
+ , typing-extensions
++, importlib-metadata
+ , sphinxHook
+ , sphinx-autodoc-typehints
+ , sphinx-rtd-theme
+@@ -40,6 +41,8 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-@@ -23,13 +31,16 @@ buildPythonPackage rec {
-     hash = "sha256-jnZFwy5PIAZ15p8HRUFTNetZo2Y/X+tIer+gswxFiIs=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
    propagatedBuildInputs = [
-     mako
--    python-dateutil
-     sqlalchemy
-+    typing-extensions
-   ] ++ lib.optionals (pythonOlder "3.9") [
-     importlib-resources
--  ] ++ lib.optionals (pythonOlder "3.8") [
-     importlib-metadata
+     typing-extensions
++  ] ++ lib.optionals (pythonOlder "3.10") [
++    importlib-metadata
    ];
  
-@@ -40,6 +51,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-xdist
-+    python-dateutil
-   ];
- 
-   meta = with lib; {
+   env.LC_ALL = "en_US.utf-8";

@@ -1,58 +1,124 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calcoo: make deterministic and clean up
-Date: Wed, 03 Jan 2024 17:42:06 +0000
-Message-ID: <278530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calcoo: make deterministic and clean up
+Date: Wed, 03 Jan 2024 17:42:07 +0000
+Message-ID: <278530.patch.ca8e544e4e3d@nixpkgs.nixlore.dev>
+In-Reply-To: <278530@nixpkgs.nixlore.dev>
+References: <278530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278530/commits/ca8e544e4e3db7bba1c18eab0cb62505782086cc
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changes:
-- use `finalAttrs` instead of `rec`
-- shortened `url`
-- use `JAVA_TOOL_OPTIONS` instead of `.patch` file
-- use `canonicalize-jars-hook` (related issue: https://github.com/NixOS/nixpkgs/issues/278518)
-- use `jre` (even though it's usually just the same as `jdk`)
-- use `install` instead of `mkdir` and `mv`
-- remove many `pname` appearances
-- remove `with lib;` from `meta`
-- add `meta.mainProgram` and `meta.changelog`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/calcoo/0001-javac-encoding.diff      | 21 ------------
+ pkgs/applications/misc/calcoo/default.nix     | 32 +++++++++----------
+ 2 files changed, 15 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/applications/misc/calcoo/0001-javac-encoding.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278530
-base-commit: 020146194a59f1ec31eece8f7c0ff3643a4af80c
+diff --git a/pkgs/applications/misc/calcoo/0001-javac-encoding.diff b/pkgs/applications/misc/calcoo/0001-javac-encoding.diff
+deleted file mode 100644
+index c16616b3dd04..000000000000
+--- a/pkgs/applications/misc/calcoo/0001-javac-encoding.diff
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff -Naur calcoo-2.1.0-old/build.xml calcoo-2.1.0-new/build.xml
+---- calcoo-2.1.0-old/build.xml	1969-12-31 21:00:01.000000000 -0300
+-+++ calcoo-2.1.0-new/build.xml	2022-04-16 15:41:59.763861191 -0300
+-@@ -16,7 +16,7 @@
+-     <!-- Create the build directory structure used by compile -->
+-     <mkdir dir="${build}"/>
+-     <!-- Compile the java code from ${src} into ${build} -->
+--    <javac srcdir="${src}" destdir="${build}" includeantruntime="false"/>
+-+    <javac srcdir="${src}" destdir="${build}" includeantruntime="false" encoding="iso-8859-1"/>
+-   </target>
+- 
+-   <target name="copyresource" depends="compile">
+-@@ -31,7 +31,7 @@
+-   <target name="testcompile">
+-     <mkdir dir="${testbuild}"/>
+-     <!-- Compile the java code from ${testsrc} into ${testbuild} -->
+--    <javac srcdir="${testsrc}" destdir="${testbuild}" includeantruntime="false">
+-+    <javac srcdir="${testsrc}" destdir="${testbuild}" includeantruntime="false" encoding="iso-8859-1">
+- 		<classpath>
+- 			<pathelement location="${junitpath}\junit.jar"/>
+- 			<pathelement location="${junitpath}\hamcrest-core.jar"/>
+diff --git a/pkgs/applications/misc/calcoo/default.nix b/pkgs/applications/misc/calcoo/default.nix
+index b0fc6da5eb46..5f90b4bb2363 100644
+--- a/pkgs/applications/misc/calcoo/default.nix
++++ b/pkgs/applications/misc/calcoo/default.nix
+@@ -2,57 +2,55 @@
+ , stdenv
+ , fetchzip
+ , ant
++, canonicalize-jars-hook
+ , jdk
+ , makeWrapper
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "calcoo";
+   version = "2.1.0";
+ 
+   src = fetchzip {
+-    url = "mirror://sourceforge/project/calcoo/calcoo/${version}/${pname}-${version}.zip";
++    url = "mirror://sourceforge/calcoo/calcoo-${finalAttrs.version}.zip";
+     hash = "sha256-Bdavj7RaI5CkWiOJY+TPRIRfNelfW5qdl/74J1KZPI0=";
+   };
+ 
+-  patches = [
+-    # Sets javac encoding option on build.xml
+-    ./0001-javac-encoding.diff
+-  ];
+-
+   nativeBuildInputs = [
+     ant
++    canonicalize-jars-hook
+     jdk
+     makeWrapper
+   ];
+ 
+   dontConfigure = true;
+ 
++  env.JAVA_TOOL_OPTIONS = "-Dfile.encoding=iso-8859-1";
++
+   buildPhase = ''
+     runHook preBuild
+-
+     ant
+-
+     runHook postBuild
+   '';
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/bin $out/share/${pname}
+-    mv dist/lib/calcoo.jar $out/share/${pname}
++    install -Dm644 dist/lib/calcoo.jar -t $out/share/calcoo
+ 
+     makeWrapper ${jdk}/bin/java $out/bin/calcoo \
+-    --add-flags "-jar $out/share/${pname}/calcoo.jar"
++        --add-flags "-jar $out/share/calcoo/calcoo.jar"
+ 
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
+-    homepage = "https://calcoo.sourceforge.net/";
++  meta = {
++    changelog = "https://calcoo.sourceforge.net/changelog.html";
+     description = "RPN and algebraic scientific calculator";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ AndersonTorres ];
++    homepage = "https://calcoo.sourceforge.net/";
++    license = lib.licenses.gpl2Plus;
++    mainProgram = "calcoo";
++    maintainers = with lib.maintainers; [ AndersonTorres ];
+     inherit (jdk.meta) platforms;
+   };
+-}
++})

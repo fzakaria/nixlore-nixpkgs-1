@@ -1,26 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] jupyter.lib: init
-Date: Wed, 03 Jan 2024 23:38:06 +0000
-Message-ID: <278315.c1876114075@nixpkgs.nixlore.dev>
-In-Reply-To: <278315@nixpkgs.nixlore.dev>
-References: <278315@nixpkgs.nixlore.dev>
+Subject: Re: gitnuro: fails to run on NixOS 23.11
+Date: Wed, 03 Jan 2024 23:50:57 +0000
+Message-ID: <278507.c1876122169@nixpkgs.nixlore.dev>
+In-Reply-To: <278507@nixpkgs.nixlore.dev>
+References: <278507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278315#issuecomment-1876114075
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278507#issuecomment-1876122169
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me try to emphasize a point about the abstraction I was hoping we can arrive at. The idea is to make a `jupyter-kernels` object with keys like `python3` and `ihaskell`. Then you can build things like
+I don't know much about this package, since I only touched it in a treewide PR, but the logs seems to indicate that it's missing `libGL.so.1`. There's an open PR #278514 that seems to resolve that issue.
 
-```nix
-jupyter-kernels.python3.withPackages (ps: [ps.scipy ps.matplotlib]) # ==> yields a kernel.json with this Python environment
-jupyter-kernels.ihaskell.withPackages (ps: [ps.aeson]) # ==> yields a kernel.json with this Haskell environment
-```
-
-The idea is to make a common `withPackages` abstraction, and not to have a bunch of separate functions like `mkKernelFromHaskellEnv`, `mkKernelFromPythonEnv`, etc. These are fine as internal functions, but should not make up the public API.
-
-These kernels will be a good building block, because then you can assemble a `JUPYTER_PATH` with them and point any Jupyter tool at it. It will make the implementation of `jupyter.withKernels (kernels: [...])` easy. 
-
-(As well as `jupyter-console.withKernel (kernels: ...)`. While we're at it I think we should add `jupyter-notebook.withKernels`, and maybe a separate alias `jupyter-lab.withKernels` as well.)
+Edit: looking at the timing, this PR came out about an hour after this issue, maybe as a response?

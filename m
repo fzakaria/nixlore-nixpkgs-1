@@ -1,27 +1,21 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dynamodb-local: init at 2023-12-14
-Date: Wed, 03 Jan 2024 09:04:22 +0000
-Message-ID: <278446.rc1440213310@nixpkgs.nixlore.dev>
-In-Reply-To: <278446.patch.9e2c7ce1e620@nixpkgs.nixlore.dev>
-References: <278446@nixpkgs.nixlore.dev> <278446.patch.9e2c7ce1e620@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jan 2024 09:04:45 +0000
+Message-ID: <278446.r1801604567@nixpkgs.nixlore.dev>
+In-Reply-To: <278446@nixpkgs.nixlore.dev>
+References: <278446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278446#discussion_r1440213310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278446#pullrequestreview-1801604567
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dy/dynamodb-local/package.nix b/pkgs/by-name/dy/dynamodb-local/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin $out/share/dynamo-db-local
-> +    cp -r DynamoDBLocal* $out/share/dynamo-db-local
-> +
-> +    makeWrapper ${jre}/bin/java $out/bin/dynamo-db-local \
-> +      --add-flags "-jar $out/share/dynamo-db-local/DynamoDBLocal.jar"
-> +  '';
+Changes requested.
 
-Missing phase hooks
+Hi there,
+
+Thanks for your submission.
+
+Let me know if my feedback is clear.

@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.holidays: 0.39 -> 0.40
-Date: Wed, 03 Jan 2024 05:59:15 +0000
-Message-ID: <278420.patch.75fea3727a82@nixpkgs.nixlore.dev>
-In-Reply-To: <278420@nixpkgs.nixlore.dev>
-References: <278420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netop: init at 0.1.4
+Date: Wed, 03 Jan 2024 06:02:30 +0000
+Message-ID: <278344.rc1440100042@nixpkgs.nixlore.dev>
+In-Reply-To: <278344.rc1439876964@nixpkgs.nixlore.dev>
+References: <278344@nixpkgs.nixlore.dev> <278344.rc1439876964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278420/commits/75fea3727a8209a06372fbec002df449abbdc342
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278344#discussion_r1440100042
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/holidays/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ne/netop/package.nix b/pkgs/by-name/ne/netop/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-Rnp2VNAi8BNbKqkGFoYUb4C5db5BS1P1cqpWlroTmdQ=";
+> +  };
+> +
+> +  LIBPCAP_LIBDIR = lib.makeLibraryPath [ libpcap ];
+> +  LIBPCAP_VER = libpcap.version;
+> +
+> +  cargoSha256 = "5vbv4w17DdaTKuF3vQOfv74I8hp2Zpsp40ZlF08qWlc=";
 
-diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
-index 309a08ad90e9..8e3918fe02a4 100644
---- a/pkgs/development/python-modules/holidays/default.nix
-+++ b/pkgs/development/python-modules/holidays/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "holidays";
--  version = "0.39";
-+  version = "0.40";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "dr-prodigy";
-     repo = "python-holidays";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-PsrdR4voEAiEhgoeR03Xp/tacqtcEt1FhO4kfMYkSos=";
-+    hash = "sha256-rFitLHUgXSWNd59VzG01ggaTHfVzI50OAi7Gxr6pMug=";
-   };
- 
-   nativeBuildInputs = [
+Yes sorry it must be `cargoHash` !

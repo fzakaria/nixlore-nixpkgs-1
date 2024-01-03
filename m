@@ -1,15 +1,15 @@
-From: "snaeil" <snaeil@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: bob (neovim)
-Date: Tue, 02 Jan 2024 20:17:24 +0000
-Message-ID: <271480.c1874501503@nixpkgs.nixlore.dev>
-In-Reply-To: <271480@nixpkgs.nixlore.dev>
-References: <271480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bip: 0.8.9 -> 0.9.3
+Date: Wed, 03 Jan 2024 08:45:01 +0000
+Message-ID: <271248.c1875018069@nixpkgs.nixlore.dev>
+In-Reply-To: <271248@nixpkgs.nixlore.dev>
+References: <271248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271480#issuecomment-1874501503
-X-GitHub-Login: snaeil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271248#issuecomment-1875018069
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can understand that this is not "nixy" enough though a neovim plugin developer might want to switch nvim versions hundreds of times back and forth. Thus from this perspective it would have been nice to have `bob` in `nixpkgs` but @tirimia 's should be a first workaround.
+Anyway we can get this merged I think. This patch is too out of scope, and I really don’t know much about OpenSSL.

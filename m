@@ -1,27 +1,20 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] regripper: init at unstable-2023-07-23
-Date: Wed, 03 Jan 2024 13:11:53 +0000
-Message-ID: <278373.rc1440437700@nixpkgs.nixlore.dev>
-In-Reply-To: <278373.r1802003490@nixpkgs.nixlore.dev>
-References: <278373@nixpkgs.nixlore.dev> <278373.r1802003490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] ferdium: 6.6.0 -> 6.7.0
+Date: Wed, 03 Jan 2024 13:12:16 +0000
+Message-ID: <278479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278373#discussion_r1440437700
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278479
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/perl-modules/Parse-Win32Registry/default.nix b/pkgs/development/perl-modules/Parse-Win32Registry/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  buildInputs = [ perl ];
-> +
-> +  meta = with lib; {
-> +    description = "Module for parsing Windows Registry files";
-> +    mainProgram = "Parse-Win32Registry";
-> +    homepage = "https://metacpan.org/pod/Parse::Win32Registry";
-> +    maintainers = with maintainers; [ d3vil0p3r ];
-> +    platforms = with platforms; linux ++ darwin;
+Bot-based backport to `release-23.11`, triggered by a label in #276945.
 
-ditto
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278479
+base-commit: 2280a76cee861be4e93987e295f8edc8eebc38b3

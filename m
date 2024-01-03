@@ -1,40 +1,90 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.propka: 3.5.0 -> 3.5.1
-Date: Wed, 03 Jan 2024 17:49:57 +0000
-Message-ID: <278533.patch.85dd4d03968d@nixpkgs.nixlore.dev>
-In-Reply-To: <278533@nixpkgs.nixlore.dev>
-References: <278533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] chromium: use llvm 17
+Date: Wed, 03 Jan 2024 17:52:51 +0000
+Message-ID: <278317.r1802825398@nixpkgs.nixlore.dev>
+In-Reply-To: <278317@nixpkgs.nixlore.dev>
+References: <278317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278533/commits/85dd4d03968d99261bfc05e14f7a9d781818c582
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278317#pullrequestreview-1802825398
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/propka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/propka/default.nix b/pkgs/development/python-modules/propka/default.nix
-index 0894e05a9886..21488f696f47 100644
---- a/pkgs/development/python-modules/propka/default.nix
-+++ b/pkgs/development/python-modules/propka/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "propka";
--  version = "3.5.0";
-+  version = "3.5.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "jensengroup";
-     repo = "propka";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-NbvrlapBALGbUyBqdqDcDG/igDf/xqxC35DzVUrbHlo=";
-+    hash = "sha256-EJQqCe4WPOpqsSxxfbTjF0qETpSPYqpixpylweTCjko=";
-   };
- 
-   propagatedBuildInputs = [
+Result of `nixpkgs-review pr 278317` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  68 packages built:
+
+- authy
+- bilibili
+- bitwarden
+- camunda-modeler
+- chromium
+- chromium.sandbox
+- deltachat-desktop
+- drawio
+- drawio-headless
+- electron
+- electron_26
+- electron_28
+- element-desktop
+- element-desktop-wayland
+- fast-cli
+- freetube
+- geogebra6
+- headset
+- heroic
+- heroic-unwrapped
+- itch
+- jitsi-meet-electron
+- mattermost-desktop
+- mermaid-cli
+- mermaid-filter
+- micropad
+- nix-tour
+- open-stage-control
+- pandoc-drawio-filter
+- pandoc-drawio-filter.dist
+- percollate
+- playwright-test
+- pocket-casts
+- podman-desktop
+- pritunl-client
+- puppeteer-cli
+- python310Packages.mkdocs-drawio-exporter
+- python310Packages.mkdocs-drawio-exporter.dist
+- python310Packages.pytest-playwright
+- python310Packages.pytest-playwright.dist
+- python311Packages.mkdocs-drawio-exporter
+- python311Packages.mkdocs-drawio-exporter.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- redisinsight
+- revolt-desktop
+- sharedown
+- sitespeed-io
+- standardnotes
+- stretchly
+- super-productivity
+- teams-for-linux
+- terra-station
+- thedesk
+- threema-desktop
+- tutanota-desktop
+- uhk-agent
+- uhk-udev-rules
+- uivonim
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vesktop
+- vhs
+- vieb
+- wayback
+- webcord
+- webcord-vencord
+- webtorrent_desktop
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>

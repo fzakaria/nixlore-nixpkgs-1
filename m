@@ -1,67 +1,45 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
-Date: Wed, 03 Jan 2024 13:23:26 +0000
-Message-ID: <278454.rc1440448157@nixpkgs.nixlore.dev>
-In-Reply-To: <278454.r1801983666@nixpkgs.nixlore.dev>
-References: <278454@nixpkgs.nixlore.dev> <278454.r1801983666@nixpkgs.nixlore.dev>
+Subject: Update request: visidata 3.0
+Date: Wed, 03 Jan 2024 13:24:36 +0000
+Message-ID: <278482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#discussion_r1440448157
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278482
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/mealie/default.nix b/pkgs/servers/web-apps/mealie/default.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +      '';
-> +
-> +      installPhase = ''
-> +        runHook preInstall
-> +        mv deps/${old.pname}/dist $out
-> +        runHook postInstall
-> +      '';
-> +    });
+- Package name: visidata
+- Latest released version: 3.0
+- Current version on the unstable channel: 2.11.1
+- Current version on the stable/release channel: 2.11.1
 
-At the very least, you shouldn't need `overrideAttrs` (my indentation might be wrong)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-```suggestion
-  frontend = mkYarnPackage {
-    name = "mealie-frontend";
-    src = "${src}/frontend";
+- Release post: https://www.visidata.org/blog/2023/v3.0/
+- Changelog: https://github.com/saulpw/visidata/blob/v3.0/CHANGELOG.md#v30-2023-12-30
 
-    packageJSON = "${src}/frontend/package.json";
-    yarnLock = "${src}/frontend/yarn.lock";
+- Notes:
+  - The new version and its tests seems to want pyconll and a fork of
+    savReaderWriter as new dependencies.
+  - The package is also missing a `meta.mainProgram` attribute.
 
-    doDist = false;
+**Notify maintainers**
 
-    buildPhase = ''
-      runHook preBuild
-      shopt -s dotglob
+@7c6f434c
+@markus1189
 
-      rm deps/${old.pname}/node_modules
-      mkdir deps/${old.pname}/node_modules
-      pushd deps/${old.pname}/node_modules
-      ln -s ../../../node_modules/* .
-      popd
-      export NUXT_TELEMETRY_DISABLED=1
-      yarn --offline --non-interactive --production=false build
-      yarn --offline --non-interactive --produciton=false generate
+-----
 
-      runHook postBuild
-    '';
+Note for maintainers: Please tag this issue in your PR.
 
-    installPhase = ''
-      runHook preInstall
+---
 
-      mv deps/${old.pname}/dist $out
-    
-       runHook postInstall
-      '';
-    };
-```
+Add a :+1: [reaction] to [issues you find important].
 
-Secondly: you need to give `yarnOfflineCache = fetchYarnDeps { ... }` (refer to e.g: `tandoor-recipes` for example). I think `mkYarnPackage` will result in IFD otherwise, which is forbidden in nixpkgs.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
-Thirdly: what's happening with `node_module` in `buildPhase`?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/278482

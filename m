@@ -1,17 +1,19 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wg-access-server: init at 0.12.1
-Date: Wed, 03 Jan 2024 19:31:31 +0000
-Message-ID: <272895.c1875864064@nixpkgs.nixlore.dev>
-In-Reply-To: <272895@nixpkgs.nixlore.dev>
-References: <272895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.vim-clap: 0.47 -> 0.49
+Date: Wed, 03 Jan 2024 20:16:47 +0000
+Message-ID: <272813.c1875916987@nixpkgs.nixlore.dev>
+In-Reply-To: <272813@nixpkgs.nixlore.dev>
+References: <272813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272895#issuecomment-1875864064
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272813#issuecomment-1875916987
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * Since [upstream](https://github.com/freifunkMUC/wg-access-server/blob/0bfe69e43cdda5f6082792e1cb48cdb223bfaa78/Dockerfile#L28) is generating buildinfo, we should proably generate it  too.
+Result of `nixpkgs-review pr 272813` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I've no idea how to do this. 😅
+  1 package built:
+
+- vimPlugins.vim-clap

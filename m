@@ -1,26 +1,15 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-greeter: init at unstable-2023-11-08
-Date: Tue, 02 Jan 2024 22:53:41 +0000
-Message-ID: <266138.c1874659943@nixpkgs.nixlore.dev>
-In-Reply-To: <266138@nixpkgs.nixlore.dev>
-References: <266138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.1.8 -> 0.1.119
+Date: Wed, 03 Jan 2024 03:55:43 +0000
+Message-ID: <266281.c1874819772@nixpkgs.nixlore.dev>
+In-Reply-To: <266281@nixpkgs.nixlore.dev>
+References: <266281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266138#issuecomment-1874659943
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266281#issuecomment-1874819772
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How to use it?
-
-the following does not work:
-```nix
-{pkgs, ...}:
-{
-  services.greetd = {
-    enable = true;
-    pkgs.cosmic-greeter;
-  };
-}
-``
+Closing since NixOS 23.05 is EOL.

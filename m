@@ -1,76 +1,49 @@
-From: "hariroshan" <hariroshan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Parcel fails to build on NixOS 23.11 channel
-Date: Wed, 03 Jan 2024 10:40:21 +0000
-Message-ID: <278462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.dvc-objects: 3.0.0 -> 3.0.3
+Date: Wed, 03 Jan 2024 10:40:48 +0000
+Message-ID: <278463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278462
-X-GitHub-Login: hariroshan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278463
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When I run the parcel cli, I get this error.
-```sh
-Error: Got unexpected undefined
-    at nullthrows (/nix/store/fjzb8khvq7qa7dhvwrp8j8vzf81gmjdg-parcel-2.10.2/lib/node_modules/parcel/node_modules/nullthrows/nullthrows.js:7:15)
-    at Object.<anonymous> (/nix/store/fjzb8khvq7qa7dhvwrp8j8vzf81gmjdg-parcel-2.10.2/lib/node_modules/parcel/node_modules/@parcel/node-resolver-core/lib/builtins.js:67:38)
-    at Module._compile (node:internal/modules/cjs/loader:1256:14)
-    at Module._extensions..js (node:internal/modules/cjs/loader:1310:10)
-    at Module.load (node:internal/modules/cjs/loader:1119:32)
-    at Module._load (node:internal/modules/cjs/loader:960:12)
-    at Module.require (node:internal/modules/cjs/loader:1143:19)
-    at require (node:internal/modules/cjs/helpers:119:18)
-    at Object.<anonymous> (/nix/store/fjzb8khvq7qa7dhvwrp8j8vzf81gmjdg-parcel-2.10.2/lib/node_modules/parcel/node_modules/@parcel/node-resolver-core/lib/Wrapper.js:21:41)
-    at Module._compile (node:internal/modules/cjs/loader:1256:14) {
-  framesToPop: 1
-}
-```
-### Steps To Reproduce
+Changelog: https://github.com/iterative/dvc-objects/releases/tag/3.0.3
 
-Steps to reproduce the behavior:
+## Description of changes
 
-Using the nixos-23.11 hash from status.nixos.com
-```sh
-$ nix-shell -p 'nodePackages.parcel' -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/32f63574c85fbc80e4ba1fbb932cde9619bad25e.tar.gz
+## Things done
 
-$ parcel --version
-2.10.2
-
-$ parcel serve # doesn't matter whether it is build or serve
-
-Error: Got unexpected undefined
-    at nullthrows (/nix/store/fjzb8khvq7qa7dhvwrp8j8vzf81gmjdg-parcel-2.10.2/lib/node_modules/parcel/node_modules/nullthrows/nullthrows.js:7:15)
-    at Object.<anonymous> (/nix/store/fjzb8khvq7qa7dhvwrp8j8vzf81gmjdg-parcel-2.10.2/lib/node_modules/parcel/node_modules/@parcel/node-resolver-core/lib/builtins.js:67:38)
-    at Module._compile (node:internal/modules/cjs/loader:1256:14)
-    at Module._extensions..js (node:internal/modules/cjs/loader:1310:10)
-    at Module.load (node:internal/modules/cjs/loader:1119:32)
-    at Module._load (node:internal/modules/cjs/loader:960:12)
-    at Module.require (node:internal/modules/cjs/loader:1143:19)
-    at require (node:internal/modules/cjs/helpers:119:18)
-    at Object.<anonymous> (/nix/store/fjzb8khvq7qa7dhvwrp8j8vzf81gmjdg-parcel-2.10.2/lib/node_modules/parcel/node_modules/@parcel/node-resolver-core/lib/Wrapper.js:21:41)
-    at Module._compile (node:internal/modules/cjs/loader:1256:14) {
-  framesToPop: 1
-}
-```
-### Expected behavior
-Able to successfully build the HTML or serve
-
-### Metadata
-```console 
-$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/a2mfyh90szmc055ivfnv182b5a4naq90-nix-info
-copying path '/nix/store/a2mfyh90szmc055ivfnv182b5a4naq90-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.0-169-generic, Ubuntu, 20.04.5 LTS (Focal Fossa), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.1`
- - channels(root): `"nixpkgs-22.05"`
- - nixpkgs: `/nix/store/nkhjmzkf9hky9h34yrfy0cgyd9pbh03v-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/278462
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278463
+base-commit: 038a9e973f3fcae056ba9b3b16c507e3b60580ed

@@ -1,36 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.82 -> 9.2.83
-Date: Wed, 03 Jan 2024 09:57:49 +0000
-Message-ID: <278456.c1875106901@nixpkgs.nixlore.dev>
-In-Reply-To: <278456@nixpkgs.nixlore.dev>
-References: <278456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dynamodb-local: init at 2023-12-14
+Date: Wed, 03 Jan 2024 09:59:38 +0000
+Message-ID: <278446.r1801692974@nixpkgs.nixlore.dev>
+In-Reply-To: <278446@nixpkgs.nixlore.dev>
+References: <278446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278456#issuecomment-1875106901
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278446#pullrequestreview-1801692974
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278456` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  18 packages built:
+Thanks!
 
-- python310Packages.archinfo
-- python310Packages.archinfo.dist
-- python311Packages.ailment
-- python311Packages.ailment.dist
-- python311Packages.angr
-- python311Packages.angr.dist
-- python311Packages.angrcli
-- python311Packages.angrcli.dist
-- python311Packages.angrop
-- python311Packages.angrop.dist
-- python311Packages.archinfo
-- python311Packages.archinfo.dist
-- python311Packages.claripy
-- python311Packages.claripy.dist
-- python311Packages.cle
-- python311Packages.cle.dist
-- python311Packages.pyvex
-- python311Packages.pyvex.dist
+Reviewed-by: drupol <drupol@users.noreply.github.com>

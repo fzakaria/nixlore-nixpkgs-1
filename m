@@ -1,38 +1,27 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] arduino-cli: 0.35.0 -> 0.35.1
-Date: Wed, 03 Jan 2024 12:28:23 +0000
-Message-ID: <278473.patch.ee2ed83c2b2a@nixpkgs.nixlore.dev>
-In-Reply-To: <278473@nixpkgs.nixlore.dev>
-References: <278473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] regripper: init at unstable-2023-07-23
+Date: Wed, 03 Jan 2024 12:29:03 +0000
+Message-ID: <278373.rc1440398388@nixpkgs.nixlore.dev>
+In-Reply-To: <278373.rc1440382365@nixpkgs.nixlore.dev>
+References: <278373@nixpkgs.nixlore.dev> <278373.rc1440382365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278473/commits/ee2ed83c2b2a3d2956ae8f2f9bc86afa250688d7
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278373#discussion_r1440398388
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/embedded/arduino/arduino-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/perl-modules/Parse-Win32Registry/default.nix b/pkgs/development/perl-modules/Parse-Win32Registry/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +      MODULEBUILDRC=/dev/null
+> +  '';
+> +
+> +  preInstall = ''
+> +    unset INSTALLDIRS DESTDIR PERL5LIB PERL_MM_OPT PERL_LOCAL_LIB_ROOT
+> +  '';
+> +
+> +  enableParallelBuilding = true;
 
-diff --git a/pkgs/development/embedded/arduino/arduino-cli/default.nix b/pkgs/development/embedded/arduino/arduino-cli/default.nix
-index dc65f7f475e1..176f3adfc08c 100644
---- a/pkgs/development/embedded/arduino/arduino-cli/default.nix
-+++ b/pkgs/development/embedded/arduino/arduino-cli/default.nix
-@@ -4,13 +4,13 @@ let
- 
-   pkg = buildGoModule rec {
-     pname = "arduino-cli";
--    version = "0.35.0";
-+    version = "0.35.1";
- 
-     src = fetchFromGitHub {
-       owner = "arduino";
-       repo = pname;
-       rev = "v${version}";
--      hash = "sha256-RZusaTuiIJhakTdNDa+hDmGtXfGXLCtoQmt9om18PWU=";
-+      hash = "sha256-5XMdI+TMUd+U6bvDQT9Q62ATxtbnRAJ/XDYWHgVEUbU=";
-     };
- 
-     nativeBuildInputs = [
+Fixed

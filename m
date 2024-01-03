@@ -1,19 +1,30 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "tyalie" <tyalie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Idris2: introduce `idris2Packages`, `idris2api`, and the `buildIdris` helper.
-Date: Wed, 03 Jan 2024 05:20:06 +0000
-Message-ID: <278391.c1874860868@nixpkgs.nixlore.dev>
-In-Reply-To: <278391@nixpkgs.nixlore.dev>
-References: <278391@nixpkgs.nixlore.dev>
+Subject: nixos/zfs: how to specify custom import procedure
+Date: Wed, 03 Jan 2024 05:27:02 +0000
+Message-ID: <278418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278391#issuecomment-1874860868
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278418
+X-GitHub-Login: tyalie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278391` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+When I tried to follow the "ZFS on Root for NixOS" guide I hit upon the curious problem of having two `bpool` and `rpool` pools on my computer as I'm already running a ZFSonRoot with Ubuntu and I was trying out something new on an external flash drive.
 
-  1 package built:
+When doing so the system wouldn't boot as the `zfs import` statement would fail due to non-unique pool names. This can be fixed by either pinning the device or by using the pool ID (instead of the name).
 
-- idris2Packages.idris2
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. use two disks and create an rpool and/or bpool on each
+2. try to automatically mount one of them using the zfs driver
+
+### Expected behavior
+I would expect to be able to specify more clearly which pool I meant using other ways than just the name or at least be able to overwrite the `poolImport` function / supply a custom set of imports.
+
+### Notify maintainers
+@Luflosi @nikstur @pacien @JulienMalka @philiptaron
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/278418

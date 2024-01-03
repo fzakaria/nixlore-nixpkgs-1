@@ -1,53 +1,97 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomo" <68489118+Tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] craftos-pc: 2.7.5 -> 2.8
-Date: Wed, 03 Jan 2024 06:44:26 +0000
-Message-ID: <278432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] craftos-pc: 2.7.5 -> 2.8
+Date: Wed, 03 Jan 2024 06:44:27 +0000
+Message-ID: <278432.patch.436f194a7659@nixpkgs.nixlore.dev>
+In-Reply-To: <278432@nixpkgs.nixlore.dev>
+References: <278432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278432/commits/436f194a7659efa62ac6f7cba57803c531f5d79d
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update [CraftOS-PC](https://craftos-pc.cc) to 2.8.
-
-This release contains several breaking changes, and should **not** be backported.
-
 Changelog: https://github.com/MCJack123/craftos2/releases/tag/v2.8
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] ~~Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)~~ **Does not apply, no dependencies**
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This release contains several breaking changes, and should **not** be backported.
 ---
+ .../manual/release-notes/rl-2405.section.md   |  6 +++++
+ .../emulators/craftos-pc/default.nix          | 23 +++++++++++++++----
+ 2 files changed, 25 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278432
-base-commit: 6ce10ae92e8b3453055c521a17349ee35606b714
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index b347992031d9..36a645db4ebb 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -61,6 +61,12 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - The `kanata` package has been updated to v1.5.0, which includes [breaking changes](https://github.com/jtroo/kanata/releases/tag/v1.5.0).
+ 
++- The `craftos-pc` package has been updated to v2.8, which includes [breaking changes](https://github.com/MCJack123/craftos2/releases/tag/v2.8).
++  - Files are now handled in binary mode; this could break programs with embedded UTF-8 characters.
++  - The ROM was updated to match ComputerCraft version v1.109.2.
++  - The bundled Lua was updated to Lua v5.2, which includes breaking changes. See the [Lua manual](https://www.lua.org/manual/5.2/manual.html#8) for more information.
++  - The WebSocket API [was rewritten](https://github.com/MCJack123/craftos2/issues/337), which introduced breaking changes.
++
+ - The latest available version of Nextcloud is v28 (available as `pkgs.nextcloud28`). The installation logic is as follows:
+   - If [`services.nextcloud.package`](#opt-services.nextcloud.package) is specified explicitly, this package will be installed (**recommended**)
+   - If [`system.stateVersion`](#opt-system.stateVersion) is >=24.05, `pkgs.nextcloud28` will be installed by default.
+diff --git a/pkgs/applications/emulators/craftos-pc/default.nix b/pkgs/applications/emulators/craftos-pc/default.nix
+index b147af8d02b7..9c1c31c689ca 100644
+--- a/pkgs/applications/emulators/craftos-pc/default.nix
++++ b/pkgs/applications/emulators/craftos-pc/default.nix
+@@ -16,17 +16,17 @@
+ }:
+ 
+ let
+-  version = "2.7.5";
++  version = "2.8";
+   craftos2-lua = fetchFromGitHub {
+     owner = "MCJack123";
+     repo = "craftos2-lua";
+     rev = "v${version}";
+-    hash = "sha256-JMBsSoO/yTLw7K1Ri3BzKr5bz5UirXiPr/Q0YoMumhY=";
++    hash = "sha256-xuNcWt3Wnh3WlYe6pB4dvP3PY9S5ghL9QQombGn8iyY=";
+   };
+   craftos2-rom = fetchFromGitHub {
+     owner = "McJack123";
+     repo = "craftos2-rom";
+-    rev = "v${version}.1"; # Author released a hotfix; remove trailing '.1' on next update
++    rev = "v${version}";
+     hash = "sha256-WZs/KIdpqLLzvpH2hiJpe/AehluoQMtewBbAb4htz8k=";
+   };
+ in
+@@ -39,9 +39,18 @@ stdenv.mkDerivation rec {
+     owner = "MCJack123";
+     repo = "craftos2";
+     rev = "v${version}";
+-    hash = "sha256-t2yhSuNPFCF2NaQFWuN9Nos5ZPinAvecV6EZNO0Cy9I=";
++    hash = "sha256-nT/oN2XRU1Du1/IHlkRCzLqFwQ5s9Sr4FQs3ES+aPFs=";
+   };
+ 
++  patches = [
++    ( # Fixes CCEmuX. This is a one-character change that did not make it into the release.
++      fetchpatch {
++        url = "https://github.com/MCJack123/craftos2/commit/9ef7e16b69ead69b5fe076724842a1e24b3de058.patch";
++        hash = "sha256-SjNnsooDFt3JoVOO0xf6scrGXEQQmrQf91GY7VWaTOw=";
++      }
++    )
++  ];
++
+   buildInputs = [ patchelf poco openssl SDL2 SDL2_mixer ncurses libpng pngpp libwebp ];
+ 
+   preBuild = ''
+@@ -50,6 +59,12 @@ stdenv.mkDerivation rec {
+     make -C craftos2-lua linux
+   '';
+ 
++  buildPhase = ''
++    runHook preBuild
++    make
++    runHook postBuild
++  '';
++
+   dontStrip = true;
+ 
+   installPhase = ''

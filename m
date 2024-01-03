@@ -1,20 +1,51 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] build-support/buildenv: Hoist builder instantiation
-Date: Wed, 03 Jan 2024 23:33:11 +0000
-Message-ID: <278595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-support/buildenv: Hoist builder instantiation
+Date: Wed, 03 Jan 2024 23:33:12 +0000
+Message-ID: <278595.patch.83eeaf01fee5@nixpkgs.nixlore.dev>
+In-Reply-To: <278595@nixpkgs.nixlore.dev>
+References: <278595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278595/commits/83eeaf01fee58fdef9f509d72f1508e6af64c707
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #277335.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit dda7578745d1d5eddf70068a4a161b24fbe17751)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/278595
-base-commit: 26e9eafae1f68cb6dc34e2f5b6752972b1ca04da
+ pkgs/build-support/buildenv/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
+index 786a2ad5da02..560f59bcce7d 100644
+--- a/pkgs/build-support/buildenv/default.nix
++++ b/pkgs/build-support/buildenv/default.nix
+@@ -3,6 +3,13 @@
+ 
+ { buildPackages, runCommand, lib, substituteAll }:
+ 
++let
++  builder = substituteAll {
++    src = ./builder.pl;
++    inherit (builtins) storeDir;
++  };
++in
++
+ lib.makeOverridable
+ ({ name
+ 
+@@ -43,13 +50,6 @@ lib.makeOverridable
+ , meta ? {}
+ }:
+ 
+-let
+-  builder = substituteAll {
+-    src = ./builder.pl;
+-    inherit (builtins) storeDir;
+-  };
+-in
+-
+ runCommand name
+   rec {
+     inherit manifest ignoreCollisions checkCollisionContents passthru

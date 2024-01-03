@@ -1,27 +1,17 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dynamodb-local: init at 2023-12-14
-Date: Wed, 03 Jan 2024 09:23:31 +0000
-Message-ID: <278446.rc1440229908@nixpkgs.nixlore.dev>
-In-Reply-To: <278446.rc1440224203@nixpkgs.nixlore.dev>
-References: <278446@nixpkgs.nixlore.dev> <278446.rc1440224203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flarectl: 0.84.0 -> 0.85.0
+Date: Wed, 03 Jan 2024 09:31:58 +0000
+Message-ID: <278439.r1801648554@nixpkgs.nixlore.dev>
+In-Reply-To: <278439@nixpkgs.nixlore.dev>
+References: <278439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278446#discussion_r1440229908
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278439#pullrequestreview-1801648554
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dy/dynamodb-local/package.nix b/pkgs/by-name/dy/dynamodb-local/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin $out/share/dynamo-db-local
-> +    cp -r DynamoDBLocal* $out/share/dynamo-db-local
-> +
-> +    makeBinaryWrapper ${jre}/bin/java $out/bin/dynamo-db-local \
+Approved.
 
-makes sense 👍
+Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>

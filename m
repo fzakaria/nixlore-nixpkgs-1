@@ -1,52 +1,153 @@
-From: "camelpunch" <camelpunch@users.noreply.github.com>
+From: "Andrew Bruce" <me@andrewbruce.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elektroid: move to name-based directory package
-Date: Wed, 03 Jan 2024 10:29:49 +0000
-Message-ID: <278461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elektroid: move to name-based directory package
+Date: Wed, 03 Jan 2024 10:29:50 +0000
+Message-ID: <278461.patch.39d16c0d3005@nixpkgs.nixlore.dev>
+In-Reply-To: <278461@nixpkgs.nixlore.dev>
+References: <278461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278461/commits/39d16c0d30059773a3178f6d573e0785cf328205
 X-GitHub-Login: camelpunch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Move elektroid to [the by-name structure](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md) and remove from [all-packages.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix).
-
-No change to the package details.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ pkgs/applications/audio/elektroid/default.nix | 53 -------------------
+ pkgs/by-name/el/elektroid/package.nix         | 53 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 53 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/applications/audio/elektroid/default.nix
+ create mode 100644 pkgs/by-name/el/elektroid/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278461
-base-commit: 15341611e887dc5089ce0c0d5d0bced3d4da7e1c
+diff --git a/pkgs/applications/audio/elektroid/default.nix b/pkgs/applications/audio/elektroid/default.nix
+deleted file mode 100644
+index c76ba7f1c6e5..000000000000
+--- a/pkgs/applications/audio/elektroid/default.nix
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{ alsa-lib
+-, autoreconfHook
+-, fetchFromGitHub
+-, gtk3
+-, json-glib
+-, lib
+-, libpulseaudio
+-, libsamplerate
+-, libsndfile
+-, libzip
+-, pkg-config
+-, stdenv
+-, zlib
+-}:
+-
+-let
+-  version = "2.5.2";
+-in
+-stdenv.mkDerivation {
+-  inherit version;
+-
+-  pname = "elektroid";
+-
+-  src = fetchFromGitHub {
+-    owner = "dagargo";
+-    repo = "elektroid";
+-    rev = version;
+-    sha256 = "sha256-wpPHcrlCX7RD/TGH2Xrth+oCg98gMm035tfTBV70P+Y=";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    alsa-lib
+-    gtk3
+-    json-glib
+-    libpulseaudio
+-    libsamplerate
+-    libsndfile
+-    libzip
+-    zlib
+-  ];
+-
+-  meta = with lib; {
+-    description = "Sample and MIDI device manager";
+-    homepage = "https://github.com/dagargo/elektroid";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ camelpunch ];
+-  };
+-}
+diff --git a/pkgs/by-name/el/elektroid/package.nix b/pkgs/by-name/el/elektroid/package.nix
+new file mode 100644
+index 000000000000..c76ba7f1c6e5
+--- /dev/null
++++ b/pkgs/by-name/el/elektroid/package.nix
+@@ -0,0 +1,53 @@
++{ alsa-lib
++, autoreconfHook
++, fetchFromGitHub
++, gtk3
++, json-glib
++, lib
++, libpulseaudio
++, libsamplerate
++, libsndfile
++, libzip
++, pkg-config
++, stdenv
++, zlib
++}:
++
++let
++  version = "2.5.2";
++in
++stdenv.mkDerivation {
++  inherit version;
++
++  pname = "elektroid";
++
++  src = fetchFromGitHub {
++    owner = "dagargo";
++    repo = "elektroid";
++    rev = version;
++    sha256 = "sha256-wpPHcrlCX7RD/TGH2Xrth+oCg98gMm035tfTBV70P+Y=";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++
++  buildInputs = [
++    alsa-lib
++    gtk3
++    json-glib
++    libpulseaudio
++    libsamplerate
++    libsndfile
++    libzip
++    zlib
++  ];
++
++  meta = with lib; {
++    description = "Sample and MIDI device manager";
++    homepage = "https://github.com/dagargo/elektroid";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ camelpunch ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bd88f63c8a9f..1d757a8ed0f8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -667,8 +667,6 @@ with pkgs;
+ 
+   efficient-compression-tool = callPackage ../tools/compression/efficient-compression-tool { };
+ 
+-  elektroid = callPackage ../applications/audio/elektroid { };
+-
+   eludris = callPackage ../tools/misc/eludris {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };

@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oneVPL for intel gpus
-Date: Wed, 03 Jan 2024 09:00:35 +0000
-Message-ID: <264621.c1875034571@nixpkgs.nixlore.dev>
-In-Reply-To: <264621@nixpkgs.nixlore.dev>
-References: <264621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m17n_lib: 1.8.2 -> 1.8.4
+Date: Wed, 03 Jan 2024 13:36:01 +0000
+Message-ID: <264913.merged.1704288961@nixpkgs.nixlore.dev>
+In-Reply-To: <264913@nixpkgs.nixlore.dev>
+References: <264913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#issuecomment-1875034571
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264913
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> want those to exist
-
-Note that we have the possibility to do multiple outputs; we can have both the tools and the library without polluting users' systems.
+Merged into staging as cb15006276d761d4939d4c010ca849604e01ea20.

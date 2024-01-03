@@ -1,15 +1,27 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/pluginupdate.py: filter invalid XML characters
-Date: Wed, 03 Jan 2024 22:23:09 +0000
-Message-ID: <278509.merged.1704320589@nixpkgs.nixlore.dev>
-In-Reply-To: <278509@nixpkgs.nixlore.dev>
-References: <278509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codeium-nvim: use the correct version of codeium
+Date: Wed, 03 Jan 2024 22:28:38 +0000
+Message-ID: <278495.rc1441041729@nixpkgs.nixlore.dev>
+In-Reply-To: <278495.patch.1da1b52b0fe3@nixpkgs.nixlore.dev>
+References: <278495@nixpkgs.nixlore.dev> <278495.patch.1da1b52b0fe3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278495#discussion_r1441041729
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15373e4b9d0e77424e611b81318a2475dfe62c13.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -315,17 +315,78 @@
+> [...]
+>      '';
+> +
+> +    doCheck = true;
+> +    checkInputs = [ jq ];
+> +    checkPhase = ''
+> +      runHook preCheck
+> +
+> +      expected_codeium_version=$(cat lua/codeium/versions.json | jq -r '.version')
+
+the call to cat is useless: `jq -r '.version' lua/codeium/versions.json`

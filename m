@@ -1,69 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/24] python311Packages.screenlogicpy: refactor
-Date: Wed, 03 Jan 2024 21:08:14 +0000
-Message-ID: <278571.patch.96d462c4384d@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/24] python311Packages.zwave-js-server-python: 0.54.0 -> 0.55.2
+Date: Wed, 03 Jan 2024 21:08:15 +0000
+Message-ID: <278571.patch.41dd43f50a9a@nixpkgs.nixlore.dev>
 In-Reply-To: <278571@nixpkgs.nixlore.dev>
 References: <278571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278571/commits/96d462c4384da96321313f425e7a87a4e1a706a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278571/commits/41dd43f50a9a989823e42d45ed30c03e7508bb61
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/home-assistant-libs/zwave-js-server-python/releases/tag/0.55.2
 ---
- .../python-modules/screenlogicpy/default.nix     | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ .../python-modules/zwave-js-server-python/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/screenlogicpy/default.nix b/pkgs/development/python-modules/screenlogicpy/default.nix
-index 8a7d10f4932a..3d3f7d230261 100644
---- a/pkgs/development/python-modules/screenlogicpy/default.nix
-+++ b/pkgs/development/python-modules/screenlogicpy/default.nix
-@@ -4,23 +4,28 @@
- , fetchFromGitHub
- , pythonOlder
- , pytest-asyncio
-+, setuptools
- , pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/zwave-js-server-python/default.nix b/pkgs/development/python-modules/zwave-js-server-python/default.nix
+index fbddedbe867f..b987e5498941 100644
+--- a/pkgs/development/python-modules/zwave-js-server-python/default.nix
++++ b/pkgs/development/python-modules/zwave-js-server-python/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "screenlogicpy";
-   version = "0.10.0";
--  format = "setuptools";
-+  pyproject = true;
+   pname = "zwave-js-server-python";
+-  version = "0.54.0";
++  version = "0.55.2";
+   pyproject = true;
  
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "dieselrabbit";
--    repo = pname;
-+    repo = "screenlogicpy";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-pilPmHE5amCQ/mGTy3hJqtSEElx7SevQpeMJZKYv7BA=";
+   disabled = pythonOlder "3.11";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-FdA8GHwe/An53CqPxE6QUwXTxk3HSqLBrk1dMaVWamA=";
++    hash = "sha256-yZlYsaN9j8WVtxWIXeH4Jqyo0xpDOC+2DCE8UA1c9h8=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     async-timeout
-   ];
-@@ -32,11 +37,12 @@ buildPythonPackage rec {
- 
-   disabledTests = [
-     # Tests require network access
--    "test_gateway_discovery"
-     "test_async_discovery"
--    "test_gateway"
-     "test_async"
-     "test_asyncio_gateway_discovery"
-+    "test_discovery_async_discover"
-+    "test_gateway_discovery"
-+    "test_gateway"
-   ];
- 
-   pythonImportsCheck = [
+   nativeBuildInputs = [

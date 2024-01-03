@@ -1,13 +1,13 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dc3dd: init at 7.3.1
-Date: Wed, 03 Jan 2024 21:49:06 +0000
-Message-ID: <277966.rc1440992398@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jan 2024 22:11:31 +0000
+Message-ID: <277966.rc1441012876@nixpkgs.nixlore.dev>
 In-Reply-To: <277966.rc1440988978@nixpkgs.nixlore.dev>
 References: <277966@nixpkgs.nixlore.dev> <277966.rc1440988978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277966#discussion_r1440992398
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277966#discussion_r1441012876
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-Is it used for what?
+For creating two "packages", the one containing the files themselves and the other containing the manpages only.
+
+This is useful, among many things, to reduce the size of installed filesets (minimal ISOs were a typical use case) and for some special applications like online manpage renderers.

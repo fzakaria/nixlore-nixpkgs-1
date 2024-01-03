@@ -1,23 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.asyncsleepiq: 1.4.0 -> 1.4.1
-Date: Wed, 03 Jan 2024 13:32:23 +0000
-Message-ID: <277798.c1875377950@nixpkgs.nixlore.dev>
-In-Reply-To: <277798@nixpkgs.nixlore.dev>
-References: <277798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gprename: init at 20230429
+Date: Wed, 03 Jan 2024 13:44:58 +0000
+Message-ID: <277935.rc1440468573@nixpkgs.nixlore.dev>
+In-Reply-To: <277935.rc1440439908@nixpkgs.nixlore.dev>
+References: <277935@nixpkgs.nixlore.dev> <277935.rc1440439908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277798#issuecomment-1875377950
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277935#discussion_r1440468573
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277798` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/gp/gprename/package.nix b/pkgs/by-name/gp/gprename/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +        lib.makeSearchPath "/lib/girepository-1.0" [
+> +          gtk3
+> +          pango.out
+> +          harfbuzz
+> +          gdk-pixbuf
+> +          at-spi2-atk
+> +        ]
+> +      }
 
-  5 packages built:
-
-- home-assistant-component-tests.sleepiq
-- python310Packages.asyncsleepiq
-- python310Packages.asyncsleepiq.dist
-- python311Packages.asyncsleepiq
-- python311Packages.asyncsleepiq.dist
+We could, but when adding dependencies in future versions or if I missed something, the diff would be less readable.
+While there is still discussion in RFC 166 on when lists should be expanded, I think 5 elements is more than enough.

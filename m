@@ -1,39 +1,25 @@
-From: "Bryan Richter" <b@chreekat.net>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshd: Use top-level ports in config check when needed
-Date: Wed, 03 Jan 2024 15:25:41 +0000
-Message-ID: <278505.patch.d7d2e2978b2b@nixpkgs.nixlore.dev>
-In-Reply-To: <278505@nixpkgs.nixlore.dev>
-References: <278505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.4.0 -> 2.5.0
+Date: Wed, 03 Jan 2024 15:26:27 +0000
+Message-ID: <278339.r1802419574@nixpkgs.nixlore.dev>
+In-Reply-To: <278339@nixpkgs.nixlore.dev>
+References: <278339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278505/commits/d7d2e2978b2b00f952995799976adc4507fb0bb2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278339#pullrequestreview-1802419574
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, if a listenAddress was specified without a `port`, the check
-would fail.
+Approved.
 
-(cherry picked from commit e797aaea0bca078f54868950128bdf16721eaa59)
----
- nixos/modules/services/networking/ssh/sshd.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+LGTM
 
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index f54ce5917438..39793922ab51 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -674,7 +674,11 @@ in
-           (lport: "sshd -G -T -C lport=${toString lport} -f ${sshconf} > /dev/null")
-           cfg.ports}
-         ${concatMapStringsSep "\n"
--          (la: "sshd -G -T -C ${escapeShellArg "laddr=${la.addr},lport=${toString la.port}"} -f ${sshconf} > /dev/null")
-+          (la:
-+            concatMapStringsSep "\n"
-+              (port: "sshd -G -T -C ${escapeShellArg "laddr=${la.addr},lport=${toString port}"} -f ${sshconf} > /dev/null")
-+              (if la.port != null then [ la.port ] else cfg.ports)
-+          )
-           cfg.listenAddresses}
-         touch $out
-       '')
+Result of `nixpkgs-review pr 278339` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fastfetch
+
+Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>

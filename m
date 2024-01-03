@@ -1,53 +1,106 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sshd: fix socket activated ports when using ListenAddress
-Date: Wed, 03 Jan 2024 18:43:46 +0000
-Message-ID: <278539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sshd: fix socket activated ports when using ListenAddress
+Date: Wed, 03 Jan 2024 18:43:47 +0000
+Message-ID: <278539.patch.7e45990c06ad@nixpkgs.nixlore.dev>
+In-Reply-To: <278539@nixpkgs.nixlore.dev>
+References: <278539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278539/commits/7e45990c06adc32b7aaf196b36b20001c5f8ce42
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Noticed that issue while reviewing #275633: when declaring
+`ListenAddress host` without a port, all ports declared by
+`Port`/`cfg.ports` will be used with `host` according to
+`sshd_config(5)`.
 
-## Description of changes
-Noticed that issue while reviewing #275633: when declaring `ListenAddress host` without a port, all ports declared by `Port`/`cfg.ports` will be used with `host` according to `sshd_config(5)`.
-
-However, if this is done and socket activation is used, only a socket for port 22 is created instead of a sockets for each port from `Port`/`cfg.ports`. This patch corrects that behavior.
+However, if this is done and socket activation is used, only a socket
+for port 22 is created instead of a sockets for each port from
+`Port`/`cfg.ports`. This patch corrects that behavior.
 
 Also added a regression test for this case.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/services/networking/ssh/sshd.nix  |  6 +++-
+ nixos/tests/openssh.nix                       | 28 ++++++++++++++++++-
+ 2 files changed, 32 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278539
-base-commit: c1e77340a34a10cf180b23cd556914ce7f8b2d09
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index 39793922ab51..aca8343b7d59 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -600,7 +600,11 @@ in
+           { description = "SSH Socket";
+             wantedBy = [ "sockets.target" ];
+             socketConfig.ListenStream = if cfg.listenAddresses != [] then
+-              map (l: "${l.addr}:${toString (if l.port != null then l.port else 22)}") cfg.listenAddresses
++              concatMap
++                ({ addr, port }:
++                  if port != null then [ "${addr}:${toString port}" ]
++                  else map (p: "${addr}:${toString p}") cfg.ports)
++                cfg.listenAddresses
+             else
+               cfg.ports;
+             socketConfig.Accept = true;
+diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
+index 799497477993..8074fd2ed483 100644
+--- a/nixos/tests/openssh.nix
++++ b/nixos/tests/openssh.nix
+@@ -34,6 +34,19 @@ in {
+         ];
+       };
+ 
++    server-lazy-socket = {
++      virtualisation.vlans = [ 1 2 ];
++      services.openssh = {
++        enable = true;
++        startWhenNeeded = true;
++        ports = [ 2222 ];
++        listenAddresses = [ { addr = "0.0.0.0"; } ];
++      };
++      users.users.root.openssh.authorizedKeys.keys = [
++        snakeOilPublicKey
++      ];
++    };
++
+     server-localhost-only =
+       { ... }:
+ 
+@@ -96,7 +109,9 @@ in {
+       };
+ 
+     client =
+-      { ... }: { };
++      { ... }: {
++        virtualisation.vlans = [ 1 2 ];
++      };
+ 
+   };
+ 
+@@ -109,6 +124,7 @@ in {
+ 
+     server_lazy.wait_for_unit("sshd.socket", timeout=30)
+     server_localhost_only_lazy.wait_for_unit("sshd.socket", timeout=30)
++    server_lazy_socket.wait_for_unit("sshd.socket", timeout=30)
+ 
+     with subtest("manual-authkey"):
+         client.succeed("mkdir -m 700 /root/.ssh")
+@@ -145,6 +161,16 @@ in {
+             timeout=30
+         )
+ 
++    with subtest("socket activation on a non-standard port"):
++        client.succeed(
++            "cat ${snakeOilPrivateKey} > privkey.snakeoil"
++        )
++        client.succeed("chmod 600 privkey.snakeoil")
++        client.succeed(
++            "ssh -p 2222 -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil root@192.168.2.4 true",
++            timeout=30
++        )
++
+     with subtest("configured-authkey"):
+         client.succeed(
+             "cat ${snakeOilPrivateKey} > privkey.snakeoil"

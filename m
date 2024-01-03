@@ -1,49 +1,66 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prismlauncher: better document withWaylandGLFW
-Date: Wed, 03 Jan 2024 21:12:15 +0000
-Message-ID: <278573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prismlauncher: better document withWaylandGLFW
+Date: Wed, 03 Jan 2024 21:12:16 +0000
+Message-ID: <278573.patch.8d9f5847f03a@nixpkgs.nixlore.dev>
+In-Reply-To: <278573@nixpkgs.nixlore.dev>
+References: <278573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278573/commits/8d9f5847f03a7d27a6e39c727a500f198c35a61d
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I feel the current comment is a bit too verbose in technical details, while not providing a proper explanation of what this does for users or how to benefit from it. As for the technical details, I believe the shorter comments added still do their job in explaining why we need to use a shell wrapper for this, while also not introducing extra variables (that are under all circumstances equivalent) into the expression.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/prismlauncher/wrapper.nix | 23 ++++++++++-------------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278573
-base-commit: 1fe96824913a263421c4bb2884ad748df46070de
+diff --git a/pkgs/games/prismlauncher/wrapper.nix b/pkgs/games/prismlauncher/wrapper.nix
+index 9f9913e67f84..dafe7276af88 100644
+--- a/pkgs/games/prismlauncher/wrapper.nix
++++ b/pkgs/games/prismlauncher/wrapper.nix
+@@ -30,10 +30,13 @@
+ , textToSpeechSupport ? stdenv.isLinux
+ , controllerSupport ? stdenv.isLinux
+ 
+-# The flag `withWaylandGLFW` enables runtime-checking of `WAYLAND_DISPLAY`;
+-# if the option is enabled, a patched version of GLFW will be added to
+-# `LD_LIBRARY_PATH` so that the launcher can use the correct one
+-# depending on the desktop environment used.
++  # Adds `glfw-wayland-minecraft` to `LD_LIBRARY_PATH`
++  # when launched on wayland, allowing for the game to be run natively.
++  # Make sure to enable "Use system installation of GLFW" in instance settings
++  # for this to take effect
++  #
++  # Warning: This build of glfw may be unstable, and the launcher
++  # itself can take slightly longer to start
+ , withWaylandGLFW ? false
+ 
+ , jdks ? [ jdk17 jdk8 ]
+@@ -44,14 +47,6 @@
+ assert lib.assertMsg (withWaylandGLFW -> stdenv.isLinux) "withWaylandGLFW is only available on Linux";
+ 
+ let
+-  # By default, this package uses a binary wrapper for `wrapQtAppsHook`.
+-  # Enabling `shellWrapper` will add `makeWrapper` to `nativeBuildInputs`,
+-  # causing `wrapQtAppsHook` to output a shell wrapper instead.
+-  # This is needed for checking environment variables at runtime
+-  # and modifying others if necessary (see above option for example).
+-  # Warning: This can make the program start slower, by about four milliseconds.
+-  shellWrapper = withWaylandGLFW;
+-
+   prismlauncher' = prismlauncher-unwrapped.override {
+     inherit msaClientID gamemodeSupport;
+   };
+@@ -65,7 +60,9 @@ symlinkJoin {
+   nativeBuildInputs = [
+     wrapQtAppsHook
+   ]
+-  ++ lib.optional shellWrapper makeWrapper;
++  # purposefully using a shell wrapper here for variable expansion
++  # see https://github.com/NixOS/nixpkgs/issues/172583
++  ++ lib.optional withWaylandGLFW makeWrapper;
+ 
+   buildInputs = [
+     qtbase

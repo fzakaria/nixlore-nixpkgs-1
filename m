@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swagger-codegen3: 3.0.50 -> 3.0.51
-Date: Wed, 03 Jan 2024 14:47:53 +0000
-Message-ID: <273061.merged.1704293273@nixpkgs.nixlore.dev>
-In-Reply-To: <273061@nixpkgs.nixlore.dev>
-References: <273061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vitess: 17.0.3 -> 18.0.2
+Date: Wed, 03 Jan 2024 14:52:07 +0000
+Message-ID: <273171.merged.1704293527@nixpkgs.nixlore.dev>
+In-Reply-To: <273171@nixpkgs.nixlore.dev>
+References: <273171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273171
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd00dda64c71f0e88626d1015c030d33bfd62267.
+Merged into master as 3489e4246e82d5449b8dfe5c684f308561886fa1.

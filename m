@@ -1,17 +1,20 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_invidious:_error_message_advises_to_set_`services.invidious?= =?utf-8?q?.database.user`_which_doesn=E2=80=99t_exist?=
-Date: Wed, 03 Jan 2024 15:17:54 +0000
-Message-ID: <278480.c1875535622@nixpkgs.nixlore.dev>
-In-Reply-To: <278480@nixpkgs.nixlore.dev>
-References: <278480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] home-manager: 2023-09-14 -> unstable-2023-12-31
+Date: Wed, 03 Jan 2024 15:18:51 +0000
+Message-ID: <278504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278480#issuecomment-1875535622
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278504
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Super. Can you please look at the PR and tell me if the improved language would have solved your issue?
+Bot-based backport to `release-23.11`, triggered by a label in #273694.
 
-https://github.com/NixOS/nixpkgs/pull/278501/files
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278504
+base-commit: d45794fd254a7da62cc2d3c4f54a1d65e39760d9

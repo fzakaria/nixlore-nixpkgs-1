@@ -1,36 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] okteta: 0.26.14 -> 0.26.15
-Date: Wed, 03 Jan 2024 06:55:34 +0000
-Message-ID: <278435.patch.bb07748f12f8@nixpkgs.nixlore.dev>
-In-Reply-To: <278435@nixpkgs.nixlore.dev>
-References: <278435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.1.9 -> 0.1.11
+Date: Wed, 03 Jan 2024 06:55:51 +0000
+Message-ID: <278434.c1874924850@nixpkgs.nixlore.dev>
+In-Reply-To: <278434@nixpkgs.nixlore.dev>
+References: <278434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278435/commits/bb07748f12f8e99cbb33122c7fdd0a353e8cfd11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278434#issuecomment-1874924850
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/okteta/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 278434` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/okteta/default.nix b/pkgs/applications/editors/okteta/default.nix
-index 3b20e5c815d5..d42e6f6eb675 100644
---- a/pkgs/applications/editors/okteta/default.nix
-+++ b/pkgs/applications/editors/okteta/default.nix
-@@ -4,11 +4,11 @@
- 
- mkDerivation rec {
-   pname = "okteta";
--  version = "0.26.14";
-+  version = "0.26.15";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/okteta/${version}/src/${pname}-${version}.tar.xz";
--    sha256 = "sha256-2bvspG3lecKlcN/+YPRmFKQCu/jhckafeSo272iE+9k=";
-+    sha256 = "sha256-BTNQDvcGjBJG4hj1N69yboNth4/ydeOS7T2KiqbPfGM=";
-   };
- 
-   nativeBuildInputs = [ qtscript extra-cmake-modules kdoctools ];
+  4 packages marked as broken and skipped:
+
+- python310Packages.pydantic-settings
+- python310Packages.pydantic-settings.dist
+- python311Packages.pydantic-settings
+- python311Packages.pydantic-settings.dist
+
+  14 packages built:
+
+- emacsPackages.lsp-bridge
+- nbqa
+- nbqa.dist
+- python310Packages.pytest-examples
+- python310Packages.pytest-examples.dist
+- python310Packages.python-lsp-ruff
+- python310Packages.python-lsp-ruff.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist

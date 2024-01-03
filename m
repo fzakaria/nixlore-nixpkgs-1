@@ -1,29 +1,33 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins: update on 2024-01-03
-Date: Wed, 03 Jan 2024 12:17:23 +0000
-Message-ID: <278464.c1875283393@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jan 2024 12:22:40 +0000
+Message-ID: <278464.c1875289425@nixpkgs.nixlore.dev>
 In-Reply-To: <278464@nixpkgs.nixlore.dev>
 References: <278464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278464#issuecomment-1875283393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278464#issuecomment-1875289425
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278464` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 278464` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package marked as broken and skipped:
 
 - vimPlugins.image-nvim
 
-  170 packages built:
+  2 packages failed to build:
+
+- vimPlugins.YouCompleteMe
+- vimPlugins.himalaya-vim
+
+  168 packages built:
 
 - vimPlugins.ChatGPT-nvim
 - vimPlugins.LeaderF
 - vimPlugins.SchemaStore-nvim
-- vimPlugins.YouCompleteMe
 - vimPlugins.alpha-nvim
 - vimPlugins.barbecue-nvim
 - vimPlugins.better-escape-nvim
@@ -66,7 +70,6 @@ Result of `nixpkgs-review pr 278464` run on aarch64-linux [1](https://github.com
 - vimPlugins.harpoon
 - vimPlugins.harpoon2
 - vimPlugins.haskell-tools-nvim
-- vimPlugins.himalaya-vim
 - vimPlugins.hop-nvim
 - vimPlugins.hotpot-nvim
 - vimPlugins.hover-nvim

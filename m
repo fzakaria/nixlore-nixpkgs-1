@@ -1,27 +1,27 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ndi: 5.5.2 -> 5.6.0
-Date: Wed, 03 Jan 2024 15:39:20 +0000
-Message-ID: <272073.rc1440596204@nixpkgs.nixlore.dev>
-In-Reply-To: <272073.rc1439455703@nixpkgs.nixlore.dev>
-References: <272073@nixpkgs.nixlore.dev> <272073.rc1439455703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citations: 0.5.2 -> 0.6.2 fix build
+Date: Wed, 03 Jan 2024 15:43:03 +0000
+Message-ID: <272225.rc1440600180@nixpkgs.nixlore.dev>
+In-Reply-To: <272225.rc1415753863@nixpkgs.nixlore.dev>
+References: <272225@nixpkgs.nixlore.dev> <272225.rc1415753863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272073#discussion_r1440596204
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272225#discussion_r1440600180
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ndi/default.nix b/pkgs/development/libraries/ndi/default.nix
-> @@ -35,20 +40,20 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/misc/citations/default.nix b/pkgs/applications/misc/citations/default.nix
+> @@ -22,21 +22,18 @@
 > [...]
-> +    mv bin/${ndiPlatform} $out/bin
->      for i in $out/bin/*; do
-> +      if [ -L "$i" ]; then continue; fi
->        patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$i"
->      done
->      patchelf --set-rpath "${avahi}/lib:${stdenv.cc.libc}/lib" $out/bin/ndi-record
-> -    mv lib/x86_64-linux-gnu $out/lib
-> +    mv lib/${ndiPlatform} $out/lib
+>      repo = finalAttrs.pname;
+>      rev = finalAttrs.version;
+> -    hash = "sha256-QofsVqulFMiyYKci2vHdQAUJoIIgnPyTRizoBDvYG+g=";
+> +    hash = "sha256-RV9oQcXzRsNcvZc/8Xt7qZ/88DvHofC2Av0ftxzeF6Q=";
+>    };
+>  
+>    cargoDeps = rustPlatform.importCargoLock {
+>      lockFile = ./Cargo.lock;
 
-No, otherwise you'd ship binaries for foreign architectures that wouldn't be used.
+Still not fixed...

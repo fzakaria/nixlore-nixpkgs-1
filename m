@@ -1,24 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdrop: 0.2.4 -> 0.3.0
-Date: Wed, 03 Jan 2024 10:45:22 +0000
-Message-ID: <277499.c1875168428@nixpkgs.nixlore.dev>
-In-Reply-To: <277499@nixpkgs.nixlore.dev>
-References: <277499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] update-melpa: try to fix some compatiblility issues on cl-lib and url-retrive.
+Date: Wed, 03 Jan 2024 10:53:51 +0000
+Message-ID: <277455.rc1440317720@nixpkgs.nixlore.dev>
+In-Reply-To: <277455.rc1440245032@nixpkgs.nixlore.dev>
+References: <277455@nixpkgs.nixlore.dev> <277455.rc1440245032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277499#issuecomment-1875168428
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277455#discussion_r1440317720
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-melpa.el b/pkgs/applications/editors/emacs/elisp-packages/update-melpa.el
+> @@ -257,10 +257,8 @@ return Promise to resolve in that process."
+>        url (lambda (status)
+>              (funcall resolve (condition-case err
+>                                   (progn
+> -                                   (goto-char (point-min))
+> -                                   (search-forward "\n\n")
+> -                                   (message (buffer-substring (point-min) (point)))
+> -                                   (delete-region (point-min) (point))
+> +                                   (message "%S" (url-http-parse-headers))
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-277499-to-release-23.11 origin/release-23.11
-cd .worktree/backport-277499-to-release-23.11
-git switch --create backport-277499-to-release-23.11
-git cherry-pick -x 013b3f32abd78bac9e3eaefc0233b75ffe396bca
-```
+You are right. The header contents should be logged instead. I pushed a commit for it.

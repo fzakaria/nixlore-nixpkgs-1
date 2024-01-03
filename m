@@ -1,18 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cloudflare: 2.14.2 -> 2.16.0
-Date: Wed, 03 Jan 2024 02:40:05 +0000
-Message-ID: <275203.r1801300602@nixpkgs.nixlore.dev>
-In-Reply-To: <275203@nixpkgs.nixlore.dev>
-References: <275203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnucash: 5.4 -> 5.5
+Date: Wed, 03 Jan 2024 05:46:16 +0000
+Message-ID: <275378.rc1440093896@nixpkgs.nixlore.dev>
+In-Reply-To: <275378.rc1438543038@nixpkgs.nixlore.dev>
+References: <275378@nixpkgs.nixlore.dev> <275378.rc1438543038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275203#pullrequestreview-1801300602
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275378#discussion_r1440093896
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/office/gnucash/update.sh b/pkgs/applications/office/gnucash/update.sh
+> @@ -0,0 +1,24 @@
+> [...]
+> +fi
+> +
+> +old_src_hash=$(nix-instantiate --eval -A gnucash.src.outputHash | tr -d '"')
+> +old_src_doc_hash=$(nix-instantiate --eval -A gnucash.docs.src.outputHash | tr -d '"')
+> +
+> +src_hash=$(nix-prefetch-url https://github.com/Gnucash/gnucash/releases/download/$latest_version/gnucash-$latest_version.tar.bz2)
+> +src_hash=$(nix-hash --to-sri --type sha256 "$src_hash")
+> +src_doc_hash=$(nix-prefetch-github Gnucash gnucash-docs --rev "$latest_version" | jq -r .sha256)
 
-Needs to adjust propagatedBuildInputs.
-https://github.com/cloudflare/python-cloudflare/commit/d6ae4eaed86bb8e3df4a68a91ccfdb2cd3ea032d
+Well, 23.05 support [just ended 2023-12-31](https://nixos.org/manual/nixos/stable/release-notes#sec-release-23.05), so requiring that package maintainers running update scripts be on a supported release (or unstable/master) seems fine.

@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stylelint: 15.10.3 -> 16.1.0
-Date: Wed, 03 Jan 2024 17:48:26 +0000
-Message-ID: <276337.merged.1704304106@nixpkgs.nixlore.dev>
-In-Reply-To: <276337@nixpkgs.nixlore.dev>
-References: <276337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo-font: 0.77 -> 0.80
+Date: Wed, 03 Jan 2024 17:49:18 +0000
+Message-ID: <276347.merged.1704304158@nixpkgs.nixlore.dev>
+In-Reply-To: <276347@nixpkgs.nixlore.dev>
+References: <276347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276347
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f5414fac59184ca7ce6e28976ad2542ad079dbe.
+Merged into master as 2735347f4c428113768462729fcae78ff8f63b59.

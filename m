@@ -1,81 +1,104 @@
-From: "D3vil0p3r" <crazysnob@live.it>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libguytools: init at 2.1.0
-Date: Wed, 03 Jan 2024 17:38:42 +0000
-Message-ID: <278529.patch.168d5617a278@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] guymager: init at 0.8.13
+Date: Wed, 03 Jan 2024 17:38:43 +0000
+Message-ID: <278529.patch.bceebe8702d0@nixpkgs.nixlore.dev>
 In-Reply-To: <278529@nixpkgs.nixlore.dev>
 References: <278529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278529/commits/168d5617a2787c0857aef609355578301fd19c73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278529/commits/bceebe8702d0fcf74d4e9cf5295fc4e78c0ea5e8
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libguytools/package.nix | 56 +++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/li/libguytools/package.nix
+ pkgs/by-name/gu/guymager/package.nix | 79 ++++++++++++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+ create mode 100644 pkgs/by-name/gu/guymager/package.nix
 
-diff --git a/pkgs/by-name/li/libguytools/package.nix b/pkgs/by-name/li/libguytools/package.nix
+diff --git a/pkgs/by-name/gu/guymager/package.nix b/pkgs/by-name/gu/guymager/package.nix
 new file mode 100644
-index 000000000000..b882a1eb2ab0
+index 000000000000..27700c07f486
 --- /dev/null
-+++ b/pkgs/by-name/li/libguytools/package.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/by-name/gu/guymager/package.nix
+@@ -0,0 +1,79 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  libsForQt5,
++  dpkg,
++  parted,
++  udev,
++  libewf-legacy,
++  libbfio,
++  libguytools,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libguytools";
-+  version = "2.1.0";
++  pname = "guymager";
++  version = "0.8.13";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/project/libguytools/libguytools/LatestSource/tools-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-eVYvjo2wKW2g9/9hL9nbQa1FRWDMMqMHok0V/adPHVY=";
++    url = "mirror://sourceforge/project/guymager/guymager/LatestSource/guymager-${finalAttrs.version}.tar.gz";
++    hash = "sha256-xDsQ/d6fyfLOr4uXpdoqMljfFrVgQTUu0t2e5opcaRg=";
 +  };
-+
-+  qmakeFlags = [
-+    "trunk.pro"
-+    "toolsstatic.pro"
-+  ];
 +
 +  enableParallelBuilding = true;
 +
 +  nativeBuildInputs = [
++    dpkg
 +    libsForQt5.qmake
++    libsForQt5.qttools
 +    libsForQt5.wrapQtAppsHook
 +  ];
-+  dontWrapQtApps = true;
-+  buildInputs = [ libsForQt5.qtbase ];
++  buildInputs = [
++    libsForQt5.qtbase
++    libewf-legacy
++    libbfio
++    libguytools
++    parted
++    udev
++  ];
 +
 +  postPatch = ''
-+    sed -i "/dpkg-buildflags/d" tools.pro
-+    patchShebangs create_version_file.sh
-+  '';
-+
-+  preConfigure = ''
-+    ./create_version_file.sh
++    patchShebangs compileinfo.sh
++    substituteInPlace manuals/guymager_body.1 config.cpp \
++      --replace-fail "/etc/guymager/guymager.cfg" "$out/share/guymager/guymager.cfg"
++    substituteInPlace compileinfo.sh \
++      --replace-fail " debian/changelog" "" \
++      --replace-fail "dpkg-parsechangelog" "dpkg-parsechangelog -l changelog"
++    substituteInPlace threadscan.cpp \
++    --replace-fail '/lib,/usr/lib,/usr/lib64,/usr/local/lib' '${
++      builtins.replaceStrings [ ":" ] [ "," ] (
++        lib.makeLibraryPath [
++          udev
++          parted
++        ]
++      )
++    }'
++    substituteInPlace org.freedesktop.guymager.policy guymager.pro main.cpp guymager.cfg \
++      --replace-fail /usr $out
 +  '';
 +
 +  installPhase = ''
 +    runHook preInstall
-+    mkdir -p $out
-+    cp -r lib $out/
-+    cp -r include $out/
++    mkdir -p $out/{bin,share}
++    make clean
++    rm -rf *.cpp *.h *.pro
++    cp -aR . "$out/share/guymager/"
++    makeWrapper $out/share/guymager/guymager $out/bin/guymager
 +    runHook postInstall
 +  '';
 +
 +  meta = {
-+    description = "Small programming toolbox";
-+    mainProgram = "libguytools";
-+    homepage = "https://libguytools.sourceforge.io";
++    description = "Forensic imager for media acquisition";
++    mainProgram = "guymager";
++    homepage = "https://guymager.sourceforge.io";
 +    maintainers = with lib.maintainers; [ d3vil0p3r ];
 +    platforms = lib.platforms.linux;
-+    license = lib.licenses.gpl2Plus;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.gpl2Only;
 +  };
 +})

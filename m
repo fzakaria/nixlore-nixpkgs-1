@@ -1,63 +1,47 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "tautologicc" <tautologicc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tesseract4: fix `gcc-13` build failure
-Date: Wed, 03 Jan 2024 22:54:29 +0000
-Message-ID: <278591.patch.03b5cd0858c2@nixpkgs.nixlore.dev>
-In-Reply-To: <278591@nixpkgs.nixlore.dev>
-References: <278591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.porkbun: init at 0.2.5
+Date: Wed, 03 Jan 2024 22:55:13 +0000
+Message-ID: <278592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278591/commits/03b5cd0858c204b873d4bbd87bfedbd68a76859c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278592
+X-GitHub-Login: tautologicc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `tesseract4` fails the build on `staging-next` as
-https://hydra.nixos.org/build/245356748:
+## Description of changes
 
-    In file included from points.cpp:24:
-    ../../src/ccutil/helpers.h:40:17: error: 'uint64_t' has not been declared
-       40 |   void set_seed(uint64_t seed) {
-          |                 ^~~~~~~~
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/graphics/tesseract/tesseract4.nix | 8 ++++++++
- pkgs/top-level/all-packages.nix                     | 7 +++----
- 2 files changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/graphics/tesseract/tesseract4.nix b/pkgs/applications/graphics/tesseract/tesseract4.nix
-index aecdf58186d0..5bd682988526 100644
---- a/pkgs/applications/graphics/tesseract/tesseract4.nix
-+++ b/pkgs/applications/graphics/tesseract/tesseract4.nix
-@@ -16,6 +16,14 @@ stdenv.mkDerivation rec {
-   # great, but tesseract4's days are numbered anyway
-   postPatch = ''
-     sed -i '/allheaders.h/a#include "pix_internal.h"' src/textord/devanagari_processing.cpp
-+
-+    # gcc-13 compat fix, simulate this upstream patch:
-+    #   https://github.com/tesseract-ocr/tesseract/commit/17e795aaae7d40dbcb7d3365835c2f55ecc6355d.patch
-+    #   https://github.com/tesseract-ocr/tesseract/commit/c0db7b7e930322826e09981360e39fdbd16cc9b0.patch
-+
-+    sed -i src/ccutil/helpers.h -e '1i #include <climits>'
-+    sed -i src/ccutil/helpers.h -e '1i #include <cstdint>'
-+    sed -i src/dict/matchdefs.h -e '1i #include <cstdint>'
-   '';
- 
-   enableParallelBuilding = true;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6c697a6e2b05..75050a2a469f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35757,10 +35757,9 @@ with pkgs;
- 
-   tessen = callPackage ../tools/security/tessen { };
- 
--  inherit (lib.mapAttrs (_: disable-warnings-if-gcc13)
--    (callPackage ../applications/graphics/tesseract {
--      inherit (darwin.apple_sdk.frameworks) Accelerate CoreGraphics CoreVideo;
--    }))
-+  inherit (callPackage ../applications/graphics/tesseract {
-+    inherit (darwin.apple_sdk.frameworks) Accelerate CoreGraphics CoreVideo;
-+  })
-     tesseract3
-     tesseract4
-     tesseract5;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278592
+base-commit: a1969899b173aeae354f62be81cf473b0fdc793f

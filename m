@@ -1,28 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlelf: init at 0.3
-Date: Wed, 03 Jan 2024 23:15:05 +0000
-Message-ID: <278142.rc1441079044@nixpkgs.nixlore.dev>
-In-Reply-To: <278142.rc1439473546@nixpkgs.nixlore.dev>
-References: <278142@nixpkgs.nixlore.dev> <278142.rc1439473546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] jupyter.lib: init
+Date: Wed, 03 Jan 2024 23:18:47 +0000
+Message-ID: <278315.rc1441081662@nixpkgs.nixlore.dev>
+In-Reply-To: <278315.patch.cb1e1c53a279@nixpkgs.nixlore.dev>
+References: <278315@nixpkgs.nixlore.dev> <278315.patch.cb1e1c53a279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278142#discussion_r1441079044
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278315#discussion_r1441081662
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sq/sqlelf/package.nix b/pkgs/by-name/sq/sqlelf/package.nix
-> @@ -0,0 +1,62 @@
-> +{ lib
-> +, stdenv
-> +, python3Packages
-> +, fetchPypi
+> diff --git a/pkgs/applications/editors/jupyter/lib.nix b/pkgs/applications/editors/jupyter/lib.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +      Example:
+> +        let ghcEnv = pkgs.haskellPackages.ghcWithPackages (p: [ p.aeson ]);
+> +        in mkKernelFromHaskellEnv ghcEnv;
 > +
-> +# ls and cat binaries are referenced in tests
+> +      Type:
+> +        mkKernelFromHaskellEnv :: Derivation -> AttrSet
+> +  */
+> +  mkKernelFromHaskellEnv = ghcEnv:
 
-https://github.com/NixOS/nixpkgs/pull/278142#issuecomment-1873501290
-
-> I would like you to refrain from issuing stylistic reviews and leave this to the outcome of https://github.com/NixOS/rfcs/pull/166.
-
-(Unfortunately the RFC does not apply to Bash code, but whatever.)
+I'd expect to have 1 file per kernel. And perhaps not constructing raw Jupyter kernelspecs like this, because then we have to worry about making sure they're all valid. IIRC there is currently some machinery in Nixpkgs for constructing these with some type safety.

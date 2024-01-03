@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.trytond: 6.8.5 -> 7.0.2
-Date: Wed, 03 Jan 2024 13:27:08 +0000
-Message-ID: <266941.closed.1704288428@nixpkgs.nixlore.dev>
-In-Reply-To: <266941@nixpkgs.nixlore.dev>
-References: <266941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-bg: init at unstable-2023-10-10
+Date: Wed, 03 Jan 2024 23:17:50 +0000
+Message-ID: <266687.r1803216183@nixpkgs.nixlore.dev>
+In-Reply-To: <266687@nixpkgs.nixlore.dev>
+References: <266687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266941
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266687#pullrequestreview-1803216183
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

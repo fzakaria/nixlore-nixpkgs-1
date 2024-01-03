@@ -1,32 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkspiffs: fix version number shown in help, cleanup
-Date: Wed, 03 Jan 2024 16:08:44 +0000
-Message-ID: <278475.rc1440629941@nixpkgs.nixlore.dev>
-In-Reply-To: <278475.patch.22f78a7499f7@nixpkgs.nixlore.dev>
-References: <278475@nixpkgs.nixlore.dev> <278475.patch.22f78a7499f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botamusique: 7.2.2 -> 7.2.3
+Date: Wed, 03 Jan 2024 16:09:04 +0000
+Message-ID: <278354.c1875612891@nixpkgs.nixlore.dev>
+In-Reply-To: <278354@nixpkgs.nixlore.dev>
+References: <278354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278475#discussion_r1440629941
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278354#issuecomment-1875612891
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/mkspiffs/default.nix b/pkgs/tools/filesystems/mkspiffs/default.nix
-> @@ -12,11 +12,18 @@ stdenv.mkDerivation rec {
-> [...]
->    buildFlags = [ "dist" ];
-> +
-> +  postPatch = ''
-> +    sed -i \
-> +      -e 's/^VERSION ?=.*/VERSION ?= ${version}/' \
-> +      -e 's/^SPIFFS_VERSION :=.*/SPIFFS_VERSION := unknown/' \
-> +      Makefile
-> +  '';
-
-```suggestion
-  makeFlags = [
-    "VERSION=${version}"
-    "SPIFFS_VERSION=unknown"
-  ];
+Looks like the NixOS test fails:
 ```
+machine # [   10.641556] botamusique[959]: ERROR:root:Unexpected config items '[bot] version' defined in your config file. This is likely caused by a recent change in the names of config items, or the removal of obsolete config items. Please refer to the changelog.
+```
+
+This needs to be tested more carefully that one might expect. Even though it's a patch-version increase, it includes 2 years of changes.

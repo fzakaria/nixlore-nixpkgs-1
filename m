@@ -1,15 +1,23 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "lobre" <lobre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] elmPackages.elm: use ghc96
-Date: Wed, 03 Jan 2024 11:49:30 +0000
-Message-ID: <277326.c1875250820@nixpkgs.nixlore.dev>
-In-Reply-To: <277326@nixpkgs.nixlore.dev>
-References: <277326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/gnupg: drop references to gtk2; pinentry-*: build dependent variant with an override instead of choosing the output
+Date: Wed, 03 Jan 2024 12:36:23 +0000
+Message-ID: <277221.rc1440404452@nixpkgs.nixlore.dev>
+In-Reply-To: <277221.patch.daa53d291f10@nixpkgs.nixlore.dev>
+References: <277221@nixpkgs.nixlore.dev> <277221.patch.daa53d291f10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277326#issuecomment-1875250820
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277221#discussion_r1440404452
+X-GitHub-Login: lobre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://logs.ofborg.org/?key=nixos/nixpkgs.277326&attempt_id=902b9e9d-d0ed-41a8-b0f8-1aa545ebb0b1
+> diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
+> @@ -66,16 +64,17 @@ in
+>      };
+>  
+>      agent.pinentryFlavor = mkOption {
+> -      type = types.nullOr (types.enum pkgs.pinentry.flavors);
+> +      # keep in sync with all possible favlors of pinentry
+
+Typo: favlors -> flavors

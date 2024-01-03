@@ -1,22 +1,25 @@
-From: "ahirner" <ahirner@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] edgedb: 3.4.0 -> 4.0.2
-Date: Wed, 03 Jan 2024 16:02:17 +0000
-Message-ID: <277193.c1875600499@nixpkgs.nixlore.dev>
-In-Reply-To: <277193@nixpkgs.nixlore.dev>
-References: <277193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastcdr: fix build tests
+Date: Wed, 03 Jan 2024 16:58:14 +0000
+Message-ID: <277300.rc1440680530@nixpkgs.nixlore.dev>
+In-Reply-To: <277300.rc1438581407@nixpkgs.nixlore.dev>
+References: <277300@nixpkgs.nixlore.dev> <277300.rc1438581407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277193#issuecomment-1875600499
-X-GitHub-Login: ahirner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277300#discussion_r1440680530
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unlike what ofborg suggests, `${src}/Cargo.lock` comes into existence on my machine. I'm not a "nix-pert" enough to say whether it was realized from other builds or so.
-```
-$ nix-store --query --referrers-closure /nix/store/f1qwbypqxv2xvkqpqf25p4h49j6caaj3-source
-/nix/store/f1qwbypqxv2xvkqpqf25p4h49j6caaj3-source
-/nix/store/ajfzjh6wlq4dl2l58mzc6dbn7xk412va-cargo-vendor-dir
-```
+> diff --git a/pkgs/development/libraries/fastcdr/default.nix b/pkgs/development/libraries/fastcdr/default.nix
+> @@ -24,8 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    cmakeFlags = lib.optional (stdenv.hostPlatform.isStatic) "-DBUILD_SHARED_LIBS=OFF"
+> -  # fastcdr doesn't respect BUILD_TESTING
+> -  ++ lib.optional (stdenv.hostPlatform == stdenv.buildPlatform) "-DEPROSIMA_BUILD_TESTS=ON"
+> +  # upstream turns BUILD_TESTING=OFF by default and doesn't honor cmake's default (=ON)
+> +  ++ lib.optional (stdenv.hostPlatform == stdenv.buildPlatform) "-DBUILD_TESTING=ON"
 
-I guess I revert [00dcab4](https://github.com/NixOS/nixpkgs/pull/277193/commits/00dcab45bcdc0c0130ad3806b53d78e883d4b4c9) and then it's good to go? @kirillrdy @ranfdev
+Thanks a lot, that worked.

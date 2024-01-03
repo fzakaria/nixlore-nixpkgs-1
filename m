@@ -1,51 +1,61 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] incus: install all shell completions
-Date: Wed, 03 Jan 2024 13:48:31 +0000
-Message-ID: <278484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] incus: install all shell completions
+Date: Wed, 03 Jan 2024 13:48:32 +0000
+Message-ID: <278484.patch.21b45f71677f@nixpkgs.nixlore.dev>
+In-Reply-To: <278484@nixpkgs.nixlore.dev>
+References: <278484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278484/commits/21b45f71677feefa08c42905a2dd99de5ffa8038
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upstream enabled completion support, so let's apply the patch and setup all the supported shells.
-
-https://github.com/lxc/incus/pull/357
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/in/incus-unwrapped/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278484
-base-commit: 86a3c44b5c3ed3b4f3e5f4a10b26b31d3c3b0d9e
+diff --git a/pkgs/by-name/in/incus-unwrapped/package.nix b/pkgs/by-name/in/incus-unwrapped/package.nix
+index 43bf65bef83e..925a485a0723 100644
+--- a/pkgs/by-name/in/incus-unwrapped/package.nix
++++ b/pkgs/by-name/in/incus-unwrapped/package.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
++, fetchpatch
+ , acl
+ , cowsql
+ , hwdata
+@@ -27,6 +28,14 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-YfUvkN1qUS3FFKb1wysg40WcJA8fT9SGDChSdT+xnkc=";
+ 
++  patches = [
++    # remove with > 0.4.0
++    (fetchpatch {
++      url = "https://github.com/lxc/incus/commit/c0200b455a1468685d762649120ce7e2bb25adc9.patch";
++      hash = "sha256-4fiSv6GcsKpdLh3iNbw3AGuDzcw1EadUvxtSjxRjtTA=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace internal/usbid/load.go \
+       --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
+@@ -77,9 +86,15 @@ buildGoModule rec {
+     '';
+ 
+   postInstall = ''
++    # use custom bash completion as it has extra logic for e.g. instance names
+     installShellCompletion --bash --name incus ./scripts/bash/incus
++
++    installShellCompletion --cmd incus \
++      --fish <($out/bin/incus completion fish) \
++      --zsh <($out/bin/incus completion zsh)
+   '';
+ 
++
+   passthru = {
+     tests.incus = nixosTests.incus;
+ 

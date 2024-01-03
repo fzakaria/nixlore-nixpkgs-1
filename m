@@ -1,52 +1,33 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Norbert Melzer" <timmelzer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bemoji: 0.3.0 -> 0.3.0 (fix commit)
-Date: Wed, 03 Jan 2024 20:37:13 +0000
-Message-ID: <278563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bemoji: 0.3.0 -> 0.3.0 (fix commit)
+Date: Wed, 03 Jan 2024 20:37:14 +0000
+Message-ID: <278563.patch.68a2ba106b98@nixpkgs.nixlore.dev>
+In-Reply-To: <278563@nixpkgs.nixlore.dev>
+References: <278563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278563/commits/68a2ba106b982c00f8bf0b638a68966682d5c550
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The old ref pointed to some unfished release it seems. It is very likely that *this* new ref is the proper tag, as:
-
-1. the output of `bemoji -v` now prints the correct version
-2. the changelog has the appropriate entries
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/be/bemoji/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278563
-base-commit: 551bcaeff5f98e2eadf170de3003f5faa6ad9153
+diff --git a/pkgs/by-name/be/bemoji/package.nix b/pkgs/by-name/be/bemoji/package.nix
+index 68f83bf43287..1747d8934c26 100644
+--- a/pkgs/by-name/be/bemoji/package.nix
++++ b/pkgs/by-name/be/bemoji/package.nix
+@@ -10,8 +10,8 @@ stdenvNoCC.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "marty-oehme";
+     repo = "bemoji";
+-    rev = version;
+-    hash = "sha256-XXNrUaS06UHF3cVfIfWjGF1sdPE709W2tFhfwTitzNs=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-DhsJX5HlyTh0QLlHy1OwyaYg4vxWpBSsF71D9fxqPWE=";
+   };
+ 
+   strictDeps = true;

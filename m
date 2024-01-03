@@ -1,31 +1,49 @@
-From: "Thomas BESSOU" <thomas.bessou@hotmail.fr>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/avahi: Fix incorrect defaultText of services.avahi.ipv6
-Date: Wed, 03 Jan 2024 15:12:38 +0000
-Message-ID: <278500.patch.a85739af7e65@nixpkgs.nixlore.dev>
-In-Reply-To: <278500@nixpkgs.nixlore.dev>
-References: <278500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/invidious: Additional fix for user message on 24.05 changes
+Date: Wed, 03 Jan 2024 15:12:44 +0000
+Message-ID: <278501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278500/commits/a85739af7e65554c487405bfaa842f2b145d0911
-X-GitHub-Login: Ten0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278501
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to have been forgotten in bba808dbfa89c8d974b248f4bf3c7716312dc704, where we changed the default from `config.networking.enableIPv6` to `false`.
----
- nixos/modules/services/networking/avahi-daemon.nix | 1 -
- 1 file changed, 1 deletion(-)
+Closes https://github.com/NixOS/nixpkgs/issues/278480
 
-diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
-index 89b30996e8fa..08fc092e230c 100644
---- a/nixos/modules/services/networking/avahi-daemon.nix
-+++ b/nixos/modules/services/networking/avahi-daemon.nix
-@@ -95,7 +95,6 @@ in
-     ipv6 = mkOption {
-       type = types.bool;
-       default = false;
--      defaultText = literalExpression "config.networking.enableIPv6";
-       description = lib.mdDoc "Whether to use IPv6.";
-     };
- 
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278501
+base-commit: e25ddd0df4c91e0c9dbb42b0c11aa9c677dd17d7

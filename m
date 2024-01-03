@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komga: 1.8.3 -> 1.9.2
-Date: Wed, 03 Jan 2024 01:28:39 +0000
-Message-ID: <274606.merged.1704245319@nixpkgs.nixlore.dev>
-In-Reply-To: <274606@nixpkgs.nixlore.dev>
-References: <274606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oranda: 0.5.0 -> 0.6.1
+Date: Wed, 03 Jan 2024 05:40:46 +0000
+Message-ID: <274969.r1801401834@nixpkgs.nixlore.dev>
+In-Reply-To: <274969@nixpkgs.nixlore.dev>
+References: <274969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274606
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274969#pullrequestreview-1801401834
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6ff789478a0821bb540880465da82900954971b.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>

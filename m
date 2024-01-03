@@ -1,25 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.packages.ghcjs: fix unevaluatable packages
-Date: Wed, 03 Jan 2024 16:11:16 +0000
-Message-ID: <278224.rc1440632726@nixpkgs.nixlore.dev>
-In-Reply-To: <278224.r1802571811@nixpkgs.nixlore.dev>
-References: <278224@nixpkgs.nixlore.dev> <278224.r1802571811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.laspy: 2.5.1 -> 2.5.2
+Date: Wed, 03 Jan 2024 16:11:28 +0000
+Message-ID: <278451.merged.1704298288@nixpkgs.nixlore.dev>
+In-Reply-To: <278451@nixpkgs.nixlore.dev>
+References: <278451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278224#discussion_r1440632726
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278451
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -1167,7 +1167,9 @@ rec {
->    recurseIntoAttrs =
->      # An attribute set to scan for derivations.
->      attrs:
-> -    attrs // { recurseForDerivations = true; };
-> +    if (attrs != null)
-> +    then attrs // { recurseForDerivations = true; }
-> +    else null;
-
-I don't think changing `[dont]recurseIntoAttrs` for this is justifiable..
+Merged into master as 64de4aee2a73266da0e484c7a925b0fa0289a95f.

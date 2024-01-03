@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemd: update oomd configuration
-Date: Wed, 03 Jan 2024 01:46:09 +0000
-Message-ID: <273921.rc1440001797@nixpkgs.nixlore.dev>
-In-Reply-To: <273921.rc1439971549@nixpkgs.nixlore.dev>
-References: <273921@nixpkgs.nixlore.dev> <273921.rc1439971549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ssm-agent: 3.2.1798.0 -> 3.2.2086.0
+Date: Wed, 03 Jan 2024 15:23:46 +0000
+Message-ID: <273880.merged.1704295426@nixpkgs.nixlore.dev>
+In-Reply-To: <273880@nixpkgs.nixlore.dev>
+References: <273880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273921#discussion_r1440001797
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273880
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/oomd.nix b/nixos/modules/system/boot/systemd/oomd.nix
-> @@ -44,14 +48,23 @@ in {
-> [...]
-> +    systemd.slices."user-".sliceConfig = lib.mkIf cfg.enableUserSlices {
->        ManagedOOMMemoryPressure = "kill";
-> -      ManagedOOMMemoryPressureLimit = "50%";
-> +      ManagedOOMMemoryPressureLimit = "80%";
-> +    };
-> +    systemd.user.units."slice" = lib.mkIf cfg.enableUserSlices {
-> +      text = ''
-> +        ManagedOOMMemoryPressure=kill
-
-Also fixed that in #278147
+Merged into master as 9f934cb47ac9b036a2ee8479e8995d3a6ad700a6.

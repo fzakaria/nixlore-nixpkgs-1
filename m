@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcue: 2.2.1 -> 2.3.0
-Date: Sun, 03 Dec 2023 18:55:52 +0000
-Message-ID: <261093.merged.1701629752@nixpkgs.nixlore.dev>
-In-Reply-To: <261093@nixpkgs.nixlore.dev>
-References: <261093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-23.05] gccCrossStageStatic: enable dynamic libraries, rename it
+Date: Wed, 03 Jan 2024 03:42:38 +0000
+Message-ID: <261076.c1874814420@nixpkgs.nixlore.dev>
+In-Reply-To: <261076@nixpkgs.nixlore.dev>
+References: <261076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261093
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261076#issuecomment-1874814420
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b26e132e798b1c71ddf760272ec26da5a4822cd5.
+Closing since NixOS 23.05 is EOL.

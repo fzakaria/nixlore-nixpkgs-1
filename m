@@ -1,17 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: 254.6 -> 255.2
-Date: Wed, 03 Jan 2024 17:11:34 +0000
-Message-ID: <265951.c1875699149@nixpkgs.nixlore.dev>
-In-Reply-To: <265951@nixpkgs.nixlore.dev>
-References: <265951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdcc: 4.2.0 -> 4.4.0
+Date: Thu, 04 Jan 2024 11:53:15 +0000
+Message-ID: <265651.c1876972410@nixpkgs.nixlore.dev>
+In-Reply-To: <265651@nixpkgs.nixlore.dev>
+References: <265651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265951#issuecomment-1875699149
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265651#issuecomment-1876972410
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently testing this on my machine. I created a branch that bases these changes on nixos-unstable so it is easier to generate a patch set that applies cleanly: https://github.com/nikstur/nixpkgs/tree/systemd-255-unstable
-
-You can use this to test locally.
+@vifino how's this doing? I'm not sure if libfx2 is compatible now

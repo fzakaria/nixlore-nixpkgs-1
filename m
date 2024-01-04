@@ -1,27 +1,25 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "thielema" <thielema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {ungoogled-,}chromium: 120.0.6099.129 -> 120.0.6099.199, improve and move `recompressTarball`
-Date: Thu, 04 Jan 2024 18:13:20 +0000
-Message-ID: <278603.rc1442104026@nixpkgs.nixlore.dev>
-In-Reply-To: <278603.rc1442084885@nixpkgs.nixlore.dev>
-References: <278603@nixpkgs.nixlore.dev> <278603.rc1442084885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.llvm-ffi: dynamically pick LLVM version
+Date: Thu, 04 Jan 2024 18:14:51 +0000
+Message-ID: <278678.c1877552626@nixpkgs.nixlore.dev>
+In-Reply-To: <278678@nixpkgs.nixlore.dev>
+References: <278678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278603#discussion_r1442104026
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278678#issuecomment-1877552626
+X-GitHub-Login: thielema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/recompress-tarball.nix b/pkgs/applications/networking/browsers/chromium/recompress-tarball.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  # behind this.
-> +  downloadToTemp = false;
-> +
-> +  nativeBuildInputs = [ zstd ];
-> +
-> +  postFetch = ''
-> +    cat "$downloadedFile" \
-> +    | xz -d --threads=$NIX_BUILD_CORES \
 
-I see, not a blocker for me so you don't have to elaborate.
+On Thu, 4 Jan 2024, sternenseemann wrote:
+
+> We are not binding it to the most recent LLVM version. We are simply 
+> dispatching to the LLVM version matching the major version of llvm-ffi. 
+> I. e. the update to LLVM 17 will only happen when you release llvm-ffi 
+> == 17.*.
+
+I see. I would still prefer to select LLVM version manually, because 
+chances are good that I can always select the preferred Nix LLVM version 
+using a Cabal flag.

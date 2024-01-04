@@ -1,29 +1,25 @@
-From: "Stuart MacDonald" <stuart.macd@gmail.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] keybase-gui: update to 6.2.4
-Date: Thu, 04 Jan 2024 23:05:36 +0000
-Message-ID: <278795.patch.bfcf94dfdea0@nixpkgs.nixlore.dev>
-In-Reply-To: <278795@nixpkgs.nixlore.dev>
-References: <278795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sddm: 0.20.0 -> unstable-2023-12-29, add Qt6 support
+Date: Thu, 04 Jan 2024 23:11:07 +0000
+Message-ID: <278680.rc1442349587@nixpkgs.nixlore.dev>
+In-Reply-To: <278680.rc1441863319@nixpkgs.nixlore.dev>
+References: <278680@nixpkgs.nixlore.dev> <278680.rc1441863319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278795/commits/bfcf94dfdea0d79aa2edd7f7bbc186d3ba51c55f
-X-GitHub-Login: stuzenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278680#discussion_r1442349587
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/keybase/gui.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
+> @@ -1,48 +1,32 @@
+> -{ mkDerivation, lib, fetchFromGitHub, fetchpatch
+> -, cmake, extra-cmake-modules, pkg-config, qttools
+> -, libxcb, libXau, pam, qtbase, qtdeclarative, qtquickcontrols2, systemd, xkeyboardconfig
+> +{ stdenv, lib, fetchFromGitHub
+> +, cmake, pkg-config, qttools
+> +, libxcb, libXau, pam, qtbase, wrapQtAppsHook, qtdeclarative
+> +, qtquickcontrols2 ? null, systemd, xkeyboardconfig
 
-diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
-index dc7cfc4408f6..ed6dd7e11c89 100644
---- a/pkgs/tools/security/keybase/gui.nix
-+++ b/pkgs/tools/security/keybase/gui.nix
-@@ -116,4 +116,4 @@ stdenv.mkDerivation rec {
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.bsd3;
-   };
--}
-\ No newline at end of file
-+}
+maybe qtdeclarative? qtbase doesn't have QML stuff

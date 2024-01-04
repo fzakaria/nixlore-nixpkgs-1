@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sledgehammervampire" <sledgehammervampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espresso: init at 2.4
-Date: Thu, 04 Jan 2024 00:15:59 +0000
-Message-ID: <272597.c1876141515@nixpkgs.nixlore.dev>
-In-Reply-To: <272597@nixpkgs.nixlore.dev>
-References: <272597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kddockwidgets: 1.7.0 -> 2.0.0
+Date: Thu, 04 Jan 2024 00:39:39 +0000
+Message-ID: <272826.c1876156531@nixpkgs.nixlore.dev>
+In-Reply-To: <272826@nixpkgs.nixlore.dev>
+References: <272826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272597#issuecomment-1876141515
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272826#issuecomment-1876156531
+X-GitHub-Login: sledgehammervampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3203
+the hotspot build is also broken on my machine. this has been reported upstream https://github.com/KDAB/hotspot/issues/569

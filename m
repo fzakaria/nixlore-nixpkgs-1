@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gi-graphene: fix dependency on graphene
-Date: Thu, 04 Jan 2024 10:42:33 +0000
-Message-ID: <262103.closed.1704364953@nixpkgs.nixlore.dev>
-In-Reply-To: <262103@nixpkgs.nixlore.dev>
-References: <262103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: 7.0.3 -> 7.1
+Date: Thu, 04 Jan 2024 19:12:23 +0000
+Message-ID: <262276.c1877626812@nixpkgs.nixlore.dev>
+In-Reply-To: <262276@nixpkgs.nixlore.dev>
+References: <262276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262103
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262276#issuecomment-1877626812
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3208

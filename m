@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/pam: Add option for ssh-agent auth's trusted authorized_keys files
-Date: Thu, 04 Jan 2024 17:31:07 +0000
-Message-ID: <277620.c1877496628@nixpkgs.nixlore.dev>
-In-Reply-To: <277620@nixpkgs.nixlore.dev>
-References: <277620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.16.10.668 -> 5.17.1.1840
+Date: Thu, 04 Jan 2024 17:39:09 +0000
+Message-ID: <277831.r1804684498@nixpkgs.nixlore.dev>
+In-Reply-To: <277831@nixpkgs.nixlore.dev>
+References: <277831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277620#issuecomment-1877496628
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277831#pullrequestreview-1804684498
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to squash `fixup!` commit, [no change](https://github.com/NixOS/nixpkgs/compare/4b5d7b0487a8e4a369331faa59fd035e6f67002c..2eac5106f1f9628025e9b1bf269f25642ff9690c).
+Built and tested on `aarch64-darwin`. This release fixes a bug with Zoom support for blurred backgrounds so that'll be nice.

@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-23.05 iteration 11 - 2023-12-13
-Date: Thu, 04 Jan 2024 00:11:57 +0000
-Message-ID: <273936.c1876137948@nixpkgs.nixlore.dev>
-In-Reply-To: <273936@nixpkgs.nixlore.dev>
-References: <273936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
+Date: Thu, 04 Jan 2024 01:37:00 +0000
+Message-ID: <274052.rc1441181275@nixpkgs.nixlore.dev>
+In-Reply-To: <274052.r1803316313@nixpkgs.nixlore.dev>
+References: <274052@nixpkgs.nixlore.dev> <274052.r1803316313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273936#issuecomment-1876137948
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1441181275
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hooray, thanks @vcunat!
+> diff --git a/pkgs/servers/draupnir/default.nix b/pkgs/servers/draupnir/default.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +    sha256 = "sha256-cXTkdvFYLsfoeVk5WAIABqw+oFynaMlBeBocXaJUO6A=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    nodejs
+> +    makeWrapper
+> +    yarn
+> +    matrix-sdk-crypto-nodejs
+
+Is this even required as a build time dependency, since you are referencing it directly in `buildPhase`?

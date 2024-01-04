@@ -1,32 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elixir: 1.15.7 -> 1.16.2
-Date: Thu, 04 Jan 2024 15:16:15 +0000
-Message-ID: <278712.patch.0edf0161dbbe@nixpkgs.nixlore.dev>
-In-Reply-To: <278712@nixpkgs.nixlore.dev>
-References: <278712@nixpkgs.nixlore.dev>
+Subject: Build failure: pkgsMusl.openexr
+Date: Thu, 04 Jan 2024 15:18:07 +0000
+Message-ID: <278713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278712/commits/0edf0161dbbeacac3b5a57b535036e2652365fcb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278713
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/elixir/1.15.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/interpreters/elixir/1.15.nix b/pkgs/development/interpreters/elixir/1.15.nix
-index fe11d552a837..5ee1accaaeab 100644
---- a/pkgs/development/interpreters/elixir/1.15.nix
-+++ b/pkgs/development/interpreters/elixir/1.15.nix
-@@ -1,7 +1,7 @@
- { mkDerivation }:
- mkDerivation {
--  version = "1.15.7";
--  sha256 = "sha256-6GfZycylh+sHIuiQk/GQr1pRQRY1uBycSQdsVJ0J13k=";
-+  version = "1.16.2";
-+  sha256 = "sha256-NUYYxf73Fuk3FUoVFKTo6IN9QCTvzz5wNshIf/nitJA=";
-   # https://hexdocs.pm/elixir/1.15.0/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
-   minimumOTPVersion = "24";
-   escriptPath = "lib/elixir/scripts/generate_app.escript";
+Steps to reproduce the behavior:
+1. build pkgsMusl.openexr
+
+### Build log
+
+https://termbin.com/a5uw
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+
+commit 494bdb470881cb8714b47a0bbb0048157e8fdeda (nixos/staging-next)
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/278713

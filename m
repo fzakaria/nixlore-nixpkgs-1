@@ -1,41 +1,76 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python311Packages.jupyter-server: 2.12.1 -> 2.12.2
-Date: Thu, 04 Jan 2024 02:13:39 +0000
-Message-ID: <278613.patch.5227353617e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python311Packages.jupyter-sphinx: 0.4.0 -> 0.5.3
+Date: Thu, 04 Jan 2024 02:13:40 +0000
+Message-ID: <278613.patch.9cd747bff443@nixpkgs.nixlore.dev>
 In-Reply-To: <278613@nixpkgs.nixlore.dev>
 References: <278613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278613/commits/5227353617e8626f3295a8b31949226382c4b08c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278613/commits/9cd747bff44309b8f8ad88656dc8bf7c15b5b595
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyter-server/jupyter_server/blob/v2.12.2/CHANGELOG.md
+Changelog: https://github.com/jupyter/jupyter-sphinx/releases/tag/v0.5.3
 ---
- pkgs/development/python-modules/jupyter-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/jupyter-sphinx/default.nix | 32 +++++++++++++------
+ 1 file changed, 23 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-server/default.nix b/pkgs/development/python-modules/jupyter-server/default.nix
-index 47d5b0c33220..f938497d3412 100644
---- a/pkgs/development/python-modules/jupyter-server/default.nix
-+++ b/pkgs/development/python-modules/jupyter-server/default.nix
-@@ -34,14 +34,14 @@
+diff --git a/pkgs/development/python-modules/jupyter-sphinx/default.nix b/pkgs/development/python-modules/jupyter-sphinx/default.nix
+index 3c41db14e7a7..87f6bf3d4bbf 100644
+--- a/pkgs/development/python-modules/jupyter-sphinx/default.nix
++++ b/pkgs/development/python-modules/jupyter-sphinx/default.nix
+@@ -1,29 +1,43 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, nbformat
+-, sphinx
++, hatchling
++, ipykernel
++, ipython
+ , ipywidgets
+-, pythonOlder
+ , nbconvert
++, nbformat
++, pythonOlder
++, sphinx
+ }:
  
  buildPythonPackage rec {
-   pname = "jupyter-server";
--  version = "2.12.1";
--  format = "pyproject";
-+  version = "2.12.2";
+   pname = "jupyter-sphinx";
+-  version = "0.4.0";
+-  format = "setuptools";
++  version = "0.5.3";
 +  pyproject = true;
-   disabled = pythonOlder "3.8";
++
++  disabled = pythonOlder "3.8";
  
    src = fetchPypi {
-     pname = "jupyter_server";
      inherit version;
--    hash = "sha256-3He33MX8BUesuisoRPAXmACGZyAe6ifGMZ/5JX1wCm0=";
-+    hash = "sha256-Xq6GvhUiS1N1zewMNULOcv8g96JSl6KoFmolC7RVpRk=";
+     pname = "jupyter_sphinx";
+-    hash = "sha256-DBGjjxNDE48sUFHA00xMVF9EgBdMG9QcAlb+gm4LqlU=";
++    hash = "sha256-LiNpmjoc9dsxsQmB2lqjJgbucw9rc6hE0edtgAdWr1Y=";
    };
  
-   nativeBuildInputs = [
+-  propagatedBuildInputs = [ nbconvert nbformat sphinx ipywidgets ];
++  nativeBuildInputs = [
++    hatchling
++  ];
+ 
+-  doCheck = false;
++  propagatedBuildInputs = [
++    ipykernel
++    ipython
++    ipywidgets
++    nbconvert
++    nbformat
++    sphinx
++  ];
+ 
+-  disabled = pythonOlder "3.5";
++  doCheck = false;
+ 
+   meta = with lib; {
+     description = "Jupyter Sphinx Extensions";

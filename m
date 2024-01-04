@@ -1,49 +1,48 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.llvm-ffi: dynamically pick LLVM version
-Date: Thu, 04 Jan 2024 11:20:50 +0000
-Message-ID: <278678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.llvm-ffi: dynamically pick LLVM version
+Date: Thu, 04 Jan 2024 11:20:51 +0000
+Message-ID: <278678.patch.385ebe3e7018@nixpkgs.nixlore.dev>
+In-Reply-To: <278678@nixpkgs.nixlore.dev>
+References: <278678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278678/commits/385ebe3e7018263b496cc13ddd9e6f97867e7e95
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The question is if this will be guaranteed going forward, @thielema?
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-nix.nix       | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278678
-base-commit: 0c2ff42913035c83d56b53aeafd24b39b31d4152
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 7a5666fcfb0d..cd889d1c5c22 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -489,15 +489,18 @@ self: super: builtins.intersectAttrs super {
+   # requires llvm 9 specifically https://github.com/llvm-hs/llvm-hs/#building-from-source
+   llvm-hs = super.llvm-hs.override { llvm-config = pkgs.llvm_9; };
+ 
+-  # llvm-ffi needs a specific version of LLVM which we hard code here. Since we
+-  # can't use pkg-config (LLVM has no official .pc files), we need to pass the
+-  # `dev` and `lib` output in, or Cabal will have trouble finding the library.
+-  # Since it looks a bit neater having it in a list, we circumvent the singular
+-  # LLVM input here.
++  # llvm-ffi's major version matches the most recent LLVM version it supports.
++  # Nixpkgs currently tries to use a very up to date LLVM version, so this works
++  # out well (as of writing this, 2024-01-04, LLVM 16 is used by Nixpkgs and
++  # llvm-ffi). Since we need to pass in multiple outputs of LLVM, so Cabal finds
++  # LLVM, using the singular input would be ugly.
+   llvm-ffi =
++    let
++      majorLlvm = lib.versions.major super.llvm-ffi.version;
++    in
+     addBuildDepends [
+-      pkgs.llvmPackages_16.llvm.lib
+-      pkgs.llvmPackages_16.llvm.dev
++      pkgs."llvmPackages_${majorLlvm}".llvm.lib
++      pkgs."llvmPackages_${majorLlvm}".llvm.dev
+     ] (super.llvm-ffi.override { LLVM = null; });
+ 
+   # Needs help finding LLVM.

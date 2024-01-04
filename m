@@ -1,17 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "commandodev" <commandodev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pixel-font-builder: 0.0.10 -> 0.0.14
-Date: Thu, 04 Jan 2024 09:56:24 +0000
-Message-ID: <277959.r1803836232@nixpkgs.nixlore.dev>
-In-Reply-To: <277959@nixpkgs.nixlore.dev>
-References: <277959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zitadel: 2.40.3 -> 2.42.10, build fixes and cleanup
+Date: Thu, 04 Jan 2024 09:59:40 +0000
+Message-ID: <277643.c1876817678@nixpkgs.nixlore.dev>
+In-Reply-To: <277643@nixpkgs.nixlore.dev>
+References: <277643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277959#pullrequestreview-1803836232
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277643#issuecomment-1876817678
+X-GitHub-Login: commandodev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+I've just stumbled across this issue and have added this branch as an overlay. The package now builds fine - thanks for fixing :-)

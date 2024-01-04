@@ -1,15 +1,20 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: Fix building cross-compilers for no_std targets.
-Date: Thu, 04 Jan 2024 12:00:54 +0000
-Message-ID: <278671.r1804026447@nixpkgs.nixlore.dev>
-In-Reply-To: <278671@nixpkgs.nixlore.dev>
-References: <278671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] asterisk: 20.5.1 -> 20.5.2
+Date: Thu, 04 Jan 2024 12:02:27 +0000
+Message-ID: <278683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278671#pullrequestreview-1804026447
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278683
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this increase the amount of crates built on non-embedded targets?
+Bot-based backport to `release-23.11`, triggered by a label in #276677.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278683
+base-commit: bf419d50d2c62dd4c96194e8a2bd39e588d354a4

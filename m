@@ -1,21 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
-Date: Thu, 04 Jan 2024 03:06:47 +0000
-Message-ID: <274052.r1803316313@nixpkgs.nixlore.dev>
-In-Reply-To: <274052@nixpkgs.nixlore.dev>
-References: <274052@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jan 2024 03:33:17 +0000
+Message-ID: <274052.rc1441248382@nixpkgs.nixlore.dev>
+In-Reply-To: <274052.rc1441185208@nixpkgs.nixlore.dev>
+References: <274052@nixpkgs.nixlore.dev> <274052.rc1441185208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#pullrequestreview-1803316313
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1441248382
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/draupnir/default.nix b/pkgs/servers/draupnir/default.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +}:
+> +
+> +# docs: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/javascript.section.md#yarn2nix-javascript-yarn2nix
+> +
+> +mkYarnPackage rec {
+> +  pname = "draupnir";
+> +  version = "1.85.1";
+> +  # NOTE: Hard fork of Mjolnir.
 
-I see a lot of potential to improve the module and to bring it in line with today's standards.
-
-I can see that it is a copy of the mjolnir module, but I'm not willing to accept a new module of similar quality, because it is hard to maintain.
-
-This is especially relevant with [RFC42](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) (settings & formatters) in mind
+Not really, was originally put there as clarification

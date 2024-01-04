@@ -1,44 +1,18 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deploy-rs: unstable-2023-09-12 -> unstable-2023-12-20
-Date: Thu, 04 Jan 2024 16:35:52 +0000
-Message-ID: <278729.patch.33f97bbf64ed@nixpkgs.nixlore.dev>
-In-Reply-To: <278729@nixpkgs.nixlore.dev>
-References: <278729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libaccounts-glib: 1.24 -> 1.26 + some more accounts-sso cleanup
+Date: Thu, 04 Jan 2024 16:37:04 +0000
+Message-ID: <278673.c1877411202@nixpkgs.nixlore.dev>
+In-Reply-To: <278673@nixpkgs.nixlore.dev>
+References: <278673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278729/commits/33f97bbf64edbe00e88fcfbc24edfa49bbcebe8c
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278673#issuecomment-1877411202
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/serokell/deploy-rs/compare/31c32fb2959103a796e07bbe47e0a5e287c343a8..b709d63debafce9f5645a5ba550c9e0983b3d1f7
----
- pkgs/tools/package-management/deploy-rs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Just copying what I wrote in matrix - e-d-s shouldn't depend on libaccounts-glib since about 5 years ago[1] and the only remaining reference[2] seems to just be something that was forgotten in cleanup. I'd drop the dependency from e-d-s here or in a separate PR. I'll also open an MR upstream to drop that last mention just for clarity.
 
-diff --git a/pkgs/tools/package-management/deploy-rs/default.nix b/pkgs/tools/package-management/deploy-rs/default.nix
-index 7f4aeac5a45a..72eacb558bb8 100644
---- a/pkgs/tools/package-management/deploy-rs/default.nix
-+++ b/pkgs/tools/package-management/deploy-rs/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "deploy-rs";
--  version = "unstable-2023-09-12";
-+  version = "unstable-2023-12-20";
- 
-   src = fetchFromGitHub {
-     owner = "serokell";
-     repo = "deploy-rs";
--    rev = "31c32fb2959103a796e07bbe47e0a5e287c343a8";
--    hash = "sha256-wE5kHco3+FQjc+MwTPwLVqYz4hM7uno2CgXDXUFMCpc=";
-+    rev = "b709d63debafce9f5645a5ba550c9e0983b3d1f7";
-+    hash = "sha256-0VUbWBW8VyiDRuimMuLsEO4elGuUw/nc2WDeuO1eN1M=";
-   };
- 
--  cargoHash = "sha256-WqZnDWMrqWy1rzR6n+acFW6VHWbDnQmoxtPDA5B37JU=";
-+  cargoHash = "sha256-PVeCB1g3JSYE6PKWHyE3hfN/CKlb9XErt8uaD/ZyxIs=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     CoreServices
+[1] https://gitlab.gnome.org/GNOME/evolution-data-server/-/commit/66121edf92f8babe8de8d970faf2155ca8824c07
+[2] https://gitlab.gnome.org/GNOME/evolution-data-server/-/blame/3.50.1/CMakeLists.txt#L119

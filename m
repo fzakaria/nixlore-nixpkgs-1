@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-ptb: 0.0.61 -> 0.0.63
-Date: Thu, 04 Jan 2024 20:24:57 +0000
-Message-ID: <277889.closed.1704399897@nixpkgs.nixlore.dev>
-In-Reply-To: <277889@nixpkgs.nixlore.dev>
-References: <277889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildUBoot: specify absolute path of dtc, fix building u-boot 2023.10+
+Date: Thu, 04 Jan 2024 20:30:23 +0000
+Message-ID: <277997.c1877720875@nixpkgs.nixlore.dev>
+In-Reply-To: <277997@nixpkgs.nixlore.dev>
+References: <277997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277889
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277997#issuecomment-1877720875
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Also should this target staging?
+
+I think so, yes.
+
+(I've seen some suggest 1000+ rebuilds go to staging, but our "rebuild*:` labels have red color starting at 500+. Anyway, this seem to be a 2500+ rebuild so I'm pretty sure it's in "staging land".)

@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appflowy: 0.3.8 -> 0.4.1
-Date: Thu, 04 Jan 2024 15:56:17 +0000
-Message-ID: <278557.merged.1704383777@nixpkgs.nixlore.dev>
-In-Reply-To: <278557@nixpkgs.nixlore.dev>
-References: <278557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] upx: 4.2.1 -> 4.2.2
+Date: Thu, 04 Jan 2024 15:57:43 +0000
+Message-ID: <278724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278557
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278724
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1db2ee9372b3cc21dda3554b2b012e622c05d72.
+Bot-based backport to `release-23.11`, triggered by a label in #278548.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278724
+base-commit: 78d984110fe623f3a8322780ea64df266c67a902

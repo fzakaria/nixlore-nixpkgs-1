@@ -1,25 +1,15 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuplot: 5.4.10 -> 6.0.0
-Date: Thu, 04 Jan 2024 21:19:30 +0000
-Message-ID: <277847.r1804987951@nixpkgs.nixlore.dev>
-In-Reply-To: <277847@nixpkgs.nixlore.dev>
-References: <277847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pam: Add option for ssh-agent auth's trusted authorized_keys files
+Date: Thu, 04 Jan 2024 21:48:16 +0000
+Message-ID: <277620.c1877805498@nixpkgs.nixlore.dev>
+In-Reply-To: <277620@nixpkgs.nixlore.dev>
+References: <277620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277847#pullrequestreview-1804987951
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277620#issuecomment-1877805498
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I've just tested `gnuplot_qt` with a few 2D and 3D graphs and everything works as expected.
-
-I've also tested this new version via Julia's Gnuplot.jl package without any problem.
-
-From the build log, I noticed that the `webp` terminal (new in 6.0), is currently not enabled due to missing dependencies, but this can be resolved in a separate PR later.
-
-According to the [release notes](http://gnuplot.info/ReleaseNotes_6_0_0.html), backward compatibility is maintained and this upgrade should not cause big problems.
-
-Reviewed-by: wentasah <wentasah@users.noreply.github.com>
+@delroth Does it make sense to remove the approvals label when the diff is [literally empty](https://github.com/NixOS/nixpkgs/compare/4b5d7b0487a8e4a369331faa59fd035e6f67002c..2eac5106f1f9628025e9b1bf269f25642ff9690c) ?

@@ -1,109 +1,211 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "sorki" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/50] haskell.packages.ghc90.haskell-language-server: remove at 2.5.0.0
-Date: Thu, 04 Jan 2024 10:48:04 +0000
-Message-ID: <278674.patch.d0d080887c52@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/50] haskellPackages.bytestring-conversion: unbreak
+Date: Thu, 04 Jan 2024 10:48:05 +0000
+Message-ID: <278674.patch.3951f406566a@nixpkgs.nixlore.dev>
 In-Reply-To: <278674@nixpkgs.nixlore.dev>
 References: <278674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278674/commits/d0d080887c52effd54e0a2ba36e2cb911fc938e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278674/commits/3951f406566a2bf95e5806301d918b4137dfac84
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Support for GHC 9.0 was dropped in this version, so we can no longer
-ship it.
 ---
- .../configuration-ghc-9.0.x.nix               | 39 +------------------
- pkgs/top-level/release-haskell.nix            |  2 +
- 2 files changed, 4 insertions(+), 37 deletions(-)
+ .../configuration-hackage2nix/broken.yaml           |  1 -
+ .../transitive-broken.yaml                          | 11 -----------
+ .../haskell-modules/hackage-packages.nix            | 13 -------------
+ 3 files changed, 25 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index 7a15179e3079..60d255421705 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -68,10 +68,6 @@ self: super: {
-   tuple = addBuildDepend self.base-orphans super.tuple;
-   vector-th-unbox = doJailbreak super.vector-th-unbox;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 4de9bf902f49..d9a84fddd094 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -548,7 +548,6 @@ broken-packages:
+   - bytepatch # failure in job https://hydra.nixos.org/build/236678340 at 2023-10-04
+   - bytestring-arbitrary # failure in job https://hydra.nixos.org/build/233195013 at 2023-09-02
+   - bytestring-class # failure in job https://hydra.nixos.org/build/233230793 at 2023-09-02
+-  - bytestring-conversion # failure in job https://hydra.nixos.org/build/233211464 at 2023-09-02
+   - bytestring-csv # failure in job https://hydra.nixos.org/build/233215194 at 2023-09-02
+   - bytestring-delta # failure in job https://hydra.nixos.org/build/233207977 at 2023-09-02
+   - bytestring-handle # failure in job https://hydra.nixos.org/build/233192234 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index f1398fa7113e..c108c455a187 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -2530,9 +2530,6 @@ dont-distribute-packages:
+  - linearscan-hoopl
+  - linkchk
+  - linkcore
+- - linnet
+- - linnet-aeson
+- - linnet-conduit
+  - linux-ptrace
+  - lio-eci11
+  - lion
+@@ -2746,7 +2743,6 @@ dont-distribute-packages:
+  - mpretty
+  - mprover
+  - mps
+- - mptcp
+  - mptcp-pm
+  - mptcpanalyzer
+  - msgpack-aeson
+@@ -2948,7 +2944,6 @@ dont-distribute-packages:
+  - overload
+  - package-o-tron
+  - padKONTROL
+- - pagerduty
+  - pairing
+  - panda
+  - pandoc-highlighting-extensions
+@@ -3230,7 +3225,6 @@ dont-distribute-packages:
+  - quiver-interleave
+  - quiver-sort
+  - qux
+- - rabocsv2qif
+  - rail-compiler-editor
+  - rails-session
+  - rainbow-tests
+@@ -3282,7 +3276,6 @@ dont-distribute-packages:
+  - redHandlers
+  - reddit
+  - redis-io
+- - redis-resp
+  - rediscaching-haxl
+  - reduce-equations
+  - refh
+@@ -3541,7 +3534,6 @@ dont-distribute-packages:
+  - servant-haxl-client
+  - servant-http2-client
+  - servant-matrix-param
+- - servant-mock
+  - servant-oauth2
+  - servant-oauth2-examples
+  - servant-openapi3
+@@ -3557,7 +3549,6 @@ dont-distribute-packages:
+  - servant-streaming-client
+  - servant-streaming-docs
+  - servant-streaming-server
+- - servant-swagger-tags
+  - servant-to-elm
+  - servant-util
+  - servant-util-beam-pg
+@@ -4126,7 +4117,6 @@ dont-distribute-packages:
+  - wai-middleware-route
+  - wai-middleware-validation
+  - wai-middleware-verbs
+- - wai-predicates
+  - wai-route
+  - wai-routing
+  - wai-session-alt
+@@ -4156,7 +4146,6 @@ dont-distribute-packages:
+  - webcrank-wai
+  - webdriver-w3c
+  - webgear-openapi
+- - webgear-server
+  - webify
+  - webserver
+  - websockets-rpc
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 84e701cc0496..ff59e3e147cc 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -55776,8 +55776,6 @@ self: {
+        ];
+        description = "Type-classes to convert values to and from ByteString";
+        license = lib.licenses.mpl20;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
  
--  hls-cabal-plugin = super.hls-cabal-plugin.override {
--    Cabal-syntax = self.Cabal-syntax_3_8_1_0;
--  };
--
-   ormolu = self.ormolu_0_5_2_0.override {
-     Cabal-syntax = self.Cabal-syntax_3_8_1_0;
-   };
-@@ -79,35 +75,12 @@ self: super: {
-   stylish-haskell = doJailbreak super.stylish-haskell_0_14_4_0;
+   "bytestring-csv" = callPackage
+@@ -188860,7 +188858,6 @@ self: {
+        ];
+        description = "Lightweight library for building HTTP API";
+        license = lib.licenses.asl20;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
  
-   doctest = dontCheck super.doctest;
--  haskell-language-server = let
--    # These aren't included in hackage-packages.nix because hackage2nix is configured for GHC 9.2, under which these plugins aren't supported.
--    # See https://github.com/NixOS/nixpkgs/pull/205902 for why we use `self.<package>.scope`
--    additionalDeps = with self.haskell-language-server.scope; [
--      (unmarkBroken hls-splice-plugin)
--    ];
--  in addBuildDepends additionalDeps (disableCabalFlag "fourmolu" (super.haskell-language-server.overrideScope (lself: lsuper: {
--    # Needed for modern ormolu and fourmolu.
--    # Apply this here and not in common, because other ghc versions offer different Cabal versions.
--    Cabal = lself.Cabal_3_6_3_0;
--    hls-overloaded-record-dot-plugin = null;
--    hls-fourmolu-plugin = null;
--  })));
-+
-+  haskell-language-server =  throw "haskell-language-server has dropped support for ghc 9.0 in version 2.4.0.0, please use a newer ghc version or an older nixpkgs version";
+   "linnet-aeson" = callPackage
+@@ -188878,7 +188875,6 @@ self: {
+        ];
+        description = "Aeson JSON support for Linnet";
+        license = lib.licenses.asl20;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
  
-   # Needs to use ghc-lib due to incompatible GHC
-   ghc-tags = doDistribute (addBuildDepend self.ghc-lib self.ghc-tags_1_5);
+   "linnet-conduit" = callPackage
+@@ -188899,7 +188895,6 @@ self: {
+        ];
+        description = "Conduit-backed support for streaming in Linnet";
+        license = lib.licenses.asl20;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
  
--  # This package is marked as unbuildable on GHC 9.2, so hackage2nix doesn't include any dependencies.
--  # See https://github.com/NixOS/nixpkgs/pull/205902 for why we use `self.<package>.scope`
--  hls-haddock-comments-plugin = unmarkBroken (addBuildDepends (with self.hls-haddock-comments-plugin.scope; [
--    ghc-exactprint ghcide hls-plugin-api hls-refactor-plugin lsp-types unordered-containers
--  ]) super.hls-haddock-comments-plugin);
--
--  hls-tactics-plugin = unmarkBroken (addBuildDepends (with self.hls-tactics-plugin.scope; [
--    aeson extra fingertree generic-lens ghc-exactprint ghc-source-gen ghcide
--    hls-graph hls-plugin-api hls-refactor-plugin hyphenation lens lsp megaparsec
--    parser-combinators prettyprinter refinery retrie syb unagi-chan unordered-containers
--  ]) super.hls-tactics-plugin);
--
-   # Test suite sometimes segfaults with GHC 9.0.1 and 9.0.2
-   # https://github.com/ekmett/reflection/issues/51
-   # https://gitlab.haskell.org/ghc/ghc/-/issues/21141
-@@ -124,10 +97,6 @@ self: super: {
-     libraryHaskellDepends = old.libraryHaskellDepends ++ [self.ghc-api-compat];
-   }) super.hiedb;
+   "linode" = callPackage
+@@ -206833,7 +206828,6 @@ self: {
+        testHaskellDepends = [ base hspec ip text ];
+        description = "Datastructures to describe TCP and MPTCP connections";
+        license = lib.licenses.gpl3Only;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
  
--  # 2021-09-18: https://github.com/haskell/haskell-language-server/issues/2206
--  # Restrictive upper bound on ormolu
--  hls-ormolu-plugin = doJailbreak super.hls-ormolu-plugin;
--
-   # https://github.com/lspitzner/butcher/issues/7
-   butcher = doJailbreak super.butcher;
+   "mptcp-pm" = callPackage
+@@ -223660,7 +223654,6 @@ self: {
+        ];
+        description = "Client library for PagerDuty Integration and REST APIs";
+        license = "unknown";
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
  
-@@ -156,10 +125,6 @@ self: super: {
+   "pagerduty-hs" = callPackage
+@@ -247945,7 +247938,6 @@ self: {
+        executableHaskellDepends = [ base ];
+        description = "A library and program to create QIF files from Rabobank CSV exports";
+        license = "GPL";
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "rabocsv2qif";
+      }) {};
  
-   apply-refact = self.apply-refact_0_9_3_0;
+@@ -251559,7 +251551,6 @@ self: {
+        ];
+        description = "REdis Serialization Protocol (RESP) implementation";
+        license = lib.licenses.mpl20;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
  
--  hls-hlint-plugin = super.hls-hlint-plugin.override {
--    inherit (self) apply-refact;
--  };
--
-   # Needs OneTuple for ghc < 9.2
-   binary-orphans = addBuildDepends [ self.OneTuple ] super.binary-orphans;
+   "redis-schema" = callPackage
+@@ -268445,7 +268436,6 @@ self: {
+        testToolDepends = [ hspec-discover ];
+        description = "Derive a mock server for free from your servant API types";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "mock-app";
+      }) {};
  
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 376aa60cd14c..6a60de224ade 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -506,6 +506,8 @@ let
-       haskell-language-server = lib.subtractLists [
-         # Support ceased as of 2.3.0.0
-         compilerNames.ghc8107
-+        # Support ceased as of 2.5.0.0
-+        compilerNames.ghc902
-       ] released;
-       hoogle = lib.subtractLists [
-         compilerNames.ghc963
+@@ -269711,7 +269701,6 @@ self: {
+        ];
+        description = "Swagger Tags for Servant";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "servant-swagger-ui" = callPackage
+@@ -320214,7 +320203,6 @@ self: {
+        ];
+        description = "WAI request predicates";
+        license = "unknown";
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "wai-problem-details" = callPackage
+@@ -322620,7 +322608,6 @@ self: {
+        ];
+        description = "Composable, type-safe library to build HTTP API servers";
+        license = lib.licenses.mpl20;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "webidl" = callPackage

@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: 1.15.7 -> 1.16.2
-Date: Thu, 04 Jan 2024 20:53:57 +0000
-Message-ID: <278712.c1877746789@nixpkgs.nixlore.dev>
-In-Reply-To: <278712@nixpkgs.nixlore.dev>
-References: <278712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bootspec: do not render initrd secrets needlessly
+Date: Thu, 04 Jan 2024 20:54:22 +0000
+Message-ID: <278609.c1877747221@nixpkgs.nixlore.dev>
+In-Reply-To: <278609@nixpkgs.nixlore.dev>
+References: <278609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278712#issuecomment-1877746789
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278609#issuecomment-1877747221
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-putting this as draft so that this doesn't get opened again.
+@ofborg test bootspec

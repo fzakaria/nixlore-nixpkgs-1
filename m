@@ -1,128 +1,109 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/50] haskellPackages.language-haskell-extract: unify overrides
-Date: Thu, 04 Jan 2024 10:48:03 +0000
-Message-ID: <278674.patch.7c8c63e3eb4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/50] haskell.packages.ghc90.haskell-language-server: remove at 2.5.0.0
+Date: Thu, 04 Jan 2024 10:48:04 +0000
+Message-ID: <278674.patch.d0d080887c52@nixpkgs.nixlore.dev>
 In-Reply-To: <278674@nixpkgs.nixlore.dev>
 References: <278674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278674/commits/7c8c63e3eb4aaab66e6feaad12e1b5a926142e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278674/commits/d0d080887c52effd54e0a2ba36e2cb911fc938e6
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All versions have this patch that conditionally enables support for
-template-haskell >= 2.16, so we can fold them into one.
+Support for GHC 9.0 was dropped in this version, so we can no longer
+ship it.
 ---
- pkgs/development/haskell-modules/configuration-common.nix  | 6 ++++++
- .../haskell-modules/configuration-ghc-8.10.x.nix           | 7 -------
- .../haskell-modules/configuration-ghc-9.0.x.nix            | 6 ------
- .../haskell-modules/configuration-ghc-9.2.x.nix            | 6 ------
- .../haskell-modules/configuration-ghc-9.4.x.nix            | 6 ------
- .../haskell-modules/configuration-ghc-9.6.x.nix            | 6 ------
- 6 files changed, 6 insertions(+), 31 deletions(-)
+ .../configuration-ghc-9.0.x.nix               | 39 +------------------
+ pkgs/top-level/release-haskell.nix            |  2 +
+ 2 files changed, 4 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 4ed4e122ebfa..951af07d7c16 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -146,6 +146,12 @@ self: super: {
-   # https://github.com/supki/ldap-client/issues/18
-   ldap-client-og = dontCheck super.ldap-client-og;
- 
-+  # Support for template-haskell >= 2.16
-+  language-haskell-extract = appendPatch (pkgs.fetchpatch {
-+    url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/dfd024c9a336c752288ec35879017a43bd7e85a0/patches/language-haskell-extract-0.2.4.patch";
-+    sha256 = "0w4y3v69nd3yafpml4gr23l94bdhbmx8xky48a59lckmz5x9fgxv";
-+  }) (doJailbreak super.language-haskell-extract);
-+
-   vector = overrideCabal (old: {
-     # Too strict bounds on doctest which isn't used, but is part of the configuration
-     jailbreak = true;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index c335fdaacbcf..8b4399af2076 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -89,13 +89,6 @@ self: super: {
-   shellmet = doJailbreak super.shellmet;
-   shower = doJailbreak super.shower;
- 
--  # Apply patch from https://github.com/finnsson/template-helper/issues/12#issuecomment-611795375 to fix the build.
--  language-haskell-extract = appendPatch (pkgs.fetchpatch {
--    name = "language-haskell-extract-0.2.4.patch";
--    url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/e48738ee1be774507887a90a0d67ad1319456afc/patches/language-haskell-extract-0.2.4.patch?inline=false";
--    sha256 = "0rgzrq0513nlc1vw7nw4km4bcwn4ivxcgi33jly4a7n3c1r32v1f";
--  }) (doJailbreak super.language-haskell-extract);
--
-   # hnix 0.9.0 does not provide an executable for ghc < 8.10, so define completions here for now.
-   hnix = self.generateOptparseApplicativeCompletions [ "hnix" ]
-     (overrideCabal (drv: {
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index ad4e34dd2c69..7a15179e3079 100644
+index 7a15179e3079..60d255421705 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -79,12 +79,6 @@ self: super: {
+@@ -68,10 +68,6 @@ self: super: {
+   tuple = addBuildDepend self.base-orphans super.tuple;
+   vector-th-unbox = doJailbreak super.vector-th-unbox;
+ 
+-  hls-cabal-plugin = super.hls-cabal-plugin.override {
+-    Cabal-syntax = self.Cabal-syntax_3_8_1_0;
+-  };
+-
+   ormolu = self.ormolu_0_5_2_0.override {
+     Cabal-syntax = self.Cabal-syntax_3_8_1_0;
+   };
+@@ -79,35 +75,12 @@ self: super: {
    stylish-haskell = doJailbreak super.stylish-haskell_0_14_4_0;
  
    doctest = dontCheck super.doctest;
--  # Apply patches from head.hackage.
--  language-haskell-extract = appendPatch (pkgs.fetchpatch {
--    url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/master/patches/language-haskell-extract-0.2.4.patch";
--    sha256 = "0rgzrq0513nlc1vw7nw4km4bcwn4ivxcgi33jly4a7n3c1r32v1f";
--  }) (doJailbreak super.language-haskell-extract);
+-  haskell-language-server = let
+-    # These aren't included in hackage-packages.nix because hackage2nix is configured for GHC 9.2, under which these plugins aren't supported.
+-    # See https://github.com/NixOS/nixpkgs/pull/205902 for why we use `self.<package>.scope`
+-    additionalDeps = with self.haskell-language-server.scope; [
+-      (unmarkBroken hls-splice-plugin)
+-    ];
+-  in addBuildDepends additionalDeps (disableCabalFlag "fourmolu" (super.haskell-language-server.overrideScope (lself: lsuper: {
+-    # Needed for modern ormolu and fourmolu.
+-    # Apply this here and not in common, because other ghc versions offer different Cabal versions.
+-    Cabal = lself.Cabal_3_6_3_0;
+-    hls-overloaded-record-dot-plugin = null;
+-    hls-fourmolu-plugin = null;
+-  })));
++
++  haskell-language-server =  throw "haskell-language-server has dropped support for ghc 9.0 in version 2.4.0.0, please use a newer ghc version or an older nixpkgs version";
+ 
+   # Needs to use ghc-lib due to incompatible GHC
+   ghc-tags = doDistribute (addBuildDepend self.ghc-lib self.ghc-tags_1_5);
+ 
+-  # This package is marked as unbuildable on GHC 9.2, so hackage2nix doesn't include any dependencies.
+-  # See https://github.com/NixOS/nixpkgs/pull/205902 for why we use `self.<package>.scope`
+-  hls-haddock-comments-plugin = unmarkBroken (addBuildDepends (with self.hls-haddock-comments-plugin.scope; [
+-    ghc-exactprint ghcide hls-plugin-api hls-refactor-plugin lsp-types unordered-containers
+-  ]) super.hls-haddock-comments-plugin);
 -
-   haskell-language-server = let
-     # These aren't included in hackage-packages.nix because hackage2nix is configured for GHC 9.2, under which these plugins aren't supported.
-     # See https://github.com/NixOS/nixpkgs/pull/205902 for why we use `self.<package>.scope`
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index bbaec23e1be3..5ffca6a50bc6 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -91,12 +91,6 @@ self: super: {
-   # https://mail.haskell.org/pipermail/haskell-cafe/2022-October/135613.html
-   language-javascript_0_7_0_0 = dontCheck super.language-javascript_0_7_0_0;
- 
--  # Apply patches from head.hackage.
--  language-haskell-extract = appendPatch (pkgs.fetchpatch {
--    url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/dfd024c9a336c752288ec35879017a43bd7e85a0/patches/language-haskell-extract-0.2.4.patch";
--    sha256 = "0w4y3v69nd3yafpml4gr23l94bdhbmx8xky48a59lckmz5x9fgxv";
--  }) (doJailbreak super.language-haskell-extract);
+-  hls-tactics-plugin = unmarkBroken (addBuildDepends (with self.hls-tactics-plugin.scope; [
+-    aeson extra fingertree generic-lens ghc-exactprint ghc-source-gen ghcide
+-    hls-graph hls-plugin-api hls-refactor-plugin hyphenation lens lsp megaparsec
+-    parser-combinators prettyprinter refinery retrie syb unagi-chan unordered-containers
+-  ]) super.hls-tactics-plugin);
 -
-   # Tests depend on `parseTime` which is no longer available
-   hourglass = dontCheck super.hourglass;
+   # Test suite sometimes segfaults with GHC 9.0.1 and 9.0.2
+   # https://github.com/ekmett/reflection/issues/51
+   # https://gitlab.haskell.org/ghc/ghc/-/issues/21141
+@@ -124,10 +97,6 @@ self: super: {
+     libraryHaskellDepends = old.libraryHaskellDepends ++ [self.ghc-api-compat];
+   }) super.hiedb;
  
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index 3c0b1d5aa0a0..66b9dba53ac5 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -76,12 +76,6 @@ in {
-     ] ++ drv.testFlags or [];
-   }) (doJailbreak super.hpack);
- 
--  # Apply patches from head.hackage.
--  language-haskell-extract = appendPatch (pkgs.fetchpatch {
--    url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/dfd024c9a336c752288ec35879017a43bd7e85a0/patches/language-haskell-extract-0.2.4.patch";
--    sha256 = "0w4y3v69nd3yafpml4gr23l94bdhbmx8xky48a59lckmz5x9fgxv";
--  }) (doJailbreak super.language-haskell-extract);
+-  # 2021-09-18: https://github.com/haskell/haskell-language-server/issues/2206
+-  # Restrictive upper bound on ormolu
+-  hls-ormolu-plugin = doJailbreak super.hls-ormolu-plugin;
 -
-   # Tests depend on `parseTime` which is no longer available
-   hourglass = dontCheck super.hourglass;
+   # https://github.com/lspitzner/butcher/issues/7
+   butcher = doJailbreak super.butcher;
  
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index dee8649dc814..18923ac9a310 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -143,12 +143,6 @@ self: super: {
-   # https://github.com/dreixel/syb/issues/40
-   syb = dontCheck super.syb;
+@@ -156,10 +125,6 @@ self: super: {
  
--  # Support for template-haskell >= 2.16
--  language-haskell-extract = appendPatch (pkgs.fetchpatch {
--    url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/dfd024c9a336c752288ec35879017a43bd7e85a0/patches/language-haskell-extract-0.2.4.patch";
--    sha256 = "0w4y3v69nd3yafpml4gr23l94bdhbmx8xky48a59lckmz5x9fgxv";
--  }) (doJailbreak super.language-haskell-extract);
+   apply-refact = self.apply-refact_0_9_3_0;
+ 
+-  hls-hlint-plugin = super.hls-hlint-plugin.override {
+-    inherit (self) apply-refact;
+-  };
 -
-   # Patch 0.17.1 for support of mtl-2.3
-   xmonad-contrib = appendPatch
-     (pkgs.fetchpatch {
+   # Needs OneTuple for ghc < 9.2
+   binary-orphans = addBuildDepends [ self.OneTuple ] super.binary-orphans;
+ 
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 376aa60cd14c..6a60de224ade 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -506,6 +506,8 @@ let
+       haskell-language-server = lib.subtractLists [
+         # Support ceased as of 2.3.0.0
+         compilerNames.ghc8107
++        # Support ceased as of 2.5.0.0
++        compilerNames.ghc902
+       ] released;
+       hoogle = lib.subtractLists [
+         compilerNames.ghc963

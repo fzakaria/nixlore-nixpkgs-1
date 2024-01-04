@@ -1,29 +1,54 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add documentation conventions to keep a consistent style
-Date: Thu, 04 Jan 2024 21:27:14 +0000
-Message-ID: <278762.rc1442267719@nixpkgs.nixlore.dev>
-In-Reply-To: <278762.patch.016680fcf62c@nixpkgs.nixlore.dev>
-References: <278762@nixpkgs.nixlore.dev> <278762.patch.016680fcf62c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xdg-desktop-portal-hyprland: 1.2.6 -> 1.3.1
+Date: Thu, 04 Jan 2024 21:28:16 +0000
+Message-ID: <278784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278762#discussion_r1442267719
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278784
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -139,3 +152,54 @@ watermelon
->      Closes #216321.
->  
->  - If the commit contains more than just documentation changes, follow the commit message format relevant for the rest of the changes.
-> +
-> +## Documentation conventions
-> +
-> +In an effort to keep the Nixpkgs manual in a consistent style, please try to follow the conventions below, unless they prevent you from properly documenting something.
+## Description of changes
 
-Too much begging. Let's be more direct:
+XDPH now builds with CMake instead of Meson + Ninja.
+[CHANGELOG 1.3.1](https://github.com/hyprwm/xdg-desktop-portal-hyprland/releases/tag/v1.3.1)
+[CHANGELOG 1.3.0](https://github.com/hyprwm/xdg-desktop-portal-hyprland/releases/tag/v1.3.0)
 
-```suggestion
-In an effort to keep the Nixpkgs manual in a consistent style, please follow the conventions below, unless they prevent you from properly documenting something.
-```
+- xdg-desktop-portal-hyprland: 1.2.6 -> 1.3.1
+- hyprlang: init at 0.2.1 (also done in https://github.com/NixOS/nixpkgs/pull/278364)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278784
+base-commit: 11b3045a9c9c4052617ff4d29445018cf2972f08

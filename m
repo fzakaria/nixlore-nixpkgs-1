@@ -1,42 +1,15 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf-make: 0.14.0 -> 0.16.0
-Date: Thu, 04 Jan 2024 02:18:22 +0000
-Message-ID: <278615.patch.60b313b83eda@nixpkgs.nixlore.dev>
-In-Reply-To: <278615@nixpkgs.nixlore.dev>
-References: <278615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.porkbun: init at 0.2.5
+Date: Thu, 04 Jan 2024 02:21:31 +0000
+Message-ID: <278592.merged.1704334891@nixpkgs.nixlore.dev>
+In-Reply-To: <278592@nixpkgs.nixlore.dev>
+References: <278592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278615/commits/60b313b83edaab39981d4beab3158dec14b5ecbf
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278592
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/fzf-make/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/fzf-make/default.nix b/pkgs/development/tools/misc/fzf-make/default.nix
-index c88f0380f29e..433ec1073ae7 100644
---- a/pkgs/development/tools/misc/fzf-make/default.nix
-+++ b/pkgs/development/tools/misc/fzf-make/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fzf-make";
--  version = "0.14.0";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "kyu08";
-     repo = "fzf-make";
-     rev = "v${version}";
--    hash = "sha256-2Q/rqSJJbjLSN+63oRi9ouW4A7Hb0oyyhOdA/DeCTyE=";
-+    hash = "sha256-6ijvj37BFPlFxd2SSe+X8hbYBGgex9IlpIhh1eQZUtM=";
-   };
- 
--  cargoHash = "sha256-DKxDWar8g71uvAZ9KzN14xRwpvIa1dD7iFACb6nio+8=";
-+  cargoHash = "sha256-d2O4H9gKQIDH8jhBP36Ra/hOi7SDSoJRI28lJj/PG3U=";
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
- 
+Merged into master as e6ddb9be885ee5c50cc1030241c3e778c3e04024.

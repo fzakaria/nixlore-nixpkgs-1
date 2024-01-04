@@ -1,52 +1,52 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] accounts-qt: clean up, make buildable with Qt6
-Date: Thu, 04 Jan 2024 10:46:04 +0000
-Message-ID: <278673.patch.b7afb78da373@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] signond: clean up, make buildable with Qt6
+Date: Thu, 04 Jan 2024 10:46:05 +0000
+Message-ID: <278673.patch.6d0fa8c7f880@nixpkgs.nixlore.dev>
 In-Reply-To: <278673@nixpkgs.nixlore.dev>
 References: <278673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278673/commits/b7afb78da373075131736aefc5b8221570acf5f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278673/commits/6d0fa8c7f88093d1be9f5b288381b9df2d0efb72
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/accounts-qt/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/signond/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/accounts-qt/default.nix b/pkgs/development/libraries/accounts-qt/default.nix
-index 93f33531b5e8..7549f02fc56c 100644
---- a/pkgs/development/libraries/accounts-qt/default.nix
-+++ b/pkgs/development/libraries/accounts-qt/default.nix
+diff --git a/pkgs/development/libraries/signond/default.nix b/pkgs/development/libraries/signond/default.nix
+index ff5aeca626eb..ea57e872ab29 100644
+--- a/pkgs/development/libraries/signond/default.nix
++++ b/pkgs/development/libraries/signond/default.nix
 @@ -1,6 +1,6 @@
--{ mkDerivation, lib, fetchFromGitLab, doxygen, glib, libaccounts-glib, pkg-config, qmake }:
-+{ stdenv, lib, fetchFromGitLab, doxygen, glib, libaccounts-glib, pkg-config, qmake, qtbase, wrapQtAppsHook }:
+-{ mkDerivation, lib, fetchFromGitLab, qmake, doxygen }:
++{ stdenv, lib, fetchFromGitLab, qmake, qtbase, wrapQtAppsHook, doxygen }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "accounts-qt";
-   version = "1.16";
+   pname = "signond";
+   version = "8.61";
  
-@@ -12,9 +12,10 @@ mkDerivation rec {
-   };
+@@ -14,8 +14,11 @@ mkDerivation rec {
+   nativeBuildInputs = [
+     qmake
+     doxygen
++    wrapQtAppsHook
+   ];
  
-   propagatedBuildInputs = [ glib libaccounts-glib ];
--  nativeBuildInputs = [ doxygen pkg-config qmake ];
 +  buildInputs = [ qtbase ];
-+  nativeBuildInputs = [ doxygen pkg-config qmake wrapQtAppsHook ];
- 
--  # remove forbidden references to $TMPDIR
-+  # remove forbidden references to /build
-   preFixup = ''
-     patchelf --shrink-rpath --allowed-rpath-prefixes "$NIX_STORE" "$out"/bin/*
-   '';
-@@ -23,6 +24,6 @@ mkDerivation rec {
-     description = "Qt library for accessing the online accounts database";
-     homepage = "https://gitlab.com/accounts-sso";
-     license = licenses.lgpl21;
--    platforms = with platforms; linux;
-+    platforms = platforms.linux;
++
+   preConfigure = ''
+     substituteInPlace src/signond/signond.pro \
+       --replace "/etc" "@out@/etc"
+@@ -24,7 +27,7 @@ mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://gitlab.com/accounts-sso/signond";
+     description = "Signon Daemon for Qt";
+-    maintainers = with maintainers; [ freezeboy  ];
++    maintainers = with maintainers; [ freezeboy ];
+     platforms = platforms.linux;
    };
  }

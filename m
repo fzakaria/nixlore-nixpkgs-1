@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinyxml: adopted by AndersonTorres
-Date: Thu, 04 Jan 2024 22:09:20 +0000
-Message-ID: <277951.c1877827058@nixpkgs.nixlore.dev>
-In-Reply-To: <277951@nixpkgs.nixlore.dev>
-References: <277951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: use new variant of http2 option for angie package
+Date: Thu, 04 Jan 2024 22:46:13 +0000
+Message-ID: <277925.rc1442320904@nixpkgs.nixlore.dev>
+In-Reply-To: <277925.patch.d11fe979a28c@nixpkgs.nixlore.dev>
+References: <277925@nixpkgs.nixlore.dev> <277925.patch.d11fe979a28c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277951#issuecomment-1877827058
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277925#discussion_r1442320904
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -472,7 +472,7 @@ let
+>  
+>    mkCertOwnershipAssertion = import ../../../security/acme/mk-cert-ownership-assertion.nix;
+>  
+> -  oldHTTP2 = versionOlder cfg.package.version "1.25.1";
+> +  oldHTTP2 = (versionOlder cfg.package.version "1.25.1" && !(cfg.package.pname == "angie" || cfg.package.pname == "angieQuic"));
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3210
+I'm not sure how openresty or tengine handles this, but neither seems to share the version with nginx. Would this make sense? CC @RaitoBezarius
+
+```suggestion
+  oldHTTP2 = (versionOlder cfg.package.version "1.25.1" && (cfg.package.pname == "nginx" || cfg.package.pname == "nginxQuic"));
+```

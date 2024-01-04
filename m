@@ -1,29 +1,22 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: init ansi module
-Date: Thu, 04 Jan 2024 13:21:52 +0000
-Message-ID: <267189.rc1441742347@nixpkgs.nixlore.dev>
-In-Reply-To: <267189.rc1391940963@nixpkgs.nixlore.dev>
-References: <267189@nixpkgs.nixlore.dev> <267189.rc1391940963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-utils: make `aplay` find pipewire's ALSA library
+Date: Thu, 04 Jan 2024 19:50:33 +0000
+Message-ID: <267069.rc1442185876@nixpkgs.nixlore.dev>
+In-Reply-To: <267069.patch.58ad5afdecee@nixpkgs.nixlore.dev>
+References: <267069@nixpkgs.nixlore.dev> <267069.patch.58ad5afdecee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267189#discussion_r1441742347
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267069#discussion_r1442185876
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/ansi.nix b/lib/ansi.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    magenta = 5;
-> +    cyan = 6;
-> +    white = 7;
-> +  };
-> +  color = {
-> +    fg = builtins.mapAttrs (name: value: "${esc}[3${toString value}m") colorCode;
-> +    bg = builtins.mapAttrs (name: value: "${esc}[4${toString value}m") colorCode;
-> +  };
+> diff --git a/pkgs/by-name/al/alsa-utils/package.nix b/pkgs/by-name/al/alsa-utils/package.nix
+> @@ -30,6 +58,7 @@ stdenv.mkDerivation rec {
+>    postFixup = ''
+>      mv $out/bin/alsa-info.sh $out/bin/alsa-info
+>      wrapProgram $out/bin/alsa-info --prefix PATH : "${lib.makeBinPath [ which pciutils ]}"
+> +    wrapProgram $out/bin/aplay --set-default ALSA_PLUGIN_DIR ${plugin-dir}
 
-Update: As written by @infinisil in https://github.com/NixOS/nixpkgs/pull/267189#issuecomment-1854687046
-
-Functionality is/should be primarily for Nix, not for shell scripts.
+I'm wondering if it wouldn't have been better to do this in a wrapper derivation. Now I have to recompile alsa-utils to have avoid a QT dependency (I have alsa on a headless system with very very small storage).

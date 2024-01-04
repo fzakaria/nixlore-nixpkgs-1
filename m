@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nng: 1.6.0 -> 1.7.0
-Date: Thu, 04 Jan 2024 14:49:47 +0000
-Message-ID: <278205.c1877219642@nixpkgs.nixlore.dev>
-In-Reply-To: <278205@nixpkgs.nixlore.dev>
-References: <278205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-critic: init at 0.11.0
+Date: Thu, 04 Jan 2024 15:13:21 +0000
+Message-ID: <278450.rc1441876890@nixpkgs.nixlore.dev>
+In-Reply-To: <278450.rc1441595510@nixpkgs.nixlore.dev>
+References: <278450@nixpkgs.nixlore.dev> <278450.rc1441595510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278205#issuecomment-1877219642
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278450#discussion_r1441876890
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/go/go-critic/package.nix b/pkgs/by-name/go/go-critic/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  ];
+> +
+> +  passthru = {
+> +    tests.version = testers.testVersion {
+> +      package = go-critic;
+> +      command = "gocritic version";
+> +    };
+> +    updateScript = nix-update-script { };
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1355
+True, but you can use `nix-update`.

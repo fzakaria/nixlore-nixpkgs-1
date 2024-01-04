@@ -1,25 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mandoc: misc fixes and improvements
-Date: Thu, 04 Jan 2024 10:06:11 +0000
-Message-ID: <276527.rc1441561226@nixpkgs.nixlore.dev>
-In-Reply-To: <276527.rc1440707010@nixpkgs.nixlore.dev>
-References: <276527@nixpkgs.nixlore.dev> <276527.rc1440707010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tui-journal: 0.5.1 -> 0.6.0
+Date: Thu, 04 Jan 2024 12:15:58 +0000
+Message-ID: <276501.merged.1704370558@nixpkgs.nixlore.dev>
+In-Reply-To: <276501@nixpkgs.nixlore.dev>
+References: <276501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276527#discussion_r1441561226
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276501
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/mandoc.nix b/nixos/modules/misc/mandoc.nix
-> @@ -41,6 +44,25 @@ in
->          '';
->        };
->  
-> +      cachePath = lib.mkOption {
-> +        type = with lib.types; listOf str;
-> +        default = cfg.manPath;
-> +        defaultText = lib.literalExpression "config.documentation.man.mandoc.manPath";
-
-Right.
+Merged into master as ccd85f7b9c09e4fa25059461a7159eb806b6282d.

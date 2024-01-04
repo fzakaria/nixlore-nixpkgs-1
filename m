@@ -1,27 +1,17 @@
-From: "seanybaggins" <seanybaggins@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] harfbuzz: add mingw32 support
-Date: Thu, 04 Jan 2024 00:18:54 +0000
-Message-ID: <273663.rc1441140943@nixpkgs.nixlore.dev>
-In-Reply-To: <273663.rc1441140777@nixpkgs.nixlore.dev>
-References: <273663@nixpkgs.nixlore.dev> <273663.rc1441140777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnome-extension-manager: 0.4.2 -> 0.4.3
+Date: Thu, 04 Jan 2024 01:16:27 +0000
+Message-ID: <273705.r1803305733@nixpkgs.nixlore.dev>
+In-Reply-To: <273705@nixpkgs.nixlore.dev>
+References: <273705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273663#discussion_r1441140943
-X-GitHub-Login: seanybaggins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273705#pullrequestreview-1803305733
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-> @@ -77,22 +81,23 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> -  buildInputs = [ glib freetype ]
-> +  buildInputs = [ freetype ]
-> +    ++ lib.optionals withGlib [ glib ]
->      ++ lib.optionals withCoreText [ ApplicationServices CoreText ];
->  
->    propagatedBuildInputs = lib.optional withGraphite2 graphite2
-> -    ++ lib.optionals withIcu [ icu harfbuzz ];
+Approved.
 
-Thoughts?
+Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>

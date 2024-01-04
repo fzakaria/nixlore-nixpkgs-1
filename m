@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brainflow: init at 5.11.0
-Date: Thu, 04 Jan 2024 10:47:55 +0000
-Message-ID: <278412.r1803911006@nixpkgs.nixlore.dev>
-In-Reply-To: <278412@nixpkgs.nixlore.dev>
-References: <278412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lunar-client: 3.1.3 -> 3.2.1, cleaner packaging
+Date: Thu, 04 Jan 2024 11:39:50 +0000
+Message-ID: <278137.c1876956594@nixpkgs.nixlore.dev>
+In-Reply-To: <278137@nixpkgs.nixlore.dev>
+References: <278137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278412#pullrequestreview-1803911006
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278137#issuecomment-1876956594
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1354

@@ -1,17 +1,27 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkNugetSource: Remove meta.licenses attribute
-Date: Thu, 04 Jan 2024 14:38:06 +0000
-Message-ID: <278242.r1804297232@nixpkgs.nixlore.dev>
-In-Reply-To: <278242@nixpkgs.nixlore.dev>
-References: <278242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goldwarden: init at 0.2.7
+Date: Thu, 04 Jan 2024 14:42:40 +0000
+Message-ID: <278362.rc1441841628@nixpkgs.nixlore.dev>
+In-Reply-To: <278362.rc1441830521@nixpkgs.nixlore.dev>
+References: <278362@nixpkgs.nixlore.dev> <278362.rc1441830521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278242#pullrequestreview-1804297232
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278362#discussion_r1441841628
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/go/goldwarden/package.nix b/pkgs/by-name/go/goldwarden/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  buildInputs = [libfido2];
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/goldwarden \
+> +      --suffix PATH : ${lib.makeBinPath [dbus pinentry]}
+> +
+> +    install -Dm644 $src/resources/com.quexten.goldwarden.policy -t $out/usr/share/polkit-1/actions
 
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+Oh, thanks! Done.

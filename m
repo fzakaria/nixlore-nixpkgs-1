@@ -1,53 +1,53 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/50] haskell.packages.ghcjs: fix `stm` eval
-Date: Thu, 04 Jan 2024 10:47:34 +0000
-Message-ID: <278674.patch.53ddfcdf9b82@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/50] haskell.compiler.ghcjs: expose `llvmPackages` attribute via passthru
+Date: Thu, 04 Jan 2024 10:47:35 +0000
+Message-ID: <278674.patch.cba7eafc0116@nixpkgs.nixlore.dev>
 In-Reply-To: <278674@nixpkgs.nixlore.dev>
 References: <278674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278674/commits/53ddfcdf9b82b71c54ac46084b5d8573809e1fa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278674/commits/cba7eafc011616e072774b26905b8f31bb5046b6
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before the change an attempt to instantiate `stm` package failed as:
+Files like `pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix`
+assume `ghc` always has an `llvmPackages` attribue. Let's expose `null`
+value from `ghcjs` to allow it's propagation.
 
-    $ nix build --no-link -f. haskell.packages.ghcjs.stm
-    error:
-       … in the left operand of the update (//) operator
-
-         at /home/slyfox/dev/git/nixpkgs-haskell-updates/pkgs/development/haskell-modules/lib/compose.nix:40:7:
-
-           39|     mkDerivation = drv: (args.mkDerivation drv).override f;
-           40|   })) // {
-             |       ^
-           41|     overrideScope = scope: overrideCabal f (drv.overrideScope scope);
-
-       error: attribute 'stm_2_5_1_0' missing
-
-       at /home/slyfox/dev/git/nixpkgs-haskell-updates/pkgs/development/haskell-modules/configuration-ghcjs.nix:29:21:
-
-           28|   # https://github.com/ghcjs/ghcjs/issues/676
-           29|   stm = doJailbreak self.stm_2_5_1_0;
-             |                     ^
-           30|   exceptions = dontCheck self.exceptions_0_10_7;
-       Did you mean stm_2_5_3_0?
+This fixes package evaluation for `ghcjs` packages.
 ---
- pkgs/development/haskell-modules/configuration-ghcjs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/ghcjs/8.10/default.nix           | 1 +
+ .../haskell-modules/configuration-ghc-8.10.x.nix            | 6 +++++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghcjs.nix b/pkgs/development/haskell-modules/configuration-ghcjs.nix
-index c2cafa14a674..d98107957e6c 100644
---- a/pkgs/development/haskell-modules/configuration-ghcjs.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghcjs.nix
-@@ -26,7 +26,7 @@ self: super:
+diff --git a/pkgs/development/compilers/ghcjs/8.10/default.nix b/pkgs/development/compilers/ghcjs/8.10/default.nix
+index 78d757efee3c..4363dc32c21e 100644
+--- a/pkgs/development/compilers/ghcjs/8.10/default.nix
++++ b/pkgs/development/compilers/ghcjs/8.10/default.nix
+@@ -47,6 +47,7 @@ let
+     inherit (bootGhcjs) version;
+     isGhcjs = true;
  
-   # GHCJS does not ship with the same core packages as GHC.
-   # https://github.com/ghcjs/ghcjs/issues/676
--  stm = doJailbreak self.stm_2_5_1_0;
-+  stm = doJailbreak self.stm_2_5_3_0;
-   exceptions = dontCheck self.exceptions_0_10_7;
++    llvmPackages = null;
+     enableShared = true;
  
- ## OTHER PACKAGES
+     socket-io = pkgsHostHost.nodePackages."socket.io";
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index 481db0d258fb..c335fdaacbcf 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -8,7 +8,11 @@ in
+ 
+ self: super: {
+ 
+-  llvmPackages = pkgs.lib.dontRecurseIntoAttrs self.ghc.llvmPackages;
++  # ghcjs does not use `llvmPackages` and exposes `null` attribute.
++  llvmPackages =
++    if self.ghc.llvmPackages != null
++    then pkgs.lib.dontRecurseIntoAttrs self.ghc.llvmPackages
++    else null;
+ 
+   # Disable GHC 8.10.x core libraries.
+   array = null;

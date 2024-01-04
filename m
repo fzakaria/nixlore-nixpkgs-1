@@ -1,37 +1,26 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.61.109 -> 1.61.114
-Date: Thu, 04 Jan 2024 22:10:10 +0000
-Message-ID: <278789.patch.26c23f6c74f4@nixpkgs.nixlore.dev>
-In-Reply-To: <278789@nixpkgs.nixlore.dev>
-References: <278789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bootspec: do not render initrd secrets needlessly
+Date: Thu, 04 Jan 2024 22:11:34 +0000
+Message-ID: <278609.rc1442299686@nixpkgs.nixlore.dev>
+In-Reply-To: <278609.rc1442248808@nixpkgs.nixlore.dev>
+References: <278609@nixpkgs.nixlore.dev> <278609.rc1442248808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278789/commits/26c23f6c74f423da7ff9e55924e2db1a4d073c86
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278609#discussion_r1442299686
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-61-114/524569
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+> @@ -131,7 +131,8 @@ def write_entry(profile: str | None, generation: int, specialisation: str | None
+>          specialisation=" (%s)" % specialisation if specialisation else "")
+>  
+>      try:
+> -        subprocess.check_call([bootspec.initrdSecrets, "@efiSysMountPoint@%s" % (initrd)])
+> +        if bootspec.initrdSecrets is not None:
+> +            subprocess.check_call([bootspec.initrdSecrets, "@efiSysMountPoint@%s" % (initrd)])
+>      except FileNotFoundError:
+>          pass
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index d2f96600d787..153e208d6958 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -92,11 +92,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.61.109";
-+  version = "1.61.114";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    hash = "sha256-vIi205FqgoQEZCV4iWCFxjH2hJNWH9HjRU94jt7Ee8A=";
-+    hash = "sha256-AVL08Npg1nuvFJrd3rC2rCZeoLnPuQsgpvf2R623c6Y=";
-   };
- 
-   dontConfigure = true;
+Done.

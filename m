@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strongswanTNC: 5.9.12 -> 5.9.13
-Date: Thu, 04 Jan 2024 12:27:12 +0000
-Message-ID: <276330.closed.1704371232@nixpkgs.nixlore.dev>
-In-Reply-To: <276330@nixpkgs.nixlore.dev>
-References: <276330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qdrant: 1.6.1 -> 1.7.3
+Date: Thu, 04 Jan 2024 12:28:42 +0000
+Message-ID: <276189.merged.1704371322@nixpkgs.nixlore.dev>
+In-Reply-To: <276189@nixpkgs.nixlore.dev>
+References: <276189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276189
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 10fa3b4e554d201f9bebd9eccef8d71f65726814.

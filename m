@@ -1,62 +1,93 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/50] haskellPackages.stan: remove broken flag
-Date: Thu, 04 Jan 2024 10:47:52 +0000
-Message-ID: <278674.patch.065bd395b905@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/50] haskellPackages.cabal2nix-unstable: 2024-01-02 -> 2024-01-04
+Date: Thu, 04 Jan 2024 10:47:53 +0000
+Message-ID: <278674.patch.e0e903c39151@nixpkgs.nixlore.dev>
 In-Reply-To: <278674@nixpkgs.nixlore.dev>
 References: <278674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278674/commits/065bd395b905c2c0cf86f053fc4c2e4c84eac077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278674/commits/e0e903c391514b56d6a7595efd884b36d70d072e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix    | 5 +++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml    | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix        | 2 --
- 3 files changed, 5 insertions(+), 3 deletions(-)
+pandoc: install man pages from pandoc-cli tarball
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 4634ae863c28..d19950134d8f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1942,6 +1942,11 @@ self: super: {
-       # pandoc depends on skylighting >= 0.14
-       skylighting = self.skylighting_0_14_1;
-       skylighting-core = self.skylighting-core_0_14_1;
-+
-+      # pandoc needs up to date typst
-+      typst-symbols = self.typst-symbols_0_1_5;
-+      # and texmath to match
-+      texmath = self.texmath_0_12_8_6;
-     };
-   in {
-     pandoc-cli = super.pandoc-cli.overrideScope pandoc-cli-overlay;
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 603796643b65..c015ee5315cb 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5193,7 +5193,6 @@ broken-packages:
-   - staged-gg # failure in job https://hydra.nixos.org/build/233252183 at 2023-09-02
-   - standalone-derive-topdown # failure in job https://hydra.nixos.org/build/233252467 at 2023-09-02
-   - standalone-haddock # failure in job https://hydra.nixos.org/build/233254339 at 2023-09-02
--  - stan # failure in job https://hydra.nixos.org/build/233200000 at 2023-09-02
-   - starling # failure in job https://hydra.nixos.org/build/233255468 at 2023-09-02
-   - starter # failure in job https://hydra.nixos.org/build/233208799 at 2023-09-02
-   - starter-snake-haskell # failure in job https://hydra.nixos.org/build/236685019 at 2023-10-04
+The pandoc man pages moved from pandoc to pandoc-cli, so we need to
+install them elsewhere. The install script for this was emitted by
+cabal2nix which we now stop doing for pandoc >= 3.1.10 (so
+haskellPackages.pandoc still has man pages). Instead we manually add an
+override where it matters to us, namely
+pkgs.pandoc (haskellPackages.pandoc-cli is lacking them now, not sure if
+we need to care).
+---
+ pkgs/development/haskell-modules/cabal2nix-unstable.nix | 6 +++---
+ pkgs/development/haskell-modules/hackage-packages.nix   | 4 ----
+ pkgs/development/tools/pandoc/default.nix               | 9 +++++++--
+ 3 files changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable.nix b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
+index 32810d85c54d..cd517534d649 100644
+--- a/pkgs/development/haskell-modules/cabal2nix-unstable.nix
++++ b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
+@@ -8,10 +8,10 @@
+ }:
+ mkDerivation {
+   pname = "cabal2nix";
+-  version = "unstable-2024-01-02";
++  version = "unstable-2024-01-04";
+   src = fetchzip {
+-    url = "https://github.com/NixOS/cabal2nix/archive/3f23ae1dda9a5bbe5f560e3cfe521efc9675f668.tar.gz";
+-    sha256 = "12vlqiga5lmr38cf92khrk5f2r68swh5plxmbarqlc4bvw93prb3";
++    url = "https://github.com/NixOS/cabal2nix/archive/e394e96c51cc7a2858145e710fbedbb2cb57f6ec.tar.gz";
++    sha256 = "0rzmyx2i2z3w2ibg4rbaasq0581sa7bf8n1cih6v3j6phzgl3058";
+   };
+   postUnpack = "sourceRoot+=/cabal2nix; echo source root reset to $sourceRoot";
+   isLibrary = true;
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index af643cad0616..f8357aa0e4c7 100644
+index f8357aa0e4c7..2b4929fc613e 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -284142,9 +284142,7 @@ self: {
+@@ -224231,10 +224231,6 @@ self: {
+          base bytestring deepseq mtl tasty-bench text
+        ];
         doHaddock = false;
-        description = "Haskell STatic ANalyser";
-        license = lib.licenses.mpl20;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "stan";
--       broken = true;
-      }) {};
+-       postInstall = ''
+-         mkdir -p $out/share/man/man1
+-         mv "man/"*.1 $out/share/man/man1/
+-       '';
+        description = "Conversion between markup formats";
+        license = lib.licenses.gpl2Plus;
+        hydraPlatforms = lib.platforms.none;
+diff --git a/pkgs/development/tools/pandoc/default.nix b/pkgs/development/tools/pandoc/default.nix
+index 4b8205bcf1f5..a2ceef50eb6f 100644
+--- a/pkgs/development/tools/pandoc/default.nix
++++ b/pkgs/development/tools/pandoc/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, haskellPackages, haskell, removeReferencesTo }:
++{ stdenv, lib, haskellPackages, haskell, removeReferencesTo, installShellFiles }:
  
-   "standalone-derive-topdown" = callPackage
+ let
+   # Since pandoc 3.0 the pandoc binary resides in the pandoc-cli package.
+@@ -17,7 +17,10 @@ in
+ 
+     configureFlags = drv.configureFlags or [] ++ ["-fembed_data_files"];
+     buildDepends = drv.buildDepends or [] ++ [haskellPackages.file-embed];
+-    buildTools = (drv.buildTools or []) ++ [ removeReferencesTo ];
++    buildTools = (drv.buildTools or []) ++ [
++      removeReferencesTo
++      installShellFiles
++    ];
+ 
+     # Normally, the static linked executable shouldn't refer to any library or the compiler.
+     # This is not always the case when the dependency has Paths_* module generated by Cabal,
+@@ -39,6 +42,8 @@ in
+     '' + lib.optionalString (stdenv.buildPlatform == stdenv.hostPlatform) ''
+       mkdir -p $out/share/bash-completion/completions
+       $out/bin/pandoc --bash-completion > $out/share/bash-completion/completions/pandoc
++    '' + ''
++      installManPage man/*
+     '';
+   }) static).overrideAttrs (drv: {
+     # These libraries are still referenced, because they generate

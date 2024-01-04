@@ -1,19 +1,22 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop: 6.42.1 -> 6.43.1; signal-desktop-beta: 6.43.0-beta.1 -> 6.44.0-beta.1
-Date: Thu, 04 Jan 2024 21:45:57 +0000
-Message-ID: <278707.r1805020230@nixpkgs.nixlore.dev>
-In-Reply-To: <278707@nixpkgs.nixlore.dev>
-References: <278707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldb: 14 -> 16
+Date: Thu, 04 Jan 2024 21:54:52 +0000
+Message-ID: <278682.c1877812328@nixpkgs.nixlore.dev>
+In-Reply-To: <278682@nixpkgs.nixlore.dev>
+References: <278682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278707#pullrequestreview-1805020230
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278682#issuecomment-1877812328
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 278682` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-signal-desktop is working
+  4 packages built:
 
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+- jetbrains.idea-ultimate
+- lldb
+- lldb.dev
+- lldb.lib

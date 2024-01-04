@@ -1,37 +1,47 @@
-From: "Martin Wimpress" <martin@wimpress.org>
+From: "stuzenz" <stuzenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wavebox: 10.119.8-2 -> 10.120.10-2
-Date: Thu, 04 Jan 2024 23:01:02 +0000
-Message-ID: <278794.patch.23b3c72fd397@nixpkgs.nixlore.dev>
-In-Reply-To: <278794@nixpkgs.nixlore.dev>
-References: <278794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] keybase-gui: update to 6.2.4
+Date: Thu, 04 Jan 2024 23:05:32 +0000
+Message-ID: <278795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278794/commits/23b3c72fd397b919803104c1e37b766a2521133b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278795
+X-GitHub-Login: stuzenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 496cf63f74d45e5d64165be4d1756e930cbe6b00)
----
- .../networking/instant-messengers/wavebox/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/wavebox/default.nix b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-index 59966f01d892..9578b11fdfa6 100644
---- a/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-@@ -20,11 +20,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wavebox";
--  version = "10.119.8-2";
-+  version = "10.120.10-2";
- 
-   src = fetchurl {
-     url = "https://download.wavebox.app/stable/linux/tar/Wavebox_${version}.tar.gz";
--    sha256 = "sha256-5xgDY/tLa1ZjlVH9ytcHa2ryw4GuvACevPfb9uFfvPE=";
-+    sha256 = "sha256-9kA3nJUNlNHbWYkIy0iEnWCrmIYTjULdMAGGnO4JCkg=";
-   };
- 
-   # don't remove runtime deps
+Manila update of the 6.2.2 version of keybase-gui to 6.2.4 to fix the issues with the keybase upstream pkg of broken certificates. 
+
+Reference to upstream change log: https://github.com/keybase/client/releases
+
+## Things done
+
+- Updated version, version-suffix and associated hash
+- Tested locally as an overlay
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278795
+base-commit: 786f788914f2a6e94cedf361541894e972b8fd23

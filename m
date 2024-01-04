@@ -1,15 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gperf: add mainProgram
-Date: Thu, 04 Jan 2024 22:31:52 +0000
-Message-ID: <278766.merged.1704407512@nixpkgs.nixlore.dev>
-In-Reply-To: <278766@nixpkgs.nixlore.dev>
-References: <278766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuxpaint: 0.9.28 -> 0.9.31, refactor
+Date: Thu, 04 Jan 2024 22:35:08 +0000
+Message-ID: <278761.rc1442314048@nixpkgs.nixlore.dev>
+In-Reply-To: <278761.rc1442212236@nixpkgs.nixlore.dev>
+References: <278761@nixpkgs.nixlore.dev> <278761.rc1442212236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278761#discussion_r1442314048
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1186c9bdc4ee82dab2b517baa027c43b78604d95.
+> diff --git a/pkgs/games/tuxpaint/default.nix b/pkgs/games/tuxpaint/default.nix
+> @@ -1,37 +1,92 @@
+> [...]
+> +  ];
+> +
+> +  hardeningDisable = [ "format" ];
+> +
+> +  makeFlags = [
+> +    "CC=${stdenv.cc.targetPrefix}cc"
+> +    "COMPLETIONDIR=$(out)/share/bash-completion/completions"
+> +    "GPERF=${gperf}/bin/gperf"
+
+Done.

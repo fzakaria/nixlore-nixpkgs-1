@@ -1,20 +1,19 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/jellyfin: add directory options
-Date: Thu, 04 Jan 2024 19:55:40 +0000
-Message-ID: <277220.c1877679351@nixpkgs.nixlore.dev>
-In-Reply-To: <277220@nixpkgs.nixlore.dev>
-References: <277220@nixpkgs.nixlore.dev>
+Subject: Re: vesktop: Unable to screenshare on Wayland
+Date: Thu, 04 Jan 2024 20:10:56 +0000
+Message-ID: <277230.c1877698054@nixpkgs.nixlore.dev>
+In-Reply-To: <277230@nixpkgs.nixlore.dev>
+References: <277230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277220#issuecomment-1877679351
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277230#issuecomment-1877698054
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In that latest force-push I removed `privateUsers = true` something I'm not super confident about.
-my reasoning is that it was the only option that would cause the services permission errors to read from directorys within the base dir, such as log and config. even with `770` permissions applied.
-I'd appreciate insight on the potential consequences of this if any as [this](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#PrivateUsers=) resource didn't help me understand much.
+i don't use hyprland myself, but according to the hyprland [wiki](https://wiki.hyprland.org/Useful-Utilities/Hyprland-desktop-portal/) their fork of wlroots implementation is not required. however considering this line, it might not be the best choice:
 
-I also added more links to jellyfin documentation using some markdown after finding out that was available.
-I'll have one more force push to cleanup a formatting mistake I left in from testing and then I'll move the PR out of a draft again.
+> You don’t need XDPH. Hyprland will work with XDPW, but XDPH has more features, like e.g. window sharing.
+
+i would still recommend trying it though with full screen sharing (since i'm assuming it's only window sharing that's missing as that's not mentioned, correct me if i'm wrong), as that could help us confirm if this is a bug in hyprland's implementation rather than vesktop or electron

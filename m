@@ -1,65 +1,53 @@
-From: "Bryan Lai" <bryanlais@gmail.com>
+From: "gaykitty" <gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folly: split outputs to reduce closure sizes
-Date: Thu, 04 Jan 2024 06:00:52 +0000
-Message-ID: <278643.patch.960a1f663ea7@nixpkgs.nixlore.dev>
-In-Reply-To: <278643@nixpkgs.nixlore.dev>
-References: <278643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fre: 0.3.1 -> 0.4.1
+Date: Thu, 04 Jan 2024 06:05:28 +0000
+Message-ID: <278644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278643/commits/960a1f663ea7de24d6f4269d80292ec83466e2b6
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278644
+X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This shaves off a 100MiB+ `boost.dev` dependence from `folly.out`, which
-would benefit all downstream packages that dynamically link to folly.
+## Description of changes
 
-Upstream's cmake configuration is not suitable for split packages, and
-some tweaks are applied for it to work; these are taken from:
+Change logs:
+- https://github.com/camdencheek/fre/releases/tag/v0.4.0
+- https://github.com/camdencheek/fre/releases/tag/v0.4.1
 
-- https://github.com/NixOS/nixpkgs/commit/04384d56cf6d88bf6fd5fd74b0a39b312b104d42
-- https://github.com/NixOS/nixpkgs/commit/8d712ccc161b11323e92e87e7057e461462d50e0
+Changes should not break backwards compatibility.
 
-See: https://github.com/jtojnar/cmake-snips
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/folly/default.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
-index 4d98c163c6d3..22d395785434 100644
---- a/pkgs/development/libraries/folly/default.nix
-+++ b/pkgs/development/libraries/folly/default.nix
-@@ -4,7 +4,6 @@
- , boost
- , cmake
- , double-conversion
--, fetchpatch
- , fmt_8
- , gflags
- , glog
-@@ -64,12 +63,21 @@ stdenv.mkDerivation rec {
-     # temporary hack until folly builds work on aarch64,
-     # see https://github.com/facebook/folly/issues/1880
-     "-DCMAKE_LIBRARY_ARCHITECTURE=${if stdenv.isx86_64 then "x86_64" else "dummy"}"
-+
-+    # ensure correct dirs in $dev/lib/pkgconfig/libfolly.pc
-+    # see https://github.com/NixOS/nixpkgs/issues/144170
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-   ];
- 
-+  # split outputs to reduce downstream closure sizes
-+  outputs = [ "out" "dev" ];
-+
-+  # patch prefix issues again
-+  # see https://github.com/NixOS/nixpkgs/issues/144170
-   postFixup = ''
--    substituteInPlace "$out"/lib/pkgconfig/libfolly.pc \
--      --replace '=''${prefix}//' '=/' \
--      --replace '=''${exec_prefix}//' '=/'
-+    substituteInPlace $dev/lib/cmake/${pname}/${pname}-targets-release.cmake  \
-+      --replace '$'{_IMPORT_PREFIX}/lib/ $out/lib/
-   '';
- 
-   # folly-config.cmake, will `find_package` these, thus there should be
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278644
+base-commit: 8c7c922cc7ae240219da83b8cf4a90fa468ff761

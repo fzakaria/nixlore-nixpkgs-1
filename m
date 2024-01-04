@@ -1,17 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cloud-init: 23.3.3 -> 23.4.1, fix race condition on AWS
-Date: Thu, 04 Jan 2024 01:27:27 +0000
-Message-ID: <273707.r1803311561@nixpkgs.nixlore.dev>
-In-Reply-To: <273707@nixpkgs.nixlore.dev>
-References: <273707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: 3.2.0 -> 3.2.4
+Date: Thu, 04 Jan 2024 13:00:57 +0000
+Message-ID: <273602.merged.1704373257@nixpkgs.nixlore.dev>
+In-Reply-To: <273602@nixpkgs.nixlore.dev>
+References: <273602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273707#pullrequestreview-1803311561
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273602
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
+Merged into master as bb36c2b668d3189613877ecff0eea5f874dbf054.

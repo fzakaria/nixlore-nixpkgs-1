@@ -1,66 +1,59 @@
-From: "plietar" <plietar@users.noreply.github.com>
+From: "Paul Lietar" <pl2113@ic.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustc: Fix building cross-compilers for no_std targets.
-Date: Thu, 04 Jan 2024 10:18:13 +0000
-Message-ID: <278671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc: Fix building cross-compilers for no_std targets.
+Date: Thu, 04 Jan 2024 10:18:14 +0000
+Message-ID: <278671.patch.8e1e16fdcb3e@nixpkgs.nixlore.dev>
+In-Reply-To: <278671@nixpkgs.nixlore.dev>
+References: <278671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278671/commits/8e1e16fdcb3ee87ba1308f0ba045c5a2d29c41b5
 X-GitHub-Login: plietar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building a cross-compiler, the rustc derivation does some tricks to only build the standard library and reuse the host's compiler, leading to much faster build time.
+When building a cross-compiler, the rustc derivation does some tricks to
+only build the standard library and reuse the host's compiler, leading
+to much faster build time.
 
-Unfortunately, the way the build system was invoked, it would always build the `std` crate, whether or not the target supports it. Some bare-metal targets only support building the `core` and `alloc` crates.
+Unfortunately, the way the build system was invoked, it would always
+build the `std` crate, whether or not the target supports it. Some
+bare-metal targets only support building the `core` and `alloc` crates.
 
-By being more vague about the build command, using `library` instead of `library/std`, Rust's build system is able to figure out exactly which crates to build:
+By being more vague about the build command, using `library` instead of
+`library/std`, Rust's build system is able to figure out exactly which
+crates to build:
 https://github.com/rust-lang/rust/blob/1.74.1/src/bootstrap/compile.rs#L370-L412
 
-Oddly enough, the install command still needs to use `library/std`, even if building just a subset:
+Oddly enough, the install command still needs to use `library/std`, even
+if building just a subset:
 https://github.com/rust-lang/rust/blob/1.74.1/src/bootstrap/install.rs#L207
 
-The following command was used to reproduce the original issue. Without this patch, it leads to a build failure when trying to compile one of std's dependencies. With the patch it completes succesfully and produces a working cross-compiler.
-```
-nix build --impure --expr '(import ./. {
-  crossSystem = {
-    config = "riscv32-none-elf";
-    rustc.config = "riscv32imc-unknown-none-elf";
-  };
-}).buildPackages.rustc'
-```
-## Description of changes
+The following command was used to reproduce the original issue. Without
+this patch, it leads to a build failure when trying to compile one of
+std's dependencies. With the patch it completes succesfully and produces
+a working cross-compiler.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+  nix build --impure --expr '(import ./. {
+    crossSystem = {
+      config = "riscv32-none-elf";
+      rustc.config = "riscv32imc-unknown-none-elf";
+    };
+  }).buildPackages.rustc'
 ---
+ pkgs/development/compilers/rust/rustc.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278671
-base-commit: 197938d14db01e2238c6aa5ba0d89977596c2e20
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 7e365f52ef30..7fe33a4011e5 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -159,7 +159,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     ln -s ${rustc.unwrapped}/bin/rustc build/${stdenv.hostPlatform.rust.rustcTargetSpec}/stage0-rustc/${stdenv.hostPlatform.rust.rustcTargetSpec}/release/rustc-main
+     touch build/${stdenv.hostPlatform.rust.rustcTargetSpec}/stage0-std/${stdenv.hostPlatform.rust.rustcTargetSpec}/release/.libstd.stamp
+     touch build/${stdenv.hostPlatform.rust.rustcTargetSpec}/stage0-rustc/${stdenv.hostPlatform.rust.rustcTargetSpec}/release/.librustc.stamp
+-    python ./x.py --keep-stage=0 --stage=1 build library/std
++    python ./x.py --keep-stage=0 --stage=1 build library
+ 
+     runHook postBuild
+   " else null;

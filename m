@@ -1,81 +1,47 @@
-From: "sneak" <sneak@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: torsocks-2.3.0
-Date: Thu, 04 Jan 2024 03:02:33 +0000
-Message-ID: <278619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] feat: Add Neocord neovim plugin
+Date: Thu, 04 Jan 2024 03:52:37 +0000
+Message-ID: <278620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278619
-X-GitHub-Login: sneak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278620
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. macos arm `nix-env -i tor` (pulls in torsocks as dep)
+## Things done
 
-### Build log
-
-```
-make[2]: Entering directory '/private/tmp/nix-build-torsocks-2.3.0.drv-0/torsocks/tests'
-  CC       test_dns.o
-test_dns.c:95:11: error: call to undeclared function 'gethostbyaddr_r'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-        result = gethostbyaddr_r((const void *)&addr,
-                 ^
-test_dns.c:95:11: note: did you mean 'gethostbyaddr'?
-/nix/store/kjcaylsca1fg47cgz94079xpgdfzi8s0-libSystem-11.0.0/include/netdb.h:274:17: note: 'gethostbyaddr' declared here
-struct hostent  *gethostbyaddr(const void *, socklen_t, int);
-                 ^
-test_dns.c:114:11: error: call to undeclared function 'gethostbyaddr_r'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-        result = gethostbyaddr_r((const void *)&addr,
-                 ^
-2 errors generated.
-make[2]: *** [Makefile:684: test_dns.o] Error 1
-make[2]: Leaving directory '/private/tmp/nix-build-torsocks-2.3.0.drv-0/torsocks/tests'
-make[1]: *** [Makefile:713: all-recursive] Error 1
-make[1]: Leaving directory '/private/tmp/nix-build-torsocks-2.3.0.drv-0/torsocks/tests'
-make: *** [Makefile:468: all-recursive] Error 1
-error: builder for '/nix/store/8j4zvxkra1vbqqgq3sqij4y3r6rj8c0g-torsocks-2.3.0.drv' failed with exit code 2;
-       last 10 log lines:
-       >                  ^
-       > test_dns.c:114:11: error: call to undeclared function 'gethostbyaddr_r'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-       >         result = gethostbyaddr_r((const void *)&addr,
-       >                  ^
-       > 2 errors generated.
-       > make[2]: *** [Makefile:684: test_dns.o] Error 1
-       > make[2]: Leaving directory '/private/tmp/nix-build-torsocks-2.3.0.drv-0/torsocks/tests'
-       > make[1]: *** [Makefile:713: all-recursive] Error 1
-       > make[1]: Leaving directory '/private/tmp/nix-build-torsocks-2.3.0.drv-0/torsocks/tests'
-       > make: *** [Makefile:468: all-recursive] Error 1
-       For full logs, run 'nix-store -l /nix/store/8j4zvxkra1vbqqgq3sqij4y3r6rj8c0g-torsocks-2.3.0.drv'.
-error: 1 dependencies of derivation '/nix/store/7zs40nx0fi3sa3z2m0wz3ahlhxbym17h-tor-0.4.8.10.drv' failed to build
-```
-
-
-
-### Notify maintainers
-
-@vidister 
-
-
-### Metadata
-
-
-
-
-```console
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.2.0, macOS 14.2.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/278619
+GitHub: https://github.com/NixOS/nixpkgs/pull/278620
+base-commit: b4993dd2fff637d52d0b3ffa98751fb638a85836

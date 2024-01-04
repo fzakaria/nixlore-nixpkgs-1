@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-auth: 0.7.7 -> 0.7.10
-Date: Thu, 04 Jan 2024 02:05:07 +0000
-Message-ID: <278524.merged.1704333907@nixpkgs.nixlore.dev>
-In-Reply-To: <278524@nixpkgs.nixlore.dev>
-References: <278524@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Kanagawa-GKT-Theme
+Date: Thu, 04 Jan 2024 02:39:12 +0000
+Message-ID: <278517.c1876231178@nixpkgs.nixlore.dev>
+In-Reply-To: <278517@nixpkgs.nixlore.dev>
+References: <278517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278524
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278517#issuecomment-1876231178
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b7c17433d23184bbcb07d32659f1cd70d5a85dfb.
+See https://github.com/NixOS/nixpkgs/pull/277073

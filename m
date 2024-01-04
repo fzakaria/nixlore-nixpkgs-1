@@ -1,15 +1,24 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-spectre: build spectre_oxi
-Date: Thu, 04 Jan 2024 03:35:27 +0000
-Message-ID: <277567.c1876262990@nixpkgs.nixlore.dev>
-In-Reply-To: <277567@nixpkgs.nixlore.dev>
-References: <277567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pam: Add option for ssh-agent auth's trusted authorized_keys files
+Date: Thu, 04 Jan 2024 03:39:12 +0000
+Message-ID: <277620.rc1441251901@nixpkgs.nixlore.dev>
+In-Reply-To: <277620.patch.9ed1423dcf61@nixpkgs.nixlore.dev>
+References: <277620@nixpkgs.nixlore.dev> <277620.patch.9ed1423dcf61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277567#issuecomment-1876262990
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277620#discussion_r1441251901
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It still failed on darwin. I don't have darwin to debug it. :shrug:
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -1458,6 +1477,16 @@ in
+>        }
+>      ];
+>  
+> +    warnings = optional
+> +      (with lib; with config.security.pam.sshAgentAuth;
+> +        enable -> any (s: hasPrefix "%h" s || hasPrefix "~" s) authorizedKeysFiles)
+
+`->` should be changed to `&&` to fix eval warning.

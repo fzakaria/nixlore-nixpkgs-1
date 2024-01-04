@@ -1,16 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 6.42.0 -> 6.42.1
-Date: Thu, 04 Jan 2024 15:46:07 +0000
-Message-ID: <276254.c1877319269@nixpkgs.nixlore.dev>
-In-Reply-To: <276254@nixpkgs.nixlore.dev>
-References: <276254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Various eval fixes with `allowAliases = false`
+Date: Thu, 04 Jan 2024 18:33:28 +0000
+Message-ID: <276112.rc1442120573@nixpkgs.nixlore.dev>
+In-Reply-To: <276112.patch.14b118856b8a@nixpkgs.nixlore.dev>
+References: <276112@nixpkgs.nixlore.dev> <276112.patch.14b118856b8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276254#issuecomment-1877319269
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276112#discussion_r1442120573
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #278721
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -26695,20 +26692,6 @@ with pkgs;
+>  
+>    mkchromecast = libsForQt5.callPackage ../applications/networking/mkchromecast { };
+>  
+> -  # Backwards compatibility.
+> -  mod_dnssd = apacheHttpdPackages.mod_dnssd;
+
+This broke building GNOME with aliases disabled, fixed in https://github.com/NixOS/nixpkgs/pull/278744

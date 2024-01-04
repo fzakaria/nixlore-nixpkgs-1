@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplex-chat-desktop: 5.3.1 -> 5.4.2
-Date: Thu, 04 Jan 2024 22:36:14 +0000
-Message-ID: <271478.c1877852099@nixpkgs.nixlore.dev>
-In-Reply-To: <271478@nixpkgs.nixlore.dev>
-References: <271478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Systemd: cosmetic modifications
+Date: Thu, 04 Jan 2024 22:50:42 +0000
+Message-ID: <271085.c1877869326@nixpkgs.nixlore.dev>
+In-Reply-To: <271085@nixpkgs.nixlore.dev>
+References: <271085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271478#issuecomment-1877852099
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271085#issuecomment-1877869326
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3211
+Love the refactors, thank you!

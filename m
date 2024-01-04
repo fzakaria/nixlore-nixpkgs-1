@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: llvm-ffi switch to LLVM-16
-Date: Thu, 04 Jan 2024 10:34:57 +0000
-Message-ID: <262690.closed.1704364497@nixpkgs.nixlore.dev>
-In-Reply-To: <262690@nixpkgs.nixlore.dev>
-References: <262690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate doc comments
+Date: Thu, 04 Jan 2024 16:22:59 +0000
+Message-ID: <262987.c1877386156@nixpkgs.nixlore.dev>
+In-Reply-To: <262987@nixpkgs.nixlore.dev>
+References: <262987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262690
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262987#issuecomment-1877386156
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2024-01-04-documentation-team-meeting-notes-102/37754/1

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildUBoot: specify absolute path of dtc, fix building u-boot 2023.10+
-Date: Thu, 04 Jan 2024 20:08:37 +0000
-Message-ID: <277997.c1877695593@nixpkgs.nixlore.dev>
-In-Reply-To: <277997@nixpkgs.nixlore.dev>
-References: <277997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radarr: 5.1.3.8246 -> 5.2.6.8376
+Date: Thu, 04 Jan 2024 20:14:23 +0000
+Message-ID: <277557.merged.1704399263@nixpkgs.nixlore.dev>
+In-Reply-To: <277557@nixpkgs.nixlore.dev>
+References: <277557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277997#issuecomment-1877695593
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277557
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also should this target staging? The mass rebuilds seem to be due to kernel modules.
+Merged into master as e663e9c1b046b3c18745b8ebe1fb2c2e23607bd2.

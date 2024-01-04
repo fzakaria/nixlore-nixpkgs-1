@@ -1,17 +1,17 @@
-From: "suryasr007" <suryasr007@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplr: 0.21.3 -> 0.21.5
-Date: Thu, 04 Jan 2024 14:40:56 +0000
-Message-ID: <278633.r1804302489@nixpkgs.nixlore.dev>
-In-Reply-To: <278633@nixpkgs.nixlore.dev>
-References: <278633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: add backup & restore scripts
+Date: Thu, 04 Jan 2024 14:41:23 +0000
+Message-ID: <278704.c1877206129@nixpkgs.nixlore.dev>
+In-Reply-To: <278704@nixpkgs.nixlore.dev>
+References: <278704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278633#pullrequestreview-1804302489
-X-GitHub-Login: suryasr007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278704#issuecomment-1877206129
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: suryasr007 <suryasr007@users.noreply.github.com>
+https://discourse.nixos.org/t/a-high-level-nixos-module-for-nextcloud/36975/4

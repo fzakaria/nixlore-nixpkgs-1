@@ -1,49 +1,124 @@
-From: "keanuk" <keanuk@users.noreply.github.com>
+From: "Keanu Kerr" <keanu@kerr.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixpkgs-check-by-name test that fails multiple validity checks
-Date: Thu, 04 Jan 2024 12:08:52 +0000
-Message-ID: <278687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] tests.nixpkgs-check-by-name: added test that fails multiple validity checks
+Date: Thu, 04 Jan 2024 12:08:53 +0000
+Message-ID: <278687.patch.28c4666e8b94@nixpkgs.nixlore.dev>
+In-Reply-To: <278687@nixpkgs.nixlore.dev>
+References: <278687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278687/commits/28c4666e8b94ad87c8bc1801b7bf2441fca95e0c
 X-GitHub-Login: keanuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added a test to nixpkgs-check-by-name that fails multiple validity checks, the list of tests failed are in the `expected` file.
-Attempt to address #274345
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tests/multiple-failures/default.nix            |  1 +
+ .../tests/multiple-failures/expected               | 14 ++++++++++++++
+ .../multiple-failures/pkgs/by-name/A/fo@/foo.nix   |  1 +
+ .../pkgs/by-name/A/fo@/package.nix                 |  1 +
+ .../tests/multiple-failures/pkgs/by-name/aa        |  0
+ .../tests/multiple-failures/pkgs/by-name/ba/bar    |  0
+ .../pkgs/by-name/ba/baz/package.nix/default.nix    |  1 +
+ .../pkgs/by-name/ba/foo/invalid.nix                |  1 +
+ .../pkgs/by-name/ba/foo/package.nix                |  6 ++++++
+ .../pkgs/by-name/fo/foo/.git-keep                  |  0
+ .../tests/multiple-failures/someDrv.nix            |  1 +
+ 11 files changed, 26 insertions(+)
+ create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/default.nix
+ create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/expected
+ create mode 120000 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/A/fo@/foo.nix
+ create mode 120000 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/A/fo@/package.nix
+ create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/aa
+ create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/bar
+ create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/baz/package.nix/default.nix
+ create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/foo/invalid.nix
+ create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/foo/package.nix
+ create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/fo/foo/.git-keep
+ create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/someDrv.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278687
-base-commit: e59524560c5401a60f9cf10a06681df30ed25f58
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/default.nix
+new file mode 100644
+index 000000000000..861260cdca4b
+--- /dev/null
++++ b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/default.nix
+@@ -0,0 +1 @@
++import <test-nixpkgs> { root = ./.; }
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/expected b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/expected
+new file mode 100644
+index 000000000000..a05527312aa2
+--- /dev/null
++++ b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/expected
+@@ -0,0 +1,14 @@
++pkgs/by-name/A: Invalid directory name "A", must be at most 2 ASCII characters consisting of a-z, 0-9, "-" or "_".
++pkgs/by-name/A/fo@: Invalid package directory name "fo@", must be ASCII characters consisting of a-z, A-Z, 0-9, "-" or "_".
++pkgs/by-name/A/fo@: Path foo.nix is a symlink which cannot be resolved: No such file or directory (os error 2).
++pkgs/by-name/A/fo@: Path package.nix is a symlink pointing to a path outside the directory of that package.
++pkgs/by-name/aa: This is a file, but it should be a directory.
++pkgs/by-name/ba/bar: This path is a file, but it should be a directory.
++pkgs/by-name/ba/baz: "package.nix" must be a file.
++pkgs/by-name/ba/foo: Incorrect directory location, should be pkgs/by-name/fo/foo instead.
++pkgs/by-name/ba/foo: File invalid.nix could not be parsed by rnix: unexpected token at 28..29
++pkgs/by-name/ba/foo: File package.nix at line 2 contains the path expression "/bar" which cannot be resolved: No such file or directory (os error 2).
++pkgs/by-name/ba/foo: File package.nix at line 3 contains the path expression "../." which may point outside the directory of that package.
++pkgs/by-name/ba/foo: File package.nix at line 4 contains the nix search path expression "<nixpkgs>" which may point outside the directory of that package.
++pkgs/by-name/ba/foo: File package.nix at line 5 contains the path expression "./${"test"}", which is not yet supported and may point outside the directory of that package.
++pkgs/by-name/fo/foo: Missing required "package.nix" file.
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/A/fo@/foo.nix b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/A/fo@/foo.nix
+new file mode 120000
+index 000000000000..5b25acea3f25
+--- /dev/null
++++ b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/A/fo@/foo.nix
+@@ -0,0 +1 @@
++../../../../foo.nix
+\ No newline at end of file
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/A/fo@/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/A/fo@/package.nix
+new file mode 120000
+index 000000000000..f079163d158a
+--- /dev/null
++++ b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/A/fo@/package.nix
+@@ -0,0 +1 @@
++../../../../someDrv.nix
+\ No newline at end of file
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/aa b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/aa
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/bar b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/bar
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/baz/package.nix/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/baz/package.nix/default.nix
+new file mode 100644
+index 000000000000..a1b92efbbadb
+--- /dev/null
++++ b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/baz/package.nix/default.nix
+@@ -0,0 +1 @@
++{ someDrv }: someDrv
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/foo/invalid.nix b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/foo/invalid.nix
+new file mode 100644
+index 000000000000..ee6b002a529b
+--- /dev/null
++++ b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/foo/invalid.nix
+@@ -0,0 +1 @@
++this is not a valid nix file!
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/foo/package.nix
+new file mode 100644
+index 000000000000..b552ce8c34c0
+--- /dev/null
++++ b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/foo/package.nix
+@@ -0,0 +1,6 @@
++{ someDrv }: someDrv // {
++  escape = /bar;
++  escape = ../.;
++  nixPath = <nixpkgs>;
++  pathWithSubexpr = ./${"test"};
++}
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/fo/foo/.git-keep b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/fo/foo/.git-keep
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/someDrv.nix b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/someDrv.nix
+new file mode 100644
+index 000000000000..a1b92efbbadb
+--- /dev/null
++++ b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/someDrv.nix
+@@ -0,0 +1 @@
++{ someDrv }: someDrv

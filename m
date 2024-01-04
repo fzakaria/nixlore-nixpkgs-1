@@ -1,51 +1,52 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lircd: fix lircd-uinput
-Date: Thu, 04 Jan 2024 15:18:12 +0000
-Message-ID: <278714.patch.e57fc2a9b431@nixpkgs.nixlore.dev>
-In-Reply-To: <278714@nixpkgs.nixlore.dev>
-References: <278714@nixpkgs.nixlore.dev>
+Subject: NixOS: Offer compressed image download
+Date: Thu, 04 Jan 2024 15:19:15 +0000
+Message-ID: <278715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278714/commits/e57fc2a9b431aebcd99caae5c6f6c40cf0921e60
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278715
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set DEVINPUT_HEADER to a valid input, so the build system
-can generate a non empty input_map.inc.
----
- pkgs/development/libraries/lirc/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+**The problem**
 
-diff --git a/pkgs/development/libraries/lirc/default.nix b/pkgs/development/libraries/lirc/default.nix
-index 8d5a7d9aebd2..80c9d1f1d810 100644
---- a/pkgs/development/libraries/lirc/default.nix
-+++ b/pkgs/development/libraries/lirc/default.nix
-@@ -6,6 +6,7 @@
- , pkg-config
- , help2man
- , python3
-+, linuxHeaders
- 
- , alsa-lib
- , libxslt
-@@ -60,9 +61,6 @@ stdenv.mkDerivation rec {
-   '';
- 
-   preConfigure = ''
--    # use empty inc file instead of a from linux kernel generated one
--    touch lib/lirc/input_map.inc
--
-     export PKGCONFIG="$PKG_CONFIG"
-   '';
- 
-@@ -72,7 +70,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ alsa-lib systemd libusb-compat-0_1 libftdi1 libICE libSM libX11 ];
- 
--  DEVINPUT_HEADER = "include/linux/input-event-codes.h";
-+  DEVINPUT_HEADER = "${linuxHeaders}/include/linux/input-event-codes.h";
- 
-   configureFlags = [
-     "--sysconfdir=/etc"
+When downloading a NixOS image, its contents are delivered uncompressed, which is is costly most of all in terms of **user time** waiting for the download, but also has a CDN cost, albeit not as high as the binary cache cost.
+
+https://nixos.org/download offers `.iso` downloads.
+It does not also provide `.iso.gz` or `.iso.zstd` or anything like that.
+The download does not use HTTP-level compression either.
+
+**Goal 1: HTTP compression**
+
+Make the `.iso` downloads happen with [HTTP compression](https://developer.mozilla.org/en-US/docs/Web/HTTP/Compression) for clients that support it. All browsers do. All mature other clients do.
+
+**Goal 2: `.iso.gz` file**
+
+Not nearly as important as 1, but probably easy to deliver, as a side effect of implementing 1.
+
+**Implementation**
+
+Most web servers can be configured to transparently serve `foo.ext.gz` files as `foo.ext` with HTTP compression. Surely our CDN can do the same.
+It may also be possible to automatically decompress server-side if the "real" `foo.ext` is missing. This way we don't have to send uncompressed files to the CDN. A lack of client-side decompression support is rare, although unfortunately `curl` by default does not advertise this capability.
+
+Compression may or may not be a pure process. I'd suggest to make it part of the image deployment process, and not part of the Nix-based image build.
+
+
+**Metadata**
+
+* homepage URL:
+* source URL:
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/278715

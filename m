@@ -1,15 +1,22 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ryzen_smu: init at 0.1.5, ryzen_monitor_ng: init at 2.0.5
-Date: Thu, 04 Jan 2024 12:44:15 +0000
-Message-ID: <271342.c1877039075@nixpkgs.nixlore.dev>
-In-Reply-To: <271342@nixpkgs.nixlore.dev>
-References: <271342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixosTests.sourcehut: implement proper integration testing
+Date: Thu, 04 Jan 2024 14:20:47 +0000
+Message-ID: <271324.r1804258718@nixpkgs.nixlore.dev>
+In-Reply-To: <271324@nixpkgs.nixlore.dev>
+References: <271324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#issuecomment-1877039075
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271324#pullrequestreview-1804258718
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-excuse but is it ready for review now(?
+Approved.
+
+Whole testsuite runs through w/o issues now. :+1:
+Diff also LGTM. 
+
+Thanks for all the work!
+
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>

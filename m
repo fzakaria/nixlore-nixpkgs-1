@@ -1,15 +1,17 @@
-From: "GTrunSec" <GTrunSec@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: jupyter doc & API discussion
-Date: Thu, 04 Jan 2024 23:27:39 +0000
-Message-ID: <269331.c1877900944@nixpkgs.nixlore.dev>
-In-Reply-To: <269331@nixpkgs.nixlore.dev>
-References: <269331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kiwitalk: init at 0.5.1
+Date: Thu, 04 Jan 2024 23:44:04 +0000
+Message-ID: <269182.c1877913060@nixpkgs.nixlore.dev>
+In-Reply-To: <269182@nixpkgs.nixlore.dev>
+References: <269182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269331#issuecomment-1877900944
-X-GitHub-Login: GTrunSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269182#issuecomment-1877913060
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto  Due to the lack of response from maintainers to my PRs in jupyenv for a long time, I've decided to support this issue thoroughly. My current plan is first to migrate kernels to nixpkgs for unified maintenance
+The darwin versions don't currently build since the build input `libayatana-appindicator` does not support darwin. Likely it is a platform-specific input and is not at all needed on darwin, but this I think is for a darwinista figure out and test.
+
+LGTM, thank you!

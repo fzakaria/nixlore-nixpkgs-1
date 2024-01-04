@@ -1,12 +1,12 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Eval fixes from release-attrpaths-superset.nix optimization (part 2)
-Date: Thu, 04 Jan 2024 18:49:21 +0000
-Message-ID: <271123.rc1442134594@nixpkgs.nixlore.dev>
-In-Reply-To: <271123.patch.f8ea911f7c4e@nixpkgs.nixlore.dev>
-References: <271123@nixpkgs.nixlore.dev> <271123.patch.f8ea911f7c4e@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jan 2024 19:16:09 +0000
+Message-ID: <271123.rc1442159075@nixpkgs.nixlore.dev>
+In-Reply-To: <271123.rc1442134594@nixpkgs.nixlore.dev>
+References: <271123@nixpkgs.nixlore.dev> <271123.rc1442134594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271123#discussion_r1442134594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271123#discussion_r1442159075
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,12 @@ Content-Transfer-Encoding: 8bit
 > +       then makeOverridable f allArgs
 > +       else throw "lib.customisation.callPackageWith: ${error}";
 
-What was the motivation for this specific change? It makes it so `nix-env -qa` no longer fails and just silently drops the attrpath when querying pacakges that have missing arguments (and therefore ofborg and other CI relies on the previous behavior to catch missing argument errors during outpath calculation)
+Nope, this is intended behavior in Nix:
 
-This still smells like a bug in `nix-env` regardless to me, so this bit in Nixpkgs probably doesn't need to be changed back, but I'm still trying to trace down in that code where/why this throw would be ignored rather than propagated as an eval error
+> Throw an error message *s*. This usually aborts Nix expression
+> evaluation, but in `nix-env -qa` and other commands that try to
+> evaluate a set of derivations to get information about those
+> derivations, a derivation that throws an error is silently skipped
+> (which is not the case for `abort`).
+
+https://nixos.org/manual/nix/stable/language/builtins.html#builtins-throw

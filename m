@@ -1,25 +1,15 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm: 0.20.0 -> unstable-2023-12-29, add Qt6 support
-Date: Thu, 04 Jan 2024 23:11:07 +0000
-Message-ID: <278680.rc1442349587@nixpkgs.nixlore.dev>
-In-Reply-To: <278680.rc1441863319@nixpkgs.nixlore.dev>
-References: <278680@nixpkgs.nixlore.dev> <278680.rc1441863319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codeium-vim: 2023-12-26 -> 2024-01-03
+Date: Thu, 04 Jan 2024 23:11:38 +0000
+Message-ID: <278574.merged.1704409898@nixpkgs.nixlore.dev>
+In-Reply-To: <278574@nixpkgs.nixlore.dev>
+References: <278574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278680#discussion_r1442349587
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278574
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
-> @@ -1,48 +1,32 @@
-> -{ mkDerivation, lib, fetchFromGitHub, fetchpatch
-> -, cmake, extra-cmake-modules, pkg-config, qttools
-> -, libxcb, libXau, pam, qtbase, qtdeclarative, qtquickcontrols2, systemd, xkeyboardconfig
-> +{ stdenv, lib, fetchFromGitHub
-> +, cmake, pkg-config, qttools
-> +, libxcb, libXau, pam, qtbase, wrapQtAppsHook, qtdeclarative
-> +, qtquickcontrols2 ? null, systemd, xkeyboardconfig
-
-maybe qtdeclarative? qtbase doesn't have QML stuff
+Merged into master as bc0589ab0010a5f4b6522b85c9246e6b29937435.

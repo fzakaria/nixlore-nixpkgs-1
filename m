@@ -1,15 +1,19 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "xgroleau" <xgroleau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] cfitsio: 4.3.0 -> 4.3.1
-Date: Thu, 04 Jan 2024 13:46:55 +0000
-Message-ID: <278700.c1877121196@nixpkgs.nixlore.dev>
-In-Reply-To: <278700@nixpkgs.nixlore.dev>
-References: <278700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] probe-rs: 0.21.1 -> 0.22.0
+Date: Thu, 04 Jan 2024 13:58:12 +0000
+Message-ID: <278614.c1877136911@nixpkgs.nixlore.dev>
+In-Reply-To: <278614@nixpkgs.nixlore.dev>
+References: <278614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278700#issuecomment-1877121196
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278614#issuecomment-1877136911
+X-GitHub-Login: xgroleau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As mentioned in https://github.com/NixOS/nixpkgs/pull/269366#pullrequestreview-1746163644, the 4.3.1 releases includes fixes, so I think it should be backported.
+Result of `nixpkgs-review pr 278614` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- probe-rs

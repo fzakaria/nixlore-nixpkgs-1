@@ -1,87 +1,51 @@
-From: "K900" <me@0upti.me>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireplumber: 0.4.17 -> 0.5.0
-Date: Thu, 04 Jan 2024 19:45:39 +0000
-Message-ID: <278760.patch.823897dde8c9@nixpkgs.nixlore.dev>
-In-Reply-To: <278760@nixpkgs.nixlore.dev>
-References: <278760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tuxpaint: 0.9.28 -> 0.9.31, refactor
+Date: Thu, 04 Jan 2024 19:46:49 +0000
+Message-ID: <278761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278760/commits/823897dde8c9ed8ae8f6080efa2d416ea3cb33d0
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278761
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktops/pipewire/wireplumber.nix         | 30 +++++++++++--------
- .../libraries/pipewire/wireplumber.nix        |  4 +--
- 2 files changed, 19 insertions(+), 15 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/desktops/pipewire/wireplumber.nix b/nixos/modules/services/desktops/pipewire/wireplumber.nix
-index 009d68bd4f28..5967ac36fa85 100644
---- a/nixos/modules/services/desktops/pipewire/wireplumber.nix
-+++ b/nixos/modules/services/desktops/pipewire/wireplumber.nix
-@@ -56,24 +56,28 @@ in
- 
-   config =
-     let
--      pwNotForAudioConfigPkg = pkgs.writeTextDir "share/wireplumber/main.lua.d/80-pw-not-for-audio.lua" ''
--        -- PipeWire is not used for audio, so prevent it from grabbing audio devices
--        alsa_monitor.enable = function() end
--      '';
--      systemwideConfigPkg = pkgs.writeTextDir "share/wireplumber/main.lua.d/80-systemwide.lua" ''
--        -- When running system-wide, these settings need to be disabled (they
--        -- use functions that aren't available on the system dbus).
--        alsa_monitor.properties["alsa.reserve"] = false
--        default_access.properties["enable-flatpak-portal"] = false
-+      pwNotForAudioConfigPkg = pkgs.writeTextDir "share/wireplumber/wireplumber.conf.d/90-nixos-no-audio.conf" ''
-+        # PipeWire is not used for audio, so WirePlumber should not be handling it
-+        wireplumber.profiles = {
-+          main = {
-+            hardware.audio = disabled
-+            hardware.bluetooth = disabled
-+          }
-+        }
-       '';
--      systemwideBluetoothConfigPkg = pkgs.writeTextDir "share/wireplumber/bluetooth.lua.d/80-systemwide.lua" ''
--        -- When running system-wide, logind-integration needs to be disabled.
--        bluez_monitor.properties["with-logind"] = false
-+
-+      systemwideConfigPkg = pkgs.writeTextDir "share/wireplumber/wireplumber.conf.d/90-nixos-systemwide.conf" ''
-+        # When running system-wide, we don't have logind to call ReserveDevice
-+        wireplumber.profiles = {
-+          main = {
-+            support.reserve-device = disabled
-+          }
-+        }
-       '';
- 
-       configPackages = cfg.configPackages
-           ++ lib.optional (!pwUsedForAudio) pwNotForAudioConfigPkg
--          ++ lib.optionals config.services.pipewire.systemWide [ systemwideConfigPkg systemwideBluetoothConfigPkg ];
-+          ++ lib.optional config.services.pipewire.systemWide systemwideConfigPkg;
- 
-       configs = pkgs.buildEnv {
-         name = "wireplumber-configs";
-diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
-index a5bdb729a102..c60ac184978a 100644
---- a/pkgs/development/libraries/pipewire/wireplumber.nix
-+++ b/pkgs/development/libraries/pipewire/wireplumber.nix
-@@ -24,7 +24,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wireplumber";
--  version = "0.4.17";
-+  version = "0.5.0";
- 
-   outputs = [ "out" "dev" ] ++ lib.optional enableDocs "doc";
- 
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-     owner = "pipewire";
-     repo = "wireplumber";
-     rev = version;
--    hash = "sha256-vhpQT67+849WV1SFthQdUeFnYe/okudTQJoL3y+wXwI=";
-+    hash = "sha256-zcYZvyGsGuiwuL9nOD5mW6RFwa9cPB9HvoQqdw2jlmY=";
-   };
- 
-   nativeBuildInputs = [
+Unblocks #276653.
+
+Supersedes and closes #248007.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278761
+base-commit: b43946170e3b176b6bfcf6b4df8a051b337b0394

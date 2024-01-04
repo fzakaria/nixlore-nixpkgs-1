@@ -1,42 +1,36 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] pythonPackages.snakemake-interface-common: Fix eval with allowAliases false
-Date: Thu, 04 Jan 2024 21:01:15 +0000
-Message-ID: <278777.patch.3e929146cf01@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] lib.callPackageWith: Use abort, not throw
+Date: Thu, 04 Jan 2024 21:01:16 +0000
+Message-ID: <278777.patch.56df668386ac@nixpkgs.nixlore.dev>
 In-Reply-To: <278777@nixpkgs.nixlore.dev>
 References: <278777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278777/commits/3e929146cf01b532ec68a2f73af22271effdc75d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278777/commits/56df668386ac83c5bcddf9849c645cf0d25706d7
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was broken since initialised in 9b2d4d2faa875d91f76d77a9193ff7a840f263e7
-but not noticed due to https://github.com/NixOS/nixpkgs/pull/271123#discussion_r1442134594
+This reverts f8ea911f7c4e44b167d4b1b51f6d00ebd93e1ed1, see also https://github.com/NixOS/nixpkgs/pull/271123#discussion_r1442134594
 ---
- .../python-modules/snakemake-interface-common/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/customisation.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/snakemake-interface-common/default.nix b/pkgs/development/python-modules/snakemake-interface-common/default.nix
-index d8a326112c33..bccad271d4a1 100644
---- a/pkgs/development/python-modules/snakemake-interface-common/default.nix
-+++ b/pkgs/development/python-modules/snakemake-interface-common/default.nix
-@@ -3,7 +3,7 @@
- , fetchFromGitHub
- , poetry-core
- , argparse-dataclass
--, ConfigArgParse
-+, configargparse
- }:
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index c233744e07ca..0b5cad71fddf 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -203,7 +203,11 @@ rec {
  
- buildPythonPackage rec {
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     in if missingArgs == {}
+        then makeOverridable f allArgs
+-       else throw "lib.customisation.callPackageWith: ${error}";
++       # This needs to be an abort so it can't be caught with `builtins.tryEval`,
++       # which is used by nix-env and ofborg to filter out packages that don't evaluate.
++       # This way we're forced to fix such errors in Nixpkgs,
++       # which is especially relevant with allowAliases = false
++       else abort "lib.customisation.callPackageWith: ${error}";
  
-   propagatedBuildInputs = [
-     argparse-dataclass
--    ConfigArgParse
-+    configargparse
-   ];
  
-   pythonImportsCheck = [ "snakemake_interface_common" ];
+   /* Like callPackage, but for a function that returns an attribute

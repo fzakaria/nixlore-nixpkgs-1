@@ -1,69 +1,65 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fitsverify: init at 4.22
-Date: Thu, 04 Jan 2024 15:25:02 +0000
-Message-ID: <278717.patch.87a298deee7e@nixpkgs.nixlore.dev>
-In-Reply-To: <278717@nixpkgs.nixlore.dev>
-References: <278717@nixpkgs.nixlore.dev>
+Subject: texlive broken fira font in lualatex (with fontsetup)
+Date: Thu, 04 Jan 2024 15:33:27 +0000
+Message-ID: <278718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278717/commits/87a298deee7eed5a859ebff64df0c8da6c0075ab
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278718
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/fitsverify/package.nix | 44 ++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/fi/fitsverify/package.nix
+### Describe the bug
+When I compile documents on nixos that use fira in lualatex with fontsetup the resulting documents have an unreadable font, see screenshot.
 
-diff --git a/pkgs/by-name/fi/fitsverify/package.nix b/pkgs/by-name/fi/fitsverify/package.nix
-new file mode 100644
-index 000000000000..35184352819a
---- /dev/null
-+++ b/pkgs/by-name/fi/fitsverify/package.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, cfitsio
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "fitsverify";
-+  version = "4.22";
-+
-+  src = fetchurl {
-+    url = "https://heasarc.gsfc.nasa.gov/docs/software/ftools/fitsverify/fitsverify-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-bEXoA6fg7by30TkYYVuuY2HSszPCkrhJxQnsm+vbGLQ=";
-+  };
-+
-+  buildInputs = [
-+    cfitsio
-+  ];
-+
-+  # See build instructions in the README file in src.
-+  buildPhase = ''
-+    $CC -o fitsverify ftverify.c fvrf_data.c fvrf_file.c fvrf_head.c \
-+       fvrf_key.c fvrf_misc.c -DSTANDALONE \
-+       $NIX_CFLAGS_COMPILE \
-+       -lcfitsio
-+  '';
-+
-+  installPhase = ''
-+    install -D fitsverify $out/bin/fitsverify
-+  '';
-+
-+  meta = with lib; {
-+    description = "FITS File Format-Verification Tool";
-+    longDescription = ''
-+      Fitsverify is a computer program that rigorously checks whether a FITS
-+      (Flexible Image Transport System) data file conforms to all the
-+      requirements defined in Version 3.0 of the FITS Standard document.
-+    '';
-+    homepage = "https://heasarc.gsfc.nasa.gov/docs/software/ftools/fitsverify/";
-+    license = licenses.mit;
-+    platforms = with platforms; linux;
-+    maintainers = with maintainers; [ panicgh ];
-+  };
-+})
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install nixos
+2. create a file `test.tex` with content
+``` latex
+\documentclass[]{article}
+\usepackage[fira]{fontsetup}
+\usepackage{lipsum}
+
+\begin{document}
+\lipsum
+\end{document}
+```
+3. in the same directory as the file run `nix-shell -p texliveFull --run 'lualatex test.tex'
+`
+
+### Expected behavior
+Have the correct (working) font.
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/11725645/f9d4928a-b177-4611-afc7-630a8fcb564c)
+
+### Additional context
+according to the log it uses the otf file shipped with texlive not the system wide fira font files (making it even stranger that it is broken).
+
+### Notify maintainers
+@veprbl
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.69, NixOS, 23.11 (Tapir), 23.11.20240101.2d2ea8e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/store/rzphaas2lw2d5376k9f619580hcn4niq-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/278718

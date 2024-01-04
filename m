@@ -1,15 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libvirt-glib:_4.0.0_=E2=86=92_5.0.0?=
-Date: Thu, 04 Jan 2024 13:44:29 +0000
-Message-ID: <277930.c1877117854@nixpkgs.nixlore.dev>
-In-Reply-To: <277930@nixpkgs.nixlore.dev>
-References: <277930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/libvirtd: support out-of-tree vhost-user drivers
+Date: Thu, 04 Jan 2024 14:52:14 +0000
+Message-ID: <277845.rc1441852392@nixpkgs.nixlore.dev>
+In-Reply-To: <277845.patch.e81ec01c0045@nixpkgs.nixlore.dev>
+References: <277845@nixpkgs.nixlore.dev> <277845.patch.e81ec01c0045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277930#issuecomment-1877117854
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277845#discussion_r1441852392
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+> @@ -502,6 +511,15 @@ in
+> [...]
+> +    systemd.tmpfiles.rules = let
+> +      vhostUserCollection = pkgs.buildEnv {
+> +        name = "vhost-user";
+> +        paths = cfg.qemu.vhostUserPackages;
+> +        pathsToLink = [ "/share/qemu/vhost-user" ];
+> +      };
+> +    in optional (cfg.qemu.vhostUserPackages != [ ])
+> +    "L+ /var/lib/qemu/vhost-user - - - - ${vhostUserCollection}/share/qemu/vhost-user";
+
+```suggestion
+      "L+ /var/lib/qemu/vhost-user - - - - ${vhostUserCollection}/share/qemu/vhost-user";
+```

@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calcure: 2.8.2 -> 3.0.1
-Date: Thu, 04 Jan 2024 21:35:21 +0000
-Message-ID: <277419.merged.1704404121@nixpkgs.nixlore.dev>
-In-Reply-To: <277419@nixpkgs.nixlore.dev>
-References: <277419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses: 2023-09 -> 2023-12
+Date: Thu, 04 Jan 2024 21:37:34 +0000
+Message-ID: <277241.merged.1704404254@nixpkgs.nixlore.dev>
+In-Reply-To: <277241@nixpkgs.nixlore.dev>
+References: <277241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277419
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277241
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91325e4780ea0767d786ca24b64faa92d7550d36.
+Merged into master as 6022401fea4cc1e2665c1d4b40edfdf5d1679083.

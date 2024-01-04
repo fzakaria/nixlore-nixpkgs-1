@@ -1,12 +1,12 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] keep-sorted: init at 0.2.0
-Date: Thu, 04 Jan 2024 15:20:02 +0000
-Message-ID: <278549.rc1441887564@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jan 2024 15:39:44 +0000
+Message-ID: <278549.rc1441918680@nixpkgs.nixlore.dev>
 In-Reply-To: <278549.rc1441587158@nixpkgs.nixlore.dev>
 References: <278549@nixpkgs.nixlore.dev> <278549.rc1441587158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278549#discussion_r1441887564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278549#discussion_r1441918680
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  CGO_ENABLED = "0";
 
-Tried it, doesn't work:
-
-```
-error: The ‘env’ attribute set cannot contain any attributes passed to derivation. The following attributes are overlapping: CGO_ENABLED
-```
+I also couldn't find any documentation of this in the [nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/). So it might be a good idea to document this first.

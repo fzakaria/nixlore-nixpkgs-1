@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/62] nixos/dhcpcd: harden and run as unprivileged user
-Date: Thu, 04 Jan 2024 19:27:29 +0000
-Message-ID: <276919.rc1442167764@nixpkgs.nixlore.dev>
-In-Reply-To: <276919@nixpkgs.nixlore.dev>
-References: <276919@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jan 2024 19:32:16 +0000
+Message-ID: <276919.rc1442171367@nixpkgs.nixlore.dev>
+In-Reply-To: <276919.rc1442167764@nixpkgs.nixlore.dev>
+References: <276919@nixpkgs.nixlore.dev> <276919.rc1442167764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919#discussion_r1442167764
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919#discussion_r1442171367
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -- `services.resolved.fallbackDns` can now be used to disable the upstream fallback servers entirely by setting it to an empty list. To get the previous behaviour of the upstream defaults set it to null, the new default, instead.
 > +- The dhcpcd service (`networking.useDHCP`) has been hardened and now runs exclusively as the "dhcpcd" user.
 
-Is removing the `services.resolved.fallbackDns` entry the result of a bad merge/rebase?
+Oops, bad merge.

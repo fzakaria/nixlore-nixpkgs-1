@@ -1,54 +1,37 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/50] haskellPackages.extensions: use Cabal core pkg if possible
-Date: Thu, 04 Jan 2024 10:47:58 +0000
-Message-ID: <278674.patch.ca733b431bff@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/50] haskell.packages.ghc92.haskell-language-server: disable stan plugin
+Date: Thu, 04 Jan 2024 10:47:59 +0000
+Message-ID: <278674.patch.61c8d2aa5de6@nixpkgs.nixlore.dev>
 In-Reply-To: <278674@nixpkgs.nixlore.dev>
 References: <278674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278674/commits/ca733b431bff805ccfc28f1ffeefe8a53c537f42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278674/commits/61c8d2aa5de62cb9b45099409f8ebe14f8067065
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For GHC 9.6 and 9.8 we can use the Cabal library bundled with GHC since
-it matches the requested version. This can prevent inconsistent
-dependencies later in e.g. haskell-language-server.
-
-For lower versions we may need to jailbreak and downgrade Cabal to which
-upstream seems to be open:
-
-> We need to pin a single major version of Cabal here because the main
-> reason we use Cabal is for its list of extensions. Later versions have
-> strictly more extensions, and we'll have missing patterns if we try to
-> support more than one major version. If this causes problems in
-> practice let's revisit this decision and come up with another
-> approach.
-
-Alternatively, hls-stan-plugin can be disabled.
+hls-stan-plugin is not buildable with GHC >= 9.2.4 && < 9.4, so we have
+no GHC from the 9.2 series that would support this plugin.
 ---
- .../development/haskell-modules/configuration-common.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../development/haskell-modules/configuration-ghc-9.2.x.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d19950134d8f..4ed4e122ebfa 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -92,10 +92,13 @@ self: super: {
-     guardian
-   ;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+index 83b2fc05dd89..bbaec23e1be3 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+@@ -74,7 +74,11 @@ self: super: {
  
--  # Extensions needs the latest version of Cabal for its list of Haskell language
--  # extensions.
-+  # Extensions wants the latest version of Cabal for its list of Haskell
-+  # language extensions.
-   extensions = super.extensions.override {
--    Cabal = self.Cabal_3_10_2_1;
-+    Cabal =
-+      if versionOlder self.ghc.version "9.6"
-+      then self.Cabal_3_10_2_1
-+      else null; # use GHC bundled version
-   };
+   stylish-haskell = doJailbreak super.stylish-haskell_0_14_4_0;
  
-   #######################################
+-  haskell-language-server = disableCabalFlag "fourmolu" (super.haskell-language-server.override { hls-fourmolu-plugin = null; });
++  haskell-language-server = disableCabalFlag "fourmolu" (super.haskell-language-server.override {
++    hls-fourmolu-plugin = null;
++    # Not buildable if GHC > 9.2.3, so we ship no compatible GHC
++    hls-stan-plugin = null;
++  });
+   # For GHC < 9.4, some packages need data-array-byte as an extra dependency
+   hashable = addBuildDepends [ self.data-array-byte ] super.hashable;
+   primitive = addBuildDepends [ self.data-array-byte ] super.primitive;

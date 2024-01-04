@@ -1,27 +1,17 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {ungoogled-,}chromium: 120.0.6099.129 -> 120.0.6099.199, improve and move `recompressTarball`
-Date: Thu, 04 Jan 2024 17:51:56 +0000
-Message-ID: <278603.rc1442084885@nixpkgs.nixlore.dev>
-In-Reply-To: <278603.patch.e15783154fb1@nixpkgs.nixlore.dev>
-References: <278603@nixpkgs.nixlore.dev> <278603.patch.e15783154fb1@nixpkgs.nixlore.dev>
+Subject: Re: texlive broken fira font in lualatex (with fontsetup)
+Date: Thu, 04 Jan 2024 17:57:29 +0000
+Message-ID: <278718.c1877530452@nixpkgs.nixlore.dev>
+In-Reply-To: <278718@nixpkgs.nixlore.dev>
+References: <278718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278603#discussion_r1442084885
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278718#issuecomment-1877530452
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/recompress-tarball.nix b/pkgs/applications/networking/browsers/chromium/recompress-tarball.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  # behind this.
-> +  downloadToTemp = false;
-> +
-> +  nativeBuildInputs = [ zstd ];
-> +
-> +  postFetch = ''
-> +    cat "$downloadedFile" \
-> +    | xz -d --threads=$NIX_BUILD_CORES \
+> if there is a mechanism that could ensure that this cache is not mismatched with the nix store (which I doubt)
 
-This looks a bit off, does `xz` itself not support reading the file directly?
+This sounds like a duplicate of #180639: can/should we generate a system font cache for Lua directly within the TeX Live environment? Would that solve the issue at hand? I have no idea! And one should weight the benefits against the build time costs which may (or may not) be significant.

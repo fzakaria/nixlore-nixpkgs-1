@@ -1,106 +1,86 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive broken fira font in lualatex (with fontsetup)
-Date: Thu, 04 Jan 2024 17:04:47 +0000
-Message-ID: <278718.c1877460500@nixpkgs.nixlore.dev>
-In-Reply-To: <278718@nixpkgs.nixlore.dev>
-References: <278718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elixir: 1.15.x -> 1.16.x
+Date: Thu, 04 Jan 2024 17:17:17 +0000
+Message-ID: <278734.c1877478239@nixpkgs.nixlore.dev>
+In-Reply-To: <278734@nixpkgs.nixlore.dev>
+References: <278734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278718#issuecomment-1877460500
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278734#issuecomment-1877478239
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't reproduce.
-
-![image](https://github.com/NixOS/nixpkgs/assets/245573/1fcda072-4b63-4680-a74f-35b9ea50af2a)
+here is the failure, I'm a bit puzzled by it
 ```
-lualatex test.tex
-This is LuaHBTeX, Version 1.15.0 (Web2C 2022/nixos.org) 
- restricted system commands enabled.
-(./test.tex
-LaTeX2e <2022-11-01> patch level 1
- L3 programming layer <2023-02-22>
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/base/article.cls
-Document Class: article 2022/07/02 v1.4n Standard LaTeX document class
-
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/base/size10.clo))
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/fontsetup/fontsetup.sty
-fontsetup: Easy font setup by Antonis Tsolomitis
-
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/fontspec/fontspec.sty
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/l3packages/xparse/xparse.sty
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/l3kernel/expl3.sty
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/l3backend/l3backend-luatex.def)))
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/fontspec/fontspec-luatex.sty
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/base/fontenc.sty)
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/fontspec/fontspec.cfg)))
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/base/ifthen.sty)
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/generic/iftex/iftex.sty)
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/fontsetup/fspfiraot.sty
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/unicode-math/unicode-math.sty
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/unicode-math/unicode-math-luatex.sty
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/l3packages/l3keys2e/l3keys2e.sty)
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/base/fix-cm.sty
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/base/ts1enc.def))
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/amsmath/amsmath.sty
-For additional information on amsmath, use the `?' option.
-
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/amsmath/amstext.sty
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/amsmath/amsgen.sty))
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/amsmath/amsbsy.sty)
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/amsmath/amsopn.sty))
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/lualatex/lualatex-math/lualatex-math.sty
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/etoolbox/etoolbox.sty))
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/unicode-math/unicode-math-table.tex)))))
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/lipsum/lipsum.sty
-(/nix/store/8qk9nl1rsfwawdlq8x517l877f9zmzdk-texlive-combined-full-2022.2022122
-7-texmf/tex/latex/lipsum/lipsum.ltd.tex))
-No file test.aux.
-
-Package lipsum Warning: Unknown language 'latin'. Hyphenation patterns for
-(lipsum)                'english' will be used instead.
-(lipsum)                
-(lipsum)                With LuaTeX, lipsum requires babel to get proper
-(lipsum)                hyphenation (you can use \usepackage[base]{babel}).
-
-[1{/nix/store/6fwx1sd2gdv6gn72rp8icjpr97nx28iw-texlive-combined-full-2022.20221
-227/share/texmf-var/fonts/map/pdftex/updmap/pdftex.map}] [2] (./test.aux))
- 484 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 6 attribute, 52 glue_spec
-, 6 attribute_list, 1 write nodes
-   avail lists: 2:38,3:41,4:14,5:1024,6:11,7:7347,9:118,10:9,11:554
-</nix/store/yqk0id5a7c7fqjkgj5npvg8cfyl0paws-texlive-fira-4.3/fonts/opentype/pu
-blic/fira/FiraSans-Regular.otf>
-Output written on test.pdf (2 pages, 10771 bytes).
-Transcript written on test.log.
+ Generated language_server app
+elixir-ls> Running phase: buildPhase
+elixir-ls> ==> elixir_ls_utils
+elixir-ls> Generated elixir_ls_utils app
+elixir-ls> ==> debug_adapter
+elixir-ls> Compiling 1 file (.ex)
+elixir-ls> Generated debug_adapter app
+elixir-ls> ==> language_server
+elixir-ls> Compiling 2 files (.ex)
+elixir-ls>      warning: :dialyzer_cplt.from_file/1 is undefined (module :dialyzer_cplt
+is not available or is yet to be defined)
+elixir-ls>      │
+elixir-ls>  145 │       :dialyzer_cplt.from_file(to_charlist(elixir_plt_path()))
+elixir-ls>      │                      ~
+elixir-ls>      │
+elixir-ls>      └─ (language_server 0.18.1) lib/language_server/dialyzer/manifest.ex:145
+:22: ElixirLS.LanguageServer.Dialyzer.Manifest.load_elixir_plt/0
+elixir-ls>      └─ (language_server 0.18.1) lib/language_server/dialyzer/manifest.ex:200
+:22: ElixirLS.LanguageServer.Dialyzer.Manifest.build_elixir_plt/0
+elixir-ls>
+elixir-ls>     warning: Mix.Dep.load_on_environment/1 is undefined or private
+elixir-ls>     │
+elixir-ls>  26 │ ...                   Mix.Dep.load_on_environment([])
+elixir-ls>     │                               ~
+elixir-ls>     │
+elixir-ls>     └─ (language_server 0.18.1) lib/language_server/build.ex:26:37: ElixirLS.
+LanguageServer.Build.build/3
+elixir-ls>
+elixir-ls>     warning: Macro.to_string/2 is deprecated. Use Macro.to_string/1 instead
+elixir-ls>     │
+elixir-ls>  75 │     Macro.to_string(ast, fn node, rendered ->
+elixir-ls>     │           ~
+elixir-ls>     │
+elixir-ls>     └─ (language_server 0.18.1) lib/language_server/providers/execute_command
+elixir-ls>
+elixir-ls>      warning: Macro.to_string/2 is deprecated. Use Macro.to_string/1 instead
+elixir-ls>      │
+elixir-ls>  149 │           "\#{" <> Macro.to_string(arg, fun) <> "}"
+elixir-ls>      │                          ~
+elixir-ls>      │
+elixir-ls>      └─ (language_server 0.18.1) lib/language_server/providers/execute_comman
+elixir-ls>
+elixir-ls>       warning: variable "origin" is unused (if the variable is not meant to b
+elixir-ls>       │
+elixir-ls>  1383 │   defp sanitize_function_name(name, origin) do
+elixir-ls>       │                                     ~~~~~~
+elixir-ls>       │
+elixir-ls>       └─ (language_server 0.18.1) lib/language_server/providers/completion.ex
+elixir-ls>
+elixir-ls> warning: This task is deprecated. Consider switching to release2
+elixir-ls>   (elixir_ls_utils 0.18.1) lib/mix.tasks.elixir_ls.release.ex:9: Mix.Tasks.El
+ixirLs.Release.run/1
+elixir-ls>   (mix 1.16.0) lib/mix/task.ex:478: anonymous fn/3 in Mix.Task.run_task/5
+elixir-ls>   (elixir 1.16.0) lib/enum.ex:987: Enum."-each/2-lists^foreach/1-0-"/2
+elixir-ls>   (mix 1.16.0) lib/mix/task.ex:478: anonymous fn/3 in Mix.Task.run_task/5
+elixir-ls>   (mix 1.16.0) lib/mix/cli.ex:96: Mix.CLI.run_task/2
+elixir-ls>   /nix/store/84mb29phzyfvjhn9rb6piygilbn4m6cs-elixir-1.16.0/bin/mix:2: (file)
+elixir-ls>
+elixir-ls> ** (UndefinedFunctionError) function Mix.Dep.load_on_environment/1 is undefin
+ed or private
+elixir-ls>     (mix 1.16.0) Mix.Dep.load_on_environment([env: :prod])
+elixir-ls>     (mix_task_archive_deps 0.5.0) lib/mix/tasks/archive/build.deps.ex:61: Mix
+elixir-ls>     (mix_task_archive_deps 0.5.0) lib/mix/tasks/archive/build.deps.ex:42: Mix.Tasks.Archive.Build.Deps.build_archives/1
+elixir-ls>     (mix 1.16.0) lib/mix/task.ex:478: anonymous fn/3 in Mix.Task.run_task/5
+elixir-ls>     (elixir_ls_utils 0.18.1) lib/mix.tasks.elixir_ls.release.ex:17: Mix.Tasks.ElixirLs.Release.run/1
+elixir-ls>     (mix 1.16.0) lib/mix/task.ex:478: anonymous fn/3 in Mix.Task.run_task/5
+elixir-ls>     (elixir 1.16.0) lib/enum.ex:987: Enum."-each/2-lists^foreach/1-0-"/2
+elixir-ls>     (mix 1.16.0) lib/mix/task.ex:478: anonymous fn/3 in Mix.Task.run_task/5
 ```
-cc @xworld21
+I can potentially pin the elixir version for the ls to 1.15 for now.

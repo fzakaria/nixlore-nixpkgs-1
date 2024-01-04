@@ -1,19 +1,27 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustdesk-server: init module
-Date: Thu, 04 Jan 2024 10:48:03 +0000
-Message-ID: <272501.c1876887485@nixpkgs.nixlore.dev>
-In-Reply-To: <272501@nixpkgs.nixlore.dev>
-References: <272501@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jan 2024 12:32:32 +0000
+Message-ID: <272501.rc1441696648@nixpkgs.nixlore.dev>
+In-Reply-To: <272501.rc1417928439@nixpkgs.nixlore.dev>
+References: <272501@nixpkgs.nixlore.dev> <272501.rc1417928439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272501#issuecomment-1876887485
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272501#discussion_r1441696648
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tested this and it works for me.
+> diff --git a/nixos/modules/services/monitoring/rustdesk-server.nix b/nixos/modules/services/monitoring/rustdesk-server.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +      group = "rustdesk";
+> +    };
+> +    users.groups.rustdesk = {};
+> +
+> +    networking.firewall.allowedTCPPorts = [ 21115 21116 21117 21118 21119 ];
+> +    networking.firewall.allowedUDPPorts = [ 21116 ];
+> +
+> +    systemd.slices.rustdesk = {
 
-The rd-server data (database, keys) are stored in /var/lib/rustdesk.
-
-I bind-mount them to /data/rustdesk, so it won't get wiped on my setup upon reboot.
+fixed!

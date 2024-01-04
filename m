@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] rogauracore: init at 1.6.0
-Date: Thu, 04 Jan 2024 21:07:07 +0000
-Message-ID: <278570.r1804972232@nixpkgs.nixlore.dev>
-In-Reply-To: <278570@nixpkgs.nixlore.dev>
-References: <278570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fcitx5: allow using the wayland frontend instead of the fcitx5 one
+Date: Thu, 04 Jan 2024 21:10:06 +0000
+Message-ID: <278765.c1877764155@nixpkgs.nixlore.dev>
+In-Reply-To: <278765@nixpkgs.nixlore.dev>
+References: <278765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278570#pullrequestreview-1804972232
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278765#issuecomment-1877764155
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> For QT_IM_MODULE, as for now QT can only use its own text-input-v{2,4}, which is only supported by KWin. Which means, under KDE you should unset it, but under other desktop, you will need to set it to QT_IM_MODULE=fcitx.
 
-Please squash your commits into one per file and make sure to locally build the package before you push.
+Should there be a way to use `QT_IM_MODULE=fcitx` without `GTK_IM_MODULE=fcitx`?

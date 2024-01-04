@@ -1,15 +1,26 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ilovethensa" <ilovethensa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lldb: allow to be used as vscode extension again
-Date: Thu, 04 Jan 2024 10:04:00 +0000
-Message-ID: <278597.c1876823955@nixpkgs.nixlore.dev>
-In-Reply-To: <278597@nixpkgs.nixlore.dev>
-References: <278597@nixpkgs.nixlore.dev>
+Subject: Package request: spotube
+Date: Thu, 04 Jan 2024 10:06:55 +0000
+Message-ID: <278668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278597#issuecomment-1876823955
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278668
+X-GitHub-Login: ilovethensa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest would be llvmPackages_17, though?
+**Project description**
+
+An open source, cross-platform Spotify client compatible across multiple platforms
+utilizing Spotify's data API and YouTube (or Piped.video or JioSaavn) as an audio source
+
+**Metadata**
+
+* homepage URL: https://spotube.krtirtho.dev/
+* source URL: https://github.com/KRTirtho/spotube
+* license: BSD-4-Clause
+* platforms: linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/278668

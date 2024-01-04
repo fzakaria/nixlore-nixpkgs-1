@@ -1,79 +1,54 @@
-From: "nebunebu" <nebunebu@users.noreply.github.com>
+From: "shard77" <shard77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ollama core dumps when attempting to run a model
-Date: Thu, 04 Jan 2024 18:52:40 +0000
-Message-ID: <278749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scalpel: init at 2.1
+Date: Thu, 04 Jan 2024 19:01:06 +0000
+Message-ID: <278750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278749
-X-GitHub-Login: nebunebu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278750
+X-GitHub-Login: shard77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
+Scalpel - A file carving and indexing application. It recover files based on their headers, footers and internal data structures, the tool is based on Foremost.
 
-The ollama package core dumps when attempting when attemtping to runa model.
+See:
+- https://repology.org/project/scalpel/information
+- https://github.com/sleuthkit/scalpel
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install ollama with `services.ollama.enable = true;`
-2. Pull a model with `ollama pull mistral`
-3. Run a model with `ollama run mistral`
+Added the backport label, since this is a new package.
 
-Outputs:
-```
-Error: llama runner process has terminated
-```
-journalctl -u ollama
-```
-Jan 04 13:28:45 t5610 ollama[1530]: [GIN] 2024/01/04 - 13:28:45 | 500 |  973.680656ms |       127.0.0.1 | POST     "/api/generate"
-Jan 04 13:39:21 t5610 ollama[1530]: [GIN] 2024/01/04 - 13:39:21 | 200 |      32.618µs |       127.0.0.1 | HEAD     "/"
-Jan 04 13:39:21 t5610 ollama[1530]: [GIN] 2024/01/04 - 13:39:21 | 200 |     616.537µs |       127.0.0.1 | POST     "/api/show"
-Jan 04 13:39:21 t5610 ollama[1530]: [GIN] 2024/01/04 - 13:39:21 | 200 |     589.018µs |       127.0.0.1 | POST     "/api/show"
-Jan 04 13:39:21 t5610 ollama[1530]: 2024/01/04 13:39:21 llama.go:435: starting llama runner
-Jan 04 13:39:21 t5610 ollama[1530]: 2024/01/04 13:39:21 llama.go:493: waiting for llama runner to start responding
-Jan 04 13:39:21 t5610 ollama[9177]: {"timestamp":1704393561,"level":"WARNING","function":"server_params_parse","line":2204,"message":"Not compiled with GPU offload support, --n-gpu-layers o>
-Jan 04 13:39:21 t5610 ollama[1530]: 2024/01/04 13:39:21 llama.go:450: signal: illegal instruction (core dumped)
-Jan 04 13:39:21 t5610 ollama[1530]: 2024/01/04 13:39:21 llama.go:458: error starting llama runner: llama runner process has terminated
-Jan 04 13:39:21 t5610 ollama[1530]: 2024/01/04 13:39:21 llama.go:524: llama runner stopped successfully
-Jan 04 13:39:22 t5610 ollama[1530]: [GIN] 2024/01/04 - 13:39:21 | 500 |  477.881957ms |       127.0.0.1 | POST     "/api/generate"
-```
+## Things done
 
-
-### Expected behavior
-With `ollama run mistral` awaite the user to prompt the model with input.
-
-### Additional context
-
-In the tarball there is `llm/llama.go`, which has:
-```go
-	numGPU := NumGPU(numLayers, fileInfo.Size(), opts)
-	params := []string{
-		"--model", model,
-		"--ctx-size", fmt.Sprintf("%d", opts.NumCtx),
-		"--batch-size", fmt.Sprintf("%d", opts.NumBatch),
-		"--n-gpu-layers", fmt.Sprintf("%d", numGPU),
-		"--embedding",
-	}
-```
-
-### Notify maintainers
-@dit7ya
-@elohmeier
-
-### Metadata
-
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.69, NixOS, 24.05 (Uakari), 24.05pre564573.d44d59d2b5bd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-unstable, nixpkgs, sops-nix"`
- - channels(nebu): `"nixos-unstable"`
- - nixpkgs: `/nix/store/7b7m3p9gc9da6cd7wgyabs3wg1832j0v-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/278749
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278750
+base-commit: 02158048a092424d06a76a69ba706debff1975f5

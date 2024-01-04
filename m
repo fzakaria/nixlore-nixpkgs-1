@@ -1,19 +1,31 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 23.05: EC2 Instance Status Check failure when using gp3 volumes and enabling cloud-init
-Date: Wed, 03 Jan 2024 18:40:08 +0000
-Message-ID: <268986.c1875803758@nixpkgs.nixlore.dev>
-In-Reply-To: <268986@nixpkgs.nixlore.dev>
-References: <268986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rrdtool: 1.7.2 -> 1.8.0
+Date: Thu, 04 Jan 2024 20:58:19 +0000
+Message-ID: <268573.c1877751544@nixpkgs.nixlore.dev>
+In-Reply-To: <268573@nixpkgs.nixlore.dev>
+References: <268573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268986#issuecomment-1875803758
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268573#issuecomment-1877751544
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed by the latest commit in https://github.com/NixOS/nixpkgs/pull/273707
+Rebased.
 
-This is caused by cloud-init having its own dhcp client, as zimbatm suggested. `cloud-init-local.service` first makes a DHCP request, does some things, and then deletes all network configs it applied. We run into a race condition if DHCPCD starts before cloud-init-local has deleted the network configs. DHCPCD makes a request and applies the same IP configs, but cloud-init-local just deletes these configs after that, leaving your VM with no IP.
+Result of `nixpkgs-review pr 268573` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I didn't have time to dig deeper into why this happening only on gp3, but I have one theory. A gp3 volume has a default IOPS cap of 3000 irrespective of size, while a gp2 volume's iops scales with size. For an 8GB volume it would be 100 iops. Because of this, the startup time of some services might be slower than others on gp2, delaying dhcpcd long enough to start after cloud-init-local is done.
+  11 packages built:
+
+- collectd
+- kcollectd
+- librenms
+- mrtg
+- munin
+- ntopng
+- php81Extensions.rrd
+- php82Extensions.rrd
+- php83Extensions.rrd
+- rrdtool
+- smokeping

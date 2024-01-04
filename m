@@ -1,19 +1,31 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: superfluous use of `pname`
-Date: Thu, 04 Jan 2024 04:23:02 +0000
-Message-ID: <277994.c1876291525@nixpkgs.nixlore.dev>
-In-Reply-To: <277994@nixpkgs.nixlore.dev>
-References: <277994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Add YourKit-JavaProfiler
+Date: Thu, 04 Jan 2024 07:03:10 +0000
+Message-ID: <277811.rc1441404357@nixpkgs.nixlore.dev>
+In-Reply-To: <277811.patch.9b6920dedf22@nixpkgs.nixlore.dev>
+References: <277811@nixpkgs.nixlore.dev> <277811.patch.9b6920dedf22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277994#issuecomment-1876291525
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277811#discussion_r1441404357
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pname` and attr name are packaging abstractions, repo name is whatever upstream decided to name them; we should not couple these.
+> diff --git a/pkgs/development/tools/yourkit-java/default.nix b/pkgs/development/tools/yourkit-java/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +    name = "Yourkit JavaProfiler";
+> +    exec = "yourkit-java-profiler";
+> +    comment = "Award winning, fully featured low overhead profiler for Java EE and Java SE platforms";
+> +    desktopName = "YourKit JavaProfiler";
+> +    type = "Application";
+> +    icon = "yourkit-java-profiler";
+> +    terminal = false;
+> +    categories = [ "Development" ];
 
-If there's a typing error, it will fail at buildtime anyway.
+```suggestion
+    categories = [ "Development" "Java" "Profiling" ];
+```
 
-And I do find [61 examples of the objectively worse `repo = finalAttrs.pname`](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20%22repo%20%3D%20finalAttrs.pname%22&type=code).
+is what the desktop file created by the application itself uses.

@@ -1,16 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codeium-nvim: use the correct version of codeium
-Date: Thu, 04 Jan 2024 07:47:00 +0000
-Message-ID: <278495.c1876641264@nixpkgs.nixlore.dev>
-In-Reply-To: <278495@nixpkgs.nixlore.dev>
-References: <278495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
+Date: Thu, 04 Jan 2024 07:54:17 +0000
+Message-ID: <278454.rc1441436152@nixpkgs.nixlore.dev>
+In-Reply-To: <278454.rc1440429266@nixpkgs.nixlore.dev>
+References: <278454@nixpkgs.nixlore.dev> <278454.rc1440429266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278495#issuecomment-1876641264
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#discussion_r1441436152
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestions @teto !
-They all worked out in the end.
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -39,6 +39,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  
+>  - [TuxClocker](https://github.com/Lurkki14/tuxclocker), a hardware control and monitoring program. Available as [programs.tuxclocker](#opt-programs.tuxclocker.enable).
+>  
+> +- [Mealie](https://nightly.mealie.io/), a self-hosted recipe manager and meal planner with a RestAPI backend and a reactive frontend application built in NuxtJS for a pleasant user experience for the whole family. Available as [services.mealie](#opt-services.mealie.enable)
+> +
+
+I cannot squash it on top of the previous work, it was never merged before, so in `master` it's the first `mealie: init...`. Or maybe I didn't understood what you meant ? :sweat_smile:

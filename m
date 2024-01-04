@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TrueBad0ur" <TrueBad0ur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runme: 2.0.6 -> 2.0.7
-Date: Thu, 04 Jan 2024 19:38:50 +0000
-Message-ID: <278757.patch.e745b47a341b@nixpkgs.nixlore.dev>
-In-Reply-To: <278757@nixpkgs.nixlore.dev>
-References: <278757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] rogauracore: init at 1.6.0
+Date: Thu, 04 Jan 2024 19:38:58 +0000
+Message-ID: <278570.rc1442176557@nixpkgs.nixlore.dev>
+In-Reply-To: <278570.rc1441821352@nixpkgs.nixlore.dev>
+References: <278570@nixpkgs.nixlore.dev> <278570.rc1441821352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278757/commits/e745b47a341b5821c812704c8feae560031e7190
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278570#discussion_r1442176557
+X-GitHub-Login: TrueBad0ur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/runme/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ro/rogauracore/package.nix b/pkgs/by-name/ro/rogauracore/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Linux-compatible open-source libusb implementation similar to the ROG Aura Core software";
+> +    homepage = "https://github.com/wroberts/rogauracore";
+> +    maintainers = [ "truebad0ur" ];
 
-diff --git a/pkgs/development/tools/misc/runme/default.nix b/pkgs/development/tools/misc/runme/default.nix
-index ee3216d8f26b..6e6914fbf156 100644
---- a/pkgs/development/tools/misc/runme/default.nix
-+++ b/pkgs/development/tools/misc/runme/default.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule rec {
-   pname = "runme";
--  version = "2.0.6";
-+  version = "2.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "stateful";
-     repo = "runme";
-     rev = "v${version}";
--    hash = "sha256-oyPForGCRGs5go6CqrWfYYsgi5orLgC2qWei5RdOAjM=";
-+    hash = "sha256-ip2td0PEMga7Egd/YEGdpoUV4tnNI27BUDPYynpFhhc=";
-   };
- 
--  vendorHash = "sha256-vYSheywz9ZyQ0aNWFpUEn/hrrktKAhV+VLYv74k+/nM=";
-+  vendorHash = "sha256-PLDsea/o067ifiX0RKFC7gDpORLVEQ0DV6sdBzzQCTs=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Yeah, of course, sorry for stupid things, first steps in contributing. Took examples from from official mans and comments on nix forum. And all of them are different

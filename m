@@ -1,27 +1,27 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixosTests.sourcehut: implement proper integration testing
-Date: Wed, 03 Jan 2024 22:50:15 +0000
-Message-ID: <271324.rc1441059111@nixpkgs.nixlore.dev>
-In-Reply-To: <271324.rc1440600378@nixpkgs.nixlore.dev>
-References: <271324@nixpkgs.nixlore.dev> <271324.rc1440600378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ryzen_smu: init at 0.1.5, ryzen_monitor_ng: init at 2.0.5
+Date: Thu, 04 Jan 2024 05:21:46 +0000
+Message-ID: <271342.rc1441309174@nixpkgs.nixlore.dev>
+In-Reply-To: <271342@nixpkgs.nixlore.dev>
+References: <271342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271324#discussion_r1441059111
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#discussion_r1441309174
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/sourcehut/git.nix b/nixos/tests/sourcehut/git.nix
-> @@ -0,0 +1,98 @@
+> diff --git a/pkgs/os-specific/linux/ryzen-monitor-ng/default.nix b/pkgs/os-specific/linux/ryzen-monitor-ng/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +             IdentityFile = ~/.ssh/id_rsa
-> +      '';
-> +    in
-> +    ''
-> +      start_all()
-> +      machine.wait_for_unit("multi-user.target")
-> +      # For some reason, OpenSSH fails to start on boot with code 226/NAMESPACE
-> +      machine.systemctl("start sshd.service")
+> +    mv ./src/ryzen_monitor $out/bin
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Access Ryzen SMU information exposed by the ryzen_smu driver";
+> +    homepage = "https://github.com/mann1x/ryzen_monitor_ng";
 
-Oh no no no, you didn't step on anybody's toes, I'm in fact happy to not be the only one working on this thing! I'll integrate your changes immediately, then.
+leogx9r is not an author of `ryzen_monitor_ng`. It's a very confusing network of repos : )

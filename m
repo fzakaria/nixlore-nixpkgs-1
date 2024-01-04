@@ -1,31 +1,34 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] elixir: 1.15.x -> 1.16.x
-Date: Thu, 04 Jan 2024 16:59:14 +0000
-Message-ID: <278734.patch.d21b693c64fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] elixir: switch 1_16 to erlang 26
+Date: Thu, 04 Jan 2024 16:59:15 +0000
+Message-ID: <278734.patch.8340cade3510@nixpkgs.nixlore.dev>
 In-Reply-To: <278734@nixpkgs.nixlore.dev>
 References: <278734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278734/commits/d21b693c64fedbbbaf3a86e594c820cfc4d507f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278734/commits/8340cade3510aeeedba8c899a3f6c8c5473f80ba
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/beam-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/beam-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
-index 791f596be416..9e30ec4ef7b1 100644
---- a/pkgs/development/beam-modules/default.nix
-+++ b/pkgs/development/beam-modules/default.nix
-@@ -43,7 +43,7 @@ let
-       elvis-erlang = callPackage ./elvis-erlang { };
+diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
+index 06015d614e20..b6eee6ce9e64 100644
+--- a/pkgs/top-level/beam-packages.nix
++++ b/pkgs/top-level/beam-packages.nix
+@@ -85,7 +85,10 @@ in
+     # access for example elixir built with different version of Erlang, use
+     # `beam.packages.erlang_24.elixir`.
+     inherit (self.packages.erlang)
+-      elixir elixir_1_16 elixir_1_15 elixir_1_14 elixir_1_13 elixir_1_12 elixir_1_11 elixir_1_10 elixir-ls lfe lfe_2_1;
++      elixir_1_15 elixir_1_14 elixir_1_13 elixir_1_12 elixir_1_11 elixir_1_10 elixir-ls lfe lfe_2_1;
++    # setting default erlang to 26 breaks a lot of packages, so the switch
++    # is only made for elixir_16
++    inherit (self.packages.erlang_26) elixir elixir_1_16;
+   } // interpretersAliases;
  
-       # BEAM-based languages.
--      elixir = elixir_1_15;
-+      elixir = elixir_1_16;
- 
-       elixir_1_16 = lib'.callElixir ../interpreters/elixir/1.16.nix {
-         inherit erlang;
+   # Helper function to generate package set with a specific Erlang version.

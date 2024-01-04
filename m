@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_3: fix build against current gcc
-Date: Thu, 04 Jan 2024 13:51:13 +0000
-Message-ID: <276696.merged.1704376273@nixpkgs.nixlore.dev>
-In-Reply-To: <276696@nixpkgs.nixlore.dev>
-References: <276696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.11] shadow: 4.14.1 -> 4.14.2
+Date: Thu, 04 Jan 2024 14:30:59 +0000
+Message-ID: <276559.merged.1704378659@nixpkgs.nixlore.dev>
+In-Reply-To: <276559@nixpkgs.nixlore.dev>
+References: <276559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276559
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as c33b4961cbd4b71a8d9de7e28bb79c648d161f2d.
+Merged into staging-23.11 as daed2152c285d6937ab381058ff771166c06a0e7.

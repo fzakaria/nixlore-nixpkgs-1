@@ -1,51 +1,91 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libaccounts-glib: 1.24 -> 1.26 + some more accounts-sso cleanup
-Date: Thu, 04 Jan 2024 10:46:02 +0000
-Message-ID: <278673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libaccounts-glib: 1.24 -> 1.26
+Date: Thu, 04 Jan 2024 10:46:03 +0000
+Message-ID: <278673.patch.6a98c747dec5@nixpkgs.nixlore.dev>
+In-Reply-To: <278673@nixpkgs.nixlore.dev>
+References: <278673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278673/commits/6a98c747dec55d9bb61cddfd55e394b6075db723
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://gitlab.com/accounts-sso/libaccounts-glib/-/commits/1.26
-
-Will be needed for Plasma 6.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/libaccounts-glib/default.nix    |  7 +---
+ .../libaccounts-glib/py-override.patch        | 38 -------------------
+ 2 files changed, 2 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libaccounts-glib/py-override.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278673
-base-commit: 197938d14db01e2238c6aa5ba0d89977596c2e20
+diff --git a/pkgs/development/libraries/libaccounts-glib/default.nix b/pkgs/development/libraries/libaccounts-glib/default.nix
+index e20ad1c954d1..c540f4bc26ec 100644
+--- a/pkgs/development/libraries/libaccounts-glib/default.nix
++++ b/pkgs/development/libraries/libaccounts-glib/default.nix
+@@ -3,7 +3,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libaccounts-glib";
+-  version = "1.24";
++  version = "1.26";
+ 
+   outputs = [ "out" "dev" "devdoc" "py" ];
+ 
+@@ -11,12 +11,9 @@ stdenv.mkDerivation rec {
+     owner = "accounts-sso";
+     repo = "libaccounts-glib";
+     rev = version;
+-    sha256 = "0y8smg1rd279lrr9ad8b499i8pbkajmwd4xn41rdh9h93hs9apn7";
++    sha256 = "sha256-KVKylt+XjLfidsS2KzT7oFXP6rTR528lYAUP8dffu7k=";
+   };
+ 
+-  # See: https://gitlab.com/accounts-sso/libaccounts-glib/merge_requests/22
+-  patches = [ ./py-override.patch ];
+-
+   nativeBuildInputs = [
+     check
+     docbook_xml_dtd_43
+diff --git a/pkgs/development/libraries/libaccounts-glib/py-override.patch b/pkgs/development/libraries/libaccounts-glib/py-override.patch
+deleted file mode 100644
+index 4179f4fa0af0..000000000000
+--- a/pkgs/development/libraries/libaccounts-glib/py-override.patch
++++ /dev/null
+@@ -1,38 +0,0 @@
+-diff --git a/libaccounts-glib/pygobject/meson.build b/libaccounts-glib/pygobject/meson.build
+-index fa1f4a0..588c4ce 100644
+---- a/libaccounts-glib/pygobject/meson.build
+-+++ b/libaccounts-glib/pygobject/meson.build
+-@@ -1,11 +1,19 @@
+--python3 = import('python3')
+--python_exec = python3.find_python()
+--python_exec_result = run_command(python_exec, ['-c', 'import gi; from os.path import abspath; print(abspath(gi._overridesdir))'])
+-+py_override = get_option('py-overrides-dir')
+- 
+--if python_exec_result.returncode() != 0
+--    error('Failed to retreive the python GObject override directory')
+-+if py_override == ''
+-+    python3 = import('python3')
+-+    python_exec = python3.find_python()
+-+    
+-+    python_exec_result = run_command(python_exec, ['-c', 'import gi; from os.path import abspath; print(abspath(gi._overridesdir))'])
+-+
+-+    if python_exec_result.returncode() != 0
+-+        error('Failed to retreive the python GObject override directory')
+-+    endif
+-+
+-+    py_override = python_exec_result.stdout().strip()
+- endif
+- 
+--install_data('Accounts.py',
+--    install_dir: join_paths(python_exec_result.stdout().strip())
+-+install_data(
+-+    'Accounts.py',
+-+    install_dir: py_override
+- )
+-diff --git a/meson_options.txt  b/meson_options.txt 
+-new file mode 100644
+-index 0000000..2c33804
+---- /dev/null
+-+++ b/meson_options.txt 	
+-@@ -0,0 +1 @@
+-+option('py-overrides-dir', type : 'string', value : '', description: 'Path to pygobject overrides directory')

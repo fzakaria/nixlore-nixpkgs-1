@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] clickhouse: 23.10.3.5 -> 23.10.5.20
-Date: Thu, 04 Jan 2024 21:32:00 +0000
-Message-ID: <278075.merged.1704403920@nixpkgs.nixlore.dev>
-In-Reply-To: <278075@nixpkgs.nixlore.dev>
-References: <278075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastddsgen: 2.5.1 -> 3.2.0
+Date: Thu, 04 Jan 2024 21:40:08 +0000
+Message-ID: <278527.merged.1704404408@nixpkgs.nixlore.dev>
+In-Reply-To: <278527@nixpkgs.nixlore.dev>
+References: <278527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278075
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278527
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 2416431830e79f3d56627ec20cc9ccacba062847.
+Merged into master as 31b87246a9e93239b5a99a4605136cb587937156.

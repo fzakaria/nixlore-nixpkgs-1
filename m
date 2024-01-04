@@ -1,31 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "thielema" <thielema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lldb: 14 -> 16
-Date: Thu, 04 Jan 2024 11:31:47 +0000
-Message-ID: <278682.patch.fcc90efa45a0@nixpkgs.nixlore.dev>
-In-Reply-To: <278682@nixpkgs.nixlore.dev>
-References: <278682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.llvm-ffi: dynamically pick LLVM version
+Date: Thu, 04 Jan 2024 11:37:04 +0000
+Message-ID: <278678.c1876953621@nixpkgs.nixlore.dev>
+In-Reply-To: <278678@nixpkgs.nixlore.dev>
+References: <278678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278682/commits/fcc90efa45a071fa45cc5911d3cdbd3735e2b2d4
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278678#issuecomment-1876953621
+X-GitHub-Login: thielema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 939ef3b0819e..d6e007aeff01 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16603,7 +16603,7 @@ with pkgs;
-   lld_16 = llvmPackages_16.lld;
-   lld_17 = llvmPackages_17.lld;
- 
--  lldb = lldb_14;
-+  lldb = llvmPackages.lldb;
-   lldb_6 = llvmPackages_6.lldb;
-   lldb_8 = llvmPackages_8.lldb;
-   lldb_9 = llvmPackages_9.lldb;
+Automatically binding to the most recent LLVM version is tough. LLVM moves quickly and breaks things from time to time. E.g. LLVM-17 removes a lot of old stuff, but its replacements are not available before LLVM-13. That's why I have not released an LLVM-17 compatible llvm-ffi to Hackagae. That is, I cannot promise that the latest `llvm-ffi` at Hackage always supports the current LLVM major version in Nix. I'd prefer to bump the used LLVM version manually. Sometimes it may need an additional Cabal flag to set in `llvm-ffi`.

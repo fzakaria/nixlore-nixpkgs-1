@@ -1,55 +1,138 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Czkawka: rewrite
-Date: Thu, 04 Jan 2024 21:23:35 +0000
-Message-ID: <278783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] czkawka: refactor
+Date: Thu, 04 Jan 2024 21:23:36 +0000
+Message-ID: <278783.patch.76371b262f37@nixpkgs.nixlore.dev>
+In-Reply-To: <278783@nixpkgs.nixlore.dev>
+References: <278783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278783/commits/76371b262f37b2edab3c889c5063b1d44f5839b4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 - move `darwin` inside the derivation
 - set strictDeps
 - remove nested with
 - add AndersonTorres to maintainers
 - set meta.mainProgram
-- get rid of rec
-- migrate to by-name
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/czkawka/default.nix | 47 ++++++++++++++---------------
+ pkgs/top-level/all-packages.nix     |  4 +--
+ 2 files changed, 24 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278783
-base-commit: fec6c9be5a81a85d3499259ca9d2e1e87e3bd697
+diff --git a/pkgs/tools/misc/czkawka/default.nix b/pkgs/tools/misc/czkawka/default.nix
+index 14908c0a402e..c86cb8be3c13 100644
+--- a/pkgs/tools/misc/czkawka/default.nix
++++ b/pkgs/tools/misc/czkawka/default.nix
+@@ -1,20 +1,20 @@
+ { lib
+ , stdenv
+-, rustPlatform
+-, fetchFromGitHub
+-, pkg-config
+-, glib
++, atk
+ , cairo
+-, pango
++, czkawka
++, darwin
++, fetchFromGitHub
+ , gdk-pixbuf
+-, atk
++, glib
++, gobject-introspection
+ , gtk4
+-, Foundation
++, pango
++, pkg-config
++, rustPlatform
++, testers
+ , wrapGAppsHook4
+-, gobject-introspection
+ , xvfb-run
+-, testers
+-, czkawka
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -31,26 +31,28 @@ rustPlatform.buildRustPackage rec {
+   cargoHash = "sha256-iBO99kpITVl7ySlXPkEg2YecS1lonVx9CbKt9WI180s=";
+ 
+   nativeBuildInputs = [
++    gobject-introspection
+     pkg-config
+     wrapGAppsHook4
+-    gobject-introspection
+   ];
+ 
+   buildInputs = [
+-    glib
++    atk
+     cairo
+-    pango
+     gdk-pixbuf
+-    atk
++    glib
+     gtk4
++    pango
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    Foundation
++    darwin.apple_sdk.frameworks.Foundation
+   ];
+ 
+   nativeCheckInputs = [
+     xvfb-run
+   ];
+ 
++  strictDeps = true;
++
+   checkPhase = ''
+     runHook preCheck
+     xvfb-run cargo test
+@@ -65,23 +67,20 @@ rustPlatform.buildRustPackage rec {
+     command = "czkawka_cli --version";
+   };
+ 
++  # Desktop items, icons and metainfo are not installed automatically
+   postInstall = ''
+-    # Install Icons
++    install -Dm444 -t $out/share/applications data/com.github.qarmin.czkawka.desktop
+     install -Dm444 -t $out/share/icons/hicolor/scalable/apps data/icons/com.github.qarmin.czkawka.svg
+     install -Dm444 -t $out/share/icons/hicolor/scalable/apps data/icons/com.github.qarmin.czkawka-symbolic.svg
+-
+-    # Install MetaInfo
+     install -Dm444 -t $out/share/metainfo data/com.github.qarmin.czkawka.metainfo.xml
+-
+-    # Install Desktop Entry
+-    install -Dm444 -t $out/share/applications data/com.github.qarmin.czkawka.desktop
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     changelog = "https://github.com/qarmin/czkawka/raw/${version}/Changelog.md";
+     description = "A simple, fast and easy to use app to remove unnecessary files from your computer";
+     homepage = "https://github.com/qarmin/czkawka";
+-    license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ yanganto _0x4A6F ];
++    license = with lib.licenses; [ mit ];
++    mainProgram = "czkawka_gui";
++    maintainers = with lib.maintainers; [ AndersonTorres yanganto _0x4A6F ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9a175ec31f19..21cef95a7a4c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4780,9 +4780,7 @@ with pkgs;
+ 
+   fw-ectool = callPackage ../os-specific/linux/fw-ectool { };
+ 
+-  czkawka = callPackage ../tools/misc/czkawka {
+-    inherit (darwin.apple_sdk.frameworks) Foundation;
+-  };
++  czkawka = callPackage ../tools/misc/czkawka { };
+ 
+   chayang = callPackage ../tools/wayland/chayang { };
+ 

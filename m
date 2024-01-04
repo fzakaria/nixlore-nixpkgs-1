@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: better document withWaylandGLFW
-Date: Thu, 04 Jan 2024 21:38:28 +0000
-Message-ID: <278573.merged.1704404308@nixpkgs.nixlore.dev>
-In-Reply-To: <278573@nixpkgs.nixlore.dev>
-References: <278573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-randr: init at unstable-2023-12-22
+Date: Thu, 04 Jan 2024 21:38:48 +0000
+Message-ID: <278742.r1805012504@nixpkgs.nixlore.dev>
+In-Reply-To: <278742@nixpkgs.nixlore.dev>
+References: <278742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278573
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278742#pullrequestreview-1805012504
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91465b22fbe6445f3fb240282be17cde57230c44.
+Approved.
+
+Tested and it works.
+
+Reviewed-by: nbdd0121 <nbdd0121@users.noreply.github.com>

@@ -1,80 +1,27 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "shard77" <shard77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.pgocaml:_4.3.0_=E2=86=92_4.4.0?=
-Date: Thu, 04 Jan 2024 20:35:58 +0000
-Message-ID: <278772.patch.dec2122407ff@nixpkgs.nixlore.dev>
-In-Reply-To: <278772@nixpkgs.nixlore.dev>
-References: <278772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalpel: init at 2.1
+Date: Thu, 04 Jan 2024 20:38:43 +0000
+Message-ID: <278750.rc1442231934@nixpkgs.nixlore.dev>
+In-Reply-To: <278750.rc1442216098@nixpkgs.nixlore.dev>
+References: <278750@nixpkgs.nixlore.dev> <278750.rc1442216098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278772/commits/dec2122407ff585a2e2fb0847e5b436b50fe44d7
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278750#discussion_r1442231934
+X-GitHub-Login: shard77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/pgocaml/default.nix         | 25 +++++++------------
- .../development/ocaml-modules/pgocaml/ppx.nix |  2 --
- 2 files changed, 9 insertions(+), 18 deletions(-)
+> diff --git a/pkgs/by-name/sc/scalpel/package.nix b/pkgs/by-name/sc/scalpel/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/sleuthkit/scalpel";
+> +    description = "Recover files based on their headers, footers and internal data structures, based on Foremost";
+> +    mainProgram = "scalpel";
+> +    maintainers = with maintainers; [ shard7 ];
+> +    platforms = platforms.unix;
+> +    sourceProvenance = with sourceTypes; [ binaryNativeCode binaryBytecode ];
 
-diff --git a/pkgs/development/ocaml-modules/pgocaml/default.nix b/pkgs/development/ocaml-modules/pgocaml/default.nix
-index 76b97103d667..46b239a3d28a 100644
---- a/pkgs/development/ocaml-modules/pgocaml/default.nix
-+++ b/pkgs/development/ocaml-modules/pgocaml/default.nix
-@@ -1,34 +1,27 @@
--{ lib, fetchFromGitHub, fetchpatch, buildDunePackage, ocaml
-+{ lib, fetchFromGitHub, buildDunePackage
- , calendar, camlp-streams, csv, hex, ppx_deriving, ppx_sexp_conv, re, rresult, sexplib
- }:
- 
--let with-camlp-streams = lib.optional (lib.versionAtLeast ocaml.version "5.0"); in
--
- buildDunePackage rec {
-   pname = "pgocaml";
--  version = "4.3.0";
-+  version = "4.4.0";
-   src = fetchFromGitHub {
-     owner = "darioteixeira";
-     repo = "pgocaml";
--    rev = version;
--    hash = "sha256-W1fbRnU1l61qqxfVY2qiBnVpGD81xrBO8k0tWr+RXMY=";
-+    rev = "v${version}";
-+    hash = "sha256-Mz3zVgXas1UivH/BVARx5kWClgr9v9YcGarwaD961tU=";
-   };
- 
--  # Compatibility with OCaml ≥ 5.0
--  patches = with-camlp-streams (fetchpatch {
--    url = "https://github.com/darioteixeira/pgocaml/commit/906a289dc57da4971e312c31eedd26d81e902ed5.patch";
--    hash = "sha256-/v9Jheg98GhrcD2gcsQpPvq7YiIrvJj22SKvrBRlR9Y=";
--  });
--
-   minimalOCamlVersion = "4.08";
- 
--  propagatedBuildInputs = [ calendar csv hex ppx_deriving ppx_sexp_conv re rresult sexplib ]
--  ++ with-camlp-streams camlp-streams;
-+  propagatedBuildInputs = [ calendar csv hex ppx_deriving ppx_sexp_conv re
-+    rresult sexplib camlp-streams
-+  ];
- 
-   meta = with lib; {
-     description = "An interface to PostgreSQL databases for OCaml applications";
--    inherit (src.meta) homepage;
--    license = licenses.lgpl2;
-+    homepage = "https://github.com/darioteixeira/pgocaml";
-+    license = licenses.lgpl2Only;
-     maintainers = with maintainers; [ vbgl ];
-   };
- }
-diff --git a/pkgs/development/ocaml-modules/pgocaml/ppx.nix b/pkgs/development/ocaml-modules/pgocaml/ppx.nix
-index b649f70d198c..1b76f9a577e7 100644
---- a/pkgs/development/ocaml-modules/pgocaml/ppx.nix
-+++ b/pkgs/development/ocaml-modules/pgocaml/ppx.nix
-@@ -4,8 +4,6 @@ buildDunePackage {
-   pname = "pgocaml_ppx";
-   inherit (pgocaml) src version meta;
- 
--  duneVersion = "3";
--
-   buildInputs = [ ppx_optcomp ];
-   propagatedBuildInputs = [ pgocaml ];
- }
+Actually `binaryByteCode` can be removed, I was checking the usage of certain libraries in the code, but the only lib is `libscalpel` and it's built from source.

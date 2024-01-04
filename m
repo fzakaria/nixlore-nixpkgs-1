@@ -1,39 +1,65 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] system/activation/bootspec: do not synthesize `initrdSecrets` if unneeded
-Date: Thu, 04 Jan 2024 01:43:38 +0000
-Message-ID: <278609.patch.7c6f64914f37@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/bootspec: test `initrd` and `initrdSecrets` a bit stricter
+Date: Thu, 04 Jan 2024 01:43:39 +0000
+Message-ID: <278609.patch.861431f28248@nixpkgs.nixlore.dev>
 In-Reply-To: <278609@nixpkgs.nixlore.dev>
 References: <278609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278609/commits/7c6f64914f37903ec3af2ac98ff3fafa970a1d5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278609/commits/861431f2824867ccc3dd48dba670b771e6d15a45
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should not always create an appender script if we have no secret, this has no usefulness whatsover.
+We will now ensure that no `initrdSecrets` leaks under no initrd secrets
+and that `initrdSecrets` are there if we do have initrd secrets.
 ---
- nixos/modules/system/activation/bootspec.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/tests/bootspec.nix | 31 ++++++++++++++++++++++++++++++-
+ 1 file changed, 30 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
-index 98c234bc340d..2ed6964b2a6a 100644
---- a/nixos/modules/system/activation/bootspec.nix
-+++ b/nixos/modules/system/activation/bootspec.nix
-@@ -11,6 +11,7 @@
- let
-   cfg = config.boot.bootspec;
-   children = lib.mapAttrs (childName: childConfig: childConfig.configuration.system.build.toplevel) config.specialisation;
-+  hasAtLeastOneInitrdSecret = lib.length (lib.attrNames config.boot.initrd.secrets) > 0;
-   schemas = {
-     v1 = rec {
-       filename = "boot.json";
-@@ -27,6 +28,7 @@ let
-               label = "${config.system.nixos.distroName} ${config.system.nixos.codeName} ${config.system.nixos.label} (Linux ${config.boot.kernelPackages.kernel.modDirVersion})";
-             } // lib.optionalAttrs config.boot.initrd.enable {
-               initrd = "${config.system.build.initialRamdisk}/${config.system.boot.loader.initrdFile}";
-+            } // lib.optionalAttrs hasAtLeastOneInitrdSecret {
-               initrdSecrets = "${config.system.build.initialRamdiskSecretAppender}/bin/append-initrd-secrets";
-             };
-           }));
+diff --git a/nixos/tests/bootspec.nix b/nixos/tests/bootspec.nix
+index 9295500422a9..14928b220625 100644
+--- a/nixos/tests/bootspec.nix
++++ b/nixos/tests/bootspec.nix
+@@ -112,10 +112,39 @@ in
+ 
+       bootspec = json.loads(machine.succeed("jq -r '.\"org.nixos.bootspec.v1\"' /run/current-system/boot.json"))
+ 
+-      assert all(key in bootspec for key in ('initrd', 'initrdSecrets')), "Bootspec should contain initrd or initrdSecrets field when initrd is enabled"
++      assert 'initrd' in bootspec, "Bootspec should contain initrd field when initrd is enabled"
++      assert 'initrdSecrets' not in bootspec, "Bootspec should not contain initrdSecrets when there's no initrdSecrets"
+     '';
+   };
+ 
++  # Check that initrd secrets create corresponding entries in bootspec.
++  initrd-secrets = makeTest {
++    name = "bootspec-with-initrd-secrets";
++    meta.maintainers = with pkgs.lib.maintainers; [ raitobezarius ];
++
++    nodes.machine = {
++      imports = [ standard ];
++      environment.systemPackages = [ pkgs.jq ];
++      # It's probably the case, but we want to make it explicit here.
++      boot.initrd.enable = true;
++      boot.initrd.secrets."/some/example" = pkgs.writeText "example-secret" "test";
++    };
++
++    testScript = ''
++      import json
++
++      machine.start()
++      machine.wait_for_unit("multi-user.target")
++
++      machine.succeed("test -e /run/current-system/boot.json")
++
++      bootspec = json.loads(machine.succeed("jq -r '.\"org.nixos.bootspec.v1\"' /run/current-system/boot.json"))
++
++      assert 'initrdSecrets' in bootspec, "Bootspec should contain an 'initrdSecrets' field given there's an initrd secret"
++    '';
++  };
++
++
+   # Check that specialisations create corresponding entries in bootspec.
+   specialisation = makeTest {
+     name = "bootspec-with-specialisation";

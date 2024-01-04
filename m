@@ -1,15 +1,15 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feat: Added new vim plugin (neocord) + my name into the maintainer-list
-Date: Thu, 04 Jan 2024 01:25:26 +0000
-Message-ID: <278606.closed.1704331526@nixpkgs.nixlore.dev>
-In-Reply-To: <278606@nixpkgs.nixlore.dev>
-References: <278606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.1.1102 -> 1.1.1154
+Date: Thu, 04 Jan 2024 01:27:14 +0000
+Message-ID: <278605.c1876186203@nixpkgs.nixlore.dev>
+In-Reply-To: <278605@nixpkgs.nixlore.dev>
+References: <278605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278606
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278605#issuecomment-1876186203
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I can only test if it launches, better leave the job to the maintainers, cc @IvarWithoutBones and @06kellyjac

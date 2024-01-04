@@ -1,27 +1,33 @@
 From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] harfbuzz: add mingw32 support
-Date: Thu, 04 Jan 2024 00:15:02 +0000
-Message-ID: <273663.rc1441131410@nixpkgs.nixlore.dev>
-In-Reply-To: <273663.rc1436563333@nixpkgs.nixlore.dev>
-References: <273663@nixpkgs.nixlore.dev> <273663.rc1436563333@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jan 2024 00:18:37 +0000
+Message-ID: <273663.rc1441140777@nixpkgs.nixlore.dev>
+In-Reply-To: <273663.patch.67024cb668e2@nixpkgs.nixlore.dev>
+References: <273663@nixpkgs.nixlore.dev> <273663.patch.67024cb668e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273663#discussion_r1441131410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273663#discussion_r1441140777
 X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-> @@ -77,29 +81,30 @@ stdenv.mkDerivation (finalAttrs: {
+> @@ -77,22 +81,23 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> -    ${lib.optionalString stdenv.isDarwin ''
-> -      ln -s {'${harfbuzz.out}',"$out"}/lib/libharfbuzz.dylib
-> -      ln -s {'${harfbuzz.out}',"$out"}/lib/libharfbuzz.0.dylib
-> -    ''}
-> -  '';
-> +  #postFixup = lib.optionalString withIcu ''
-> +  #  rm "$out"/lib/libharfbuzz.* "$dev/lib/pkgconfig/harfbuzz.pc"
-> +  #  ln -s {'${harfbuzz.dev}',"$dev"}/lib/pkgconfig/harfbuzz.pc
+>  
+> -  buildInputs = [ glib freetype ]
+> +  buildInputs = [ freetype ]
+> +    ++ lib.optionals withGlib [ glib ]
+>      ++ lib.optionals withCoreText [ ApplicationServices CoreText ];
+>  
+>    propagatedBuildInputs = lib.optional withGraphite2 graphite2
+> -    ++ lib.optionals withIcu [ icu harfbuzz ];
 
-Applied your recommend change.
+This was also causing a circular dependency when trying to build mingw. Perhaps I should do...
+```
+propagateHarfbuzz ? if stdenv.hostplatform.isMinGW then false else true
+...
+++ lib.optionals withIcu [ icu ]
+++ lib.optionals propagateHarfbuzz [ harfbuzz ]
+```

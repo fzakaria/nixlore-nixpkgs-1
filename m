@@ -1,37 +1,15 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oatmeal: init at 0.12.3
-Date: Thu, 04 Jan 2024 01:22:47 +0000
-Message-ID: <277622.c1876183582@nixpkgs.nixlore.dev>
-In-Reply-To: <277622@nixpkgs.nixlore.dev>
-References: <277622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-spectre: build spectre_oxi
+Date: Thu, 04 Jan 2024 03:35:27 +0000
+Message-ID: <277567.c1876262990@nixpkgs.nixlore.dev>
+In-Reply-To: <277567@nixpkgs.nixlore.dev>
+References: <277567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277622#issuecomment-1876183582
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277567#issuecomment-1876262990
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`rustPlatform.buildRustPackage` runs `cargo test` by default. The following tests are failing:
-
-```console
-[user@hostname:~/oatmeal]$ nix-build -A oatmeal
-failures:
-    domain::services::app_state::tests::init::it_inits_and_reloads_from_session
-    infrastructure::backends::langchain::tests::it_fails_health_checks
-    infrastructure::backends::langchain::tests::it_gets_completions
-    infrastructure::backends::langchain::tests::it_lists_models
-    infrastructure::backends::langchain::tests::it_successfully_health_checks
-    infrastructure::backends::ollama::tests::it_fails_health_checks
-    infrastructure::backends::ollama::tests::it_gets_completions
-    infrastructure::backends::ollama::tests::it_lists_models
-    infrastructure::backends::ollama::tests::it_successfully_health_checks
-    infrastructure::backends::openai::tests::it_fails_health_checks
-    infrastructure::backends::openai::tests::it_gets_completions
-    infrastructure::backends::openai::tests::it_lists_models
-    infrastructure::backends::openai::tests::it_successfully_health_checks
-
-test result: FAILED. 76 passed; 13 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-```
-
-@dustinblackman, do these tests rely on behaviors not allowed on the sandbox, for example, network access?
+It still failed on darwin. I don't have darwin to debug it. :shrug:

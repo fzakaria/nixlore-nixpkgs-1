@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: Fix building cross-compilers for no_std targets.
-Date: Thu, 04 Jan 2024 12:11:58 +0000
-Message-ID: <278671.c1876997225@nixpkgs.nixlore.dev>
-In-Reply-To: <278671@nixpkgs.nixlore.dev>
-References: <278671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pscale: 0.175.0 -> 0.176.0
+Date: Thu, 04 Jan 2024 12:12:01 +0000
+Message-ID: <278648.merged.1704370321@nixpkgs.nixlore.dev>
+In-Reply-To: <278648@nixpkgs.nixlore.dev>
+References: <278648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278671#issuecomment-1876997225
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278648
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-built pkgsCross.aarch64-multiplatform.fd on x86_64-linux
+Merged into master as c53fec838d29b04e661da531c0c69d86426208af.

@@ -1,27 +1,18 @@
-From: "TrueBad0ur" <TrueBad0ur@users.noreply.github.com>
+From: "plietar" <plietar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] rogauracore: init at 1.6.0
-Date: Thu, 04 Jan 2024 12:48:32 +0000
-Message-ID: <278570.rc1441710171@nixpkgs.nixlore.dev>
-In-Reply-To: <278570.rc1441606314@nixpkgs.nixlore.dev>
-References: <278570@nixpkgs.nixlore.dev> <278570.rc1441606314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: Fix building cross-compilers for no_std targets.
+Date: Thu, 04 Jan 2024 12:49:18 +0000
+Message-ID: <278671.c1877045285@nixpkgs.nixlore.dev>
+In-Reply-To: <278671@nixpkgs.nixlore.dev>
+References: <278671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278570#discussion_r1441710171
-X-GitHub-Login: TrueBad0ur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278671#issuecomment-1877045285
+X-GitHub-Login: plietar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/rogauracore/default.nix b/pkgs/tools/misc/rogauracore/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    rev = "a872431a59e47c1ab0b2a523e413723bdcd93a6e";
-> +    sha256 = "sha256-SeG6B9ksWH4/UjLq5yPncVMTYjqMOxOh2R3N0q29fQ0=";
-> +  };
-> +
-> +  buildInputs = [
-> +    libusb1
-> +    autoreconfHook
-> +    #pkgs.boost
+> Does this increase the amount of crates built on non-embedded targets?
 
-autoreconfHook is needed to use autoreconf and libusb1 to interact with keyboard. These dependencies are mentioned in the original repo
+The only difference in behaviour I can see, is that when using `build library/std`, the buildPhase was missing a couple of crates, eg. `proc_macro` and `test`. However these eventually got built implicitly by the `install` command in the installPhase.
+With this patch, all crates are built in `buildPhase`. The end result is the same though, and the set of files in both derivations is the same.

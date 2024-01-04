@@ -1,174 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libaccounts-glib: 1.24 -> 1.26 + some more accounts-sso cleanup
-Date: Thu, 04 Jan 2024 11:26:47 +0000
-Message-ID: <278673.c1876938272@nixpkgs.nixlore.dev>
-In-Reply-To: <278673@nixpkgs.nixlore.dev>
-References: <278673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] Fix multiple issues with lldb 15-17
+Date: Thu, 04 Jan 2024 11:26:58 +0000
+Message-ID: <278681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278673#issuecomment-1876938272
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278681
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278673` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #252015.
 
-  3 packages marked as broken and skipped:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- gnomeExtensions.easyScreenCast
-- maui-shell
-- xmonad_log_applet
-
-  150 packages built:
-
-- adapta-gtk-theme
-- almanah
-- bubblemail
-- bubblemail.dist
-- calls
-- calls.devdoc
-- chatty
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-screensaver
-- digikam
-- endeavour
-- evolution
-- evolution-data-server
-- evolution-data-server-gtk4
-- evolution-data-server-gtk4.dev
-- evolution-data-server.dev
-- evolution-ews
-- evolutionWithPlugins
-- folks
-- folks.dev
-- folks.devdoc
-- gnome-browser-connector
-- gnome.geary
-- gnome.gnome-applets
-- gnome.gnome-calendar
-- gnome.gnome-contacts
-- gnome.gnome-flashback
-- gnome.gnome-notes
-- gnome.gnome-panel
-- gnome.gnome-panel-with-modules
-- gnome.gnome-panel.dev
-- gnome.gnome-panel.man
-- gnome.gnome-session
-- gnome.gnome-session.debug
-- gnome.gnome-session.sessions
-- gnome.gnome-shell
-- gnome.gnome-shell.debug
-- gnome.gnome-shell.devdoc
-- gnome.gnome-tweaks
-- gnome.nixos-gsettings-overrides
-- gnomeExtensions.gsconnect
-- gnomeExtensions.gsconnect.installedTests
-- kile
-- kmymoney
-- kphotoalbum
-- latte-dock
-- libaccounts-glib
-- libaccounts-glib.dev
-- libaccounts-glib.devdoc
-- libaccounts-glib.py
-- libsForQt5.accounts-qml-module
-- libsForQt5.accounts-qt
-- libsForQt5.akonadi
-- libsForQt5.akonadi-calendar
-- libsForQt5.akonadi-calendar-tools
-- libsForQt5.akonadi-calendar-tools.dev
-- libsForQt5.akonadi-calendar.dev
-- libsForQt5.akonadi-contacts
-- libsForQt5.akonadi-contacts.dev
-- libsForQt5.akonadi-import-wizard
-- libsForQt5.akonadi-import-wizard.dev
-- libsForQt5.akonadi-mime
-- libsForQt5.akonadi-mime.dev
-- libsForQt5.akonadi-notes
-- libsForQt5.akonadi-notes.dev
-- libsForQt5.akonadi-search
-- libsForQt5.akonadi-search.dev
-- libsForQt5.akonadi.dev
-- libsForQt5.akonadiconsole
-- libsForQt5.akregator
-- libsForQt5.akregator.dev
-- libsForQt5.angelfish
-- libsForQt5.calendarsupport
-- libsForQt5.calendarsupport.dev
-- libsForQt5.discover
-- libsForQt5.eventviews
-- libsForQt5.eventviews.dev
-- libsForQt5.falkon
-- libsForQt5.gwenview
-- libsForQt5.incidenceeditor
-- libsForQt5.incidenceeditor.dev
-- libsForQt5.kaccounts-integration
-- libsForQt5.kaccounts-providers
-- libsForQt5.kaddressbook
-- libsForQt5.kalarm
-- libsForQt5.kamoso
-- libsForQt5.kdenlive
-- libsForQt5.kdepim-addons
-- libsForQt5.kdepim-runtime
-- libsForQt5.kdeplasma-addons
-- libsForQt5.kdev-php
-- libsForQt5.kdev-python
-- libsForQt5.kdevelop
-- libsForQt5.kdevelop-unwrapped
-- libsForQt5.kgpg
-- libsForQt5.kio-gdrive
-- libsForQt5.kmail
-- libsForQt5.kmail-account-wizard
-- libsForQt5.kmail.doc
-- libsForQt5.kmailtransport
-- libsForQt5.kmailtransport.dev
-- libsForQt5.knotes
-- libsForQt5.koko
-- libsForQt5.kontact
-- libsForQt5.korganizer
-- libsForQt5.kpurpose
-- libsForQt5.kpurpose.bin
-- libsForQt5.kpurpose.dev
-- libsForQt5.libgravatar
-- libsForQt5.libgravatar.dev
-- libsForQt5.libkdepim
-- libsForQt5.libksieve
-- libsForQt5.libksieve.dev
-- libsForQt5.mailcommon
-- libsForQt5.mailcommon.dev
-- libsForQt5.mailimporter
-- libsForQt5.mauikit-calendar
-- libsForQt5.mbox-importer
-- libsForQt5.merkuro
-- libsForQt5.messagelib
-- libsForQt5.messagelib.dev
-- libsForQt5.okular
-- libsForQt5.pim-data-exporter
-- libsForQt5.pim-sieve-editor
-- libsForQt5.pimcommon
-- libsForQt5.pimcommon.dev
-- libsForQt5.plasma-browser-integration
-- libsForQt5.plasma-desktop
-- libsForQt5.plasma-welcome
-- libsForQt5.signond
-- libsForQt5.skanpage
-- libsForQt5.spectacle
-- libsForQt5.tokodon
-- libsForQt5.zanshin
-- mojave-gtk-theme
-- pantheon.elementary-calendar
-- pantheon.elementary-greeter
-- pantheon.elementary-mail
-- pantheon.elementary-session-settings
-- pantheon.elementary-tasks
-- pantheon.switchboard-plug-onlineaccounts
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-with-indicators
-- peruse
-- planify
-- valent
-- vimix-gtk-themes
-- whitesur-gtk-theme
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278681
+base-commit: bf419d50d2c62dd4c96194e8a2bd39e588d354a4

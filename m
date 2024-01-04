@@ -1,15 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] rogauracore: init at 1.6.0
-Date: Thu, 04 Jan 2024 23:14:11 +0000
-Message-ID: <278570.c1877890326@nixpkgs.nixlore.dev>
-In-Reply-To: <278570@nixpkgs.nixlore.dev>
-References: <278570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.github3-py: rename from github3_py
+Date: Thu, 04 Jan 2024 23:16:05 +0000
+Message-ID: <278786.merged.1704410165@nixpkgs.nixlore.dev>
+In-Reply-To: <278786@nixpkgs.nixlore.dev>
+References: <278786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278570#issuecomment-1877890326
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278786
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 1578564b07edbff2e6c02a5815c04bc86a1a7293.

@@ -1,27 +1,17 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goldwarden: init at 0.2.7
-Date: Thu, 04 Jan 2024 14:42:40 +0000
-Message-ID: <278362.rc1441841628@nixpkgs.nixlore.dev>
-In-Reply-To: <278362.rc1441830521@nixpkgs.nixlore.dev>
-References: <278362@nixpkgs.nixlore.dev> <278362.rc1441830521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nng: 1.6.0 -> 1.7.0
+Date: Thu, 04 Jan 2024 14:49:47 +0000
+Message-ID: <278205.c1877219642@nixpkgs.nixlore.dev>
+In-Reply-To: <278205@nixpkgs.nixlore.dev>
+References: <278205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278362#discussion_r1441841628
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278205#issuecomment-1877219642
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goldwarden/package.nix b/pkgs/by-name/go/goldwarden/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  buildInputs = [libfido2];
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/goldwarden \
-> +      --suffix PATH : ${lib.makeBinPath [dbus pinentry]}
-> +
-> +    install -Dm644 $src/resources/com.quexten.goldwarden.policy -t $out/usr/share/polkit-1/actions
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Oh, thanks! Done.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1355

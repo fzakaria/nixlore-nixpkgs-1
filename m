@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codeium-nvim: use the correct version of codeium
-Date: Thu, 04 Jan 2024 09:51:10 +0000
-Message-ID: <278495.merged.1704361870@nixpkgs.nixlore.dev>
-In-Reply-To: <278495@nixpkgs.nixlore.dev>
-References: <278495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dayon: make deterministic and clean up
+Date: Thu, 04 Jan 2024 09:54:05 +0000
+Message-ID: <278532.rc1441548930@nixpkgs.nixlore.dev>
+In-Reply-To: <278532.patch.cfa382c192be@nixpkgs.nixlore.dev>
+References: <278532@nixpkgs.nixlore.dev> <278532.patch.cfa382c192be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278495
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278532#discussion_r1441548930
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93fdb2d0dab8d9abb6ca0152c06234e9e3a881e5.
+> diff --git a/pkgs/applications/networking/remote/dayon/default.nix b/pkgs/applications/networking/remote/dayon/default.nix
+> @@ -32,15 +32,15 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +    install -Dm644 resources/dayon.png $out/share/icons/hicolor/128x128/apps/dayon.png
+> +    install -Dm644 resources/deb/*.desktop -t $out/share/applications
+> +    substituteInPlace $out/share/applications/*.desktop \
+> +      --replace "/usr/bin/dayon/dayon.png" "dayon"
+> +
+>      install -Dm644 build/dayon.jar $out/share/dayon/dayon.jar
+> -    mkdir -p $out/bin
+
+TIL that makeWrapper creates parent directories

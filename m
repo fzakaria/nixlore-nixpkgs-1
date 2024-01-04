@@ -1,33 +1,42 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] abcde: Fix evaluation
-Date: Thu, 04 Jan 2024 21:01:09 +0000
-Message-ID: <278777.patch.e1d9ca4f0799@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] pythonPackages.dnf-plugins-core: Fix eval with allowAliases false
+Date: Thu, 04 Jan 2024 21:01:10 +0000
+Message-ID: <278777.patch.1797094f8b92@nixpkgs.nixlore.dev>
 In-Reply-To: <278777@nixpkgs.nixlore.dev>
 References: <278777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278777/commits/e1d9ca4f0799172a84db709ed2ab2401aa60632c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278777/commits/1797094f8b929f12ada2e57772d32151ee7cf843
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was broken in 9fddd791c6a5aab0386eb789521495d0732dc4b4
-but not caught due to https://github.com/NixOS/nixpkgs/pull/271123#discussion_r1442134594
+This was not caught when the package was introduced because of
+https://github.com/NixOS/nixpkgs/pull/271123#discussion_r1442134594
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/dnf-plugins-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 75130bb4d03c..d2a0095f6243 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30292,7 +30292,7 @@ with pkgs;
-   aaxtomp3 = callPackage ../applications/audio/aaxtomp3 { };
+diff --git a/pkgs/development/python-modules/dnf-plugins-core/default.nix b/pkgs/development/python-modules/dnf-plugins-core/default.nix
+index 2c27dfe5fa01..54b170f37812 100644
+--- a/pkgs/development/python-modules/dnf-plugins-core/default.nix
++++ b/pkgs/development/python-modules/dnf-plugins-core/default.nix
+@@ -4,7 +4,7 @@
  
-   abcde = callPackage ../applications/audio/abcde {
--    inherit (python3Packages) eyeD3;
-+    inherit (python3Packages) eyed3;
-   };
+   # dependencies
+ , cmake
+-, dateutil
++, python-dateutil
+ , dbus-python
+ , dnf4
+ , gettext
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
+   ];
  
-   abiword = callPackage ../applications/office/abiword { };
+   propagatedBuildInputs = [
+-    dateutil
++    python-dateutil
+     dbus-python
+     dnf4.py
+     libcomps

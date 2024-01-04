@@ -1,29 +1,28 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gperf: add mainProgram
-Date: Thu, 04 Jan 2024 20:21:33 +0000
-Message-ID: <278766.patch.91c50bd4dbd8@nixpkgs.nixlore.dev>
-In-Reply-To: <278766@nixpkgs.nixlore.dev>
-References: <278766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalpel: init at 2.1
+Date: Thu, 04 Jan 2024 20:21:38 +0000
+Message-ID: <278750.rc1442216098@nixpkgs.nixlore.dev>
+In-Reply-To: <278750.patch.5ec01e69b483@nixpkgs.nixlore.dev>
+References: <278750@nixpkgs.nixlore.dev> <278750.patch.5ec01e69b483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278766/commits/91c50bd4dbd88085b839af248f5ee9c28fba4619
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278750#discussion_r1442216098
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/gperf/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/sc/scalpel/package.nix b/pkgs/by-name/sc/scalpel/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/sleuthkit/scalpel";
+> +    description = "Recover files based on their headers, footers and internal data structures, based on Foremost";
+> +    mainProgram = "scalpel";
+> +    maintainers = with maintainers; [ shard7 ];
+> +    platforms = platforms.unix;
+> +    sourceProvenance = with sourceTypes; [ binaryNativeCode binaryBytecode ];
 
-diff --git a/pkgs/development/tools/misc/gperf/default.nix b/pkgs/development/tools/misc/gperf/default.nix
-index c6b6e89495c0..bdc3b7a4a852 100644
---- a/pkgs/development/tools/misc/gperf/default.nix
-+++ b/pkgs/development/tools/misc/gperf/default.nix
-@@ -37,5 +37,6 @@ stdenv.mkDerivation rec {
- 
-     homepage = "https://www.gnu.org/software/gperf/";
-     platforms = lib.platforms.unix;
-+    mainProgram = "gperf";
-   };
- }
+1. Which binary files it does include?
+2. include `fromSource` as well

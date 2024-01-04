@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calcoo: make deterministic and clean up
-Date: Thu, 04 Jan 2024 22:46:15 +0000
-Message-ID: <278530.merged.1704408375@nixpkgs.nixlore.dev>
-In-Reply-To: <278530@nixpkgs.nixlore.dev>
-References: <278530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyctr: 0.7.1 -> 0.7.3
+Date: Thu, 04 Jan 2024 22:47:42 +0000
+Message-ID: <278540.c1877864433@nixpkgs.nixlore.dev>
+In-Reply-To: <278540@nixpkgs.nixlore.dev>
+References: <278540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278530
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278540#issuecomment-1877864433
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 160cff599b4cb21b8d124aaaf2862797d9f7f560.
+@ofborg eval

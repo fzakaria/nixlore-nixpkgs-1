@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: reorganize everything, use common updater scripts, actually update
-Date: Thu, 04 Jan 2024 07:25:42 +0000
-Message-ID: <277526.c1876591630@nixpkgs.nixlore.dev>
-In-Reply-To: <277526@nixpkgs.nixlore.dev>
-References: <277526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transifex-client: remove as deprecated
+Date: Thu, 04 Jan 2024 10:02:00 +0000
+Message-ID: <277409.c1876821066@nixpkgs.nixlore.dev>
+In-Reply-To: <277409@nixpkgs.nixlore.dev>
+References: <277409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277526#issuecomment-1876591630
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277409#issuecomment-1876821066
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this should still work?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1352

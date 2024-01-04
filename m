@@ -1,47 +1,50 @@
-From: "stuzenz" <stuzenz@users.noreply.github.com>
+From: "Stuart MacDonald" <stuart.macd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] keybase-gui: update to 6.2.4
-Date: Thu, 04 Jan 2024 23:05:32 +0000
-Message-ID: <278795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] keybase-gui: update to 6.2.4
+Date: Thu, 04 Jan 2024 23:05:33 +0000
+Message-ID: <278795.patch.abc136911282@nixpkgs.nixlore.dev>
+In-Reply-To: <278795@nixpkgs.nixlore.dev>
+References: <278795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278795/commits/abc1369112823b8c6671aebb6c497d032586fe68
 X-GitHub-Login: stuzenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Manila update of the 6.2.2 version of keybase-gui to 6.2.4 to fix the issues with the keybase upstream pkg of broken certificates. 
-
-Reference to upstream change log: https://github.com/keybase/client/releases
-
-## Things done
-
-- Updated version, version-suffix and associated hash
-- Tested locally as an overlay
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/278795
-base-commit: 786f788914f2a6e94cedf361541894e972b8fd23
+ pkgs/tools/security/keybase/gui.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
+index 8541b02d583e..cf3d4bbee0c8 100644
+--- a/pkgs/tools/security/keybase/gui.nix
++++ b/pkgs/tools/security/keybase/gui.nix
+@@ -5,15 +5,18 @@
+ 
+ let
+   versionSuffix = "20240101011938.ae7e4a1c15";
++
+ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "keybase-gui";
+-  version = "6.2.4"; # Find latest version and versionSuffix from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
++  version = "6.2.4"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
++  
+ 
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
+-    hash = "sha256-XyGb9F83z8+OSjxOaO5k+h2qIY78ofS/ZfTXki54E5Q=";
++    # hash = "sha256-X3BJksdddTdxeUqVjzcq3cDRGRqmaYE7Z+eXtHoqbkg=";
++    hash = "5f219bf45f37cfcf8e4a3c4e68ee64fa1daa218efca1f4bf65f4d7922e781394";
+   };
+ 
+   nativeBuildInputs = [
+@@ -114,4 +117,4 @@ stdenv.mkDerivation rec {
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.bsd3;
+   };
+-}
++}
+\ No newline at end of file

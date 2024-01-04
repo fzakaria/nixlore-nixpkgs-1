@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] antidote: 1.9.3 -> 1.9.4
-Date: Wed, 03 Jan 2024 20:19:54 +0000
-Message-ID: <273888.r1803014055@nixpkgs.nixlore.dev>
-In-Reply-To: <273888@nixpkgs.nixlore.dev>
-References: <273888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-23.05 iteration 11 - 2023-12-13
+Date: Thu, 04 Jan 2024 00:11:57 +0000
+Message-ID: <273936.c1876137948@nixpkgs.nixlore.dev>
+In-Reply-To: <273936@nixpkgs.nixlore.dev>
+References: <273936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273888#pullrequestreview-1803014055
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273936#issuecomment-1876137948
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Hooray, thanks @vcunat!

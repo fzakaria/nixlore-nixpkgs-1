@@ -1,23 +1,28 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Various eval fixes with `allowAliases = false`
-Date: Thu, 04 Jan 2024 19:50:39 +0000
-Message-ID: <276112.rc1442185951@nixpkgs.nixlore.dev>
-In-Reply-To: <276112.rc1442120573@nixpkgs.nixlore.dev>
-References: <276112@nixpkgs.nixlore.dev> <276112.rc1442120573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colstr: init at 1.0.0
+Date: Thu, 04 Jan 2024 20:05:58 +0000
+Message-ID: <276491.rc1442203561@nixpkgs.nixlore.dev>
+In-Reply-To: <276491.rc1436151627@nixpkgs.nixlore.dev>
+References: <276491@nixpkgs.nixlore.dev> <276491.rc1436151627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276112#discussion_r1442185951
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276491#discussion_r1442203561
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26695,20 +26692,6 @@ with pkgs;
->  
->    mkchromecast = libsForQt5.callPackage ../applications/networking/mkchromecast { };
->  
-> -  # Backwards compatibility.
-> -  mod_dnssd = apacheHttpdPackages.mod_dnssd;
+> diff --git a/pkgs/by-name/co/colstr/package.nix b/pkgs/by-name/co/colstr/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  pname = "colstr";
+> +  version = "1.0.0";
+> +
+> +  src = fetchFromGitea {
+> +    domain = "git.sleeping.town";
+> +    owner = "wonder";
+> +    repo = "colstr";
+> +    rev = version;
 
-I'm working on a fix
+rec is slightly more practical.
+finalAttrs is better structured and in line with the Nixpkgs design principles.

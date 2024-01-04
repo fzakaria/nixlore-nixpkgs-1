@@ -1,27 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] rogauracore: init at 1.6.0
-Date: Thu, 04 Jan 2024 21:06:21 +0000
-Message-ID: <278570.rc1442252340@nixpkgs.nixlore.dev>
-In-Reply-To: <278570.patch.9ae81ddf1fb6@nixpkgs.nixlore.dev>
-References: <278570@nixpkgs.nixlore.dev> <278570.patch.9ae81ddf1fb6@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jan 2024 21:07:07 +0000
+Message-ID: <278570.r1804972232@nixpkgs.nixlore.dev>
+In-Reply-To: <278570@nixpkgs.nixlore.dev>
+References: <278570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278570#discussion_r1442252340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278570#pullrequestreview-1804972232
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rogauracore/package.nix b/pkgs/by-name/ro/rogauracore/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    url = "https://github.com/wroberts/rogauracore";
-> +    rev = "a872431a59e47c1ab0b2a523e413723bdcd93a6e";
-> +    hash = "sha256-SeG6B9ksWH4/UjLq5yPncVMTYjqMOxOh2R3N0q29fQ0=";
-> +  };
-> +
-> +  buildInputs = [
-> +    libusb1
-> +    autoreconfHook
+Changes requested.
 
-The latter should be in `nativeBuildInputs`.
+Please squash your commits into one per file and make sure to locally build the package before you push.

@@ -1,35 +1,72 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "TuxCoder" <TuxCoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS live ISO storage and settings persistence
-Date: Thu, 04 Jan 2024 15:37:39 +0000
-Message-ID: <278719@nixpkgs.nixlore.dev>
+Subject: prometheus-ipmi failes to get local ipmi data
+Date: Thu, 04 Jan 2024 15:39:59 +0000
+Message-ID: <278720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278719
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278720
+X-GitHub-Login: TuxCoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+### Describe the bug
+Wrong permission management in systemd service file.
+with message:
+`error="error running ipmimonitoring: exit status 1: /nix/store/zfvw9wzhlz1a55wjyl9g75l6zhyjxy14-freeipmi-1.6.11/sbin/ipmi-sensors: permission denied\n"`
 
-The image being an immutable ISO is rather silly nowadays, when virtually everyone is writing these images to USB sticks.
-Nonetheless, I suppose we do want to keep supporting the immutable media use case. Ideally we can keep the same image. I don't know how other distros implement this, but they support it and we're lagging behind them by years.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. have a server with ipmi support
+2. `services.prometheus.exporters.ipmi.enable=true`
+3.  `curl "localhost:9290/metrics"` 
 
-Benefits:
-- Remembers wifi password
-- Remembers keyboard configuration
-- Allows the installer to be treated exactly as any other NixOS system (given the right generated file system config, of course)
-  - No need for imperative package management
-- Remembers any other non-trivial customization
+### Expected behavior
+get Ipmi monitor data
 
-See also [short discussion on matrix](https://matrix.to/#/!KqkRjyTEzAGRiZFBYT:nixos.org/$2qU9XP13TT_sZj0Ckf09FGmPAFRBJWDh72wExWPpWiA?via=nixos.org&via=matrix.org&via=tchncs.de).
+### Additional context
+`prometheus-ipmi` uses `freeipmi` underneath that needs more access as an unprivileged user  as described here:
+https://github.com/prometheus-community/ipmi_exporter#running-as-unprivileged-user
 
-**Metadata**
+currently the service is configured as a separate user eg. `ipmi-exporter`.
+without a configuration or requirement of root.
 
-* homepage URL:
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
+I got it working with this hack:
+```nix
+systemd.services.prometheus-ipmi-exporter.serviceConfig = {
+  PrivateDevices = false;
+  DeviceAllow = lib.mkOverride 10 true;
+};
+```
+
+I'm not quite sure how to fix this nicely without running this service by default as root.
+otherwise we could add this params with a config parameter here:
+`nixos/modules/services/monitoring/prometheus/exporters/ipmi.nix`
+eg.
+```nix
+{
+  ...
+  extraOpts.export_local = mkEnable "enable local export";
+  serviceOpts.serviceConfig = {
+    ...
+  } // (mkIf cfg.export_local {
+      User="root";
+      PrivateDevices = false;
+      DeviceAllow = lib.mkOverride 10 true; # allow all devices
+  });
+}
+```
+
+I tried to look with strace what goes wrong and it lookgs like it tries to access a bunch of different devices,
+one of the main ones is `/dev/ipmi0`, but also some things in `/sys/*` and other places
+
+
+### Notify maintainers
+
+@WilliButz - exportes
+@snaar  - made ipmi exporter
+
+Thanks and write if you need anything to that I could test, I'm not so into systemd permission management.
 
 ---
 
@@ -39,4 +76,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/278719
+GitHub: https://github.com/NixOS/nixpkgs/issues/278720

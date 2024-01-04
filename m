@@ -1,13 +1,13 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maltego: init at 4.6.0
-Date: Thu, 04 Jan 2024 00:29:05 +0000
-Message-ID: <276997.rc1441147060@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jan 2024 00:50:45 +0000
+Message-ID: <276997.rc1441160470@nixpkgs.nixlore.dev>
 In-Reply-To: <276997.rc1439057992@nixpkgs.nixlore.dev>
 References: <276997@nixpkgs.nixlore.dev> <276997.rc1439057992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276997#discussion_r1441147060
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276997#discussion_r1441160470
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      exec = finalAttrs.meta.mainProgram;
 > +      icon = finalAttrs.pname;
 
-If I would like to update this info in a state where the PR is already merged, do I need to create a new one? If so, what should be the name of the new PR?
+Yes if a pr is merged it's merged the only way to change something then is to do a new pr.
+For any changes to a package the commit should always be named `$pname: what ever you are doing` and for package updates we have the "special" syntax of `$pname: $old_version -> $new_version`

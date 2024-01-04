@@ -1,49 +1,63 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bkcrack: 1.5.0 -> 1.6.0
-Date: Thu, 04 Jan 2024 13:26:18 +0000
-Message-ID: <278697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bkcrack: 1.5.0 -> 1.6.0
+Date: Thu, 04 Jan 2024 13:26:19 +0000
+Message-ID: <278697.patch.6495f3a331bc@nixpkgs.nixlore.dev>
+In-Reply-To: <278697@nixpkgs.nixlore.dev>
+References: <278697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278697/commits/6495f3a331bc057ea3f6af8f4df9814c3972d2a4
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Same as https://github.com/NixOS/nixpkgs/pull/278301 but drops OpenMP.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/bkcrack/default.nix | 6 ++----
+ pkgs/top-level/all-packages.nix         | 4 +---
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278697
-base-commit: e7e340913b8126da9188829e020b451dd2c5c981
+diff --git a/pkgs/tools/security/bkcrack/default.nix b/pkgs/tools/security/bkcrack/default.nix
+index e2ed76743c4c..6345cbdc9602 100644
+--- a/pkgs/tools/security/bkcrack/default.nix
++++ b/pkgs/tools/security/bkcrack/default.nix
+@@ -2,22 +2,20 @@
+ , stdenv
+ , fetchFromGitHub
+ , cmake
+-, openmp
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "bkcrack";
+-  version = "1.5.0";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "kimci86";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-iyx4mOTr6MHECk9S9zrIAE5pt+cxWnOKS7iQPUyWfzs=";
++    hash = "sha256-VfPRX9lOPyen8CujiBtTCbD5e7xd9X2OQ1uZ6JWKwtY=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ openmp ];
+ 
+   postInstall = ''
+     mkdir -p $out/bin $out/share/licenses/bkcrack
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1696417e444e..30ad1bb99fa0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6629,9 +6629,7 @@ with pkgs;
+ 
+   bbe = callPackage ../tools/misc/bbe { };
+ 
+-  bkcrack = callPackage ../tools/security/bkcrack {
+-    inherit (llvmPackages) openmp;
+-  };
++  bkcrack = callPackage ../tools/security/bkcrack { };
+ 
+   bdsync = callPackage ../tools/backup/bdsync { };
+ 

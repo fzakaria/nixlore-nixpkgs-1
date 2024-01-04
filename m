@@ -1,48 +1,51 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/fcitx5: allow using the wayland frontend instead of the fcitx5 one
-Date: Thu, 04 Jan 2024 20:14:14 +0000
-Message-ID: <278765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/fcitx5: allow using the wayland frontend instead of the fcitx5 one
+Date: Thu, 04 Jan 2024 20:14:15 +0000
+Message-ID: <278765.patch.75b9953dafe7@nixpkgs.nixlore.dev>
+In-Reply-To: <278765@nixpkgs.nixlore.dev>
+References: <278765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278765/commits/75b9953dafe790f707fae4256d0ae3a0eb8766fb
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fixes https://github.com/NixOS/nixpkgs/issues/270432
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/i18n/input-method/fcitx5.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278765
-base-commit: c1f26aac476fc90c9f7941163e89f78507e08c9c
+diff --git a/nixos/modules/i18n/input-method/fcitx5.nix b/nixos/modules/i18n/input-method/fcitx5.nix
+index 3d52c08888ea..530727f3f292 100644
+--- a/nixos/modules/i18n/input-method/fcitx5.nix
++++ b/nixos/modules/i18n/input-method/fcitx5.nix
+@@ -19,6 +19,14 @@ in
+           Enabled Fcitx5 addons.
+         '';
+       };
++      waylandFrontend = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Use the Wayland input method frontend.
++          See [Using Fcitx 5 on Wayland](https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland).
++        '';
++      };
+       quickPhrase = mkOption {
+         type = with types; attrsOf str;
+         default = { };
+@@ -118,10 +126,11 @@ in
+       ];
+ 
+     environment.variables = {
+-      GTK_IM_MODULE = "fcitx";
+-      QT_IM_MODULE = "fcitx";
+       XMODIFIERS = "@im=fcitx";
+       QT_PLUGIN_PATH = [ "${fcitx5Package}/${pkgs.qt6.qtbase.qtPluginPrefix}" ];
++    } // lib.optionalAttrs (!cfg.waylandFrontend) {
++      GTK_IM_MODULE = "fcitx";
++      QT_IM_MODULE = "fcitx";
+     } // lib.optionalAttrs cfg.ignoreUserConfig {
+       SKIP_FCITX_USER_PATH = "1";
+     };

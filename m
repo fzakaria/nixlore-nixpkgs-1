@@ -1,49 +1,54 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vscode-nvim: init at 2023-12-21
-Date: Thu, 04 Jan 2024 10:50:47 +0000
-Message-ID: <278675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vscode-nvim: init at 2023-12-21
+Date: Thu, 04 Jan 2024 10:50:48 +0000
+Message-ID: <278675.patch.dfa0d6ed866b@nixpkgs.nixlore.dev>
+In-Reply-To: <278675@nixpkgs.nixlore.dev>
+References: <278675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278675/commits/dfa0d6ed866b56687e8cc2f77b9b58326d3db2d3
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add [vscode.nvim](Mofiqul/vscode.nvim), a lua port of the colorscheme vim-code-dark with extra features.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278675
-base-commit: 416ab464ba033559e64e56b656d424b061a4e282
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 1c8f6ad4ee4d..69a974a18708 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -15734,6 +15734,18 @@ final: prev:
+     meta.homepage = "https://github.com/liuchengxu/vista.vim/";
+   };
+ 
++  vscode-nvim = buildVimPlugin {
++    pname = "vscode.nvim";
++    version = "2023-12-21";
++    src = fetchFromGitHub {
++      owner = "Mofiqul";
++      repo = "vscode.nvim";
++      rev = "39841d05ab4a5c03ea0985196b9f3dfa48d83411";
++      sha256 = "1xnfvyc1996c0vkpvqc1f4ys0wklq4f4k0lv557zfwmp96dl6x8f";
++    };
++    meta.homepage = "https://github.com/Mofiqul/vscode.nvim/";
++  };
++
+   wal-vim = buildVimPlugin {
+     pname = "wal.vim";
+     version = "2020-11-08";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index ead5cf15b28f..09b35ed79321 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1325,6 +1325,7 @@ https://github.com/jubnzv/virtual-types.nvim/,HEAD,
+ https://github.com/vim-scripts/vis/,,
+ https://github.com/navicore/vissort.vim/,,
+ https://github.com/liuchengxu/vista.vim/,,
++https://github.com/Mofiqul/vscode.nvim/,,
+ https://github.com/dylanaraps/wal.vim/,,
+ https://github.com/mattn/webapi-vim/,,
+ https://github.com/DingDean/wgsl.vim/,HEAD,

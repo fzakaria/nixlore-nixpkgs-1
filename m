@@ -1,25 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Eval fixes from release-attrpaths-superset.nix optimization (part 2)
-Date: Thu, 04 Jan 2024 21:01:55 +0000
-Message-ID: <271123.rc1442249359@nixpkgs.nixlore.dev>
-In-Reply-To: <271123.rc1442134594@nixpkgs.nixlore.dev>
-References: <271123@nixpkgs.nixlore.dev> <271123.rc1442134594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplex-chat-desktop: 5.3.1 -> 5.4.2
+Date: Thu, 04 Jan 2024 22:36:14 +0000
+Message-ID: <271478.c1877852099@nixpkgs.nixlore.dev>
+In-Reply-To: <271478@nixpkgs.nixlore.dev>
+References: <271478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271123#discussion_r1442249359
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271478#issuecomment-1877852099
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -200,7 +200,9 @@ rec {
->        # Only show the error for the first missing argument
->        error = errorForArg missingArgs.${head (attrNames missingArgs)};
->  
-> -    in if missingArgs == {} then makeOverridable f allArgs else abort error;
-> +    in if missingArgs == {}
-> +       then makeOverridable f allArgs
-> +       else throw "lib.customisation.callPackageWith: ${error}";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Revert and eval fixes in https://github.com/NixOS/nixpkgs/pull/278777
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3211

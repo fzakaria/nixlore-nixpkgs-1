@@ -1,16 +1,29 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feat: Add Neocord neovim plugin
-Date: Thu, 04 Jan 2024 21:24:53 +0000
-Message-ID: <278620.c1877780482@nixpkgs.nixlore.dev>
-In-Reply-To: <278620@nixpkgs.nixlore.dev>
-References: <278620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add documentation conventions to keep a consistent style
+Date: Thu, 04 Jan 2024 21:27:14 +0000
+Message-ID: <278762.rc1442267719@nixpkgs.nixlore.dev>
+In-Reply-To: <278762.patch.016680fcf62c@nixpkgs.nixlore.dev>
+References: <278762@nixpkgs.nixlore.dev> <278762.patch.016680fcf62c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278620#issuecomment-1877780482
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278762#discussion_r1442267719
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am honored that your first contribution is packaging my work.
-Let me know of any help you would want from me
+> diff --git a/doc/README.md b/doc/README.md
+> @@ -139,3 +152,54 @@ watermelon
+>      Closes #216321.
+>  
+>  - If the commit contains more than just documentation changes, follow the commit message format relevant for the rest of the changes.
+> +
+> +## Documentation conventions
+> +
+> +In an effort to keep the Nixpkgs manual in a consistent style, please try to follow the conventions below, unless they prevent you from properly documenting something.
+
+Too much begging. Let's be more direct:
+
+```suggestion
+In an effort to keep the Nixpkgs manual in a consistent style, please follow the conventions below, unless they prevent you from properly documenting something.
+```

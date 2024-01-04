@@ -1,27 +1,49 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add documentation conventions to keep a consistent style
-Date: Thu, 04 Jan 2024 23:46:24 +0000
-Message-ID: <278762.rc1442372496@nixpkgs.nixlore.dev>
-In-Reply-To: <278762.rc1442269048@nixpkgs.nixlore.dev>
-References: <278762@nixpkgs.nixlore.dev> <278762.rc1442269048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rust: use lld on pkgsStatic aarch64
+Date: Thu, 04 Jan 2024 23:51:03 +0000
+Message-ID: <278798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278762#discussion_r1442372496
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278798
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -139,3 +152,54 @@ watermelon
-> [...]
-> +
-> +  `tag` _optional_
-> +
-> +  : Tag of the generated image.
-> +
-> +      _Default value:_ the output path's hash.
-> +
-> +  ```
+## Description of changes
 
-Although it looks generic, this is a [real life example from Nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/doc/build-helpers/images/dockertools.section.md?plain=1#L122-L130). I picked this part because it shows essentially all patterns used (marking as optional and showing default value).
+Fixes https://github.com/NixOS/nixpkgs/issues/254454 https://github.com/NixOS/nixpkgs/issues/264687
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278798
+base-commit: 228b638995ada988cc5a2efe1c3340aae13378ff

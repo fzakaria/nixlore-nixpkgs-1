@@ -1,31 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Triton171" <Triton171@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalpel: init at 2.1
-Date: Thu, 04 Jan 2024 22:13:33 +0000
-Message-ID: <278750.rc1442300850@nixpkgs.nixlore.dev>
-In-Reply-To: <278750.patch.5ec01e69b483@nixpkgs.nixlore.dev>
-References: <278750@nixpkgs.nixlore.dev> <278750.patch.5ec01e69b483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: add backup & restore scripts
+Date: Thu, 04 Jan 2024 22:13:47 +0000
+Message-ID: <278704.c1877831242@nixpkgs.nixlore.dev>
+In-Reply-To: <278704@nixpkgs.nixlore.dev>
+References: <278704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278750#discussion_r1442300850
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278704#issuecomment-1877831242
+X-GitHub-Login: Triton171
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scalpel/package.nix b/pkgs/by-name/sc/scalpel/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  configureFlags = [
-> +    "--with-pic"
-> +    "--prefix=${placeholder "out"}"
-> +  ];
-> +
-> +  postInstall = ''
-> +    mkdir -p $out/share/scalpel
-> +    cp scalpel.conf $out/share/scalpel/
+> My 2 cents would be to create a nextcloud-backup.nix and extend the NextCloud module from there so that the maintenance of the backupping system is not pushed to the existing NextCloud maintainers.
 
-More elegant:
+That seems like a good idea, especially considering that the nextcloud module is already quite complex. Should I also add myself as a maintainer for the `nextcloud-backup` module, so that I get pinged on issues? I noticed that the nextcloud module doesn't set the `meta.maintainers` attribute.
 
-```suggestion
-    install -Dm644 scalpel.conf -t $out/share/scalpel/
-```
+> For the testing, I think there should be something that checks for the availability of the backup option.
+
+Do you mean checking that `services.nextcloud.backupScript` is set by default to the script? The integration tests already check that `nextcloud-backup` and `nextcloud-restore` are available in the system path.
+
+> /var/lib/redis-nextcloud might also need backup, independently of cfg.config.dbtype. Nextcloud pulls in redis with e.g. services.nextcloud.configureRedis = true.
+
+Since redis is just used for caching, I don't think we need to back it up and the cache will simply be rebuilt after restoring the instance (the official docs also don't mention this).

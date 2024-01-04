@@ -1,16 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "happyalu" <happyalu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Enable `globstar` in stdenv?
-Date: Thu, 04 Jan 2024 14:32:54 +0000
-Message-ID: <278705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-gateway: 2.18.1 -> 2.19.0
+Date: Thu, 04 Jan 2024 14:35:54 +0000
+Message-ID: <278641.r1804293155@nixpkgs.nixlore.dev>
+In-Reply-To: <278641@nixpkgs.nixlore.dev>
+References: <278641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278705
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278641#pullrequestreview-1804293155
+X-GitHub-Login: happyalu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would anything break? Several packages already seem to be wrongly assuming it's enabled, e.g. `cockpit`.
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/278705
+Reviewed-by: happyalu <happyalu@users.noreply.github.com>

@@ -1,15 +1,20 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libtensorflow: 2.13.0 -> 2.14.0
-Date: Thu, 04 Jan 2024 02:33:40 +0000
-Message-ID: <272838.c1876227628@nixpkgs.nixlore.dev>
-In-Reply-To: <272838@nixpkgs.nixlore.dev>
-References: <272838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espresso: init at 2.4
+Date: Thu, 04 Jan 2024 04:19:39 +0000
+Message-ID: <272597.c1876289491@nixpkgs.nixlore.dev>
+In-Reply-To: <272597@nixpkgs.nixlore.dev>
+References: <272597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272838#issuecomment-1876227628
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272597#issuecomment-1876289491
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also offering to be added to the maintainer list considering that no existing maintainer had participated in the 2.13 update before and also not on the recent efforts. Apart from that, I have some ideas to possibly clean up and streamline the build in the future, so I think it makes sense.
+Result of `nixpkgs-review pr 272597` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- espresso
+- espresso.man

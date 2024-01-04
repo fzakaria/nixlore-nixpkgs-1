@@ -1,83 +1,40 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python311Packages.jupyter-sphinx: enable tests
-Date: Thu, 04 Jan 2024 02:13:41 +0000
-Message-ID: <278613.patch.123996d4409b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python311Packages.jupyterlab: 4.0.9 -> 4.0.10
+Date: Thu, 04 Jan 2024 02:13:42 +0000
+Message-ID: <278613.patch.d0a3bd40f7ea@nixpkgs.nixlore.dev>
 In-Reply-To: <278613@nixpkgs.nixlore.dev>
 References: <278613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278613/commits/123996d4409bc0fa250bacae310f35155f10a1f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278613/commits/d0a3bd40f7ea820832c1727f2a6c79199031e76c
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/jupyterlab/jupyterlab/blob/v4.0.10/CHANGELOG.md
 ---
- .../python-modules/jupyter-sphinx/default.nix | 30 ++++++++++++++-----
- 1 file changed, 23 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/jupyterlab/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-sphinx/default.nix b/pkgs/development/python-modules/jupyter-sphinx/default.nix
-index 87f6bf3d4bbf..9fb30b5e143e 100644
---- a/pkgs/development/python-modules/jupyter-sphinx/default.nix
-+++ b/pkgs/development/python-modules/jupyter-sphinx/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , hatchling
- , ipykernel
- , ipython
-@@ -9,6 +9,7 @@
- , nbformat
- , pythonOlder
- , sphinx
-+, pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
+index ae4437216fdc..c00e171772e1 100644
+--- a/pkgs/development/python-modules/jupyterlab/default.nix
++++ b/pkgs/development/python-modules/jupyterlab/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-@@ -18,10 +19,11 @@ buildPythonPackage rec {
+   pname = "jupyterlab";
+-  version = "4.0.9";
++  version = "4.0.10";
+   pyproject = true;
  
    disabled = pythonOlder "3.8";
  
--  src = fetchPypi {
--    inherit version;
--    pname = "jupyter_sphinx";
--    hash = "sha256-LiNpmjoc9dsxsQmB2lqjJgbucw9rc6hE0edtgAdWr1Y=";
-+  src = fetchFromGitHub {
-+    owner = "jupyter";
-+    repo = "jupyter-sphinx";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-o/i3WravKZPf7uw2H4SVYfAyaZGf19ZJlkmeHCWcGtE=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-nrraQdUmUfYjwMnwad24oh1oSOTIh9jl3cBhMWbtXAs=";
++    hash = "sha256-Rhd+uO3nDcc76SKsmfjvlDvcLfvGoxs1PEvehIo13uE=";
    };
  
    nativeBuildInputs = [
-@@ -37,12 +39,26 @@ buildPythonPackage rec {
-     sphinx
-   ];
- 
--  doCheck = false;
-+  pythonImportsCheck = [
-+    "jupyter_sphinx"
-+  ];
-+
-+  env.JUPYTER_PLATFORM_DIRS = 1;
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    export HOME=$TMPDIR
-+  '';
-+
-+  __darwinAllowLocalNetworking = true;
- 
-   meta = with lib; {
-     description = "Jupyter Sphinx Extensions";
-     homepage = "https://github.com/jupyter/jupyter-sphinx/";
-+    changelog = "https://github.com/jupyter/jupyter-sphinx/releases/tag/${src.rev}";
-     license = licenses.bsd3;
-   };
--
- }

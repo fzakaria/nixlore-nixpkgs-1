@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tart: 2.4.2 -> 2.4.3
-Date: Thu, 04 Jan 2024 16:15:26 +0000
-Message-ID: <278706.merged.1704384926@nixpkgs.nixlore.dev>
-In-Reply-To: <278706@nixpkgs.nixlore.dev>
-References: <278706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cubiomes-viewer: 3.4.1 -> 3.4.2
+Date: Thu, 04 Jan 2024 16:15:56 +0000
+Message-ID: <278702.r1804502072@nixpkgs.nixlore.dev>
+In-Reply-To: <278702@nixpkgs.nixlore.dev>
+References: <278702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278702#pullrequestreview-1804502072
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f4ff8b0d34106b4185d14182f7b4b6f6ab8cb89.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

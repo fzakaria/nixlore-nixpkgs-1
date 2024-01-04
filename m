@@ -1,15 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyctr: 0.7.1 -> 0.7.3
-Date: Thu, 04 Jan 2024 22:47:42 +0000
-Message-ID: <278540.c1877864433@nixpkgs.nixlore.dev>
-In-Reply-To: <278540@nixpkgs.nixlore.dev>
-References: <278540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bytecode-viewer: init at 2.12
+Date: Thu, 04 Jan 2024 22:54:02 +0000
+Message-ID: <278498.rc1442332444@nixpkgs.nixlore.dev>
+In-Reply-To: <278498.rc1442296716@nixpkgs.nixlore.dev>
+References: <278498@nixpkgs.nixlore.dev> <278498.rc1442296716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278540#issuecomment-1877864433
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278498#discussion_r1442332444
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/by-name/by/bytecode-viewer/package.nix b/pkgs/by-name/by/bytecode-viewer/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    mainProgram = "bytecode-viewer";
+> +    maintainers = with maintainers; [ shard7 d3vil0p3r ];
+> +    platforms = platforms.unix;
+> +    sourceProvenance = with sourceTypes; [
+> +      fromSource
+> +      binaryBytecode  # deps
+> +    ];
+> +    license = with licenses; gpl3Only;
+
+Fixed. Thanks

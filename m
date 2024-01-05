@@ -1,12 +1,12 @@
 From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apt-mirror: init at 0.5.4
-Date: Fri, 05 Jan 2024 15:53:36 +0000
-Message-ID: <278162.rc1443038245@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jan 2024 15:57:10 +0000
+Message-ID: <278162.rc1443043116@nixpkgs.nixlore.dev>
 In-Reply-To: <278162.rc1442980841@nixpkgs.nixlore.dev>
 References: <278162@nixpkgs.nixlore.dev> <278162.rc1442980841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278162#discussion_r1443038245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278162#discussion_r1443043116
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  makeFlags = ["DESTDIR=$(out)" "PREFIX=''"];
 
-You need to use DESTDIR, as it is used everywhere (you'll get errors without it).
+The `var/spool/` seems to be a directory for data which awaits further processing.
+Source: https://unix.stackexchange.com/questions/708606/is-var-spool-automatically-removed-cleaned

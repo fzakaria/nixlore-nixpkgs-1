@@ -1,27 +1,24 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redbean: init at 2.2
-Date: Fri, 05 Jan 2024 12:22:38 +0000
-Message-ID: <278907.rc1442811821@nixpkgs.nixlore.dev>
-In-Reply-To: <278907@nixpkgs.nixlore.dev>
-References: <278907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] session-desktop 1.11.4 -> 1.11.5
+Date: Fri, 05 Jan 2024 12:28:12 +0000
+Message-ID: <278901.rc1442816165@nixpkgs.nixlore.dev>
+In-Reply-To: <278901.rc1442723191@nixpkgs.nixlore.dev>
+References: <278901@nixpkgs.nixlore.dev> <278901.rc1442723191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278907#discussion_r1442811821
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278901#discussion_r1442816165
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/redbean/package.nix b/pkgs/by-name/ra/redbean/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  dontBuild = true;
-> +
-> +  dontFixup = true; # essential, otherwise cosmopolitcan libc exec-header gets corrupted
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    ls -la
+> diff --git a/pkgs/applications/networking/instant-messengers/session-desktop/default.nix b/pkgs/applications/networking/instant-messengers/session-desktop/default.nix
+> @@ -8,7 +8,7 @@
+>  }:
+>  
+>  let
+> -  version = "1.11.4";
+> +  version = "1.11.5";
+>    pname = "session-desktop";
 
-no need for debug prints
+Done.

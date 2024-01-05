@@ -1,49 +1,75 @@
-From: "faust403" <faust403@users.noreply.github.com>
+From: "faust403" <vl.averkov@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] neutron init
-Date: Fri, 05 Jan 2024 19:09:13 +0000
-Message-ID: <278988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] add neutrond to nixpkgs
+Date: Fri, 05 Jan 2024 19:09:14 +0000
+Message-ID: <278988.patch.2a8a625cecba@nixpkgs.nixlore.dev>
+In-Reply-To: <278988@nixpkgs.nixlore.dev>
+References: <278988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278988/commits/2a8a625cecba246497b305f5a98208a7bd0409f4
 X-GitHub-Login: faust403
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-neutrond is a terminal based neutron's node manager
-https://docs.neutron.org/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../blockchains/neutron/default.nix           | 50 +++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/neutron/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278988
-base-commit: b002bc51e4913faa89f03b335031799dbc74d69b
+diff --git a/pkgs/applications/blockchains/neutron/default.nix b/pkgs/applications/blockchains/neutron/default.nix
+new file mode 100644
+index 000000000000..d3219e1e8799
+--- /dev/null
++++ b/pkgs/applications/blockchains/neutron/default.nix
+@@ -0,0 +1,50 @@
++{ buildGoModule
++, fetchFromGitHub
++, lib
++}: buildGoModule rec {
++  pname = "neutrond";
++  version = "2.0.0";
++  commit = "e605ed3db4381994ee8185ba4a0ff0877d34e67f";
++
++  src = (fetchFromGitHub {
++    owner = "neutron-org";
++    repo = "neutron";
++    rev = "v${version}";
++    sha256 = "sha256-NuoOlrciBeL2f/A7wlQBqYlYJhSYucXRhLgxdasfyhI=";
++  });
++
++  vendorHash = "sha256-uLInKbuL886cfXCyQvIDZJHUC8AK9fR39yNBHDO+Qzc=";
++
++  GOFLAGS = "-trimpath";
++  CGO_ENABLED = 0;
++
++  ldflags = [
++    "-w -s"
++    "-X github.com/cosmos/cosmos-sdk/version.Name=neutron"
++    "-X github.com/cosmos/cosmos-sdk/version.AppName=neutrond"
++    "-X github.com/cosmos/cosmos-sdk/version.Version=${version}"
++    "-X github.com/cosmos/cosmos-sdk/version.Commit=${commit}"
++    "-X github.com/cosmos/cosmos-sdk/version.BuildTags=gcc,netgo"
++  ];
++
++  subPackages = [
++    "cmd/neutrond"
++  ];
++
++  meta = with lib; {
++    description = "Neutron node";
++
++    longDescription = ''
++      Neutron node to interact with neutron blockchain
++    '';
++
++    homepage = "https://github.com/neutron-org/neutron";
++
++    license = licenses.asl20; # Apache license
++
++    maintainers = with maintainers; [
++      pr0n00gler
++      foxpy
++    ];
++  };
++}

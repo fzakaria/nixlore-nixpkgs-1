@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-23.11] teleport: 14.1.1 -> 14.3.0, teleport_13: 13.4.5 -> 13.4.14, teleport_12: 12.4.23 -> 12.4.32
-Date: Fri, 05 Jan 2024 18:30:18 +0000
-Message-ID: <278787.c1879096424@nixpkgs.nixlore.dev>
-In-Reply-To: <278787@nixpkgs.nixlore.dev>
-References: <278787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint-langserver: 0.0.8 -> 0.0.9
+Date: Fri, 05 Jan 2024 18:30:39 +0000
+Message-ID: <278866.merged.1704479439@nixpkgs.nixlore.dev>
+In-Reply-To: <278866@nixpkgs.nixlore.dev>
+References: <278866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278787#issuecomment-1879096424
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278866
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 96b277a1653f00f509a20ee2cada5797d4cd4e9a.

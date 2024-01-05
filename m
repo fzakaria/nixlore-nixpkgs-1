@@ -1,34 +1,139 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux: remove 4.14 from kernels-org.json
-Date: Fri, 05 Jan 2024 18:20:27 +0000
-Message-ID: <278978.patch.64aaca643214@nixpkgs.nixlore.dev>
-In-Reply-To: <278978@nixpkgs.nixlore.dev>
-References: <278978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] home-assistant: 2024.1.0 -> 2024.1.1
+Date: Fri, 05 Jan 2024 18:20:39 +0000
+Message-ID: <278962.c1879086027@nixpkgs.nixlore.dev>
+In-Reply-To: <278962@nixpkgs.nixlore.dev>
+References: <278962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278978/commits/64aaca64321464df521f801bdd9ed964a736aade
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278962#issuecomment-1879086027
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ecd7075270529848da929a8fc8b1c3b1ef81716)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ----
- 1 file changed, 4 deletions(-)
+Result of `nixpkgs-review pr 278962` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 13fd2ed4d371..7412b33436d6 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -27,10 +27,6 @@
-         "version": "4.19.303",
-         "hash": "sha256:0dlbl47xs7z4yf9cxbxqzd7zs1f9070jr6ck231wgppa6lwwwb82"
-     },
--    "4.14": {
--        "version": "4.14.334",
--        "hash": "sha256:0iaaqdkszmfarvjfszc9rf7y9zsv3w82934xmvmzmsbiz86547ca"
--    },
-     "6.6": {
-         "version": "6.6.8",
-         "hash": "sha256:05i4ayj9wyjkd1s8ixx7bxwcyagqyx8rhj1zvbc3cjqyw4sc8djh"
+  2 packages failed to build:
+
+- python310Packages.openwebifpy
+- python310Packages.openwebifpy.dist
+
+  116 packages built:
+
+- python310Packages.aiohomekit
+- python310Packages.aiohomekit.dist
+- python310Packages.atc-ble
+- python310Packages.atc-ble.dist
+- python310Packages.bleak-esphome
+- python310Packages.bleak-esphome.dist
+- python310Packages.bluemaestro-ble
+- python310Packages.bluemaestro-ble.dist
+- python310Packages.bluetooth-sensor-state-data
+- python310Packages.bluetooth-sensor-state-data.dist
+- python310Packages.bthome-ble
+- python310Packages.bthome-ble.dist
+- python310Packages.govee-ble
+- python310Packages.govee-ble.dist
+- python310Packages.habluetooth
+- python310Packages.habluetooth.dist
+- python310Packages.home-assistant-bluetooth
+- python310Packages.home-assistant-bluetooth.dist
+- python310Packages.ibeacon-ble
+- python310Packages.ibeacon-ble.dist
+- python310Packages.inkbird-ble
+- python310Packages.inkbird-ble.dist
+- python310Packages.kegtron-ble
+- python310Packages.kegtron-ble.dist
+- python310Packages.moat-ble
+- python310Packages.moat-ble.dist
+- python310Packages.mopeka-iot-ble
+- python310Packages.mopeka-iot-ble.dist
+- python310Packages.ninebot-ble
+- python310Packages.ninebot-ble.dist
+- python310Packages.oralb-ble
+- python310Packages.oralb-ble.dist
+- python310Packages.pysnooz
+- python310Packages.pysnooz.dist
+- python310Packages.python-tado
+- python310Packages.python-tado.dist
+- python310Packages.qingping-ble
+- python310Packages.qingping-ble.dist
+- python310Packages.rapt-ble
+- python310Packages.rapt-ble.dist
+- python310Packages.ruuvitag-ble
+- python310Packages.ruuvitag-ble.dist
+- python310Packages.sensirion-ble
+- python310Packages.sensirion-ble.dist
+- python310Packages.sensorpro-ble
+- python310Packages.sensorpro-ble.dist
+- python310Packages.sensorpush-ble
+- python310Packages.sensorpush-ble.dist
+- python310Packages.thermobeacon-ble
+- python310Packages.thermobeacon-ble.dist
+- python310Packages.thermopro-ble
+- python310Packages.thermopro-ble.dist
+- python310Packages.tilt-ble
+- python310Packages.tilt-ble.dist
+- python310Packages.xiaomi-ble
+- python310Packages.xiaomi-ble.dist
+- python311Packages.aiohomekit
+- python311Packages.aiohomekit.dist
+- python311Packages.atc-ble
+- python311Packages.atc-ble.dist
+- python311Packages.bleak-esphome
+- python311Packages.bleak-esphome.dist
+- python311Packages.bluemaestro-ble
+- python311Packages.bluemaestro-ble.dist
+- python311Packages.bluetooth-sensor-state-data
+- python311Packages.bluetooth-sensor-state-data.dist
+- python311Packages.bthome-ble
+- python311Packages.bthome-ble.dist
+- python311Packages.govee-ble
+- python311Packages.govee-ble.dist
+- python311Packages.habluetooth
+- python311Packages.habluetooth.dist
+- python311Packages.home-assistant-bluetooth
+- python311Packages.home-assistant-bluetooth.dist
+- python311Packages.ibeacon-ble
+- python311Packages.ibeacon-ble.dist
+- python311Packages.inkbird-ble
+- python311Packages.inkbird-ble.dist
+- python311Packages.kegtron-ble
+- python311Packages.kegtron-ble.dist
+- python311Packages.moat-ble
+- python311Packages.moat-ble.dist
+- python311Packages.mopeka-iot-ble
+- python311Packages.mopeka-iot-ble.dist
+- python311Packages.ninebot-ble
+- python311Packages.ninebot-ble.dist
+- python311Packages.openwebifpy
+- python311Packages.openwebifpy.dist
+- python311Packages.oralb-ble
+- python311Packages.oralb-ble.dist
+- python311Packages.pysnooz
+- python311Packages.pysnooz.dist
+- python311Packages.python-tado
+- python311Packages.python-tado.dist
+- python311Packages.qingping-ble
+- python311Packages.qingping-ble.dist
+- python311Packages.rapt-ble
+- python311Packages.rapt-ble.dist
+- python311Packages.ruuvitag-ble
+- python311Packages.ruuvitag-ble.dist
+- python311Packages.sensirion-ble
+- python311Packages.sensirion-ble.dist
+- python311Packages.sensorpro-ble
+- python311Packages.sensorpro-ble.dist
+- python311Packages.sensorpush-ble
+- python311Packages.sensorpush-ble.dist
+- python311Packages.thermobeacon-ble
+- python311Packages.thermobeacon-ble.dist
+- python311Packages.thermopro-ble
+- python311Packages.thermopro-ble.dist
+- python311Packages.tilt-ble
+- python311Packages.tilt-ble.dist
+- python311Packages.xiaomi-ble
+- python311Packages.xiaomi-ble.dist
+- python311Packages.zwave-js-server-python
+- python311Packages.zwave-js-server-python.dist

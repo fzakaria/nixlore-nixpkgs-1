@@ -1,33 +1,17 @@
-From: "K900" <me@0upti.me>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] linux_latest-libre: 19453 -> 19459
-Date: Fri, 05 Jan 2024 18:26:58 +0000
-Message-ID: <278979.patch.6998653dd0a1@nixpkgs.nixlore.dev>
-In-Reply-To: <278979@nixpkgs.nixlore.dev>
-References: <278979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libguestfs with appliance by default
+Date: Fri, 05 Jan 2024 18:27:44 +0000
+Message-ID: <278954.r1806596278@nixpkgs.nixlore.dev>
+In-Reply-To: <278954@nixpkgs.nixlore.dev>
+References: <278954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278979/commits/6998653dd0a1679827b66ed24af0a849fd386e0e
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278954#pullrequestreview-1806596278
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index 9308cba46f13..b41551b24593 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, fetchsvn, linux
- , scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "19453";
--    sha256 = "12jy0kyhl9dsp20yprbw27kzh1p4qxi5m5zy9j7sglm9ajrbnkar";
-+    rev = "19459";
-+    sha256 = "12qx165i6dp9mrsbmizw6ynyxwvq11dmwz00xgy5qgr4ag3y4z4c";
-   }
- , ...
- }:
+`libguestfs-appliance` is not compatible with non-x86 platforms, so this PR breaks `diffoscope` on aarch64-linux.

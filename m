@@ -1,22 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transifex-client: remove as deprecated
-Date: Fri, 05 Jan 2024 12:34:45 +0000
-Message-ID: <277409.rc1442821275@nixpkgs.nixlore.dev>
-In-Reply-To: <277409.patch.0751c7f1d3bf@nixpkgs.nixlore.dev>
-References: <277409@nixpkgs.nixlore.dev> <277409.patch.0751c7f1d3bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treedome: init at 0.3.3
+Date: Fri, 05 Jan 2024 12:43:42 +0000
+Message-ID: <277459.rc1442827738@nixpkgs.nixlore.dev>
+In-Reply-To: <277459.patch.39dc8f893c3a@nixpkgs.nixlore.dev>
+References: <277459@nixpkgs.nixlore.dev> <277459.patch.39dc8f893c3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277409#discussion_r1442821275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277459#discussion_r1442827738
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -954,6 +954,7 @@ mapAliases ({
->    tokodon = plasma5Packages.tokodon;
->    tor-browser-bundle-bin = tor-browser; # Added 2023-09-23
->    transfig = fig2dev; # Added 2022-02-15
-> +  transifex-client = transifex-cli; # Added 2023-12-29
+> diff --git a/pkgs/by-name/tr/treedome/package.nix b/pkgs/by-name/tr/treedome/package.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +    cp -R ${frontend-build}/dist/** dist
+> +  '';
+> +
+> +  # copy the frontend static resources to final build directory
+> +  # Also modify tauri.conf.json so that it expects the resources at the new location
+> +  postPatch = ''
+> +    substituteInPlace ./tauri.conf.json --replace '"distDir": "../dist",' '"distDir": "dist",'
+> +    substituteInPlace ./tauri.conf.json --replace '"beforeBuildCommand": "yarn run build",' '"beforeBuildCommand": "",'
 
-Since this is probably not a drop-in replacement, we should use a throw.
+```suggestion
+    substituteInPlace ./tauri.conf.json \
+      --replace '"distDir": "../dist",' '"distDir": "dist",' \
+      --replace '"beforeBuildCommand": "yarn run build",' '"beforeBuildCommand": "",'
+```

@@ -1,55 +1,42 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix: fix installCheckPhase crashes on Darwin
-Date: Fri, 05 Jan 2024 00:23:37 +0000
-Message-ID: <278802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix: fix installCheckPhase crashes on Darwin
+Date: Fri, 05 Jan 2024 00:23:38 +0000
+Message-ID: <278802.patch.8dd78e6dc9fd@nixpkgs.nixlore.dev>
+In-Reply-To: <278802@nixpkgs.nixlore.dev>
+References: <278802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278802/commits/8dd78e6dc9fd8b2aabec9e4b016d44e118209503
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Ensure that `OBJC_DISABLE_INITIALIZE_FORK_SAFETY=yes` is set when starting the Nix daemon during tests, or the fetchurl.sh test will crash trying to initialize libcurl. This is happening since IPv6 support was enabled in https://github.com/NixOS/nixpkgs/pull/277471.
+Ensure that `OBJC_DISABLE_INITIALIZE_FORK_SAFETY=yes` is set when
+starting the Nix daemon during tests, or the fetchurl.sh test will
+crash trying to initialize libcurl. This is happening since IPv6 support
+was enabled in https://github.com/NixOS/nixpkgs/pull/277471.
 
 See also:
 - http://sealiesoftware.com/blog/archive/2017/6/5/Objective-C_and_fork_in_macOS_1013.html
 - https://github.com/NixOS/nix/pull/2674
-
-Fixes nix build failure in staging-next #275620. https://hydra.nixos.org/build/245525336
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/nix/common.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278802
-base-commit: 1e290d634f9bd583923f6a8aa1ac631bd53f4255
+diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
+index 0ea47dd7e17c..7aa7b1cc1a1d 100644
+--- a/pkgs/tools/package-management/nix/common.nix
++++ b/pkgs/tools/package-management/nix/common.nix
+@@ -213,6 +213,11 @@ self = stdenv.mkDerivation {
+   preInstallCheck = lib.optionalString stdenv.isDarwin ''
+     export TMPDIR=$NIX_BUILD_TOP
+   ''
++  # Prevent crashes in libcurl due to invoking Objective-C `+initialize` methods after `fork`.
++  # See http://sealiesoftware.com/blog/archive/2017/6/5/Objective-C_and_fork_in_macOS_1013.html.
++  + lib.optionalString stdenv.isDarwin ''
++    export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=yes
++  ''
+   # See https://github.com/NixOS/nix/issues/5687
+   + lib.optionalString (atLeast25 && stdenv.isDarwin) ''
+     echo "exit 99" > tests/gc-non-blocking.sh

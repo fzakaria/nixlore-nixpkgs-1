@@ -1,17 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] home-assistant: 2024.1.0 -> 2024.1.1
-Date: Fri, 05 Jan 2024 20:42:25 +0000
-Message-ID: <278962.c1879234224@nixpkgs.nixlore.dev>
-In-Reply-To: <278962@nixpkgs.nixlore.dev>
-References: <278962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] drbd: 9.19.1 -> 9.27.0 (utils), 9.2.7 kernel driver added
+Date: Fri, 05 Jan 2024 20:47:56 +0000
+Message-ID: <278984.rc1443354396@nixpkgs.nixlore.dev>
+In-Reply-To: <278984.patch.d586d4dcef6f@nixpkgs.nixlore.dev>
+References: <278984@nixpkgs.nixlore.dev> <278984.patch.d586d4dcef6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278962#issuecomment-1879234224
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278984#discussion_r1443354396
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You run nixpkgs-review without `NIXPKGS_ALLOW_INSECURE=1`.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27780,7 +27780,7 @@ with pkgs;
+>  
+>    dmraid = callPackage ../os-specific/linux/dmraid { lvm2 = lvm2_dmeventd; };
+>  
+> -  drbd = callPackage ../os-specific/linux/drbd { };
+> +  drbd = callPackage ../os-specific/linux/drbd/utils.nix { };
 
-See https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/42?u=hexa for details.
+Thanks for keeping the pkg name!

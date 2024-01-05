@@ -1,17 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia-x11:_add_an_assert_that_`useSettings`_im?= =?utf-8?q?plies_more_than_`libsO=E2=80=A6?=
-Date: Fri, 05 Jan 2024 15:22:48 +0000
-Message-ID: <278915.r1806162819@nixpkgs.nixlore.dev>
-In-Reply-To: <278915@nixpkgs.nixlore.dev>
-References: <278915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-dap-rr: init at 2024-07-10
+Date: Fri, 05 Jan 2024 15:23:26 +0000
+Message-ID: <278871.c1878843962@nixpkgs.nixlore.dev>
+In-Reply-To: <278871@nixpkgs.nixlore.dev>
+References: <278871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278915#pullrequestreview-1806162819
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278871#issuecomment-1878843962
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> looks like this depends at least on nvim-dap. Apparently it can work without telescope. And what about rr ? can it find it ok on nixos ?
 
-Reviewed-by: Kiskae <Kiskae@users.noreply.github.com>
+Yes indeed. I wonder how to properly add them. Is it right to put them in `dependencies` ?

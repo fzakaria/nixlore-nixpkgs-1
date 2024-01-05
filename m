@@ -1,19 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium: drop inactive maintainers, CODEOWNERS: init chromium
-Date: Thu, 04 Jan 2024 22:24:04 +0000
-Message-ID: <275459.r1805058942@nixpkgs.nixlore.dev>
-In-Reply-To: <275459@nixpkgs.nixlore.dev>
-References: <275459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] obs-studio: 29.1.3 -> 30.0.2
+Date: Fri, 05 Jan 2024 00:02:59 +0000
+Message-ID: <275544.c1877927366@nixpkgs.nixlore.dev>
+In-Reply-To: <275544@nixpkgs.nixlore.dev>
+References: <275544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275459#pullrequestreview-1805058942
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275544#issuecomment-1877927366
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM now, thanks again! :)
-
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+I suppose I should mention that the author of https://github.com/NixOS/nixpkgs/pull/264621 says [they're okay with the package definition of `libvpl` in this PR](https://github.com/NixOS/nixpkgs/pull/264621#issuecomment-1874833622) which resolves the concern brought up in https://github.com/NixOS/nixpkgs/pull/275544#issuecomment-1865244208.

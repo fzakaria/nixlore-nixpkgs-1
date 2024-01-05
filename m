@@ -1,73 +1,32 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/4]_evolution-data-server:_3.50.2_=E2=86=92_3.50.3?=
-Date: Fri, 05 Jan 2024 14:40:36 +0000
-Message-ID: <278939.patch.85f0144502e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libgweather: Fix darwin build
+Date: Fri, 05 Jan 2024 14:40:37 +0000
+Message-ID: <278939.patch.91fd5cfa7962@nixpkgs.nixlore.dev>
 In-Reply-To: <278939@nixpkgs.nixlore.dev>
 References: <278939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278939/commits/85f0144502e7b8daf61fe205983849c47ccdf05d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278939/commits/91fd5cfa79626e2b74414357cb84a006c00b3b6a
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution-data-server/-/compare/3.50.2...3.50.3
-
-Also removes libaccounts-glib dependency, which is not needed since 3.31.1:
-https://gitlab.gnome.org/GNOME/evolution-data-server/-/commit/66121edf92f8babe8de8d970faf2155ca8824c07
+https://hydra.nixos.org/build/243158351/nixlog/1
 ---
- pkgs/desktops/gnome/core/evolution-data-server/default.nix | 7 ++-----
- .../core/evolution-data-server/hardcode-gsettings.patch    | 2 +-
- 2 files changed, 3 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/libgweather/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/desktops/gnome/core/evolution-data-server/default.nix b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
-index 24a2e7d50e0d..eab06d72f7e6 100644
---- a/pkgs/desktops/gnome/core/evolution-data-server/default.nix
-+++ b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
-@@ -33,7 +33,6 @@
- , enableOAuth2 ? stdenv.isLinux
- , webkitgtk_4_1
- , webkitgtk_6_0
--, libaccounts-glib
- , json-glib
- , glib
- , gtk3
-@@ -51,13 +50,13 @@
+diff --git a/pkgs/development/libraries/libgweather/default.nix b/pkgs/development/libraries/libgweather/default.nix
+index 0ce3450f053e..53c4b5f259b7 100644
+--- a/pkgs/development/libraries/libgweather/default.nix
++++ b/pkgs/development/libraries/libgweather/default.nix
+@@ -65,6 +65,8 @@ stdenv.mkDerivation rec {
+   mesonFlags = [
+     "-Dzoneinfo_dir=${tzdata}/share/zoneinfo"
+     (lib.mesonBool "introspection" withIntrospection)
++  ] ++ lib.optionals stdenv.isDarwin [
++    "-Dc_args=-D_DARWIN_C_SOURCE"
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "evolution-data-server";
--  version = "3.50.2";
-+  version = "3.50.3";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/evolution-data-server/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "XmYnA4jVDBTzsa4/oNISe5/tznUqzTk7VUUoGwH8SXA=";
-+    sha256 = "sha256-Il1wtqQCaPIlwqxCjuXrUtWm/aJgKVXVCiSXBSb+JFI=";
-   };
- 
-   patches = [
-@@ -107,8 +106,6 @@ stdenv.mkDerivation rec {
-     libphonenumber
-     boost
-     protobuf
--  ] ++ lib.optionals stdenv.isLinux [
--    libaccounts-glib
-   ] ++ lib.optionals stdenv.isDarwin [
-     libiconv
-   ] ++ lib.optionals withGtk3 [
-diff --git a/pkgs/desktops/gnome/core/evolution-data-server/hardcode-gsettings.patch b/pkgs/desktops/gnome/core/evolution-data-server/hardcode-gsettings.patch
-index f502e89a71bd..6fef72819391 100644
---- a/pkgs/desktops/gnome/core/evolution-data-server/hardcode-gsettings.patch
-+++ b/pkgs/desktops/gnome/core/evolution-data-server/hardcode-gsettings.patch
-@@ -361,7 +361,7 @@ index e61160c..b6553a4 100644
-  		G_CALLBACK (mi_user_headers_settings_changed_cb), NULL);
-  	G_UNLOCK (mi_user_headers);
- diff --git a/src/camel/providers/imapx/camel-imapx-server.c b/src/camel/providers/imapx/camel-imapx-server.c
--index ef34665..59f294b 100644
-+index 8518c90..6a655a9 100644
- --- a/src/camel/providers/imapx/camel-imapx-server.c
- +++ b/src/camel/providers/imapx/camel-imapx-server.c
- @@ -5627,7 +5627,18 @@ camel_imapx_server_do_old_flags_update (CamelFolder *folder)
+   postPatch = ''

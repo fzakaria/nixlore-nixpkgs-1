@@ -1,24 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: use new variant of http2 option for angie package
-Date: Fri, 05 Jan 2024 04:53:29 +0000
-Message-ID: <277925.rc1442494325@nixpkgs.nixlore.dev>
-In-Reply-To: <277925.rc1442320904@nixpkgs.nixlore.dev>
-References: <277925@nixpkgs.nixlore.dev> <277925.rc1442320904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-rebuild: fix issues when using `--target-host`
+Date: Fri, 05 Jan 2024 05:27:28 +0000
+Message-ID: <277642.rc1442507007@nixpkgs.nixlore.dev>
+In-Reply-To: <277642.rc1441947695@nixpkgs.nixlore.dev>
+References: <277642@nixpkgs.nixlore.dev> <277642.rc1441947695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277925#discussion_r1442494325
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277642#discussion_r1442507007
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -472,7 +472,7 @@ let
->  
->    mkCertOwnershipAssertion = import ../../../security/acme/mk-cert-ownership-assertion.nix;
->  
-> -  oldHTTP2 = versionOlder cfg.package.version "1.25.1";
-> +  oldHTTP2 = (versionOlder cfg.package.version "1.25.1" && !(cfg.package.pname == "angie" || cfg.package.pname == "angieQuic"));
+> diff --git a/nixos/tests/nixos-rebuild-target-host.nix b/nixos/tests/nixos-rebuild-target-host.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  name = "nixos-rebuild-target-host";
+> +
+> +  nodes = {
+> +    deployer = { lib, ... }: {
+> +      imports = [ ../modules/profiles/installation-device.nix ];
+> +
+> +      networking.interfaces.eth1.ipv4.addresses = [ { address = deployerAddress; prefixLength = 24; } ];
+> +      networking.hosts.${targetAddress} = [ "target" ];
 
-The suggested variant doesn't work.
-I tested my variant with other packages - `openresty` and `tengine`.
+Done :+1:

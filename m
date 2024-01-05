@@ -1,89 +1,132 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] nixos/qemu-vm: add opengl hardware acceleration option
-Date: Fri, 05 Jan 2024 20:54:43 +0000
-Message-ID: <279009.patch.4e024eeeba14@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] nixos/qemu-vm: use software rendering when opengl is needed but disabled
+Date: Fri, 05 Jan 2024 20:54:44 +0000
+Message-ID: <279009.patch.9c5467c2c453@nixpkgs.nixlore.dev>
 In-Reply-To: <279009@nixpkgs.nixlore.dev>
 References: <279009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279009/commits/4e024eeeba14935008a6e79b2bda27ecf5f49eaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279009/commits/9c5467c2c4535dec3d9c59da7e4faf3292fab695
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it possible to run most Wayland compositors inside a VM and
-enables hardware acceleration for X11 desktop environments when
-`hardware.opengl.enable = true` (without resorting to GPU passthrough
-or software rendering).
-
-Compositors like gamescope which rely on Vulkan still aren't supported
-out of the box. Though, it looks like we could eventually support this
-if we enable & use rutabaga when building qemu.
-
-NOTE: I haven't tested this on aarch64-linux & darwin, but I assume it
-should work based on the usage instructions I found at
-https://github.com/knazarov/homebrew-qemu-virgl#usage---m1-macs.
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 33 ++++++++++++++++++------
- 1 file changed, 25 insertions(+), 8 deletions(-)
+ nixos/modules/virtualisation/qemu-vm.nix | 2 ++
+ nixos/tests/cage.nix                     | 3 ---
+ nixos/tests/cagebreak.nix                | 3 ---
+ nixos/tests/mate-wayland.nix             | 3 ---
+ nixos/tests/phosh.nix                    | 1 -
+ nixos/tests/seatd.nix                    | 1 -
+ nixos/tests/sway.nix                     | 3 ---
+ nixos/tests/tinywl.nix                   | 3 ---
+ 8 files changed, 2 insertions(+), 17 deletions(-)
 
 diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index b5a8b08eee70..95a8d0ce7661 100644
+index 95a8d0ce7661..7aaf2adadff8 100644
 --- a/nixos/modules/virtualisation/qemu-vm.nix
 +++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -450,6 +450,16 @@ in
-           '';
+@@ -1166,6 +1166,8 @@ in
+       (mkIf pkgs.stdenv.hostPlatform.isx86 (mkMerge [
+         [ "-usb" "-device usb-tablet,bus=usb-bus.0" ]
+         (mkIf cfg.opengl [ "-vga none" "-device virtio-gpu-gl-pci" ])
++        # Use software rendering when opengl is required, but hardware acceleration is disabled
++        (mkIf (!cfg.opengl && config.hardware.opengl.enable) [ "-vga none" "-device virtio-gpu-pci" ])
+       ]))
+       (mkIf pkgs.stdenv.hostPlatform.isAarch (mkMerge [
+         [ "-device usb-ehci,id=usb0" "-device usb-kbd" "-device usb-tablet" ]
+diff --git a/nixos/tests/cage.nix b/nixos/tests/cage.nix
+index 3b49185124f3..134bd8b2429f 100644
+--- a/nixos/tests/cage.nix
++++ b/nixos/tests/cage.nix
+@@ -18,9 +18,6 @@ import ./make-test-python.nix ({ pkgs, ...} :
+       user = "alice";
+       program = "${pkgs.xterm}/bin/xterm";
+     };
+-
+-    # Need to switch to a different GPU driver than the default one (-vga std) so that Cage can launch:
+-    virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci" ];
+   };
+ 
+   enableOCR = true;
+diff --git a/nixos/tests/cagebreak.nix b/nixos/tests/cagebreak.nix
+index 1fef7cb57cfc..825ff9bfd0c7 100644
+--- a/nixos/tests/cagebreak.nix
++++ b/nixos/tests/cagebreak.nix
+@@ -35,9 +35,6 @@ in
+     programs.xwayland.enable = true;
+     security.polkit.enable = true;
+     environment.systemPackages = [ pkgs.cagebreak pkgs.wayland-utils ];
+-
+-    # Need to switch to a different GPU driver than the default one (-vga std) so that Cagebreak can launch:
+-    virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci" ];
+   };
+ 
+   enableOCR = true;
+diff --git a/nixos/tests/mate-wayland.nix b/nixos/tests/mate-wayland.nix
+index df39ead286e1..70d9ebb7fa80 100644
+--- a/nixos/tests/mate-wayland.nix
++++ b/nixos/tests/mate-wayland.nix
+@@ -21,9 +21,6 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+     services.xserver.desktopManager.mate.enableWaylandSession = true;
+ 
+     hardware.pulseaudio.enable = true;
+-
+-    # Need to switch to a different GPU driver than the default one (-vga std) so that wayfire can launch:
+-    virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci" ];
+   };
+ 
+   enableOCR = true;
+diff --git a/nixos/tests/phosh.nix b/nixos/tests/phosh.nix
+index 78d6da31beee..a7c0413f6a8a 100644
+--- a/nixos/tests/phosh.nix
++++ b/nixos/tests/phosh.nix
+@@ -33,7 +33,6 @@ in {
        };
  
-+    virtualisation.opengl =
-+      mkOption {
-+        type = types.bool;
-+        default = false;
-+        description =
-+          lib.mdDoc ''
-+            Whether or not to run QEMU with OpenGL hardware acceleration.
-+          '';
-+      };
-+
-     virtualisation.cores =
-       mkOption {
-         type = types.ints.positive;
-@@ -1153,12 +1163,15 @@ in
-       (mkIf cfg.qemu.virtioKeyboard [
-         "-device virtio-keyboard"
-       ])
--      (mkIf pkgs.stdenv.hostPlatform.isx86 [
--        "-usb" "-device usb-tablet,bus=usb-bus.0"
--      ])
--      (mkIf pkgs.stdenv.hostPlatform.isAarch [
--        "-device virtio-gpu-pci" "-device usb-ehci,id=usb0" "-device usb-kbd" "-device usb-tablet"
--      ])
-+      (mkIf pkgs.stdenv.hostPlatform.isx86 (mkMerge [
-+        [ "-usb" "-device usb-tablet,bus=usb-bus.0" ]
-+        (mkIf cfg.opengl [ "-vga none" "-device virtio-gpu-gl-pci" ])
-+      ]))
-+      (mkIf pkgs.stdenv.hostPlatform.isAarch (mkMerge [
-+        [ "-device usb-ehci,id=usb0" "-device usb-kbd" "-device usb-tablet" ]
-+        (mkIf cfg.opengl [ "-device virtio-gpu-gl-pci" ])
-+        (mkIf (!cfg.opengl) [ "-device virtio-gpu-pci" ])
-+      ]))
-       (let
-         alphaNumericChars = lowerChars ++ upperChars ++ (map toString (range 0 9));
-         # Replace all non-alphanumeric characters with underscores
-@@ -1175,9 +1188,13 @@ in
-       (mkIf (cfg.bios != null) [
-         "-bios ${cfg.bios}/bios.bin"
-       ])
--      (mkIf (!cfg.graphics) [
--        "-nographic"
-+      (mkIf cfg.graphics [
-+        "-display default${lib.optionalString cfg.opengl ",gl=on"}"
-       ])
-+      (mkIf (!cfg.graphics) (mkMerge [
-+        [ "-nographic" ]
-+        (mkIf cfg.opengl [ "-display egl-headless" ])
-+      ]))
-       (mkIf (cfg.tpm.enable) [
-         "-chardev socket,id=chrtpm,path=\"$NIX_SWTPM_DIR\"/socket"
-         "-tpmdev emulator,id=tpm_dev_0,chardev=chrtpm"
+       virtualisation.resolution = { x = 720; y = 1440; };
+-      virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci,xres=720,yres=1440" ];
+     };
+   };
+ 
+diff --git a/nixos/tests/seatd.nix b/nixos/tests/seatd.nix
+index 138a6cb1cf44..d8f447c93bb6 100644
+--- a/nixos/tests/seatd.nix
++++ b/nixos/tests/seatd.nix
+@@ -40,7 +40,6 @@ in
+     '';
+ 
+     hardware.opengl.enable = true;
+-    virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci" ];
+     services.seatd.enable = true;
+   };
+ 
+diff --git a/nixos/tests/sway.nix b/nixos/tests/sway.nix
+index 185c5b1b0aa9..28503e370318 100644
+--- a/nixos/tests/sway.nix
++++ b/nixos/tests/sway.nix
+@@ -70,9 +70,6 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+ 
+     # To test pinentry via gpg-agent:
+     programs.gnupg.agent.enable = true;
+-
+-    # Need to switch to a different GPU driver than the default one (-vga std) so that Sway can launch:
+-    virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci" ];
+   };
+ 
+   testScript = { nodes, ... }: ''
+diff --git a/nixos/tests/tinywl.nix b/nixos/tests/tinywl.nix
+index 9199866b57af..51efc1d6875d 100644
+--- a/nixos/tests/tinywl.nix
++++ b/nixos/tests/tinywl.nix
+@@ -29,9 +29,6 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
+           touch /tmp/tinywl-exit-ok
+         fi
+       '';
+-
+-      # Switch to a different GPU driver (default: -vga std), otherwise TinyWL segfaults:
+-      virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci" ];
+     };
+ 
+     testScript = { nodes, ... }: ''

@@ -1,15 +1,17 @@
-From: "amalgame21" <amalgame21@users.noreply.github.com>
+From: "zaldnoay" <zaldnoay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Prosody extraConfig prints readFile functions wrong
-Date: Tue, 02 Jan 2024 17:32:28 +0000
-Message-ID: <265251.c1874330570@nixpkgs.nixlore.dev>
-In-Reply-To: <265251@nixpkgs.nixlore.dev>
-References: <265251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/dae: fix file location resolve
+Date: Fri, 05 Jan 2024 09:09:44 +0000
+Message-ID: <265270.r1805585567@nixpkgs.nixlore.dev>
+In-Reply-To: <265270@nixpkgs.nixlore.dev>
+References: <265270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265251#issuecomment-1874330570
-X-GitHub-Login: amalgame21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265270#pullrequestreview-1805585567
+X-GitHub-Login: zaldnoay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[This rewritten prosody module](260006) provide a new option `environmentFile`, I think that is  what you want. You can look at the description to see how to use it.
+Approved.
+
+Reviewed-by: zaldnoay <zaldnoay@users.noreply.github.com>

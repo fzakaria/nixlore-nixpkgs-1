@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workstyle, dconf, rnix-lsp, marksman, macchanger, restic: add meta.mainProgram
-Date: Thu, 04 Jan 2024 22:44:21 +0000
-Message-ID: <273125.c1877859643@nixpkgs.nixlore.dev>
-In-Reply-To: <273125@nixpkgs.nixlore.dev>
-References: <273125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: 0.94 -> 0.95, cleanup
+Date: Fri, 05 Jan 2024 09:33:11 +0000
+Message-ID: <273182.c1878375694@nixpkgs.nixlore.dev>
+In-Reply-To: <273182@nixpkgs.nixlore.dev>
+References: <273182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273125#issuecomment-1877859643
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273182#issuecomment-1878375694
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #278792
+Friendly ping on this, @wahjava 🙂 What is missing or needed to get this merged?

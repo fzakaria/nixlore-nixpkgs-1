@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.05] nixos/release: drop i686-linux support
-Date: Fri, 05 Jan 2024 11:30:00 +0000
-Message-ID: <266164.c1878523659@nixpkgs.nixlore.dev>
-In-Reply-To: <266164@nixpkgs.nixlore.dev>
-References: <266164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-design-demo: init at unstable-2024-01-08
+Date: Fri, 05 Jan 2024 13:18:04 +0000
+Message-ID: <266376.c1878647515@nixpkgs.nixlore.dev>
+In-Reply-To: <266376@nixpkgs.nixlore.dev>
+References: <266376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266164#issuecomment-1878523659
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266376#issuecomment-1878647515
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hear nothing potentially blocking this PR from merging?
+> I just tested it, but unfortunately that's not sufficient. `import` is different from `!include` in terms of working directory -- the former uses the directory that contains the included file, and the later uses that of the including file.
+
+Maybe opening a PR for cosmic-design-demo and updating the justfile is the best option then.

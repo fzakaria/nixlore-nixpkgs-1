@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readarr: 0.3.13.2338 -> 0.3.14.2348
-Date: Fri, 05 Jan 2024 17:16:43 +0000
-Message-ID: <278748.merged.1704475003@nixpkgs.nixlore.dev>
-In-Reply-To: <278748@nixpkgs.nixlore.dev>
-References: <278748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] jujutsu: 0.12.0 -> 0.13.0
+Date: Fri, 05 Jan 2024 17:16:54 +0000
+Message-ID: <278743.merged.1704475014@nixpkgs.nixlore.dev>
+In-Reply-To: <278743@nixpkgs.nixlore.dev>
+References: <278743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278743
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c11da768888fdb22abd55035f7adfd658b474ae9.
+Merged into release-23.11 as b4ccf4688c5c77424783c4b8ab24b14b9fd6b4fc.

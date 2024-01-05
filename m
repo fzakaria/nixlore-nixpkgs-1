@@ -1,29 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalpel: init at 2.1
-Date: Fri, 05 Jan 2024 12:53:09 +0000
-Message-ID: <278750.rc1442835751@nixpkgs.nixlore.dev>
-In-Reply-To: <278750.rc1442411137@nixpkgs.nixlore.dev>
-References: <278750@nixpkgs.nixlore.dev> <278750.rc1442411137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] session-desktop 1.11.4 -> 1.11.5
+Date: Fri, 05 Jan 2024 12:54:18 +0000
+Message-ID: <278901.c1878620274@nixpkgs.nixlore.dev>
+In-Reply-To: <278901@nixpkgs.nixlore.dev>
+References: <278901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278750#discussion_r1442835751
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278901#issuecomment-1878620274
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scalpel/package.nix b/pkgs/by-name/sc/scalpel/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    automake
-> +    libtool
-> +    tre
-> +  ];
-> +
-> +  postPatch = ''
-> +    sed -i \
-> +      -e 's|#define\s*SCALPEL_DEFAULT_CONFIG_FILE\s.*"scalpel.conf"|#define SCALPEL_DEFAULT_CONFIG_FILE "${placeholder "out"}/share/scalpel/scalpel.conf"|' \
-
-This is fine.
-
-Maybe the only concern my paranoid side would point out is if this default config file is not referring to dangerous paths, or if any syntax errors on this file would prevent the whole program to run.
+I think the commits should follow the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions)
+So you should probably make one commit for lbry and one for session or maybe even make two

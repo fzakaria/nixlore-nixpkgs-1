@@ -1,21 +1,15 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ryzen_smu: init at 0.1.5, ryzen_monitor_ng: init at 2.0.5
-Date: Fri, 05 Jan 2024 18:34:22 +0000
-Message-ID: <271342.c1879101614@nixpkgs.nixlore.dev>
-In-Reply-To: <271342@nixpkgs.nixlore.dev>
-References: <271342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexus: 3.52.0-01 -> 3.62.0-01
+Date: Fri, 05 Jan 2024 21:44:54 +0000
+Message-ID: <271120.c1879291362@nixpkgs.nixlore.dev>
+In-Reply-To: <271120@nixpkgs.nixlore.dev>
+References: <271120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#issuecomment-1879101614
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271120#issuecomment-1879291362
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For completeness, I think there should also be `options.hardware.cpu.amd.ryzen_smu.package` and `programs.ryzen_monitor_ng.package` Options to change the used Package.
-
-I agree with that.
-
-> Edit: Thinking again i don't know how common it is to override a kernel module using an Option, so a `options.hardware.cpu.amd.ryzen_smu.package` Option could perhaps be skipped.
-
-It can be necessary, specifically for this package, the upstream repository has not been maintained for more than half a year, and there are many different forks scattered everywhere. Adding `package` option may help maintainers and others to select source code from different forks and test its functionality.
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/sharedown/update.sh as an example.

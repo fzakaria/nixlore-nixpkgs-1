@@ -1,107 +1,65 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] tests.nixpkgs-check-by-name: Deterministic ordering
-Date: Fri, 05 Jan 2024 00:51:16 +0000
-Message-ID: <278805.patch.27c873af9953@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] tests.nixpkgs-check-by-name: Internal strip nixpkgs prefix
+Date: Fri, 05 Jan 2024 00:51:17 +0000
+Message-ID: <278805.patch.54b05324f41d@nixpkgs.nixlore.dev>
 In-Reply-To: <278805@nixpkgs.nixlore.dev>
 References: <278805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278805/commits/27c873af995394445eef05eaa1b95997f57e868a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278805/commits/54b05324f41d3d45eccddc3feb4bbb9e0c060a39
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes errors for attributes deterministic so it's easier to test (also,
-reproducibility is always nice)
+Strips the Nixpkgs prefix from the callPackage paths,
+makes future error messages using this path be deterministic.
 ---
- pkgs/test/nixpkgs-check-by-name/src/eval.nix   | 11 ++++++-----
- pkgs/test/nixpkgs-check-by-name/src/eval.rs    |  6 +++---
- pkgs/test/nixpkgs-check-by-name/src/ratchet.rs | 12 +++++++-----
- 3 files changed, 16 insertions(+), 13 deletions(-)
+ pkgs/test/nixpkgs-check-by-name/src/eval.nix | 5 ++++-
+ pkgs/test/nixpkgs-check-by-name/src/eval.rs  | 3 +--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.nix b/pkgs/test/nixpkgs-check-by-name/src/eval.nix
-index e75a28ddbdf7..b605a35a322a 100644
+index b605a35a322a..7707dc732b70 100644
 --- a/pkgs/test/nixpkgs-check-by-name/src/eval.nix
 +++ b/pkgs/test/nixpkgs-check-by-name/src/eval.nix
-@@ -76,14 +76,15 @@ let
-         };
-       };
+@@ -9,6 +9,9 @@
+ let
+   attrs = builtins.fromJSON (builtins.readFile attrsPath);
  
--  attrInfos = builtins.listToAttrs (map (name: {
--    inherit name;
--    value =
-+  attrInfos = map (name: [
-+    name
-+    (
-       if ! pkgs ? ${name} then
-         { Missing = null; }
-       else
--        { Existing = attrInfo name pkgs.${name}; };
--  }) attrs);
-+        { Existing = attrInfo name pkgs.${name}; }
-+    )
-+  ]) attrs;
- 
- in
- attrInfos
++  nixpkgsPathLength = builtins.stringLength (toString nixpkgsPath) + 1;
++  removeNixpkgsPrefix = builtins.substring nixpkgsPathLength (-1);
++
+   # We need access to the `callPackage` arguments of each attribute.
+   # The only way to do so is to override `callPackage` with our own version that adds this information to the result,
+   # and then try to access this information.
+@@ -20,7 +23,7 @@ let
+         Manual = {
+           path =
+             if builtins.isPath fn then
+-              toString fn
++              removeNixpkgsPrefix (toString fn)
+             else
+               null;
+           empty_arg =
 diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
-index 00bdc0bc9f39..4004841c9430 100644
+index 4004841c9430..7680af185bdb 100644
 --- a/pkgs/test/nixpkgs-check-by-name/src/eval.rs
 +++ b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
-@@ -6,7 +6,6 @@ use std::path::Path;
+@@ -127,7 +127,6 @@ pub fn check_values(
+     let check_result = validation::sequence(attributes.into_iter().map(
+         |(attribute_name, attribute_value)| {
+             let relative_package_file = structure::relative_file_for_package(&attribute_name);
+-            let absolute_package_file = nixpkgs_path.join(&relative_package_file);
  
- use anyhow::Context;
- use serde::Deserialize;
--use std::collections::HashMap;
- use std::path::PathBuf;
- use std::process;
- use tempfile::NamedTempFile;
-@@ -119,7 +118,7 @@ pub fn check_values(
-         anyhow::bail!("Failed to run command {command:?}");
-     }
-     // Parse the resulting JSON value
--    let attributes: HashMap<String, ByNameAttribute> = serde_json::from_slice(&result.stdout)
-+    let attributes: Vec<(String, ByNameAttribute)> = serde_json::from_slice(&result.stdout)
-         .context(format!(
-             "Failed to deserialise {}",
-             String::from_utf8_lossy(&result.stdout)
-@@ -201,6 +200,7 @@ pub fn check_values(
-     ));
- 
-     Ok(check_result.map(|elems| ratchet::Nixpkgs {
--        packages: elems.into_iter().collect(),
-+        package_names,
-+        package_map: elems.into_iter().collect(),
-     }))
- }
-diff --git a/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs b/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs
-index c363f85466e9..ae0c29cb6f35 100644
---- a/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs
-+++ b/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs
-@@ -10,8 +10,10 @@ use std::collections::HashMap;
- /// The ratchet value for the entirety of Nixpkgs.
- #[derive(Default)]
- pub struct Nixpkgs {
--    /// The ratchet values for each package in `pkgs/by-name`
--    pub packages: HashMap<String, Package>,
-+    /// Sorted list of attributes in package_map
-+    pub package_names: Vec<String>,
-+    /// The ratchet values for all packages
-+    pub package_map: HashMap<String, Package>,
- }
- 
- impl Nixpkgs {
-@@ -20,9 +22,9 @@ impl Nixpkgs {
-         validation::sequence_(
-             // We only loop over the current attributes,
-             // we don't need to check ones that were removed
--            to.packages
--                .into_iter()
--                .map(|(name, attr_to)| Package::compare(&name, from.packages.get(&name), &attr_to)),
-+            to.package_names.into_iter().map(|name| {
-+                Package::compare(&name, from.package_map.get(&name), &to.package_map[&name])
-+            }),
-         )
-     }
- }
+             use ratchet::RatchetState::*;
+             use AttributeInfo::*;
+@@ -170,7 +169,7 @@ pub fn check_values(
+                         }),
+                         Manual { path, empty_arg } => {
+                             let correct_file = if let Some(call_package_path) = path {
+-                                absolute_package_file == *call_package_path
++                                relative_package_file == *call_package_path
+                             } else {
+                                 false
+                             };

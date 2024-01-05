@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update email address for getpsyched
-Date: Fri, 05 Jan 2024 15:26:26 +0000
-Message-ID: <278934.c1878847941@nixpkgs.nixlore.dev>
-In-Reply-To: <278934@nixpkgs.nixlore.dev>
-References: <278934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.37.0 -> 0.37.3
+Date: Fri, 05 Jan 2024 15:28:20 +0000
+Message-ID: <278826.r1806171983@nixpkgs.nixlore.dev>
+In-Reply-To: <278826@nixpkgs.nixlore.dev>
+References: <278826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278934#issuecomment-1878847941
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278826#pullrequestreview-1806171983
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1359
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

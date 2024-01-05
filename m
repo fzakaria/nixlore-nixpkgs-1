@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] shared-mime-info: 2.3 -> 2.4
-Date: Fri, 05 Jan 2024 20:27:21 +0000
-Message-ID: <278999.c1879220646@nixpkgs.nixlore.dev>
-In-Reply-To: <278999@nixpkgs.nixlore.dev>
-References: <278999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] element-desktop: 1.11.52 -> 1.11.53
+Date: Fri, 05 Jan 2024 20:28:18 +0000
+Message-ID: <278961.merged.1704486498@nixpkgs.nixlore.dev>
+In-Reply-To: <278961@nixpkgs.nixlore.dev>
+References: <278961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278999#issuecomment-1879220646
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278961
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [crash](https://github.com/NixOS/nixpkgs/issues/271991) is actually caused by both 2.3 and 2.4 being on `XDG_DATA_DIRS` simultaneously, see https://bugs.archlinux.org/task/80279. The proper fix would be backporting [glib 2.78.3](https://github.com/NixOS/nixpkgs/pull/273161).
+Merged into release-23.11 as 59a1a5b0f7e783855a6ea0b325de465be1d7f69c.

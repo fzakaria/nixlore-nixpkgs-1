@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bytecode-viewer: init at 2.12
-Date: Fri, 05 Jan 2024 13:23:21 +0000
-Message-ID: <278498.c1878653611@nixpkgs.nixlore.dev>
-In-Reply-To: <278498@nixpkgs.nixlore.dev>
-References: <278498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] bcachefs-tools: 1.3.3 -> 1.3.5
+Date: Fri, 05 Jan 2024 13:38:32 +0000
+Message-ID: <278503.r1805986793@nixpkgs.nixlore.dev>
+In-Reply-To: <278503@nixpkgs.nixlore.dev>
+References: <278503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278498#issuecomment-1878653611
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278503#pullrequestreview-1805986793
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1359
+LGTM
+
+Reviewed-by: Madouura <Madouura@users.noreply.github.com>

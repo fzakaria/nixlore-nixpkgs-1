@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python311Packages.habluetooth: 2.0.1 -> 2.0.2
-Date: Fri, 05 Jan 2024 16:59:07 +0000
-Message-ID: <278768.merged.1704473947@nixpkgs.nixlore.dev>
-In-Reply-To: <278768@nixpkgs.nixlore.dev>
-References: <278768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtthost: 0.21.0 -> 0.22.0
+Date: Fri, 05 Jan 2024 17:00:28 +0000
+Message-ID: <278684.r1806405599@nixpkgs.nixlore.dev>
+In-Reply-To: <278684@nixpkgs.nixlore.dev>
+References: <278684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278768
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278684#pullrequestreview-1806405599
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

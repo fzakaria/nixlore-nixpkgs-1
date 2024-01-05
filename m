@@ -1,84 +1,91 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python311Packages.pyxb: remove
-Date: Fri, 05 Jan 2024 01:19:01 +0000
-Message-ID: <278808.patch.a25af76bb756@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python311Packages.pyhs100: remove
+Date: Fri, 05 Jan 2024 01:19:02 +0000
+Message-ID: <278808.patch.1144b60f2cc5@nixpkgs.nixlore.dev>
 In-Reply-To: <278808@nixpkgs.nixlore.dev>
 References: <278808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278808/commits/a25af76bb756311608d046d0d28a3620ead70cd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278808/commits/1144b60f2cc5d432269c5582f289f57f2824759c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last upstream release in 2017, originaly packaged for yangson, which
-has migrated to elementpath. Then archived in April 2023.
+Was replaced by python-kasa.
 ---
- .../python-modules/pyxb/default.nix           | 30 -------------------
+ .../python-modules/pyhs100/default.nix        | 38 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 32 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pyxb/default.nix
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyhs100/default.nix
 
-diff --git a/pkgs/development/python-modules/pyxb/default.nix b/pkgs/development/python-modules/pyxb/default.nix
+diff --git a/pkgs/development/python-modules/pyhs100/default.nix b/pkgs/development/python-modules/pyhs100/default.nix
 deleted file mode 100644
-index de4c4e8b9689..000000000000
---- a/pkgs/development/python-modules/pyxb/default.nix
+index fa5f73787af2..000000000000
+--- a/pkgs/development/python-modules/pyhs100/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--}:
+@@ -1,38 +0,0 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder
+-, click, click-datetime, deprecation
+-, pytest, voluptuous }:
 -
 -buildPythonPackage rec {
--  pname = "PyXB";
--  version = "1.2.6";
--  format = "setuptools";
+-  pname = "pyHS100";
+-  version = "0.3.5.2";
+-  disabled = pythonOlder "3.5";
 -
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1d17pyixbfvjyi2lb0cfp0ch8wwdf44mmg3r5pwqhyyqs66z601a";
+-  src = fetchFromGitHub {
+-    owner = "GadgetReactor";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "0z98hzvkp6jmllyd4x4y0f5n6nnxrizw6g5l2clxdn93mifjavp0";
 -  };
 -
--  pythonImportsCheck = [
--    "pyxb"
+-  propagatedBuildInputs = [
+-    click
+-    click-datetime
+-    deprecation
 -  ];
 -
--  # tests don't complete
--  # https://github.com/pabigot/pyxb/issues/130
--  doCheck = false;
+-  nativeCheckInputs = [
+-    pytest
+-    voluptuous
+-  ];
+-
+-  checkPhase = ''
+-    py.test pyHS100
+-  '';
 -
 -  meta = with lib; {
--    description = "Python XML Schema Bindings";
--    homepage = "https://github.com/pabigot/pyxb";
--    license = licenses.asl20;
+-    description = "Python Library to control TPLink Switch (HS100 / HS110)";
+-    homepage = "https://github.com/GadgetReactor/pyHS100";
+-    license = licenses.gpl3;
 -    maintainers = with maintainers; [ hexa ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 31174bfa1f1a..0045e92c5385 100644
+index 0045e92c5385..75c7660b952b 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -386,6 +386,7 @@ mapAliases ({
-   pyvcf = throw "pyvcf has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2023-05-19
-   PyVirtualDisplay = pyvirtualdisplay; # added 2023-02-19
-   pywick = throw "pywick has been removed, since it is no longer maintained"; # added 2023-07-01
-+  pyxb = throw "pyxb has been removed, its last release was in 2017 and it has finally been archived in April 2023."; # added 2024-01-05
-   qasm2image = throw "qasm2image is no longer maintained (since November 2018), and is not compatible with the latest pythonPackages.qiskit versions."; # added 2020-12-09
-   qds_sdk = qds-sdk; # added 2023-10-21
-   Quandl = quandl; # added 2023-02-19
+@@ -313,6 +313,7 @@ mapAliases ({
+   pyialarmxr-homeassistant = throw "The package was removed together with the component support in home-assistant 2022.7.0"; # added 2022-07-07
+   PyICU = pyicu; # Added 2022-12-22
+   pyjson5 = json5; # added 2022-08-28
++  pyhs100 = throw "pyhs100 has been removed in favor of python-kasa."; # added 2024-01-05
+   pylibgen = throw "pylibgen is unmaintained upstreamed, and removed from nixpkgs"; # added 2020-06-20
+   PyLD = pyld; # added 2022-06-22
+   pymaging = throw "pymaging has been removed because it has not been maintained for 10 years and has been archived."; # added 2023-11-04
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 251b24fa315a..d087b548ef3e 100644
+index d087b548ef3e..633f5404ebe2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12118,8 +12118,6 @@ self: super: with self; {
+@@ -10502,8 +10502,6 @@ self: super: with self; {
  
-   pyx = callPackage ../development/python-modules/pyx { };
+   pyhomeworks = callPackage ../development/python-modules/pyhomeworks { };
  
--  pyxb = callPackage ../development/python-modules/pyxb { };
+-  pyhs100 = callPackage ../development/python-modules/pyhs100 { };
 -
-   pyxbe = callPackage ../development/python-modules/pyxbe { };
+   pyheif = callPackage ../development/python-modules/pyheif { };
  
-   pyxdg = callPackage ../development/python-modules/pyxdg { };
+   pyi2cflash = callPackage ../development/python-modules/pyi2cflash { };

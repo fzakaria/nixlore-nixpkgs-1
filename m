@@ -1,33 +1,36 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] nixosTests.cagebreak: use hardware acceleration in interactive mode
-Date: Fri, 05 Jan 2024 20:54:50 +0000
-Message-ID: <279009.patch.094fed87ffa1@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] nixosTests.gnome: use hardware acceleration in interactive mode
+Date: Fri, 05 Jan 2024 20:54:51 +0000
+Message-ID: <279009.patch.40ad76517233@nixpkgs.nixlore.dev>
 In-Reply-To: <279009@nixpkgs.nixlore.dev>
 References: <279009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279009/commits/094fed87ffa1a839a18ca264e8d048eb362c8c93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279009/commits/40ad7651723385b1cbafa0c2eb6acc8c29d7e258
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/cagebreak.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/tests/gnome.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/cagebreak.nix b/nixos/tests/cagebreak.nix
-index 825ff9bfd0c7..aff58eadcf72 100644
---- a/nixos/tests/cagebreak.nix
-+++ b/nixos/tests/cagebreak.nix
-@@ -37,6 +37,10 @@ in
-     environment.systemPackages = [ pkgs.cagebreak pkgs.wayland-utils ];
-   };
+diff --git a/nixos/tests/gnome.nix b/nixos/tests/gnome.nix
+index 91182790cb24..e6488b7353c2 100644
+--- a/nixos/tests/gnome.nix
++++ b/nixos/tests/gnome.nix
+@@ -35,9 +35,12 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : {
+           };
+         };
+       };
+-
+     };
  
 +  interactive.nodes.machine = {
 +    virtualisation.opengl = true;
 +  };
 +
-   enableOCR = true;
- 
    testScript = { nodes, ... }: let
+     # Keep line widths somewhat manageable
+     user = nodes.machine.users.users.alice;

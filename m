@@ -1,77 +1,50 @@
-From: "K900" <me@0upti.me>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pdal: 2.5.6 -> 2.6.2
-Date: Fri, 05 Jan 2024 21:47:48 +0000
-Message-ID: <279020.patch.fd9794f08173@nixpkgs.nixlore.dev>
-In-Reply-To: <279020@nixpkgs.nixlore.dev>
-References: <279020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcl: 2.6.12 -> 2.6.14
+Date: Fri, 05 Jan 2024 21:52:49 +0000
+Message-ID: <279021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279020/commits/fd9794f08173bc96acca1628dce63328d98291a0
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279021
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build with latest libxml
----
- pkgs/development/libraries/pdal/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/pdal/default.nix b/pkgs/development/libraries/pdal/default.nix
-index 1c11e4d449e1..838c390321ca 100644
---- a/pkgs/development/libraries/pdal/default.nix
-+++ b/pkgs/development/libraries/pdal/default.nix
-@@ -1,6 +1,5 @@
- { lib, stdenv
- , fetchFromGitHub
--, fetchpatch
- , cmake
- , pkg-config
- , openscenegraph
-@@ -13,6 +12,7 @@
- , libgeotiff
- , libtiff
- , libxml2
-+, proj
- , postgresql
- , tiledb
- , xercesc
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pdal";
--  version = "2.5.6";
-+  version = "2.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "PDAL";
-     repo = "PDAL";
-     rev = version;
--    sha256 = "sha256-JKwa89c05EfZ/FxOkj8lYmw0o2EgSqafRDIV2mTpZ5E=";
-+    sha256 = "sha256-bYTSmrel8MLza+OxO+aOSsnkahjjqRRqUiVwAk23Gxk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -45,6 +45,7 @@ stdenv.mkDerivation rec {
-     libgeotiff
-     libtiff
-     libxml2
-+    proj
-     postgresql
-     tiledb
-     xercesc
-@@ -63,14 +64,10 @@ stdenv.mkDerivation rec {
-     # Plugins can probably not be made work easily:
-     "-DBUILD_PLUGIN_CPD=OFF"
-     "-DBUILD_PLUGIN_FBX=OFF" # Autodesk FBX SDK is gratis+proprietary; not packaged in nixpkgs
--    "-DBUILD_PLUGIN_GEOWAVE=OFF"
--    "-DBUILD_PLUGIN_I3S=OFF"
-     "-DBUILD_PLUGIN_ICEBRIDGE=OFF"
-     "-DBUILD_PLUGIN_MATLAB=OFF"
-     "-DBUILD_PLUGIN_MBIO=OFF"
--    "-DBUILD_PLUGIN_MRSID=OFF"
-     "-DBUILD_PLUGIN_NITF=OFF"
--    "-DBUILD_PLUGIN_OCI=OFF"
-     "-DBUILD_PLUGIN_RDBLIB=OFF" # Riegl rdblib is proprietary; not packaged in nixpkgs
-     "-DBUILD_PLUGIN_RIVLIB=OFF"
-   ];
+https://www.gnu.org/software/gcl/RELEASE-2.6.14.html
+https://www.gnu.org/software/gcl/RELEASE-2.6.13.html
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279021
+base-commit: 718f5903d7d64af2300080b677124742df93f15d

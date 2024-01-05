@@ -1,112 +1,92 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python311Packages.ukrainealarm: remove
-Date: Fri, 05 Jan 2024 01:18:59 +0000
-Message-ID: <278808.patch.4704eabb5e4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python311Packages.zipstream-new: remove
+Date: Fri, 05 Jan 2024 01:19:00 +0000
+Message-ID: <278808.patch.2b1cad4389ae@nixpkgs.nixlore.dev>
 In-Reply-To: <278808@nixpkgs.nixlore.dev>
 References: <278808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278808/commits/4704eabb5e4a57241d8ea80e39b45c7cd8de6bd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278808/commits/2b1cad4389ae5ac7da707c2d5ad7a2f2eaedcb7b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was once a dependency of home-assistant's ukraine_alarm, until it was
-replaced by uasiren.
+Was an octoprint dependency, but not anymore.
 ---
- .../python-modules/ukrainealarm/default.nix   | 58 -------------------
+ .../python-modules/zipstream-new/default.nix  | 39 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 60 deletions(-)
- delete mode 100644 pkgs/development/python-modules/ukrainealarm/default.nix
+ 3 files changed, 1 insertion(+), 41 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/zipstream-new/default.nix
 
-diff --git a/pkgs/development/python-modules/ukrainealarm/default.nix b/pkgs/development/python-modules/ukrainealarm/default.nix
+diff --git a/pkgs/development/python-modules/zipstream-new/default.nix b/pkgs/development/python-modules/zipstream-new/default.nix
 deleted file mode 100644
-index 4cd4d2a852a9..000000000000
---- a/pkgs/development/python-modules/ukrainealarm/default.nix
+index 143f4040cce8..000000000000
+--- a/pkgs/development/python-modules/zipstream-new/default.nix
 +++ /dev/null
-@@ -1,58 +0,0 @@
+@@ -1,39 +0,0 @@
 -{ lib
 -, buildPythonPackage
 -, fetchFromGitHub
--
--# build time
--, setuptools-scm
--
--# propagates
--, aiohttp
--
--# tests
--, pytestCheckHook
+-, nose
 -}:
 -
--let
--  pname = "ukrainealarm";
--  version = "0.0.1";
--in
--
--buildPythonPackage {
--  inherit pname version;
+-buildPythonPackage rec {
+-  pname = "zipstream-new";
+-  version = "1.1.8";
 -  format = "setuptools";
 -
 -  src = fetchFromGitHub {
--    owner = "PaulAnnekov";
--    repo = pname;
+-    owner = "arjan-s";
+-    repo = "python-zipstream";
 -    rev = "v${version}";
--    hash = "sha256-0gsxXQiSkJIM/I0VYsjdCCB3NjPr6QJbD/rBkGrwtW8=";
+-    sha256 = "14vhgg8mcjqi8cpzrw8qzbij2fr2a63l2a8fhil21k2r8vzv92cv";
 -  };
 -
--  SETUPTOOLS_SCM_PRETEND_VERSION = version;
--
--  nativeBuildInputs = [
--    setuptools-scm
--  ];
--
--  propagatedBuildInputs = [
--    aiohttp
+-  pythonImportsCheck = [
+-    "zipstream"
 -  ];
 -
 -  nativeCheckInputs = [
--    pytestCheckHook
+-    nose
 -  ];
 -
--  pythonImportsCheck = [
--    "ukrainealarm"
--    "ukrainealarm.client"
--  ];
+-  checkPhase = ''
+-    runHook preCheck
+-    nosetests
+-    runHook postCheck
+-  '';
 -
 -  meta = with lib; {
--    changelog = "https://github.com/PaulAnnekov/ukrainealarm/releases/tag/v${version}";
--    description = "Implements api.ukrainealarm.com API that returns info about Ukraine air raid alarms";
--    homepage = "https://github.com/PaulAnnekov/ukrainealarm";
--    license = licenses.mit;
+-    description = "Like Python's ZipFile module, except it works as a generator that provides the file in many small chunks";
+-    homepage = "https://github.com/arjan-s/python-zipstream";
+-    license = licenses.gpl3;
 -    maintainers = with maintainers; [ hexa ];
 -  };
 -}
--
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 2a9850f2e41d..a21ed3ee6be0 100644
+index a21ed3ee6be0..31174bfa1f1a 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -459,6 +459,7 @@ mapAliases ({
-   tvnamer = throw "tvnamer was moved to pkgs.tvnamer"; # added 2021-07-05
-   types-cryptography = throw "types-cryptography has been removed because it is obsolete since cryptography version 3.4.4."; # added 2022-05-30
-   types-paramiko = throw "types-paramiko has been removed because it was unused."; # added 2022-05-30
-+  ukrainealarm = throw "ukrainealarm has been removed, as it has been replaced as a home-assistant dependency by uasiren."; # added 2024-01-05
-   unittest2 = throw "unittest2 has been removed as it's a backport of unittest that's unmaintained and not needed beyond Python 3.4."; # added 2022-12-01
-   uproot3 = throw "uproot3 has been removed, use uproot instead"; # added 2022-12-13
-   uproot3-methods = throw "uproot3-methods has been removed"; # added 2022-12-13
+@@ -485,6 +485,7 @@ mapAliases ({
+   zake = throw "zake has been removed because it is abandoned"; # added 2023-06-20
+   zc-buildout221 = zc-buildout; # added 2021-07-21
+   zc_buildout_nix = throw "zc_buildout_nix was pinned to a version no longer compatible with other modules";
++  zipstream-new = throw "zipstream-new has been removed, because it  was packaged as a dependency for octoprint, which has switched to zipstream-ng since."; # added 2024-01-05
+   zope_broken = throw "zope_broken has been removed because it is obsolete and not needed in zodb>=3.10"; # added 2023-07-26
+   zope_component = zope-component; # added 2023-07-28
+   zope_configuration = zope-configuration; # added 2023-11-12
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4ffea4a1c35f..ae0d9865be74 100644
+index ae0d9865be74..251b24fa315a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15521,8 +15521,6 @@ self: super: with self; {
+@@ -16423,8 +16423,6 @@ self: super: with self; {
  
-   ukpostcodeparser = callPackage ../development/python-modules/ukpostcodeparser { };
+   zipstream = callPackage ../development/python-modules/zipstream { };
  
--  ukrainealarm = callPackage ../development/python-modules/ukrainealarm { };
+-  zipstream-new = callPackage ../development/python-modules/zipstream-new { };
 -
-   ulid-transform = callPackage ../development/python-modules/ulid-transform { };
+   zipstream-ng = callPackage ../development/python-modules/zipstream-ng { };
  
-   ultraheat-api = callPackage ../development/python-modules/ultraheat-api { };
+   zlib-ng = callPackage ../development/python-modules/zlib-ng {

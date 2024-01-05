@@ -1,19 +1,27 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: convert cc-wrapper.sh to cc-wrapper.nix
-Date: Fri, 05 Jan 2024 15:06:35 +0000
-Message-ID: <266838.r1806129548@nixpkgs.nixlore.dev>
-In-Reply-To: <266838@nixpkgs.nixlore.dev>
-References: <266838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-launcher: init at unstable-2023-12-13
+Date: Fri, 05 Jan 2024 16:42:01 +0000
+Message-ID: <266716.rc1443106264@nixpkgs.nixlore.dev>
+In-Reply-To: <266716.patch.e16958593a16@nixpkgs.nixlore.dev>
+References: <266716@nixpkgs.nixlore.dev> <266716.patch.e16958593a16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266838#pullrequestreview-1806129548
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266716#discussion_r1443106264
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/cosmic-launcher/package.nix b/pkgs/by-name/co/cosmic-launcher/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    (placeholder "out")
+> +    "--set"
+> +    "bin-src"
+> +    "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/cosmic-launcher"
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace justfile --replace '#!/usr/bin/env' "#!$(command -v env)"
 
-This looks good to me. But I have to admit that I'm probably not experienced enough to review this change, since it could have far reaching effects. So I would strongly advise for more experienced reviewers to have a look as well!
-
-Reviewed-by: malt3 <malt3@users.noreply.github.com>
+Does this need to be patched? /usr/bin/env exists under NixOS aswell (it's a special case)

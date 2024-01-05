@@ -1,44 +1,52 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Cinnamon updates 2024-01-05
-Date: Fri, 05 Jan 2024 13:22:09 +0000
-Message-ID: <278929@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] cinnamon.cinnamon-common: 6.0.3 -> 6.0.4
+Date: Fri, 05 Jan 2024 13:22:10 +0000
+Message-ID: <278929.patch.9106fee7730b@nixpkgs.nixlore.dev>
+In-Reply-To: <278929@nixpkgs.nixlore.dev>
+References: <278929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278929/commits/9106fee7730b6075cb63461c108704c5b611ec1d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Another) Mass update for translations
-
-Changes: https://github.com/bobby285271/what-changed/blob/df12689fd1141636950c6be841858c005b972e8c/003-cinnamon.md
-
-(I will do the sticky bump in separate PR)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/linuxmint/cinnamon/compare/6.0.3...6.0.4
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/278929
-base-commit: e381fef2a845672af40d8028b94c3163dba3e26e
+ pkgs/desktops/cinnamon/cinnamon-common/default.nix  | 4 ++--
+ pkgs/desktops/cinnamon/cinnamon-common/libdir.patch | 1 -
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+index 2f6f2f77ba4c..957739980746 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+@@ -71,13 +71,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "cinnamon-common";
+-  version = "6.0.3";
++  version = "6.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "cinnamon";
+     rev = version;
+-    hash = "sha256-8Y+WUnNQ4p/JeUR4q6Ti6HdoN5bghXs6XJsuWGY66S4=";
++    hash = "sha256-I0GJv2lcl5JlKPIiWoKMXTf4OLkznS5MpiOIvZ76bJQ=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/desktops/cinnamon/cinnamon-common/libdir.patch b/pkgs/desktops/cinnamon/cinnamon-common/libdir.patch
+index bd15d658d81d..7783d0b3ad12 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-common/libdir.patch
++++ b/pkgs/desktops/cinnamon/cinnamon-common/libdir.patch
+@@ -17,7 +17,6 @@ index 3c1e9a4f..a77d9b3c 100644
+  schemadir = join_paths(datadir, 'glib-2.0', 'schemas')
+ -pkglibdir = join_paths(libdir, meson.project_name().to_lower())
+ +pkglibdir = libdir
+- girdir = join_paths(datadir, 'gir-1.0')
+  servicedir = join_paths(datadir, 'dbus-1', 'services')
+  pkgdatadir = join_paths(datadir, meson.project_name().to_lower())
+  po_dir = join_paths(meson.source_root(), 'po')

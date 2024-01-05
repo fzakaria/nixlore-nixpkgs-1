@@ -1,21 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: add backup & restore scripts
-Date: Fri, 05 Jan 2024 07:23:17 +0000
-Message-ID: <278704.c1878240046@nixpkgs.nixlore.dev>
-In-Reply-To: <278704@nixpkgs.nixlore.dev>
-References: <278704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulloak: 0.5.4 -> 0.6.1
+Date: Fri, 05 Jan 2024 07:25:14 +0000
+Message-ID: <278659.rc1442567108@nixpkgs.nixlore.dev>
+In-Reply-To: <278659.patch.31cb1b07c9fa@nixpkgs.nixlore.dev>
+References: <278659@nixpkgs.nixlore.dev> <278659.patch.31cb1b07c9fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278704#issuecomment-1878240046
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278659#discussion_r1442567108
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > /var/lib/redis-nextcloud might also need backup, independently of cfg.config.dbtype. Nextcloud pulls in redis with e.g. services.nextcloud.configureRedis = true.
-> 
-> Since redis is just used for caching, I don't think we need to back it up and the cache will simply be rebuilt after restoring the instance (the official docs also don't mention this).
+> diff --git a/pkgs/by-name/bu/bulloak/package.nix b/pkgs/by-name/bu/bulloak/package.nix
+> @@ -1,24 +1,52 @@
+> [...]
+> +    };
+> +    aarch64-linux = fetchurl {
+> +      url = "https://github.com/nikitastupin/solc/blob/923ab4b852fadc00ffe87bb76fff21d0613bd280/linux/aarch64/list.json";
+> +      hash = "sha256-bqLP2XIEX8xi/6gO1guUdh7WuAf+aAvNP3arw1uhUh8=";
+> +    };
+> +    aarch64-darwin = fetchurl {
+> +      url = "https://github.com/alloy-rs/solc-builds/raw/260964c1fcae2502c0139070bdc5c83eb7036a68/macosx/aarch64/list.json";
+> +      hash = "sha256-xrtb3deMDAuDIjzN1pxm5NyW5NW5OyoOHTFsYyWJCYY=";
 
-Maybe you're right. I was reading between the lines here (https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/files_locking_transactional.html), quoting:
-
-> Memcached, the popular distributed memory caching system, is not suitable for the new file locking because it is not designed to store locks, and data can disappear from the cache at any time. Redis is a key-value store, and it guarantees that cached objects are available for as long as they are needed.
+seems odd to have 3 different repos to fetch 4 json files... is there a more singular source of truth?

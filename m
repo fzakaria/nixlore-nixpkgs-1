@@ -1,29 +1,33 @@
-From: "carleeto" <carleeto@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Terasology
-Date: Fri, 05 Jan 2024 20:48:11 +0000
-Message-ID: <279006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] drbd: 9.19.1 -> 9.27.0 (utils), 9.2.7 kernel driver added
+Date: Fri, 05 Jan 2024 20:50:08 +0000
+Message-ID: <278984.rc1443355693@nixpkgs.nixlore.dev>
+In-Reply-To: <278984.patch.d586d4dcef6f@nixpkgs.nixlore.dev>
+References: <278984@nixpkgs.nixlore.dev> <278984.patch.d586d4dcef6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279006
-X-GitHub-Login: carleeto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278984#discussion_r1443355693
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**A Minecraft inspired open source voxel game**
+> diff --git a/pkgs/os-specific/linux/drbd/driver.nix b/pkgs/os-specific/linux/drbd/driver.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    runHook preInstall
+> +    install -D drbd/drbd.ko -t $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/block/drbd
+> +    install -D drbd/drbd_transport_tcp.ko -t $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/block/drbd
+> +    install -D drbd/drbd_transport_lb-tcp.ko -t $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/block/drbd
+> +    install -D drbd/drbd_transport_rdma.ko -t $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/block/drbd
+> +    '' + lib.optionalString (lib.versionOlder kernel.version "6.4") ''
+> +    install -D drbd/drbd-kernel-compat/handshake/handshake.ko -t $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/block/drbd
+> +    '' + ''
 
-**Metadata**
+Personally, I favor string interpolation for more readability:
 
-* homepage URL: https://terasology.org/
-* source URL: https://github.com/MovingBlocks/Terasology
-* license: Apache License 2.0
-* platforms: linux, darwin
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/279006
+```suggestion
+    ${lib.optionalString (lib.versionOlder kernel.version "6.4") ''
+      install -D drbd/drbd-kernel-compat/handshake/handshake.ko -t $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/block/drbd
+    ''}
+```

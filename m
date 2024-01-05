@@ -1,27 +1,19 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apt-mirror: init at 0.5.4
-Date: Fri, 05 Jan 2024 11:40:15 +0000
-Message-ID: <278162.rc1442777637@nixpkgs.nixlore.dev>
-In-Reply-To: <278162.rc1442772830@nixpkgs.nixlore.dev>
-References: <278162@nixpkgs.nixlore.dev> <278162.rc1442772830@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jan 2024 11:47:00 +0000
+Message-ID: <278162.c1878542291@nixpkgs.nixlore.dev>
+In-Reply-To: <278162@nixpkgs.nixlore.dev>
+References: <278162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278162#discussion_r1442777637
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278162#issuecomment-1878542291
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apt-mirror/package.nix b/pkgs/by-name/ap/apt-mirror/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    repo = "apt-mirror";
-> +    rev = finalAttrs.version;
-> +    hash = "sha256-GNsyXP/O56Y+8QhoSfMm+ig5lK/K3Cm085jxRt9ZRmI=";
-> +  };
-> +
-> +  nativeBuildInputs = [ perl ];
-> +
-> +  makeFlags = ["DESTDIR=$(out)"];
+```/results/apt-mirror/bin/apt-mirror 
+bash: ./results/apt-mirror/bin/apt-mirror: cannot execute: required file not found
+```
 
-Oh, sorry. Forgot to fix PREFIX. Done.
+this file is a perl script that requires patching shebang, feel free to ask follow up questions if this doesn't makes sense

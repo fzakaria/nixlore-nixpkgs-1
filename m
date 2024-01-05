@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] squeezelite: 1.9.9.1449 -> 1.9.9.1463
-Date: Fri, 05 Jan 2024 01:35:40 +0000
-Message-ID: <278810.patch.24d06c178520@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/slimserver: regex squeezelite number in log
+Date: Fri, 05 Jan 2024 01:35:41 +0000
+Message-ID: <278810.patch.a72a7ad723ce@nixpkgs.nixlore.dev>
 In-Reply-To: <278810@nixpkgs.nixlore.dev>
 References: <278810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278810/commits/24d06c178520184a6d987fc14b81f0daefbdff2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278810/commits/a72a7ad723ce2fa1f6c3a5e6d6563b7143cf60a9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/squeezelite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/slimserver.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/squeezelite/default.nix b/pkgs/applications/audio/squeezelite/default.nix
-index 0f3b8be11c08..3645651c4373 100644
---- a/pkgs/applications/audio/squeezelite/default.nix
-+++ b/pkgs/applications/audio/squeezelite/default.nix
-@@ -44,13 +44,13 @@ stdenv.mkDerivation {
-   pname = binName;
-   # versions are specified in `squeezelite.h`
-   # see https://github.com/ralph-irving/squeezelite/issues/29
--  version = "1.9.9.1449";
-+  version = "1.9.9.1463";
+diff --git a/nixos/tests/slimserver.nix b/nixos/tests/slimserver.nix
+index c3f7b6fde4de..95cbdcf4a2a1 100644
+--- a/nixos/tests/slimserver.nix
++++ b/nixos/tests/slimserver.nix
+@@ -39,8 +39,8 @@ import ./make-test-python.nix ({ pkgs, ...} : {
  
-   src = fetchFromGitHub {
-     owner = "ralph-irving";
-     repo = "squeezelite";
--    rev = "8581aba8b1b67af272b89b62a7a9b56082307ab6";
--    hash = "sha256-/qyoc0/7Q8yiu5AhuLQFUiE88wf+/ejHjSucjpoN5bI=";
-+    rev = "c2534dc4139f3635ff7aed49b90ff03c43723dd9";
-+    hash = "sha256-MTGeF62jb7auOtUDougWZz7VJUNCBD/QL9jfDB7UmQE=";
-   };
- 
-   buildInputs = [ flac libmad libvorbis mpg123 ]
+       with subtest("squeezelite player successfully connects to slimserver"):
+           machine.wait_for_unit("squeezelite.service")
+-          machine.wait_until_succeeds("journalctl -u squeezelite.service | grep 'slimproto:937 connected'")
+-          player_mac = machine.wait_until_succeeds("journalctl -eu squeezelite.service | grep 'sendHELO:148 mac:'").strip().split(" ")[-1]
++          machine.wait_until_succeeds("journalctl -u squeezelite.service | grep -E 'slimproto:[0-9]+ connected'")
++          player_mac = machine.wait_until_succeeds("journalctl -eu squeezelite.service | grep -E 'sendHELO:[0-9]+ mac:'").strip().split(" ")[-1]
+           player_id = machine.succeed(f"curl http://localhost:9000/jsonrpc.js -g -X POST -d '{json.dumps(rpc_get_player)}'")
+           assert player_mac == json.loads(player_id)["result"]["_id"], "squeezelite player not found"
+     '';

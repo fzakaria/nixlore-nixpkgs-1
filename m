@@ -1,27 +1,16 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 3.119.3 -> 3.122.5, use appimage
-Date: Fri, 05 Jan 2024 20:01:28 +0000
-Message-ID: <278953.rc1443322526@nixpkgs.nixlore.dev>
-In-Reply-To: <278953.rc1443183981@nixpkgs.nixlore.dev>
-References: <278953@nixpkgs.nixlore.dev> <278953.rc1443183981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] home-assistant: 2024.1.0 -> 2024.1.1
+Date: Fri, 05 Jan 2024 20:03:44 +0000
+Message-ID: <278962.c1879196536@nixpkgs.nixlore.dev>
+In-Reply-To: <278962@nixpkgs.nixlore.dev>
+References: <278962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278953#discussion_r1443322526
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278962#issuecomment-1879196536
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix b/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
-> @@ -1,61 +1,43 @@
-> [...]
-> -      icon=resources/icons/icon/$icon_size.png
-> -      path=$out/share/icons/hicolor/$icon_size'x'$icon_size/apps/tutanota-desktop.png
-> -      install -Dm644 $icon $path
-> -    done
-> +    install -Dm 444 ${appimageContents}/tutanota-desktop.desktop -t $out/share/applications
-> +    install -Dm 444 ${appimageContents}/tutanota-desktop.png $out/share/pixmaps
->  
-> -    makeWrapper ${electron}/bin/electron \
-
-I do not have Wayland to test this
+Tests: fritz and roborock are racy
+Waiting for typing stubs update.

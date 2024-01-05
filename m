@@ -1,19 +1,27 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnf5: 5.1.9 -> 5.1.10
-Date: Fri, 05 Jan 2024 15:29:44 +0000
-Message-ID: <278279.r1806174302@nixpkgs.nixlore.dev>
-In-Reply-To: <278279@nixpkgs.nixlore.dev>
-References: <278279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apt-mirror: init at 0.5.4
+Date: Fri, 05 Jan 2024 15:50:18 +0000
+Message-ID: <278162.rc1443034241@nixpkgs.nixlore.dev>
+In-Reply-To: <278162.rc1442981364@nixpkgs.nixlore.dev>
+References: <278162@nixpkgs.nixlore.dev> <278162.rc1442981364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278279#pullrequestreview-1806174302
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278162#discussion_r1443034241
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ap/apt-mirror/package.nix b/pkgs/by-name/ap/apt-mirror/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    hash = "sha256-GNsyXP/O56Y+8QhoSfMm+ig5lK/K3Cm085jxRt9ZRmI=";
+> +  };
+> +
+> +  nativeBuildInputs = [ perl ];
+> +
+> +  makeFlags = ["DESTDIR=$(out)" "PREFIX=''"];
+> +
+> +  postInstall = ''
 
-Binary works as expected on Linux amd64.
-
-Reviewed-by: malt3 <malt3@users.noreply.github.com>
+Done.

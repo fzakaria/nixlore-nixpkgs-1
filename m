@@ -1,32 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libgweather: Fix darwin build
-Date: Fri, 05 Jan 2024 14:40:37 +0000
-Message-ID: <278939.patch.91fd5cfa7962@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] evolution-data-server: Fix darwin build
+Date: Fri, 05 Jan 2024 14:40:38 +0000
+Message-ID: <278939.patch.09686ed7f85f@nixpkgs.nixlore.dev>
 In-Reply-To: <278939@nixpkgs.nixlore.dev>
 References: <278939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278939/commits/91fd5cfa79626e2b74414357cb84a006c00b3b6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278939/commits/09686ed7f85fcdc9bceee2e25f2ad9a38563cc16
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/243158351/nixlog/1
----
- pkgs/development/libraries/libgweather/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Probably caused by the clang 16 bump.
 
-diff --git a/pkgs/development/libraries/libgweather/default.nix b/pkgs/development/libraries/libgweather/default.nix
-index 0ce3450f053e..53c4b5f259b7 100644
---- a/pkgs/development/libraries/libgweather/default.nix
-+++ b/pkgs/development/libraries/libgweather/default.nix
-@@ -65,6 +65,8 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     "-Dzoneinfo_dir=${tzdata}/share/zoneinfo"
-     (lib.mesonBool "introspection" withIntrospection)
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    "-Dc_args=-D_DARWIN_C_SOURCE"
-   ];
+/tmp/nix-build-evolution-data-server-3.50.3.drv-0/evolution-data-server-3.50.3/src/addressbook/libebook-contacts/e-phone-number-private.cpp:186:7: error: no member named 'auto_ptr' in namespace 'std'
+        std::auto_ptr<EPhoneNumber> parsed_number(new EPhoneNumber);
+        ~~~~~^
+---
+ pkgs/desktops/gnome/core/evolution-data-server/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/desktops/gnome/core/evolution-data-server/default.nix b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
+index eab06d72f7e6..a6fccb8713b3 100644
+--- a/pkgs/desktops/gnome/core/evolution-data-server/default.nix
++++ b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
+@@ -147,6 +147,10 @@ stdenv.mkDerivation rec {
+       --replace "-Wl,--no-undefined" ""
+     substituteInPlace src/services/evolution-alarm-notify/e-alarm-notify.c \
+       --replace "G_OS_WIN32" "__APPLE__"
++  '' + lib.optionalString stdenv.cc.isClang ''
++    # https://gitlab.gnome.org/GNOME/evolution-data-server/-/issues/513
++    substituteInPlace src/addressbook/libebook-contacts/e-phone-number-private.cpp \
++      --replace "std::auto_ptr" "std::unique_ptr"
+   '';
  
-   postPatch = ''
+   postInstall = lib.optionalString stdenv.isDarwin ''

@@ -1,19 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Hledger: add bash completion
-Date: Fri, 05 Jan 2024 15:01:46 +0000
-Message-ID: <278755.r1806121289@nixpkgs.nixlore.dev>
-In-Reply-To: <278755@nixpkgs.nixlore.dev>
-References: <278755@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: trivialBuild should retire in favor of melpaBuild
+Date: Fri, 05 Jan 2024 15:03:32 +0000
+Message-ID: <278925.c1878815971@nixpkgs.nixlore.dev>
+In-Reply-To: <278925@nixpkgs.nixlore.dev>
+References: <278925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278755#pullrequestreview-1806121289
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278925#issuecomment-1878815971
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+We should do this in reverse: first by looking at current code that uses trivialBuild, and only then to warn new devs.
 
-LGTM. (Didn't test.)
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+I say this because I remember some packages fail with melpaBuild. I didn't know how to use it with sunrise-commander

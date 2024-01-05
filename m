@@ -1,21 +1,17 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svd2rust: 0.31.3 -> 0.31.4
-Date: Fri, 05 Jan 2024 06:39:19 +0000
-Message-ID: <278816.c1878199095@nixpkgs.nixlore.dev>
-In-Reply-To: <278816@nixpkgs.nixlore.dev>
-References: <278816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turso-cli: 0.87.7 -> 0.87.8
+Date: Fri, 05 Jan 2024 06:39:47 +0000
+Message-ID: <278833.r1805415565@nixpkgs.nixlore.dev>
+In-Reply-To: <278833@nixpkgs.nixlore.dev>
+References: <278833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278816#issuecomment-1878199095
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278833#pullrequestreview-1805415565
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278816` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- svd2rust
-
-Also runs on x86_64-linux
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

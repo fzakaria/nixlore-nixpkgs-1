@@ -1,52 +1,165 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] bear: fix
-Date: Fri, 05 Jan 2024 23:42:07 +0000
-Message-ID: <279035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] bear: fix
+Date: Fri, 05 Jan 2024 23:42:08 +0000
+Message-ID: <279035.patch.ec4de10162ba@nixpkgs.nixlore.dev>
+In-Reply-To: <279035@nixpkgs.nixlore.dev>
+References: <279035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279035/commits/ec4de10162ba6d3d649c5b83440f4c535fd060b9
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The previous build system patch was incomplete and left the `wrapper.d`
+directory empty, leaving Bear unable to pick up any build commands
+at all and breaking the functional test suite, which we also weren't
+running. Switch to overriding CMake flags instead and add the patches
+and dependencies necessary to get the functional tests running to
+prevent a future regression.
 
-A continuation of #238531. Fixes bear such that that it runs on aarch64-darwin.
-
-## Things done
-I cherry picked the commits from #238531, then added another commit to remove the broken marker for bear on darwin. I can squash the commits together if that's better.
-
-I tested on aarch64-darwin by running bear when building `nix`. `compile_commands.json` was generated and was non-empty.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I've checked that the instructions in Nix's
+`doc/manual/src/contributing/hacking.md` work after this change,
+which is what started this yak shave in the first place.
 ---
+ .../tools/build-managers/bear/default.nix     | 34 +++++++++++++++++--
+ .../bear/fix-functional-tests.patch           | 32 +++++++++++++++++
+ .../bear/no-double-relative.patch             | 27 ---------------
+ 3 files changed, 63 insertions(+), 30 deletions(-)
+ create mode 100644 pkgs/development/tools/build-managers/bear/fix-functional-tests.patch
+ delete mode 100644 pkgs/development/tools/build-managers/bear/no-double-relative.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279035
-base-commit: 20683e36b2c0164e3782c426ad34a97c150b44fe
+diff --git a/pkgs/development/tools/build-managers/bear/default.nix b/pkgs/development/tools/build-managers/bear/default.nix
+index 880184880db1..949225aeb226 100644
+--- a/pkgs/development/tools/build-managers/bear/default.nix
++++ b/pkgs/development/tools/build-managers/bear/default.nix
+@@ -13,6 +13,9 @@
+ , zlib
+ , sqlite
+ , re2
++, lit
++, python3
++, coreutils
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -26,7 +29,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-1nZPzgLWcmaRkOUXdm16IW2Nw/p1w8GBGEfZX/v+En0=";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++
++    # Used for functional tests, which run during buildPhase.
++    lit
++    python3
++  ];
+ 
+   buildInputs = [
+     grpc
+@@ -41,11 +51,29 @@ stdenv.mkDerivation rec {
+     re2
+   ];
+ 
++  cmakeFlags = [
++    # Build system and generated files concatenate install prefix and
++    # CMAKE_INSTALL_{BIN,LIB}DIR, which breaks if these are absolute paths.
++    "-DCMAKE_INSTALL_BINDIR=bin"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++  ];
++
+   patches = [
+-    # Default libexec would be set to /nix/store/*-bear//nix/store/*-bear/libexec/...
+-    ./no-double-relative.patch
++    # Fix toolchain environment variable handling and the Darwin SIP check.
++    ./fix-functional-tests.patch
+   ];
+ 
++  postPatch = ''
++    patchShebangs test/bin
++
++    # /usr/bin/env is used in test commands and embedded scripts.
++    find test -name '*.sh' \
++      -exec sed -ie 's|/usr/bin/env|${coreutils}/bin/env|g' {} +
++  '';
++
++  # Functional tests use loopback networking.
++  __darwinAllowLocalNetworking = true;
++
+   meta = with lib; {
+     broken = stdenv.isDarwin;
+     description = "Tool that generates a compilation database for clang tooling";
+diff --git a/pkgs/development/tools/build-managers/bear/fix-functional-tests.patch b/pkgs/development/tools/build-managers/bear/fix-functional-tests.patch
+new file mode 100644
+index 000000000000..99d64f26d077
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/bear/fix-functional-tests.patch
+@@ -0,0 +1,32 @@
++diff --git a/test/lit.cfg b/test/lit.cfg
++index 118c979..b69fecc 100644
++--- a/test/lit.cfg
+++++ b/test/lit.cfg
++@@ -207,13 +207,8 @@ def is_preload_disabled():
++     if is_windows:
++         return True
++     elif sys.platform == 'darwin':
++-        command = ['csrutil', 'status']
++-        pattern = re.compile(r'System Integrity Protection status:\s+enabled')
++-        try:
++-            output = subprocess.check_output(command, stderr=subprocess.STDOUT)
++-            return any(pattern.match(line) for line in output.decode('utf-8').splitlines())
++-        except (OSError, subprocess.CalledProcessError):
++-            return False
+++        # csrutil(8) isn't available in the Nix build sandbox.
+++        return True
++     else:
++         return False
++ 
++@@ -221,6 +216,11 @@ def is_preload_disabled():
++ if not is_preload_disabled():
++     config.available_features.add('preload')
++ 
+++# Preserve the variables required for the Nix toolchain wrappers.
+++for var, value in os.environ.items():
+++    if var.startswith('NIX_'):
+++        config.environment[var] = value
+++
++ print(config.substitutions)
++ print(config.environment)
++ print(config.available_features)
+diff --git a/pkgs/development/tools/build-managers/bear/no-double-relative.patch b/pkgs/development/tools/build-managers/bear/no-double-relative.patch
+deleted file mode 100644
+index e8087feb1afb..000000000000
+--- a/pkgs/development/tools/build-managers/bear/no-double-relative.patch
++++ /dev/null
+@@ -1,27 +0,0 @@
+-diff --git a/source/config.h.in b/source/config.h.in
+-index 6b659c2..f7bdf22 100644
+---- a/source/config.h.in
+-+++ b/source/config.h.in
+-@@ -108,8 +108,8 @@ namespace cmd {
+-     }
+- 
+-     namespace wrapper {
+--        constexpr char DEFAULT_PATH[] = "@ROOT_INSTALL_PREFIX@/@CMAKE_INSTALL_LIBDIR@/bear/wrapper";
+--        constexpr char DEFAULT_DIR_PATH[] = "@ROOT_INSTALL_PREFIX@/@CMAKE_INSTALL_LIBDIR@/bear/wrapper.d";
+-+        constexpr char DEFAULT_PATH[] = "@CMAKE_INSTALL_LIBDIR@/bear/wrapper";
+-+        constexpr char DEFAULT_DIR_PATH[] = "@CMAKE_INSTALL_LIBDIR@/bear/wrapper.d";
+- 
+-         constexpr char FLAG_VERBOSE[] = "--verbose";
+-         constexpr char FLAG_DESTINATION[] = "--destination";
+-@@ -134,9 +134,9 @@ namespace cmd {
+-         // And use the `libexec.so` path default value with a single path,
+-         // that matches both. (The match can be achieved by the $LIB token
+-         // expansion from the dynamic loader. See `man ld.so` for more.)
+--        constexpr char DEFAULT_PATH[] = "@ROOT_INSTALL_PREFIX@/$LIB/bear/@CMAKE_SHARED_LIBRARY_PREFIX@exec@CMAKE_SHARED_LIBRARY_SUFFIX@";
+-+        constexpr char DEFAULT_PATH[] = "$LIB/bear/@CMAKE_SHARED_LIBRARY_PREFIX@exec@CMAKE_SHARED_LIBRARY_SUFFIX@";
+- #else
+--        constexpr char DEFAULT_PATH[] = "@ROOT_INSTALL_PREFIX@/@CMAKE_INSTALL_LIBDIR@/bear/@CMAKE_SHARED_LIBRARY_PREFIX@exec@CMAKE_SHARED_LIBRARY_SUFFIX@";
+-+        constexpr char DEFAULT_PATH[] = "@CMAKE_INSTALL_LIBDIR@/bear/@CMAKE_SHARED_LIBRARY_PREFIX@exec@CMAKE_SHARED_LIBRARY_SUFFIX@";
+- #endif
+-         constexpr char KEY_REPORTER[] = "INTERCEPT_REPORT_COMMAND";
+-         constexpr char KEY_DESTINATION[] = "INTERCEPT_REPORT_DESTINATION";

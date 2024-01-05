@@ -1,27 +1,17 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "gaykitty" <gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 3.119.3 -> 3.122.5, use appimage
-Date: Fri, 05 Jan 2024 17:52:04 +0000
-Message-ID: <278953.rc1443181251@nixpkgs.nixlore.dev>
-In-Reply-To: <278953.patch.14aefb6fbd9f@nixpkgs.nixlore.dev>
-References: <278953@nixpkgs.nixlore.dev> <278953.patch.14aefb6fbd9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] fre: 0.3.1 -> 0.4.1
+Date: Fri, 05 Jan 2024 17:52:10 +0000
+Message-ID: <278959.r1806520046@nixpkgs.nixlore.dev>
+In-Reply-To: <278959@nixpkgs.nixlore.dev>
+References: <278959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278953#discussion_r1443181251
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278959#pullrequestreview-1806520046
+X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix b/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
-> @@ -1,61 +1,43 @@
-> [...]
-> -  desktopItems = makeDesktopItem {
-> -    name = pname;
-> -    exec = "tutanota-desktop";
-> -    icon = "tutanota-desktop";
-> -    comment = meta.description;
-> -    desktopName = "Tutanota Desktop";
-> -    genericName = "Email Reader";
-> +  appimageContents = appimageTools.extractType2 {
+Approved.
 
-Use just `extract`
+Reviewed-by: gaykitty <gaykitty@users.noreply.github.com>

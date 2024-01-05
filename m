@@ -1,19 +1,15 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqbit: 3.2.0 -> 4.0.1
-Date: Fri, 05 Jan 2024 17:51:59 +0000
-Message-ID: <272507.c1879050527@nixpkgs.nixlore.dev>
-In-Reply-To: <272507@nixpkgs.nixlore.dev>
-References: <272507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modemmanager: 1.20.6 -> 1.22.0, libmbim: 1.28.4 -> 1.30.0, libqmi: 1.32.4 -> 1.34.0
+Date: Fri, 05 Jan 2024 19:28:35 +0000
+Message-ID: <272378.merged.1704482915@nixpkgs.nixlore.dev>
+In-Reply-To: <272378@nixpkgs.nixlore.dev>
+References: <272378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272507#issuecomment-1879050527
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272378
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 272507` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- rqbit
+Merged into staging as b8c54e0ecb116adf5a1ee2bf4b718a8f92461306.

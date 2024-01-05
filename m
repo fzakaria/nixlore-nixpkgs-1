@@ -1,15 +1,17 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alvr: init at 20.6.1
-Date: Fri, 05 Jan 2024 03:27:53 +0000
-Message-ID: <275926.c1878073515@nixpkgs.nixlore.dev>
-In-Reply-To: <275926@nixpkgs.nixlore.dev>
-References: <275926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-12-20
+Date: Fri, 05 Jan 2024 07:15:25 +0000
+Message-ID: <275620.c1878233431@nixpkgs.nixlore.dev>
+In-Reply-To: <275620@nixpkgs.nixlore.dev>
+References: <275620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275926#issuecomment-1878073515
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275620#issuecomment-1878233431
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any update?
+- [x] `python3*Packages.openpyxl` fails some test (all platforms); most likely also related to libxml2 upgrade, but I failed to find more
+  https://hydra.nixos.org/build/245414928/nixlog/2/tail
+  _Report says this affects over 200 builds._

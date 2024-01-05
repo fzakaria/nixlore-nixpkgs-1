@@ -1,17 +1,20 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai-whisper-cpp: fix darwin build & add file for metal
-Date: Fri, 05 Jan 2024 17:47:58 +0000
-Message-ID: <278694.r1806510028@nixpkgs.nixlore.dev>
-In-Reply-To: <278694@nixpkgs.nixlore.dev>
-References: <278694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] nixos/no-x-libs: fix build packages
+Date: Fri, 05 Jan 2024 17:49:56 +0000
+Message-ID: <278972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278694#pullrequestreview-1806510028
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278972
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #258812.
 
-Reviewed-by: hughobrien <hughobrien@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278972
+base-commit: b4ccf4688c5c77424783c4b8ab24b14b9fd6b4fc

@@ -1,12 +1,12 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/llama-cpp: init
-Date: Fri, 05 Jan 2024 06:31:02 +0000
-Message-ID: <278536.rc1442535175@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jan 2024 06:32:31 +0000
+Message-ID: <278536.rc1442535859@nixpkgs.nixlore.dev>
 In-Reply-To: <278536.patch.d8bb8a6417b9@nixpkgs.nixlore.dev>
 References: <278536@nixpkgs.nixlore.dev> <278536.patch.d8bb8a6417b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278536#discussion_r1442535175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278536#discussion_r1442535859
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/llama-cpp.nix b/nixos/modules/services/misc/llama-cpp.nix
 > @@ -0,0 +1,115 @@
 > [...]
-> +      model = lib.mkOption {
-> +        type = lib.types.path;
-> +        example = "/models/mistral-instruct-7b/ggml-model-q4_0.gguf";
-> +        description = lib.mdDoc "Model path.";
-> +      };
+> +      description = "LLaMA C++ server";
+> +      after = ["network-online.target"];
+> +      wantedBy = ["multi-user.target"];
 > +
-> +      extraFlags = lib.mkOption {
-> +        type = lib.types.str;
+> +      serviceConfig = {
+> +        Type = "idle";
+> +        KillSignal = "SIGINT";
+> +        ExecStart = "${cfg.package}/bin/llama-cpp-server --log-disable --host ${cfg.host} --port ${builtins.toString cfg.port} -m ${cfg.model} ${cfg.extraFlags}";
 
-More composable
 ```suggestion
-        type = lib.types.listOf lib.types.str;
+        ExecStart = "${cfg.package}/bin/llama-cpp-server --log-disable --host ${cfg.host} --port ${builtins.toString cfg.port} -m ${cfg.model} ${utils.escapeSystemdExecArgs cfg.extraFlags}";
 ```

@@ -1,52 +1,70 @@
-From: "drgif" <drgif@users.noreply.github.com>
+From: "Michael Wiederhold" <michael.wiederhold@inform-software.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/vaultwarden: fix backupDir assertion and clarify message
-Date: Fri, 05 Jan 2024 16:04:39 +0000
-Message-ID: <278948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/vaultwarden: fix backupDir assertion and clarify message
+Date: Fri, 05 Jan 2024 16:04:40 +0000
+Message-ID: <278948.patch.a65d88feee3c@nixpkgs.nixlore.dev>
+In-Reply-To: <278948@nixpkgs.nixlore.dev>
+References: <278948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278948/commits/a65d88feee3cd7041fae03a3bb62a211fb5a70cc
 X-GitHub-Login: drgif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed an error that prevented vaultwarden to be correctly built with a database other than sqlite
-
-## Description of changes
-Fixed a flipped logic when asserting that backupDir is set for non-sqlite databases and improved the error message.
-
-I did not test the changes because testing a nixpkgs package is unfortunately far beyond me at the moment and I am fairly certain that this should work.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The original assertion logic was accidentally flipped and the error message was not that specific
 ---
+ .../services/security/vaultwarden/default.nix        |  4 ++--
+ nixos/tests/vaultwarden.nix                          | 12 ++++++++----
+ 2 files changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278948
-base-commit: 1d111e197c5ee36445038616dd99f23b117d2168
+diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+index 285dbc5d7046..29480b653fe6 100644
+--- a/nixos/modules/services/security/vaultwarden/default.nix
++++ b/nixos/modules/services/security/vaultwarden/default.nix
+@@ -207,8 +207,8 @@ in
+   config = lib.mkIf cfg.enable {
+     assertions = [
+       {
+-        assertion = cfg.backupDir != null -> cfg.dbBackend == "sqlite";
+-        message = "Backups for database backends other than sqlite will need customization";
++        assertion = cfg.backupDir == null -> cfg.dbBackend == "sqlite";
++        message = "Backups for database backends other than sqlite need backupDir to be set";
+       }
+       {
+         assertion = cfg.backupDir != null -> !(lib.hasPrefix dataDir cfg.backupDir);
+diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+index c656e9ef1a06..04d8f1d686ca 100644
+--- a/nixos/tests/vaultwarden.nix
++++ b/nixos/tests/vaultwarden.nix
+@@ -115,7 +115,10 @@ let
+                       package = pkgs.mariadb;
+                     };
+ 
+-                    services.vaultwarden.config.databaseUrl = "mysql://bitwardenuser:${dbPassword}@localhost/bitwarden";
++                    services.vaultwarden = {
++                      backupDir = "/srv/backups/vaultwarden";
++                      config.databaseUrl = "mysql://bitwardenuser:${dbPassword}@localhost/bitwarden";
++                    };
+ 
+                     systemd.services.vaultwarden.after = [ "mysql.service" ];
+                   };
+@@ -132,14 +135,15 @@ let
+                       ];
+                     };
+ 
+-                    services.vaultwarden.config.databaseUrl = "postgresql:///vaultwarden?host=/run/postgresql";
++                    services.vaultwarden = {
++                      backupDir = "/srv/backups/vaultwarden";
++                      config.databaseUrl = "postgresql:///vaultwarden?host=/run/postgresql";
++                    };
+ 
+                     systemd.services.vaultwarden.after = [ "postgresql.service" ];
+                   };
+ 
+                   sqlite = {
+-                    services.vaultwarden.backupDir = "/srv/backups/vaultwarden";
+-
+                     environment.systemPackages = [ pkgs.sqlite ];
+                   };
+                 }

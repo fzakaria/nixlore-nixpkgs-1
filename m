@@ -1,15 +1,33 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongoose: 3.2.1 -> 3.3.0
-Date: Fri, 05 Jan 2024 14:49:00 +0000
-Message-ID: <278386.merged.1704466140@nixpkgs.nixlore.dev>
-In-Reply-To: <278386@nixpkgs.nixlore.dev>
-References: <278386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apt-mirror: init at 0.5.4
+Date: Fri, 05 Jan 2024 15:00:00 +0000
+Message-ID: <278162.rc1442980841@nixpkgs.nixlore.dev>
+In-Reply-To: <278162.patch.c6e364758ca4@nixpkgs.nixlore.dev>
+References: <278162@nixpkgs.nixlore.dev> <278162.patch.c6e364758ca4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278386
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278162#discussion_r1442980841
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e68392f8a584f958a6ac105eb944fd53391d9ad7.
+> diff --git a/pkgs/by-name/ap/apt-mirror/package.nix b/pkgs/by-name/ap/apt-mirror/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    repo = "apt-mirror";
+> +    rev = finalAttrs.version;
+> +    hash = "sha256-GNsyXP/O56Y+8QhoSfMm+ig5lK/K3Cm085jxRt9ZRmI=";
+> +  };
+> +
+> +  nativeBuildInputs = [ perl ];
+> +
+> +  makeFlags = ["DESTDIR=$(out)" "PREFIX=''"];
+
+```suggestion
+  makeFlags = [ 
+    "PREFIX=$(out)"
+    "BASE_PATH=$(out)/var/spool/apt-mirror"
+  ];
+```
+P.S.: what does this `var/spool/` do?

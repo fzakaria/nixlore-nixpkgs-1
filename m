@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.11] nix: fix installCheckPhase crashes on Darwin
-Date: Fri, 05 Jan 2024 12:12:41 +0000
-Message-ID: <278919.merged.1704456761@nixpkgs.nixlore.dev>
-In-Reply-To: <278919@nixpkgs.nixlore.dev>
-References: <278919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rust: use lld on pkgsStatic aarch64
+Date: Fri, 05 Jan 2024 12:18:21 +0000
+Message-ID: <278798.c1878578664@nixpkgs.nixlore.dev>
+In-Reply-To: <278798@nixpkgs.nixlore.dev>
+References: <278798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278919
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278798#issuecomment-1878578664
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.11 as 0f84f045fbb005d408296ad417de55b7b76d20ea.
+Indeed it can

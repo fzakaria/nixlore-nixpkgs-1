@@ -1,45 +1,25 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-chip-core: add references to upstream issue
-Date: Fri, 05 Jan 2024 12:57:13 +0000
-Message-ID: <278923.patch.527372860067@nixpkgs.nixlore.dev>
-In-Reply-To: <278923@nixpkgs.nixlore.dev>
-References: <278923@nixpkgs.nixlore.dev>
+Subject: Keep the same behaviour for `copyToRoot` in `dockerTools.mkPureLayer` and `dockerTools.mkRootLayer`
+Date: Fri, 05 Jan 2024 13:04:04 +0000
+Message-ID: <278924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278923/commits/527372860067cfd60ce6e6aa3d252fdf67607b33
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278924
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To make it easier to find out why home-assistent build-depends
-on packages marked insecure
----
- .../python-modules/home-assistant-chip-core/default.nix          | 1 +
- pkgs/top-level/release-python.nix                                | 1 +
- 2 files changed, 2 insertions(+)
+While reading through the code in `dockerTools`, I noticed that the way `mkRootLayer` [treats `copyToRoot`](https://github.com/NixOS/nixpkgs/blob/5f70a5cbcaf73485bf364d3990cf615b7cfb67b2/pkgs/build-support/docker/default.nix#L440) is different from how `mkPureLayer` [treats `copyToRoot`](https://github.com/NixOS/nixpkgs/blob/5f70a5cbcaf73485bf364d3990cf615b7cfb67b2/pkgs/build-support/docker/default.nix#L368).
 
-diff --git a/pkgs/development/python-modules/home-assistant-chip-core/default.nix b/pkgs/development/python-modules/home-assistant-chip-core/default.nix
-index 91cc9c65b13c..681a11789a92 100644
---- a/pkgs/development/python-modules/home-assistant-chip-core/default.nix
-+++ b/pkgs/development/python-modules/home-assistant-chip-core/default.nix
-@@ -60,6 +60,7 @@ buildPythonPackage rec {
- 
-   buildInputs = [
-     libnl
-+    # https://github.com/home-assistant-libs/chip-wheels/issues/24
-     openssl_1_1
-   ];
- 
-diff --git a/pkgs/top-level/release-python.nix b/pkgs/top-level/release-python.nix
-index bc54860d45f6..513405fc24af 100644
---- a/pkgs/top-level/release-python.nix
-+++ b/pkgs/top-level/release-python.nix
-@@ -16,6 +16,7 @@
-       # Keep evaluating home-assistant, which is transitively affected
-       # by home-assistant-chip-core consuming OpenSSL 1.1. Affects roughly
-       # 800 jobs.
-+      # https://github.com/home-assistant-libs/chip-wheels/issues/24
-       "openssl-1.1.1w"
-     ];
-   }; }
+I haven't taken the time to understand the subtle difference of both treatments, but it looks like a potential issue that should be looked at. Ideally, both `mkRootLayer` and `mkPureLayer` should treat `copyToRoot` the same way. If this is an intended difference in treatment, that should at least be documented in the code for future folks that happen to read that code.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/278924

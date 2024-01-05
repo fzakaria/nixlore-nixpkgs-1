@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.torch-bin: Fix build on x86_64-darwin
-Date: Fri, 05 Jan 2024 03:25:24 +0000
-Message-ID: <278470.c1878072045@nixpkgs.nixlore.dev>
-In-Reply-To: <278470@nixpkgs.nixlore.dev>
-References: <278470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/llama-cpp: init
+Date: Fri, 05 Jan 2024 04:29:52 +0000
+Message-ID: <278536.rc1442486162@nixpkgs.nixlore.dev>
+In-Reply-To: <278536.patch.d8bb8a6417b9@nixpkgs.nixlore.dev>
+References: <278536@nixpkgs.nixlore.dev> <278536.patch.d8bb8a6417b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278470#issuecomment-1878072045
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278536#discussion_r1442486162
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/misc/llama-cpp.nix b/nixos/modules/services/misc/llama-cpp.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +        LockPersonality = true;
+> +        RemoveIPC = true;
+> +        RestrictNamespaces = true;
+> +        RestrictRealtime = true;
+> +        RestrictSUIDSGID = true;
+> +        SystemCallArchitectures = "native";
+> +        SystemCallFilter = [
+> +          "~@debug"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3215
+An allowing-list starting with `@system-service` is recommended by `man systemd.exec`.
+
+Adding `SystemCallErrorNumber = "EPERM"` would also be good.

@@ -1,8 +1,8 @@
 From: "Ashvith10" <Ashvith10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: rebol3
-Date: Fri, 05 Jan 2024 13:37:29 +0000
-Message-ID: <270983.closed.1704461849@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jan 2024 13:52:18 +0000
+Message-ID: <270983.closed.1704462738@nixpkgs.nixlore.dev>
 In-Reply-To: <270983@nixpkgs.nixlore.dev>
 References: <270983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaPackages.lua-pam: init at unstable-2015-07-03
-Date: Fri, 05 Jan 2024 14:48:28 +0000
-Message-ID: <277393.c1878795131@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jan 2024 14:49:09 +0000
+Message-ID: <277393.c1878796159@nixpkgs.nixlore.dev>
 In-Reply-To: <277393@nixpkgs.nixlore.dev>
 References: <277393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277393#issuecomment-1878795131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277393#issuecomment-1878796159
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277393` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 277393` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)

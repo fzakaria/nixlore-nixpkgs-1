@@ -1,39 +1,58 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] timeshift: 23.12.2 -> 24.01.1
-Date: Fri, 05 Jan 2024 13:22:20 +0000
-Message-ID: <278929.patch.36b1ba6a6fe5@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] xed-editor: 3.4.4 -> 3.4.5
+Date: Fri, 05 Jan 2024 13:22:21 +0000
+Message-ID: <278929.patch.6afee3037ea9@nixpkgs.nixlore.dev>
 In-Reply-To: <278929@nixpkgs.nixlore.dev>
 References: <278929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278929/commits/36b1ba6a6fe5ab8fd22e2f6dc53b580bbc72e083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278929/commits/6afee3037ea94af53154bb76aa42535c0aad0ef4
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/timeshift/compare/23.12.2...24.01.1
+https://github.com/linuxmint/xed/compare/3.4.4...3.4.5
 ---
- pkgs/applications/backup/timeshift/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/xed-editor/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
-index bcf6ff6af721..dd0cff4d5555 100644
---- a/pkgs/applications/backup/timeshift/unwrapped.nix
-+++ b/pkgs/applications/backup/timeshift/unwrapped.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/applications/editors/xed-editor/default.nix b/pkgs/applications/editors/xed-editor/default.nix
+index 08d4eeb469d0..164b1fee45de 100644
+--- a/pkgs/applications/editors/xed-editor/default.nix
++++ b/pkgs/applications/editors/xed-editor/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
+-, fetchpatch
+ , libxml2
+ , libpeas
+ , glib
+@@ -20,24 +19,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "timeshift";
--  version = "23.12.2";
-+  version = "24.01.1";
+   pname = "xed-editor";
+-  version = "3.4.4";
++  version = "3.4.5";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "timeshift";
+     repo = "xed";
      rev = version;
--    sha256 = "xeO1/YQGRTCCGMRPr6Dqb9+89lP24fPBDBJpvtcr2X0=";
-+    hash = "sha256-vAKUR0VsOuiQmB+1jPOR0KufzfXaxAsf3EOPzdgFt0A=";
+-    sha256 = "sha256-IpUBB7Viwc/nRfwzFllRiWoOmUxRZzS2BcxyM7W3oHI=";
++    sha256 = "sha256-MXRxzmRo/dRhp5Llib9ng1gzWW8uvzqTMjUVK8a3eJ8=";
    };
  
-   patches = [
+-  patches = [
+-    # Fix missing include for libxml2 2.12
+-    # https://github.com/linuxmint/xed/pull/611
+-    (fetchpatch {
+-      url = "https://github.com/linuxmint/xed/commit/28cb2e8136c1bfe90faf5f2341bde66156990778.patch";
+-      hash = "sha256-AqIb7Jj19SF3tIriPwn1JeB7niCmPbBsLE4ch2AX7fk=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     meson
+     pkg-config

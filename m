@@ -1,15 +1,20 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon-bin: 32.5.1 -> 32.5.2
-Date: Fri, 05 Jan 2024 21:03:27 +0000
-Message-ID: <278986.merged.1704488607@nixpkgs.nixlore.dev>
-In-Reply-To: <278986@nixpkgs.nixlore.dev>
-References: <278986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] palemoon-bin: 32.5.1 -> 32.5.2
+Date: Fri, 05 Jan 2024 21:03:56 +0000
+Message-ID: <279012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278986
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279012
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13b528c1b5c75dd730be11380ddebf294b07eb6f.
+Bot-based backport to `release-23.11`, triggered by a label in #278986.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279012
+base-commit: 2317feb02e445ea24ab65c246d14bb158b1feb40

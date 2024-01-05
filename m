@@ -1,139 +1,149 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] tests.nixpkgs-check-by-name: Make --base required
-Date: Fri, 05 Jan 2024 00:51:14 +0000
-Message-ID: <278805.patch.ba6faf428f57@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] tests.nixpkgs-check-by-name: Re-usable ratchet logic
+Date: Fri, 05 Jan 2024 00:51:15 +0000
+Message-ID: <278805.patch.2a8f4693486c@nixpkgs.nixlore.dev>
 In-Reply-To: <278805@nixpkgs.nixlore.dev>
 References: <278805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278805/commits/ba6faf428f575f88b2caa4ce67413a7bcde26e34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278805/commits/2a8f4693486c4b4ba84586ed5b2312e82b77e3ef
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI now passes the flag, so it doesn't have to be optional anymore
----
- pkgs/test/nixpkgs-check-by-name/src/main.rs   | 32 ++++++++-----------
- .../test/nixpkgs-check-by-name/src/ratchet.rs | 21 +++---------
- .../tests/empty-base/default.nix              |  1 +
- .../tests/empty-base/pkgs/by-name/README.md   |  0
- 4 files changed, 18 insertions(+), 36 deletions(-)
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/empty-base/default.nix
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/empty-base/pkgs/by-name/README.md
+This makes the attribute ratchet check logic more re-usable, which will
+be used in a future commit.
 
-diff --git a/pkgs/test/nixpkgs-check-by-name/src/main.rs b/pkgs/test/nixpkgs-check-by-name/src/main.rs
-index 18c950d0a6eb..6e78f6f5ae2a 100644
---- a/pkgs/test/nixpkgs-check-by-name/src/main.rs
-+++ b/pkgs/test/nixpkgs-check-by-name/src/main.rs
-@@ -38,15 +38,13 @@ pub struct Args {
+It also renames the ratchet states to something more intuitive
+---
+ pkgs/test/nixpkgs-check-by-name/src/eval.rs   |  7 +-
+ .../test/nixpkgs-check-by-name/src/ratchet.rs | 70 ++++++++++++++-----
+ 2 files changed, 55 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+index 4e8fba549386..00bdc0bc9f39 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/eval.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+@@ -130,6 +130,7 @@ pub fn check_values(
+             let relative_package_file = structure::relative_file_for_package(&attribute_name);
+             let absolute_package_file = nixpkgs_path.join(&relative_package_file);
  
-     /// Path to the base Nixpkgs to run ratchet checks against.
-     /// For PRs, this should be set to a checkout of the PRs base branch.
--    /// If not specified, no ratchet checks will be performed.
--    /// However, this flag will become required once CI uses it.
-     #[arg(long)]
--    base: Option<PathBuf>,
-+    base: PathBuf,
- }
++            use ratchet::RatchetState::*;
+             use AttributeInfo::*;
+             use ByNameAttribute::*;
+             use CallPackageVariant::*;
+@@ -166,7 +167,7 @@ pub fn check_values(
  
- fn main() -> ExitCode {
-     let args = Args::parse();
--    match process(args.base.as_deref(), &args.nixpkgs, &[], &mut io::stderr()) {
-+    match process(&args.base, &args.nixpkgs, &[], &mut io::stderr()) {
-         Ok(true) => {
-             eprintln!("{}", "Validated successfully".green());
-             ExitCode::SUCCESS
-@@ -77,7 +75,7 @@ fn main() -> ExitCode {
- /// - `Ok(false)` if there are problems, all of which will be written to `error_writer`.
- /// - `Ok(true)` if there are no problems
- pub fn process<W: io::Write>(
--    base_nixpkgs: Option<&Path>,
-+    base_nixpkgs: &Path,
-     main_nixpkgs: &Path,
-     eval_accessible_paths: &[&Path],
-     error_writer: &mut W,
-@@ -87,18 +85,14 @@ pub fn process<W: io::Write>(
-     let check_result = main_result.result_map(|nixpkgs_version| {
-         // If the main Nixpkgs doesn't have any problems, run the ratchet checks against the base
-         // Nixpkgs
--        if let Some(base) = base_nixpkgs {
--            check_nixpkgs(base, eval_accessible_paths, error_writer)?.result_map(
--                |base_nixpkgs_version| {
--                    Ok(ratchet::Nixpkgs::compare(
--                        Some(base_nixpkgs_version),
--                        nixpkgs_version,
--                    ))
--                },
--            )
--        } else {
--            Ok(ratchet::Nixpkgs::compare(None, nixpkgs_version))
--        }
-+        check_nixpkgs(base_nixpkgs, eval_accessible_paths, error_writer)?.result_map(
-+            |base_nixpkgs_version| {
-+                Ok(ratchet::Nixpkgs::compare(
-+                    base_nixpkgs_version,
-+                    nixpkgs_version,
-+                ))
-+            },
-+        )
-     })?;
- 
-     match check_result {
-@@ -234,9 +228,9 @@ mod tests {
- 
-         let base_path = path.join("base");
-         let base_nixpkgs = if base_path.exists() {
--            Some(base_path.as_path())
-+            base_path.as_path()
-         } else {
--            None
-+            Path::new("tests/empty-base")
-         };
- 
-         // We don't want coloring to mess up the tests
+                     check_result.and(match &call_package_variant {
+                         Auto => Success(ratchet::Package {
+-                            empty_non_auto_called: ratchet::EmptyNonAutoCalled::Valid,
++                            empty_non_auto_called: Tight,
+                         }),
+                         Manual { path, empty_arg } => {
+                             let correct_file = if let Some(call_package_path) = path {
+@@ -179,9 +180,9 @@ pub fn check_values(
+                                 Success(ratchet::Package {
+                                     // Empty arguments for non-auto-called packages are not allowed anymore.
+                                     empty_non_auto_called: if *empty_arg {
+-                                        ratchet::EmptyNonAutoCalled::Invalid
++                                        Loose(ratchet::EmptyNonAutoCalled)
+                                     } else {
+-                                        ratchet::EmptyNonAutoCalled::Valid
++                                        Tight
+                                     },
+                                 })
+                             } else {
 diff --git a/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs b/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs
-index c12f1ead2540..3123f7e0e532 100644
+index 3123f7e0e532..c363f85466e9 100644
 --- a/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs
 +++ b/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs
-@@ -16,26 +16,13 @@ pub struct Nixpkgs {
+@@ -30,7 +30,7 @@ impl Nixpkgs {
+ /// The ratchet value for a single package in `pkgs/by-name`
+ pub struct Package {
+     /// The ratchet value for the check for non-auto-called empty arguments
+-    pub empty_non_auto_called: EmptyNonAutoCalled,
++    pub empty_non_auto_called: RatchetState<EmptyNonAutoCalled>,
+ }
  
- impl Nixpkgs {
-     /// Validates the ratchet checks for Nixpkgs
--    pub fn compare(optional_from: Option<Self>, to: Self) -> Validation<()> {
-+    pub fn compare(from: Self, to: Self) -> Validation<()> {
-         validation::sequence_(
-             // We only loop over the current attributes,
-             // we don't need to check ones that were removed
--            to.packages.into_iter().map(|(name, attr_to)| {
--                let attr_from = if let Some(from) = &optional_from {
--                    from.packages.get(&name)
--                } else {
--                    // This pretends that if there's no base version to compare against, all
--                    // attributes existed without conforming to the new strictness check for
--                    // backwards compatibility.
--                    // TODO: Remove this case. This is only needed because the `--base`
--                    // argument is still optional, which doesn't need to be once CI is updated
--                    // to pass it.
--                    Some(&Package {
--                        empty_non_auto_called: EmptyNonAutoCalled::Invalid,
--                    })
--                };
--                Package::compare(&name, attr_from, &attr_to)
--            }),
-+            to.packages
-+                .into_iter()
-+                .map(|(name, attr_to)| Package::compare(&name, from.packages.get(&name), &attr_to)),
-         )
+ impl Package {
+@@ -44,29 +44,61 @@ impl Package {
      }
  }
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/empty-base/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/empty-base/default.nix
-new file mode 100644
-index 000000000000..af25d1450122
---- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/empty-base/default.nix
-@@ -0,0 +1 @@
-+import ../mock-nixpkgs.nix { root = ./.; }
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/empty-base/pkgs/by-name/README.md b/pkgs/test/nixpkgs-check-by-name/tests/empty-base/pkgs/by-name/README.md
-new file mode 100644
-index 000000000000..e69de29bb2d1
+ 
+-/// The ratchet value of a single package in `pkgs/by-name`
++/// The ratchet state of a generic ratchet check.
++pub enum RatchetState<Context> {
++    /// The ratchet is loose, it can be tightened more.
++    /// In other words, this is the legacy state we're trying to move away from.
++    /// Introducing new instances is now allowed but previous instances will continue to be allowed.
++    /// The `Context` is context for error messages in case a new instance of this state is
++    /// introduced
++    Loose(Context),
++    /// The ratchet is tight, it can't be tightened any further.
++    /// This is either because we already use the latest state, or because the ratchet isn't
++    /// relevant.
++    Tight,
++}
++
++/// A trait for a specific ratchet check for an attribute.
++trait AttributeRatchet: Sized {
++    /// What error to produce in case the ratchet went in the wrong direction
++    fn to_error(name: &str, context: &Self, existed_before: bool) -> NixpkgsProblem;
++
++    /// Compare the previous ratchet state of an attribute to the new state.
++    /// The previous state may be `None` in case the attribute is new.
++    fn compare(
++        name: &str,
++        optional_from: Option<&RatchetState<Self>>,
++        to: &RatchetState<Self>,
++    ) -> Validation<()> {
++        // If we don't have a previous state, enforce a tight ratchet
++        let from = optional_from.unwrap_or(&RatchetState::Tight);
++        match (from, to) {
++            // Always okay to keep it tight or tighten the ratchet
++            (_, RatchetState::Tight) => Success(()),
++
++            // Grandfathering policy for a loose ratchet
++            (RatchetState::Loose { .. }, RatchetState::Loose { .. }) => Success(()),
++
++            // Loosening a ratchet is now allowed
++            (RatchetState::Tight, RatchetState::Loose(context)) => {
++                Self::to_error(name, context, optional_from.is_some()).into()
++            }
++        }
++    }
++}
++
++/// The ratchet value of an attribute
+ /// for the non-auto-called empty argument check of a single.
+ ///
+ /// This checks that packages defined in `pkgs/by-name` cannot be overridden
+ /// with an empty second argument like `callPackage ... { }`.
+-#[derive(PartialEq, PartialOrd)]
+-pub enum EmptyNonAutoCalled {
+-    Invalid,
+-    Valid,
+-}
++pub struct EmptyNonAutoCalled;
+ 
+-impl EmptyNonAutoCalled {
+-    /// Validates the non-auto-called empty argument ratchet check for a single package defined in `pkgs/by-name`
+-    fn compare(name: &str, optional_from: Option<&Self>, to: &Self) -> Validation<()> {
+-        let from = optional_from.unwrap_or(&Self::Valid);
+-        if to >= from {
+-            Success(())
+-        } else {
+-            NixpkgsProblem::WrongCallPackage {
+-                relative_package_file: structure::relative_file_for_package(name),
+-                package_name: name.to_owned(),
+-            }
+-            .into()
++impl AttributeRatchet for EmptyNonAutoCalled {
++    fn to_error(name: &str, _context: &Self, _existed_before: bool) -> NixpkgsProblem {
++        NixpkgsProblem::WrongCallPackage {
++            relative_package_file: structure::relative_file_for_package(name),
++            package_name: name.to_owned(),
+         }
+     }
+ }

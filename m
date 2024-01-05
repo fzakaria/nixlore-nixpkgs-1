@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-dap-rr: init at 2024-07-10
-Date: Fri, 05 Jan 2024 15:23:26 +0000
-Message-ID: <278871.c1878843962@nixpkgs.nixlore.dev>
-In-Reply-To: <278871@nixpkgs.nixlore.dev>
-References: <278871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update email address for getpsyched
+Date: Fri, 05 Jan 2024 15:25:05 +0000
+Message-ID: <278934.r1806166593@nixpkgs.nixlore.dev>
+In-Reply-To: <278934@nixpkgs.nixlore.dev>
+References: <278934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278871#issuecomment-1878843962
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278934#pullrequestreview-1806166593
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> looks like this depends at least on nvim-dap. Apparently it can work without telescope. And what about rr ? can it find it ok on nixos ?
+Approved.
 
-Yes indeed. I wonder how to properly add them. Is it right to put them in `dependencies` ?
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

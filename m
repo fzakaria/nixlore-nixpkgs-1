@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oneVPL for intel gpus
-Date: Thu, 04 Jan 2024 01:52:17 +0000
-Message-ID: <264621.c1876202700@nixpkgs.nixlore.dev>
-In-Reply-To: <264621@nixpkgs.nixlore.dev>
-References: <264621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/usbStorage: adapt upstream
+Date: Fri, 05 Jan 2024 08:30:51 +0000
+Message-ID: <265030.c1878302725@nixpkgs.nixlore.dev>
+In-Reply-To: <265030@nixpkgs.nixlore.dev>
+References: <265030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#issuecomment-1876202700
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265030#issuecomment-1878302725
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's been a while since I've done it but it should be a matter of declaring multiple outputs (default output to be installed first; `bin` in most cases) and then passing them as configureFlags via `placeholder`.
+Can you merge this @AndersonTorres ?

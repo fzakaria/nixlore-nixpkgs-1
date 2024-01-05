@@ -1,25 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonInterpreters.pypy39_prebuilt: fix `tests` eval
-Date: Fri, 05 Jan 2024 16:54:53 +0000
-Message-ID: <278950.rc1443118061@nixpkgs.nixlore.dev>
-In-Reply-To: <278950.rc1443096759@nixpkgs.nixlore.dev>
-References: <278950@nixpkgs.nixlore.dev> <278950.rc1443096759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goflow2: 2.0.0 -> 2.1.0
+Date: Fri, 05 Jan 2024 16:54:55 +0000
+Message-ID: <278582.r1806393208@nixpkgs.nixlore.dev>
+In-Reply-To: <278582@nixpkgs.nixlore.dev>
+References: <278582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278950#discussion_r1443118061
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278582#pullrequestreview-1806393208
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/tests.nix b/pkgs/development/interpreters/python/tests.nix
-> @@ -138,7 +138,9 @@ let
->      # test-overrideScope = let
->      #  myPackages = python.pkgs.overrideScope extension;
->      # in assert myPackages.foobar == myPackages.numpy; myPackages.python.withPackages(ps: with ps; [ foobar ]);
-> -  } // lib.optionalAttrs (python ? pythonAttr) {
-> +    #
-> +    # Note: `pythonInterpreters.pypy39_prebuilt.pythonAttr` has `pythonAttr == null`.
-> +  } // lib.optionalAttrs (python ? pythonAttr && python.pythonAttr != null) {
+Approved.
 
-Okay. So should we have a `is_prebuilt = python: ...` lambda? And then the comment explaining we cannot use pypy prebuilt...because for some reason we do not have that attribute set?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

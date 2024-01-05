@@ -1,49 +1,108 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openexr: 2.5.8 -> 2.5.10
-Date: Fri, 05 Jan 2024 19:55:48 +0000
-Message-ID: <278994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openexr: 2.5.8 -> 2.5.10
+Date: Fri, 05 Jan 2024 19:55:49 +0000
+Message-ID: <278994.patch.c91356ff9799@nixpkgs.nixlore.dev>
+In-Reply-To: <278994@nixpkgs.nixlore.dev>
+References: <278994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278994/commits/c91356ff9799ef31627b071ba65aeed0065e0bfd
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #278713.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/libraries/openexr/default.nix |  7 ++-
+ .../libraries/openexr/gcc-13.patch            | 46 ++++++++-----------
+ 2 files changed, 22 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278994
-base-commit: b5eb6663413b8ef5914db6f8ef0060f0e63e367b
+diff --git a/pkgs/development/libraries/openexr/default.nix b/pkgs/development/libraries/openexr/default.nix
+index 1a135fa6d4a8..6d45ca33e982 100644
+--- a/pkgs/development/libraries/openexr/default.nix
++++ b/pkgs/development/libraries/openexr/default.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "openexr";
+-  version = "2.5.8";
++  version = "2.5.10";
+ 
+   outputs = [ "bin" "dev" "out" "doc" ];
+ 
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     owner = "AcademySoftwareFoundation";
+     repo = "openexr";
+     rev = "v${version}";
+-    sha256 = "sha256-N7XdDaDsYdx4TXvHplQDTvhHNUmW5rntdaTKua4C0es=";
++    hash = "sha256-xdC+T79ZQBx/XhuIXtP93Roj0N9lF+E65ReEKQ4kIsg=";
+   };
+ 
+   patches = [
+@@ -36,8 +36,7 @@ stdenv.mkDerivation rec {
+       sha256 = "sha256-DrpldpNgN5pWKzIuuPIrynGX3EpP8YhJlu+lLfNFGxQ=";
+     })
+ 
+-    # Backport gcc-13 fix:
+-    #   https://github.com/AcademySoftwareFoundation/openexr/pull/1264
++    # GCC 13 fixes
+     ./gcc-13.patch
+   ];
+ 
+diff --git a/pkgs/development/libraries/openexr/gcc-13.patch b/pkgs/development/libraries/openexr/gcc-13.patch
+index d508b6028f76..6264a8df2433 100644
+--- a/pkgs/development/libraries/openexr/gcc-13.patch
++++ b/pkgs/development/libraries/openexr/gcc-13.patch
+@@ -1,33 +1,25 @@
+-https://github.com/AcademySoftwareFoundation/openexr/pull/1264
+-https://github.com/AcademySoftwareFoundation/openexr/commit/d0088a3c6943a9a53fc24e29885414d082d531fe.patch
++From 8aa103fe6e815514990e59708468eabc36f7f332 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?=C3=A9clairevoyant?=
++ <848000+eclairevoyant@users.noreply.github.com>
++Date: Fri, 5 Jan 2024 18:12:16 -0500
++Subject: [PATCH] gcc13
+ 
+---- a/OpenEXR/IlmImf/ImfDwaCompressor.cpp
+-+++ b/OpenEXR/IlmImf/ImfDwaCompressor.cpp
+-@@ -159,6 +159,7 @@
+- #include <limits>
+- 
+- #include <cstddef>
+-+#include <cstdint>
+- 
+- 
+- // Windows specific addition to prevent the indirect import of the redefined min/max macros
+---- a/OpenEXR/IlmImf/ImfHuf.cpp
+-+++ b/OpenEXR/IlmImf/ImfHuf.cpp
+-@@ -53,6 +53,7 @@
+- #include <cstring>
+- #include <cassert>
++---
++ OpenEXR/IlmImf/ImfTiledMisc.cpp | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/OpenEXR/IlmImf/ImfTiledMisc.cpp b/OpenEXR/IlmImf/ImfTiledMisc.cpp
++index 06ea3144..749537d4 100644
++--- a/OpenEXR/IlmImf/ImfTiledMisc.cpp
+++++ b/OpenEXR/IlmImf/ImfTiledMisc.cpp
++@@ -46,6 +46,7 @@
++ #include <ImfTileDescription.h>
+  #include <algorithm>
++ #include <limits>
+ +#include <cstdint>
+  
+- 
+- using namespace std;
+---- a/OpenEXR/IlmImf/ImfMisc.cpp
+-+++ b/OpenEXR/IlmImf/ImfMisc.cpp
+-@@ -52,6 +52,7 @@
+- #include <ImfConvert.h>
+- #include <ImfPartType.h>
+- #include <ImfTileDescription.h>
+-+#include <cstdint>
+  #include "ImfNamespace.h"
+  
+- OPENEXR_IMF_INTERNAL_NAMESPACE_SOURCE_ENTER
++-- 
++2.42.0
++

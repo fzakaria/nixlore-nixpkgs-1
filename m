@@ -1,38 +1,34 @@
-From: "running-grass" <hi@grass.show>
+From: "adam248" <adam248@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anytype: 0.37.0 -> 0.37.3
-Date: Fri, 05 Jan 2024 03:09:53 +0000
-Message-ID: <278826.patch.60a04bf3809e@nixpkgs.nixlore.dev>
-In-Reply-To: <278826@nixpkgs.nixlore.dev>
-References: <278826@nixpkgs.nixlore.dev>
+Subject: Package request: AnthemScore
+Date: Fri, 05 Jan 2024 03:20:34 +0000
+Message-ID: <278827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278826/commits/60a04bf3809e2865907a0090914e3db1e489d23e
-X-GitHub-Login: running-grass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278827
+X-GitHub-Login: adam248
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anytype/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+# AnthemScore
 
-diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-index c7c480d0ac23..b995607975c9 100644
---- a/pkgs/by-name/an/anytype/package.nix
-+++ b/pkgs/by-name/an/anytype/package.nix
-@@ -2,13 +2,13 @@
- 
- let
-   pname = "anytype";
--  version = "0.37.0";
-+  version = "0.37.3";
-   name = "Anytype-${version}";
-   nameExecutable = pname;
-   src = fetchurl {
-     url = "https://github.com/anyproto/anytype-ts/releases/download/v${version}/${name}.AppImage";
-     name = "Anytype-${version}.AppImage";
--    sha256 = "sha256-Z46GTcJoaqvjVuxUP+OuxD32KM0NQISWMlv3uco5r6g=";
-+    sha256 = "sha256-W3p67L07XOEtXYluI+TvggXBdaNRadypZc9MO6QTh4M=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit name src; };
- in
+**Project description**
+
+AnthemScore is software for automatic music transcription. Convert audio files like MP3 and WAV into sheet music or guitar tab using AI. No subscription required—buy once and use forever on your PC for Windows, Mac, or Linux. It has a free 30-day trial.
+
+**Metadata**
+
+* homepage URL: https://www.lunaverus.com/
+* source URL: https://www.lunaverus.com/download/old
+* license: unfree - https://www.lunaverus.com/tos
+* platforms: Linux & Darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/278827

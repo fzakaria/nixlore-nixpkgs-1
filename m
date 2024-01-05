@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] dataexplorer: 3.8.0 -> 3.8.3
-Date: Fri, 05 Jan 2024 17:14:55 +0000
-Message-ID: <278764.merged.1704474895@nixpkgs.nixlore.dev>
-In-Reply-To: <278764@nixpkgs.nixlore.dev>
-References: <278764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gurk-rs: 0.4.0 -> 0.4.2
+Date: Fri, 05 Jan 2024 17:15:00 +0000
+Message-ID: <278963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278764
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278963
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 424eb66e5a885d45f99f3866a607569d5ce345e1.
+SignalCorp's servers will no longer allow new registrations using the libraries locked down by version 0.4.0, so this upgrade is required for all newly-enrolled devices.
+
+The error message produced by v0.4.0 is quite cryptic and hidden by default.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278963
+base-commit: aaf69db7740417c8267844c023539f6b7952bb66

@@ -1,77 +1,91 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: trivialBuild should retire in favor of melpaBuild
-Date: Fri, 05 Jan 2024 16:08:42 +0000
-Message-ID: <278925.c1878908083@nixpkgs.nixlore.dev>
-In-Reply-To: <278925@nixpkgs.nixlore.dev>
-References: <278925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 1.21.0 -> 1.22.0
+Date: Fri, 05 Jan 2024 16:09:27 +0000
+Message-ID: <278880.r1806249584@nixpkgs.nixlore.dev>
+In-Reply-To: <278880@nixpkgs.nixlore.dev>
+References: <278880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278925#issuecomment-1878908083
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278880#pullrequestreview-1806249584
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Example: I have tried to update sunrise-commander:
-```nix
-{ lib
-, elpaBuild
-, fetchFromGitHub
-, emacs
-}:
+Approved.
 
-elpaBuild {
-  pname = "sunrise-commander";
-  ename = "sunrise-commander";
-  version = "unstable-2021-09-27";
+Result of `nixpkgs-review pr 278880` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  src = fetchFromGitHub {
-    owner = "sunrise-commander";
-    repo = "sunrise-commander";
-    rev = "16e6df7e86c7a383fb4400fae94af32baf9cb24e";
-    hash = "sha256-D36qiRi5OTZrBtJ/bD/javAWizZ8NLlC/YP4rdLCSsw=";
-  };
+  15 packages built:
 
-  packageRequires = [
-    emacs
-  ];
+- aba
+- celeste
+- cosmic-applets
+- cosmic-edit
+- cosmic-greeter
+- cosmic-icons
+- cosmic-panel
+- cosmic-settings
+- cosmic-term
+- dogdns
+- dogdns.man
+- just
+- just.doc
+- just.man
+- kabeljau
 
-  meta = {
-    homepage = "https://github.com/sunrise-commander/sunrise-commander/";
-    description = "Orthodox (two-pane) file manager for Emacs";
-    license = lib.licenses.gpl3Plus;
-    maintainers = [ lib.maintainers.AndersonTorres ];
-    platforms = lib.platforms.all;
-  };
-}
-```
-The error log:
-```txt
-emacs-sunrise-commander-unstable> Running phase: installPhase
-emacs-sunrise-commander-unstable> Error: file-error ("Read error" "Is a directory" "/nix/store/da7c3cm3m6m0in0c6d28m25r2qc585b5-source")
-emacs-sunrise-commander-unstable>   mapbacktrace(#f(compiled-function (evald func args flags) #<bytecode -0xcc6be0a6510e41>))
-emacs-sunrise-commander-unstable>   debug-early-backtrace()
-emacs-sunrise-commander-unstable>   debug-early(error (file-error "Read error" "Is a directory" "/nix/store/da7c3cm3m6m0in0c6d28m25r2qc585b5-source"))
-emacs-sunrise-commander-unstable>   insert-file-contents("/nix/store/da7c3cm3m6m0in0c6d28m25r2qc585b5-source")
-emacs-sunrise-commander-unstable>   (if is-tar (insert-file-contents-literally file) (insert-file-contents file))
-emacs-sunrise-commander-unstable>   (progn (if is-tar (insert-file-contents-literally file) (insert-file-contents file)) (if is-tar (progn (tar-mode))) (elpa2nix-install-from-buffer))
-emacs-sunrise-commander-unstable>   (unwind-protect (progn (if is-tar (insert-file-contents-literally file) (insert-file-contents file)) (if is-tar (progn (tar-mode))) (elpa2nix-install-from-buffer)) (and (buffer-name temp-buffer) (kill-buffer temp-buffer)))
-emacs-sunrise-commander-unstable>   (save-current-buffer (set-buffer temp-buffer) (unwind-protect (progn (if is-tar (insert-file-contents-literally file) (insert-file-contents file)) (if is-tar (progn (tar-mode))) (elpa2nix-install-from-buffer)) (and (buffer-name temp-buffer) (kill-buffer temp-buffer))))
-emacs-sunrise-commander-unstable>   (let ((temp-buffer (generate-new-buffer " *temp*" t))) (save-current-buffer (set-buffer temp-buffer) (unwind-protect (progn (if is-tar (insert-file-contents-literally file) (insert-file-contents file)) (if is-tar (progn (tar-mode))) (elpa2nix-install-from-buffer)) (and (buffer-name temp-buffer) (kill-buffer temp-buffer)))))
-emacs-sunrise-commander-unstable>   (let ((is-tar (string-match "\\.tar\\'" file))) (let ((temp-buffer (generate-new-buffer " *temp*" t))) (save-current-buffer (set-buffer temp-buffer) (unwind-protect (progn (if is-tar (insert-file-contents-literally file) (insert-file-contents file)) (if is-tar (progn (tar-mode))) (elpa2nix-install-from-buffer)) (and (buffer-name temp-buffer) (kill-buffer temp-buffer))))))
-emacs-sunrise-commander-unstable>   elpa2nix-install-file("/nix/store/da7c3cm3m6m0in0c6d28m25r2qc585b5-source")
-emacs-sunrise-commander-unstable>   (progn (setq package-user-dir elpa) (elpa2nix-install-file archive))
-emacs-sunrise-commander-unstable>   (let ((archive x0) (elpa x2)) (progn (setq package-user-dir elpa) (elpa2nix-install-file archive)))
-emacs-sunrise-commander-unstable>   (if (null x3) (let ((archive x0) (elpa x2)) (progn (setq package-user-dir elpa) (elpa2nix-install-file archive))))
-emacs-sunrise-commander-unstable>   (let* ((x2 (car-safe x1)) (x3 (cdr-safe x1))) (if (null x3) (let ((archive x0) (elpa x2)) (progn (setq package-user-dir elpa) (elpa2nix-install-file archive)))))
-emacs-sunrise-commander-unstable>   (if (consp x1) (let* ((x2 (car-safe x1)) (x3 (cdr-safe x1))) (if (null x3) (let ((archive x0) (elpa x2)) (progn (setq package-user-dir elpa) (elpa2nix-install-file archive))))))
-emacs-sunrise-commander-unstable>   (let* ((x0 (car-safe command-line-args-left)) (x1 (cdr-safe command-line-args-left))) (if (consp x1) (let* ((x2 (car-safe x1)) (x3 (cdr-safe x1))) (if (null x3) (let ((archive x0) (elpa x2)) (progn (setq package-user-dir elpa) (elpa2nix-install-file archive)))))))
-emacs-sunrise-commander-unstable>   (if (consp command-line-args-left) (let* ((x0 (car-safe command-line-args-left)) (x1 (cdr-safe command-line-args-left))) (if (consp x1) (let* ((x2 (car-safe x1)) (x3 (cdr-safe x1))) (if (null x3) (let ((archive x0) (elpa x2)) (progn (setq package-user-dir elpa) (elpa2nix-install-file archive))))))))
-emacs-sunrise-commander-unstable>   elpa2nix-install-package()
-emacs-sunrise-commander-unstable>   command-line-1(("-l" "/nix/store/4jj63z4v1xp13rh2md053dccq920hd45-elpa2nix.el" "-f" "elpa2nix-install-package" "/nix/store/da7c3cm3m6m0in0c6d28m25r2qc585b5-source" "/nix/store/mv5i7kvw8m1siga6g3n6avbh0qzk71nz-emacs-sunrise-commander-unstable-2021-09-27/share/emacs/site-lisp/elpa"))
-emacs-sunrise-commander-unstable>   command-line()
-emacs-sunrise-commander-unstable>   normal-top-level()
-emacs-sunrise-commander-unstable> Read error: Is a directory, /nix/store/da7c3cm3m6m0in0c6d28m25r2qc585b5-source
-error: builder for '/nix/store/qzdqqh8dfy63jdnhm4n06x0pv97ap53i-emacs-sunrise-commander-unstable-2021-09-27.drv' failed with exit code 255;
+-----
 
-```
+Result of `nixpkgs-review pr 278880` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  13 packages built:
+
+- aba
+- celeste
+- cosmic-applets
+- cosmic-edit
+- cosmic-greeter
+- cosmic-panel
+- cosmic-settings
+- cosmic-term
+- dogdns
+- dogdns.man
+- just
+- just.doc
+- just.man
+
+---
+
+Result of `nixpkgs-review pr 278880` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- celeste
+
+  6 packages built:
+
+- aba
+- dogdns
+- dogdns.man
+- just
+- just.doc
+- just.man
+
+-----
+
+Result of `nixpkgs-review pr 278880` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- celeste
+
+  6 packages built:
+
+- aba
+- dogdns
+- dogdns.man
+- just
+- just.doc
+- just.man
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

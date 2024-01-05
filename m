@@ -1,49 +1,74 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.mushroom: init at 3.2.3
-Date: Fri, 05 Jan 2024 18:42:29 +0000
-Message-ID: <278983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.mushroom: init at 3.2.3
+Date: Fri, 05 Jan 2024 18:42:30 +0000
+Message-ID: <278983.patch.8656287a2507@nixpkgs.nixlore.dev>
+In-Reply-To: <278983@nixpkgs.nixlore.dev>
+References: <278983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278983/commits/8656287a25076908ecf941d937cf0e56c86e66b3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 🍄 Mushroom is a collection of cards for Home Assistant Dashboard UI.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../custom-lovelace-modules/default.nix       |  2 ++
+ .../mushroom/default.nix                      | 35 +++++++++++++++++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278983
-base-commit: 96b277a1653f00f509a20ee2cada5797d4cd4e9a
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
+index 38bfeed576d4..49bdb62ad85e 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
+@@ -8,5 +8,7 @@
+ 
+   mini-media-player = callPackage ./mini-media-player {};
+ 
++  mushroom = callPackage ./mushroom { };
++
+   zigbee2mqtt-networkmap = callPackage ./zigbee2mqtt-networkmap { };
+ }
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix
+new file mode 100644
+index 000000000000..2f114c595192
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildNpmPackage
++, fetchFromGitHub
++}:
++
++buildNpmPackage rec {
++  pname = "mushroom";
++  version = "3.2.3";
++
++  src = fetchFromGitHub {
++    owner = "piitaya";
++    repo = "lovelace-mushroom";
++    rev = "v${version}";
++    hash = "sha256-JGpMcIO8zTjcTqjKWxmVHnshIvBeCy/6UmMT+qTHla4=";
++  };
++
++  npmDepsHash = "sha256-0vSTpCG8AbDaiHW5d5nUgcrfPMt85JHX4KKoWTOgr4g=";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    install -m0644 dist/mushroom.js $out
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    changelog = "https://github.com/piitaya/lovelace-mushroom/releases/tag/v${version}";
++    description = "Mushroom Cards - Build a beautiful dashboard easily";
++    homepage = "https://github.com/piitaya/lovelace-mushroom";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ hexa ];
++  };
++}

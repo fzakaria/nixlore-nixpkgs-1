@@ -1,88 +1,112 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python311Packages.python-openzwave-mqtt: remove
-Date: Fri, 05 Jan 2024 01:18:58 +0000
-Message-ID: <278808.patch.70a5e9c22eb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python311Packages.ukrainealarm: remove
+Date: Fri, 05 Jan 2024 01:18:59 +0000
+Message-ID: <278808.patch.4704eabb5e4a@nixpkgs.nixlore.dev>
 In-Reply-To: <278808@nixpkgs.nixlore.dev>
 References: <278808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278808/commits/70a5e9c22eb75a05c55555e3d4ec8c28ae607ccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278808/commits/4704eabb5e4a57241d8ea80e39b45c7cd8de6bd5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once packaged as a dependency of home-assistants ozw component, it has
-since been removed, so we're dropping it as well.
+Was once a dependency of home-assistant's ukraine_alarm, until it was
+replaced by uasiren.
 ---
- .../python-openzwave-mqtt/default.nix         | 34 -------------------
+ .../python-modules/ukrainealarm/default.nix   | 58 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 36 deletions(-)
- delete mode 100644 pkgs/development/python-modules/python-openzwave-mqtt/default.nix
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 60 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/ukrainealarm/default.nix
 
-diff --git a/pkgs/development/python-modules/python-openzwave-mqtt/default.nix b/pkgs/development/python-modules/python-openzwave-mqtt/default.nix
+diff --git a/pkgs/development/python-modules/ukrainealarm/default.nix b/pkgs/development/python-modules/ukrainealarm/default.nix
 deleted file mode 100644
-index 1138f3820a11..000000000000
---- a/pkgs/development/python-modules/python-openzwave-mqtt/default.nix
+index 4cd4d2a852a9..000000000000
+--- a/pkgs/development/python-modules/ukrainealarm/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
+@@ -1,58 +0,0 @@
 -{ lib
 -, buildPythonPackage
 -, fetchFromGitHub
--, asyncio-mqtt
+-
+-# build time
+-, setuptools-scm
+-
+-# propagates
+-, aiohttp
+-
+-# tests
 -, pytestCheckHook
 -}:
 -
--buildPythonPackage rec {
--  pname = "python-openzwave-mqtt";
--  version = "1.4.0";
+-let
+-  pname = "ukrainealarm";
+-  version = "0.0.1";
+-in
+-
+-buildPythonPackage {
+-  inherit pname version;
 -  format = "setuptools";
 -
 -  src = fetchFromGitHub {
--    owner = "cgarwood";
+-    owner = "PaulAnnekov";
 -    repo = pname;
 -    rev = "v${version}";
--    sha256 = "0zqx00dacs59y4gjr4swrn46c7hrp8a1167bcl270333284m8mqm";
+-    hash = "sha256-0gsxXQiSkJIM/I0VYsjdCCB3NjPr6QJbD/rBkGrwtW8=";
 -  };
 -
+-  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+-
+-  nativeBuildInputs = [
+-    setuptools-scm
+-  ];
+-
 -  propagatedBuildInputs = [
--    asyncio-mqtt
+-    aiohttp
 -  ];
 -
 -  nativeCheckInputs = [
 -    pytestCheckHook
 -  ];
 -
+-  pythonImportsCheck = [
+-    "ukrainealarm"
+-    "ukrainealarm.client"
+-  ];
+-
 -  meta = with lib; {
--    description = "Python wrapper for OpenZWave's MQTT daemon";
--    homepage = "https://github.com/cgarwood/python-openzwave-mqtt";
--    license = licenses.asl20;
+-    changelog = "https://github.com/PaulAnnekov/ukrainealarm/releases/tag/v${version}";
+-    description = "Implements api.ukrainealarm.com API that returns info about Ukraine air raid alarms";
+-    homepage = "https://github.com/PaulAnnekov/ukrainealarm";
+-    license = licenses.mit;
 -    maintainers = with maintainers; [ hexa ];
 -  };
 -}
+-
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index b455dbd3236d..2a9850f2e41d 100644
+index 2a9850f2e41d..a21ed3ee6be0 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -364,6 +364,7 @@ mapAliases ({
-   pytestrunner = pytest-runner; # added 2021-01-04
-   python-forecastio = throw "python-forecastio has been removed, as the Dark Sky service was shut down."; # added 2023-04-05
-   python-igraph = igraph; # added 2021-11-11
-+  python-openzwave-mqtt = throw "python-openzwave was removed, as it was packaged as a dependency of home-assistant, which it is no longer."; # added 2024-01-05
-   python_docs_theme = python-docs-theme; # added 2023-11-04
-   python_fedora = python-fedora; # added 2023-11-15
-   python_keyczar = throw "python_keyczar has been removed because it's been archived upstream and deprecated"; # added 2023-05-16
+@@ -459,6 +459,7 @@ mapAliases ({
+   tvnamer = throw "tvnamer was moved to pkgs.tvnamer"; # added 2021-07-05
+   types-cryptography = throw "types-cryptography has been removed because it is obsolete since cryptography version 3.4.4."; # added 2022-05-30
+   types-paramiko = throw "types-paramiko has been removed because it was unused."; # added 2022-05-30
++  ukrainealarm = throw "ukrainealarm has been removed, as it has been replaced as a home-assistant dependency by uasiren."; # added 2024-01-05
+   unittest2 = throw "unittest2 has been removed as it's a backport of unittest that's unmaintained and not needed beyond Python 3.4."; # added 2022-12-01
+   uproot3 = throw "uproot3 has been removed, use uproot instead"; # added 2022-12-13
+   uproot3-methods = throw "uproot3-methods has been removed"; # added 2022-12-13
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c32cab42db13..4ffea4a1c35f 100644
+index 4ffea4a1c35f..ae0d9865be74 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9543,8 +9543,6 @@ self: super: with self; {
+@@ -15521,8 +15521,6 @@ self: super: with self; {
  
-   python-opensky = callPackage ../development/python-modules/python-opensky { };
+   ukpostcodeparser = callPackage ../development/python-modules/ukpostcodeparser { };
  
--  python-openzwave-mqtt = callPackage ../development/python-modules/python-openzwave-mqtt { };
+-  ukrainealarm = callPackage ../development/python-modules/ukrainealarm { };
 -
-   python-owasp-zap-v2-4 = callPackage ../development/python-modules/python-owasp-zap-v2-4 { };
+   ulid-transform = callPackage ../development/python-modules/ulid-transform { };
  
-   python-pptx = callPackage ../development/python-modules/python-pptx { };
+   ultraheat-api = callPackage ../development/python-modules/ultraheat-api { };

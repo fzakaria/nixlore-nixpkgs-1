@@ -1,48 +1,78 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mollysocket: init at 1.3.0, nixos/mollysocket: init
-Date: Fri, 05 Jan 2024 18:33:29 +0000
-Message-ID: <278981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mollysocket: init at 1.3.0
+Date: Fri, 05 Jan 2024 18:33:30 +0000
+Message-ID: <278981.patch.d39618aa2d76@nixpkgs.nixlore.dev>
+In-Reply-To: <278981@nixpkgs.nixlore.dev>
+References: <278981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278981/commits/d39618aa2d7614cd6ccec9847c47a96655802eaa
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-UnifiedPush support for Signal
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mo/mollysocket/package.nix | 53 +++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/mo/mollysocket/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278981
-base-commit: b2245daba6d9b667166b54921d370f937ca60902
+diff --git a/pkgs/by-name/mo/mollysocket/package.nix b/pkgs/by-name/mo/mollysocket/package.nix
+new file mode 100644
+index 000000000000..9a36ce380ff0
+--- /dev/null
++++ b/pkgs/by-name/mo/mollysocket/package.nix
+@@ -0,0 +1,53 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, openssl
++, sqlite
++, stdenv
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "mollysocket";
++  version = "1.3.0";
++
++  src = fetchFromGitHub {
++    owner = "mollyim";
++    repo = "mollysocket";
++    rev = version;
++    hash = "sha256-eFvRjGUQ1AU+kXUp6YALm1lqhTMY2DxvFuf+MHCL38c=";
++  };
++
++  cargoHash = "sha256-3UwvnbHH6v1fJyivdU55GmJ2/+RSqXfBKIcOARASWbE=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++    sqlite
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++  ];
++
++  checkFlags = [
++    # tests interact with Signal servers
++    "--skip=config::tests::check_wildcard_endpoint"
++    "--skip=utils::post_allowed::tests::test_allowed"
++    "--skip=utils::post_allowed::tests::test_not_allowed"
++    "--skip=utils::post_allowed::tests::test_post"
++    "--skip=ws::tls::tests::connect_untrusted_server"
++    "--skip=ws::tls::tests::connect_trusted_server"
++  ];
++
++  meta = {
++    changelog = "https://github.com/mollyim/mollysocket/releases/tag/${version}";
++    description = "Get Signal notifications via UnifiedPush";
++    homepage = "https://github.com/mollyim/mollysocket";
++    license = lib.licenses.agpl3Plus;
++    mainProgram = "mollysocket";
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}

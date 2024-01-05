@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtkclipblock: init at 0.2.2
-Date: Fri, 05 Jan 2024 13:21:15 +0000
-Message-ID: <272092.c1878651170@nixpkgs.nixlore.dev>
-In-Reply-To: <272092@nixpkgs.nixlore.dev>
-References: <272092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-server: 1.1.8 -> 1.1.9
+Date: Fri, 05 Jan 2024 14:20:47 +0000
+Message-ID: <272296.r1806051960@nixpkgs.nixlore.dev>
+In-Reply-To: <272296@nixpkgs.nixlore.dev>
+References: <272296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272092#issuecomment-1878651170
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272296#pullrequestreview-1806051960
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1358
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>

@@ -1,19 +1,15 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] formatjson5: init at 0.2.6
-Date: Fri, 05 Jan 2024 15:32:18 +0000
-Message-ID: <278690.c1878855922@nixpkgs.nixlore.dev>
-In-Reply-To: <278690@nixpkgs.nixlore.dev>
-References: <278690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-dap-rr: init at 2024-07-10
+Date: Fri, 05 Jan 2024 15:34:23 +0000
+Message-ID: <278871.c1878858890@nixpkgs.nixlore.dev>
+In-Reply-To: <278871@nixpkgs.nixlore.dev>
+References: <278871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278690#issuecomment-1878855922
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278871#issuecomment-1878858890
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278690` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- formatjson5
+if you hardcode the path to "rr" then it works. If you add to propagatedBuildInputs, I am not sure what happens. We would need mechanisms to collect dependencies (eg. vim config, see https://github.com/NixOS/nixpkgs/issues/172538) that the neovim wrapper could inspect and build upon

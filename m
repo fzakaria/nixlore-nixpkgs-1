@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone-scp: 1.6.13 -> 1.6.14
-Date: Fri, 05 Jan 2024 18:03:17 +0000
-Message-ID: <278837.merged.1704477797@nixpkgs.nixlore.dev>
-In-Reply-To: <278837@nixpkgs.nixlore.dev>
-References: <278837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typesense: 0.25.1 -> 0.25.2
+Date: Fri, 05 Jan 2024 18:03:42 +0000
+Message-ID: <278834.r1806542919@nixpkgs.nixlore.dev>
+In-Reply-To: <278834@nixpkgs.nixlore.dev>
+References: <278834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278834#pullrequestreview-1806542919
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1322d4c810f1e9ab1a39a3b9c1c8c18ca72ff09.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

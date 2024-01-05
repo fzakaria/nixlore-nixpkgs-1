@@ -1,29 +1,50 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rust: use lld on pkgsStatic aarch64
-Date: Fri, 05 Jan 2024 18:48:10 +0000
-Message-ID: <278798.rc1443258622@nixpkgs.nixlore.dev>
-In-Reply-To: <278798.patch.92dba4f41c20@nixpkgs.nixlore.dev>
-References: <278798@nixpkgs.nixlore.dev> <278798.patch.92dba4f41c20@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] palemoon-bin: 32.5.1 -> 32.5.2
+Date: Fri, 05 Jan 2024 18:48:54 +0000
+Message-ID: <278986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278798#discussion_r1443258622
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278986
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/lib/default.nix b/pkgs/build-support/rust/lib/default.nix
-> @@ -12,17 +12,25 @@ rec {
->    # hostPlatform-targeted compiler -- for example, `-m64` being
->    # passed on a build=x86_64/host=aarch64 compilation.
->    envVars = let
-> +
-> +    isAarch64Static = platform: platform.isAarch64 && platform.isMusl && platform.isStatic;
+## Description of changes
 
-It's _probably_ not musl-specific, right?  The issue is just static libraries not having dependency information, as I understand it.  But we wouldn't want to link with lld on Darwin, so maybe
+https://www.palemoon.org/releasenotes.shtml
+![image](https://github.com/NixOS/nixpkgs/assets/23431373/3f60d56d-5073-4897-b3c4-4984732141cb)
 
-```suggestion
-    shouldUseLLD = platform: platform.isAarch64 && platform.isStatic && !platform.isDarwin;
-```
+## Things done
 
-I also think we need some explanation of why we're using lld, I guess with a link to the issue.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278986
+base-commit: b002bc51e4913faa89f03b335031799dbc74d69b

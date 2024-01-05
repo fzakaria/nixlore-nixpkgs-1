@@ -1,23 +1,29 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "carleeto" <carleeto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] drbd: 9.19.1 -> 9.27.0 (utils), 9.2.7 kernel driver added
-Date: Fri, 05 Jan 2024 20:47:56 +0000
-Message-ID: <278984.rc1443354396@nixpkgs.nixlore.dev>
-In-Reply-To: <278984.patch.d586d4dcef6f@nixpkgs.nixlore.dev>
-References: <278984@nixpkgs.nixlore.dev> <278984.patch.d586d4dcef6f@nixpkgs.nixlore.dev>
+Subject: Package request: Terasology
+Date: Fri, 05 Jan 2024 20:48:11 +0000
+Message-ID: <279006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278984#discussion_r1443354396
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279006
+X-GitHub-Login: carleeto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27780,7 +27780,7 @@ with pkgs;
->  
->    dmraid = callPackage ../os-specific/linux/dmraid { lvm2 = lvm2_dmeventd; };
->  
-> -  drbd = callPackage ../os-specific/linux/drbd { };
-> +  drbd = callPackage ../os-specific/linux/drbd/utils.nix { };
+**A Minecraft inspired open source voxel game**
 
-Thanks for keeping the pkg name!
+**Metadata**
+
+* homepage URL: https://terasology.org/
+* source URL: https://github.com/MovingBlocks/Terasology
+* license: Apache License 2.0
+* platforms: linux, darwin
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279006

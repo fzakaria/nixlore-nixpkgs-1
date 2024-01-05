@@ -1,34 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Package_Request_=E2=80=94_mise?=
-Date: Fri, 05 Jan 2024 18:12:43 +0000
-Message-ID: <278977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add package s3scanner
+Date: Fri, 05 Jan 2024 18:13:48 +0000
+Message-ID: <278867.rc1443209606@nixpkgs.nixlore.dev>
+In-Reply-To: <278867.patch.2208511ab5f3@nixpkgs.nixlore.dev>
+References: <278867@nixpkgs.nixlore.dev> <278867.patch.2208511ab5f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278977
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278867#discussion_r1443209606
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project Description
+> diff --git a/pkgs/by-name/s3/s3scanner/package.nix b/pkgs/by-name/s3/s3scanner/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Scan for misconfigured S3 buckets across S3-compatible APIs";
+> +    downloadPage = "https://github.com/sa7mon/S3Scanner/releases/tag/v${version}";
+> +    homepage = "https://github.com/sa7mon/s3scanner";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ lavafroth ];
+> +    mainProgram = "s3scanner";
+> +    platforms = platforms.all;
 
-`mise` (pronounced "meez") or "mise-en-place" is a development environment setup tool. The name refers to a French culinary phrase that roughly translates to "setup" or "put in place". The idea is that before one begins cooking, they should have all their utensils and ingredients ready to go in their place.
+```suggestion
+```
 
-> Notice there is already a package for this tool, under the former name: `rtx`. Some [history](https://mise.jdx.dev/rtx.html) for the name change.
-
-## Metadata
-
-* Homepage URL: https://mise.jdx.dev/rtx.html
-* Source URL: https://github.com/jdx/mise
-* License: MIT
-* Platforms: Linux, Darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/278977
+Because Go does not run in all packages.

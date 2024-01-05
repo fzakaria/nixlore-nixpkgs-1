@@ -1,19 +1,17 @@
-From: "zaldnoay" <zaldnoay@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frp: use toml configFile
-Date: Fri, 05 Jan 2024 02:34:38 +0000
-Message-ID: <274418.r1805276473@nixpkgs.nixlore.dev>
-In-Reply-To: <274418@nixpkgs.nixlore.dev>
-References: <274418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maptool: 1.13.2 -> 1.14.3
+Date: Fri, 05 Jan 2024 02:55:19 +0000
+Message-ID: <274378.c1878054323@nixpkgs.nixlore.dev>
+In-Reply-To: <274378@nixpkgs.nixlore.dev>
+References: <274378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274418#pullrequestreview-1805276473
-X-GitHub-Login: zaldnoay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274378#issuecomment-1878054323
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Looks good!
-
-Reviewed-by: zaldnoay <zaldnoay@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3214

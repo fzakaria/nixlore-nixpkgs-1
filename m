@@ -1,15 +1,17 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfig: lines not visible while drawing them
-Date: Fri, 05 Jan 2024 13:02:17 +0000
-Message-ID: <276241.c1878629151@nixpkgs.nixlore.dev>
-In-Reply-To: <276241@nixpkgs.nixlore.dev>
-References: <276241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colstr: init at 1.0.0
+Date: Fri, 05 Jan 2024 13:20:47 +0000
+Message-ID: <276491.r1805956868@nixpkgs.nixlore.dev>
+In-Reply-To: <276491@nixpkgs.nixlore.dev>
+References: <276491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276241#issuecomment-1878629151
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276491#pullrequestreview-1805956868
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream implemented a fix.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

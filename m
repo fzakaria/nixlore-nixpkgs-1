@@ -1,41 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] cinnamon.folder-color-switcher: 1.6.1 -> 1.6.2
-Date: Fri, 05 Jan 2024 13:22:12 +0000
-Message-ID: <278929.patch.5eb7670db880@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] cinnamon.pix: 3.2.1 -> 3.2.2
+Date: Fri, 05 Jan 2024 13:22:13 +0000
+Message-ID: <278929.patch.82d26ba26e8a@nixpkgs.nixlore.dev>
 In-Reply-To: <278929@nixpkgs.nixlore.dev>
 References: <278929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278929/commits/5eb7670db880e38765a348e4b827dbe1db34754b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278929/commits/82d26ba26e8a277184d616fbad7a54d0752bf991
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/folder-color-switcher/compare/ebab2114649cc688a05e30857f6706f16fe82307...18102c72ba072cd83ccee69e9051e87e93cab01a
+https://github.com/linuxmint/pix/compare/3.2.1...3.2.2
 ---
- pkgs/desktops/cinnamon/folder-color-switcher/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/cinnamon/pix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/folder-color-switcher/default.nix b/pkgs/desktops/cinnamon/folder-color-switcher/default.nix
-index 69a3aade31d7..d0feadedbf33 100644
---- a/pkgs/desktops/cinnamon/folder-color-switcher/default.nix
-+++ b/pkgs/desktops/cinnamon/folder-color-switcher/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/desktops/cinnamon/pix/default.nix b/pkgs/desktops/cinnamon/pix/default.nix
+index d7e320d1a64b..219a0216437d 100644
+--- a/pkgs/desktops/cinnamon/pix/default.nix
++++ b/pkgs/desktops/cinnamon/pix/default.nix
+@@ -33,13 +33,13 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "folder-color-switcher";
--  version = "1.6.1";
-+  version = "1.6.2";
+ stdenv.mkDerivation rec {
+   pname = "pix";
+-  version = "3.2.1";
++  version = "3.2.2";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
      repo = pname;
-     # They don't really do tags, this is just a named commit.
--    rev = "ebab2114649cc688a05e30857f6706f16fe82307";
--    sha256 = "sha256-/VbgFuSoeDIiJG4owXbn7yT0ILrAdKkkhSkScnnJa+8=";
-+    rev = "18102c72ba072cd83ccee69e9051e87e93cab01a";
-+    sha256 = "sha256-o2+KfHwPvoqDMBa9C/Sm/grDf0GWcjx2OtT4rhnCk5Q=";
+     rev = version;
+-    sha256 = "sha256-ufm8f0mR35fGFOAL89MH6z88n3ZHG0IcQzIFrUjSQ1c=";
++    sha256 = "sha256-tRndJjUw/k5mJPFTBMfW88Mvp2wZtC3RUzyS8bBO1jc=";
    };
  
    nativeBuildInputs = [

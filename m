@@ -1,111 +1,106 @@
 From: "jwijenbergh" <jeroenwijenbergh@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3.pkgs.eduvpn-common: init at 1.2.0
-Date: Fri, 05 Jan 2024 15:12:40 +0000
-Message-ID: <278944.patch.1cc286713d12@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] eduvpn-client: init at 4.2.0
+Date: Fri, 05 Jan 2024 15:12:41 +0000
+Message-ID: <278944.patch.243ec9a4e70c@nixpkgs.nixlore.dev>
 In-Reply-To: <278944@nixpkgs.nixlore.dev>
 References: <278944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278944/commits/1cc286713d12881b008389b77b4a3693fff6cd41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278944/commits/243ec9a4e70ca6cd8158317c248766f86e389047
 X-GitHub-Login: jwijenbergh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/eduvpn-common/default.nix  | 39 +++++++++++++++++++
- .../eduvpn-common/use-nix-lib.patch           | 25 ++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/eduvpn-common/default.nix
- create mode 100644 pkgs/development/python-modules/eduvpn-common/use-nix-lib.patch
+ .../ed/eduvpn-client/nix-python-prefix.patch  | 13 ++++
+ pkgs/by-name/ed/eduvpn-client/package.nix     | 60 +++++++++++++++++++
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/ed/eduvpn-client/nix-python-prefix.patch
+ create mode 100644 pkgs/by-name/ed/eduvpn-client/package.nix
 
-diff --git a/pkgs/development/python-modules/eduvpn-common/default.nix b/pkgs/development/python-modules/eduvpn-common/default.nix
+diff --git a/pkgs/by-name/ed/eduvpn-client/nix-python-prefix.patch b/pkgs/by-name/ed/eduvpn-client/nix-python-prefix.patch
 new file mode 100644
-index 000000000000..8dfce8d9ebb2
+index 000000000000..4d5fc53b0993
 --- /dev/null
-+++ b/pkgs/development/python-modules/eduvpn-common/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/ed/eduvpn-client/nix-python-prefix.patch
+@@ -0,0 +1,13 @@
++diff --git a/eduvpn/utils.py b/eduvpn/utils.py
++index db0bf0c..76fc52a 100644
++--- a/eduvpn/utils.py
+++++ b/eduvpn/utils.py
++@@ -69,7 +69,7 @@ def get_prefix() -> str:
++     """
++     target = "share/eduvpn/builder/mainwindow.ui"
++     local = path.dirname(path.dirname(path.abspath(__file__)))
++-    options = [local, path.expanduser("~/.local"), "/usr/local", prefix]
+++    options = ["@out@"]
++     for option in options:
++         logger.debug(f"looking for '{target}' in '{option}'")
++         if path.isfile(path.join(option, target)):
+diff --git a/pkgs/by-name/ed/eduvpn-client/package.nix b/pkgs/by-name/ed/eduvpn-client/package.nix
+new file mode 100644
+index 000000000000..a68ed0474536
+--- /dev/null
++++ b/pkgs/by-name/ed/eduvpn-client/package.nix
+@@ -0,0 +1,60 @@
 +{ lib
-+, buildPythonPackage
-+, callPackage
 +, fetchurl
-+, libeduvpn-common
-+, selenium
-+, setuptools
++, gdk-pixbuf
++, gobject-introspection
++, gtk3
++, libnotify
++, libsecret
++, networkmanager
++, python3Packages
++, wrapGAppsHook
 +}:
 +
-+buildPythonPackage rec {
-+  inherit (libeduvpn-common) version src;
-+  pname = "eduvpn-common";
++python3Packages.buildPythonApplication rec {
++  pname = "eduvpn-client";
++  version = "4.2.0";
 +
-+  sourceRoot = "${pname}-${version}/wrappers/python";
++  src = fetchurl {
++    url = "https://github.com/eduvpn/python-${pname}/releases/download/${version}/python-${pname}-${version}.tar.xz";
++    hash = "sha256-W5z0ykrwWANZmW+lQt6m+BmYPI0cutsamx8V2JrpeHA=";
++  };
 +
-+  patches = [ ./use-nix-lib.patch ];
++  nativeBuildInputs = [
++    gdk-pixbuf
++    gobject-introspection
++    wrapGAppsHook
++  ];
 +
-+  postPatch = ''
-+    substituteInPlace eduvpn_common/loader.py \
-+                      --subst-var-by libeduvpn-common ${libeduvpn-common.out}/lib/lib${pname}-${version}.so
-+  '';
++  buildInputs = [
++    gtk3
++    libnotify
++    libsecret
++    networkmanager
++  ];
 +
-+  format = "pyproject";
-+
-+  propagatedBuildInputs = [
-+    libeduvpn-common
++  propagatedBuildInputs = with python3Packages; [
++    eduvpn-common
++    pygobject3
 +    setuptools
 +  ];
 +
-+  nativeCheckInputs = [
-+    selenium
++  patches = [ ./nix-python-prefix.patch ];
++
++  postPatch = ''
++    substituteInPlace eduvpn/utils.py --subst-var-by out $out
++  '';
++
++  checkInputs = with python3Packages; [
++    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "eduvpn_common" ];
-+
-+  meta = libeduvpn-common.meta // {
-+    description = "Python wrapper for libeduvpn-common";
++  meta = with lib; {
++    changelog = "https://raw.githubusercontent.com/eduvpn/python-eduvpn-client/${version}/CHANGES.md";
++    description = "Linux client for eduVPN";
++    homepage = "https://github.com/eduvpn/python-eduvpn-client";
++    license = licenses.gpl3Plus;
++    mainProgram = "eduvpn-gui";
++    maintainers = with maintainers; [ benneti jwijenbergh ];
++    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/development/python-modules/eduvpn-common/use-nix-lib.patch b/pkgs/development/python-modules/eduvpn-common/use-nix-lib.patch
-new file mode 100644
-index 000000000000..a8f4975280c2
---- /dev/null
-+++ b/pkgs/development/python-modules/eduvpn-common/use-nix-lib.patch
-@@ -0,0 +1,25 @@
-+diff --git a/eduvpn_common/loader.py b/eduvpn_common/loader.py
-+index 673d180..195f8c1 100644
-+--- a/eduvpn_common/loader.py
-++++ b/eduvpn_common/loader.py
-+@@ -21,6 +21,7 @@ def load_lib() -> CDLL:
-+     :return: The Go shared library loaded with cdll.LoadLibrary from ctypes
-+     :rtype: CDLL
-+     """
-++    return cdll.LoadLibrary("@libeduvpn-common@")
-+     lib_prefixes = defaultdict(
-+         lambda: "lib",
-+         {
-+diff --git a/setup.py b/setup.py
-+index 0d23379..a9d7926 100755
-+--- a/setup.py
-++++ b/setup.py
-+@@ -92,4 +92,6 @@ class bdist_wheel(_bdist_wheel):
-+         self.exports_lib_path = "../../exports/lib"  # default
-+
-+     def run(self):
-++        _bdist_wheel.run(self)
-++        return
-+         self.plat_name_supplied = True  # Force use platform
-+
-+         libpath = getlibpath(self.plat_name)
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6d38976064ce..ea74c5ff11e7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3550,6 +3550,8 @@ self: super: with self; {
-     inherit (pkgs) edlib;
-   };
- 
-+  eduvpn-common = callPackage ../development/python-modules/eduvpn-common { };
-+
-   edward = callPackage ../development/python-modules/edward { };
- 
-   effdet = callPackage ../development/python-modules/effdet { };

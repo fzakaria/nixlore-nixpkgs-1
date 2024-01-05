@@ -1,55 +1,51 @@
-From: "K900" <me@0upti.me>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Revert "python3Packages.python-dbusmock: 0.29.1 -> 0.30.0"
-Date: Fri, 05 Jan 2024 08:04:49 +0000
-Message-ID: <278879.patch.2f4bf203512f@nixpkgs.nixlore.dev>
-In-Reply-To: <278879@nixpkgs.nixlore.dev>
-References: <278879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] just: 1.21.0 -> 1.22.0
+Date: Fri, 05 Jan 2024 08:13:05 +0000
+Message-ID: <278880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278879/commits/2f4bf203512f48ef706993e8409553e45b283fc9
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278880
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit a1b00977718a037079cc434b83761a3f5ee371a2.
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-Fixes fprintd tests for some reason.
+## Description of changes
+Diff: https://github.com/casey/just/compare/refs/tags/1.21.0...1.22.0
+Changelog: https://github.com/casey/just/blob/1.22.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/python-dbusmock/default.nix            | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-dbusmock/default.nix b/pkgs/development/python-modules/python-dbusmock/default.nix
-index 9b0c5a070e7c..7d296d4be06d 100644
---- a/pkgs/development/python-modules/python-dbusmock/default.nix
-+++ b/pkgs/development/python-modules/python-dbusmock/default.nix
-@@ -7,7 +7,6 @@
- , pygobject3
- , bluez
- , networkmanager
--, setuptools
- , setuptools-scm
- , runCommand
- }:
-@@ -21,18 +20,17 @@ let
-   '';
- in buildPythonPackage rec {
-   pname = "python-dbusmock";
--  version = "0.30.0";
--  pyproject = true;
-+  version = "0.29.1";
-+  format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "martinpitt";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-jYlVbxeBXEmKiVvkFGdmChETCKUHllQG53VW4tTa0Tc=";
-+    hash = "sha256-sfvVLPTSTXjwyB0a2NyDIONv01FXZ40nHZwwo3oqI90=";
-   };
- 
-   nativeBuildInputs = [
--    setuptools
-     setuptools-scm
-   ];
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/278880
+base-commit: 26c6b9f5394b2e64649ff18394d61ce5594874e2

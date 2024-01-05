@@ -1,67 +1,77 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/vaultwarden: fix tests
-Date: Fri, 05 Jan 2024 16:04:41 +0000
-Message-ID: <278948.patch.3aa049a06b61@nixpkgs.nixlore.dev>
-In-Reply-To: <278948@nixpkgs.nixlore.dev>
-References: <278948@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: trivialBuild should retire in favor of melpaBuild
+Date: Fri, 05 Jan 2024 16:08:42 +0000
+Message-ID: <278925.c1878908083@nixpkgs.nixlore.dev>
+In-Reply-To: <278925@nixpkgs.nixlore.dev>
+References: <278925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278948/commits/3aa049a06b61503b72dc6337619dd2c6347583c5
-X-GitHub-Login: drgif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278925#issuecomment-1878908083
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/vaultwarden.nix | 29 ++++++++++++++---------------
- 1 file changed, 14 insertions(+), 15 deletions(-)
+Example: I have tried to update sunrise-commander:
+```nix
+{ lib
+, elpaBuild
+, fetchFromGitHub
+, emacs
+}:
 
-diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
-index 04d8f1d686ca..6cfb919c4484 100644
---- a/nixos/tests/vaultwarden.nix
-+++ b/nixos/tests/vaultwarden.nix
-@@ -74,17 +74,14 @@ let
-               )
-               driver.find_element(By.XPATH, "//button[contains(., 'Log in with master password')]").click()
- 
--              wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, 'button#newItemDropdown'))).click()
--              driver.find_element(By.XPATH, "//button[contains(., 'Item')]").click()
-+              # some element obscures it, so it cannot be clicked normally
-+              driver.execute_script("arguments[0].click();", wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, 'button#newItemDropdown'))))
-+              driver.execute_script("arguments[0].click();", driver.find_element(By.XPATH, "//button[contains(., 'Item')]"))
- 
--              driver.find_element(By.CSS_SELECTOR, 'input#name').send_keys(
--                  'secrets'
--              )
--              driver.find_element(By.CSS_SELECTOR, 'input#loginPassword').send_keys(
--                  '${storedPassword}'
--              )
-+              driver.execute_script("arguments[0].setAttribute('value','secrets');", driver.find_element(By.CSS_SELECTOR, 'input#name'))
-+              driver.execute_script("arguments[0].setAttribute('value','${storedPassword}');", driver.find_element(By.CSS_SELECTOR, 'input#loginPassword'))
- 
--              driver.find_element(By.XPATH, "//button[contains(., 'Save')]").click()
-+              driver.execute_script("arguments[0].click();", driver.find_element(By.XPATH, "//button[contains(., 'Save')]"))
-             '';
-       in
-       {
-@@ -205,12 +202,14 @@ let
-               with subtest("sync with the cli"):
-                   client.succeed(f"bw --nointeraction --raw --session {key} sync -f")
- 
--              with subtest("get the password with the cli"):
--                  password = client.wait_until_succeeds(
--                      f"bw --nointeraction --raw --session {key} list items | ${pkgs.jq}/bin/jq -r .[].login.password",
--                      timeout=60
--                  )
--                  assert password.strip() == "${storedPassword}"
-+              # TODO: fix
-+              # with subtest("get the password with the cli"):
-+              #     print(client.succeed(f"bw --nointeraction --raw --session {key} list items"))
-+              #     password = client.wait_until_succeeds(
-+              #         f"bw --nointeraction --raw --session {key} list items | ${pkgs.jq}/bin/jq -r .[].login.password",
-+              #         timeout=60
-+              #     )
-+              #     assert password.strip() == "${storedPassword}"
- 
-               with subtest("Check systemd unit hardening"):
-                   server.log(server.succeed("systemd-analyze security vaultwarden.service | grep -v ✓"))
+elpaBuild {
+  pname = "sunrise-commander";
+  ename = "sunrise-commander";
+  version = "unstable-2021-09-27";
+
+  src = fetchFromGitHub {
+    owner = "sunrise-commander";
+    repo = "sunrise-commander";
+    rev = "16e6df7e86c7a383fb4400fae94af32baf9cb24e";
+    hash = "sha256-D36qiRi5OTZrBtJ/bD/javAWizZ8NLlC/YP4rdLCSsw=";
+  };
+
+  packageRequires = [
+    emacs
+  ];
+
+  meta = {
+    homepage = "https://github.com/sunrise-commander/sunrise-commander/";
+    description = "Orthodox (two-pane) file manager for Emacs";
+    license = lib.licenses.gpl3Plus;
+    maintainers = [ lib.maintainers.AndersonTorres ];
+    platforms = lib.platforms.all;
+  };
+}
+```
+The error log:
+```txt
+emacs-sunrise-commander-unstable> Running phase: installPhase
+emacs-sunrise-commander-unstable> Error: file-error ("Read error" "Is a directory" "/nix/store/da7c3cm3m6m0in0c6d28m25r2qc585b5-source")
+emacs-sunrise-commander-unstable>   mapbacktrace(#f(compiled-function (evald func args flags) #<bytecode -0xcc6be0a6510e41>))
+emacs-sunrise-commander-unstable>   debug-early-backtrace()
+emacs-sunrise-commander-unstable>   debug-early(error (file-error "Read error" "Is a directory" "/nix/store/da7c3cm3m6m0in0c6d28m25r2qc585b5-source"))
+emacs-sunrise-commander-unstable>   insert-file-contents("/nix/store/da7c3cm3m6m0in0c6d28m25r2qc585b5-source")
+emacs-sunrise-commander-unstable>   (if is-tar (insert-file-contents-literally file) (insert-file-contents file))
+emacs-sunrise-commander-unstable>   (progn (if is-tar (insert-file-contents-literally file) (insert-file-contents file)) (if is-tar (progn (tar-mode))) (elpa2nix-install-from-buffer))
+emacs-sunrise-commander-unstable>   (unwind-protect (progn (if is-tar (insert-file-contents-literally file) (insert-file-contents file)) (if is-tar (progn (tar-mode))) (elpa2nix-install-from-buffer)) (and (buffer-name temp-buffer) (kill-buffer temp-buffer)))
+emacs-sunrise-commander-unstable>   (save-current-buffer (set-buffer temp-buffer) (unwind-protect (progn (if is-tar (insert-file-contents-literally file) (insert-file-contents file)) (if is-tar (progn (tar-mode))) (elpa2nix-install-from-buffer)) (and (buffer-name temp-buffer) (kill-buffer temp-buffer))))
+emacs-sunrise-commander-unstable>   (let ((temp-buffer (generate-new-buffer " *temp*" t))) (save-current-buffer (set-buffer temp-buffer) (unwind-protect (progn (if is-tar (insert-file-contents-literally file) (insert-file-contents file)) (if is-tar (progn (tar-mode))) (elpa2nix-install-from-buffer)) (and (buffer-name temp-buffer) (kill-buffer temp-buffer)))))
+emacs-sunrise-commander-unstable>   (let ((is-tar (string-match "\\.tar\\'" file))) (let ((temp-buffer (generate-new-buffer " *temp*" t))) (save-current-buffer (set-buffer temp-buffer) (unwind-protect (progn (if is-tar (insert-file-contents-literally file) (insert-file-contents file)) (if is-tar (progn (tar-mode))) (elpa2nix-install-from-buffer)) (and (buffer-name temp-buffer) (kill-buffer temp-buffer))))))
+emacs-sunrise-commander-unstable>   elpa2nix-install-file("/nix/store/da7c3cm3m6m0in0c6d28m25r2qc585b5-source")
+emacs-sunrise-commander-unstable>   (progn (setq package-user-dir elpa) (elpa2nix-install-file archive))
+emacs-sunrise-commander-unstable>   (let ((archive x0) (elpa x2)) (progn (setq package-user-dir elpa) (elpa2nix-install-file archive)))
+emacs-sunrise-commander-unstable>   (if (null x3) (let ((archive x0) (elpa x2)) (progn (setq package-user-dir elpa) (elpa2nix-install-file archive))))
+emacs-sunrise-commander-unstable>   (let* ((x2 (car-safe x1)) (x3 (cdr-safe x1))) (if (null x3) (let ((archive x0) (elpa x2)) (progn (setq package-user-dir elpa) (elpa2nix-install-file archive)))))
+emacs-sunrise-commander-unstable>   (if (consp x1) (let* ((x2 (car-safe x1)) (x3 (cdr-safe x1))) (if (null x3) (let ((archive x0) (elpa x2)) (progn (setq package-user-dir elpa) (elpa2nix-install-file archive))))))
+emacs-sunrise-commander-unstable>   (let* ((x0 (car-safe command-line-args-left)) (x1 (cdr-safe command-line-args-left))) (if (consp x1) (let* ((x2 (car-safe x1)) (x3 (cdr-safe x1))) (if (null x3) (let ((archive x0) (elpa x2)) (progn (setq package-user-dir elpa) (elpa2nix-install-file archive)))))))
+emacs-sunrise-commander-unstable>   (if (consp command-line-args-left) (let* ((x0 (car-safe command-line-args-left)) (x1 (cdr-safe command-line-args-left))) (if (consp x1) (let* ((x2 (car-safe x1)) (x3 (cdr-safe x1))) (if (null x3) (let ((archive x0) (elpa x2)) (progn (setq package-user-dir elpa) (elpa2nix-install-file archive))))))))
+emacs-sunrise-commander-unstable>   elpa2nix-install-package()
+emacs-sunrise-commander-unstable>   command-line-1(("-l" "/nix/store/4jj63z4v1xp13rh2md053dccq920hd45-elpa2nix.el" "-f" "elpa2nix-install-package" "/nix/store/da7c3cm3m6m0in0c6d28m25r2qc585b5-source" "/nix/store/mv5i7kvw8m1siga6g3n6avbh0qzk71nz-emacs-sunrise-commander-unstable-2021-09-27/share/emacs/site-lisp/elpa"))
+emacs-sunrise-commander-unstable>   command-line()
+emacs-sunrise-commander-unstable>   normal-top-level()
+emacs-sunrise-commander-unstable> Read error: Is a directory, /nix/store/da7c3cm3m6m0in0c6d28m25r2qc585b5-source
+error: builder for '/nix/store/qzdqqh8dfy63jdnhm4n06x0pv97ap53i-emacs-sunrise-commander-unstable-2021-09-27.drv' failed with exit code 255;
+
+```

@@ -1,156 +1,90 @@
 From: "esthromeris" <esthromeris@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] pywikibot: init at 8.6.0
-Date: Fri, 05 Jan 2024 10:17:42 +0000
-Message-ID: <278911.patch.33313df44ee7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] Revert "python3Packages.poster3: remove"
+Date: Fri, 05 Jan 2024 10:17:43 +0000
+Message-ID: <278911.patch.681fdb11bf30@nixpkgs.nixlore.dev>
 In-Reply-To: <278911@nixpkgs.nixlore.dev>
 References: <278911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278911/commits/33313df44ee7024e242bbbb95726621126e0e94b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278911/commits/681fdb11bf30123f97668f48934346550d895ee9
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pywikibot/default.nix      | 103 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- pkgs/top-level/python-packages.nix            |   2 +
- 3 files changed, 107 insertions(+)
- create mode 100644 pkgs/development/python-modules/pywikibot/default.nix
+This reverts commit 4eec7ea781247aa0adc02764be7d6df7da954d40.
 
-diff --git a/pkgs/development/python-modules/pywikibot/default.nix b/pkgs/development/python-modules/pywikibot/default.nix
+This package is needed by mediawiki-dump-generator
+---
+ .../python-modules/poster3/default.nix        | 35 +++++++++++++++++++
+ pkgs/top-level/python-aliases.nix             |  1 -
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 37 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/poster3/default.nix
+
+diff --git a/pkgs/development/python-modules/poster3/default.nix b/pkgs/development/python-modules/poster3/default.nix
 new file mode 100644
-index 000000000000..b099a737d02a
+index 000000000000..09e8055bdd91
 --- /dev/null
-+++ b/pkgs/development/python-modules/pywikibot/default.nix
-@@ -0,0 +1,103 @@
++++ b/pkgs/development/python-modules/poster3/default.nix
+@@ -0,0 +1,35 @@
 +{ lib
-+, python3
++, buildPythonPackage
 +, fetchPypi
++, isPy3k
++, paste
++, webob
++, pyopenssl
 +}:
 +
-+python3.pkgs.buildPythonPackage rec {
-+  pname = "pywikibot";
-+  version = "8.6.0";
-+  pyproject = true;
++buildPythonPackage rec {
++  pname = "poster3";
++  version = "0.8.1";
++  format = "wheel"; # only redistributable available
++
++  disabled = !isPy3k;
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-OARU5rblOnT0kl0a+u2bSFMl+mL41HXrOTGluDoeABU=";
++    inherit pname version format;
++    python = "py3";
++    sha256 = "1b27d7d63e3191e5d7238631fc828e4493590e94dcea034e386c079d853cce14";
 +  };
 +
-+  nativeBuildInputs = [
-+    python3.pkgs.setuptools
-+    python3.pkgs.wheel
++  checkInputs = [
++    paste
++    webob
++    pyopenssl
 +  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    mwparserfromhell
-+    requests
-+    setuptools
-+  ];
-+
-+  passthru.optional-dependencies = with python3.pkgs; {
-+    create_isbn_edition.py = [
-+      isbnlib
-+      unidecode
-+    ];
-+    eventstreams = [
-+      sseclient
-+    ];
-+    flake8 = [
-+      darglint
-+      flake8
-+      flake8-bugbear
-+      flake8-coding
-+      flake8-comprehensions
-+      flake8-docstrings
-+      flake8-mock-x2
-+      flake8-no-u-prefixed-strings
-+      flake8-print
-+      flake8-quotes
-+      flake8-string-format
-+      flake8-tuple
-+      pep8-naming
-+      pydocstyle
-+    ];
-+    google = [
-+      google
-+    ];
-+    graphviz = [
-+      pydot
-+    ];
-+    hacking = [
-+      hacking
-+    ];
-+    html = [
-+      beautifulsoup4
-+    ];
-+    http = [
-+      fake-useragent
-+    ];
-+    isbn = [
-+      python-stdnum
-+    ];
-+    memento = [
-+      memento-client
-+    ];
-+    mwoauth = [
-+      mwoauth
-+    ];
-+    mysql = [
-+      pymysql
-+    ];
-+    scripts = [
-+      isbnlib
-+      memento-client
-+      unidecode
-+    ];
-+    tkinter = [
-+      pillow
-+    ];
-+    weblinkchecker.py = [
-+      memento-client
-+    ];
-+    wikitextparser = [
-+      wikitextparser
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "pywikibot" ];
 +
 +  meta = with lib; {
-+    description = "Python MediaWiki Bot Framework";
-+    homepage = "https://pypi.org/project/pywikibot";
++    description = "Streaming HTTP uploads and multipart/form-data encoding";
++    homepage = "https://atlee.ca/software/poster/";
 +    license = licenses.mit;
-+    maintainers = with maintainers; [ TheBrainScrambler ];
-+    mainProgram = "pwb";
++    maintainers = with maintainers; [ WhittlesJr ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a7a4474b608f..b00328b96395 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12423,6 +12423,8 @@ with pkgs;
- 
-   pywal = with python3Packages; toPythonApplication pywal;
- 
-+  pywikibot = with python3Packages; toPythonApplication pywikibot;
-+
-   pystring = callPackage ../development/libraries/pystring { };
- 
-   raysession = python3Packages.callPackage ../applications/audio/raysession {};
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 31b8be67c123..30aadeb984e7 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -283,7 +283,6 @@ mapAliases ({
+   poetry = throw "poetry was promoted to a top-level attribute, use poetry-core to build Python packages"; # added 2023-01-09
+   poetry2conda = throw "poetry2conda was promoted to a top-level attribute"; # Added 2022-10-02
+   Polygon3 = polygon3; # Added 2023-08-08
+-  poster3 = throw "poster3 is unmaintained and source is no longer available"; # added 2023-05-29
+   postorius = throw "Please use pkgs.mailmanPackages.postorius"; # added 2022-04-29
+   powerlineMemSegment = powerline-mem-segment; # added 2021-10-08
+   privacyidea-ldap-proxy = throw "privacyidea-ldap-proxy has been removed from nixpkgs"; # added 2023-10-31
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7360f1fe5fe8..961bd87c2fda 100644
+index 961bd87c2fda..98168db18218 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12104,6 +12104,8 @@ self: super: with self; {
+@@ -9704,6 +9704,8 @@ self: super: with self; {
  
-   pywfa = callPackage ../development/python-modules/pywfa { };
+   posthog = callPackage ../development/python-modules/posthog { };
  
-+  pywikibot = callPackage ../development/python-modules/pywikibot { };
++  poster3 = callPackage ../development/python-modules/poster3 { };
 +
-   pywilight = callPackage ../development/python-modules/pywilight { };
+   pot = callPackage ../development/python-modules/pot { };
  
-   pywinrm = callPackage ../development/python-modules/pywinrm { };
+   potentials = callPackage ../development/python-modules/potentials { };

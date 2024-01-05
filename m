@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odin: dev-2023-12 -> dev-2024-01
-Date: Fri, 05 Jan 2024 19:15:15 +0000
-Message-ID: <278947.merged.1704482115@nixpkgs.nixlore.dev>
-In-Reply-To: <278947@nixpkgs.nixlore.dev>
-References: <278947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typesense: 0.25.1 -> 0.25.2
+Date: Fri, 05 Jan 2024 19:16:11 +0000
+Message-ID: <278834.c1879147518@nixpkgs.nixlore.dev>
+In-Reply-To: <278834@nixpkgs.nixlore.dev>
+References: <278834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278947
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278834#issuecomment-1879147518
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c16ce88168c703c79b598153a65f731386b0731b.
+By the way, the nixos test is failing, would you like to investigate?

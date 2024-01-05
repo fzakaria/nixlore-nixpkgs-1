@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] logseq: 0.10.1 -> 0.10.3
-Date: Fri, 05 Jan 2024 14:54:57 +0000
-Message-ID: <274180.merged.1704466497@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jan 2024 14:55:27 +0000
+Message-ID: <274180.c1878804744@nixpkgs.nixlore.dev>
 In-Reply-To: <274180@nixpkgs.nixlore.dev>
 References: <274180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274180
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274180#issuecomment-1878804744
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7aac66c46eb7040da869f1f0b3d1df0073381ee6.
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-274180-to-release-23.11 origin/release-23.11
+cd .worktree/backport-274180-to-release-23.11
+git switch --create backport-274180-to-release-23.11
+git cherry-pick -x 733f8a37c55459505cbdc7d8ef8e4aeeede004a6
+```

@@ -1,33 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sendme: init at 0.3.0
-Date: Fri, 05 Jan 2024 22:25:56 +0000
-Message-ID: <279002.rc1443456542@nixpkgs.nixlore.dev>
-In-Reply-To: <279002@nixpkgs.nixlore.dev>
-References: <279002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmd-wrapped: init at 0.1.1
+Date: Fri, 05 Jan 2024 22:33:37 +0000
+Message-ID: <278998.rc1443483421@nixpkgs.nixlore.dev>
+In-Reply-To: <278998@nixpkgs.nixlore.dev>
+References: <278998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279002#discussion_r1443456542
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278998#discussion_r1443483421
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/sendme/default.nix b/pkgs/tools/networking/sendme/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/by-name/cm/cmd-unwrapped/package.nix b/pkgs/by-name/cm/cmd-unwrapped/package.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +    owner = "n0-computer";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-UaAiHGeSqy4kHO9CZX3kYeECZDo45web6yMbBRVnlhQ=";
-> +  };
+> +  pname = "cmd-wrapped";
+> +  version = "0.1.1";
 > +
-> +  cargoLock = {
-> +    lockFile = "${src}/Cargo.lock";
+> +  src = fetchFromGitHub {
+> +    owner = "YiNNx";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "sha256-9GyeJFU8wLl2kCnrwZ+j+PwCRS17NvzgSCpulhXHYqQ=";
 
-greetings !
-
-unfortunately hydra/ofbord doesn't allow import from derivation. you can read more here https://nixos.org/manual/nix/unstable/language/import-from-derivation
-
-meanwhile, if Cargo.lock doesn't contain any dependencies fetched via git you can/should use `cargoHash` otherwise you will need to vendor/add Cargo.lock file into nixpkgs repository
-
- more info https://nixos.org/manual/nixpkgs/stable/#compiling-rust-applications-with-cargo
+```suggestion
+    hash = "sha256-9GyeJFU8wLl2kCnrwZ+j+PwCRS17NvzgSCpulhXHYqQ=";
+```

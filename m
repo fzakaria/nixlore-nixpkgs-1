@@ -1,32 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.codeium: refactor with melpaBuild
-Date: Fri, 05 Jan 2024 13:51:02 +0000
-Message-ID: <278918.rc1442914432@nixpkgs.nixlore.dev>
-In-Reply-To: <278918.patch.bfb4abb9eb8d@nixpkgs.nixlore.dev>
-References: <278918@nixpkgs.nixlore.dev> <278918.patch.bfb4abb9eb8d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matomo_5: Init at 5.0.2
+Date: Fri, 05 Jan 2024 13:57:55 +0000
+Message-ID: <278896.c1878709216@nixpkgs.nixlore.dev>
+In-Reply-To: <278896@nixpkgs.nixlore.dev>
+References: <278896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278918#discussion_r1442914432
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278896#issuecomment-1878709216
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix
-> @@ -8,14 +9,24 @@ trivialBuild {
-> [...]
-> -  postPatch = ''
-> -    substituteInPlace codeium.el --subst-var-by codeium ${pkgs.codeium}/bin/codeium_language_server
-> +  recipe = writeText "recipe" ''
-> +    (codeium
-> +      :repo "Exafunction/codeium.el"
-> +      :fetcher github
-> +      :files
-> +      ("*.el"))
-
-Using the default value of `:files` should be enough.
-```suggestion
-    (codeium
-      :repo "Exafunction/codeium.el"
-      :fetcher github)
-```
+I vote against backporting this. AFAIK there’re some breaking changes in this upgrade and as far as I understand [the LTS Announcement](https://matomo.org/blog/2016/01/announcing-long-term-support-in-matomo-the-analytics-platform-for-your-mission-critical-projects) they still publish security updates for 4.x longer than the EOL of NixOS 23.11

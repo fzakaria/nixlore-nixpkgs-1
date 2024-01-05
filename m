@@ -1,15 +1,17 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typesense: 0.25.1 -> 0.25.2
-Date: Fri, 05 Jan 2024 19:57:12 +0000
-Message-ID: <278834.c1879189602@nixpkgs.nixlore.dev>
-In-Reply-To: <278834@nixpkgs.nixlore.dev>
-References: <278834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-in-mpv: 2.1.0 -> unstable-2023-05-13
+Date: Fri, 05 Jan 2024 19:57:44 +0000
+Message-ID: <278927.r1806752586@nixpkgs.nixlore.dev>
+In-Reply-To: <278927@nixpkgs.nixlore.dev>
+References: <278927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278834#issuecomment-1879189602
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278927#pullrequestreview-1806752586
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test failure is just a small timing issue where the curl command is executed too early. I'll PR a fix for the test later, so this PR is good to go.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

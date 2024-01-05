@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Ashvith10" <Ashvith10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/usbStorage: adapt upstream
-Date: Fri, 05 Jan 2024 09:25:13 +0000
-Message-ID: <265030.c1878366230@nixpkgs.nixlore.dev>
-In-Reply-To: <265030@nixpkgs.nixlore.dev>
-References: <265030@nixpkgs.nixlore.dev>
+Subject: Re: Freenet plugin WebofTrust fails to install
+Date: Fri, 05 Jan 2024 13:49:34 +0000
+Message-ID: <264890.closed.1704462574@nixpkgs.nixlore.dev>
+In-Reply-To: <264890@nixpkgs.nixlore.dev>
+References: <264890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265030#issuecomment-1878366230
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264890
+X-GitHub-Login: Ashvith10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No :(
+Closed as not planned.

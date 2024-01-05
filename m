@@ -1,15 +1,28 @@
-From: "tel" <tel@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: grafana on aarch64-darwin
-Date: Thu, 04 Jan 2024 19:10:54 +0000
-Message-ID: <273998.c1877625124@nixpkgs.nixlore.dev>
-In-Reply-To: <273998@nixpkgs.nixlore.dev>
-References: <273998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
+Date: Fri, 05 Jan 2024 17:44:53 +0000
+Message-ID: <274052.rc1443172385@nixpkgs.nixlore.dev>
+In-Reply-To: <274052.rc1441185512@nixpkgs.nixlore.dev>
+References: <274052@nixpkgs.nixlore.dev> <274052.rc1441185512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273998#issuecomment-1877625124
-X-GitHub-Login: tel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1443172385
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 I'd like to see if you have any thoughts as to what might have changed with your commit https://github.com/NixOS/nixpkgs/commit/bff4a3526bd871d868a487a008ae47eec8869b3f
+> diff --git a/nixos/modules/services/matrix/draupnir.nix b/nixos/modules/services/matrix/draupnir.nix
+> @@ -0,0 +1,250 @@
+> [...]
+> +        ProtectHome = true;
+> +        PrivateTmp = true;
+> +        NoNewPrivileges = true;
+> +        PrivateDevices = true;
+> +        User = "draupnir";
+> +        Restart = "on-failure";
+> +
+> +        /* TODO: wait for #102397 to be resolved. Then load secrets from $CREDENTIALS_DIRECTORY+"/NAME"
+
+I have no idea how I'd go about implementing it, hence I left it as is.
+Guidance would be appreciated.

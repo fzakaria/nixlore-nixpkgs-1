@@ -1,17 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: trivialBuild should retire in favor of melpaBuild
-Date: Fri, 05 Jan 2024 15:03:32 +0000
-Message-ID: <278925.c1878815971@nixpkgs.nixlore.dev>
-In-Reply-To: <278925@nixpkgs.nixlore.dev>
-References: <278925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrus: 554 -> 557
+Date: Fri, 05 Jan 2024 15:05:03 +0000
+Message-ID: <278711.c1878818129@nixpkgs.nixlore.dev>
+In-Reply-To: <278711@nixpkgs.nixlore.dev>
+References: <278711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278925#issuecomment-1878815971
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278711#issuecomment-1878818129
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should do this in reverse: first by looking at current code that uses trivialBuild, and only then to warn new devs.
+Result of `nixpkgs-review pr 278711` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I say this because I remember some packages fail with melpaBuild. I didn't know how to use it with sunrise-commander
+  2 packages built:
+
+- hydrus
+- hydrus.doc
+
+x86_64-darwin failure is due to a dependency. Seems to run fine, LGTM.

@@ -1,49 +1,46 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.{async_ssl,ppx_accessor,streamable}: fix version
-Date: Fri, 05 Jan 2024 14:06:43 +0000
-Message-ID: <278932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.{async_ssl,ppx_accessor,streamable}: fix version
+Date: Fri, 05 Jan 2024 14:06:44 +0000
+Message-ID: <278932.patch.e13ce39c2e20@nixpkgs.nixlore.dev>
+In-Reply-To: <278932@nixpkgs.nixlore.dev>
+References: <278932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278932/commits/e13ce39c2e208b02aff58ae3615ba0de6e766977
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Currently build may fail due to hash mismatch.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/janestreet/0.16.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278932
-base-commit: 0db936b01882539db64155b4c7a2b2ba431592ba
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.16.nix b/pkgs/development/ocaml-modules/janestreet/0.16.nix
+index 2df4c08e7d58..2c7044540574 100644
+--- a/pkgs/development/ocaml-modules/janestreet/0.16.nix
++++ b/pkgs/development/ocaml-modules/janestreet/0.16.nix
+@@ -141,6 +141,7 @@ with self;
+   };
+ 
+   async_ssl = janePackage {
++    version = "0.16.1";
+     pname = "async_ssl";
+     hash = "sha256-83YKxvVb/JwBnQG4R/R1Ztik9T/hO4cbiNTfFnErpG4=";
+     meta.description = "Async wrappers for SSL";
+@@ -647,6 +648,7 @@ with self;
+   };
+ 
+   ppx_accessor = janePackage {
++    version = "0.16.1";
+     pname = "ppx_accessor";
+     hash = "sha256-o70q8eSbPeuGkIcCnKoK0BpaqPhy/NS7x2YYR6wfki8=";
+     meta.description = "[@@deriving] plugin to generate accessors for use with the Accessor libraries";
+@@ -1143,6 +1145,7 @@ with self;
+   };
+ 
+   streamable = janePackage {
++    version = "0.16.1";
+     pname = "streamable";
+     hash = "sha256-3djrUW2tPKaEmoOIpdjN6ok7U9i07yreqbi1kP+6pnY=";
+     meta.description = "A collection of types suitable for incremental serialization";

@@ -1,49 +1,89 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgroll: init at 0.4.4
-Date: Fri, 05 Jan 2024 19:19:09 +0000
-Message-ID: <278990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgroll: init at 0.4.4
+Date: Fri, 05 Jan 2024 19:19:10 +0000
+Message-ID: <278990.patch.234a243d3ed8@nixpkgs.nixlore.dev>
+In-Reply-To: <278990@nixpkgs.nixlore.dev>
+References: <278990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278990/commits/234a243d3ed84110c0498dfd298a21744a6d673d
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Package pgroll
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pg/pgroll/package.nix | 64 ++++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/pg/pgroll/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278990
-base-commit: 92023f209ae744f2d1cd69f535dfc70ad5a041cf
+diff --git a/pkgs/by-name/pg/pgroll/package.nix b/pkgs/by-name/pg/pgroll/package.nix
+new file mode 100644
+index 000000000000..801ce0182ecf
+--- /dev/null
++++ b/pkgs/by-name/pg/pgroll/package.nix
+@@ -0,0 +1,64 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++  # for completions
++, stdenv
++, installShellFiles
++, buildPackages
++}:
++
++buildGoModule rec {
++  pname = "pgroll";
++  version = "0.4.4";
++
++  src = fetchFromGitHub {
++    owner = "xataio";
++    repo = "pgroll";
++    rev = "v${version}";
++    hash = "sha256-v9XtOzKZVIn2aLRUKP/Lpm3UkweHIapUdZt384OX7lc=";
++  };
++
++  vendorHash = "sha256-eNSTDpSkxJcctYfJ3Mnwi8THdZx6ysfzxk/qVnXR0PA=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/xataio/pgroll/cmd.Version=${version}"
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  # tests use docker
++  doCheck = false;
++
++  postInstall =
++    let
++      execSelf = if stdenv.buildPlatform.canExecute stdenv.hostPlatform then placeholder "out" else buildPackages.pgroll;
++      cmd = meta.mainProgram;
++    in
++    ''
++      installShellCompletion --cmd ${cmd} \
++        --bash <(${execSelf}/bin/${cmd} completion bash) \
++        --fish <(${execSelf}/bin/${cmd} completion fish) \
++        --zsh <(${execSelf}/bin/${cmd} completion zsh)
++    '';
++
++  meta = with lib; {
++    description = "PostgreSQL zero-downtime migrations made easy";
++    longDescription = ''
++      pgroll is an open source command-line tool that offers safe and reversible
++      schema migrations for PostgreSQL by serving multiple schema versions
++      simultaneously. It takes care of the complex migration operations to
++      ensure that client applications continue working while the database schema
++      is being updated. This includes ensuring changes are applied without
++      locking the database, and that both old and new schema versions work
++      simultaneously (even when breaking changes are being made!). This removes
++      risks related to schema migrations, and greatly simplifies client
++      application rollout, also allowing for instant rollbacks.
++    '';
++    homepage = "https://github.com/xataio/pgroll";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ jk prit342 ];
++    mainProgram = "pgroll";
++  };
++}

@@ -1,42 +1,68 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Yakumo-Yukari" <Yakumo-Yukari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix: fix installCheckPhase crashes on Darwin
-Date: Fri, 05 Jan 2024 00:23:38 +0000
-Message-ID: <278802.patch.8dd78e6dc9fd@nixpkgs.nixlore.dev>
-In-Reply-To: <278802@nixpkgs.nixlore.dev>
-References: <278802@nixpkgs.nixlore.dev>
+Subject: Re: error: 1 dependencies of derivation '/nix/store/
+Date: Fri, 05 Jan 2024 00:28:10 +0000
+Message-ID: <278650.c1877949383@nixpkgs.nixlore.dev>
+In-Reply-To: <278650@nixpkgs.nixlore.dev>
+References: <278650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278802/commits/8dd78e6dc9fd8b2aabec9e4b016d44e118209503
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278650#issuecomment-1877949383
+X-GitHub-Login: Yakumo-Yukari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ensure that `OBJC_DISABLE_INITIALIZE_FORK_SAFETY=yes` is set when
-starting the Nix daemon during tests, or the fetchurl.sh test will
-crash trying to initialize libcurl. This is happening since IPv6 support
-was enabled in https://github.com/NixOS/nixpkgs/pull/277471.
+> This doesn't have sufficient info to act on:
+> 
+> * What command is being run exactly?
+> * Do you have a link to a config/nix expression/etc that was used?
+> * Can you post the remaining info from the issue template?
+> * Please use a logging service like termbin.com to post logs rather than screenshots.
 
-See also:
-- http://sealiesoftware.com/blog/archive/2017/6/5/Objective-C_and_fork_in_macOS_1013.html
-- https://github.com/NixOS/nix/pull/2674
----
- pkgs/tools/package-management/nix/common.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+```
+  services.xserver = {
+   enable = true;
+   videoDrivers = ["nvidia"];
+    # X11 keymap
+    layout = "us";
+    xkbVariant = "";
+  };
 
-diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-index 0ea47dd7e17c..7aa7b1cc1a1d 100644
---- a/pkgs/tools/package-management/nix/common.nix
-+++ b/pkgs/tools/package-management/nix/common.nix
-@@ -213,6 +213,11 @@ self = stdenv.mkDerivation {
-   preInstallCheck = lib.optionalString stdenv.isDarwin ''
-     export TMPDIR=$NIX_BUILD_TOP
-   ''
-+  # Prevent crashes in libcurl due to invoking Objective-C `+initialize` methods after `fork`.
-+  # See http://sealiesoftware.com/blog/archive/2017/6/5/Objective-C_and_fork_in_macOS_1013.html.
-+  + lib.optionalString stdenv.isDarwin ''
-+    export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=yes
-+  ''
-   # See https://github.com/NixOS/nix/issues/5687
-   + lib.optionalString (atLeast25 && stdenv.isDarwin) ''
-     echo "exit 99" > tests/gc-non-blocking.sh
+  #NvidiaConfig
+  hardware.opengl = {
+    enable = true;
+    driSupport = true;
+    driSupport32Bit = true;
+  };
+
+  nixpkgs.config.allowUnfreePredicate = pkg:
+    builtins.elem (lib.getName pkg) [
+      "#nvidia-x11"
+    ];
+
+  hardware.nvidia = {
+    modesetting.enable = true;
+    open = false;
+
+    nvidiaSettings = true;
+    package = config.boot.kernelPackages.nvidiaPackages.latest;
+  };
+
+  programs.steam = {
+   enable = true;
+   remotePlay.openFirewall = true;
+   dedicatedServer.openFirewall = true;
+  };
+
+ # Allow unfree packages
+  nixpkgs.config.allowUnfree = true;
+
+ #Flakes
+  nix = {
+    package = pkgs.nixFlakes;
+    extraOptions = "experimental-features = nix-command flakes";
+ };
+
+```
+
+I added the code to configuration.nix, and then used the nix-rebuild switch command

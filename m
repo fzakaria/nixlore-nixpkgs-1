@@ -1,29 +1,42 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuke-references: add meta.mainProgram
-Date: Fri, 05 Jan 2024 20:04:32 +0000
-Message-ID: <278996.patch.b4c0220a220f@nixpkgs.nixlore.dev>
-In-Reply-To: <278996@nixpkgs.nixlore.dev>
-References: <278996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 3.119.3 -> 3.122.5, use appimage
+Date: Fri, 05 Jan 2024 20:06:19 +0000
+Message-ID: <278953.rc1443325881@nixpkgs.nixlore.dev>
+In-Reply-To: <278953.rc1443181251@nixpkgs.nixlore.dev>
+References: <278953@nixpkgs.nixlore.dev> <278953.rc1443181251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278996/commits/b4c0220a220f65e9aadf18d68b994833d6a7e887
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278953#discussion_r1443325881
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/nuke-references/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix b/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
+> @@ -1,61 +1,43 @@
+> [...]
+> -  desktopItems = makeDesktopItem {
+> -    name = pname;
+> -    exec = "tutanota-desktop";
+> -    icon = "tutanota-desktop";
+> -    comment = meta.description;
+> -    desktopName = "Tutanota Desktop";
+> -    genericName = "Email Reader";
+> +  appimageContents = appimageTools.extractType2 {
 
-diff --git a/pkgs/build-support/nuke-references/default.nix b/pkgs/build-support/nuke-references/default.nix
-index 8f02c559238e..4472d6eeddc1 100644
---- a/pkgs/build-support/nuke-references/default.nix
-+++ b/pkgs/build-support/nuke-references/default.nix
-@@ -38,4 +38,6 @@ stdenvNoCC.mkDerivation {
-     shell = lib.getBin shell + (shell.shellPath or "");
-     signingUtils = lib.optionalString darwinCodeSign signingUtils;
-   };
-+
-+  meta.mainProgram = "nuke-refs";
- }
+Why use `extract` specifically? I ask this because `pkgs/by-name` has only two packages with `extract`:
+```
+grep -r 'appimageTools.extract' pkgs/by-name/
+pkgs/by-name/hi/hifile/package.nix:  appimageContents = appimageTools.extractType2 {
+pkgs/by-name/ca/caido/package.nix:  appimageContents = appimageTools.extractType2 { inherit pname src version; };
+# HERE
+pkgs/by-name/lu/lunar-client/package.nix:  appimageContents = appimageTools.extract { inherit pname version src; };
+pkgs/by-name/be/beekeeper-studio/package.nix:  appimageContents = appimageTools.extractType2 { inherit pname version src; };
+pkgs/by-name/an/anytype/package.nix:  appimageContents = appimageTools.extractType2 { inherit name src; };
+pkgs/by-name/ar/arduino-ide/package.nix:  appimageContents = appimageTools.extractType2 { inherit pname version src; };
+pkgs/by-name/li/listen1/package.nix:  appimageContents = appimageTools.extractType2 { inherit pname version src; };
+# HERE
+pkgs/by-name/si/simplex-chat-desktop/package.nix:  appimageContents = appimageTools.extract {
+pkgs/by-name/sp/spacedrive/package.nix:      appimageContents = appimageTools.extractType2 { inherit pname version src; };
+```
+Is there something on the documentation specifying this?

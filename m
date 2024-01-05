@@ -1,50 +1,80 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcl: 2.6.12 -> 2.6.14
-Date: Fri, 05 Jan 2024 21:52:49 +0000
-Message-ID: <279021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcl: 2.6.12 -> 2.6.14
+Date: Fri, 05 Jan 2024 21:52:50 +0000
+Message-ID: <279021.patch.7eb5e496706b@nixpkgs.nixlore.dev>
+In-Reply-To: <279021@nixpkgs.nixlore.dev>
+References: <279021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279021/commits/7eb5e496706b4f62268fc3c747697bec1dad78a3
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://www.gnu.org/software/gcl/RELEASE-2.6.14.html
-https://www.gnu.org/software/gcl/RELEASE-2.6.13.html
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/gcl/default.nix | 24 +++-------------------
+ pkgs/top-level/all-packages.nix            |  4 +---
+ 2 files changed, 4 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279021
-base-commit: 718f5903d7d64af2300080b677124742df93f15d
+diff --git a/pkgs/development/compilers/gcl/default.nix b/pkgs/development/compilers/gcl/default.nix
+index 36f5fb3c13d8..8ef2cedbf076 100644
+--- a/pkgs/development/compilers/gcl/default.nix
++++ b/pkgs/development/compilers/gcl/default.nix
+@@ -9,24 +9,13 @@ assert stdenv.cc.libc != null ;
+ 
+ stdenv.mkDerivation rec {
+   pname = "gcl";
+-  version = "2.6.12";
++  version = "2.6.14";
+ 
+   src = fetchurl {
+-    sha256 = "1s4hs2qbjqmn9h88l4xvsifq5c3dlc5s74lyb61rdi5grhdlkf4f";
+-    url = "http://gnu.spinellicreations.com/gcl/${pname}-${version}.tar.gz";
++    url = "mirror://gnu/gcl/gcl-${version}.tar.gz";
++    hash = "sha256-CfNBfFEqoXM6Y4gJ06Y6wpDuuUSL6CeV9bZoG9MHNFo=";
+   };
+ 
+-  patches = [(fetchurl {
+-    url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-lisp/gcl/files/gcl-2.6.12-gcc5.patch";
+-    sha256 = "00jbsn0qp8ki2w7dx8caha7g2hr9076xa6bg48j3qqqncff93zdh";
+-  })];
+-
+-  # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=902475
+-  postPatch = ''
+-    substituteInPlace h/elf64_i386_reloc.h \
+-      --replace 'case R_X86_64_PC32:' 'case R_X86_64_PC32: case R_X86_64_PLT32:'
+-  '';
+-
+   buildInputs = [
+     mpfr m4 binutils emacs gmp
+     libX11 xorgproto libXi
+@@ -38,13 +27,6 @@ stdenv.mkDerivation rec {
+     "--enable-ansi"
+   ];
+ 
+-  hardeningDisable = [ "pic" "bindnow" ];
+-
+-  # -fcommon: workaround build failure on -fno-common toolchains:
+-  #   ld: ./libgclp.a(user_match.o):(.bss+0x18): multiple definition of
+-  #     `tf'; ./libpre_gcl.a(main.o):(.bss+0x326d90): first defined here
+-  env.NIX_CFLAGS_COMPILE = "-fgnu89-inline -fcommon";
+-
+   meta = with lib; {
+     description = "GNU Common Lisp compiler working via GCC";
+     maintainers = lib.teams.lisp.members;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 939ef3b0819e..00e9d9b01bb2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26049,9 +26049,7 @@ with pkgs;
+ 
+   # GNU Common Lisp
+   gcl = wrapLisp {
+-    pkg = callPackage ../development/compilers/gcl {
+-      gmp = gmp4;
+-    };
++    pkg = callPackage ../development/compilers/gcl { };
+     faslExt = "o";
+   };
+ 

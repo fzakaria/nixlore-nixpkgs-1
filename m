@@ -1,26 +1,30 @@
-From: "dansbandit" <dansbandit@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dask-awkward: 2023.12.2 -> 2024.1.0
-Date: Fri, 05 Jan 2024 18:14:19 +0000
-Message-ID: <278949.c1879079112@nixpkgs.nixlore.dev>
-In-Reply-To: <278949@nixpkgs.nixlore.dev>
-References: <278949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add package s3scanner
+Date: Fri, 05 Jan 2024 18:14:28 +0000
+Message-ID: <278867.rc1443210063@nixpkgs.nixlore.dev>
+In-Reply-To: <278867.patch.2208511ab5f3@nixpkgs.nixlore.dev>
+References: <278867@nixpkgs.nixlore.dev> <278867.patch.2208511ab5f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278949#issuecomment-1879079112
-X-GitHub-Login: dansbandit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278867#discussion_r1443210063
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/s3/s3scanner/package.nix b/pkgs/by-name/s3/s3scanner/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    hash = "sha256-f1r5ubH7iLKuuEhs4MPNY779FjyASW1xOXtMtXvF/CY=";
+> +  };
+> +
+> +  ldflags = [ "-s -w" ];
+> +
+> +  vendorHash = "sha256-3Y1izt6xLg7aNJNqIEXROxR3IGAIIeptHlnoYEcuLew=";
+> +
+> +  doCheck = false;
 
-  8 packages built:
-
-- python310Packages.coffea
-- python310Packages.coffea.dist
-- python310Packages.dask-awkward
-- python310Packages.dask-awkward.dist
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.dask-awkward
-- python311Packages.dask-awkward.dist
+```suggestion
+  # Requires networking
+  doCheck = false;
+```

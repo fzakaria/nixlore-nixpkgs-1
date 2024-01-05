@@ -1,117 +1,88 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python311Packages.fritzprofiles: remove
-Date: Fri, 05 Jan 2024 01:18:57 +0000
-Message-ID: <278808.patch.ec7ed36af4c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python311Packages.python-openzwave-mqtt: remove
+Date: Fri, 05 Jan 2024 01:18:58 +0000
+Message-ID: <278808.patch.70a5e9c22eb7@nixpkgs.nixlore.dev>
 In-Reply-To: <278808@nixpkgs.nixlore.dev>
 References: <278808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278808/commits/ec7ed36af4c7d6af00a5f5f0a70172f08d6ddbb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278808/commits/70a5e9c22eb75a05c55555e3d4ec8c28ae607ccf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was a home-assistant dependency, but it isn't anymore, so I'm
-not interested in maintaining it any longer.
+Once packaged as a dependency of home-assistants ozw component, it has
+since been removed, so we're dropping it as well.
 ---
- .../python-modules/fritzprofiles/default.nix  | 36 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
+ .../python-openzwave-mqtt/default.nix         | 34 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 --
- 5 files changed, 2 insertions(+), 40 deletions(-)
- delete mode 100644 pkgs/development/python-modules/fritzprofiles/default.nix
+ 3 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/python-openzwave-mqtt/default.nix
 
-diff --git a/pkgs/development/python-modules/fritzprofiles/default.nix b/pkgs/development/python-modules/fritzprofiles/default.nix
+diff --git a/pkgs/development/python-modules/python-openzwave-mqtt/default.nix b/pkgs/development/python-modules/python-openzwave-mqtt/default.nix
 deleted file mode 100644
-index fe0cfb6727dc..000000000000
---- a/pkgs/development/python-modules/fritzprofiles/default.nix
+index 1138f3820a11..000000000000
+--- a/pkgs/development/python-modules/python-openzwave-mqtt/default.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
+@@ -1,34 +0,0 @@
 -{ lib
 -, buildPythonPackage
--, fetchPypi
--, lxml
--, requests
+-, fetchFromGitHub
+-, asyncio-mqtt
+-, pytestCheckHook
 -}:
 -
 -buildPythonPackage rec {
--  pname = "fritzprofiles";
--  version = "0.7.3";
+-  pname = "python-openzwave-mqtt";
+-  version = "1.4.0";
 -  format = "setuptools";
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-VoKgLJWF9x8dW8A6CNwLtK+AmehtgZP41nUGQO819es=";
+-  src = fetchFromGitHub {
+-    owner = "cgarwood";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0zqx00dacs59y4gjr4swrn46c7hrp8a1167bcl270333284m8mqm";
 -  };
 -
 -  propagatedBuildInputs = [
--    lxml
--    requests
+-    asyncio-mqtt
 -  ];
 -
--  pythonImportsCheck = [
--    "fritzprofiles"
+-  nativeCheckInputs = [
+-    pytestCheckHook
 -  ];
--
--  # no tests
--  doCheck = false;
 -
 -  meta = with lib; {
--    description = "Tool to switch the online time of profiles in the AVM Fritz!Box";
--    homepage = "https://github.com/AaronDavidSchneider/fritzprofiles";
--    license = licenses.mit;
+-    description = "Python wrapper for OpenZWave's MQTT daemon";
+-    homepage = "https://github.com/cgarwood/python-openzwave-mqtt";
+-    license = licenses.asl20;
 -    maintainers = with maintainers; [ hexa ];
 -  };
 -}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 53478e4a968f..33128fa9457f 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -283,6 +283,7 @@ mapAliases ({
-   foxitreader = throw "foxitreader has been removed because it had vulnerabilities and was unmaintained"; # added 2023-02-20
-   fractal-next = fractal; # added 2023-11-25
-   framework-system-tools = framework-tool; # added 2023-12-09
-+  fritzprofiles = throw "fritzprofiles was removed from nixpkgs, because it was removed as dependency of home-assistant for which it was pacakged."; # added 2024-01-05
-   fuse2fs = if stdenv.isLinux then e2fsprogs.fuse2fs else null; # Added 2022-03-27 preserve, reason: convenience, arch has a package named fuse2fs too.
-   fx_cast_bridge = fx-cast-bridge; # added 2023-07-26
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a7a4474b608f..a5f5105cdeb9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31593,8 +31593,6 @@ with pkgs;
- 
-   fritzing = libsForQt5.callPackage ../applications/science/electronics/fritzing { };
- 
--  fritzprofiles = with python3.pkgs; toPythonApplication fritzprofiles;
--
-   fsv = callPackage ../applications/misc/fsv { };
- 
-   ft2-clone = callPackage ../applications/audio/ft2-clone {
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 31b8be67c123..b455dbd3236d 100644
+index b455dbd3236d..2a9850f2e41d 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -169,6 +169,7 @@ mapAliases ({
-   foundationdb60 = throw "foundationdb60 is no longer maintained, use foundationdb71 instead"; # added 2023-06-06
-   foundationdb61 = throw "foundationdb61 is no longer maintained, use foundationdb71 instead"; # added 2023-06-06
-   functorch = throw "functorch is now part of the torch package and has therefore been removed. See https://github.com/pytorch/functorch/releases/tag/v1.13.0 for more info."; # added 2022-12-01
-+  fritzprofiles = throw "fritzprofiles was removed from nixpkgs, because it was removed as dependency of home-assistant for which it was pacakged."; # added 2024-01-05
-   garages-amsterdam = throw "garages-amsterdam has been renamed odp-amsterdam."; # added 2023-01-04
-   garminconnect-ha = garminconnect; # added 2022-02-05
-   gdtoolkit = throw "gdtoolkit has been promoted to a top-level attribute"; # added 2023-02-15
+@@ -364,6 +364,7 @@ mapAliases ({
+   pytestrunner = pytest-runner; # added 2021-01-04
+   python-forecastio = throw "python-forecastio has been removed, as the Dark Sky service was shut down."; # added 2023-04-05
+   python-igraph = igraph; # added 2021-11-11
++  python-openzwave-mqtt = throw "python-openzwave was removed, as it was packaged as a dependency of home-assistant, which it is no longer."; # added 2024-01-05
+   python_docs_theme = python-docs-theme; # added 2023-11-04
+   python_fedora = python-fedora; # added 2023-11-15
+   python_keyczar = throw "python_keyczar has been removed because it's been archived upstream and deprecated"; # added 2023-05-16
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6d38976064ce..c32cab42db13 100644
+index c32cab42db13..4ffea4a1c35f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4331,8 +4331,6 @@ self: super: with self; {
+@@ -9543,8 +9543,6 @@ self: super: with self; {
  
-   fritzconnection = callPackage ../development/python-modules/fritzconnection { };
+   python-opensky = callPackage ../development/python-modules/python-opensky { };
  
--  fritzprofiles = callPackage ../development/python-modules/fritzprofiles { };
+-  python-openzwave-mqtt = callPackage ../development/python-modules/python-openzwave-mqtt { };
 -
-   frozendict = callPackage ../development/python-modules/frozendict { };
+   python-owasp-zap-v2-4 = callPackage ../development/python-modules/python-owasp-zap-v2-4 { };
  
-   frozenlist = callPackage ../development/python-modules/frozenlist { };
+   python-pptx = callPackage ../development/python-modules/python-pptx { };

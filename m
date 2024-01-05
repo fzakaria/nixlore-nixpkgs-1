@@ -1,15 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/llama-cpp: init
-Date: Fri, 05 Jan 2024 16:18:08 +0000
-Message-ID: <278536.c1878926027@nixpkgs.nixlore.dev>
-In-Reply-To: <278536@nixpkgs.nixlore.dev>
-References: <278536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayimg: 1.12 -> 2.0
+Date: Fri, 05 Jan 2024 16:57:06 +0000
+Message-ID: <278552.merged.1704473826@nixpkgs.nixlore.dev>
+In-Reply-To: <278552@nixpkgs.nixlore.dev>
+References: <278552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278536#issuecomment-1878926027
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278552
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @jian-lin!  I applied your feedback.
+Merged into master as 04d3d7e3e4419da06a82b63229ecdfb3b38ba305.

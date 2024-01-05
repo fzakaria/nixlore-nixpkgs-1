@@ -1,43 +1,31 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon-bin: 32.5.1 -> 32.5.2
-Date: Fri, 05 Jan 2024 18:48:55 +0000
-Message-ID: <278986.patch.63bdb6b2c2af@nixpkgs.nixlore.dev>
-In-Reply-To: <278986@nixpkgs.nixlore.dev>
-References: <278986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rust: use lld on pkgsStatic aarch64
+Date: Fri, 05 Jan 2024 18:50:12 +0000
+Message-ID: <278798.rc1443262711@nixpkgs.nixlore.dev>
+In-Reply-To: <278798.patch.92dba4f41c20@nixpkgs.nixlore.dev>
+References: <278798@nixpkgs.nixlore.dev> <278798.patch.92dba4f41c20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278986/commits/63bdb6b2c2afa0744aad3d9ef73a7c06d73d48d7
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278798#discussion_r1443262711
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/rust/lib/default.nix b/pkgs/build-support/rust/lib/default.nix
+> @@ -12,17 +12,25 @@ rec {
+> [...]
+> +
+>      ccForBuild = "${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc";
+>      cxxForBuild = "${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}c++";
+> +    linkerForBuild = ccForBuild;
+> +
+>      ccForHost = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
+>      cxxForHost = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++";
+> +    linkerForHost = if isAarch64Static stdenv.targetPlatform then "${buildPackages.lld}/bin/ld.lld" else ccForHost;
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index aa2337f86d70..80af659b0f76 100644
---- a/pkgs/applications/networking/browsers/palemoon/bin.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "32.5.1";
-+  version = "32.5.2";
- 
-   src = fetchzip {
-     urls = [
-@@ -27,9 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
-       "https://rm-us.palemoon.org/release/palemoon-${finalAttrs.version}.linux-x86_64-gtk${if withGTK3 then "3" else "2"}.tar.xz"
-     ];
-     hash = if withGTK3 then
--      "sha256-hWqL/WoRRigw8cNeJImOQLM8hewyS3PYNGr2WYP+cMk="
-+      "sha256-DPGRcgZTPBeMkA7KpL47wE4fQt33qw4f84HuAy2lkY8="
-     else
--      "sha256-dlBnXP3WUgQ0spkLRowfzMcPArhGfpowsvwgCA+kvUA=";
-+      "sha256-/tZj1b+IxUJOpKQToQ8iF/A+KL8W1nt9Tdc5VrwoPbs=";
-   };
- 
-   preferLocalBuild = true;
+We should check whether stdenv's linker is lld already, so we don't unnecessarily override it with a potentially different version.  Something like
+
+```suggestion
+    linkerForHost = if isAarch64Static stdenv.targetPlatform && !stdenv.cc.bintools.isLLVM then "${buildPackages.lld}/bin/ld.lld" else ccForHost;
+```

@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] athens: 0.13.0 -> 0.13.1
-Date: Fri, 05 Jan 2024 17:12:42 +0000
-Message-ID: <278692.merged.1704474762@nixpkgs.nixlore.dev>
-In-Reply-To: <278692@nixpkgs.nixlore.dev>
-References: <278692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop: 1.11.52 -> 1.11.53
+Date: Fri, 05 Jan 2024 17:13:37 +0000
+Message-ID: <278726.r1806428926@nixpkgs.nixlore.dev>
+In-Reply-To: <278726@nixpkgs.nixlore.dev>
+References: <278726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278726#pullrequestreview-1806428926
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f08f9ae36575239807fbde6601edeb71c7aadee4.
+Approved.
+
+Tested element-web.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

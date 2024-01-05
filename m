@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typesense: 0.25.1 -> 0.25.2
-Date: Fri, 05 Jan 2024 19:16:11 +0000
-Message-ID: <278834.c1879147518@nixpkgs.nixlore.dev>
-In-Reply-To: <278834@nixpkgs.nixlore.dev>
-References: <278834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Kernel updates for 2024-01-05
+Date: Fri, 05 Jan 2024 19:18:58 +0000
+Message-ID: <278979.c1879151088@nixpkgs.nixlore.dev>
+In-Reply-To: <278979@nixpkgs.nixlore.dev>
+References: <278979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278834#issuecomment-1879147518
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278979#issuecomment-1879151088
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, the nixos test is failing, would you like to investigate?
+6.6.10 runs on laptop.

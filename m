@@ -1,17 +1,27 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] material-design-icons: 7.3.67 -> 7.4.47
-Date: Fri, 05 Jan 2024 09:43:17 +0000
-Message-ID: <277542.r1805635783@nixpkgs.nixlore.dev>
-In-Reply-To: <277542@nixpkgs.nixlore.dev>
-References: <277542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bluez: 5.70 -> 5.71
+Date: Fri, 05 Jan 2024 10:38:58 +0000
+Message-ID: <277321.rc1442724059@nixpkgs.nixlore.dev>
+In-Reply-To: <277321.rc1439076742@nixpkgs.nixlore.dev>
+References: <277321@nixpkgs.nixlore.dev> <277321.rc1439076742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277542#pullrequestreview-1805635783
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277321#discussion_r1442724059
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27737,13 +27737,12 @@ with pkgs;
+> [...]
+> -  bluez5-experimental = callPackage ../os-specific/linux/bluez {
+> +  bluez-experimental = bluez.override {
+>      withExperimental = true;
+>    };
+>  
+> -  bluez = bluez5;
+> +  bluez5 = bluez;
+> +  bluez5-experimental = bluez-experimental;
 
-Reviewed-by: vlaci <vlaci@users.noreply.github.com>
+Maybe. I kept it because, well, it is better not to break things in a mass-rebuild.

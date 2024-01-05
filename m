@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dnscontrol: 4.7.3 -> 4.7.4
-Date: Fri, 05 Jan 2024 08:39:47 +0000
-Message-ID: <278884.c1878313174@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jan 2024 08:40:06 +0000
+Message-ID: <278884.closed.1704444006@nixpkgs.nixlore.dev>
 In-Reply-To: <278884@nixpkgs.nixlore.dev>
 References: <278884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278884#issuecomment-1878313174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278884
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a prerelease
+Closed without merging.

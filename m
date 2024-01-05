@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ytmdl
-Date: Fri, 05 Jan 2024 19:50:23 +0000
-Message-ID: <278376.c1879183050@nixpkgs.nixlore.dev>
-In-Reply-To: <278376@nixpkgs.nixlore.dev>
-References: <278376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zathura: 0.5.2 -> 0.5.4
+Date: Fri, 05 Jan 2024 20:37:39 +0000
+Message-ID: <278352.c1879229901@nixpkgs.nixlore.dev>
+In-Reply-To: <278352@nixpkgs.nixlore.dev>
+References: <278352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278376#issuecomment-1879183050
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278352#issuecomment-1879229901
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's been a lot of python changes on `staging-next` not merged back to `master`, please try on that branch to confirm
+The fix for darwin build is here https://github.com/NixOS/nixpkgs/pull/275534

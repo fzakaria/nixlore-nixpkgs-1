@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "lavafroth" <lavafroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] signal-desktop: 6.42.1 -> 6.43.1; signal-desktop-beta: 6.43.0-beta.1 -> 6.44.0-beta.1
-Date: Fri, 05 Jan 2024 11:28:57 +0000
-Message-ID: <278707.c1878522482@nixpkgs.nixlore.dev>
-In-Reply-To: <278707@nixpkgs.nixlore.dev>
-References: <278707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add package s3scanner
+Date: Fri, 05 Jan 2024 11:35:08 +0000
+Message-ID: <278867.c1878529318@nixpkgs.nixlore.dev>
+In-Reply-To: <278867@nixpkgs.nixlore.dev>
+References: <278867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278707#issuecomment-1878522482
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278867#issuecomment-1878529318
+X-GitHub-Login: lavafroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/pull/278874
+I set checks to false because IIRC almost all of them require network connection.

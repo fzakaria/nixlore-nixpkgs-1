@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "abhillman" <abhillman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] batsignal: 1.6.4 -> 1.8.0
-Date: Fri, 05 Jan 2024 05:05:46 +0000
-Message-ID: <278841.patch.46e88f0fd751@nixpkgs.nixlore.dev>
-In-Reply-To: <278841@nixpkgs.nixlore.dev>
-References: <278841@nixpkgs.nixlore.dev>
+Subject: Incorrect Permissions for mediawiki Uploads
+Date: Fri, 05 Jan 2024 05:06:28 +0000
+Message-ID: <278842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278841/commits/46e88f0fd7517d283be97476056581c2ed343093
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278842
+X-GitHub-Login: abhillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/batsignal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+  services.mediawiki.enable = true;
+  services.mediawiki.httpd.virtualHost.hostName = "...";
+  services.mediawiki.httpd.virtualHost.adminAddr = "...";
+  services.mediawiki.httpd.virtualHost.enableACME  = true;
+  services.mediawiki.httpd.virtualHost.forceSSL = true;
+  services.mediawiki.passwordFile = pkgs.writeText "password" "...";
+  services.mediawiki.extraConfig = ''
+    # Disable anonymous editing
+    $wgGroupPermissions['*']['edit'] = false;
 
-diff --git a/pkgs/applications/misc/batsignal/default.nix b/pkgs/applications/misc/batsignal/default.nix
-index abf3f53e32a8..94a1a45fe107 100644
---- a/pkgs/applications/misc/batsignal/default.nix
-+++ b/pkgs/applications/misc/batsignal/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "batsignal";
--  version = "1.6.4";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "electrickite";
-     repo = "batsignal";
-     rev = version;
--    sha256 = "sha256-Z5j5tSIF3AZiZjkFFtyyi3hMqWMXtf6ont2CQ/FSEjk=";
-+    sha256 = "sha256-yngd2yP6XtRp8y8ZUd0NISdf8+8wJvpLogrQQMdB0lA=";
-   };
- 
-   buildInputs = [ libnotify glib ];
+    # Disable account creation
+    $wgGroupPermissions['*']['createaccount'] = false;
+
+    # Disable reading by anonymous users
+    $wgGroupPermissions['*']['read'] = false;
+    
+    # But allow them to read e.g., these pages:
+    $wgWhitelistRead = [ "Main Page", "Help:Contents" ];
+  '';
+  services.mediawiki.database.type = "postgres";
+```
+
+The problem is that `httpd` runs as `wwwrun` but `/var/lib` is owned by `mediawiki`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/278842

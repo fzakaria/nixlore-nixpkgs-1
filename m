@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Eliot00" <Eliot00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpbm: 11.4.5 -> 11.4.6
-Date: Fri, 05 Jan 2024 00:28:37 +0000
-Message-ID: <277054.closed.1704414517@nixpkgs.nixlore.dev>
-In-Reply-To: <277054@nixpkgs.nixlore.dev>
-References: <277054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 9.0.2116 -> 9.1.0004
+Date: Fri, 05 Jan 2024 03:47:44 +0000
+Message-ID: <276595.c1878083718@nixpkgs.nixlore.dev>
+In-Reply-To: <276595@nixpkgs.nixlore.dev>
+References: <276595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277054
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276595#issuecomment-1878083718
+X-GitHub-Login: Eliot00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Vim 9.1 released.

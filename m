@@ -1,47 +1,60 @@
-From: "cheriimoya" <cheriimoya@users.noreply.github.com>
+From: "Max Hausch" <max.hausch@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matomo_5: Init at 5.0.2
-Date: Fri, 05 Jan 2024 09:11:47 +0000
-Message-ID: <278896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matomo_5: Init at 5.0.2
+Date: Fri, 05 Jan 2024 09:11:48 +0000
+Message-ID: <278896.patch.7e2ab60bc58d@nixpkgs.nixlore.dev>
+In-Reply-To: <278896@nixpkgs.nixlore.dev>
+References: <278896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278896/commits/7e2ab60bc58d90ccd5e71678653f13a72dde2896
 X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/matomo.nix                   | 4 ++++
+ pkgs/servers/web-apps/matomo/default.nix | 4 ++++
+ pkgs/top-level/all-packages.nix          | 1 +
+ 3 files changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278896
-base-commit: 711b0df6923c889ebb7d6deced2c76a2f41b445f
+diff --git a/nixos/tests/matomo.nix b/nixos/tests/matomo.nix
+index 7dbef63136aa..130f3dd8485a 100644
+--- a/nixos/tests/matomo.nix
++++ b/nixos/tests/matomo.nix
+@@ -47,4 +47,8 @@ in {
+     name = "matomo-beta";
+     meta.maintainers = with maintainers; [ florianjacob kiwi mmilata twey boozedog ];
+   };
++  matomo_5 = matomoTest pkgs.matomo_5 // {
++    name = "matomo-5";
++    meta.maintainers = with maintainers; [ florianjacob kiwi mmilata twey boozedog ] ++ lib.teams.flyingcircus.members;
++  };
+ }
+diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
+index f4946809a6a9..374c1bff3555 100644
+--- a/pkgs/servers/web-apps/matomo/default.nix
++++ b/pkgs/servers/web-apps/matomo/default.nix
+@@ -6,6 +6,10 @@ let
+       version = "4.16.0";
+       hash = "sha256-OFZT4195WTWw2XNAyGiNixW6hSNKC3IyBpa5kM9PCVk=";
+     };
++    matomo_5 = {
++      version = "5.0.2";
++      hash = "sha256-rLAShJLtzd3HB1Je+P+i8GKWdeklyC2sTnmPR07Md+8=";
++    };
+     matomo-beta = {
+       version = "5.0.0";
+       # `beta` examples: "b1", "rc1", null
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a7a4474b608f..8afd378afb53 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27428,6 +27428,7 @@ with pkgs;
+ 
+   inherit (callPackages ../servers/web-apps/matomo {})
+     matomo
++    matomo_5
+     matomo-beta;
+ 
+   axis2 = callPackage ../servers/http/tomcat/axis2 { };

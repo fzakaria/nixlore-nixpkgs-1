@@ -1,49 +1,95 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.mozilla-django-oidc: init at 4.0.1; peering-manager: add oidc support
-Date: Fri, 05 Jan 2024 18:33:51 +0000
-Message-ID: <278982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mozilla-django-oidc: init at 4.0.1
+Date: Fri, 05 Jan 2024 18:33:52 +0000
+Message-ID: <278982.patch.526eb4b3f735@nixpkgs.nixlore.dev>
+In-Reply-To: <278982@nixpkgs.nixlore.dev>
+References: <278982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278982/commits/526eb4b3f73503097efa0326734602e7ba0f1745
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Packaged [`mozilla-django-oidc`](https://github.com/mozilla/mozilla-django-oidc) which is a requirement of `peering-manager` when using oidc (see [documentation](https://peering-manager.readthedocs.io/en/stable/setup/6b-oidc/#install-mozilla-django-oidc)).
-Added oidc configuration options to `peering-manager`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Yureka <yuka@yuka.dev>
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
+ .../mozilla-django-oidc/default.nix           | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mozilla-django-oidc/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/278982
-base-commit: 37694196305ba9dca923521b182007010d211d6b
+diff --git a/pkgs/development/python-modules/mozilla-django-oidc/default.nix b/pkgs/development/python-modules/mozilla-django-oidc/default.nix
+new file mode 100644
+index 000000000000..78c24b8b0b78
+--- /dev/null
++++ b/pkgs/development/python-modules/mozilla-django-oidc/default.nix
+@@ -0,0 +1,54 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, djangorestframework
++, django
++, josepy
++, requests
++, cryptography
++}:
++
++buildPythonPackage rec {
++  pname = "mozilla-django-oidc";
++  version = "4.0.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "mozilla";
++    repo = "mozilla-django-oidc";
++    rev = version;
++    hash = "sha256-72F1aLLIId+YClTrpOz3bL8LSq6ZhZjjtv8V/GJGkqs=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  nativeCheckInputs = [
++    djangorestframework
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    PYTHONPATH=.:$PYTHONPATH DJANGO_SETTINGS_MODULE=tests.settings django-admin test
++
++    runHook postCheck
++  '';
++
++  dependencies = [
++    django
++    josepy
++    requests
++    cryptography
++  ];
++
++  meta = {
++    description = "Django OpenID Connect library";
++    homepage = "https://github.com/mozilla/mozilla-django-oidc";
++    changelog = "https://github.com/mozilla/mozilla-django-oidc/releases/tag/${src.rev}";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ felbinger ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ff5188e5e649..bb75c60240fc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7807,6 +7807,8 @@ self: super: with self; {
+ 
+   mox3 = callPackage ../development/python-modules/mox3 { };
+ 
++  mozilla-django-oidc = callPackage ../development/python-modules/mozilla-django-oidc { };
++
+   mpd2 = callPackage ../development/python-modules/mpd2 { };
+ 
+   mpegdash = callPackage ../development/python-modules/mpegdash { };

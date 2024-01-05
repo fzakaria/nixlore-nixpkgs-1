@@ -1,33 +1,33 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] nixosTests.cage: use hardware acceleration in interactive mode
-Date: Fri, 05 Jan 2024 20:54:48 +0000
-Message-ID: <279009.patch.d7e2bfc02b4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] nixosTests.seatd: use hardware acceleration in interactive mode
+Date: Fri, 05 Jan 2024 20:54:49 +0000
+Message-ID: <279009.patch.8e9793cb9c87@nixpkgs.nixlore.dev>
 In-Reply-To: <279009@nixpkgs.nixlore.dev>
 References: <279009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279009/commits/d7e2bfc02b4c0daa5080da74f9ffbe8195cbc822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279009/commits/8e9793cb9c878c574beae0c3dd7d9408a333af0a
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/cage.nix | 4 ++++
+ nixos/tests/seatd.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/nixos/tests/cage.nix b/nixos/tests/cage.nix
-index 134bd8b2429f..73b0c2489c00 100644
---- a/nixos/tests/cage.nix
-+++ b/nixos/tests/cage.nix
-@@ -20,6 +20,10 @@ import ./make-test-python.nix ({ pkgs, ...} :
-     };
+diff --git a/nixos/tests/seatd.nix b/nixos/tests/seatd.nix
+index d8f447c93bb6..988cd0d9984a 100644
+--- a/nixos/tests/seatd.nix
++++ b/nixos/tests/seatd.nix
+@@ -43,6 +43,10 @@ in
+     services.seatd.enable = true;
    };
  
 +  interactive.nodes.machine = {
 +    virtualisation.opengl = true;
 +  };
 +
-   enableOCR = true;
- 
-   testScript = { nodes, ... }: let
+   testScript = ''
+     machine.wait_for_file("/tmp/foot_started")
+     machine.succeed("test $(seatd-client-pid) = $(pgrep dwl)")

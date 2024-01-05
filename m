@@ -1,17 +1,15 @@
 From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] taproot-assets: 0.2.3 -> 0.3.2
-Date: Fri, 05 Jan 2024 04:49:46 +0000
-Message-ID: <278824.r1805343589@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jan 2024 04:49:51 +0000
+Message-ID: <278824.merged.1704430191@nixpkgs.nixlore.dev>
 In-Reply-To: <278824@nixpkgs.nixlore.dev>
 References: <278824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278824#pullrequestreview-1805343589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278824
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RaghavSood <RaghavSood@users.noreply.github.com>
+Merged into master as 12f69cd4858b6853113ba918119400df8a9e2205.

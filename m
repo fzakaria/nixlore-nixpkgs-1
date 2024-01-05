@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime: 23.35.27191.9 -> 23.48.27912.9
-Date: Fri, 05 Jan 2024 10:36:04 +0000
-Message-ID: <278909.closed.1704450964@nixpkgs.nixlore.dev>
-In-Reply-To: <278909@nixpkgs.nixlore.dev>
-References: <278909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] session-desktop 1.11.4 -> 1.11.5
+Date: Fri, 05 Jan 2024 10:37:55 +0000
+Message-ID: <278901.rc1442723191@nixpkgs.nixlore.dev>
+In-Reply-To: <278901.patch.3b490c9b6e65@nixpkgs.nixlore.dev>
+References: <278901@nixpkgs.nixlore.dev> <278901.patch.3b490c9b6e65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278909
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278901#discussion_r1442723191
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/networking/instant-messengers/session-desktop/default.nix b/pkgs/applications/networking/instant-messengers/session-desktop/default.nix
+> @@ -8,7 +8,7 @@
+>  }:
+>  
+>  let
+> -  version = "1.11.4";
+> +  version = "1.11.5";
+>    pname = "session-desktop";
+
+please correct the hash for this

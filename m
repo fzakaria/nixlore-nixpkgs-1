@@ -1,15 +1,19 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flock: add mainProgram
-Date: Fri, 05 Jan 2024 15:29:35 +0000
-Message-ID: <278933.merged.1704468575@nixpkgs.nixlore.dev>
-In-Reply-To: <278933@nixpkgs.nixlore.dev>
-References: <278933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] formatjson5: init at 0.2.6
+Date: Fri, 05 Jan 2024 15:32:18 +0000
+Message-ID: <278690.c1878855922@nixpkgs.nixlore.dev>
+In-Reply-To: <278690@nixpkgs.nixlore.dev>
+References: <278690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278933
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278690#issuecomment-1878855922
+X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e3a2f599a6f5440579387edbfda4bfa89ef34ce.
+Result of `nixpkgs-review pr 278690` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- formatjson5

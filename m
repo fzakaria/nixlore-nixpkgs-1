@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.05] nixos/release: drop i686-linux support
-Date: Fri, 05 Jan 2024 13:27:57 +0000
-Message-ID: <266164.c1878659322@nixpkgs.nixlore.dev>
-In-Reply-To: <266164@nixpkgs.nixlore.dev>
-References: <266164@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/portunus:_make_sure_the_cookies_are_only_?= =?utf-8?q?send_over_https_if_it_=E2=80=A6?=
+Date: Sat, 06 Jan 2024 01:26:22 +0000
+Message-ID: <266140.closed.1704504382@nixpkgs.nixlore.dev>
+In-Reply-To: <266140@nixpkgs.nixlore.dev>
+References: <266140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266164#issuecomment-1878659322
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266140
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I hear nothing potentially blocking this PR from merging?
-
-Yes feel free to proceed.
+Closed without merging.

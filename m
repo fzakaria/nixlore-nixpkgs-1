@@ -1,41 +1,43 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] telegram-desktop.tg_owt: unstable-2023-11-17 -> unstable-2023-12-21
-Date: Sat, 06 Jan 2024 08:48:53 +0000
-Message-ID: <279115.patch.6601ff68767f@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] telegram-desktop: 4.12.2 -> 4.13.1
+Date: Sat, 06 Jan 2024 08:48:54 +0000
+Message-ID: <279115.patch.5cad64c180b1@nixpkgs.nixlore.dev>
 In-Reply-To: <279115@nixpkgs.nixlore.dev>
 References: <279115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/6601ff68767fa5da336ddd4af8c0281d20960a95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/5cad64c180b18a96b27755ebe66c6c33b06a8a50
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/desktop-app/tg_owt/compare/76a3513d7f25d6623d92463fbe6470d9001b66a8...afd9d5d31798d3eacf9ed6c30601e91d0f1e4d60
-(cherry picked from commit b442b2a9b54a4100dd564e370ebd3ad2f0d8e25c)
----
- .../instant-messengers/telegram/telegram-desktop/tg_owt.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v4.12.2...v4.13.1
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-index 1964925924cd..b9059e17bc26 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "tg_owt";
--  version = "unstable-2023-11-17";
-+  version = "unstable-2023-12-21";
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v4.13.1
+(cherry picked from commit e34a56026c1032ec48170b82739c0770f5d638f6)
+---
+ .../instant-messengers/telegram/telegram-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+index 54a17ac3896e..899469988607 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+@@ -80,14 +80,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "telegram-desktop";
+-  version = "4.12.2";
++  version = "4.13.1";
  
    src = fetchFromGitHub {
-     owner = "desktop-app";
-     repo = "tg_owt";
--    rev = "76a3513d7f25d6623d92463fbe6470d9001b66a8";
--    sha256 = "sha256-nubFELIHxn9yQiFGDqcYtVN9rjXizzkiV07ypWY9v48=";
-+    rev = "afd9d5d31798d3eacf9ed6c30601e91d0f1e4d60";
-+    sha256 = "sha256-/1cghoxmm+6uFEUgCjh1Xhb0CTnd1XAq1M21FruDRek=";
+     owner = "telegramdesktop";
+     repo = "tdesktop";
+     rev = "v${version}";
      fetchSubmodules = true;
+-    hash = "sha256-jIOJ7iFF2SMZOBTVzc0ECEZrkXPY060jk3fxt7kIWSg=";
++    hash = "sha256-WhctvEmOGOxkVQUC84BcC4Td5GUEpY7dOG5La6lTv8E=";
    };
  
+   patches = [

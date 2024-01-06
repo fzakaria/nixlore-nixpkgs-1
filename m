@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: simple-scan: FileChooser dialog causes crash when saving
-Date: Fri, 05 Jan 2024 20:26:43 +0000
-Message-ID: <271991.c1879220042@nixpkgs.nixlore.dev>
-In-Reply-To: <271991@nixpkgs.nixlore.dev>
-References: <271991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.27.8 -> 3.27.9
+Date: Sat, 06 Jan 2024 10:16:26 +0000
+Message-ID: <271629.c1879628070@nixpkgs.nixlore.dev>
+In-Reply-To: <271629@nixpkgs.nixlore.dev>
+References: <271629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271991#issuecomment-1879220042
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271629#issuecomment-1879628070
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, this is the corresponding issue in Arch: https://bugs.archlinux.org/task/80279
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Will be resolved once shared-mime-info 2.4 gets to stable: https://nixpk.gs/pr-tracker.html?pr=279619
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3226

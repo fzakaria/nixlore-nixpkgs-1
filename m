@@ -1,40 +1,40 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] go_1_20: 1.20.11 -> 1.20.12
-Date: Sat, 06 Jan 2024 10:46:01 +0000
-Message-ID: <279139.patch.08640c350866@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] gjs: 1.78.0 -> 1.78.1
+Date: Sat, 06 Jan 2024 10:46:02 +0000
+Message-ID: <279139.patch.dbac175b7253@nixpkgs.nixlore.dev>
 In-Reply-To: <279139@nixpkgs.nixlore.dev>
 References: <279139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279139/commits/08640c3508667e30d542f273a1f38ec8f6539c3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279139/commits/dbac175b72534aa5794092a2c8e444e3cfe88f88
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://go.dev/doc/devel/release#go1.20
-fixes 3 CVEs: https://www.openwall.com/lists/oss-security/2023/12/05/2
-
-(cherry picked from commit 10f62d348bea474cf95abdb91457ab497e664a6f)
+Changes: https://gitlab.gnome.org/GNOME/gjs/-/compare/1.78.0...1.78.1?from_project_id=106&straight=false
+(cherry picked from commit 3c5e88f539969670634cc48fea63c5633a2d7769)
 ---
- pkgs/development/compilers/go/1.20.nix | 4 ++--
+ pkgs/development/libraries/gjs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.20.nix b/pkgs/development/compilers/go/1.20.nix
-index 06002f4930ef..8a0b86864b9d 100644
---- a/pkgs/development/compilers/go/1.20.nix
-+++ b/pkgs/development/compilers/go/1.20.nix
-@@ -46,11 +46,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.20.11";
-+  version = "1.20.12";
+diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
+index edcb29f3ccb7..07a9202e19e9 100644
+--- a/pkgs/development/libraries/gjs/default.nix
++++ b/pkgs/development/libraries/gjs/default.nix
+@@ -31,13 +31,13 @@ let
+   ];
+ in stdenv.mkDerivation rec {
+   pname = "gjs";
+-  version = "1.78.0";
++  version = "1.78.1";
+ 
+   outputs = [ "out" "dev" "installedTests" ];
  
    src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-01XFrjqPd2PJ7J3CUVOq43OVjLy2DdCekai1bHYhsvw=";
-+    hash = "sha256-xb+TR1HTHDFcHQu1+wIpZUX6bQiSNWb3pa/sgfLtJ9Y=";
+     url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-+6og4JF2aIMIAPkpUWiPn8CPASlq/9XNtLNfdQvifck=";
++    hash = "sha256-fpBRHEKRJ8OerABoxKyaNT335vu8ZG9fGOiWKILBhkE=";
    };
  
-   strictDeps = true;
+   patches = [

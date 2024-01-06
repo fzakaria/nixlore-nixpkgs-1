@@ -1,51 +1,57 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] agda: enable debug printing
-Date: Sat, 06 Jan 2024 16:23:08 +0000
-Message-ID: <279188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] agda: enable debug printing
+Date: Sat, 06 Jan 2024 16:23:09 +0000
+Message-ID: <279188.patch.0e15c844a9c2@nixpkgs.nixlore.dev>
+In-Reply-To: <279188@nixpkgs.nixlore.dev>
+References: <279188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279188/commits/0e15c844a9c2c4a2b315b7a7aac40c093663938c
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/279147
-
-## Things done
-
-Built `agda.tests.allPackages`.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-darwin.nix       |  2 +-
+ .../haskell-modules/configuration-nix.nix          | 14 ++++++++++----
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279188
-base-commit: 79fcbd1ae5d22f8c5741dbdb578a0c5a24dd9b4f
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index e306884cf4fd..e6400e2c46c8 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -345,7 +345,7 @@ self: super: ({
+   }) (disableCabalFlag "fixity-th" super.fourmolu);
+ 
+   # https://github.com/NixOS/nixpkgs/issues/149692
+-  Agda = removeConfigureFlag "-foptimise-heavily" super.Agda;
++  Agda = disableCabalFlag "optimise-heavily" super.Agda;
+ 
+ } // lib.optionalAttrs pkgs.stdenv.isx86_64 {  # x86_64-darwin
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index cecd27e023da..309426c67a14 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1133,10 +1133,16 @@ self: super: builtins.intersectAttrs super {
+     preCheck = "export CI=true";
+   }) super.aeson-typescript;
+ 
+-  # Enable extra optimisations which increase build time, but also
+-  # later compiler performance, so we should do this for user's benefit.
+-  # Flag added in Agda 2.6.2
+-  Agda = appendConfigureFlag "-foptimise-heavily" super.Agda;
++  Agda = lib.pipe super.Agda [
++    # Enable extra optimisations which increase build time, but also
++    # later compiler performance, so we should do this for user's benefit.
++    # Flag added in Agda 2.6.2
++    (enableCabalFlag "optimise-heavily")
++    # Enable debug printing, which worsens performance slightly but is
++    # very useful.
++    # Flag added in Agda 2.6.4.1, was always enabled before
++    (enableCabalFlag "debug")
++  ];
+ 
+   # ats-format uses cli-setup in Setup.hs which is quite happy to write
+   # to arbitrary files in $HOME. This doesn't either not achieve anything

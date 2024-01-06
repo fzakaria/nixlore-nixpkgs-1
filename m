@@ -1,17 +1,17 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.eog: add meta.mainProgram
-Date: Sat, 06 Jan 2024 16:04:28 +0000
-Message-ID: <279182.r1807498633@nixpkgs.nixlore.dev>
-In-Reply-To: <279182@nixpkgs.nixlore.dev>
-References: <279182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [23.11] nixVersions.nix_2_19: init at 2.19.2
+Date: Sat, 06 Jan 2024 16:05:08 +0000
+Message-ID: <279184.r1807498750@nixpkgs.nixlore.dev>
+In-Reply-To: <279184@nixpkgs.nixlore.dev>
+References: <279184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279182#pullrequestreview-1807498633
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279184#pullrequestreview-1807498750
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: D4ndellion <D4ndellion@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

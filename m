@@ -1,47 +1,41 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] dns-root-data: update B.root-servers.net addresses
-Date: Sat, 06 Jan 2024 10:45:38 +0000
-Message-ID: <279139.patch.9453ca590497@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python311Packages.werkzeug: 2.3.7 -> 2.3.8
+Date: Sat, 06 Jan 2024 10:45:39 +0000
+Message-ID: <279139.patch.4cd2b4eee0c3@nixpkgs.nixlore.dev>
 In-Reply-To: <279139@nixpkgs.nixlore.dev>
 References: <279139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279139/commits/9453ca590497e4424471a10f8b7c3174c33db604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279139/commits/4cd2b4eee0c3c58ef40f67abf5458b483386cdf0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-resolver/-/merge_requests/1478
-(cherry picked from commit e30be98231b26fd9277532d53803646716ed2d78)
+https://werkzeug.palletsprojects.com/en/2.3.x/changes/#version-2-3-8
+(cherry picked from commit 82d922a96660d988727f0f28a6b3844829c0a024)
 ---
- pkgs/data/misc/dns-root-data/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/werkzeug/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/dns-root-data/default.nix b/pkgs/data/misc/dns-root-data/default.nix
-index abf945e9df55..1c6121473c74 100644
---- a/pkgs/data/misc/dns-root-data/default.nix
-+++ b/pkgs/data/misc/dns-root-data/default.nix
-@@ -6,11 +6,11 @@ let
-     # Original source https://www.internic.net/domain/named.root
-     # occasionally suffers from pointless hash changes,
-     # and having stable sources for older versions has advantages, too.
--    urls = map (prefix: prefix + "cc5e14a264912/etc/root.hints") [
-+    urls = map (prefix: prefix + "d9c96ae96f066a85d7/etc/root.hints") [
-       "https://gitlab.nic.cz/knot/knot-resolver/raw/"
-       "https://raw.githubusercontent.com/CZ-NIC/knot-resolver/"
-     ];
--    sha256 = "0vdrff4l8s8grif52dnh091s8qydhh88k25zqd9rj66sf1qwcwxl";
-+    hash = "sha256-4lG/uPnNHBNIZ/XIeDM1w3iukrpeW0JIjTnGSwkJ8U4=";
+diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
+index db045e77c52f..35c5f943cb19 100644
+--- a/pkgs/development/python-modules/werkzeug/default.nix
++++ b/pkgs/development/python-modules/werkzeug/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "werkzeug";
+-  version = "2.3.7";
++  version = "2.3.8";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-K4wORHtLnbzIXdl7butNy69si2w74L1lTiVVPgohV9g=";
++    hash = "sha256-VUslfHS763oNJUFgpPj/4YUkP1KlIDUGC3Ycpi2XfwM=";
    };
  
-   rootKey = ./root.key;
-@@ -20,7 +20,7 @@ in
- 
- stdenv.mkDerivation {
-   pname = "dns-root-data";
--  version = "2019-01-11";
-+  version = "2023-11-27";
- 
-   buildCommand = ''
-     mkdir $out
+   nativeBuildInputs = [

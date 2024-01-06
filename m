@@ -1,56 +1,42 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] netbox: Inherit gunicorn from the package
-Date: Sat, 06 Jan 2024 10:45:43 +0000
-Message-ID: <279139.patch.ff8543136c1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] libde265: 1.0.12 -> 1.0.14
+Date: Sat, 06 Jan 2024 10:45:44 +0000
+Message-ID: <279139.patch.484ab6cd35ed@nixpkgs.nixlore.dev>
 In-Reply-To: <279139@nixpkgs.nixlore.dev>
 References: <279139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279139/commits/ff8543136c1a4d26ae28905170c879e0047a773b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279139/commits/484ab6cd35ed08e528e18e787069fdc0bf6b0925
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was using a 23.11 package on a NixOS 23.05 system and this caused the
-python that was used in gunicorn to differ from the python the postgres
-lib was linked against.
+Fixes CVE-2023-43887 and other security issues.
 
-(cherry picked from commit 018175ecab4555d7042f8d743445c797f4a27d07)
+(cherry picked from commit 87ebba1750ba09413507a28d8a827d17c1da0e1e)
 ---
- nixos/modules/services/web-apps/netbox.nix | 2 +-
- pkgs/servers/web-apps/netbox/generic.nix   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libde265/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
-index 3b9434e3d345..88d40b3abc52 100644
---- a/nixos/modules/services/web-apps/netbox.nix
-+++ b/nixos/modules/services/web-apps/netbox.nix
-@@ -317,7 +317,7 @@ in {
+diff --git a/pkgs/development/libraries/libde265/default.nix b/pkgs/development/libraries/libde265/default.nix
+index 9c1a10f9f5b1..de366da98b96 100644
+--- a/pkgs/development/libraries/libde265/default.nix
++++ b/pkgs/development/libraries/libde265/default.nix
+@@ -14,14 +14,14 @@
+ }:
  
-         serviceConfig = defaultServiceConfig // {
-           ExecStart = ''
--            ${pkgs.python3Packages.gunicorn}/bin/gunicorn netbox.wsgi \
-+            ${pkg.gunicorn}/bin/gunicorn netbox.wsgi \
-               --bind ${cfg.listenAddress}:${toString cfg.port} \
-               --pythonpath ${pkg}/opt/netbox/netbox
-           '';
-diff --git a/pkgs/servers/web-apps/netbox/generic.nix b/pkgs/servers/web-apps/netbox/generic.nix
-index afd02d798535..ec544b1e8772 100644
---- a/pkgs/servers/web-apps/netbox/generic.nix
-+++ b/pkgs/servers/web-apps/netbox/generic.nix
-@@ -1,6 +1,5 @@
- { lib
- , fetchFromGitHub
--, fetchpatch
- , python3
- , version
- , hash
-@@ -94,6 +93,7 @@
-       passthru = {
-         # PYTHONPATH of all dependencies used by the package
-         pythonPath = python3.pkgs.makePythonPath propagatedBuildInputs;
-+        gunicorn = python3.pkgs.gunicorn;
-         inherit tests;
-       };
+ stdenv.mkDerivation (finalAttrs: rec {
+-  version = "1.0.12";
++  version = "1.0.14";
+   pname = "libde265";
  
+   src = fetchFromGitHub {
+     owner = "strukturag";
+     repo = "libde265";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-pl1r3n4T4FcJ4My/wCE54R2fmTdrlJOvgb2U0MZf1BI=";
++    hash = "sha256-aZRtF4wYWxi/6ORNu7yVxFFdkvJTvBwPinL5lC0Mlqg=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];

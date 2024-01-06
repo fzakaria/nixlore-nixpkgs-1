@@ -1,47 +1,39 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] krita: fix build with openexr 3
-Date: Sat, 06 Jan 2024 03:20:00 +0000
-Message-ID: <279061.patch.915fac4fb0d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] plasma5Packages.kimageformats: fix build with openexr 3
+Date: Sat, 06 Jan 2024 03:20:01 +0000
+Message-ID: <279061.patch.9d6a688fa136@nixpkgs.nixlore.dev>
 In-Reply-To: <279061@nixpkgs.nixlore.dev>
 References: <279061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279061/commits/915fac4fb0d435f01f86ae05d663692bf9cf6ce6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279061/commits/9d6a688fa13618110201a2cc984b459f3cdb63c8
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/krita/generic.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/kde-frameworks/kimageformats.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/krita/generic.nix b/pkgs/applications/graphics/krita/generic.nix
-index affa411aaa3c..d6f382c19272 100644
---- a/pkgs/applications/graphics/krita/generic.nix
-+++ b/pkgs/applications/graphics/krita/generic.nix
-@@ -3,7 +3,7 @@
- , kguiaddons, ki18n, kitemmodels, kitemviews, kwindowsystem
- , kio, kcrash, breeze-icons
- , boost, libraw, fftw, eigen, exiv2, fribidi, libaom, libheif, libkdcraw, lcms2, gsl, openexr, giflib
--, libjxl, mlt , openjpeg, opencolorio, xsimd, poppler, curl, ilmbase, immer, kseexpr, lager
-+, libjxl, mlt , openjpeg, opencolorio, xsimd, poppler, curl, immer, kseexpr, lager
- , libmypaint , libunibreak, libwebp
- , qtmultimedia, qtx11extras, quazip, SDL2, zug, pkg-config
- , python3Packages
-@@ -36,13 +36,12 @@ mkDerivation rec {
-     karchive kconfig kwidgetsaddons kcompletion kcoreaddons kguiaddons
-     ki18n kitemmodels kitemviews kwindowsystem kio kcrash breeze-icons
-     boost libraw fftw eigen exiv2 fribidi lcms2 gsl openexr lager libaom libheif libkdcraw giflib
--    libjxl mlt openjpeg opencolorio xsimd poppler curl ilmbase immer kseexpr libmypaint
-+    libjxl mlt openjpeg opencolorio xsimd poppler curl immer kseexpr libmypaint
-     libunibreak libwebp qtmultimedia qtx11extras quazip SDL2 zug
-     python3Packages.pyqt5
+diff --git a/pkgs/development/libraries/kde-frameworks/kimageformats.nix b/pkgs/development/libraries/kde-frameworks/kimageformats.nix
+index 5954d56e6cca..955dff632a40 100644
+--- a/pkgs/development/libraries/kde-frameworks/kimageformats.nix
++++ b/pkgs/development/libraries/kde-frameworks/kimageformats.nix
+@@ -1,7 +1,7 @@
+ {
+   mkDerivation, lib,
+   extra-cmake-modules,
+-  ilmbase, karchive, openexr, libavif, libheif, libjxl, libraw, qtbase
++  karchive, openexr, libavif, libheif, libjxl, libraw, qtbase
+ }:
+ 
+ let inherit (lib) getDev; in
+@@ -12,7 +12,6 @@ mkDerivation {
+   nativeBuildInputs = [ extra-cmake-modules ];
+   buildInputs = [ karchive openexr libavif libheif libjxl libraw qtbase ];
+   outputs = [ "out" ]; # plugins only
+-  CXXFLAGS = "-I${getDev ilmbase}/include/OpenEXR";
+   cmakeFlags = [
+     "-DKIMAGEFORMATS_HEIF=ON"
    ];
- 
--  env.NIX_CFLAGS_COMPILE = toString ([ "-I${ilmbase.dev}/include/OpenEXR" ]
--    ++ lib.optional stdenv.cc.isGNU "-Wno-deprecated-copy");
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-Wno-deprecated-copy";
- 
-   # Krita runs custom python scripts in CMake with custom PYTHONPATH which krita determined in their CMake script.
-   # Patch the PYTHONPATH so python scripts can import sip successfully.

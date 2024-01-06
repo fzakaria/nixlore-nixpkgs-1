@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alacritty: 0.12.3 -> 0.13.0
-Date: Sat, 06 Jan 2024 10:07:22 +0000
-Message-ID: <277316.c1879624849@nixpkgs.nixlore.dev>
-In-Reply-To: <277316@nixpkgs.nixlore.dev>
-References: <277316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] measureme: 10.1.1 -> 11.0.1
+Date: Sat, 06 Jan 2024 11:29:44 +0000
+Message-ID: <277296.c1879649453@nixpkgs.nixlore.dev>
+In-Reply-To: <277296@nixpkgs.nixlore.dev>
+References: <277296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277316#issuecomment-1879624849
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277296#issuecomment-1879649453
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Breaks on this line presumably: https://github.com/NixOS/nixpkgs/blob/868769dc6c52c597dcf8275cd8eb7c019787536e/nixos/tests/sway.nix#L138
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3228

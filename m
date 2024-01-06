@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdxgen: 9.10.1 -> 9.10.2
-Date: Sat, 06 Jan 2024 12:35:47 +0000
-Message-ID: <279155.patch.4e0dfe90ebe7@nixpkgs.nixlore.dev>
-In-Reply-To: <279155@nixpkgs.nixlore.dev>
-References: <279155@nixpkgs.nixlore.dev>
+Subject: Update request: remotebox 2.7 -> 3.2
+Date: Sat, 06 Jan 2024 12:44:25 +0000
+Message-ID: <279156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279155/commits/4e0dfe90ebe73a02dbb52553e6680997f2a92710
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279156
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cdxgen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: remotebox
+- Latest released version: 3.2
 
-diff --git a/pkgs/tools/security/cdxgen/default.nix b/pkgs/tools/security/cdxgen/default.nix
-index 4c4a7292ac56..162ef7abb642 100644
---- a/pkgs/tools/security/cdxgen/default.nix
-+++ b/pkgs/tools/security/cdxgen/default.nix
-@@ -5,16 +5,16 @@
- 
- buildNpmPackage rec {
-   pname = "cdxgen";
--  version = "9.10.1";
-+  version = "9.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "AppThreat";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-FkOWkjf/TXjmSOMSTHvf/MhRtuIPFwGwMt1IUJdvKM0=";
-+    sha256 = "sha256-d4abSPP0dLi5xzq1CYxi1MSKogrQ+YcZjmlUEr5+oBQ=";
-   };
- 
--  npmDepsHash = "sha256-2DDLogGXT9G8tKJYxVtS7oa5szlaaQTs1kJcgq9GA7k=";
-+  npmDepsHash = "sha256-KLI6wJrP2s2UWkSC5zmFuC2sa2owRgAhnR4UVrI0ThY=";
- 
-   dontNpmBuild = true;
- 
+- Current version on the unstable channel: 2.7
+- Current version on the stable/release channel: 2.7
+
+- [ ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+https://github.com/NixOS/nixpkgs/pull/161863
+
+**Notify maintainers**
+
+None at all. Since 2022 no one seems to care.
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279156

@@ -1,45 +1,42 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] spicedb: add patch for CVE-2023-46255
-Date: Sat, 06 Jan 2024 21:38:22 +0000
-Message-ID: <279236.patch.66559cae054c@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] freshrss: cleanup + runHook
+Date: Sat, 06 Jan 2024 21:38:23 +0000
+Message-ID: <279236.patch.fccb399c57fc@nixpkgs.nixlore.dev>
 In-Reply-To: <279236@nixpkgs.nixlore.dev>
 References: <279236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/66559cae054c9abe9f6f997c3c9720fbad8d5443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/fccb399c57fc663bc90fa9b7513de3aea4086ad1
 X-GitHub-Login: magicmonty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 303c78a655ebcd54daa9e620d7fa8fdeebfaff99)
 ---
- pkgs/servers/spicedb/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/servers/web-apps/freshrss/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/spicedb/default.nix b/pkgs/servers/spicedb/default.nix
-index 9095335d1b80..b8ecf35a2538 100644
---- a/pkgs/servers/spicedb/default.nix
-+++ b/pkgs/servers/spicedb/default.nix
-@@ -2,6 +2,7 @@
- { lib
- , buildGoModule
+diff --git a/pkgs/servers/web-apps/freshrss/default.nix b/pkgs/servers/web-apps/freshrss/default.nix
+index 8a8502ad823b..60380c0e56dd 100644
+--- a/pkgs/servers/web-apps/freshrss/default.nix
++++ b/pkgs/servers/web-apps/freshrss/default.nix
+@@ -3,7 +3,6 @@
  , fetchFromGitHub
-+, fetchpatch
+ , nixosTests
+ , php
+-, pkgs
  }:
  
- buildGoModule rec {
-@@ -15,6 +16,14 @@ buildGoModule rec {
-     hash = "sha256-+/0raANdWXPnme/l82wzbhf+kYggBvs4iYswDUPFjlI=";
-   };
+ stdenvNoCC.mkDerivation rec {
+@@ -31,8 +30,10 @@ stdenvNoCC.mkDerivation rec {
+   '';
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2023-46255.patch";
-+      url = "https://github.com/authzed/spicedb/commit/ae50421b80f895e4c98d999b18e06b6f1e6f1cf8.patch";
-+      hash = "sha256-6VYye1lJkUxekRI870KonP+IFk61HkCS1NGhrJ3Vhv8=";
-+    })
-+  ];
-+
-   vendorHash = "sha256-r0crxfE3XtsT4+5lWNY6R/bcuxq2WeongK9l7ABXQo8=";
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out
+     cp -vr * $out/
++    runHook postInstall
+   '';
  
-   subPackages = [ "cmd/spicedb" ];
+   meta = with lib; {

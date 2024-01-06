@@ -1,169 +1,191 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] apptainer: fix nvliblist.conf-based --nv
-Date: Sat, 06 Jan 2024 21:32:31 +0000
-Message-ID: <279235.patch.680bbed84fd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] fixup! libnvidia-container: update patches
+Date: Sat, 06 Jan 2024 21:32:32 +0000
+Message-ID: <279235.patch.4020c9da7d63@nixpkgs.nixlore.dev>
 In-Reply-To: <279235@nixpkgs.nixlore.dev>
 References: <279235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279235/commits/680bbed84fd37e5a46330e1c9b63a7a60a9e4933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279235/commits/4020c9da7d6378117cc1673b1c0a5b56f648ed42
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../0001-ldCache-patch-for-driverLink.patch   | 84 +++++++++++++++++++
- .../virtualization/singularity/generic.nix    | 13 ++-
- 2 files changed, 95 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/applications/virtualization/singularity/apptainer/0001-ldCache-patch-for-driverLink.patch
+ .../0001-libnvc-ldconfig-and-PATH-fixes.patch | 59 +++++++++++++++++--
+ ...he-capability-change-failed-messages.patch | 25 +++++---
+ ...privileges-ignore-EPERM-on-setgroups.patch |  2 +-
+ 3 files changed, 72 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/singularity/apptainer/0001-ldCache-patch-for-driverLink.patch b/pkgs/applications/virtualization/singularity/apptainer/0001-ldCache-patch-for-driverLink.patch
-new file mode 100644
-index 000000000000..c931894bc21f
---- /dev/null
-+++ b/pkgs/applications/virtualization/singularity/apptainer/0001-ldCache-patch-for-driverLink.patch
-@@ -0,0 +1,84 @@
-+From 783ec26c0d83013baf04579a6a415d7f8776ac93 Mon Sep 17 00:00:00 2001
-+From: Someone Serge <sergei.kozlukov@aalto.fi>
-+Date: Sun, 7 Jan 2024 11:48:24 +0000
-+Subject: [PATCH] ldCache(): patch for @driverLink@
-+
-+---
-+ internal/pkg/util/paths/resolve.go | 41 +++++++++++++++++++++++++++---
-+ 1 file changed, 38 insertions(+), 3 deletions(-)
-+
-+diff --git a/internal/pkg/util/paths/resolve.go b/internal/pkg/util/paths/resolve.go
-+index db45d9db1..9d0110b6b 100644
-+--- a/internal/pkg/util/paths/resolve.go
-++++ b/internal/pkg/util/paths/resolve.go
-+@@ -14,6 +14,7 @@ import (
-+ 	"fmt"
-+ 	"os"
-+ 	"os/exec"
-++	"path"
-+ 	"path/filepath"
-+ 	"regexp"
-+ 	"strings"
-+@@ -154,14 +155,49 @@ func Resolve(fileList []string) ([]string, []string, error) {
-+ // lists three variants of libEGL.so.1 that are in different locations, we only
-+ // report the first, highest priority, variant.
-+ func ldCache() (map[string]string, error) {
-++    driverDirs := strings.Split("@driverLink@/lib", ":")
-++    if machine, err := elfMachine(); err == nil && machine == elf.EM_386 {
-++        driverDirs = strings.Split("@driverLink@-32/lib", ":")
-++    }
-++
-++    soPattern, err := regexp.Compile(`[^\s]+\.so(\.\d+(\.\d+(\.\d+)?)?)?$`)
-++    if err != nil {
-++		return nil, fmt.Errorf("could not compile ldconfig regexp: %v", err)
-++    }
-++
-++	ldCache := make(map[string]string)
-++    for _, dirPath := range driverDirs {
-++        dir, err := os.Open(dirPath)
-++        if err != nil {
-++            /* Maybe we're not running under NixOS */
-++            continue
-++        }
-++        files, err := dir.ReadDir(-1)
-++        if err != nil {
-++            continue
-++        }
-++        for _, f := range files {
-++            if !soPattern.MatchString(f.Name()) {
-++                continue
-++            }
-++            libName := f.Name()
-++            libPath := path.Join(dirPath, f.Name())
-++			if _, ok := ldCache[libName]; !ok {
-++				ldCache[libName] = libPath
-++			}
-++        }
-++    }
-++
-+ 	// walk through the ldconfig output and add entries which contain the filenames
-+ 	// returned by nvidia-container-cli OR the nvliblist.conf file contents
-+ 	ldconfig, err := bin.FindBin("ldconfig")
-+-	if err != nil {
-++	if err != nil && len(ldCache) == 0 {
-++        // Note that missing ldconfig is only an "error" as long
-++        // as there's no driverLink
-+ 		return nil, err
-+ 	}
-+ 	out, err := exec.Command(ldconfig, "-p").Output()
-+-	if err != nil {
-++	if err != nil && len(ldCache) == 0 {
-+ 		return nil, fmt.Errorf("could not execute ldconfig: %v", err)
-+ 	}
-+ 
-+@@ -173,7 +209,6 @@ func ldCache() (map[string]string, error) {
-+ 	}
-+ 
-+ 	// store library name with associated path
-+-	ldCache := make(map[string]string)
-+ 	for _, match := range r.FindAllSubmatch(out, -1) {
-+ 		if match != nil {
-+ 			// libName is the "libnvidia-ml.so.1" (from the above example)
-+-- 
-+2.42.0
-+
-diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
-index 46ef2939663f..67b1c688bbc6 100644
---- a/pkgs/applications/virtualization/singularity/generic.nix
-+++ b/pkgs/applications/virtualization/singularity/generic.nix
-@@ -27,6 +27,7 @@ in
- , buildGoModule
- , runCommandLocal
-   # Native build inputs
-+, addDriverRunpath
- , makeWrapper
- , pkg-config
- , util-linux
-@@ -54,6 +55,9 @@ in
- , hello
-   # Overridable configurations
- , enableNvidiaContainerCli ? true
-+  # --nvccli currently requires extra privileges:
-+  # https://github.com/apptainer/apptainer/issues/1893#issuecomment-1881240800
-+, forceNvcCli ? false
-   # Compile with seccomp support
-   # SingularityCE 3.10.0 and above requires explicit --without-seccomp when libseccomp is not available.
- , enableSeccomp ? true
-@@ -65,6 +69,7 @@ in
-   # Whether to compile with SUID support
- , enableSuid ? false
- , starterSuidPath ? null
-+, substituteAll
-   # newuidmapPath and newgidmapPath are to support --fakeroot
-   # where those SUID-ed executables are unavailable from the FHS system PATH.
-   # Path to SUID-ed newuidmap executable
-@@ -94,6 +99,10 @@ in
- (buildGoModule {
-   inherit pname version src;
+diff --git a/pkgs/applications/virtualization/libnvidia-container/0001-libnvc-ldconfig-and-PATH-fixes.patch b/pkgs/applications/virtualization/libnvidia-container/0001-libnvc-ldconfig-and-PATH-fixes.patch
+index 46f937d47a8c..fdc20334ba7e 100644
+--- a/pkgs/applications/virtualization/libnvidia-container/0001-libnvc-ldconfig-and-PATH-fixes.patch
++++ b/pkgs/applications/virtualization/libnvidia-container/0001-libnvc-ldconfig-and-PATH-fixes.patch
+@@ -1,4 +1,4 @@
+-From a15ed348b14f65a4b25d666ad502b5f99a5e0b90 Mon Sep 17 00:00:00 2001
++From df52a846881fdd233da1353c9feae06bf3bca963 Mon Sep 17 00:00:00 2001
+ From: Averell Dalton <averell+nixpkgs@rxd4.com>
+ Date: Wed, 27 Feb 2019 09:44:05 +0100
+ Subject: [PATCH 1/4] libnvc: ldconfig and PATH fixes
+@@ -8,8 +8,8 @@ Signed-off-by: Someone Serge <sergei.kozlukov@aalto.fi>
+  src/common.h      |  2 +-
+  src/ldcache.c     | 73 +++++++++++++++++++++++++++++++++++++++++++----
+  src/nvc_info.c    |  7 +++--
+- src/nvc_ldcache.c |  2 +-
+- 4 files changed, 73 insertions(+), 11 deletions(-)
++ src/nvc_ldcache.c | 20 +++++++------
++ 4 files changed, 84 insertions(+), 18 deletions(-)
  
-+  patches = lib.optionals (projectName == "apptainer") [
-+    (substituteAll { src = ./apptainer/0001-ldCache-patch-for-driverLink.patch; inherit (addDriverRunpath) driverLink; })
-+  ];
-+
-   # Override vendorHash with the output got from
-   # nix-prefetch -E "{ sha256 }: ((import ./. { }).apptainer.override { vendorHash = sha256; }).goModules"
-   # or with `null` when using vendored source tarball.
-@@ -219,7 +228,7 @@ in
-     wrapProgram "$out/bin/${projectName}" \
-       --prefix PATH : "''${defaultPathInputs// /\/bin:}''${defaultPathInputs:+/bin:}"
-     # Make changes in the config file
--    ${lib.optionalString enableNvidiaContainerCli ''
-+    ${lib.optionalString forceNvcCli ''
-       substituteInPlace "$out/etc/${projectName}/${projectName}.conf" \
-         --replace "use nvidia-container-cli = no" "use nvidia-container-cli = yes"
-     ''}
-@@ -288,7 +297,7 @@ in
-             let
-               unwrapped = writeShellScriptBin "apptainer-cuda-saxpy"
-                 ''
--                  ${lib.getExe finalAttrs.finalPackage} exec --nv --nvccli ${finalAttrs.passthru.tests.image-saxpy} saxpy
-+                  ${lib.getExe finalAttrs.finalPackage} exec --nv $@ ${finalAttrs.passthru.tests.image-saxpy} saxpy
-                 '';
-             in
-             runCommand "run-apptainer-cuda-saxpy"
+ diff --git a/src/common.h b/src/common.h
+ index c91d349..58e7926 100644
+@@ -174,10 +174,17 @@ index 2d203ae..7f21589 100644
+                  return (-1);
+          }
+ diff --git a/src/nvc_ldcache.c b/src/nvc_ldcache.c
+-index db3b2f6..ae5def4 100644
++index db3b2f6..f15a6c9 100644
+ --- a/src/nvc_ldcache.c
+ +++ b/src/nvc_ldcache.c
+-@@ -367,7 +367,7 @@ nvc_ldcache_update(struct nvc_context *ctx, const struct nvc_container *cnt)
++@@ -361,32 +361,34 @@ nvc_ldcache_update(struct nvc_context *ctx, const struct nvc_container *cnt)
++         bool drop_groups = true;
++         bool host_ldconfig = false;
++         int fd = -1;
+++        bool ldconfigExists = false;
++ 
++         if (validate_context(ctx) < 0)
++                 return (-1);
+          if (validate_args(ctx, cnt != NULL) < 0)
+                  return (-1);
+  
+@@ -186,6 +193,48 @@ index db3b2f6..ae5def4 100644
+          if (*argv[0] == '@') {
+                  /*
+                   * We treat this path specially to be relative to the host filesystem.
++                  * Force proc to be remounted since we're creating a PID namespace and fexecve depends on it.
++                  */
++                 ++argv[0];
++-                if ((fd = xopen(&ctx->err, argv[0], O_RDONLY|O_CLOEXEC)) < 0)
++-                        return (-1);
+++                if ((fd = xopen(&ctx->err, argv[0], O_RDONLY|O_CLOEXEC)) < 0) {
+++                    ldconfigExists = true;
+++                }
++                 host_ldconfig = true;
++                 log_infof("executing %s from host at %s", argv[0], cnt->cfg.rootfs);
++         } else {
++                 log_infof("executing %s at %s", argv[0], cnt->cfg.rootfs);
++         }
++ 
++-        if ((child = create_process(&ctx->err, CLONE_NEWPID|CLONE_NEWIPC)) < 0) {
+++        if (ldconfigExists && (child = create_process(&ctx->err, CLONE_NEWPID|CLONE_NEWIPC)) < 0) {
++                 xclose(fd);
++                 return (-1);
++         }
++-        if (child == 0) {
+++        if (ldconfigExists && child == 0) {
++                 prctl(PR_SET_NAME, (unsigned long)"nvc:[ldconfig]", 0, 0, 0);
++ 
++                 if (ns_enter(&ctx->err, cnt->mnt_ns, CLONE_NEWNS) < 0)
++@@ -412,12 +414,14 @@ nvc_ldcache_update(struct nvc_context *ctx, const struct nvc_container *cnt)
++                 (ctx->err.code == ENOENT) ? _exit(EXIT_SUCCESS) : _exit(EXIT_FAILURE);
++         }
++ 
++-        xclose(fd);
++-        if (waitpid(child, &status, 0) < 0) {
+++        if (ldconfigExists) {
+++                xclose(fd);
+++        }
+++        if (ldconfigExists && waitpid(child, &status, 0) < 0) {
++                 error_set(&ctx->err, "process reaping failed");
++                 return (-1);
++         }
++-        if (WIFSIGNALED(status)) {
+++        if (ldconfigExists && WIFSIGNALED(status)) {
++                 error_setx(&ctx->err, "process %s terminated with signal %d", argv[0], WTERMSIG(status));
++                 return (-1);
++         }
+ -- 
+ 2.42.0
+ 
+diff --git a/pkgs/applications/virtualization/libnvidia-container/0002-prctl-localize-the-capability-change-failed-messages.patch b/pkgs/applications/virtualization/libnvidia-container/0002-prctl-localize-the-capability-change-failed-messages.patch
+index e6d36313745f..24501126bf52 100644
+--- a/pkgs/applications/virtualization/libnvidia-container/0002-prctl-localize-the-capability-change-failed-messages.patch
++++ b/pkgs/applications/virtualization/libnvidia-container/0002-prctl-localize-the-capability-change-failed-messages.patch
+@@ -1,19 +1,19 @@
+-From 46ae709a60b6b6a4e1254b14afb02dc3cbd1894b Mon Sep 17 00:00:00 2001
++From 4af3ccb478d7b6655da033903ed83c5896a53c1c Mon Sep 17 00:00:00 2001
+ From: Someone Serge <sergei.kozlukov@aalto.fi>
+ Date: Sat, 6 Jan 2024 02:50:17 +0000
+ Subject: [PATCH 2/4] prctl: localize the "capability change failed" messages
+ 
+ perm_drop_privileges: set detailed errors
+ ---
+- src/cli/configure.c |  7 +++++-
++ src/cli/configure.c |  9 ++++++--
+  src/error_generic.c | 12 +++++++---
+  src/nvc_info.c      | 42 ++++++++++++++++++++++++++--------
+  src/nvc_ldcache.c   |  3 ++-
+  src/utils.c         | 56 ++++++++++++++++++++++++++++++++-------------
+- 5 files changed, 89 insertions(+), 31 deletions(-)
++ 5 files changed, 90 insertions(+), 32 deletions(-)
+ 
+ diff --git a/src/cli/configure.c b/src/cli/configure.c
+-index 415f6b3..f682ca5 100644
++index 415f6b3..6f4ecb6 100644
+ --- a/src/cli/configure.c
+ +++ b/src/cli/configure.c
+ @@ -242,6 +242,7 @@ configure_command(const struct context *ctx)
+@@ -60,6 +60,15 @@ index 415f6b3..f682ca5 100644
+                  goto fail;
+          }
+  
++@@ -413,7 +418,7 @@ configure_command(const struct context *ctx)
++                 goto fail;
++         }
++         if (libnvc.ldcache_update(nvc, cnt) < 0) {
++-                warnx("ldcache error: %s", libnvc.error(nvc));
+++                warnx("%s:%d: ldcache error: %s", __FILE__, __LINE__, libnvc.error(nvc));
++                 goto fail;
++         }
++ 
+ diff --git a/src/error_generic.c b/src/error_generic.c
+ index 3c01499..428ffce 100644
+ --- a/src/error_generic.c
+@@ -192,7 +201,7 @@ index 7f21589..2965fba 100644
+  
+   fail:
+ diff --git a/src/nvc_ldcache.c b/src/nvc_ldcache.c
+-index ae5def4..514d05b 100644
++index f15a6c9..28e1d8b 100644
+ --- a/src/nvc_ldcache.c
+ +++ b/src/nvc_ldcache.c
+ @@ -221,7 +221,7 @@ adjust_privileges(struct error *err, uid_t uid, gid_t gid, bool drop_groups)
+@@ -204,14 +213,14 @@ index ae5def4..514d05b 100644
+                          return (-1);
+                  }
+          }
+-@@ -384,6 +384,7 @@ nvc_ldcache_update(struct nvc_context *ctx, const struct nvc_container *cnt)
++@@ -386,6 +386,7 @@ nvc_ldcache_update(struct nvc_context *ctx, const struct nvc_container *cnt)
+  
+-         if ((child = create_process(&ctx->err, CLONE_NEWPID|CLONE_NEWIPC)) < 0) {
++         if (ldconfigExists && (child = create_process(&ctx->err, CLONE_NEWPID|CLONE_NEWIPC)) < 0) {
+                  xclose(fd);
+ +                error_setx(&ctx->err, "%s:%d create_process failed", __FILE__, __LINE__);
+                  return (-1);
+          }
+-         if (child == 0) {
++         if (ldconfigExists && child == 0) {
+ diff --git a/src/utils.c b/src/utils.c
+ index 8ff6f26..eee7b7d 100644
+ --- a/src/utils.c
+diff --git a/pkgs/applications/virtualization/libnvidia-container/0003-perm_drop_privileges-ignore-EPERM-on-setgroups.patch b/pkgs/applications/virtualization/libnvidia-container/0003-perm_drop_privileges-ignore-EPERM-on-setgroups.patch
+index 3b93a52712a6..aa60fb68ea03 100644
+--- a/pkgs/applications/virtualization/libnvidia-container/0003-perm_drop_privileges-ignore-EPERM-on-setgroups.patch
++++ b/pkgs/applications/virtualization/libnvidia-container/0003-perm_drop_privileges-ignore-EPERM-on-setgroups.patch
+@@ -1,4 +1,4 @@
+-From c5793b0d72c8e34f2cc6f5ddb276740e128b7903 Mon Sep 17 00:00:00 2001
++From b8896cebe11e0385c2ec5cf062047b6637bea4f6 Mon Sep 17 00:00:00 2001
+ From: Someone Serge <sergei.kozlukov@aalto.fi>
+ Date: Sat, 6 Jan 2024 03:49:56 +0000
+ Subject: [PATCH 3/4] perm_drop_privileges: ignore EPERM on setgroups

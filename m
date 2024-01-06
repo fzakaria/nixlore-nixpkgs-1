@@ -1,34 +1,52 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] tipidee: 0.0.2.0 -> 0.0.3.0
-Date: Sat, 06 Jan 2024 21:38:17 +0000
-Message-ID: <279236.patch.016efd845c17@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] nixos/lxd-agent: add system path for exec
+Date: Sat, 06 Jan 2024 21:38:18 +0000
+Message-ID: <279236.patch.b63fb2ee713d@nixpkgs.nixlore.dev>
 In-Reply-To: <279236@nixpkgs.nixlore.dev>
 References: <279236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/016efd845c170ac65a27d00b7af523849974b500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/b63fb2ee713d3ecb228afac981f75b9c6cf714fd
 X-GitHub-Login: magicmonty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 21edcf62c006c8310e9769b23672cd8650729e74)
+(cherry picked from commit 3f8b1d2d26364f9f627055387804900f3f1e0624)
 ---
- pkgs/development/skaware-packages/tipidee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/virtualisation/lxd-agent.nix | 8 +++++++-
+ nixos/tests/incus/virtual-machine.nix      | 3 +++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/skaware-packages/tipidee/default.nix b/pkgs/development/skaware-packages/tipidee/default.nix
-index 85a8440ef1ed..942d37e525f9 100644
---- a/pkgs/development/skaware-packages/tipidee/default.nix
-+++ b/pkgs/development/skaware-packages/tipidee/default.nix
-@@ -4,8 +4,8 @@ with skawarePackages;
+diff --git a/nixos/modules/virtualisation/lxd-agent.nix b/nixos/modules/virtualisation/lxd-agent.nix
+index 5bcc86e3bcbe..59df658920f0 100644
+--- a/nixos/modules/virtualisation/lxd-agent.nix
++++ b/nixos/modules/virtualisation/lxd-agent.nix
+@@ -56,7 +56,13 @@ in {
+     systemd.services.lxd-agent = {
+       enable = true;
+       wantedBy = [ "multi-user.target" ];
+-      path = [ pkgs.kmod pkgs.util-linux ];
++      path = [
++        pkgs.kmod
++        pkgs.util-linux
++
++        # allow `incus exec` to find system binaries
++        "/run/current-system/sw"
++      ];
  
- buildPackage {
-   pname = "tipidee";
--  version = "0.0.2.0";
--  sha256 = "5I+/gfvN8s4bf6Oi+5kzRndWeLV7movyRfznz0kNMoY=";
-+  version = "0.0.3.0";
-+  sha256 = "0dk6k86UKgJ2ioX5H2Xoga9S+SwMy9NFrK2KEKoNxCA=";
+       preStart = preStartScript;
  
-   description = "A HTTP 1.1 webserver, serving static files and CGI/NPH";
+diff --git a/nixos/tests/incus/virtual-machine.nix b/nixos/tests/incus/virtual-machine.nix
+index bfa116679d43..b7d130c8feb1 100644
+--- a/nixos/tests/incus/virtual-machine.nix
++++ b/nixos/tests/incus/virtual-machine.nix
+@@ -51,5 +51,8 @@ in
  
+     with subtest("lxd-agent is started"):
+         machine.succeed("incus exec ${instance-name} systemctl is-active lxd-agent")
++
++    with subtest("lxd-agent has a valid path"):
++        machine.succeed("incus exec ${instance-name} -- bash -c 'true'")
+   '';
+ })

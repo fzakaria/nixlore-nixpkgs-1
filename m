@@ -1,27 +1,16 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-rebuild: fix issues when using `--target-host`
-Date: Sat, 06 Jan 2024 16:47:50 +0000
-Message-ID: <277642.rc1443800383@nixpkgs.nixlore.dev>
-In-Reply-To: <277642.rc1443792845@nixpkgs.nixlore.dev>
-References: <277642@nixpkgs.nixlore.dev> <277642.rc1443792845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-show-asm: 0.2.23 -> 0.2.24
+Date: Sat, 06 Jan 2024 17:49:06 +0000
+Message-ID: <277864.c1879766538@nixpkgs.nixlore.dev>
+In-Reply-To: <277864@nixpkgs.nixlore.dev>
+References: <277864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277642#discussion_r1443800383
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277864#issuecomment-1879766538
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nixos-rebuild-target-host.nix b/nixos/tests/nixos-rebuild-target-host.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +        ];
-> +
-> +        nix.settings.trusted-users = [ "@wheel" ];
-> +      };
-> +    in {
-> +      imports = [ ./common/user-account.nix ];
-> +
-> +      config = targetConfig // {
-
-Updated :+1:
+Successfully created backport PR for `release-23.11`:
+- #279202

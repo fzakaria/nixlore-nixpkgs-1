@@ -1,42 +1,34 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] s6-dns: 2.3.7.0 -> 2.3.7.1
-Date: Sat, 06 Jan 2024 21:38:16 +0000
-Message-ID: <279236.patch.4151d15692c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] tipidee: 0.0.2.0 -> 0.0.3.0
+Date: Sat, 06 Jan 2024 21:38:17 +0000
+Message-ID: <279236.patch.016efd845c17@nixpkgs.nixlore.dev>
 In-Reply-To: <279236@nixpkgs.nixlore.dev>
 References: <279236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/4151d15692c75b119f8d0cd8dec060221d335a1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/016efd845c170ac65a27d00b7af523849974b500
 X-GitHub-Login: magicmonty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 48df1050a728bda292ae3e571ca8ad04989395c1)
+(cherry picked from commit 21edcf62c006c8310e9769b23672cd8650729e74)
 ---
- pkgs/development/skaware-packages/s6-dns/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/skaware-packages/tipidee/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/skaware-packages/s6-dns/default.nix b/pkgs/development/skaware-packages/s6-dns/default.nix
-index b75a03b65a78..b4229d2c216f 100644
---- a/pkgs/development/skaware-packages/s6-dns/default.nix
-+++ b/pkgs/development/skaware-packages/s6-dns/default.nix
+diff --git a/pkgs/development/skaware-packages/tipidee/default.nix b/pkgs/development/skaware-packages/tipidee/default.nix
+index 85a8440ef1ed..942d37e525f9 100644
+--- a/pkgs/development/skaware-packages/tipidee/default.nix
++++ b/pkgs/development/skaware-packages/tipidee/default.nix
 @@ -4,8 +4,8 @@ with skawarePackages;
  
  buildPackage {
-   pname = "s6-dns";
--  version = "2.3.7.0";
--  sha256 = "rusndssjTpA5enjGqjclkkqgcQwQNcpw3VYouExnAdE=";
-+  version = "2.3.7.1";
-+  sha256 = "zwJYV07H1itlTgwq14r0x9Z6xMnLN/eBSA9ZflSzD20=";
+   pname = "tipidee";
+-  version = "0.0.2.0";
+-  sha256 = "5I+/gfvN8s4bf6Oi+5kzRndWeLV7movyRfznz0kNMoY=";
++  version = "0.0.3.0";
++  sha256 = "0dk6k86UKgJ2ioX5H2Xoga9S+SwMy9NFrK2KEKoNxCA=";
  
-   description = "A suite of DNS client programs and libraries for Unix systems";
+   description = "A HTTP 1.1 webserver, serving static files and CGI/NPH";
  
-@@ -28,7 +28,6 @@ buildPackage {
-     rm $(find -type f -mindepth 1 -maxdepth 1 -executable)
-     rm libs6dns.*
-     rm libskadns.*
--    rm libdcache.*
- 
-     mv doc $doc/share/doc/s6-dns/html
-   '';

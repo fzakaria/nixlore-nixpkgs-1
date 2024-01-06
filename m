@@ -1,36 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ccid: 1.5.4 -> 1.5.5
-Date: Sat, 06 Jan 2024 12:27:38 +0000
-Message-ID: <279150.patch.9f4bc6ddac94@nixpkgs.nixlore.dev>
-In-Reply-To: <279150@nixpkgs.nixlore.dev>
-References: <279150@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_brlcad_7.34.2_=E2=86=92_7.38.0?=
+Date: Sat, 06 Jan 2024 12:28:15 +0000
+Message-ID: <279151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279150/commits/9f4bc6ddac94be391489611df2f5535a3b6140ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279151
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ccid/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: brlcad  
+- Latest released version: 7.38.0
+- Current version on the unstable channel: 7.34.2
+- Current version on the stable/release channel: 7.34.2
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-diff --git a/pkgs/tools/security/ccid/default.nix b/pkgs/tools/security/ccid/default.nix
-index c13ec56c4b6a..12f65546e92e 100644
---- a/pkgs/tools/security/ccid/default.nix
-+++ b/pkgs/tools/security/ccid/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ccid";
--  version = "1.5.4";
-+  version = "1.5.5";
- 
-   src = fetchurl {
-     url = "https://ccid.apdu.fr/files/${pname}-${version}.tar.bz2";
--    hash = "sha256-boMq3Bcuzc/e4rVvMxRGhIgsvpctr/GTjnqcc6ZPiL8=";
-+    hash = "sha256-GUcI91/jadRd18Feiz6Kfbi0nPxVV1dMoqLnbvEsoMo=";
-   };
- 
-   postPatch = ''
+**Notify maintainers**
+
+@GaetanLepage
+
+https://github.com/BRL-CAD/brlcad/releases/tag/rel-7-38-0
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279151

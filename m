@@ -1,67 +1,31 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] wasmer: 4.2.1 -> 4.2.5
-Date: Sat, 06 Jan 2024 08:49:18 +0000
-Message-ID: <279115.patch.effcaa93131e@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] wasmer: add nickcao to maintainers
+Date: Sat, 06 Jan 2024 08:49:19 +0000
+Message-ID: <279115.patch.d4c593defe86@nixpkgs.nixlore.dev>
 In-Reply-To: <279115@nixpkgs.nixlore.dev>
 References: <279115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/effcaa93131e2a1e8dafebce4d9cc7dd772a01e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/d4c593defe86d371a85662642d1e36879e585d77
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wasmerio/wasmer/compare/refs/tags/v4.2.1...v4.2.5
-(cherry picked from commit 58f6aba98bf51ad194a4d4c34fdcfcbad3d84272)
+(cherry picked from commit cd791f62321f3df3ad0b93393ea636f5175d96ff)
 ---
- pkgs/development/interpreters/wasmer/default.nix | 8 ++++----
- pkgs/top-level/all-packages.nix                  | 2 +-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/interpreters/wasmer/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
-index 22b26c5345f0..af9925369572 100644
+index af9925369572..f5621cd57d18 100644
 --- a/pkgs/development/interpreters/wasmer/default.nix
 +++ b/pkgs/development/interpreters/wasmer/default.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasmer";
--  version = "4.2.1";
-+  version = "4.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "wasmerio";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GROw9TYKC53ECJUeYhCez8f2jImPla/lGgsP91tTGjQ=";
-+    hash = "sha256-zCaN0F6a8qkZkOmHMU0D70KaY4H8pUXElJbyvOCjogc=";
+@@ -67,6 +67,6 @@ rustPlatform.buildRustPackage rec {
+     '';
+     homepage = "https://wasmer.io/";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ Br1ght0ne shamilton ];
++    maintainers = with maintainers; [ Br1ght0ne shamilton nickcao ];
    };
- 
--  cargoHash = "sha256-JE7FDF4MWhqJbL7ZP+yzfV7/Z79x0NuQLYNwWwMjAao=";
-+  cargoHash = "sha256-ugysqLQlnSzm0W4zW6LPSn6KjwpAtJZGEkzk/nWahWg=";
- 
-   nativeBuildInputs = [
-     rustPlatform.bindgenHook
-@@ -52,7 +52,7 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoBuildFlags = [ "--manifest-path" "lib/cli/Cargo.toml" "--bin" "wasmer" ];
- 
--  env.LLVM_SYS_140_PREFIX = lib.optionalString withLLVM llvmPackages.llvm.dev;
-+  env.LLVM_SYS_150_PREFIX = lib.optionalString withLLVM llvmPackages.llvm.dev;
- 
-   # Tests are failing due to `Cannot allocate memory` and other reasons
-   doCheck = false;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b0fbc5cebb97..e98cff92a2a1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -41441,7 +41441,7 @@ with pkgs;
-   wamr = callPackage ../development/interpreters/wamr { };
- 
-   wasmer = callPackage ../development/interpreters/wasmer {
--    llvmPackages = llvmPackages_14;
-+    llvmPackages = llvmPackages_15;
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation SystemConfiguration Security;
-   };
- 
+ }

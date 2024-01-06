@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qlog: 0.30.0 -> 0.31.0
-Date: Sat, 06 Jan 2024 15:09:02 +0000
-Message-ID: <279087.merged.1704553742@nixpkgs.nixlore.dev>
-In-Reply-To: <279087@nixpkgs.nixlore.dev>
-References: <279087@nixpkgs.nixlore.dev>
+Subject: Re: SORTILEGE
+Date: Sat, 06 Jan 2024 15:09:51 +0000
+Message-ID: <279161.closed.1704553791@nixpkgs.nixlore.dev>
+In-Reply-To: <279161@nixpkgs.nixlore.dev>
+References: <279161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279087
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279161
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f70897dfe9419fc04ab6cfe28677cd0ad0111b6.
+Closed.

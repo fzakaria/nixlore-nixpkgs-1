@@ -1,27 +1,27 @@
-From: "beeb" <beeb@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bulloak: 0.5.4 -> 0.6.1
-Date: Sat, 06 Jan 2024 14:47:36 +0000
-Message-ID: <278659.rc1443780294@nixpkgs.nixlore.dev>
-In-Reply-To: <278659.rc1442567108@nixpkgs.nixlore.dev>
-References: <278659@nixpkgs.nixlore.dev> <278659.rc1442567108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adtool: unbreak it
+Date: Sat, 06 Jan 2024 14:52:35 +0000
+Message-ID: <278676.rc1443780844@nixpkgs.nixlore.dev>
+In-Reply-To: <278676.patch.f84e51a49070@nixpkgs.nixlore.dev>
+References: <278676@nixpkgs.nixlore.dev> <278676.patch.f84e51a49070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278659#discussion_r1443780294
-X-GitHub-Login: beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278676#discussion_r1443780844
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/bulloak/package.nix b/pkgs/by-name/bu/bulloak/package.nix
-> @@ -1,24 +1,52 @@
+> diff --git a/pkgs/tools/admin/adtool/default.nix b/pkgs/tools/admin/adtool/default.nix
+> @@ -1,46 +1,67 @@
 > [...]
-> +    };
-> +    aarch64-linux = fetchurl {
-> +      url = "https://github.com/nikitastupin/solc/blob/923ab4b852fadc00ffe87bb76fff21d0613bd280/linux/aarch64/list.json";
-> +      hash = "sha256-bqLP2XIEX8xi/6gO1guUdh7WuAf+aAvNP3arw1uhUh8=";
-> +    };
-> +    aarch64-darwin = fetchurl {
-> +      url = "https://github.com/alloy-rs/solc-builds/raw/260964c1fcae2502c0139070bdc5c83eb7036a68/macosx/aarch64/list.json";
-> +      hash = "sha256-xrtb3deMDAuDIjzN1pxm5NyW5NW5OyoOHTFsYyWJCYY=";
+>  
+> -stdenv.mkDerivation rec {
+> +let
+> +  inherit (lib) getDev getLib;
+> +
+> +  # adtools needs openldap 2.4.x
+> +  openldap' = openldap.overrideAttrs (old: rec {
+> +    version = "2.4.59";
 
-Links were fixed and I checked support for x86_64-darwin just now (had to add some apple sdk buildInput)
+I'm not sure if that's a good idea: not only that you can't modify this openldap' any further from outside. It's also a two year old version that doesn't receive any security updates anymore.

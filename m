@@ -1,15 +1,32 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: fix dbport in config.php
-Date: Sat, 06 Jan 2024 15:26:16 +0000
-Message-ID: <278493.merged.1704554776@nixpkgs.nixlore.dev>
-In-Reply-To: <278493@nixpkgs.nixlore.dev>
-References: <278493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canonicalize-jar: fix and refactor
+Date: Sat, 06 Jan 2024 15:29:19 +0000
+Message-ID: <278322.c1879729274@nixpkgs.nixlore.dev>
+In-Reply-To: <278322@nixpkgs.nixlore.dev>
+References: <278322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278493
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278322#issuecomment-1879729274
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e55b4c1ec75d032bbe0d28f70260fbdb3f7fbbe5.
+Okay, so I found a weird issue with the `7zz` solution:
+it can't unpack [this jar](https://github.com/Vyxal/Vyxal/releases/download/v3.3.0/vyxal-3.3.0.jar)
+
+with `unzip` there's a warning:
+```
+warning [vyxal-3.3.0.jar]:  209 extra bytes at beginning or within zipfile
+  (attempting to process anyway)
+```
+because of this the `unzip` version of the hook will fail as well (non-zero exit code from unzip)
+
+`fastjar` and `7zz` can't unpack it
+`jar` and `unzip` can actually unpack it
+
+after running `zip -F` or `zip -FF` on the archive the other ones could also open it
+
+---
+
+I'll change the current implementation over to `zip -F` with `unzip`

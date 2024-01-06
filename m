@@ -1,44 +1,30 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos-rebuild: Partially future-proof the repl test
-Date: Sat, 06 Jan 2024 14:35:07 +0000
-Message-ID: <279170.patch.d059ce52ceb5@nixpkgs.nixlore.dev>
-In-Reply-To: <279170@nixpkgs.nixlore.dev>
-References: <279170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.asyncstdlib: 3.10.9 -> 3.12.0
+Date: Sat, 06 Jan 2024 14:35:17 +0000
+Message-ID: <279100.c1879714962@nixpkgs.nixlore.dev>
+In-Reply-To: <279100@nixpkgs.nixlore.dev>
+References: <279100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279170/commits/d059ce52ceb58edf61dfd55aaa4cab0546aac916
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279100#issuecomment-1879714962
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nixos-rebuild/test/repl.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 279100` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/test/repl.nix b/pkgs/os-specific/linux/nixos-rebuild/test/repl.nix
-index 0a057f933255..1161ff84664d 100644
---- a/pkgs/os-specific/linux/nixos-rebuild/test/repl.nix
-+++ b/pkgs/os-specific/linux/nixos-rebuild/test/repl.nix
-@@ -24,6 +24,12 @@ let
-       }
-     }
-   '';
-+
-+  # In case we want/need to evaluate packages or the assertions or whatever,
-+  # we want to have a linux system.
-+  # TODO: make the non-flake test use thise.
-+  linuxSystem = lib.replaceStrings ["darwin"] ["linux"] stdenv.hostPlatform.system;
-+
- in
- runCommand "test-nixos-rebuild-repl" {
-   nativeBuildInputs = [
-@@ -88,7 +94,7 @@ runCommand "test-nixos-rebuild-repl" {
-   EOF
- 
-   # Make the config pure
--  echo '{ nixpkgs.hostPlatform = "${stdenv.hostPlatform.system}"; }' > ~/hardware-configuration.nix
-+  echo '{ nixpkgs.hostPlatform = "${linuxSystem}"; }' > ~/hardware-configuration.nix
- 
-   cat >~/flake.nix <<EOF
-   {
+  12 packages built:
+
+- python310Packages.asyncstdlib
+- python310Packages.asyncstdlib.dist
+- python310Packages.denonavr
+- python310Packages.denonavr.dist
+- python310Packages.icontract
+- python310Packages.icontract.dist
+- python311Packages.asyncstdlib
+- python311Packages.asyncstdlib.dist
+- python311Packages.denonavr
+- python311Packages.denonavr.dist
+- python311Packages.icontract
+- python311Packages.icontract.dist

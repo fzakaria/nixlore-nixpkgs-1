@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recode: 3.7.12 -> 3.7.14
-Date: Fri, 05 Jan 2024 06:13:27 +0000
-Message-ID: <268597.c1878178112@nixpkgs.nixlore.dev>
-In-Reply-To: <268597@nixpkgs.nixlore.dev>
-References: <268597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost-desktop: 5.5.0 -> 5.5.1
+Date: Sat, 06 Jan 2024 21:43:43 +0000
+Message-ID: <268809.c1879837274@nixpkgs.nixlore.dev>
+In-Reply-To: <268809@nixpkgs.nixlore.dev>
+References: <268809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268597#issuecomment-1878178112
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268809#issuecomment-1879837274
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3217
+GUI comes up and looks to be working.

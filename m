@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] Merge pull request #273479 from NixOS/backport-273401-to-staging-23.11
-Date: Sat, 06 Jan 2024 10:46:19 +0000
-Message-ID: <279139.patch.f5cf92f30bd7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_055/100]_Merge_pull_request_#272751_from_leona-ya/backpo?= =?utf-8?q?rt-272672-to-staging-2=E2=80=A6?=
+Date: Sat, 06 Jan 2024 10:46:20 +0000
+Message-ID: <279139.patch.8ba508ba10d2@nixpkgs.nixlore.dev>
 In-Reply-To: <279139@nixpkgs.nixlore.dev>
 References: <279139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279139/commits/f5cf92f30bd71bbcdf0c4a32eedbc33341338064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279139/commits/8ba508ba10d27f61fe9f40eb8513d8d0864fbe14
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f5cf92f30bd71bbcdf0c4a32eedbc33341338064 is a merge and has no patch of its own.]
+[nixlore: commit 8ba508ba10d27f61fe9f40eb8513d8d0864fbe14 is a merge and has no patch of its own.]

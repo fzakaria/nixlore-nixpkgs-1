@@ -1,15 +1,19 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/llama-cpp: init
-Date: Sat, 06 Jan 2024 20:16:36 +0000
-Message-ID: <278536.c1879817331@nixpkgs.nixlore.dev>
-In-Reply-To: <278536@nixpkgs.nixlore.dev>
-References: <278536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libewf: 20201230 -> 20231119
+Date: Sat, 06 Jan 2024 20:58:09 +0000
+Message-ID: <278358.r1807591859@nixpkgs.nixlore.dev>
+In-Reply-To: <278358@nixpkgs.nixlore.dev>
+References: <278358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278536#issuecomment-1879817331
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278358#pullrequestreview-1807591859
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reviews @jian-lin! :)
+Approved.
+
+`nixpkgs-review` reveals no new failures, macos 12 x86_64, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [staging-next] Build failure: krita
-Date: Sat, 06 Jan 2024 04:14:05 +0000
-Message-ID: <279054.c1879530992@nixpkgs.nixlore.dev>
-In-Reply-To: <279054@nixpkgs.nixlore.dev>
-References: <279054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] pdal + friends update
+Date: Sat, 06 Jan 2024 06:36:16 +0000
+Message-ID: <279020.c1879573345@nixpkgs.nixlore.dev>
+In-Reply-To: <279020@nixpkgs.nixlore.dev>
+References: <279020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279054#issuecomment-1879530992
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279020#issuecomment-1879573345
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to open a PR targeting staging-next. The sip update is on staging-next only.
+Kind of. qgis is probably still broken.

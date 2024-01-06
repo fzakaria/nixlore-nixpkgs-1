@@ -1,117 +1,130 @@
-From: "snaar" <snaar@snaar.net>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] far2l: 2.4.1 -> 2.5.3
-Date: Sat, 06 Jan 2024 21:39:16 +0000
-Message-ID: <279236.patch.55dcb539b198@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] renode: init at 1.14.0
+Date: Sat, 06 Jan 2024 21:39:17 +0000
+Message-ID: <279236.patch.ee80c7e0e0dc@nixpkgs.nixlore.dev>
 In-Reply-To: <279236@nixpkgs.nixlore.dev>
 References: <279236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/55dcb539b198b29c0b3173c29b799ad101ce6538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/ee80c7e0e0dc6e38bb5ed191d7572d0d771ffc89
 X-GitHub-Login: magicmonty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems to address core dump that started to happen on 23.11;
-patch for python installation script no longer needed, so automatic updates should be unblocked now
-
-(cherry picked from commit 5b2eefcc03d53975afae837bf15d94f142b94d71)
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
+(cherry picked from commit 3e98c29d350fbe9aacda8a3ad69a0e044419f01b)
 ---
- pkgs/applications/misc/far2l/default.nix      | 36 +++++++++----------
- .../misc/far2l/python_prebuild.patch          | 20 -----------
- 2 files changed, 17 insertions(+), 39 deletions(-)
- delete mode 100644 pkgs/applications/misc/far2l/python_prebuild.patch
+ pkgs/by-name/re/renode/package.nix | 103 +++++++++++++++++++++++++++++
+ 1 file changed, 103 insertions(+)
+ create mode 100644 pkgs/by-name/re/renode/package.nix
 
-diff --git a/pkgs/applications/misc/far2l/default.nix b/pkgs/applications/misc/far2l/default.nix
-index ee17568c0118..bca4a1d86a72 100644
---- a/pkgs/applications/misc/far2l/default.nix
-+++ b/pkgs/applications/misc/far2l/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, makeWrapper, cmake, ninja, pkg-config, m4, bash
-+{ lib, stdenv, fetchFromGitHub, makeWrapper, cmake, ninja, pkg-config, m4, perl, bash
- , xdg-utils, zip, unzip, gzip, bzip2, gnutar, p7zip, xz
- , IOKit, Carbon, Cocoa, AudioToolbox, OpenGL, System
- , withTTYX ? true, libX11
-@@ -14,18 +14,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "far2l";
--  version = "2.4.1";
-+  version = "2.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "elfmz";
-     repo = "far2l";
-     rev = "v_${version}";
--    sha256 = "sha256-0t1ND6LmDcivfrZ8RaEr1vjeS5JtaeWkoHkl2e7Xr5s=";
-+    sha256 = "sha256-aK6+7ChFAkeDiEYU2llBb//PBej2Its/wBeuG7ys/ew=";
-   };
- 
--  patches = [ ./python_prebuild.patch ];
--
--  nativeBuildInputs = [ cmake ninja pkg-config m4 makeWrapper ];
-+  nativeBuildInputs = [ cmake ninja pkg-config m4 perl makeWrapper ];
- 
-   buildInputs = lib.optional withTTYX libX11
-     ++ lib.optional withGUI wxGTK32
-@@ -39,21 +37,21 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     patchShebangs python/src/prebuild.sh
--    substituteInPlace far2l/src/vt/vtcompletor.cpp \
--      --replace '"/bin/bash"' '"${bash}/bin/bash"'
--    substituteInPlace far2l/src/cfg/config.cpp \
--      --replace '"/bin/bash"' '"${bash}/bin/bash"'
-+    patchShebangs far2l/bootstrap/view.sh
-   '';
- 
--  cmakeFlags = lib.mapAttrsToList (k: v: "-D${k}=${if v then "yes" else "no"}") {
--    TTYX = withTTYX;
--    USEWX = withGUI;
--    USEUCD = withUCD;
--    COLORER = withColorer;
--    MULTIARC = withMultiArc;
--    NETROCKS = withNetRocks;
--    PYTHON = withPython;
--  };
-+  cmakeFlags = [
-+    (lib.cmakeBool "TTYX" withTTYX)
-+    (lib.cmakeBool "USEWX" withGUI)
-+    (lib.cmakeBool "USEUCD" withUCD)
-+    (lib.cmakeBool "COLORER" withColorer)
-+    (lib.cmakeBool "MULTIARC" withMultiArc)
-+    (lib.cmakeBool "NETROCKS" withNetRocks)
-+    (lib.cmakeBool "PYTHON" withPython)
-+  ] ++ lib.optionals withPython [
-+    (lib.cmakeFeature "VIRTUAL_PYTHON" "python")
-+    (lib.cmakeFeature "VIRTUAL_PYTHON_VERSION" "python")
+diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
+new file mode 100644
+index 000000000000..33646daac8c5
+--- /dev/null
++++ b/pkgs/by-name/re/renode/package.nix
+@@ -0,0 +1,103 @@
++{ stdenv
++, lib
++, fetchurl
++, autoPatchelfHook
++, makeWrapper
++, writeScript
++, glibcLocales
++, python3Packages
++, gtk-sharp-2_0
++, gtk2-x11
++, screen
++, buildUnstable ? false
++}:
++
++let
++  pythonLibs = with python3Packages; makePythonPath [
++    construct
++    psutil
++    pyyaml
++    requests
++    robotframework
 +  ];
- 
-   runtimeDeps = [ unzip zip p7zip xz gzip bzip2 gnutar ];
- 
-diff --git a/pkgs/applications/misc/far2l/python_prebuild.patch b/pkgs/applications/misc/far2l/python_prebuild.patch
-deleted file mode 100644
-index 87762da52e05..000000000000
---- a/pkgs/applications/misc/far2l/python_prebuild.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
--diff --git i/python/src/prebuild.sh w/python/src/prebuild.sh
--index d2847ee5..aa1ecc53 100755
----- i/python/src/prebuild.sh
--+++ w/python/src/prebuild.sh
--@@ -12,9 +12,6 @@ mkdir -p "$DST/incpy"
-- if [ ! -f "$DST/python/.prepared" ]; then
-- 	echo "Preparing python virtual env at $DST/python using $PYTHON"
-- 	mkdir -p "$DST/python"
---	$PYTHON -m venv --system-site-packages "$DST/python"
---	"$DST/python/bin/python" -m pip install --upgrade pip || true
---	"$DST/python/bin/python" -m pip install --ignore-installed cffi debugpy pcpp
-- 	$PREPROCESSOR "$SRC/python/src/consts.gen" | sh > "${DST}/incpy/consts.h"
-- 
-- 	echo "1" > "$DST/python/.prepared"
--@@ -26,4 +23,4 @@ cp -f -R \
-- 	"$SRC/python/configs/plug/far2l/"* \
-- 	"$DST/incpy/"
-- 
---"$DST/python/bin/python" "$SRC/python/src/pythongen.py" "${SRC}" "${DST}/incpy"
--+"python" "$SRC/python/src/pythongen.py" "${SRC}" "${DST}/incpy"
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "renode";
++  version = "1.14.0";
++
++  src = fetchurl {
++    url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-portable.tar.gz";
++    hash = "sha256-1wfVHtCYc99ACz8m2XEg1R0nIDh9xP4ffV/vxeeEHxE=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    makeWrapper
++  ];
++
++  propagatedBuildInputs = [
++    gtk2-x11
++    gtk-sharp-2_0
++    screen
++  ];
++
++  strictDeps = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,libexec/renode}
++
++    mv * $out/libexec/renode
++    mv .renode-root $out/libexec/renode
++    chmod +x $out/libexec/renode/*.so
++
++    makeWrapper "$out/libexec/renode/renode" "$out/bin/renode" \
++      --prefix PATH : "$out/libexec/renode" \
++      --suffix LD_LIBRARY_PATH : "${gtk2-x11}/lib" \
++      --set LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive"
++
++    makeWrapper "$out/libexec/renode/renode-test" "$out/bin/renode-test" \
++      --prefix PATH : "$out/libexec/renode" \
++      --prefix PYTHONPATH : "${pythonLibs}" \
++      --suffix LD_LIBRARY_PATH : "${gtk2-x11}/lib" \
++      --set LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive"
++
++    substituteInPlace "$out/libexec/renode/renode-test" \
++      --replace '$PYTHON_RUNNER' '${python3Packages.python}/bin/python3'
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript =
++    let
++      versionRegex =
++        if buildUnstable
++        then "[0-9\.\+]+[^\+]*."
++        else "[0-9\.]+[^\+]*.";
++    in
++    writeScript "${finalAttrs.pname}-updater" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p common-updater-scripts curl gnugrep gnused pup
++
++      latestVersion=$(
++        curl -sS https://builds.renode.io \
++          | pup 'a text{}' \
++          | egrep 'renode-${versionRegex}\.linux-portable\.tar\.gz' \
++          | head -n1 \
++          | sed -e 's,renode-\(.*\)\.linux-portable\.tar\.gz,\1,g'
++      )
++
++      update-source-version ${finalAttrs.pname} "$latestVersion" \
++        --file=pkgs/by-name/re/${finalAttrs.pname}/package.nix \
++        --system=x86_64-linux
++    '';
++
++  meta = {
++    description = "Virtual development framework for complex embedded systems";
++    homepage = "https://renode.org";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ otavio ];
++    platforms = [ "x86_64-linux" ];
++  };
++})

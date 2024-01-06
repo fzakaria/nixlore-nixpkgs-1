@@ -1,74 +1,81 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] gfxstream: init at 0.1.2
-Date: Sat, 06 Jan 2024 18:06:37 +0000
-Message-ID: <279205.patch.e31df9c9d7fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] rutabaga_gfx: init at 0.1.2
+Date: Sat, 06 Jan 2024 18:06:38 +0000
+Message-ID: <279205.patch.28257606653c@nixpkgs.nixlore.dev>
 In-Reply-To: <279205@nixpkgs.nixlore.dev>
 References: <279205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279205/commits/e31df9c9d7fce4b15c806d88e108bf7c3ccbd481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279205/commits/28257606653cef6913d4ccd76ead276f050507e1
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0ee4d9ea9bb88ba0a1d609e4a7bf6954191df0cd)
+(cherry picked from commit a8c49d6e2801627f97e0b4ceda1ccd4bf4ec8698)
 ---
- .../libraries/gfxstream/default.nix           | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/libraries/gfxstream/default.nix
+ .../libraries/rutabaga_gfx/default.nix        | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/libraries/rutabaga_gfx/default.nix
 
-diff --git a/pkgs/development/libraries/gfxstream/default.nix b/pkgs/development/libraries/gfxstream/default.nix
+diff --git a/pkgs/development/libraries/rutabaga_gfx/default.nix b/pkgs/development/libraries/rutabaga_gfx/default.nix
 new file mode 100644
-index 000000000000..bb88fe9f8496
+index 000000000000..ca220bb6ecc4
 --- /dev/null
-+++ b/pkgs/development/libraries/gfxstream/default.nix
-@@ -0,0 +1,34 @@
-+{ lib, stdenv, fetchFromGitiles, meson, ninja, pkg-config, python3
-+, aemu, libdrm, libglvnd, vulkan-headers, vulkan-loader, xorg
++++ b/pkgs/development/libraries/rutabaga_gfx/default.nix
+@@ -0,0 +1,41 @@
++{ lib, stdenv, fetchgit, cargo, pkg-config, rustPlatform
++, aemu, gfxstream, libcap, libdrm, minijail
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "gfxstream";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "rutabaga_gfx";
 +  version = "0.1.2";
 +
-+  src = fetchFromGitiles {
-+    url = "https://android.googlesource.com/platform/hardware/google/gfxstream";
-+    rev = "a29282666c0e2fdbb2c98cfe68a7c0677163ef91";
-+    hash = "sha256-IYXkaHZPEYIE9KW731GN6x6yRS+FYtP1zyHcaSofhIM=";
++  src = fetchgit {
++    url = "https://chromium.googlesource.com/crosvm/crosvm";
++    rev = "v${finalAttrs.version}-rutabaga-release";
++    fetchSubmodules = true;
++    hash = "sha256-0RJDKzeU7U6hc6CLKks8QcRs3fxN+/LYUbB0t6W790M=";
 +  };
 +
-+  nativeBuildInputs = [ meson ninja pkg-config python3 ];
-+  buildInputs = [ aemu libglvnd vulkan-headers vulkan-loader xorg.libX11 ]
++  nativeBuildInputs = [ cargo pkg-config rustPlatform.cargoSetupHook ];
++  buildInputs = [ aemu gfxstream ]
 +    ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform libdrm) libdrm;
 +
-+  # dlopens libvulkan.
-+  #
-+  # XXX: Unsure if this is required on Darwin.  If it is, it probably
-+  #      needs to be done using install_name_tool.
-+  preConfigure = lib.optionalString (!stdenv.isDarwin) ''
-+    mesonFlagsArray=(-Dcpp_link_args="-Wl,--push-state -Wl,--no-as-needed -lvulkan -Wl,--pop-state")
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit (finalAttrs) src;
++    hash = "sha256-wuF3Isrp+u5J8jPQoPsIOWYGNKLSNa2pLfvladAWkLs=";
++  };
++
++  # make install always rebuilds
++  dontBuild = true;
++
++  makeFlags = [ "prefix=$(out)" ];
++
++  preInstall = ''
++    cd rutabaga_gfx/ffi
 +  '';
 +
 +  meta = with lib; {
-+    homepage = "https://android.googlesource.com/platform/hardware/google/gfxstream";
-+    description = "Graphics Streaming Kit";
-+    license = licenses.free; # https://android.googlesource.com/platform/hardware/google/gfxstream/+/refs/heads/main/LICENSE
++    homepage = "https://crosvm.dev/book/appendix/rutabaga_gfx.html";
++    description = "cross-platform abstraction for GPU and display virtualization";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ qyliss ];
 +    platforms = platforms.darwin ++ platforms.linux;
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ef3c4b0ad63..50fb838053a9 100644
+index 50fb838053a9..f4985c45c403 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21458,6 +21458,8 @@ with pkgs;
+@@ -24852,6 +24852,8 @@ with pkgs;
  
-   gf2x = callPackage ../development/libraries/gf2x { };
+   rubberband = callPackage ../development/libraries/rubberband { };
  
-+  gfxstream = callPackage ../development/libraries/gfxstream { };
++  rutabaga_gfx = callPackage ../development/libraries/rutabaga_gfx { };
 +
-   gd = callPackage ../development/libraries/gd {
-     automake = automake115x;
-   };
+   rure = callPackage ../development/libraries/rure { };
+ 
+   rustc-demangle = callPackage ../development/libraries/rustc-demangle { };

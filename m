@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliyun-cli: 3.0.191 -> 3.0.196
-Date: Sat, 06 Jan 2024 21:09:20 +0000
-Message-ID: <279233.patch.862ffabd571e@nixpkgs.nixlore.dev>
-In-Reply-To: <279233@nixpkgs.nixlore.dev>
-References: <279233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.11] wireshark: 4.0.11 -> 4.0.12
+Date: Sat, 06 Jan 2024 21:24:08 +0000
+Message-ID: <279234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279233/commits/862ffabd571eecf55c346a69795dac8934a6fe14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279234
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/aliyun-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/admin/aliyun-cli/default.nix b/pkgs/tools/admin/aliyun-cli/default.nix
-index 323be3bfe07f..69b195a4b6c3 100644
---- a/pkgs/tools/admin/aliyun-cli/default.nix
-+++ b/pkgs/tools/admin/aliyun-cli/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "aliyun-cli";
--  version = "3.0.191";
-+  version = "3.0.196";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "aliyun";
-     repo = pname;
-     fetchSubmodules = true;
--    sha256 = "sha256-8BYp4bE9dXCKPngc4fzr6Vo10LF+TVPBaRTFhiICuu8=";
-+    sha256 = "sha256-VywkE1G8oobDp6D4lsTUzKvJ6eAo9J2r1/+HuM6u/J8=";
-   };
- 
-   vendorHash = "sha256-ZcW0Ab7uPx8XUpo3tSSt2eKjUlRlbiMvrLGJK2StKf8=";
+CVE-2024-0208 https://www.wireshark.org/security/wnpa-sec-2024-01.html
+CVE-2024-0209 https://www.wireshark.org/security/wnpa-sec-2024-02.html
+
+Does not address
+
+CVE-2024-0207 https://www.wireshark.org/security/wnpa-sec-2024-03.html
+CVE-2024-0210 https://www.wireshark.org/security/wnpa-sec-2024-04.html
+CVE-2024-0211 https://www.wireshark.org/security/wnpa-sec-2024-05.html
+
+which only affect 4.2.0. nixpkgs-unstable is already bumped to (fixed) 4.2.2.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279234
+base-commit: 36f6a9680b22b693907680c65694ac58e003f0c3

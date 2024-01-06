@@ -1,78 +1,79 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] emacs.pkgs.evil-markdown: convert to melpaBuild
-Date: Sat, 06 Jan 2024 16:57:29 +0000
-Message-ID: <279195.patch.ef4393230bb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] emacs.pkgs.consult-gh: update to new format
+Date: Sat, 06 Jan 2024 16:57:30 +0000
+Message-ID: <279195.patch.2dbb75f22b41@nixpkgs.nixlore.dev>
 In-Reply-To: <279195@nixpkgs.nixlore.dev>
 References: <279195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195/commits/ef4393230bb145943a4bf1172c16ae2f0cf8c99f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195/commits/2dbb75f22b418f94a1a9552ce3189c8b9e8c36cd
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual-packages/evil-markdown/default.nix | 34 ++++++++++++-------
- 1 file changed, 21 insertions(+), 13 deletions(-)
+ .../manual-packages/consult-gh/default.nix    | 28 ++++++++-----------
+ 1 file changed, 11 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/evil-markdown/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/evil-markdown/default.nix
-index d4079a53dcaa..1f6dc680d5b6 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/evil-markdown/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/evil-markdown/default.nix
-@@ -1,34 +1,42 @@
- { lib
--, trivialBuild
--, fetchFromGitHub
--, emacs
- , evil
-+, fetchFromGitHub
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix
+index 64addcf38893..1bfa019f9068 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix
+@@ -4,45 +4,39 @@
+ , consult
+ , embark
+ , forge
+-, gh
  , markdown-mode
-+, melpaBuild
-+, writeText
+ , writeText
+-, unstableGitUpdater
  }:
  
--trivialBuild rec {
-+let
-   pname = "evil-markdown";
--  version = "0.pre+unstable=2021-07-21";
+ let
+-  commit = "1fe876d9552b6ec6af257a4299a34eca99b40539";
+-in
+-melpaBuild {
+   pname = "consult-gh";
+-  version = "20230706.438";
 -
-+  ename = "evil-markdown";
-+  version = "20210721.723";
+-  inherit commit;
+-
++  ename = "consult-gh";
++  version = "20231206.1823";
    src = fetchFromGitHub {
-     owner = "Somelauw";
-     repo = "evil-markdown";
-     rev = "8e6cc68af83914b2fa9fd3a3b8472573dbcef477";
-     hash = "sha256-HBBuZ1VWIn6kwK5CtGIvHM1+9eiNiKPH0GUsyvpUVN8=";
+     owner = "armindarvish";
+     repo = "consult-gh";
+-    rev = commit;
+-    hash = "sha256-bi+qlNvNMXbS4cXbXt01txwD2NAyAqJGNKeOtdtj7tg=";
++    rev = "a035eac54a3be270168e86f32075e5f6f426c103";
++    hash = "sha256-qZ7ra8Q8kcBDfR832rquKn8fy0UrNhonHZcX1oCz3dI=";
    };
 +in
 +melpaBuild {
 +  inherit pname ename version src;
++
++  commit = src.rev;
  
--  buildInputs = propagatedUserEnvPkgs;
--
--  propagatedUserEnvPkgs = [
-+  packageRequires = [
-     evil
+   packageRequires = [
+     consult
+     embark
+     forge
+-    gh
      markdown-mode
    ];
  
--  meta = with lib; {
-+  commit = src.rev;
-+
-+  recipe = writeText "recipe" ''
-+    (evil-markdown
-+     :repo "Somelauw/evil-markdown"
+   recipe = writeText "recipe" ''
+     (consult-gh
+-      :repo "armindarvish/consult-gh"
+-      :fetcher github
+-      :files ("consult-gh-embark.el" "consult-gh-forge.el" "consult-gh.el"))
++     :repo "armindarvish/consult-gh"
 +     :fetcher github)
-+  '';
-+
-+  meta = {
-     homepage = "https://github.com/Somelauw/evil-markdown";
-     description = "Integrates Emacs evil and markdown";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ leungbk ];
--    inherit (emacs.meta) platforms;
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ leungbk ];
-   };
- }
+   '';
+ 
+-  passthru.updateScript = unstableGitUpdater { };
+-
+   meta = {
+     homepage = "https://github.com/armindarvish/consult-gh";
+     description = "A GitHub CLI client inside GNU Emacs using Consult";

@@ -1,27 +1,15 @@
-From: "jwijenbergh" <jwijenbergh@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eduvpn-client: init at 4.2.0
-Date: Sat, 06 Jan 2024 10:25:01 +0000
-Message-ID: <278995.rc1443685909@nixpkgs.nixlore.dev>
-In-Reply-To: <278995.patch.5c2ae43a0639@nixpkgs.nixlore.dev>
-References: <278995@nixpkgs.nixlore.dev> <278995.patch.5c2ae43a0639@nixpkgs.nixlore.dev>
+Subject: Re: Package request: spotube
+Date: Sat, 06 Jan 2024 10:27:57 +0000
+Message-ID: <278668.c1879630604@nixpkgs.nixlore.dev>
+In-Reply-To: <278668@nixpkgs.nixlore.dev>
+References: <278668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278995#discussion_r1443685909
-X-GitHub-Login: jwijenbergh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278668#issuecomment-1879630604
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ed/eduvpn-client/package.nix b/pkgs/by-name/ed/eduvpn-client/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +
-> +  propagatedBuildInputs = with python3Packages; [
-> +    eduvpn-common
-> +    pycodestyle pytest
-> +    pygobject3
-> +    pynacl
-> +    dbus-python
-> +    requests-oauthlib
-
-requests-oauthlib is no longer needed
+Duplicate of https://github.com/NixOS/nixpkgs/issues/200120

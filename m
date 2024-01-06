@@ -1,130 +1,52 @@
 From: "Guillaume Maudoux" <guillaume.maudoux@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] bazel_7: cleanup protobuf tests
-Date: Sat, 06 Jan 2024 08:49:48 +0000
-Message-ID: <279115.patch.0b611f151fed@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] bazel_7: cleanup unused files
+Date: Sat, 06 Jan 2024 08:49:49 +0000
+Message-ID: <279115.patch.9f5fc1190f28@nixpkgs.nixlore.dev>
 In-Reply-To: <279115@nixpkgs.nixlore.dev>
 References: <279115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/0b611f151fed98d6d6e49ce0735fa571830a9c04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/9f5fc1190f28f57ef69a4e8bf1686d87c9db2633
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 058102dd42a16c42209707743df65dc1a4ec88e3)
+(cherry picked from commit a4cf97e4156929c657987a7dfe2a1febebb0201c)
 ---
- .../bazel/bazel_7/protobuf-test.nix           | 52 +++++++------------
- .../build-managers/bazel/protobuf-test.nix    |  2 +-
- 2 files changed, 19 insertions(+), 35 deletions(-)
+ .../bazel_7/extra_toolchains_precedence.patch |   13 -
+ .../bazel/bazel_7/os_detect.patch             |   63 -
+ .../bazel/bazel_7/patched_sources.nix         |   40 -
+ .../bazel/bazel_7/required-hashes.json        |  218 --
+ .../bazel/bazel_7/serialize_nulls.patch       |   12 -
+ .../bazel/bazel_7/src-deps.json               | 2247 -----------------
+ .../build-managers/bazel/bazel_7/tmp.patch    |   60 -
+ .../bazel_7/toolchain_better_debug.patch      |  157 --
+ .../bazel/bazel_7/toolchain_group_debug.patch |  271 --
+ .../bazel/bazel_7/update-srcDeps.py           |   54 -
+ 10 files changed, 3135 deletions(-)
+ delete mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/extra_toolchains_precedence.patch
+ delete mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/os_detect.patch
+ delete mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/patched_sources.nix
+ delete mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/required-hashes.json
+ delete mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/serialize_nulls.patch
+ delete mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/src-deps.json
+ delete mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/tmp.patch
+ delete mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/toolchain_better_debug.patch
+ delete mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/toolchain_group_debug.patch
+ delete mode 100755 pkgs/development/tools/build-managers/bazel/bazel_7/update-srcDeps.py
 
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/protobuf-test.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/protobuf-test.nix
-index 850fbba08c0c..ff3184d64e96 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel_7/protobuf-test.nix
-+++ b/pkgs/development/tools/build-managers/bazel/bazel_7/protobuf-test.nix
-@@ -21,8 +21,18 @@
- , tree
- }:
- 
--let
-+# This test uses bzlmod because I could not make it work without it.
-+# This is good, because we have at least one test with bzlmod enabled.
-+# However, we have to create our own lockfile, wich is quite a big file by
-+# itself.
- 
-+let
-+  # To update the lockfile, run
-+  #     nix-shell -A bazel_7.tests.vanilla.protobuf
-+  #         genericBuild (wait a bit for failure, or kill it)
-+  #         rm -rfffffffff MODULE.bazel.lock
-+  #         bazel mod deps --lockfile_mode=update
-+  #         cp MODULE.bazel.lock $HERE/tests.MODULE.bazel.lock
-   lockfile = ./tests.MODULE.bazel.lock;
- 
-   protocbufRepoCache = callPackage ./bazel-repository-cache.nix {
-@@ -43,21 +53,7 @@ let
-   '';
- 
-   WORKSPACE = writeText "WORKSPACE" ''
--    workspace(name = "our_workspace")
--
--    load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
--
--    http_archive(
--        name = "rules_proto",
--        sha256 = "dc3fb206a2cb3441b485eb1e423165b231235a1ea9b031b4433cf7bc1fa460dd",
--        strip_prefix = "rules_proto-5.3.0-21.7",
--        urls = [
--            "https://github.com/bazelbuild/rules_proto/archive/refs/tags/5.3.0-21.7.tar.gz",
--        ],
--    )
--    load("@rules_proto//proto:repositories.bzl", "rules_proto_dependencies", "rules_proto_toolchains")
--    rules_proto_dependencies()
--    rules_proto_toolchains()
-+    # Empty, we use bzlmod instead
-   '';
- 
-   personProto = writeText "person.proto" ''
-@@ -111,14 +107,14 @@ let
- 
-   workspaceDir = runLocal "our_workspace" { } (''
-     mkdir $out
--    cp --no-preserve=all ${MODULE} $out/MODULE.bazel
--    cp --no-preserve=all ${./tests.MODULE.bazel.lock} $out/MODULE.bazel.lock
-+    cp ${MODULE} $out/MODULE.bazel
-+    cp ${./tests.MODULE.bazel.lock} $out/MODULE.bazel.lock
-     #cp ${WORKSPACE} $out/WORKSPACE
-     touch $out/WORKSPACE
-     touch $out/BUILD.bazel
-     mkdir $out/person
--    cp --no-preserve=all ${personProto} $out/person/person.proto
--    cp --no-preserve=all ${personBUILD} $out/person/BUILD.bazel
-+    cp ${personProto} $out/person/person.proto
-+    cp ${personBUILD} $out/person/BUILD.bazel
-   ''
-   + (lib.optionalString stdenv.isDarwin ''
-     echo 'tools bazel created'
-@@ -143,9 +139,9 @@ let
-     bazelScript = ''
-       # Augment bundled repository_cache with our extra paths
-       mkdir -p $PWD/.repository_cache/content_addressable
--      cp -r --no-preserve=all ${repoCache}/content_addressable/* \
-+      ${lndir}/bin/lndir ${repoCache}/content_addressable \
-         $PWD/.repository_cache/content_addressable
--      cp -r --no-preserve=all ${protocbufRepoCache}/content_addressable/* \
-+      ${lndir}/bin/lndir ${protocbufRepoCache}/content_addressable \
-         $PWD/.repository_cache/content_addressable
- 
-       tree $PWD/.repository_cache
-@@ -165,18 +161,6 @@ let
-       --cxxopt=-x --cxxopt=c++ --host_cxxopt=-x --host_cxxopt=c++ \
-       --linkopt=-stdlib=libc++ --host_linkopt=-stdlib=libc++ \
-     '';
--      #--cxxopt=-framework --cxxopt=Foundation \
--      #--linkopt=-F${Foundation}/Library/Frameworks \
--      #--host_linkopt=-F${Foundation}/Library/Frameworks \
--
--        #--distdir=$PWD/.repository_cache \
--        #--verbose_failures \
--        #--curses=no \
--        #--sandbox_debug \
--        #--strict_java_deps=off \
--        #--strict_proto_deps=off \
--        #--repository_cache=${repoCache} \
--        #--distdir=${repoCache} \
-   };
- 
- in
-diff --git a/pkgs/development/tools/build-managers/bazel/protobuf-test.nix b/pkgs/development/tools/build-managers/bazel/protobuf-test.nix
-index ddb2efdbf8e8..cc78fca6a47c 100644
---- a/pkgs/development/tools/build-managers/bazel/protobuf-test.nix
-+++ b/pkgs/development/tools/build-managers/bazel/protobuf-test.nix
-@@ -170,7 +170,7 @@ let
-         --distdir=${distDir} \
-         --verbose_failures \
-         --curses=no \
--        --sandbox_debug \
-+        --subcommands \
-         --strict_java_deps=off \
-         --strict_proto_deps=off \
-         //... \
+[nixlore: this patch is 266723 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/extra_toolchains_precedence.patch b/pkgs/development/tools/build-managers/bazel/bazel_7/extra_toolchains_precedence.patch
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/os_detect.patch b/pkgs/development/tools/build-managers/bazel/bazel_7/os_detect.patch
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/patched_sources.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/patched_sources.nix
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/required-hashes.json b/pkgs/development/tools/build-managers/bazel/bazel_7/required-hashes.json
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/serialize_nulls.patch b/pkgs/development/tools/build-managers/bazel/bazel_7/serialize_nulls.patch
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/src-deps.json b/pkgs/development/tools/build-managers/bazel/bazel_7/src-deps.json
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/tmp.patch b/pkgs/development/tools/build-managers/bazel/bazel_7/tmp.patch
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/toolchain_better_debug.patch b/pkgs/development/tools/build-managers/bazel/bazel_7/toolchain_better_debug.patch
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/toolchain_group_debug.patch b/pkgs/development/tools/build-managers/bazel/bazel_7/toolchain_group_debug.patch
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/update-srcDeps.py b/pkgs/development/tools/build-managers/bazel/bazel_7/update-srcDeps.py
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/9f5fc1190f28f57ef69a4e8bf1686d87c9db2633.patch

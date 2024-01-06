@@ -1,17 +1,15 @@
-From: "ahirner" <ahirner@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] edgedb: 3.4.0 -> 4.0.2
-Date: Sat, 06 Jan 2024 17:12:51 +0000
-Message-ID: <277193.c1879757846@nixpkgs.nixlore.dev>
-In-Reply-To: <277193@nixpkgs.nixlore.dev>
-References: <277193@nixpkgs.nixlore.dev>
+Subject: Re: Package request: heynote
+Date: Sat, 06 Jan 2024 20:09:01 +0000
+Message-ID: <277545.c1879815695@nixpkgs.nixlore.dev>
+In-Reply-To: <277545@nixpkgs.nixlore.dev>
+References: <277545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277193#issuecomment-1879757846
-X-GitHub-Login: ahirner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277545#issuecomment-1879815695
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> maintainers list
-
-Are the thumbs up a vote for emtpy maintainer list or for @kirillrdy to step up? Not sure if an empty list is acceptable ;)
+The appimage derivation is easy to write for this. I can open a PR with that if someone agrees to become a maintainer for this package.

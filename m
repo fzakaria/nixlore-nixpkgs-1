@@ -1,25 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] elmPackages.elm: use ghc96
-Date: Sat, 06 Jan 2024 12:09:35 +0000
-Message-ID: <277326.rc1443731836@nixpkgs.nixlore.dev>
-In-Reply-To: <277326.rc1443628521@nixpkgs.nixlore.dev>
-References: <277326@nixpkgs.nixlore.dev> <277326.rc1443628521@nixpkgs.nixlore.dev>
+Subject: Re: invidious settings are not applied
+Date: Sat, 06 Jan 2024 13:25:32 +0000
+Message-ID: <277359.c1879686771@nixpkgs.nixlore.dev>
+In-Reply-To: <277359@nixpkgs.nixlore.dev>
+References: <277359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277326#discussion_r1443731836
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277359#issuecomment-1879686771
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-> @@ -7,8 +7,8 @@
->  let
->    fetchElmDeps = pkgs.callPackage ./fetchElmDeps.nix { };
->  
-> -  # Haskell packages that require ghc 8.10
-> -  hs810Pkgs = self: pkgs.haskell.packages.ghc810.override {
-> +  # Haskell packages that require ghc 9.2
-> +  hs96Pkgs = self: pkgs.haskell.packages.ghc92.override {
-
-This is likely bug caused by some refactoring I was attempting to do before squashing. It also might the cause of CI failure.
+Ok, it turns out that it was not a bug in invidious packaging but my poor configuration which did not take account for passing cookies through the proxy I used. Sorry for the noise.

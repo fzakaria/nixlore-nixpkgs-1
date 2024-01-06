@@ -1,15 +1,33 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: fix build with SIP 6.8
+Subject: [PATCH 078/100] catboost: downgrade to cudaPackages_11 because of unsupported architectures (compute_35)
 Date: Sat, 06 Jan 2024 10:46:43 +0000
-Message-ID: <279092.merged.1704538003@nixpkgs.nixlore.dev>
-In-Reply-To: <279092@nixpkgs.nixlore.dev>
-References: <279092@nixpkgs.nixlore.dev>
+Message-ID: <279139.patch.65f38d5fdfcd@nixpkgs.nixlore.dev>
+In-Reply-To: <279139@nixpkgs.nixlore.dev>
+References: <279139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279092
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279139/commits/65f38d5fdfcd99aad7536b59901c7768d3e8a997
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as d8467ad3015de77237103ea3343d1494a4d2acbc.
+(cherry picked from commit 5c2a368f87f0f3b0585255aaa5a2d1547da4c29c)
+---
+ pkgs/top-level/all-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4aef78c94d43..cd0a3eb17de1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20806,6 +20806,9 @@ with pkgs;
+     # catboost requires clang 12+ for build
+     # after bumping the default version of llvm, check for compatibility with the cuda backend and pin it.
+     inherit (llvmPackages_12) stdenv;
++
++    # https://github.com/catboost/catboost/issues/2540
++    cudaPackages = cudaPackages_11;
+   };
+ 
+   ndn-cxx = callPackage ../development/libraries/ndn-cxx { };

@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsMusl.openexr
-Date: Sat, 06 Jan 2024 13:18:24 +0000
-Message-ID: <278713.closed.1704547104@nixpkgs.nixlore.dev>
-In-Reply-To: <278713@nixpkgs.nixlore.dev>
-References: <278713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/transmission: fix webui if no custom webui is specified
+Date: Sat, 06 Jan 2024 13:21:16 +0000
+Message-ID: <278975.c1879685831@nixpkgs.nixlore.dev>
+In-Reply-To: <278975@nixpkgs.nixlore.dev>
+References: <278975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278713
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278975#issuecomment-1879685831
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg test transmission

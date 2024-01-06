@@ -1,36 +1,33 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.eog: add meta.mainProgram
-Date: Sat, 06 Jan 2024 15:43:01 +0000
-Message-ID: <279182.patch.8e14176f0fed@nixpkgs.nixlore.dev>
-In-Reply-To: <279182@nixpkgs.nixlore.dev>
-References: <279182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.google-cloud-datacatalog: 3.16.0 -> 3.17.0
+Date: Sat, 06 Jan 2024 15:46:27 +0000
+Message-ID: <279172.c1879734392@nixpkgs.nixlore.dev>
+In-Reply-To: <279172@nixpkgs.nixlore.dev>
+References: <279172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279182/commits/8e14176f0fed818f72326ccbaaeffed787cff60d
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279172#issuecomment-1879734392
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In one of my personal deployments, I happen to have the line
+Result of `nixpkgs-review pr 279172` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-    lib.getExe gnome.eog
+  8 packages marked as broken and skipped:
 
-which fails rather loudly with a warning that doing this is deprecated
-if `mainProgram` is not defined for understandable reasons. So, this
-patch adds this attribute.
----
- pkgs/desktops/gnome/core/eog/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+- python310Packages.dbt-bigquery
+- python310Packages.dbt-bigquery.dist
+- python310Packages.google-cloud-bigquery
+- python310Packages.google-cloud-bigquery.dist
+- python311Packages.dbt-bigquery
+- python311Packages.dbt-bigquery.dist
+- python311Packages.google-cloud-bigquery
+- python311Packages.google-cloud-bigquery.dist
 
-diff --git a/pkgs/desktops/gnome/core/eog/default.nix b/pkgs/desktops/gnome/core/eog/default.nix
-index 1641fa5bbf60..1cdfe8234130 100644
---- a/pkgs/desktops/gnome/core/eog/default.nix
-+++ b/pkgs/desktops/gnome/core/eog/default.nix
-@@ -119,5 +119,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Plus;
-     maintainers = teams.gnome.members;
-     platforms = platforms.unix;
-+    mainProgram = "eog";
-   };
- }
+  4 packages built:
+
+- python310Packages.google-cloud-datacatalog
+- python310Packages.google-cloud-datacatalog.dist
+- python311Packages.google-cloud-datacatalog
+- python311Packages.google-cloud-datacatalog.dist

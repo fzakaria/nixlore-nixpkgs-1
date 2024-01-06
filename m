@@ -1,58 +1,69 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dcmtk: 3.6.7 -> 3.6.8
-Date: Sat, 06 Jan 2024 22:10:30 +0000
-Message-ID: <279239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dcmtk: 3.6.7 -> 3.6.8
+Date: Sat, 06 Jan 2024 22:10:31 +0000
+Message-ID: <279239.patch.d99ca3f1cd72@nixpkgs.nixlore.dev>
+In-Reply-To: <279239@nixpkgs.nixlore.dev>
+References: <279239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279239/commits/d99ca3f1cd72f648f2dbb7f36a70d4b4126836e6
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Fixes CVE-2022-43272.
 
 Changes:
 https://github.com/DCMTK/dcmtk/compare/DCMTK-3.6.7...DCMTK-3.6.8
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- dcmtk
-
 ---
+ .../science/medicine/dcmtk/0001-Fix-cmake.patch      | 12 ------------
+ pkgs/applications/science/medicine/dcmtk/default.nix |  7 ++-----
+ 2 files changed, 2 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/applications/science/medicine/dcmtk/0001-Fix-cmake.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279239
-base-commit: 73f0f9c21c8cc563a0df0f2769d1a003c40d2106
+diff --git a/pkgs/applications/science/medicine/dcmtk/0001-Fix-cmake.patch b/pkgs/applications/science/medicine/dcmtk/0001-Fix-cmake.patch
+deleted file mode 100644
+index 053edac85b21..000000000000
+--- a/pkgs/applications/science/medicine/dcmtk/0001-Fix-cmake.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/CMake/dcmtk.pc.in b/CMake/dcmtk.pc.in
+-index 13c79c0d5..b1edf725c 100644
+---- a/CMake/dcmtk.pc.in
+-+++ b/CMake/dcmtk.pc.in
+-@@ -1,6 +1,6 @@
+-  prefix="@CMAKE_INSTALL_PREFIX@"
+-  exec_prefix="${prefix}"
+-- libdir="${prefix}/@CMAKE_INSTALL_LIBDIR@"
+-+ libdir=@CMAKE_INSTALL_FULL_LIBDIR@"
+-  includedir="${prefix}/include/"
+- 
+-  Name: DCMTK
+diff --git a/pkgs/applications/science/medicine/dcmtk/default.nix b/pkgs/applications/science/medicine/dcmtk/default.nix
+index 878f62c666e2..812606f9f03f 100644
+--- a/pkgs/applications/science/medicine/dcmtk/default.nix
++++ b/pkgs/applications/science/medicine/dcmtk/default.nix
+@@ -4,20 +4,17 @@
+ with lib;
+ stdenv.mkDerivation rec {
+   pname = "dcmtk";
+-  version = "3.6.7";
++  version = "3.6.8";
+   src = fetchFromGitHub {
+     owner = "DCMTK";
+     repo = pname;
+     rev = "DCMTK-${version}";
+-    sha256 = "sha256-Pw99R6oGcLX6Z7s8ZnpbBBqcIvY9Rl/nw2PVGjpD3gY=";
++    hash = "sha256-PQR9+xSlfBvogv0p6AL/yapelJpsYteA4T4lPkOIfLc=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ libpng zlib libtiff libxml2 openssl libiconv ];
+ 
+-  # This is only needed until https://github.com/DCMTK/dcmtk/pull/75/files is merged
+-  patches = [ ./0001-Fix-cmake.patch ];
+-
+   doCheck = true;
+ 
+   meta = {

@@ -1,84 +1,67 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] [wip] emacs.pkgs.writeMelpaRecipe: init
-Date: Sat, 06 Jan 2024 16:57:25 +0000
-Message-ID: <279195.patch.3eacca7fc881@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] emacs.pkgs.sunrise-commander: convert to melpaBuild
+Date: Sat, 06 Jan 2024 16:57:26 +0000
+Message-ID: <279195.patch.03ac3ddeccdd@nixpkgs.nixlore.dev>
 In-Reply-To: <279195@nixpkgs.nixlore.dev>
 References: <279195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195/commits/3eacca7fc8813da8b6c9541fc4506a4f43566728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195/commits/03ac3ddeccdd2efe205b2295f61b00b97d3272b7
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A helper for writing MELPA-compatible recipes.
-The argument names are exactly the same as the ones from MELPA documentation:
-https://github.com/melpa/melpa#recipe-format
 ---
- .../emacs/elisp-packages/manual-packages.nix  |  2 +
- .../elisp-packages/write-melpa-recipe.nix     | 42 +++++++++++++++++++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/write-melpa-recipe.nix
+ .../sunrise-commander/default.nix             | 28 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index dcbc4cc2a7bd..f195e0d4226e 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -5,6 +5,8 @@ let
-   inherit (self) callPackage;
- in
- {
-+  writeMelpaRecipe =  callPackage ./write-melpa-recipe.nix { };
-+
-   acm = callPackage ./manual-packages/acm { };
- 
-   acm-terminal = callPackage ./manual-packages/acm-terminal { };
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/write-melpa-recipe.nix b/pkgs/applications/editors/emacs/elisp-packages/write-melpa-recipe.nix
-new file mode 100644
-index 000000000000..b085e577a63e
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/write-melpa-recipe.nix
-@@ -0,0 +1,42 @@
-+{ lib
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix
+index 035f17d6415a..5ee4b82c170c 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix
+@@ -1,12 +1,13 @@
+ { lib
+-, trivialBuild
+ , fetchFromGitHub
+-, emacs
++, melpaBuild
 +, writeText
-+}:
-+
-+{ package-name
-+, fetcher
-+, url ? ""
-+, repo ? ""
-+, commit ? ""
-+, branch ? ""
-+, version-regexp ? ""
-+, files ? ""
-+, old-names ? ""
-+}:
-+
+ }:
+ 
+-trivialBuild {
 +let
-+  recognizedForges = [ "codeberg" "github" "gitlab" "sourcehut" ];
-+  recognizedVCSes = [ "git" "hg" ];
-+  unlessEmpty = attr: tag:
-+    lib.optionals (attr != "") [ '' :${tag} ${attr} '' ];
-+  unlessEmptyStr = attr: tag:
-+    lib.optionals (attr != "") [ '' :${tag} "${attr}" '' ];
+   pname = "sunrise-commander";
+-  version = "unstable=2021-09-27";
++  ename = "sunrise";
++  version = "20210924.1620";
+ 
+   src = fetchFromGitHub {
+     owner = "sunrise-commander";
+@@ -14,10 +15,23 @@ trivialBuild {
+     rev = "16e6df7e86c7a383fb4400fae94af32baf9cb24e";
+     hash = "sha256-D36qiRi5OTZrBtJ/bD/javAWizZ8NLlC/YP4rdLCSsw=";
+   };
 +in
-+assert package-name != "";
-+assert fetcher != "";
-+assert lib.subtractLists (recognizedForges ++ recognizedVCSes) [ fetcher ] == [];
-+assert (lib.subtractLists recognizedVCSes [ fetcher ] == []) ->
-+       (url != "" && repo == "");
-+assert (lib.subtractLists recognizedForges [ fetcher ] == []) ->
-+       (url == "" && repo != "");
-+writeText "recipe"
-+  (lib.concatStringsSep "\n"
-+    ([ "(${package-name}" ] ++
-+     (unlessEmpty fetcher "fetcher") ++
-+     (unlessEmptyStr url "url") ++
-+     (unlessEmptyStr repo "repo") ++
-+     (unlessEmptyStr commit "commit") ++
-+     (unlessEmptyStr branch "branch") ++
-+     (unlessEmptyStr version-regexp "version-regexp") ++
-+     (unlessEmpty files "files") ++
-+     (unlessEmpty old-names "old-names") ++
-+     [ ")" ]))
++melpaBuild {
++  inherit pname ename version src;
+ 
+-  buildInputs = [
+-    emacs
+-  ];
++  commit = src.rev;
++
++  outputs = [ "out" "doc" ];
++
++  recipe = writeText "recipe" ''
++    (sunrise
++     :repo "sunrise-commander/sunrise-commander"
++     :fetcher github)
++  '';
++
++  postInstall = ''
++    install -Dm644 ${src}/README.md -t $doc/share/doc/emacs-sunrise-${version}/
++  '';
+ 
+   meta = {
+     homepage = "https://github.com/sunrise-commander/sunrise-commander/";

@@ -1,15 +1,17 @@
-From: "magicmonty" <magicmonty@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] Merge pull request #277209 from NixOS/backport-276930-to-release-23.11
-Date: Sat, 06 Jan 2024 21:39:13 +0000
-Message-ID: <279236.patch.1d88a5f3b191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add epkowa gt1500 support
+Date: Sat, 06 Jan 2024 21:39:14 +0000
+Message-ID: <279236.c1879836280@nixpkgs.nixlore.dev>
 In-Reply-To: <279236@nixpkgs.nixlore.dev>
 References: <279236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/1d88a5f3b1910265763b16af703d4adb8658e7c8
-X-GitHub-Login: magicmonty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236#issuecomment-1879836280
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1d88a5f3b1910265763b16af703d4adb8658e7c8 is a merge and has no patch of its own.]
+I'm locking and closing this pull request, because through the rebase you inadvertently requested many maintainers for review, which subscribed them to update notifications, resulting in unnecessary spam inside everyone's inbox. While we can remove their review requests, we sadly cannot unsubscribe anyone.
+
+Please create a new pull request and for the next time remember to set your PR to draft status before rebasing. In draft status, you can preview the list of maintainers that are about to be requested for review, which allows you to sidestep this issue.

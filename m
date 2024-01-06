@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gocode: remove
-Date: Sat, 06 Jan 2024 15:40:45 +0000
-Message-ID: <276887.c1879732662@nixpkgs.nixlore.dev>
-In-Reply-To: <276887@nixpkgs.nixlore.dev>
-References: <276887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swig4: 4.0.2 -> 4.2.1
+Date: Sat, 06 Jan 2024 22:53:35 +0000
+Message-ID: <277049.r1798283913@nixpkgs.nixlore.dev>
+In-Reply-To: <277049@nixpkgs.nixlore.dev>
+References: <277049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276887#issuecomment-1879732662
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277049#pullrequestreview-1798283913
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qbit thanks, fixed in https://github.com/NixOS/nixpkgs/pull/279181
+Changes requested.

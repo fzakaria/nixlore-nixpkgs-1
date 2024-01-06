@@ -1,117 +1,63 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/20] opencv2: fix build with openexr 3
-Date: Sat, 06 Jan 2024 03:20:03 +0000
-Message-ID: <279061.patch.b8e686a539a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/20] calligra: fix build with openexr 3
+Date: Sat, 06 Jan 2024 03:20:04 +0000
+Message-ID: <279061.patch.f853012c9284@nixpkgs.nixlore.dev>
 In-Reply-To: <279061@nixpkgs.nixlore.dev>
 References: <279061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279061/commits/b8e686a539a32f2b6f97615c0492ff43afb67680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279061/commits/f853012c9284859b3e7cc8bdc594554a44a8653a
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/opencv/default.nix |  7 ++-
- .../libraries/opencv/opencv2-openexr3.patch   | 52 +++++++++++++++++++
- 2 files changed, 55 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/development/libraries/opencv/opencv2-openexr3.patch
+ pkgs/applications/office/calligra/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/opencv/default.nix b/pkgs/development/libraries/opencv/default.nix
-index 06cc02c47c94..1daa0d7b130a 100644
---- a/pkgs/development/libraries/opencv/default.nix
-+++ b/pkgs/development/libraries/opencv/default.nix
-@@ -4,7 +4,7 @@
- , enableJPEG ? true, libjpeg
- , enablePNG ? true, libpng
- , enableTIFF ? true, libtiff
--, enableEXR ? (!stdenv.isDarwin), openexr, ilmbase
-+, enableEXR ? (!stdenv.isDarwin), openexr
- , enableFfmpeg ? false, ffmpeg
- , enableGStreamer ? false, gst_all_1
- , enableEigen ? true, eigen
-@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
-     [ # Don't include a copy of the CMake status output in the
-       # build. This causes a runtime dependency on GCC.
-       ./no-build-info.patch
-+      ./opencv2-openexr3.patch
-     ];
+diff --git a/pkgs/applications/office/calligra/default.nix b/pkgs/applications/office/calligra/default.nix
+index 302419fdcefc..aa661b61f83a 100644
+--- a/pkgs/applications/office/calligra/default.nix
++++ b/pkgs/applications/office/calligra/default.nix
+@@ -6,7 +6,7 @@
+ , knotifications, knotifyconfig, kparts, ktextwidgets, kwallet, kwidgetsaddons
+ , kwindowsystem, kxmlgui, sonnet, threadweaver
+ , kcontacts, akonadi, akonadi-calendar, akonadi-contacts
+-, eigen, git, gsl, ilmbase, kproperty, kreport, lcms2, marble, pcre, libgit2, libodfgen
++, eigen, git, gsl, kproperty, kreport, lcms2, marble, pcre, libgit2, libodfgen
+ , librevenge, libvisio, libwpd, libwpg, libwps, okular, openexr, openjpeg, phonon
+ , poppler, pstoedit, qca-qt5, vc, fontconfig
+ # TODO: package Spnav, m2mml LibEtonyek, Libqgit2
+@@ -47,6 +47,14 @@ mkDerivation rec {
+       url = "https://invent.kde.org/office/calligra/-/commit/6b75bec784c9835c78993349845d8c2ef22ec3de.patch";
+       sha256 = "sha256-z9/4he4x0WN2K/ZGrDAAtHF/W5X1PAtpeO6s7fgL/fA=";
+     })
++
++    # Fixes build with OpenEXR 3.x
++    # Can be dropped on next release
++    (fetchpatch {
++      name = "Support-building-with-OpenEXR-3.patch";
++      url = "https://github.com/KDE/calligra/commit/eab11436712f92afc6e7b14b25d1f6df217d79d7.patch";
++      hash = "sha256-wcS3CCJcTLkHclWWPLz/TzbiV0Z70eLCDPpJRMKjNHU=";
++    })
+   ];
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+@@ -62,15 +70,13 @@ mkDerivation rec {
+     kjobwidgets kcmutils kdelibs4support kio kross knotifications knotifyconfig kparts
+     ktextwidgets kwallet kwidgetsaddons kwindowsystem kxmlgui sonnet threadweaver
+     kcontacts akonadi akonadi-calendar akonadi-contacts
+-    eigen git gsl ilmbase kproperty kreport lcms2 marble pcre libgit2 libodfgen librevenge
++    eigen git gsl kproperty kreport lcms2 marble pcre libgit2 libodfgen librevenge
+     libvisio libwpd libwpg libwps okular openexr openjpeg phonon poppler qca-qt5 vc
+     fontconfig
+   ];
  
-   # This prevents cmake from using libraries in impure paths (which causes build failure on non NixOS)
-@@ -47,7 +48,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optional enableJPEG libjpeg
-     ++ lib.optional enablePNG libpng
-     ++ lib.optional enableTIFF libtiff
--    ++ lib.optionals enableEXR [ openexr ilmbase ]
-+    ++ lib.optionals enableEXR [ openexr ]
-     ++ lib.optional enableFfmpeg ffmpeg
-     ++ lib.optionals enableGStreamer (with gst_all_1; [ gstreamer gst-plugins-base ])
-     ++ lib.optional enableEigen eigen
-@@ -56,8 +57,6 @@ stdenv.mkDerivation rec {
+   propagatedUserEnvPkgs = [ kproperty ];
  
-   nativeBuildInputs = [ cmake pkg-config unzip ];
- 
--  env.NIX_CFLAGS_COMPILE = lib.optionalString enableEXR "-I${ilmbase.dev}/include/OpenEXR";
+-  env.NIX_CFLAGS_COMPILE = "-I${ilmbase.dev}/include/OpenEXR";
 -
-   cmakeFlags = [
-     (opencvFlag "TIFF" enableTIFF)
-     (opencvFlag "JPEG" enableJPEG)
-diff --git a/pkgs/development/libraries/opencv/opencv2-openexr3.patch b/pkgs/development/libraries/opencv/opencv2-openexr3.patch
-new file mode 100644
-index 000000000000..2a266488c3af
---- /dev/null
-+++ b/pkgs/development/libraries/opencv/opencv2-openexr3.patch
-@@ -0,0 +1,52 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 90e16c2a57f8..dd184d78a03c 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -201,7 +201,7 @@ OCV_OPTION(BUILD_TIFF               "Build libtiff from source"          WIN32 O
-+ OCV_OPTION(BUILD_JASPER             "Build libjasper from source"        WIN32 OR ANDROID OR APPLE )
-+ OCV_OPTION(BUILD_JPEG               "Build libjpeg from source"          WIN32 OR ANDROID OR APPLE )
-+ OCV_OPTION(BUILD_PNG                "Build libpng from source"           WIN32 OR ANDROID OR APPLE )
-+-OCV_OPTION(BUILD_OPENEXR            "Build openexr from source"          WIN32 OR ANDROID OR APPLE )
-++OCV_OPTION(BUILD_OPENEXR            "Build openexr from source"          OFF )
-+ OCV_OPTION(BUILD_TBB                "Download and build TBB from source" ANDROID )
-+ 
-+ # OpenCV installation options
-+diff --git a/cmake/OpenCVFindOpenEXR.cmake b/cmake/OpenCVFindOpenEXR.cmake
-+index c0a46806e150..037ea7aa1b30 100644
-+--- a/cmake/OpenCVFindOpenEXR.cmake
-++++ b/cmake/OpenCVFindOpenEXR.cmake
-+@@ -9,6 +9,22 @@
-+ # OPENEXR_LIBRARIES = libraries that are needed to use OpenEXR.
-+ #
-+ 
-++if(NOT OPENCV_SKIP_OPENEXR_FIND_PACKAGE)
-++  find_package(OpenEXR 3 QUIET)
-++  #ocv_cmake_dump_vars(EXR)
-++  if(OpenEXR_FOUND)
-++    if(TARGET OpenEXR::OpenEXR)  # OpenEXR 3+
-++      set(OPENEXR_LIBRARIES OpenEXR::OpenEXR)
-++      set(OPENEXR_INCLUDE_PATHS "")
-++      set(OPENEXR_VERSION "${OpenEXR_VERSION}")
-++      set(OPENEXR_FOUND 1)
-++      return()
-++    else()
-++      message(STATUS "Unsupported find_package(OpenEXR) - missing OpenEXR::OpenEXR target (version ${OpenEXR_VERSION})")
-++    endif()
-++  endif()
-++endif()
-++
-+ SET(OPENEXR_LIBRARIES "")
-+ SET(OPENEXR_LIBSEARCH_SUFFIXES "")
-+ file(TO_CMAKE_PATH "$ENV{ProgramFiles}" ProgramFiles_ENV_PATH)
-+diff --git a/modules/highgui/src/grfmt_exr.hpp b/modules/highgui/src/grfmt_exr.hpp
-+index b9467c6d26f6..5a725011fabe 100644
-+--- a/modules/highgui/src/grfmt_exr.hpp
-++++ b/modules/highgui/src/grfmt_exr.hpp
-+@@ -53,6 +53,7 @@
-+ #include <ImfInputFile.h>
-+ #include <ImfChannelList.h>
-+ #include <ImathBox.h>
-++#include <ImfRgbaFile.h>
-+ #include "grfmt_base.hpp"
-+ 
-+ namespace cv
+   qtWrapperArgs = [
+     "--prefix PATH : ${lib.getBin pstoedit}/bin"
+     "--prefix XDG_DATA_DIRS : ${breeze-icons}/share"

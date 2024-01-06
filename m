@@ -1,62 +1,47 @@
-From: "henningphan" <henningphan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: transmission web interface no longer work out of the box
-Date: Sat, 06 Jan 2024 01:24:54 +0000
-Message-ID: <279049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/portunus: add seedSettings option
+Date: Sat, 06 Jan 2024 01:26:35 +0000
+Message-ID: <279050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279049
-X-GitHub-Login: henningphan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279050
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-If one installs the transmission service and go to the web interface it wont work, see screenshot.
-transmission default web interface no longer work out of the box, one has to set the path to the skins before.
-`webHome = "${pkgs.transmission}/share/transmission/web";
-`
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. enable transmission service
-2. go to localhost:9091/transmission/web
-3. See the webpage says missing files
+## Things done
 
-### Expected behavior
-I expect to see a web interface that allows me to interact with transmission
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Screenshots
-
-![image](https://github.com/NixOS/nixpkgs/assets/1679039/54a24e0b-8533-4534-b17f-35f33ce80ffb)
-
-### Additional context
-A line in transmission.nix, was introduced which to make it easier to point to different web skins I think. But if it isnt set; an empty environment variable is created instead which Im guessing blocks transmission from using its default web skin
-`      environment.TRANSMISSION_WEB_HOME = lib.optionalString (cfg.webHome != null) cfg.webHome;
-`
-Im thinking the solution if the webHome variable isnt set either the env var is removed, or it should default to the packages web skins
-
-### Notify maintainers
-@al3xtjames @JulienMalka
-(Sorry If I didnt get the right maintainers, the mappings from git to github is guesswork)
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.69, NixOS, 24.05 (Uakari), 24.05pre565234.bd645e8668ec`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/279049
+GitHub: https://github.com/NixOS/nixpkgs/pull/279050
+base-commit: 38f2d623ab42c0be45b914196de6664a3b0e9fe9

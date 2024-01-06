@@ -1,17 +1,20 @@
-From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igir: 2.2.0 -> 2.2.1
-Date: Sat, 06 Jan 2024 12:04:06 +0000
-Message-ID: <279111.r1807407248@nixpkgs.nixlore.dev>
-In-Reply-To: <279111@nixpkgs.nixlore.dev>
-References: <279111@nixpkgs.nixlore.dev>
+Subject: Build Agda with debug printing?
+Date: Sat, 06 Jan 2024 12:04:20 +0000
+Message-ID: <279147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279111#pullrequestreview-1807407248
-X-GitHub-Login: TheBrainScrambler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279147
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Agda 2.6.4.1 [introduced](https://hackage.haskell.org/package/Agda-2.6.4.1/changelog) a `debug` configure flag that controls whether debug printing (with `-v`) is enabled (previously it was always enabled).
 
-Reviewed-by: TheBrainScrambler <TheBrainScrambler@users.noreply.github.com>
+Should we enable this? I am leaning strongly towards "yes" as I use debug printing quite often and it would suck to have to rebuild Agda.
+
+cc @abbradar @iblech @turion @laMudri @alexarice
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279147

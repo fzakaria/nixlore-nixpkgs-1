@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: 2024.1.1 -> 2024.1.2
-Date: Sat, 06 Jan 2024 18:16:33 +0000
-Message-ID: <279180.r1807531725@nixpkgs.nixlore.dev>
-In-Reply-To: <279180@nixpkgs.nixlore.dev>
-References: <279180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foliate: 3.0.1 -> 3.1.0
+Date: Sat, 06 Jan 2024 18:18:09 +0000
+Message-ID: <279209.r1807531869@nixpkgs.nixlore.dev>
+In-Reply-To: <279209@nixpkgs.nixlore.dev>
+References: <279209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279180#pullrequestreview-1807531725
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279209#pullrequestreview-1807531869
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-deployed to my instance and didn't notice any regressions
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

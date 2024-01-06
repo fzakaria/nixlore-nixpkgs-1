@@ -1,41 +1,41 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] packagekit: 1.2.5.1pre -> 1.2.8
-Date: Sat, 06 Jan 2024 23:33:02 +0000
-Message-ID: <279253.patch.a1936ce687c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] packagekit: add nixos test to passthru.tests
+Date: Sat, 06 Jan 2024 23:33:03 +0000
+Message-ID: <279253.patch.13f59f80b935@nixpkgs.nixlore.dev>
 In-Reply-To: <279253@nixpkgs.nixlore.dev>
 References: <279253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279253/commits/a1936ce687c4a23a74ed4a1aed24285357f963f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279253/commits/13f59f80b9359e14d9ed947c2bd21cb7a9548f23
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/packagekit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/package-management/packagekit/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/tools/package-management/packagekit/default.nix b/pkgs/tools/package-management/packagekit/default.nix
-index b51a51da84f5..d3096371bc71 100644
+index d3096371bc71..2e150f692ae9 100644
 --- a/pkgs/tools/package-management/packagekit/default.nix
 +++ b/pkgs/tools/package-management/packagekit/default.nix
-@@ -28,15 +28,15 @@
+@@ -24,6 +24,7 @@
+ , bash-completion ? null
+ , enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
+ , systemd
++, nixosTests
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "packagekit";
--  version = "1.2.5.1pre";
-+  version = "1.2.8";
+@@ -92,6 +93,10 @@ stdenv.mkDerivation rec {
+       --replace "install_dir: join_paths(get_option('localstatedir'), 'lib', 'PackageKit')," "install_dir: join_paths('$out', 'var', 'lib', 'PackageKit'),"
+   '';
  
-   outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchFromGitHub {
-     owner = "PackageKit";
-     repo = "PackageKit";
--    rev = "30bb82da8d4161330a6d7a20c9989149303421a1";
--    sha256 = "k2osc2v0OuGrNjwxdqn785RsbHEJP3p79PG9YqnVE3U=";
-+    rev = "v${version}";
-+    hash = "sha256-k51uQHar/uvdTDj/Ud60Oh6H7rfjEc9bfQnH5cvg8hc=";
-   };
- 
-   buildInputs = [
++  passthru.tests = {
++    nixos-test = nixosTests.packagekit;
++  };
++
+   meta = with lib; {
+     description = "System to facilitate installing and updating packages";
+     longDescription = ''

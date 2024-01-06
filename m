@@ -1,52 +1,61 @@
-From: "fd" <fd@users.noreply.github.com>
+From: "Simon Menke" <simon.menke@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlx-cli: 0.7.1 -> 0.7.3
-Date: Sat, 06 Jan 2024 14:55:12 +0000
-Message-ID: <279175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlx-cli: 0.7.1 -> 0.7.3
+Date: Sat, 06 Jan 2024 14:55:13 +0000
+Message-ID: <279175.patch.52724e2cb943@nixpkgs.nixlore.dev>
+In-Reply-To: <279175@nixpkgs.nixlore.dev>
+References: <279175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279175/commits/52724e2cb943a586c7f35afe1e311d497bb0a928
 X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* update `sqlx-cli` to `v0.7.3`
-* started using `buildRustPackage.buildFeatures`
-
-Closes: #279005
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/rust/sqlx-cli/default.nix           | 23 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279175
-base-commit: 8b061ce725f16b9c7aaa05838957afafa8140f0c
+diff --git a/pkgs/development/tools/rust/sqlx-cli/default.nix b/pkgs/development/tools/rust/sqlx-cli/default.nix
+index 98898bcf9c31..16edbf5591d2 100644
+--- a/pkgs/development/tools/rust/sqlx-cli/default.nix
++++ b/pkgs/development/tools/rust/sqlx-cli/default.nix
+@@ -15,19 +15,34 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "sqlx-cli";
+-  version = "0.7.1";
++  version = "0.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "launchbadge";
+     repo = "sqlx";
+     rev = "v${version}";
+-    hash = "sha256-567/uJPQhrNqDqBF/PqklXm2avSjvtQsddjChwUKUCI=";
++    hash = "sha256-AKVNyuV9jwzmsy6tHkGkLj1fhVT8XYvEn2Ip2wCKDxI=";
+   };
+ 
+-  cargoHash = "sha256-X7fLbih1s3sxn8vb2kQeFUKDK2DlC+sjm9ZTwj3FD1Y=";
++  cargoHash = "sha256-F3FLu/n57F8psk+d0Hf+HnqV/DvEFQwRefu/4C8A1sU=";
++
++  # Prepare the Cargo.lock for offline use.
++  # See https://github.com/NixOS/nixpkgs/issues/261412
++  postConfigure = ''
++    cargo metadata --offline > /dev/null
++  '';
++
++  buildNoDefaultFeatures = true;
++  buildFeatures = [
++    "native-tls"
++    "postgres"
++    "sqlite"
++    "mysql"
++    "completions"
++  ];
+ 
+   doCheck = false;
+-  cargoBuildFlags = [ "--package sqlx-cli --no-default-features --features native-tls,postgres,sqlite,mysql,completions" ];
++  cargoBuildFlags = [ "--package sqlx-cli" ];
+ 
+   nativeBuildInputs = [
+     installShellFiles

@@ -1,70 +1,69 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] emacs.pkgs.yes-no: convert to melpaBuild
-Date: Sat, 06 Jan 2024 16:57:27 +0000
-Message-ID: <279195.patch.2b190921ea70@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] emacs.pkgs.git-undo: convert to melpaBuild
+Date: Sat, 06 Jan 2024 16:57:28 +0000
+Message-ID: <279195.patch.e2172c127768@nixpkgs.nixlore.dev>
 In-Reply-To: <279195@nixpkgs.nixlore.dev>
 References: <279195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195/commits/2b190921ea702ff321113226de76fa78c56da513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195/commits/e2172c127768e0b92c47b882082804ccc10cd491
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual-packages/yes-no/default.nix        | 39 +++++++++++++------
- 1 file changed, 28 insertions(+), 11 deletions(-)
+ .../manual-packages/git-undo/default.nix      | 31 +++++++++++++------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/yes-no/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/yes-no/default.nix
-index 2b51332c30d4..a84f7dce71a4 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/yes-no/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/yes-no/default.nix
-@@ -1,19 +1,36 @@
--{ lib, fetchurl, trivialBuild }:
-+{ lib
-+, fetchFromGitHub
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/git-undo/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/git-undo/default.nix
+index b8bbe7db577b..dd96d56ebb99 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/git-undo/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/git-undo/default.nix
+@@ -1,25 +1,36 @@
+ { lib
+ , fetchFromGitHub
+-, emacs
+-, trivialBuild
 +, melpaBuild
 +, writeText
-+}:
+ }:
  
 -trivialBuild {
 +let
-   pname = "yes-no";
--  version = "2017-10-01";
--
--  src = fetchurl {
--    url = "https://raw.githubusercontent.com/emacsmirror/emacswiki.org/143bcaeb679a8fa8a548e92a5a9d5c2baff50d9c/yes-no.el";
--    sha256 = "03w4wfx885y89ckyd5d95n2571nmmzrll6kr0yan3ip2aw28xq3i";
-+  ename = "yes-no";
-+  version = "20240107.122";
-+  src = fetchFromGitHub {
-+    owner = "emacsmirror";
-+    repo = "emacswiki.org";
-+    rev = "02dbe9aa48c735cfcc7e977ea8fe512328666cad";
-+    hash = "sha256-J7JbAUwlf0dQlKx613bdmwRNI0qs7INJuj7FEm5uvBU=";
+   pname = "git-undo";
+-  version = "0.pre+unstable=2019-12-21";
++  ename = "git-undo";
++  version = "20231224.2002";
+ 
+   src = fetchFromGitHub {
+     owner = "jwiegley";
+     repo = "git-undo-el";
+-    rev = "cf31e38e7889e6ade7d2d2b9f8719fd44f52feb5";
+-    sha256 = "sha256-cVkK9EF6qQyVV3uVqnBEjF8e9nEx/8ixnM8PvxqCyYE=";
++    rev = "3d9c95fc40a362eae4b88e20ee21212d234a9ee6";
++    hash = "sha256-cVkK9EF6qQyVV3uVqnBEjF8e9nEx/8ixnM8PvxqCyYE=";
    };
 +in
 +melpaBuild {
 +  inherit pname ename version src;
+ 
+-  meta = with lib; {
++  recipe = writeText "" ''
++    (git-undo
++     :repo "jwiegley/git-undo-el"
++     :fetcher github)
++  '';
 +
 +  commit = src.rev;
 +
-+  recipe = writeText "recipe" ''
-+    (yes-no
-+     :repo "emacsmirror/emacswiki.org"
-+     :fetcher github
-+     :files ("yes-no.el"))
-+  '';
- 
--  meta = with lib; {
 +  meta = {
-     description = "Specify use of `y-or-n-p' or `yes-or-no-p' on a case-by-case basis";
-     homepage = "https://www.emacswiki.org/emacs/yes-no.el";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ jcs090218 ];
--    platforms = platforms.all;
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ jcs090218 ];
+     homepage = "https://github.com/jwiegley/git-undo-el";
+     description = "Revert region to most recent Git-historical version";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ leungbk ];
+-    inherit (emacs.meta) platforms;
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ leungbk ];
    };
  }

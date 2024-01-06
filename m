@@ -1,48 +1,37 @@
-From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
+From: "Konstantin Alekseev" <mail@kalekseev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] lbzip2: apply implicit function definition patch; fix darwin
-Date: Sat, 06 Jan 2024 08:49:11 +0000
-Message-ID: <279115.patch.86c68ada7089@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] openresty: 1.21.4.1 -> 1.21.4.3
+Date: Sat, 06 Jan 2024 08:49:12 +0000
+Message-ID: <279115.patch.fd880233a025@nixpkgs.nixlore.dev>
 In-Reply-To: <279115@nixpkgs.nixlore.dev>
 References: <279115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/86c68ada7089ace1ca391febe1d579cfcb4cd1e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/fd880233a0253ff2216b66589a75eb5f30a110a7
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kjn/lbzip2/pull/33
-(cherry picked from commit eb2b02456ec19e26e5b21dc71729f9bbda2b73db)
+(cherry picked from commit 23a4b38ac8d2d0d12e0256dbb15ccc3c8f622fb4)
 ---
- pkgs/tools/compression/lbzip2/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/servers/http/openresty/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/compression/lbzip2/default.nix b/pkgs/tools/compression/lbzip2/default.nix
-index 6d4017ac62ca..2e7557a310e5 100644
---- a/pkgs/tools/compression/lbzip2/default.nix
-+++ b/pkgs/tools/compression/lbzip2/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, gnulib, perl, autoconf, automake }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, gnulib, perl, autoconf, automake }:
+diff --git a/pkgs/servers/http/openresty/default.nix b/pkgs/servers/http/openresty/default.nix
+index 433d8fd3969b..6bf004ef3c02 100644
+--- a/pkgs/servers/http/openresty/default.nix
++++ b/pkgs/servers/http/openresty/default.nix
+@@ -11,11 +11,11 @@
+ callPackage ../nginx/generic.nix args rec {
+   pname = "openresty";
+   nginxVersion = "1.21.4";
+-  version = "${nginxVersion}.1";
++  version = "${nginxVersion}.3";
  
- stdenv.mkDerivation rec {
-   pname = "lbzip2";
-@@ -11,6 +11,17 @@ stdenv.mkDerivation rec {
-     sha256 = "1h321wva6fp6khz6x0i6rqb76xh327nw6v5jhgjpcckwdarj5jv8";
+   src = fetchurl {
+     url = "https://openresty.org/download/openresty-${version}.tar.gz";
+-    sha256 = "sha256-DFCTtk94IehQZcmeXU5swxggz9fze5oN7IQgnYeir5k=";
++    sha256 = "sha256-M6hMY8/Z5GsOXGLrLdx7gGi9ouFoYxQ0O4n8P/0kzdM=";
    };
  
-+  patches = [
-+    # This avoids an implicit function declaration when building gnulib's
-+    # xmalloc.c, addressing a build failure with future compiler version.
-+    # https://github.com/kjn/lbzip2/pull/33
-+    (fetchpatch {
-+      name = "GNULIB_XALLOC_DIE.patch";
-+      url = "https://github.com/kjn/lbzip2/commit/32b5167940ec817e454431956040734af405a9de.patch";
-+      hash = "sha256-YNgmkh4bksIq5kBgZP+8o97aMm9CzFZldfUW6L5DGXk=";
-+    })
-+  ];
-+
-   buildInputs = [ gnulib perl ];
-   nativeBuildInputs = [ autoconf automake ];
- 
+   # generic.nix applies fixPatch on top of every patch defined there.

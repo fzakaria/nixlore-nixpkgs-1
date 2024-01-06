@@ -1,25 +1,25 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] [wip] emacs.pkgs.sunrise-commander: use writeMelpaRecipe
-Date: Sat, 06 Jan 2024 16:57:31 +0000
-Message-ID: <279195.patch.3f49d3a66188@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] [wip] emacs.pkgs.yes-no: use writeMelpaRecipe
+Date: Sat, 06 Jan 2024 16:57:32 +0000
+Message-ID: <279195.patch.ac4afd6a613b@nixpkgs.nixlore.dev>
 In-Reply-To: <279195@nixpkgs.nixlore.dev>
 References: <279195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195/commits/3f49d3a66188db32b398f76c66acfbb6401c61b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195/commits/ac4afd6a613b467f2ed11c37709083beb63b4c1d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual-packages/sunrise-commander/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ .../manual-packages/yes-no/default.nix          | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix
-index 5ee4b82c170c..3af15c5d8f6b 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/yes-no/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/yes-no/default.nix
+index a84f7dce71a4..7a2a6ad2d2f3 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/yes-no/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/yes-no/default.nix
 @@ -1,12 +1,11 @@
  { lib
  , fetchFromGitHub
@@ -29,12 +29,12 @@ index 5ee4b82c170c..3af15c5d8f6b 100644
  }:
  
  let
-   pname = "sunrise-commander";
--  ename = "sunrise";
-   version = "20210924.1620";
- 
+   pname = "yes-no";
+-  ename = "yes-no";
+   version = "20240107.122";
    src = fetchFromGitHub {
-@@ -17,17 +16,17 @@ let
+     owner = "emacsmirror";
+@@ -16,16 +15,16 @@ let
    };
  in
  melpaBuild {
@@ -43,18 +43,18 @@ index 5ee4b82c170c..3af15c5d8f6b 100644
  
    commit = src.rev;
  
-   outputs = [ "out" "doc" ];
- 
 -  recipe = writeText "recipe" ''
--    (sunrise
--     :repo "sunrise-commander/sunrise-commander"
--     :fetcher github)
+-    (yes-no
+-     :repo "emacsmirror/emacswiki.org"
+-     :fetcher github
+-     :files ("yes-no.el"))
 -  '';
 +  recipe = writeMelpaRecipe {
-+    package-name = "sunrise";
++    package-name = "yes-no";
 +    fetcher = "github";
-+    repo = "sunrise-commander/sunrise-commander";
++    repo = "emacsmirror/emacswiki.org";
++    files = ''("yes-no.el")'';
 +  };
  
-   postInstall = ''
-     install -Dm644 ${src}/README.md -t $doc/share/doc/emacs-sunrise-${version}/
+   meta = {
+     description = "Specify use of `y-or-n-p' or `yes-or-no-p' on a case-by-case basis";

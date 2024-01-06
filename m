@@ -1,17 +1,29 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
-Date: Sat, 06 Jan 2024 07:59:55 +0000
-Message-ID: <278454.c1879587769@nixpkgs.nixlore.dev>
-In-Reply-To: <278454@nixpkgs.nixlore.dev>
-References: <278454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/llama-cpp: init
+Date: Sat, 06 Jan 2024 09:28:10 +0000
+Message-ID: <278536.rc1443669869@nixpkgs.nixlore.dev>
+In-Reply-To: <278536.patch.d8bb8a6417b9@nixpkgs.nixlore.dev>
+References: <278536@nixpkgs.nixlore.dev> <278536.patch.d8bb8a6417b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#issuecomment-1879587769
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278536#discussion_r1443669869
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ambroisie Thanks for the review, the coded looks so much cleaner now !
-I managed to get it worked with most of the work done in the package building as you asked, and it's really cleaner on the nixos module side.
-The whole thing looks neat now, and tests are passing on my side, so I squashed the whole thing into 2 clean commits, ready to merge if you're OK with it :smiley:
+> diff --git a/nixos/modules/services/misc/llama-cpp.nix b/nixos/modules/services/misc/llama-cpp.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +        SystemCallFilter = [
+> +          "@system-service"
+> +          "~@debug"
+> +          "~@mount"
+> +          "~@privileged"
+> +          "~@resources"
+> +          "~@cpu-emulation"
+> +          "~@obsolete"
+
+Sorry, I should have mentioned that many `~@foo` are redundant after adding `@system-service` to the front.  You can check that by running `systemd-analyze security llama-cpp`.
+
+Leaving some redundant ones here may act as a not-so-good example for future contributors writing hardening options.

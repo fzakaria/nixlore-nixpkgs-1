@@ -1,67 +1,70 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] emacs.pkgs.sunrise-commander: convert to melpaBuild
-Date: Sat, 06 Jan 2024 16:57:26 +0000
-Message-ID: <279195.patch.03ac3ddeccdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] emacs.pkgs.yes-no: convert to melpaBuild
+Date: Sat, 06 Jan 2024 16:57:27 +0000
+Message-ID: <279195.patch.2b190921ea70@nixpkgs.nixlore.dev>
 In-Reply-To: <279195@nixpkgs.nixlore.dev>
 References: <279195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195/commits/03ac3ddeccdd2efe205b2295f61b00b97d3272b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195/commits/2b190921ea702ff321113226de76fa78c56da513
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sunrise-commander/default.nix             | 28 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ .../manual-packages/yes-no/default.nix        | 39 +++++++++++++------
+ 1 file changed, 28 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix
-index 035f17d6415a..5ee4b82c170c 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix
-@@ -1,12 +1,13 @@
- { lib
--, trivialBuild
- , fetchFromGitHub
--, emacs
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/yes-no/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/yes-no/default.nix
+index 2b51332c30d4..a84f7dce71a4 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/yes-no/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/yes-no/default.nix
+@@ -1,19 +1,36 @@
+-{ lib, fetchurl, trivialBuild }:
++{ lib
++, fetchFromGitHub
 +, melpaBuild
 +, writeText
- }:
++}:
  
 -trivialBuild {
 +let
-   pname = "sunrise-commander";
--  version = "unstable=2021-09-27";
-+  ename = "sunrise";
-+  version = "20210924.1620";
- 
-   src = fetchFromGitHub {
-     owner = "sunrise-commander";
-@@ -14,10 +15,23 @@ trivialBuild {
-     rev = "16e6df7e86c7a383fb4400fae94af32baf9cb24e";
-     hash = "sha256-D36qiRi5OTZrBtJ/bD/javAWizZ8NLlC/YP4rdLCSsw=";
+   pname = "yes-no";
+-  version = "2017-10-01";
+-
+-  src = fetchurl {
+-    url = "https://raw.githubusercontent.com/emacsmirror/emacswiki.org/143bcaeb679a8fa8a548e92a5a9d5c2baff50d9c/yes-no.el";
+-    sha256 = "03w4wfx885y89ckyd5d95n2571nmmzrll6kr0yan3ip2aw28xq3i";
++  ename = "yes-no";
++  version = "20240107.122";
++  src = fetchFromGitHub {
++    owner = "emacsmirror";
++    repo = "emacswiki.org";
++    rev = "02dbe9aa48c735cfcc7e977ea8fe512328666cad";
++    hash = "sha256-J7JbAUwlf0dQlKx613bdmwRNI0qs7INJuj7FEm5uvBU=";
    };
 +in
 +melpaBuild {
 +  inherit pname ename version src;
- 
--  buildInputs = [
--    emacs
--  ];
++
 +  commit = src.rev;
 +
-+  outputs = [ "out" "doc" ];
-+
 +  recipe = writeText "recipe" ''
-+    (sunrise
-+     :repo "sunrise-commander/sunrise-commander"
-+     :fetcher github)
-+  '';
-+
-+  postInstall = ''
-+    install -Dm644 ${src}/README.md -t $doc/share/doc/emacs-sunrise-${version}/
++    (yes-no
++     :repo "emacsmirror/emacswiki.org"
++     :fetcher github
++     :files ("yes-no.el"))
 +  '';
  
-   meta = {
-     homepage = "https://github.com/sunrise-commander/sunrise-commander/";
+-  meta = with lib; {
++  meta = {
+     description = "Specify use of `y-or-n-p' or `yes-or-no-p' on a case-by-case basis";
+     homepage = "https://www.emacswiki.org/emacs/yes-no.el";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ jcs090218 ];
+-    platforms = platforms.all;
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ jcs090218 ];
+   };
+ }

@@ -1,18 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bintools: disable dynamic linker for static pie
-Date: Sat, 06 Jan 2024 00:52:06 +0000
-Message-ID: <279046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bintools: disable dynamic linker for static pie
+Date: Sat, 06 Jan 2024 00:52:07 +0000
+Message-ID: <279046.patch.d9176d0d8694@nixpkgs.nixlore.dev>
+In-Reply-To: <279046@nixpkgs.nixlore.dev>
+References: <279046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279046/commits/d9176d0d8694b76f8c5f4ecaeae8c45ea1adc669
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This mirrors what GCC does when given -static-pie, and fixes supposedly static executables being generated with potentially nonexistent dynamic linker paths.
+This mirrors what GCC does when given -static-pie, and fixes
+supposedly static executables being generated with potentially
+nonexistent dynamic linker paths.
 
 Previously:
 
@@ -23,37 +25,40 @@ Now:
 
 	% file -L $(nix-build -A pkgsStatic.socat)/bin/socat
 	/nix/store/j80qv5qk37p106sc20zr2ydrpcsqs14g-socat-static-aarch64-unknown-linux-musl-1.8.0.0/bin/socat: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), static-pie linked, not stripped
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/bintools-wrapper/add-hardening.sh | 9 +++++++--
+ pkgs/build-support/bintools-wrapper/default.nix      | 1 +
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279046
-base-commit: 11aeca91bc939d6b92689b998e68cdcc6e838d59
+diff --git a/pkgs/build-support/bintools-wrapper/add-hardening.sh b/pkgs/build-support/bintools-wrapper/add-hardening.sh
+index db9553c3fc76..9c290c1f434b 100644
+--- a/pkgs/build-support/bintools-wrapper/add-hardening.sh
++++ b/pkgs/build-support/bintools-wrapper/add-hardening.sh
+@@ -42,8 +42,13 @@ for flag in "${!hardeningEnableMap[@]}"; do
+             || " ${params[*]} " =~ " -r " \
+             || " ${params[*]} " =~ " -Ur " \
+             || " ${params[*]} " =~ " -i ") ]]; then
+-        if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling LDFlags -pie >&2; fi
+-        hardeningLDFlags+=('-pie')
++        if (( @isStatic@ )); then
++          if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling LDFlags -pie --no-dynamic-linker >&2; fi
++          hardeningLDFlags+=('-pie' '--no-dynamic-linker')
++        else
++          if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling LDFlags -pie >&2; fi
++          hardeningLDFlags+=('-pie')
++        fi
+       fi
+       ;;
+     relro)
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index 525b44fe0480..caaaf6ce100d 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -379,6 +379,7 @@ stdenv.mkDerivation {
+     gnugrep_bin = lib.optionalString (!nativeTools) gnugrep;
+     wrapperName = "BINTOOLS_WRAPPER";
+     inherit dynamicLinker targetPrefix suffixSalt coreutils_bin;
++    inherit (targetPlatform) isStatic;
+     inherit bintools_bin libc_bin libc_dev libc_lib;
+   };
+ 

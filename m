@@ -1,109 +1,70 @@
 From: "Guillaume Maudoux" <guillaume.maudoux@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] bazel_7: Separate test deps (without binaries)
-Date: Sat, 06 Jan 2024 08:49:41 +0000
-Message-ID: <279115.patch.447849064da7@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] bazel_7: Cleanup patchPhase
+Date: Sat, 06 Jan 2024 08:49:42 +0000
+Message-ID: <279115.patch.ad05dbfaf813@nixpkgs.nixlore.dev>
 In-Reply-To: <279115@nixpkgs.nixlore.dev>
 References: <279115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/447849064da75bbcfc24de1337fe3162f553c42e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/ad05dbfaf81362d6faa3b81a69815b887f296853
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7051773ca8280026a4fcee357fcaa72c4eaa28b0)
+(cherry picked from commit 229bce1095a9563455e82d9f84241b18b2e5cf06)
 ---
- .../bazel/bazel_7/bazel-repository-cache.nix     | 14 ++++++++------
- .../build-managers/bazel/bazel_7/default.nix     | 16 +++++++++++++---
- 2 files changed, 21 insertions(+), 9 deletions(-)
+ .../build-managers/bazel/bazel_7/default.nix  | 26 -------------------
+ 1 file changed, 26 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/bazel-repository-cache.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/bazel-repository-cache.nix
-index 74aa49fae73f..8bb68e18c6ad 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel_7/bazel-repository-cache.nix
-+++ b/pkgs/development/tools/build-managers/bazel/bazel_7/bazel-repository-cache.nix
-@@ -52,24 +52,26 @@ let
-     #    }
-     let
-       attrs = value.attributes;
--      entry = hash: urls: {
-+      entry = hash: urls: name: {
-         ${hash} = fetchurl {
-           name = "source"; # just like fetch*, to get some deduplication
-           inherit urls;
-           sha256 = hash;
-           passthru.sha256 = hash;
-+          passthru.source_name = name;
-         };
-       };
--      insert = acc: hash: urls:
--        acc // entry (sanitize hash) (map sanitize urls);
-+      insert = acc: hash: urls: name:
-+        acc // entry (sanitize hash) (map sanitize urls) (sanitize name);
-       accWithRemotePatches = lib.foldlAttrs
--        (acc: url: hash: insert acc hash [ url ])
-+        (acc: url: hash: insert acc hash [ url ] attrs.name)
-         acc
-         (attrs.remote_patches or { });
-       accWithNewSource = insert
-         accWithRemotePatches
-         (attrs.integrity or attrs.sha256)
--        (attrs.urls or [ attrs.url ]);
-+        (attrs.urls or [ attrs.url ])
-+        attrs.name;
-     in
-     if builtins.isAttrs value && value ? attributes
-       && (attrs ? sha256 || attrs ? integrity)
-@@ -86,7 +88,7 @@ let
-     # TODO: Do not re-hash. Use nix-hash to convert hashes
-     (drv: ''
-       filename=$(basename "${lib.head drv.urls}")
--      echo Bundling $filename
-+      echo Bundling $filename ${lib.optionalString (drv?source_name) "from ${drv.source_name}"}
-       hash=$(${rnix-hashes}/bin/rnix-hashes --encoding BASE16 ${drv.sha256} | cut -f 2)
-       mkdir -p content_addressable/sha256/$hash
-       ln -sfn ${drv} content_addressable/sha256/$hash/file
 diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-index bc857986b44d..97fee3a5e329 100644
+index 97fee3a5e329..f9a135ff0e13 100644
 --- a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
 +++ b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-@@ -82,6 +82,15 @@ let
-       null != builtins.match "rules_java~.*~toolchains~remote_java_tools" name;
-   };
+@@ -175,18 +175,6 @@ stdenv.mkDerivation rec {
+   inherit sourceRoot;
  
-+  # Two-in-one format
-+  testRepoCache = callPackage ./bazel-repository-cache.nix {
-+    inherit lockfile;
-+    # We use the release tarball that already has everything bundled,
-+    # But we need one extra dep required by our nonprebuilt java toolchains.
-+    requiredDepNamePredicate = name:
-+      null == builtins.match ".*(macos|osx|linux|win|apple|android).*" name;
-+  };
-+
-   defaultShellUtils =
-     # Keep this list conservative. For more exotic tools, prefer to use
-     # @rules_nixpkgs to pull in tools from the nix repository. Example:
-@@ -331,7 +340,6 @@ stdenv.mkDerivation rec {
-         done
-       '';
+   patches = [
+-    # TODO: Make GSON work,
+-    # In particular, our bazel build cannot emit MODULE.bazel.lock
+-    # it only produces an empty json object `{ }`.
+-    ./serialize_nulls.patch
+-
+-    # --extra_toolchains defined later should come before the ones defined earlier.
+-    # As-is, this patch also inverts the order of extra_toolchains lists, but it's just a hack
+-    ./extra_toolchains_precedence.patch
+-
+-    #./toolchain_better_debug.patch
+-    ./toolchain_group_debug.patch
+-
+     # Remote java toolchains do not work on NixOS because they download binaries,
+     # so we need to use the @local_jdk//:jdk
+     # It could in theory be done by registering @local_jdk//:all toolchains,
+@@ -395,11 +383,6 @@ stdenv.mkDerivation rec {
+           -e "/bazel_build /a\  --java_runtime_version=local_jdk \\\\" \
+           -e "/bazel_build /a\  --extra_toolchains=@bazel_tools//tools/jdk:all \\\\" \
  
--          # -e "s,%{cc},${stdenv.cc}/bin/clang,g" \
-       genericPatches = ''
-         # unzip builtins_bzl.zip so the contents get patched
-         builtins_bzl=src/main/java/com/google/devtools/build/lib/bazel/rules/builtins_bzl
-@@ -611,11 +619,13 @@ stdenv.mkDerivation rec {
-     #
-     # in the nixpkgs checkout root to exercise them locally.
-     tests = callPackage ./tests.nix {
--      inherit Foundation bazel_self distDir repoCache runJdk;
-+      inherit Foundation bazel_self runJdk;
-+      distDir = testRepoCache;
-+      repoCache = testRepoCache;
-     };
+-          #-e "/bazel_build /a\  --action_env=NIX_CFLAGS_COMPILE=\"$NIX_CFLAGS_COMPILE\" \\\\" \
+-          #-e "/bazel_build /a\  --action_env=NIX_LDFLAGS=\"$NIX_LDFLAGS\" \\\\" \
+-          #-e "/bazel_build /a\  --host_action_env=NIX_CFLAGS_COMPILE=\"$NIX_CFLAGS_COMPILE\" \\\\" \
+-          #-e "/bazel_build /a\  --host_action_env=NIX_LDFLAGS=\"$NIX_LDFLAGS\" \\\\" \
+-
+         # Also build parser_deploy.jar with bootstrap bazel
+         # TODO: Turn into a proper patch
+         sedVerbose compile.sh \
+@@ -507,15 +490,6 @@ stdenv.mkDerivation rec {
+         --bazel=./bazel_src/output/bazel \
+         --output=./bazel_src/output/bazel-complete.fish
  
-     updater = throw "TODO";
+-    #echo "Stage 3 - Generate parser_deploy.jar"
+-    # XXX: for now, build in the patched compile.sh script to get all the args right.
+-    ## need to change directory for bazel to find the workspace
+-    #cd ./bazel_src
+-    ## build execlog tooling
+-    #export HOME=$(mktemp -d)
+-    #./output/bazel build src/tools/execlog:parser_deploy.jar
+-    #cd -
+-
+     runHook postBuild
+   '';
  
--    inherit distDir repoCache;
-+    inherit distDir repoCache testRepoCache;
-   };
- }

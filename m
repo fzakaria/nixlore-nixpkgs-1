@@ -1,31 +1,33 @@
-From: "Peter Lehmann" <peter@lehmann.de>
+From: "eval-exec" <eval-exec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/parsedmarc: Fix default of smtp.to
-Date: Sat, 06 Jan 2024 04:56:42 +0000
-Message-ID: <279068.patch.c0014168e31b@nixpkgs.nixlore.dev>
-In-Reply-To: <279068@nixpkgs.nixlore.dev>
-References: <279068@nixpkgs.nixlore.dev>
+Subject: Package request: egpu-switcher
+Date: Sat, 06 Jan 2024 05:03:55 +0000
+Message-ID: <279069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279068/commits/c0014168e31b4f3416f2ae9e107a2ccbd24d565e
-X-GitHub-Login: peterablehmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279069
+X-GitHub-Login: eval-exec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/parsedmarc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
 
-diff --git a/nixos/modules/services/monitoring/parsedmarc.nix b/nixos/modules/services/monitoring/parsedmarc.nix
-index a146e7ab9543..b142a841eb31 100644
---- a/nixos/modules/services/monitoring/parsedmarc.nix
-+++ b/nixos/modules/services/monitoring/parsedmarc.nix
-@@ -297,7 +297,7 @@ in
- 
-             to = lib.mkOption {
-               type = with lib.types; nullOr (listOf str);
--              default = null;
-+              default = [];
-               description = lib.mdDoc ''
-                 The addresses to send outgoing mail to.
-               '';
+Distribution agnostic eGPU script that works with NVIDIA and AMD cards.
+
+
+**Metadata**
+
+* homepage URL: [egpu-switcher](https://github.com/hertg/egpu-switcher)
+* source URL: https://github.com/hertg/egpu-switcher
+* license: [GPL-3.0 license](https://github.com/hertg/egpu-switcher#GPL-3.0-1-ov-file)
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279069

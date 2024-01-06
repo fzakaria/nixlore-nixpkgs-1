@@ -1,42 +1,15 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] cmus: fix feature detection on darwin
-Date: Sat, 06 Jan 2024 08:49:25 +0000
-Message-ID: <279115.patch.f896d123cb04@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] Merge pull request #277634 from NixOS/backport-277327-to-release-23.11
+Date: Sat, 06 Jan 2024 08:49:26 +0000
+Message-ID: <279115.patch.ca6d817c97d7@nixpkgs.nixlore.dev>
 In-Reply-To: <279115@nixpkgs.nixlore.dev>
 References: <279115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/f896d123cb04681a99188f86edf19ca8f125438f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/ca6d817c97d73864ab14c1d9b5c533f4a9a69ce4
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 78018ef67e20c0fb142ad044258949ee59c52371)
----
- pkgs/applications/audio/cmus/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/audio/cmus/default.nix b/pkgs/applications/audio/cmus/default.nix
-index 88d0931ca104..2ebeb5558489 100644
---- a/pkgs/applications/audio/cmus/default.nix
-+++ b/pkgs/applications/audio/cmus/default.nix
-@@ -104,7 +104,17 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./option-debugging.patch
-     # ffmpeg 6 fix https://github.com/cmus/cmus/pull/1254/
--    (fetchpatch { url = "https://github.com/cmus/cmus/commit/07b368ff1500e1d2957cad61ced982fa10243fbc.patch"; hash = "sha256-5gsz3q8R9FPobHoLj8BQPsa9s4ULEA9w2VQR+gmpmgA="; })
-+    (fetchpatch {
-+      name = "ffmpeg-6-compat.patch";
-+      url = "https://github.com/cmus/cmus/commit/07b368ff1500e1d2957cad61ced982fa10243fbc.patch";
-+      hash = "sha256-5gsz3q8R9FPobHoLj8BQPsa9s4ULEA9w2VQR+gmpmgA=";
-+    })
-+    # function detection breaks with clang 16
-+    (fetchpatch {
-+      name = "clang-16-function-detection.patch";
-+      url = "https://github.com/cmus/cmus/commit/4123b54bad3d8874205aad7f1885191c8e93343c.patch";
-+      hash = "sha256-YKqroibgMZFxWQnbmLIHSHR5sMJduyEv6swnKZQ33Fg=";
-+    })
-   ];
- 
-   nativeBuildInputs = [ pkg-config ];
+[nixlore: commit ca6d817c97d73864ab14c1d9b5c533f4a9a69ce4 is a merge and has no patch of its own.]

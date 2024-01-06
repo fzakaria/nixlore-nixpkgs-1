@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bintools: disable dynamic linker for static pie
-Date: Sat, 06 Jan 2024 11:37:23 +0000
-Message-ID: <279046.rc1443727549@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jan 2024 11:38:12 +0000
+Message-ID: <279046.rc1443727947@nixpkgs.nixlore.dev>
 In-Reply-To: <279046.rc1443723629@nixpkgs.nixlore.dev>
 References: <279046@nixpkgs.nixlore.dev> <279046.rc1443723629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279046#discussion_r1443727549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279046#discussion_r1443727947
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        if (( @isStatic@ )); then
 > +          if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling LDFlags -pie --no-dynamic-linker >&2; fi
 
-Can we not just print `hardeningLDFlags`?
+Like remove all the conditional prints and just print the final value at the end

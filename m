@@ -1,49 +1,185 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.gradient-statsd: rename from gradient_statsd
-Date: Sat, 06 Jan 2024 17:46:40 +0000
-Message-ID: <279201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.gradient-statsd: rename from gradient_statsd
+Date: Sat, 06 Jan 2024 17:46:41 +0000
+Message-ID: <279201.patch.a887f14d9e41@nixpkgs.nixlore.dev>
+In-Reply-To: <279201@nixpkgs.nixlore.dev>
+References: <279201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279201/commits/a887f14d9e41cc8537242bc5c806d39d13620349
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../gradient-statsd/default.nix               | 51 +++++++++++++++++++
+ .../python-modules/gradient/default.nix       |  4 +-
+ .../gradient_statsd/default.nix               | 51 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 5 files changed, 55 insertions(+), 54 deletions(-)
+ create mode 100644 pkgs/development/python-modules/gradient-statsd/default.nix
+ delete mode 100644 pkgs/development/python-modules/gradient_statsd/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279201
-base-commit: 4166d6026065b381ae0bb43ed10fcba2103238c4
+diff --git a/pkgs/development/python-modules/gradient-statsd/default.nix b/pkgs/development/python-modules/gradient-statsd/default.nix
+new file mode 100644
+index 000000000000..d7c5c258ab5e
+--- /dev/null
++++ b/pkgs/development/python-modules/gradient-statsd/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, buildPythonPackage
++, certifi
++, chardet
++, datadog
++, decorator
++, fetchPypi
++, idna
++, requests
++, urllib3
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "gradient-statsd";
++  version = "1.0.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    pname = "gradient_statsd";
++    inherit version;
++    hash = "sha256-iWlNX43ZtvU73wz4+8DgDulQNOnssJGxTBkvAaLj530=";
++  };
++
++  propagatedBuildInputs = [
++    certifi
++    chardet
++    datadog
++    decorator
++    idna
++    requests
++    urllib3
++  ];
++
++  pythonImportsCheck = [
++    "gradient_statsd"
++  ];
++
++  # Pypi does not contain tests
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Wrapper around the DogStatsd client";
++    homepage = "https://paperspace.com";
++    license = licenses.mit;
++    maintainers = with maintainers; [ freezeboy ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/development/python-modules/gradient/default.nix b/pkgs/development/python-modules/gradient/default.nix
+index 7d6148616e0e..99037dc332db 100644
+--- a/pkgs/development/python-modules/gradient/default.nix
++++ b/pkgs/development/python-modules/gradient/default.nix
+@@ -7,7 +7,7 @@
+ , click-help-colors
+ , colorama
+ , fetchPypi
+-, gradient_statsd
++, gradient-statsd
+ , gradient-utils
+ , gql
+ , halo
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
+     click-help-colors
+     colorama
+     gql
+-    gradient_statsd
++    gradient-statsd
+     gradient-utils
+     halo
+     marshmallow
+diff --git a/pkgs/development/python-modules/gradient_statsd/default.nix b/pkgs/development/python-modules/gradient_statsd/default.nix
+deleted file mode 100644
+index d7c5c258ab5e..000000000000
+--- a/pkgs/development/python-modules/gradient_statsd/default.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, certifi
+-, chardet
+-, datadog
+-, decorator
+-, fetchPypi
+-, idna
+-, requests
+-, urllib3
+-, pythonOlder
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "gradient-statsd";
+-  version = "1.0.1";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchPypi {
+-    pname = "gradient_statsd";
+-    inherit version;
+-    hash = "sha256-iWlNX43ZtvU73wz4+8DgDulQNOnssJGxTBkvAaLj530=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    certifi
+-    chardet
+-    datadog
+-    decorator
+-    idna
+-    requests
+-    urllib3
+-  ];
+-
+-  pythonImportsCheck = [
+-    "gradient_statsd"
+-  ];
+-
+-  # Pypi does not contain tests
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "Wrapper around the DogStatsd client";
+-    homepage = "https://paperspace.com";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ freezeboy ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 679c56170c6a..cc22e9530a75 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -184,6 +184,7 @@ mapAliases ({
+   googleapis_common_protos = googleapis-common-protos; # added 2021-03-19
+   google-apitools = throw "google-apitools was removed because it is deprecated and unsupported by upstream"; # added 2023-02-25
+   gpyopt = throw "gpyopt was remove because it's been archived upstream"; # added 2023-06-07
++  gradient_statsd = gradient-statsd; # added 2024-01-06
+   graphite_api = throw "graphite_api was removed, because it is no longer maintained"; # added 2022-07-10
+   graphite_beacon = throw "graphite_beacon was removed, because it is no longer maintained"; # added 2022-07-09
+   grappelli_safe = grappelli-safe; # added 2023-10-08
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 371ecceb633a..f84dd42b4ddd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4838,7 +4838,7 @@ self: super: with self; {
+ 
+   gradient-utils = callPackage ../development/python-modules/gradient-utils { };
+ 
+-  gradient_statsd = callPackage ../development/python-modules/gradient_statsd { };
++  gradient-statsd = callPackage ../development/python-modules/gradient-statsd { };
+ 
+   gradio = callPackage ../development/python-modules/gradio { };
+ 

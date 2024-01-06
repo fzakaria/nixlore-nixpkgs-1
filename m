@@ -1,51 +1,73 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unifi7: fix download url
-Date: Sat, 06 Jan 2024 18:06:35 +0000
-Message-ID: <279206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] aemu: init at 0.1.2
+Date: Sat, 06 Jan 2024 18:06:36 +0000
+Message-ID: <279205.patch.b71f407527b3@nixpkgs.nixlore.dev>
+In-Reply-To: <279205@nixpkgs.nixlore.dev>
+References: <279205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279206
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279205/commits/b71f407527b38c3af16c2330c77c9b4aca98843f
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The unsuffixed URL returns 404 now. Change to the URL linked to in the release page:
-
-https://community.ui.com/releases/UniFi-Network-Application-7-5-187/408b64c5-a485-4a37-843c-31e87140be64
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 9cce064d4aff9b587460654a0b05c8219b0732b7)
 ---
+ pkgs/development/libraries/aemu/default.nix | 33 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/libraries/aemu/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279206
-base-commit: 4166d6026065b381ae0bb43ed10fcba2103238c4
+diff --git a/pkgs/development/libraries/aemu/default.nix b/pkgs/development/libraries/aemu/default.nix
+new file mode 100644
+index 000000000000..3ee8e5eca6f1
+--- /dev/null
++++ b/pkgs/development/libraries/aemu/default.nix
+@@ -0,0 +1,33 @@
++{ lib, stdenv, fetchFromGitiles, cmake, darwin }:
++
++stdenv.mkDerivation {
++  pname = "aemu";
++  version = "0.1.2";
++
++  src = fetchFromGitiles {
++    url = "https://android.googlesource.com/platform/hardware/google/aemu";
++    rev = "07ccc3ded3357e67e39104f18f35feaf8b3b6a0e";
++    hash = "sha256-H3IU9aTFSzUAqYgrtHd4F18hbhZsbOJGC4K5JwMQOOw=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Cocoa
++  ];
++
++  cmakeFlags = [
++    "-DAEMU_COMMON_GEN_PKGCONFIG=ON"
++    "-DAEMU_COMMON_BUILD_CONFIG=gfxstream"
++    # "-DENABLE_VKCEREAL_TESTS=OFF"
++  ];
++
++  meta = with lib; {
++    homepage = "https://android.googlesource.com/platform/hardware/google/aemu";
++    description = "Android emulation utilities library";
++    maintainers = with maintainers; [ qyliss ];
++    # The BSD license comes from host-common/VpxFrameParser.cpp, which
++    # incorporates some code from libvpx, which uses the 3-clause BSD license.
++    license = with licenses; [ asl20 mit bsd3 ];
++    platforms = platforms.darwin ++ platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5670bbec2d83..5ef3c4b0ad63 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20486,6 +20486,8 @@ with pkgs;
+ 
+   adslib = callPackage ../development/libraries/adslib { };
+ 
++  aemu = callPackage ../development/libraries/aemu { };
++
+   afflib = callPackage ../development/libraries/afflib { };
+ 
+   aften = callPackage ../development/libraries/aften { };

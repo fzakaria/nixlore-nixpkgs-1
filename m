@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/qemu-vm: add opengl hardware acceleration option
-Date: Sat, 06 Jan 2024 02:08:27 +0000
-Message-ID: <279009.r1807146644@nixpkgs.nixlore.dev>
-In-Reply-To: <279009@nixpkgs.nixlore.dev>
-References: <279009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] drbd: 9.19.1 -> 9.27.0 (utils), 9.2.7 kernel driver added
+Date: Sat, 06 Jan 2024 02:29:10 +0000
+Message-ID: <278984.r1807159878@nixpkgs.nixlore.dev>
+In-Reply-To: <278984@nixpkgs.nixlore.dev>
+References: <278984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279009#pullrequestreview-1807146644
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278984#pullrequestreview-1807159878
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are the `mkMerge` necessary for the merging or could you get away with a simple `lib.optional` and `++` ? Other than that, it looks mostly good to me. Is there a way to easily verify it's doing what it's supposed to do on a x86 machine? Just running some FPS stuff?
+the maintainer entry looks good. but please follow our commit conventions and try keeping a atomic commit history. For example the commit adding your self as maintainer should be called `maintainers: add birkb` and things like package updates should be called `$package: $old_versoin -> $new_version`

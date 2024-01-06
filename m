@@ -1,19 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] edgedb: 3.4.0 -> 4.0.2
-Date: Sat, 06 Jan 2024 21:42:19 +0000
-Message-ID: <277193.c1879836949@nixpkgs.nixlore.dev>
-In-Reply-To: <277193@nixpkgs.nixlore.dev>
-References: <277193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yuzu: reorganize everything, use common updater scripts, actually update
+Date: Sat, 06 Jan 2024 23:43:00 +0000
+Message-ID: <277526.c1879878789@nixpkgs.nixlore.dev>
+In-Reply-To: <277526@nixpkgs.nixlore.dev>
+References: <277526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277193#issuecomment-1879836949
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277526#issuecomment-1879878789
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > maintainers list
-> 
-> Are the thumbs up a vote for emtpy maintainer list or for @kirillrdy to step up? Not sure if an empty list is acceptable ;)
-
-empty list for existing package is acceptable. @ahirner if you are actively using edgedb then I would recommend you to add yourself as maintainer.  I am happy to be added as well. ( if you add yourself or not )
+sorry to be a bother, I can't figure it out. I don't really understand how splicing impacts this override. I just get told that it is an unexpected argument. That derivation takes qt6Packages for example. Maybe I can remove qtwebengine from my own qt6Packages and then override that?

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnucash: 5.4 -> 5.5
-Date: Sat, 06 Jan 2024 14:35:54 +0000
-Message-ID: <275378.c1879715119@nixpkgs.nixlore.dev>
-In-Reply-To: <275378@nixpkgs.nixlore.dev>
-References: <275378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] putty: 0.76 -> 0.80
+Date: Sat, 06 Jan 2024 21:38:06 +0000
+Message-ID: <275497.merged.1704577086@nixpkgs.nixlore.dev>
+In-Reply-To: <275497@nixpkgs.nixlore.dev>
+References: <275497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275378#issuecomment-1879715119
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275497
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #279171
+Merged into master as b6a6bca17cb482c832dcf339a0be3b8da357d8e6.

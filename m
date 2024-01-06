@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] questdb: 7.3.7 -> 7.3.8b
-Date: Sat, 06 Jan 2024 08:48:04 +0000
-Message-ID: <279114.patch.c7a296bb7e3e@nixpkgs.nixlore.dev>
-In-Reply-To: <279114@nixpkgs.nixlore.dev>
-References: <279114@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Hopenpgp tools release 23.11
+Date: Sat, 06 Jan 2024 08:48:13 +0000
+Message-ID: <279115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279114/commits/c7a296bb7e3eaf97b0a26e20f9cfe7598af62a01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/questdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Unbreak hopenpgp-tools in nixos-23.11.
 
-diff --git a/pkgs/servers/nosql/questdb/default.nix b/pkgs/servers/nosql/questdb/default.nix
-index 688d2867a8fd..a8b181193997 100644
---- a/pkgs/servers/nosql/questdb/default.nix
-+++ b/pkgs/servers/nosql/questdb/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "questdb";
--  version = "7.3.7";
-+  version = "7.3.8b";
- 
-   src = fetchurl {
-     url = "https://github.com/questdb/questdb/releases/download/${finalAttrs.version}/questdb-${finalAttrs.version}-no-jre-bin.tar.gz";
--    hash = "sha256-RvEYnPllmK7ZFJ5l4cmnVrRYr/EFpu5wSqsGzR2Y2K4=";
-+    hash = "sha256-rSLC98O+GSPRXNydnTCprwBrH8LyHftOm8xlOohcF64=";
-   };
- 
-   nativeBuildInputs = [
+Backport of 5a098d2cb6db1815c62f76fdf6a159c121f3225a
+
+```
+[motiejus@fwminex:~/code/nixpkgs]$ nix build  .#legacyPackages.x86_64-linux.haskellPackages.hopenpgp-tools 
+
+[motiejus@fwminex:~/code/nixpkgs]$ result/bin/hop --help |& head -2
+hop (hopenpgp-tools) 0.23.8
+Copyright (C) 2012-2023  Clint Adams
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279115
+base-commit: f6c220abd4a0c5ee47066501b64a2e750e4d9744

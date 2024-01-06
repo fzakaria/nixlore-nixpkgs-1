@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gocode: removal follow ups
-Date: Sat, 06 Jan 2024 16:04:16 +0000
-Message-ID: <279181.c1879739324@nixpkgs.nixlore.dev>
-In-Reply-To: <279181@nixpkgs.nixlore.dev>
-References: <279181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.eog: add meta.mainProgram
+Date: Sat, 06 Jan 2024 16:04:28 +0000
+Message-ID: <279182.r1807498633@nixpkgs.nixlore.dev>
+In-Reply-To: <279182@nixpkgs.nixlore.dev>
+References: <279182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279181#issuecomment-1879739324
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279182#pullrequestreview-1807498633
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When updating the `vim-go` path, I've noticed that the open todos are mostly already done. I've pushed another commit to add revive and cleanup the todo comments. If you prefer a separate PR I can cherry-pick it elsewhere...
+Approved.
+
+Reviewed-by: D4ndellion <D4ndellion@users.noreply.github.com>

@@ -1,57 +1,37 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] agda: enable debug printing
-Date: Sat, 06 Jan 2024 16:23:09 +0000
-Message-ID: <279188.patch.0e15c844a9c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] agdaPackages._1lab: disable debug printing
+Date: Sat, 06 Jan 2024 16:23:10 +0000
+Message-ID: <279188.patch.db876bc6f680@nixpkgs.nixlore.dev>
 In-Reply-To: <279188@nixpkgs.nixlore.dev>
 References: <279188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279188/commits/0e15c844a9c2c4a2b315b7a7aac40c093663938c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279188/commits/db876bc6f68057c6f9d0e5e46fe75992eed21d72
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-darwin.nix       |  2 +-
- .../haskell-modules/configuration-nix.nix          | 14 ++++++++++----
- 2 files changed, 11 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/agda/1lab/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index e306884cf4fd..e6400e2c46c8 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -345,7 +345,7 @@ self: super: ({
-   }) (disableCabalFlag "fixity-th" super.fourmolu);
+diff --git a/pkgs/development/libraries/agda/1lab/default.nix b/pkgs/development/libraries/agda/1lab/default.nix
+index c158449aed16..89b0fb60c365 100644
+--- a/pkgs/development/libraries/agda/1lab/default.nix
++++ b/pkgs/development/libraries/agda/1lab/default.nix
+@@ -11,9 +11,13 @@ mkDerivation rec {
+     hash = "sha256-0U6s6sXdynk2IWRBDXBJCf7Gc+gE8AhR1PXZl0DS4yU=";
+   };
  
-   # https://github.com/NixOS/nixpkgs/issues/149692
--  Agda = removeConfigureFlag "-foptimise-heavily" super.Agda;
-+  Agda = disableCabalFlag "optimise-heavily" super.Agda;
+-  # We don't need anything in support; avoid installing LICENSE.agda
+   postPatch = ''
++    # We don't need anything in support; avoid installing LICENSE.agda
+     rm -rf support
++
++    # Remove verbosity options as they make Agda take longer and use more memory.
++    shopt -s globstar extglob
++    sed -Ei '/OPTIONS/s/ -v ?[^ #]+//g' src/**/*.@(agda|lagda.md)
+   '';
  
- } // lib.optionalAttrs pkgs.stdenv.isx86_64 {  # x86_64-darwin
- 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index cecd27e023da..309426c67a14 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1133,10 +1133,16 @@ self: super: builtins.intersectAttrs super {
-     preCheck = "export CI=true";
-   }) super.aeson-typescript;
- 
--  # Enable extra optimisations which increase build time, but also
--  # later compiler performance, so we should do this for user's benefit.
--  # Flag added in Agda 2.6.2
--  Agda = appendConfigureFlag "-foptimise-heavily" super.Agda;
-+  Agda = lib.pipe super.Agda [
-+    # Enable extra optimisations which increase build time, but also
-+    # later compiler performance, so we should do this for user's benefit.
-+    # Flag added in Agda 2.6.2
-+    (enableCabalFlag "optimise-heavily")
-+    # Enable debug printing, which worsens performance slightly but is
-+    # very useful.
-+    # Flag added in Agda 2.6.4.1, was always enabled before
-+    (enableCabalFlag "debug")
-+  ];
- 
-   # ats-format uses cli-setup in Setup.hs which is quite happy to write
-   # to arbitrary files in $HOME. This doesn't either not achieve anything
+   libraryName = "1lab";

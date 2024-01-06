@@ -1,40 +1,19 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] clickhouse: 23.10.3.5 -> 23.10.5.20
+Subject: [PATCH 0/2] nixos-23.11: unbreak hopenpgp-tools
 Date: Sat, 06 Jan 2024 08:49:08 +0000
-Message-ID: <279115.patch.5a9696c05465@nixpkgs.nixlore.dev>
-In-Reply-To: <279115@nixpkgs.nixlore.dev>
-References: <279115@nixpkgs.nixlore.dev>
+Message-ID: <279117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/5a9696c054653b28066a27001f159ce5985bf22e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279117
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/clickhouse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Unbreak hopenpgp-tools to 23.11
 
-diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
-index 19a0b5e92340..a378862854d5 100644
---- a/pkgs/servers/clickhouse/default.nix
-+++ b/pkgs/servers/clickhouse/default.nix
-@@ -28,7 +28,7 @@ let
-     else llvmPackages.stdenv).mkDerivation;
- in mkDerivation rec {
-   pname = "clickhouse";
--  version = "23.10.3.5";
-+  version = "23.10.5.20";
- 
-   src = fetchFromGitHub rec {
-     owner = "ClickHouse";
-@@ -36,7 +36,7 @@ in mkDerivation rec {
-     rev = "v${version}-stable";
-     fetchSubmodules = true;
-     name = "clickhouse-${rev}.tar.gz";
--    hash = "sha256-H3nIhBydLBxSesGrvqmwHmBoQGCGQlWgVVUudKLLkIY=";
-+    hash = "sha256-H/3ElWNJ3s36xRi1YpZhZ+O1Q2rVAC7hPYhn7RxWutU=";
-     postFetch = ''
-       # delete files that make the source too big
-       rm -rf $out/contrib/llvm-project/llvm/test
+Master PR: https://github.com/NixOS/nixpkgs/pull/275414
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279117
+base-commit: 57fb0dce8ec414288d3ee1029a7c0cb1ddc411b1

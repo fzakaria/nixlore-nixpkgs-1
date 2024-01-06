@@ -1,39 +1,62 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ycmd: remove gocode support
-Date: Sat, 06 Jan 2024 15:39:50 +0000
-Message-ID: <279181.patch.997034b9283a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vimPlugins.vim-go: add revive, cleanup todos
+Date: Sat, 06 Jan 2024 15:39:51 +0000
+Message-ID: <279181.patch.411696be06e2@nixpkgs.nixlore.dev>
 In-Reply-To: <279181@nixpkgs.nixlore.dev>
 References: <279181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279181/commits/997034b9283a514c91c43275f972ae054eb973d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279181/commits/411696be06e29071aabb70523fe976d024af160f
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/ycmd/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/ycmd/default.nix b/pkgs/development/tools/misc/ycmd/default.nix
-index aeca3c437ff4..ae741234a8e2 100644
---- a/pkgs/development/tools/misc/ycmd/default.nix
-+++ b/pkgs/development/tools/misc/ycmd/default.nix
-@@ -1,5 +1,4 @@
- { stdenv, lib, fetchFromGitHub, cmake, ninja, python
--, withGocode ? true, gocode
- , withGodef ? true, godef
- , withGotools? true, gotools
- , withTypescript ? true, typescript
-@@ -63,10 +62,6 @@ stdenv.mkDerivation {
-     mkdir -p $out/lib/ycmd/third_party
-     cp -r third_party/* $out/lib/ycmd/third_party/
- 
--  '' + lib.optionalString withGocode ''
--    TARGET=$out/lib/ycmd/third_party/gocode
--    mkdir -p $TARGET
--    ln -sf ${gocode}/bin/gocode $TARGET
-   '' + lib.optionalString withGodef ''
-     TARGET=$out/lib/ycmd/third_party/godef
-     mkdir -p $TARGET
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 6e2f6d860fcf..455b61e95b34 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -109,6 +109,7 @@
+ , iferr
+ , impl
+ , reftools
++, revive
+ , # hurl dependencies
+   hurl
+ , # must be lua51Packages
+@@ -1506,12 +1507,11 @@
+   vim-go =
+     let
+       binPath = lib.makeBinPath [
+-        # TODO: package commented packages
+         asmfmt
+         delve
+         errcheck
+         go-motion
+-        go-tools # contains staticcheck
++        go-tools # contains staticcheck, keyify
+         gocode-gomod
+         godef
+         gogetdoc
+@@ -1519,15 +1519,12 @@
+         golangci-lint
+         gomodifytags
+         gopls
+-        # gorename
+         gotags
+-        gotools
+-        # guru
++        gotools # contains guru, gorename
+         iferr
+         impl
+-        # keyify
+         reftools
+-        # revive
++        revive
+       ];
+     in
+     super.vim-go.overrideAttrs {

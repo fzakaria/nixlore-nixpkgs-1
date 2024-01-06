@@ -1,49 +1,41 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "sunder" <evenquantity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.impatience: 2023-04-04 -> 0.5.0
-Date: Sat, 06 Jan 2024 08:51:17 +0000
-Message-ID: <279118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.impatience 2023-04-04 -> 0.5.0
+Date: Sat, 06 Jan 2024 08:51:18 +0000
+Message-ID: <279118.patch.90d8f31f2486@nixpkgs.nixlore.dev>
+In-Reply-To: <279118@nixpkgs.nixlore.dev>
+References: <279118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279118/commits/90d8f31f248633244b8a17b89370d132e0c21f33
 X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update version
-https://github.com/timbertson/gnome-shell-impatience
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome/extensions/impatience/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279118
-base-commit: f6c220abd4a0c5ee47066501b64a2e750e4d9744
+diff --git a/pkgs/desktops/gnome/extensions/impatience/default.nix b/pkgs/desktops/gnome/extensions/impatience/default.nix
+index 5d56d6756855..75d31f7c4ae3 100644
+--- a/pkgs/desktops/gnome/extensions/impatience/default.nix
++++ b/pkgs/desktops/gnome/extensions/impatience/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub, glib }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-impatience";
+-  version = "unstable-2023-04-04";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "timbertson";
+     repo = "gnome-shell-impatience";
+-    rev = "0f961b860040ba0f7bbb51ebbaece7db29787313";
+-    hash = "sha256-c15zZC9xc0nq8NdnP0gjayMmnD8GyHFV8oZaD4LyR7w=";
++    rev = "refs/tags/version-${version}";
++    hash = "sha256-qvRPdRxAxlylR+MRp8RLzkxIMulzxPSWbhOQ2qNuyt4=";
+   };
+ 
+   buildInputs = [

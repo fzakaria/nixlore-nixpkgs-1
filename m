@@ -1,39 +1,52 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gallery-dl: 1.26.5 -> 1.26.6
-Date: Sat, 06 Jan 2024 22:39:01 +0000
-Message-ID: <279242.patch.b8d59d234747@nixpkgs.nixlore.dev>
-In-Reply-To: <279242@nixpkgs.nixlore.dev>
-References: <279242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] wireshark: 4.0.11 -> 4.0.12
+Date: Sat, 06 Jan 2024 22:39:57 +0000
+Message-ID: <279234.r1807619461@nixpkgs.nixlore.dev>
+In-Reply-To: <279234@nixpkgs.nixlore.dev>
+References: <279234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279242/commits/b8d59d234747b0d706ccf811e22299357bb0fe57
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279234#pullrequestreview-1807619461
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mikf/gallery-dl/blob/v1.26.6/CHANGELOG.md
----
- pkgs/applications/misc/gallery-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I played a bit with Wireshark, everything looks fine.
 
-diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
-index 5bf2f15c2fc9..0bb506923c98 100644
---- a/pkgs/applications/misc/gallery-dl/default.nix
-+++ b/pkgs/applications/misc/gallery-dl/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonApplication rec {
-   pname = "gallery-dl";
--  version = "1.26.5";
-+  version = "1.26.6";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "gallery_dl";
--    sha256 = "sha256-XlHfCPwTgy66CiIvEu/NU8gNXfLg+8i98anngyeRfGU=";
-+    sha256 = "sha256-QgvwxH8wbwxfjZaea89sINtHbSXyIq5XGpWUi6rOX+k=";
-   };
- 
-   propagatedBuildInputs = [
+Result of `nixpkgs-review pr 279234` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  32 packages built:
+
+- compactor
+- credslayer
+- credslayer.dist
+- dbmonster
+- haka
+- hfinger
+- hfinger.dist
+- ostinato
+- python310Packages.dissect
+- python310Packages.dissect-cobaltstrike
+- python310Packages.dissect-cobaltstrike.dist
+- python310Packages.dissect.dist
+- python310Packages.manuf
+- python310Packages.manuf.dist
+- python310Packages.pyshark
+- python310Packages.pyshark.dist
+- python311Packages.dissect
+- python311Packages.dissect-cobaltstrike
+- python311Packages.dissect-cobaltstrike.dist
+- python311Packages.dissect.dist
+- python311Packages.manuf
+- python311Packages.manuf.dist
+- python311Packages.pyshark
+- python311Packages.pyshark.dist
+- qtwirediff
+- termshark
+- tshark
+- tshark.dev
+- wifite2
+- wifite2.dist
+- wireshark
+- wireshark.dev

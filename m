@@ -1,50 +1,49 @@
-From: "Guillaume Maudoux" <guillaume.maudoux@tweag.io>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] bazel_7: 7.0.0rc2 -> 7.0.0rc7
-Date: Sat, 06 Jan 2024 08:49:53 +0000
-Message-ID: <279115.patch.0a314d35f661@nixpkgs.nixlore.dev>
-In-Reply-To: <279115@nixpkgs.nixlore.dev>
-References: <279115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.impatience: 2023-04-04 -> 0.5.0
+Date: Sat, 06 Jan 2024 08:51:17 +0000
+Message-ID: <279118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/0a314d35f66172976f9f0beee4516bc3b22d8d13
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279118
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4d54ca897b34cc8870f20ad73f52bcfc0b340451)
----
- .../tools/build-managers/bazel/bazel_7/default.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
+Update version
+https://github.com/timbertson/gnome-shell-impatience
 
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-index 3bea4a37709d..2f948ebe7e15 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-@@ -59,14 +59,14 @@
- 
- let
-   #version = "7.0.0-pre.20231011.2";
--  version = "7.0.0rc2";
-+  version = "7.0.0rc7";
-   sourceRoot = ".";
- 
-   src = fetchurl {
-     #url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
-     #hash = "sha256-3kwNnFPGyRLBKSSzsa+pTNAHowH+fLjtwxiSY8RkbQc=";
--    url = "https://releases.bazel.build/7.0.0/rc2/bazel-${version}-dist.zip";
--    hash = "sha256-vUKMJ7jrcB5bupGHMDxEBE8U8kghq+RQ0+mYNYbYQws=";
-+    url = "https://releases.bazel.build/7.0.0/rc7/bazel-${version}-dist.zip";
-+    hash = "sha256-stJ/X8kqeqKUXAtH4doaXv04f5Kl6FPycGZdEgRDj1Y=";
-   };
- 
-   # Use builtins.fetchurl to avoid IFD, in particular on hydra
-@@ -74,7 +74,7 @@ let
-     #url = "https://raw.githubusercontent.com/bazelbuild/bazel/${version}/MODULE.bazel.lock";
-     #sha256 = "sha256:0wdwkfq3mrg4dxvmq2prdsj1i5jyql8jc2wf3wx948cnc10pbfy7";
-     url = "https://raw.githubusercontent.com/bazelbuild/bazel/release-${version}/MODULE.bazel.lock";
--    sha256 = "sha256:1cp5dp3q8ck2w6x2lddij0pk9kikfh17sb1msxia4nsqjk2yj24j";
-+    sha256 = "sha256:15yfks5j63ak3gwjr7iggxybwvd1qvpp2mc4ndsmlacmwl4yj4z7";
-   };
- 
-   # Two-in-one format
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279118
+base-commit: f6c220abd4a0c5ee47066501b64a2e750e4d9744

@@ -1,62 +1,62 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] [wip] emacs.pkgs.evil-markdown: use writeMelpaRecipe
-Date: Sat, 06 Jan 2024 16:57:34 +0000
-Message-ID: <279195.patch.3859102c6637@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] [wip] emacs.pkgs.consult-gh: use writeMelpaRecipe
+Date: Sat, 06 Jan 2024 16:57:35 +0000
+Message-ID: <279195.patch.9bbe8f50f1ba@nixpkgs.nixlore.dev>
 In-Reply-To: <279195@nixpkgs.nixlore.dev>
 References: <279195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195/commits/3859102c6637ead5c732b1cb8c24fdbe55863742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195/commits/9bbe8f50f1bab4e3558231c3958d4e5521d412c7
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual-packages/evil-markdown/default.nix     | 15 +++++++--------
+ .../manual-packages/consult-gh/default.nix        | 15 +++++++--------
  1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/evil-markdown/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/evil-markdown/default.nix
-index 1f6dc680d5b6..9d09eea7142e 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/evil-markdown/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/evil-markdown/default.nix
-@@ -3,12 +3,11 @@
- , fetchFromGitHub
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix
+index 1bfa019f9068..c643c86a0f12 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix
+@@ -5,12 +5,11 @@
+ , embark
+ , forge
  , markdown-mode
- , melpaBuild
 -, writeText
 +, writeMelpaRecipe
  }:
  
  let
-   pname = "evil-markdown";
--  ename = "evil-markdown";
-   version = "20210721.723";
+   pname = "consult-gh";
+-  ename = "consult-gh";
+   version = "20231206.1823";
    src = fetchFromGitHub {
-     owner = "Somelauw";
-@@ -18,7 +17,7 @@ let
+     owner = "armindarvish";
+@@ -20,7 +19,7 @@ let
    };
  in
  melpaBuild {
 -  inherit pname ename version src;
 +  inherit pname version src;
  
-   packageRequires = [
-     evil
-@@ -27,11 +26,11 @@ melpaBuild {
- 
    commit = src.rev;
  
+@@ -31,11 +30,11 @@ melpaBuild {
+     markdown-mode
+   ];
+ 
 -  recipe = writeText "recipe" ''
--    (evil-markdown
--     :repo "Somelauw/evil-markdown"
+-    (consult-gh
+-     :repo "armindarvish/consult-gh"
 -     :fetcher github)
 -  '';
 +  recipe = writeMelpaRecipe {
-+    package-name = "evil-markdown";
++    package-name = "consult-gh";
 +    fetcher = "github";
-+    repo = "Somelauw/evil-markdown";
++    repo = "armindarvish/consult-gh";
 +  };
  
    meta = {
-     homepage = "https://github.com/Somelauw/evil-markdown";
+     homepage = "https://github.com/armindarvish/consult-gh";

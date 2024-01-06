@@ -1,34 +1,15 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.double-conversion: don't use vendored library
-Date: Sat, 06 Jan 2024 20:25:11 +0000
-Message-ID: <279232.patch.0b7863d3e38b@nixpkgs.nixlore.dev>
-In-Reply-To: <279232@nixpkgs.nixlore.dev>
-References: <279232@nixpkgs.nixlore.dev>
+Subject: Re: Package request: egpu-switcher
+Date: Sat, 06 Jan 2024 20:33:53 +0000
+Message-ID: <279069.c1879821288@nixpkgs.nixlore.dev>
+In-Reply-To: <279069@nixpkgs.nixlore.dev>
+References: <279069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279232/commits/0b7863d3e38bcb48fd7fcb3b70e99b77f6843dae
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279069#issuecomment-1879821288
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-nix.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index c65a249fb554..c37093e7020f 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -329,6 +329,11 @@ self: super: builtins.intersectAttrs super {
-   # Heist's test suite requires system pandoc
-   heist = addTestToolDepend pkgs.pandoc super.heist;
- 
-+  # Use Nixpkgs' double-conversion library
-+  double-conversion = disableCabalFlag "embedded_double_conversion" (
-+    addBuildDepends [ pkgs.double-conversion ] super.double-conversion
-+  );
-+
-   # https://github.com/NixOS/cabal2nix/issues/136 and https://github.com/NixOS/cabal2nix/issues/216
-   gio = lib.pipe super.gio
-     [ (disableHardening ["fortify"])
+fyi you can easily achieve what this script is doing with nixos specializations

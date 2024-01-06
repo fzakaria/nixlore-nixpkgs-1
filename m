@@ -1,62 +1,24 @@
-From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vimPlugins.vim-go: add revive, cleanup todos
-Date: Sat, 06 Jan 2024 18:52:35 +0000
-Message-ID: <279217.patch.adaab58ad0dc@nixpkgs.nixlore.dev>
-In-Reply-To: <279217@nixpkgs.nixlore.dev>
-References: <279217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.groestlcoin-hash: rename from groestlcoin_hash
+Date: Sat, 06 Jan 2024 18:53:34 +0000
+Message-ID: <279214.c1879782497@nixpkgs.nixlore.dev>
+In-Reply-To: <279214@nixpkgs.nixlore.dev>
+References: <279214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279217/commits/adaab58ad0dcbdc1a31834c3255d7a692bdd9b54
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279214#issuecomment-1879782497
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+Result of `nixpkgs-review pr 279214` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 6e2f6d860fcf..455b61e95b34 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -109,6 +109,7 @@
- , iferr
- , impl
- , reftools
-+, revive
- , # hurl dependencies
-   hurl
- , # must be lua51Packages
-@@ -1506,12 +1507,11 @@
-   vim-go =
-     let
-       binPath = lib.makeBinPath [
--        # TODO: package commented packages
-         asmfmt
-         delve
-         errcheck
-         go-motion
--        go-tools # contains staticcheck
-+        go-tools # contains staticcheck, keyify
-         gocode-gomod
-         godef
-         gogetdoc
-@@ -1519,15 +1519,12 @@
-         golangci-lint
-         gomodifytags
-         gopls
--        # gorename
-         gotags
--        gotools
--        # guru
-+        gotools # contains guru, gorename
-         iferr
-         impl
--        # keyify
-         reftools
--        # revive
-+        revive
-       ];
-     in
-     super.vim-go.overrideAttrs {
+  6 packages built:
+
+- electrum-grs
+- electrum-grs.dist
+- python310Packages.groestlcoin-hash
+- python310Packages.groestlcoin-hash.dist
+- python311Packages.groestlcoin-hash
+- python311Packages.groestlcoin-hash.dist

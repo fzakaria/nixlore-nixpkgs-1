@@ -1,19 +1,27 @@
-From: "mfresia" <mfresia@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apt-mirror: init at 0.5.4
-Date: Sat, 06 Jan 2024 16:46:11 +0000
-Message-ID: <278162.c1879751830@nixpkgs.nixlore.dev>
-In-Reply-To: <278162@nixpkgs.nixlore.dev>
-References: <278162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/llama-cpp: init
+Date: Sat, 06 Jan 2024 18:43:47 +0000
+Message-ID: <278536.rc1443823687@nixpkgs.nixlore.dev>
+In-Reply-To: <278536.rc1443669869@nixpkgs.nixlore.dev>
+References: <278536@nixpkgs.nixlore.dev> <278536.rc1443669869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278162#issuecomment-1879751830
-X-GitHub-Login: mfresia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278536#discussion_r1443823687
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wouldn't it be inconvenient to read the configuration files from `$out/etc`, since they are read-only? I think this package is for distros that use dpkg, such as Debian and Ubuntu, and makes no sense for NixOS. IMO, it is fine without patching. If necessary, you can write a module with home-manager or something and put the configuration in `/etc`.
-> 
-> What kind of usage do you expect, @mfresia?
+> diff --git a/nixos/modules/services/misc/llama-cpp.nix b/nixos/modules/services/misc/llama-cpp.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +        SystemCallFilter = [
+> +          "@system-service"
+> +          "~@debug"
+> +          "~@mount"
+> +          "~@privileged"
+> +          "~@resources"
+> +          "~@cpu-emulation"
+> +          "~@obsolete"
 
-Previously I created a local Debian mirror to be able to update several machines located in industrial installations in segregated networks. We use Debian as our main operating system. As a developer, I switched to NixOS and realized that apt-mirror was not among the available packages. For the moment I solved it with aptly, available among the packages even if it is not the same thing. I thank you for all the efforts you are making, regardless of whether you decide to complete the work or not.
+`@system-service` did not include `~@privileged` and `~@resources` so I left those in, but removed the others.  Thanks for letting me know about this!

@@ -1,22 +1,15 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] eduvpn-client: init at 4.2.0
-Date: Sat, 06 Jan 2024 15:03:20 +0000
-Message-ID: <278944.rc1443782203@nixpkgs.nixlore.dev>
-In-Reply-To: <278944.rc1443751119@nixpkgs.nixlore.dev>
-References: <278944@nixpkgs.nixlore.dev> <278944.rc1443751119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-player: 0.15.2 -> 0.16.3
+Date: Sat, 06 Jan 2024 15:03:46 +0000
+Message-ID: <278803.merged.1704553426@nixpkgs.nixlore.dev>
+In-Reply-To: <278803@nixpkgs.nixlore.dev>
+References: <278803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278944#discussion_r1443782203
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278803
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -22714,6 +22714,8 @@ with pkgs;
->  
->    libedit = callPackage ../development/libraries/libedit { };
->  
-> +  libeduvpn-common = callPackage ../development/libraries/libeduvpn-common { };
-
-I just tried and you can simply move this `pkgs/development/libraries/libeduvpn-common/default.nix -> pkgs/by-name/li/libeduvpn-common/package.nix` and remove the appropriate line in `pkgs/top-level/all-packages.nix`
+Merged into master as e98cf3b5459e755c9a38ec4e0e48136a8eb41129.

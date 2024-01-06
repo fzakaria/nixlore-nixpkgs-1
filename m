@@ -1,18 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] qemu: add rutabaga support (using releases)
+Subject: [PATCH 0/1] unifi7: fix download url
 Date: Sat, 06 Jan 2024 18:06:35 +0000
-Message-ID: <279205@nixpkgs.nixlore.dev>
+Message-ID: <279206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279205
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279206
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Description of changes
 
-Alternative to #275820 that uses the release versions of the dependencies, and doesn't require patches.
+The unsuffixed URL returns 404 now. Change to the URL linked to in the release page:
+
+https://community.ui.com/releases/UniFi-Network-Application-7-5-187/408b64c5-a485-4a37-843c-31e87140be64
 
 ## Things done
 
@@ -45,5 +47,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/279205
-base-commit: d405cc8e0e47f8c45f72729000395f3eb3f73a70
+GitHub: https://github.com/NixOS/nixpkgs/pull/279206
+base-commit: 4166d6026065b381ae0bb43ed10fcba2103238c4

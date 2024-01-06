@@ -1,49 +1,84 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] convert elisp packages to melpaBuild
-Date: Sat, 06 Jan 2024 16:57:24 +0000
-Message-ID: <279195@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] [wip] emacs.pkgs.writeMelpaRecipe: init
+Date: Sat, 06 Jan 2024 16:57:25 +0000
+Message-ID: <279195.patch.3eacca7fc881@nixpkgs.nixlore.dev>
+In-Reply-To: <279195@nixpkgs.nixlore.dev>
+References: <279195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195/commits/3eacca7fc8813da8b6c9541fc4506a4f43566728
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Following https://github.com/NixOS/nixpkgs/issues/278925
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+A helper for writing MELPA-compatible recipes.
+The argument names are exactly the same as the ones from MELPA documentation:
+https://github.com/melpa/melpa#recipe-format
 ---
+ .../emacs/elisp-packages/manual-packages.nix  |  2 +
+ .../elisp-packages/write-melpa-recipe.nix     | 42 +++++++++++++++++++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/write-melpa-recipe.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279195
-base-commit: c13348cde75b1aff57d6fd32277a74296a115320
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index dcbc4cc2a7bd..f195e0d4226e 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -5,6 +5,8 @@ let
+   inherit (self) callPackage;
+ in
+ {
++  writeMelpaRecipe =  callPackage ./write-melpa-recipe.nix { };
++
+   acm = callPackage ./manual-packages/acm { };
+ 
+   acm-terminal = callPackage ./manual-packages/acm-terminal { };
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/write-melpa-recipe.nix b/pkgs/applications/editors/emacs/elisp-packages/write-melpa-recipe.nix
+new file mode 100644
+index 000000000000..b085e577a63e
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/write-melpa-recipe.nix
+@@ -0,0 +1,42 @@
++{ lib
++, writeText
++}:
++
++{ package-name
++, fetcher
++, url ? ""
++, repo ? ""
++, commit ? ""
++, branch ? ""
++, version-regexp ? ""
++, files ? ""
++, old-names ? ""
++}:
++
++let
++  recognizedForges = [ "codeberg" "github" "gitlab" "sourcehut" ];
++  recognizedVCSes = [ "git" "hg" ];
++  unlessEmpty = attr: tag:
++    lib.optionals (attr != "") [ '' :${tag} ${attr} '' ];
++  unlessEmptyStr = attr: tag:
++    lib.optionals (attr != "") [ '' :${tag} "${attr}" '' ];
++in
++assert package-name != "";
++assert fetcher != "";
++assert lib.subtractLists (recognizedForges ++ recognizedVCSes) [ fetcher ] == [];
++assert (lib.subtractLists recognizedVCSes [ fetcher ] == []) ->
++       (url != "" && repo == "");
++assert (lib.subtractLists recognizedForges [ fetcher ] == []) ->
++       (url == "" && repo != "");
++writeText "recipe"
++  (lib.concatStringsSep "\n"
++    ([ "(${package-name}" ] ++
++     (unlessEmpty fetcher "fetcher") ++
++     (unlessEmptyStr url "url") ++
++     (unlessEmptyStr repo "repo") ++
++     (unlessEmptyStr commit "commit") ++
++     (unlessEmptyStr branch "branch") ++
++     (unlessEmptyStr version-regexp "version-regexp") ++
++     (unlessEmpty files "files") ++
++     (unlessEmpty old-names "old-names") ++
++     [ ")" ]))

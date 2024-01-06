@@ -1,29 +1,23 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "c4lliope" <c4lliope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] grafana: 13.0.13 -> 13.0.15; fixes CVE-2026-111006, CVE-2026-88965, CVE-2026-88965
-Date: Sat, 12 Dec 2026 15:48:00 +0000
-Message-ID: <600802.r6313839201@nixpkgs.nixlore.dev>
-In-Reply-To: <600802@nixpkgs.nixlore.dev>
-References: <600802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Rephrase versioning requirements on OBS
+Date: Sat, 06 Jan 2024 02:08:57 +0000
+Message-ID: <279056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600802#pullrequestreview-6313839201
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279056
+X-GitHub-Login: c4lliope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Based on description in: https://github.com/obsproject/obs-websocket
 
-Simple update with tests running. Seems good to me. Thanks :)
+> obs-websocket is now included by default with OBS Studio 28.0.0 and above. As such, there should be no need to download obs-websocket if you have OBS Studio > 28.0.0.
 
-```
-https://github.com/NixOS/nixpkgs/pull/600802
---------- Report for 'aarch64-linux' ---------
-2 tests built:
-grafana.tests.grafana.provision grafana.tests.grafana.basic
+## Description of changes
 
-1 package built:
-grafana
-```
+Docs change in `obs-websocket.nix`
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279056
+base-commit: b0b2c5445c64191fd8d0b31f2b1a34e45a64547d

@@ -1,99 +1,45 @@
-From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] jj: init at 1.9.2
-Date: Sat, 06 Jan 2024 08:48:51 +0000
-Message-ID: <279115.patch.d4c612ba253b@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.pypdf: add patch for CVE-2023-46250
+Date: Sat, 06 Jan 2024 08:48:52 +0000
+Message-ID: <279115.patch.86a67a6d56f5@nixpkgs.nixlore.dev>
 In-Reply-To: <279115@nixpkgs.nixlore.dev>
 References: <279115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/d4c612ba253b8974c3ddbb868f3fc8a5318ed405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/86a67a6d56f5b37a59e6647b6e927d2ccf119fca
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 418296e34e61d4f5bd7492d5988b5ab9da0875a5)
 ---
- pkgs/by-name/jj/jj/package.nix | 73 ++++++++++++++++++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/jj/jj/package.nix
+ pkgs/development/python-modules/pypdf/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/jj/jj/package.nix b/pkgs/by-name/jj/jj/package.nix
-new file mode 100644
-index 000000000000..c94bb6d2e7e4
---- /dev/null
-+++ b/pkgs/by-name/jj/jj/package.nix
-@@ -0,0 +1,73 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, nix-update-script
-+, testers
-+, writeText
-+, runCommand
-+, jj
-+}:
-+buildGoModule rec {
-+  pname = "jj";
-+  version = "1.9.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "tidwall";
-+    repo = "jj";
-+    rev = "v${version}";
-+    hash = "sha256-Yijap5ZghTBe1ahkQgjjxuo++SriJWXgRqrNXIVQ0os=";
-+  };
-+
-+  vendorHash = "sha256-39rA3jMGYhsh1nrGzI1vfHZzZDy4O6ooYWB8af654mM=";
-+
-+  subPackages = [ "cmd/jj" ];
-+
-+  CGO_ENABLED = "0";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${version}"
+diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
+index df58a17aee20..d481265f1094 100644
+--- a/pkgs/development/python-modules/pypdf/default.nix
++++ b/pkgs/development/python-modules/pypdf/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , pythonOlder
+ 
+ # build-system
+@@ -37,6 +38,14 @@ buildPythonPackage rec {
+     hash = "sha256-vE5ujknMpufBuwWqtjkLegTRe4eDAvBVPCVM6It2pHQ=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2023-46250.patch";
++      url = "https://github.com/py-pdf/pypdf/commit/9b23ac3c9619492570011d551d521690de9a3e2d.patch";
++      hash = "sha256-A6UEJzDAcDBoMirfow7oXLFAaDG/j4QXEHGbHBgoZA4=";
++    })
 +  ];
 +
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests = with testers; {
-+      version = testVersion { package = jj; };
-+      examples = testEqualContents {
-+        assertion = "examples from projects README.md work";
-+        actual = runCommand "actual" { nativeBuildInputs = [ jj ]; } ''
-+          {
-+            echo '{"name":{"first":"Tom","last":"Smith"}}' | jj name.last
-+            echo '{"name":{"first":"Tom","last":"Smith"}}' | jj name
-+            echo '{"name":{"first":"Tom","last":"Smith"}}' | jj -v Andy name.first
-+            echo '{"friends":["Tom","Jane","Carol"]}' | jj -v Andy friends.-1
-+            echo '{"age":46,"name":{"first":"Tom","last":"Smith"}}' | jj -D age
-+          } > $out
-+        '';
-+        expected = writeText "expected" ''
-+          Smith
-+          {"first":"Tom","last":"Smith"}
-+          {"name":{"first":"Andy","last":"Smith"}}
-+          {"friends":["Tom","Jane","Carol","Andy"]}
-+          {"name":{"first":"Tom","last":"Smith"}}
-+        '';
-+      };
-+    };
-+  };
-+
-+  meta = with lib; {
-+    description = "JSON Stream Editor (command line utility)";
-+    longDescription = ''
-+      JJ is a command line utility that provides a fast and simple way to retrieve
-+      or update values from JSON documents. It's powered by GJSON and SJSON under the hood.
-+      It's fast because it avoids parsing irrelevant sections of json, skipping over values
-+      that do not apply, and aborts as soon as the target value has been found or updated.
-+    '';
-+    homepage = "https://github.com/tidwall/jj";
-+    changelog = "https://github.com/tidwall/jj/releases/tag/v${version}";
-+    license = licenses.mit;
-+    mainProgram = "jj";
-+    maintainers = with maintainers; [ katexochen ];
-+  };
-+}
+   outputs = [
+     "out"
+     "doc"

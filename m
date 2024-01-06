@@ -1,25 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bintools: disable dynamic linker for static pie
-Date: Sat, 06 Jan 2024 11:38:12 +0000
-Message-ID: <279046.rc1443727947@nixpkgs.nixlore.dev>
-In-Reply-To: <279046.rc1443723629@nixpkgs.nixlore.dev>
-References: <279046@nixpkgs.nixlore.dev> <279046.rc1443723629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bear: fix
+Date: Sat, 06 Jan 2024 11:54:26 +0000
+Message-ID: <279035.c1879655849@nixpkgs.nixlore.dev>
+In-Reply-To: <279035@nixpkgs.nixlore.dev>
+References: <279035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279046#discussion_r1443727947
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279035#issuecomment-1879655849
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/bintools-wrapper/add-hardening.sh b/pkgs/build-support/bintools-wrapper/add-hardening.sh
-> @@ -42,8 +42,13 @@ for flag in "${!hardeningEnableMap[@]}"; do
->              || " ${params[*]} " =~ " -r " \
->              || " ${params[*]} " =~ " -Ur " \
->              || " ${params[*]} " =~ " -i ") ]]; then
-> -        if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling LDFlags -pie >&2; fi
-> -        hardeningLDFlags+=('-pie')
-> +        if (( @isStatic@ )); then
-> +          if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling LDFlags -pie --no-dynamic-linker >&2; fi
-
-Like remove all the conditional prints and just print the final value at the end
+I no longer have a setup to use Bear in any meaningful way but the diff LGTM and it runs successfully on aarch64-darwin.

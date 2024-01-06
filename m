@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-show-asm: 0.2.24 -> 0.2.25
-Date: Sat, 06 Jan 2024 11:13:24 +0000
-Message-ID: <279142.patch.9121fa56b176@nixpkgs.nixlore.dev>
-In-Reply-To: <279142@nixpkgs.nixlore.dev>
-References: <279142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools-wrapper: fix static check platform
+Date: Sat, 06 Jan 2024 11:13:54 +0000
+Message-ID: <279097.c1879639915@nixpkgs.nixlore.dev>
+In-Reply-To: <279097@nixpkgs.nixlore.dev>
+References: <279097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279142/commits/9121fa56b176c89065380fb78d24f16663f9c9b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279097#issuecomment-1879639915
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-show-asm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Is it just a coincidence that they were created within hours of each other?
 
-diff --git a/pkgs/development/tools/rust/cargo-show-asm/default.nix b/pkgs/development/tools/rust/cargo-show-asm/default.nix
-index 580e52f30094..b32080683949 100644
---- a/pkgs/development/tools/rust/cargo-show-asm/default.nix
-+++ b/pkgs/development/tools/rust/cargo-show-asm/default.nix
-@@ -9,14 +9,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-show-asm";
--  version = "0.2.24";
-+  version = "0.2.25";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-VRRuC/y1+oZoM0SKCaVTa1sK80dbrtyAxc2OFSxhI/Q=";
-+    hash = "sha256-jIOJr0saR+k++bPlYsf9LzWCJEDC/DHb6KjRonhAImA=";
-   };
- 
--  cargoHash = "sha256-rytxXaJk7r+ktgxsUY+NxMOJdqnsvcyXRSswEriYH+c=";
-+  cargoHash = "sha256-kp6bZQjmI4enJvxOX8L0c3ZlqohZn6uKYnjrrxd/Hjg=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+I think so — I don't think I was even on staging-next when I was working on mine.
+
+But once mine is merged (which will be a full stdenv rebuild), we can probably remove the exception for aarch64 entirely, because the bug mentioned in the comment will be fixed.

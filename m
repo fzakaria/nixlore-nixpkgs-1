@@ -1,25 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: signal-weechat
-Date: Sat, 06 Jan 2024 13:18:56 +0000
-Message-ID: <279160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whistle: 2.9.61 -> 2.9.62
+Date: Sat, 06 Jan 2024 13:24:24 +0000
+Message-ID: <279060.merged.1704547464@nixpkgs.nixlore.dev>
+In-Reply-To: <279060@nixpkgs.nixlore.dev>
+References: <279060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279160
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279060
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Use signal in weechat
-
-**Metadata**
-
-* homepage URL: https://github.com/thefinn93/signal-weechat
-* source URL: https://github.com/thefinn93/signal-weechat
-* license: gpl3
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/279160
+Merged into master as f8f2e7c3ed490403d7a42698f436420ab18847ff.

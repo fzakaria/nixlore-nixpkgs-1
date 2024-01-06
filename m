@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sonobuoy: update metadata, add update script and version test
-Date: Sat, 06 Jan 2024 11:02:55 +0000
-Message-ID: <273307.c1879637870@nixpkgs.nixlore.dev>
-In-Reply-To: <273307@nixpkgs.nixlore.dev>
-References: <273307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: init boot counting
+Date: Sat, 06 Jan 2024 13:03:24 +0000
+Message-ID: <273062.c1879676385@nixpkgs.nixlore.dev>
+In-Reply-To: <273062@nixpkgs.nixlore.dev>
+References: <273062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273307#issuecomment-1879637870
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273062#issuecomment-1879676385
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3227
+@ofborg test systemd-boot

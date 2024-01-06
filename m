@@ -1,17 +1,38 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Add epkowa gt1500 support
+Subject: [PATCH 072/100] yt-dlp: 2023.11.16 -> 2023.12.30
 Date: Sat, 06 Jan 2024 21:39:14 +0000
-Message-ID: <279236.c1879836280@nixpkgs.nixlore.dev>
+Message-ID: <279236.patch.1909b39f0555@nixpkgs.nixlore.dev>
 In-Reply-To: <279236@nixpkgs.nixlore.dev>
 References: <279236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236#issuecomment-1879836280
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/1909b39f055522cd18630c25adbf5720bb5b2625
+X-GitHub-Login: magicmonty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm locking and closing this pull request, because through the rebase you inadvertently requested many maintainers for review, which subscribed them to update notifications, resulting in unnecessary spam inside everyone's inbox. While we can remove their review requests, we sadly cannot unsubscribe anyone.
+Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2023.12.30
+(cherry picked from commit 13da729f6ed36982fb2d97bed6d7c3084f6816b7)
+---
+ pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Please create a new pull request and for the next time remember to set your PR to draft status before rebasing. In draft status, you can preview the list of maintainers that are about to be requested for review, which allows you to sidestep this issue.
+diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
+index c9c1caff8018..eeb05dd4012e 100644
+--- a/pkgs/tools/misc/yt-dlp/default.nix
++++ b/pkgs/tools/misc/yt-dlp/default.nix
+@@ -22,11 +22,11 @@ buildPythonPackage rec {
+   # The websites yt-dlp deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2023.11.16";
++  version = "2023.12.30";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-8Mza8S4IsVkCYBpGccerEpBtexHeOudfplBoEcJOxdo=";
++    hash = "sha256-oRhi5XchsKDwiD3+taTXm6ITotTEXhiA6f1w+OZXDDg=";
+   };
+ 
+   propagatedBuildInputs = [

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.7.8 -> 1.8.0
-Date: Sat, 06 Jan 2024 14:38:14 +0000
-Message-ID: <279065.merged.1704551894@nixpkgs.nixlore.dev>
-In-Reply-To: <279065@nixpkgs.nixlore.dev>
-References: <279065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tippecanoe: 2.39.0 -> 2.40.0
+Date: Sat, 06 Jan 2024 14:38:45 +0000
+Message-ID: <279093.r1807481492@nixpkgs.nixlore.dev>
+In-Reply-To: <279093@nixpkgs.nixlore.dev>
+References: <279093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279065
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279093#pullrequestreview-1807481492
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78875fcf04465750331ae1a009f281bce931d6f4.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

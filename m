@@ -1,58 +1,50 @@
 From: "Guillaume Maudoux" <guillaume.maudoux@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] bazel_7: darwin (sandbox) fixes
-Date: Sat, 06 Jan 2024 08:49:52 +0000
-Message-ID: <279115.patch.918e81950b74@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] bazel_7: 7.0.0rc2 -> 7.0.0rc7
+Date: Sat, 06 Jan 2024 08:49:53 +0000
+Message-ID: <279115.patch.0a314d35f661@nixpkgs.nixlore.dev>
 In-Reply-To: <279115@nixpkgs.nixlore.dev>
 References: <279115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/918e81950b74673512b3d27a271e20840cc54293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/0a314d35f66172976f9f0beee4516bc3b22d8d13
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 207fb75488d1321d96ff13ab919d37f5ec63e15a)
+(cherry picked from commit 4d54ca897b34cc8870f20ad73f52bcfc0b340451)
 ---
- .../tools/build-managers/bazel/bazel_7/tests.nix     | 12 ++++++------
- .../tools/build-managers/bazel/cpp-test.nix          |  1 +
- 2 files changed, 7 insertions(+), 6 deletions(-)
+ .../tools/build-managers/bazel/bazel_7/default.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/tests.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/tests.nix
-index 64f08352f541..ef8ec035e5a5 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel_7/tests.nix
-+++ b/pkgs/development/tools/build-managers/bazel/bazel_7/tests.nix
-@@ -75,15 +75,15 @@ let
-       }
-       ''
-         # Bazel needs a real home for self-extraction and internal cache
--        export HOME=$(mktemp -d)
-+        mkdir bazel_home
-+        export HOME=$PWD/bazel_home
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
+index 3bea4a37709d..2f948ebe7e15 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
+@@ -59,14 +59,14 @@
  
-         ${# Concurrent bazel invocations have the same workspace path.
--          # On darwin, for some reason, it means they access and corrupt the same execroot.
--          # Having a different workspace path ensures we use different execroots.
--          # A different user seems to be enough for a different bazel cache root.
-+          # On darwin, for some reason, it means they access and corrupt the
-+          # same outputRoot, outputUserRoot and outputBase
-+          # Ensure they use build-local outputRoot by setting TEST_TMPDIR
-           lib.optionalString isDarwin ''
--            export USER=$(basename $HOME)
--            # cd $(mktemp --tmpdir=. -d)
-+            export TEST_TMPDIR=$HOME/.cache/bazel
-           ''
-         }
-         ${# Speed-up tests by caching bazel extraction.
-diff --git a/pkgs/development/tools/build-managers/bazel/cpp-test.nix b/pkgs/development/tools/build-managers/bazel/cpp-test.nix
-index 22be00312be1..8129c3235f36 100644
---- a/pkgs/development/tools/build-managers/bazel/cpp-test.nix
-+++ b/pkgs/development/tools/build-managers/bazel/cpp-test.nix
-@@ -53,6 +53,7 @@ let
-     '' + lib.optionalString (stdenv.isDarwin) ''
-         --cxxopt=-x --cxxopt=c++ --host_cxxopt=-x --host_cxxopt=c++ \
-         --linkopt=-stdlib=libc++ --host_linkopt=-stdlib=libc++ \
-+    '' + lib.optionalString (stdenv.isDarwin && Foundation != null) ''
-         --linkopt=-Wl,-F${Foundation}/Library/Frameworks \
-         --linkopt=-L${darwin.libobjc}/lib \
-     '';
+ let
+   #version = "7.0.0-pre.20231011.2";
+-  version = "7.0.0rc2";
++  version = "7.0.0rc7";
+   sourceRoot = ".";
+ 
+   src = fetchurl {
+     #url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
+     #hash = "sha256-3kwNnFPGyRLBKSSzsa+pTNAHowH+fLjtwxiSY8RkbQc=";
+-    url = "https://releases.bazel.build/7.0.0/rc2/bazel-${version}-dist.zip";
+-    hash = "sha256-vUKMJ7jrcB5bupGHMDxEBE8U8kghq+RQ0+mYNYbYQws=";
++    url = "https://releases.bazel.build/7.0.0/rc7/bazel-${version}-dist.zip";
++    hash = "sha256-stJ/X8kqeqKUXAtH4doaXv04f5Kl6FPycGZdEgRDj1Y=";
+   };
+ 
+   # Use builtins.fetchurl to avoid IFD, in particular on hydra
+@@ -74,7 +74,7 @@ let
+     #url = "https://raw.githubusercontent.com/bazelbuild/bazel/${version}/MODULE.bazel.lock";
+     #sha256 = "sha256:0wdwkfq3mrg4dxvmq2prdsj1i5jyql8jc2wf3wx948cnc10pbfy7";
+     url = "https://raw.githubusercontent.com/bazelbuild/bazel/release-${version}/MODULE.bazel.lock";
+-    sha256 = "sha256:1cp5dp3q8ck2w6x2lddij0pk9kikfh17sb1msxia4nsqjk2yj24j";
++    sha256 = "sha256:15yfks5j63ak3gwjr7iggxybwvd1qvpp2mc4ndsmlacmwl4yj4z7";
+   };
+ 
+   # Two-in-one format

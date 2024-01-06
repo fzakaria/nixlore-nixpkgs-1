@@ -1,38 +1,39 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vimPlugins.vim-go: remove gocode from binPath
-Date: Sat, 06 Jan 2024 18:52:33 +0000
-Message-ID: <279217.patch.ff4dd0e56292@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ycmd: remove gocode support
+Date: Sat, 06 Jan 2024 18:52:34 +0000
+Message-ID: <279217.patch.ec45311ab3ed@nixpkgs.nixlore.dev>
 In-Reply-To: <279217@nixpkgs.nixlore.dev>
 References: <279217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279217/commits/ff4dd0e56292a45b34217b2f9a27d50e1d3ec5e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279217/commits/ec45311ab3edbca26848311dd8ddab5bf477c1ea
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/tools/misc/ycmd/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 73fdb754bb39..6e2f6d860fcf 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -97,7 +97,6 @@
- , errcheck
- , go-motion
- , go-tools
--, gocode
- , gocode-gomod
- , godef
- , gogetdoc
-@@ -1513,7 +1512,6 @@
-         errcheck
-         go-motion
-         go-tools # contains staticcheck
--        gocode
-         gocode-gomod
-         godef
-         gogetdoc
+diff --git a/pkgs/development/tools/misc/ycmd/default.nix b/pkgs/development/tools/misc/ycmd/default.nix
+index aeca3c437ff4..ae741234a8e2 100644
+--- a/pkgs/development/tools/misc/ycmd/default.nix
++++ b/pkgs/development/tools/misc/ycmd/default.nix
+@@ -1,5 +1,4 @@
+ { stdenv, lib, fetchFromGitHub, cmake, ninja, python
+-, withGocode ? true, gocode
+ , withGodef ? true, godef
+ , withGotools? true, gotools
+ , withTypescript ? true, typescript
+@@ -63,10 +62,6 @@ stdenv.mkDerivation {
+     mkdir -p $out/lib/ycmd/third_party
+     cp -r third_party/* $out/lib/ycmd/third_party/
+ 
+-  '' + lib.optionalString withGocode ''
+-    TARGET=$out/lib/ycmd/third_party/gocode
+-    mkdir -p $TARGET
+-    ln -sf ${gocode}/bin/gocode $TARGET
+   '' + lib.optionalString withGodef ''
+     TARGET=$out/lib/ycmd/third_party/godef
+     mkdir -p $TARGET

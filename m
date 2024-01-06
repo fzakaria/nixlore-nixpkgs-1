@@ -1,79 +1,60 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] emacs.pkgs.consult-gh: update to new format
-Date: Sat, 06 Jan 2024 16:57:30 +0000
-Message-ID: <279195.patch.2dbb75f22b41@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] [wip] emacs.pkgs.sunrise-commander: use writeMelpaRecipe
+Date: Sat, 06 Jan 2024 16:57:31 +0000
+Message-ID: <279195.patch.3f49d3a66188@nixpkgs.nixlore.dev>
 In-Reply-To: <279195@nixpkgs.nixlore.dev>
 References: <279195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195/commits/2dbb75f22b418f94a1a9552ce3189c8b9e8c36cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195/commits/3f49d3a66188db32b398f76c66acfbb6401c61b3
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual-packages/consult-gh/default.nix    | 28 ++++++++-----------
- 1 file changed, 11 insertions(+), 17 deletions(-)
+ .../manual-packages/sunrise-commander/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix
-index 64addcf38893..1bfa019f9068 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix
-@@ -4,45 +4,39 @@
- , consult
- , embark
- , forge
--, gh
- , markdown-mode
- , writeText
--, unstableGitUpdater
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix
+index 5ee4b82c170c..3af15c5d8f6b 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/sunrise-commander/default.nix
+@@ -1,12 +1,11 @@
+ { lib
+ , fetchFromGitHub
+ , melpaBuild
+-, writeText
++, writeMelpaRecipe
  }:
  
  let
--  commit = "1fe876d9552b6ec6af257a4299a34eca99b40539";
--in
--melpaBuild {
-   pname = "consult-gh";
--  version = "20230706.438";
--
--  inherit commit;
--
-+  ename = "consult-gh";
-+  version = "20231206.1823";
+   pname = "sunrise-commander";
+-  ename = "sunrise";
+   version = "20210924.1620";
+ 
    src = fetchFromGitHub {
-     owner = "armindarvish";
-     repo = "consult-gh";
--    rev = commit;
--    hash = "sha256-bi+qlNvNMXbS4cXbXt01txwD2NAyAqJGNKeOtdtj7tg=";
-+    rev = "a035eac54a3be270168e86f32075e5f6f426c103";
-+    hash = "sha256-qZ7ra8Q8kcBDfR832rquKn8fy0UrNhonHZcX1oCz3dI=";
+@@ -17,17 +16,17 @@ let
    };
-+in
-+melpaBuild {
-+  inherit pname ename version src;
-+
-+  commit = src.rev;
+ in
+ melpaBuild {
+-  inherit pname ename version src;
++  inherit pname version src;
  
-   packageRequires = [
-     consult
-     embark
-     forge
--    gh
-     markdown-mode
-   ];
+   commit = src.rev;
  
-   recipe = writeText "recipe" ''
-     (consult-gh
--      :repo "armindarvish/consult-gh"
--      :fetcher github
--      :files ("consult-gh-embark.el" "consult-gh-forge.el" "consult-gh.el"))
-+     :repo "armindarvish/consult-gh"
-+     :fetcher github)
-   '';
+   outputs = [ "out" "doc" ];
  
--  passthru.updateScript = unstableGitUpdater { };
--
-   meta = {
-     homepage = "https://github.com/armindarvish/consult-gh";
-     description = "A GitHub CLI client inside GNU Emacs using Consult";
+-  recipe = writeText "recipe" ''
+-    (sunrise
+-     :repo "sunrise-commander/sunrise-commander"
+-     :fetcher github)
+-  '';
++  recipe = writeMelpaRecipe {
++    package-name = "sunrise";
++    fetcher = "github";
++    repo = "sunrise-commander/sunrise-commander";
++  };
+ 
+   postInstall = ''
+     install -Dm644 ${src}/README.md -t $doc/share/doc/emacs-sunrise-${version}/

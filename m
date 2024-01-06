@@ -1,30 +1,15 @@
-From: "Gabr2ie" <Gabr2ie@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SORTILEGE
-Date: Sat, 06 Jan 2024 13:39:46 +0000
-Message-ID: <279161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.15.1 -> 0.16.1
+Date: Sat, 06 Jan 2024 13:45:00 +0000
+Message-ID: <279128.merged.1704548700@nixpkgs.nixlore.dev>
+In-Reply-To: <279128@nixpkgs.nixlore.dev>
+References: <279128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279161
-X-GitHub-Login: Gabr2ie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279128
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-**Metadata**
-
-* homepage URL:
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/279161
+Merged into master as 0f636cd620de5604dcbf4556d57764b107ac94d4.

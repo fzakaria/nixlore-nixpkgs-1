@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alacritty: 0.12.3 -> 0.13.0
-Date: Sat, 06 Jan 2024 06:45:39 +0000
-Message-ID: <277316.c1879574792@nixpkgs.nixlore.dev>
-In-Reply-To: <277316@nixpkgs.nixlore.dev>
-References: <277316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5: refactor to reduce downstream closure size
+Date: Sat, 06 Jan 2024 07:05:22 +0000
+Message-ID: <277224.c1879577839@nixpkgs.nixlore.dev>
+In-Reply-To: <277224@nixpkgs.nixlore.dev>
+References: <277224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277316#issuecomment-1879574792
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277224#issuecomment-1879577839
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this commit updating `alacritty`, the `nixosTests.sway` loops (bisected).  That currently blocks the nixos-unstable channel.  Example log: https://hydra.nixos.org/build/245727011/nixlog/20
-
-/cc maintainers of the test: @primeos, @Synthetica9
+Thank you very much for running this big nixpkgs-review. I don't see a problem with this PR from geospatial packages side. Packages like bsuite, plotnine and rlax are always failing (should be marked as broken).

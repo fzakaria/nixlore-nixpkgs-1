@@ -1,23 +1,28 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labwc-gtktheme: init at unstable-2022-17-17
-Date: Sat, 06 Jan 2024 23:20:02 +0000
-Message-ID: <278973.r1807626943@nixpkgs.nixlore.dev>
-In-Reply-To: <278973@nixpkgs.nixlore.dev>
-References: <278973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add package s3scanner
+Date: Sat, 06 Jan 2024 23:22:29 +0000
+Message-ID: <278867.rc1443873088@nixpkgs.nixlore.dev>
+In-Reply-To: <278867.patch.2208511ab5f3@nixpkgs.nixlore.dev>
+References: <278867@nixpkgs.nixlore.dev> <278867.patch.2208511ab5f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278973#pullrequestreview-1807626943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278867#discussion_r1443873088
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/s3/s3scanner/package.nix b/pkgs/by-name/s3/s3scanner/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  };
+> +
+> +  ldflags = [ "-s -w" ];
+> +
+> +  vendorHash = "sha256-3Y1izt6xLg7aNJNqIEXROxR3IGAIIeptHlnoYEcuLew=";
+> +
+> +  # Requires networking
+> +
 
-Result of `nixpkgs-review pr 278973` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- labwc-gtktheme
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+```suggestion
+```

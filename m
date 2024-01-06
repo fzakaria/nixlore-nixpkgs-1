@@ -1,17 +1,15 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 1.5.1 -> 1.6.1
-Date: Sat, 06 Jan 2024 11:09:21 +0000
-Message-ID: <279135.r1807343631@nixpkgs.nixlore.dev>
-In-Reply-To: <279135@nixpkgs.nixlore.dev>
-References: <279135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools-wrapper: fix static check platform
+Date: Sat, 06 Jan 2024 11:12:25 +0000
+Message-ID: <279097.c1879639644@nixpkgs.nixlore.dev>
+In-Reply-To: <279097@nixpkgs.nixlore.dev>
+References: <279097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279135#pullrequestreview-1807343631
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279097#issuecomment-1879639644
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: water-sucks <water-sucks@users.noreply.github.com>
+How is this related to  #279046? Is it just a coincidence that they were created within hours of each other?

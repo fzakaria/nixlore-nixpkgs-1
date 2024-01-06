@@ -1,112 +1,139 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] nvidiaCtkPackages: init
-Date: Sat, 06 Jan 2024 21:32:22 +0000
-Message-ID: <279235.patch.c6be9436a8b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] nvidia-container-toolkit: 1.9.0 -> 1.14.3
+Date: Sat, 06 Jan 2024 21:32:23 +0000
+Message-ID: <279235.patch.58d6c7d78fd1@nixpkgs.nixlore.dev>
 In-Reply-To: <279235@nixpkgs.nixlore.dev>
 References: <279235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279235/commits/c6be9436a8b20d9eba8f15fa6160b3f007ae243d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279235/commits/58d6c7d78fd10e75bdfc4604020702ca7241ffd8
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...this way we expose and allow overriding the symlinkJoin constituent components
+Also make configTemplate optional
 ---
- .../nvidia-container-toolkit/packages.nix     | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               | 34 +++++-----------
- 2 files changed, 49 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/applications/virtualization/nvidia-container-toolkit/packages.nix
+ .../nvidia-container-toolkit/default.nix      | 48 ++++++++++---------
+ .../nvidia-container-toolkit/packages.nix     |  5 ++
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 31 insertions(+), 23 deletions(-)
 
+diff --git a/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix b/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
+index 71fc18f0b327..1db5ba97f56c 100644
+--- a/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
++++ b/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
+@@ -6,7 +6,7 @@
+ , linkFarm
+ , writeShellScript
+ , containerRuntimePath
+-, configTemplate
++, configTemplate ? null
+ , libnvidia-container
+ }:
+ let
+@@ -25,22 +25,25 @@ let
+   '';
+ in
+ buildGoModule rec {
+-  pname = "container-toolkit/container-toolkit";
+-  version = "1.9.0";
++  pname = "container-toolkit";
++  version = "1.14.3";
+ 
+   src = fetchFromGitLab {
+     owner = "nvidia";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-b4mybNB5FqizFTraByHk5SCsNO66JaISj18nLgLN7IA=";
++    hash = "sha256-i2OWqP9HCccSEAlDlONTlwZOBV15uQFeLT5jEQTceyg=";
+   };
+ 
+   vendorHash = null;
+ 
++  inherit configTemplate;
+   postPatch = ''
+-    # replace the default hookDefaultFilePath to the $out path
+-    substituteInPlace cmd/nvidia-container-runtime/main.go \
+-      --replace '/usr/bin/nvidia-container-runtime-hook' '${placeholder "out"}/bin/nvidia-container-runtime-hook'
++    # Patch nvidiaCTKDefaultFilePath, nvidiaContainerRuntimeHookDefaultPath, etc
++    substituteInPlace internal/config/config.go pkg/nvcdi/lib.go \
++      --replace \
++        "/usr/bin" \
++        "$out/bin"
+   '';
+ 
+   ldflags = [ "-s" "-w" ];
+@@ -66,7 +69,13 @@ buildGoModule rec {
+     [ "-skip" "${builtins.concatStringsSep "|" skippedTests}" ];
+ 
+   postInstall = ''
+-    mkdir -p $out/etc/nvidia-container-runtime
++    if [[ -n "$configTemplate" ]] ; then
++      mkdir -p $out/etc/nvidia-container-runtime
++      cp "$configTemplate" $out/etc/nvidia-container-runtime/config.toml
++
++      substituteInPlace $out/etc/nvidia-container-runtime/config.toml \
++        --subst-var-by glibcbin ${lib.getBin glibc}
++    fi
+ 
+     # nvidia-container-runtime invokes docker-runc or runc if that isn't
+     # available on PATH.
+@@ -77,20 +86,15 @@ buildGoModule rec {
+     # podman, i.e., there's no need to have mutually exclusivity on what high
+     # level runtime can enable the nvidia runtime because each high level
+     # runtime has its own config.toml file.
+-    wrapProgram $out/bin/nvidia-container-runtime \
+-      --run "${warnIfXdgConfigHomeIsSet}" \
+-      --prefix PATH : ${isolatedContainerRuntimePath}:${libnvidia-container}/bin \
+-      --set-default XDG_CONFIG_HOME $out/etc
+-
+-    cp ${configTemplate} $out/etc/nvidia-container-runtime/config.toml
+-
+-    substituteInPlace $out/etc/nvidia-container-runtime/config.toml \
+-      --subst-var-by glibcbin ${lib.getBin glibc}
+-
+-    ln -s $out/bin/nvidia-container-{toolkit,runtime-hook}
+-
+-    wrapProgram $out/bin/nvidia-container-toolkit \
+-      --add-flags "-config ${placeholder "out"}/etc/nvidia-container-runtime/config.toml"
++    declare -a wrapRuncFlags
++    wrapRuncFlags+=(
++      --run "${warnIfXdgConfigHomeIsSet}"
++      --prefix PATH : ${isolatedContainerRuntimePath}:${libnvidia-container}/bin
++    )
++    if [[ -d "$out/etc" ]] ; then
++      wrapRuncFlags+=( --set-default XDG_CONFIG_HOME "$out/etc" )
++    fi
++    wrapProgram $out/bin/nvidia-container-runtime "''${wrapRuncFlags[@]}"
+   '';
+ 
+   meta = with lib; {
 diff --git a/pkgs/applications/virtualization/nvidia-container-toolkit/packages.nix b/pkgs/applications/virtualization/nvidia-container-toolkit/packages.nix
-new file mode 100644
-index 000000000000..d525cc78acfc
---- /dev/null
+index d525cc78acfc..ebc4c1c4e8c7 100644
+--- a/pkgs/applications/virtualization/nvidia-container-toolkit/packages.nix
 +++ b/pkgs/applications/virtualization/nvidia-container-toolkit/packages.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  newScope,
-+  docker,
-+  libnvidia-container,
-+  runc,
-+  symlinkJoin,
-+}:
-+
-+lib.makeScope newScope (
-+  self: {
-+
-+    nvidia-container-toolkit = self.callPackage ./. {
-+      containerRuntimePath = "${docker}/libexec/docker/docker";
-+      configTemplate = ../nvidia-docker/config.toml;
-+    };
-+    nvidia-container-toolkit-podman = self.nvidia-container-toolkit.override {
-+      containerRuntimePath = lib.getExe runc;
-+      configTemplate = ../nvidia-podman/config.toml;
+@@ -12,6 +12,11 @@ lib.makeScope newScope (
+ 
+     nvidia-container-toolkit = self.callPackage ./. {
+       containerRuntimePath = "${docker}/libexec/docker/docker";
 +    };
 +
-+    nvidia-docker = symlinkJoin {
-+      name = "nvidia-docker";
-+      paths = [
-+        libnvidia-container
-+        self.nvidia-docker-unwrapped
-+        self.nvidia-container-toolkit
-+      ];
-+    };
-+    nvidia-docker-unwrapped = self.callPackage ../nvidia-docker { };
-+
-+    nvidia-podman = symlinkJoin {
-+      name = "nvidia-podman";
-+      paths = [
-+        libnvidia-container
-+        self.nvidia-container-toolkit-podman
-+      ];
-+    };
-+  }
-+)
++    # Keeping around for compatibility.
++    # Setting the default `config.toml` is no longer necessary.
++    nvidia-container-toolkit-docker = self.nvidia-container-toolkit.override {
+       configTemplate = ../nvidia-docker/config.toml;
+     };
+     nvidia-container-toolkit-podman = self.nvidia-container-toolkit.override {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a9e9ba36d95e..2d3508f8ffac 100644
+index 2d3508f8ffac..cc733a077702 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24198,31 +24198,15 @@ with pkgs;
-   nv-codec-headers-11 = callPackage ../development/libraries/nv-codec-headers/11_x.nix { };
-   nv-codec-headers-12 = callPackage ../development/libraries/nv-codec-headers/12_x.nix { };
- 
--  mkNvidiaContainerPkg = { name, containerRuntimePath, configTemplate, additionalPaths ? [] }:
--    let
--      nvidia-container-toolkit = callPackage ../applications/virtualization/nvidia-container-toolkit {
--        inherit containerRuntimePath configTemplate;
--      };
--    in symlinkJoin {
--      inherit name;
--      paths = [
--        libnvidia-container
--        nvidia-container-toolkit
--      ] ++ additionalPaths;
--    };
--
--  nvidia-docker = mkNvidiaContainerPkg {
--    name = "nvidia-docker";
--    containerRuntimePath = "${docker}/libexec/docker/docker";
--    configTemplate = ../applications/virtualization/nvidia-docker/config.toml;
--    additionalPaths = [ (callPackage ../applications/virtualization/nvidia-docker { }) ];
--  };
--
--  nvidia-podman = mkNvidiaContainerPkg {
--    name = "nvidia-podman";
--    containerRuntimePath = "${runc}/bin/runc";
--    configTemplate = ../applications/virtualization/nvidia-podman/config.toml;
--  };
-+  nvidiaCtkPackages =
-+    callPackage ../applications/virtualization/nvidia-container-toolkit/packages.nix
-+      { };
-+  inherit (nvidiaCtkPackages)
-+    nvidia-container-toolkit
-+    nvidia-container-toolkit-podman
-+    nvidia-docker
-+    nvidia-podman
-+    ;
- 
-   nvidia-vaapi-driver = lib.hiPrio (callPackage ../development/libraries/nvidia-vaapi-driver { });
- 
+@@ -24203,7 +24203,6 @@ with pkgs;
+       { };
+   inherit (nvidiaCtkPackages)
+     nvidia-container-toolkit
+-    nvidia-container-toolkit-podman
+     nvidia-docker
+     nvidia-podman
+     ;

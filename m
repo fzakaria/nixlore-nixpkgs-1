@@ -1,47 +1,15 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] door-knocker: 0.4.1 -> 0.4.2
-Date: Sat, 06 Jan 2024 08:48:49 +0000
-Message-ID: <279115.patch.40fb5aa1139a@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] Merge pull request #277924 from NixOS/backport-277547-to-release-23.11
+Date: Sat, 06 Jan 2024 08:48:50 +0000
+Message-ID: <279115.patch.578e7f89d6ad@nixpkgs.nixlore.dev>
 In-Reply-To: <279115@nixpkgs.nixlore.dev>
 References: <279115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/40fb5aa1139a2ff3c2e19dc308ed1810e92d06ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/578e7f89d6ad99dc0eec3774a0237570cec2161c
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8547ba30a26c8d3610939a143be2968dbe5d872c)
----
- pkgs/by-name/do/door-knocker/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/do/door-knocker/package.nix b/pkgs/by-name/do/door-knocker/package.nix
-index 74fc5e6470cf..30e78a72ddd2 100644
---- a/pkgs/by-name/do/door-knocker/package.nix
-+++ b/pkgs/by-name/do/door-knocker/package.nix
-@@ -14,14 +14,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "door-knocker";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "tytan652";
-     repo = "door-knocker";
-     rev = finalAttrs.version;
--    hash = "sha256-cJmb/T156K+nISPQImBFkF3OMg/gPpgz0jGVM7gCbP8=";
-+    hash = "sha256-9kCEPo+rlR344uPGhuWxGq6dAPgyCFEQ1XPGkLfp/bA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -45,5 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ symphorien ];
-     platforms = platforms.linux;
-+    mainProgram = "door-knocker";
-   };
- })
+[nixlore: commit 578e7f89d6ad99dc0eec3774a0237570cec2161c is a merge and has no patch of its own.]

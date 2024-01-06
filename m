@@ -1,36 +1,51 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] nixos/singularity: disable setuid for apptainer
-Date: Sat, 06 Jan 2024 21:32:20 +0000
-Message-ID: <279235.patch.5f4b6ea5dde8@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] nvidia-docker: unbreak the runc symlink
+Date: Sat, 06 Jan 2024 21:32:21 +0000
+Message-ID: <279235.patch.1e1eb8ba6ee7@nixpkgs.nixlore.dev>
 In-Reply-To: <279235@nixpkgs.nixlore.dev>
 References: <279235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279235/commits/5f4b6ea5dde8b0153f416c78519d877ab1224f91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279235/commits/1e1eb8ba6ee7e3428599a27b1b81e2e1be41b4fa
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/singularity.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../virtualization/nvidia-container-toolkit/default.nix   | 8 ++++++++
+ pkgs/top-level/all-packages.nix                           | 2 +-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/programs/singularity.nix b/nixos/modules/programs/singularity.nix
-index 9fd37e1793a7..7f285ab05537 100644
---- a/nixos/modules/programs/singularity.nix
-+++ b/nixos/modules/programs/singularity.nix
-@@ -61,7 +61,12 @@ in
-     };
-     enableSuid = mkOption {
-       type = types.bool;
--      default = true;
-+      # SingularityCE requires SETUID for most things. Apptainer prefers user
-+      # namespaces, e.g. `apptainer exec --nv` would fail if built
-+      # `--with-suid`:
-+      # > `FATAL: nvidia-container-cli not allowed in setuid mode`
-+      default = cfg.package.projectName != "apptainer";
-+      defaultText = literalExpression ''config.services.singularity.package.projectName != "apptainer"'';
-       example = false;
-       description = mdDoc ''
-         Whether to enable the SUID support of Singularity/Apptainer.
+diff --git a/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix b/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
+index a174c3031227..71fc18f0b327 100644
+--- a/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
++++ b/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
+@@ -47,6 +47,14 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
++  preConfigure = ''
++    # Ensure the runc symlink isn't broken:
++    if ! readlink --quiet --canonicalize-existing "${isolatedContainerRuntimePath}/runc" ; then
++      echo "${isolatedContainerRuntimePath}/runc: broken symlink" >&2
++      exit 1
++    fi
++  '';
++
+   checkFlags =
+     let
+       skippedTests = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cf26b1d1c5d0..a9e9ba36d95e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24213,7 +24213,7 @@ with pkgs;
+ 
+   nvidia-docker = mkNvidiaContainerPkg {
+     name = "nvidia-docker";
+-    containerRuntimePath = "${docker}/libexec/docker/runc";
++    containerRuntimePath = "${docker}/libexec/docker/docker";
+     configTemplate = ../applications/virtualization/nvidia-docker/config.toml;
+     additionalPaths = [ (callPackage ../applications/virtualization/nvidia-docker { }) ];
+   };

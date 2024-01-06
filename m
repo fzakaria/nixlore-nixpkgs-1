@@ -1,42 +1,20 @@
-From: "IogaMaster" <iogamastercode@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leaf: 0.1.0 -> 0.2.0
-Date: Sat, 06 Jan 2024 01:38:13 +0000
-Message-ID: <279052.patch.39c648229782@nixpkgs.nixlore.dev>
-In-Reply-To: <279052@nixpkgs.nixlore.dev>
-References: <279052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] just: 1.16.0 -> 1.17.0
+Date: Sat, 06 Jan 2024 01:50:51 +0000
+Message-ID: <279053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279052/commits/39c6482297824a32db18c2f93bb4111a1f3a5c05
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279053
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/leaf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #275552.
 
-diff --git a/pkgs/by-name/le/leaf/package.nix b/pkgs/by-name/le/leaf/package.nix
-index 48055ae97c23..a88295224be9 100644
---- a/pkgs/by-name/le/leaf/package.nix
-+++ b/pkgs/by-name/le/leaf/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "leaf";
--  version = "0.1.0";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "IogaMaster";
-     repo = "leaf";
-     rev = "v${version}";
--    hash = "sha256-FbvXH0DXA+XvZuWZ7iJi4PqgoPv5qy5SWdXFlfBSmlM=";
-+    hash = "sha256-y0NO9YcOO7T7Cqc+/WeactwBAkeUqdCca87afOlO1Bk=";
-   };
- 
--  cargoHash = "sha256-CsO3JzL5IqxGpj9EbbuDmmarzYpLFmmekX0W9mAQSzI=";
-+  cargoHash = "sha256-2I0XusAI98WLzGcwEorPmtcK3VkpwpkIn0JKwn3gT1c=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.CoreFoundation
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279053
+base-commit: 2c62cf9c53d795bf71fcf7506babb2e3b546d182

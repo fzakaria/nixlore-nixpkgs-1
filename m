@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 16.5.3 -> 16.5.4
-Date: Sat, 06 Jan 2024 04:05:04 +0000
-Message-ID: <279044.merged.1704513904@nixpkgs.nixlore.dev>
-In-Reply-To: <279044@nixpkgs.nixlore.dev>
-References: <279044@nixpkgs.nixlore.dev>
+Subject: Re: [staging-next] Build failure: krita
+Date: Sat, 06 Jan 2024 04:12:57 +0000
+Message-ID: <279054.c1879530795@nixpkgs.nixlore.dev>
+In-Reply-To: <279054@nixpkgs.nixlore.dev>
+References: <279054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279044
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279054#issuecomment-1879530795
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 338a8dc6c108e5cae1e2d24dc131bdef4f6e24c1.
+[Bump SIP ABI version to 12.8 (2d71c476) · Commits · Graphics / Krita · GitLab](https://invent.kde.org/graphics/krita/-/commit/2d71c47661d43a4e3c1ab0c27803de980bdf2bb2) will probably fix this, I can test and open a PR targeting staging-next (or should I target master?)

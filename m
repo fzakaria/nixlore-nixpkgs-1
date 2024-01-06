@@ -1,42 +1,38 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] freshrss: cleanup + runHook
-Date: Sat, 06 Jan 2024 21:38:23 +0000
-Message-ID: <279236.patch.fccb399c57fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] julia_16-bin: 1.6.6 -> 1.6.7
+Date: Sat, 06 Jan 2024 21:38:24 +0000
+Message-ID: <279236.patch.82c3e3bcde86@nixpkgs.nixlore.dev>
 In-Reply-To: <279236@nixpkgs.nixlore.dev>
 References: <279236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/fccb399c57fc663bc90fa9b7513de3aea4086ad1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/82c3e3bcde86808c3b1dc87bc42b2b4801e4bbd9
 X-GitHub-Login: magicmonty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 303c78a655ebcd54daa9e620d7fa8fdeebfaff99)
+(cherry picked from commit 1d6afa959b6132a5508f6a37f029d87249e341d7)
 ---
- pkgs/servers/web-apps/freshrss/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/julia/1.6-bin.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/freshrss/default.nix b/pkgs/servers/web-apps/freshrss/default.nix
-index 8a8502ad823b..60380c0e56dd 100644
---- a/pkgs/servers/web-apps/freshrss/default.nix
-+++ b/pkgs/servers/web-apps/freshrss/default.nix
-@@ -3,7 +3,6 @@
- , fetchFromGitHub
- , nixosTests
- , php
--, pkgs
- }:
+diff --git a/pkgs/development/compilers/julia/1.6-bin.nix b/pkgs/development/compilers/julia/1.6-bin.nix
+index cf72457a1434..68cb9189e952 100644
+--- a/pkgs/development/compilers/julia/1.6-bin.nix
++++ b/pkgs/development/compilers/julia/1.6-bin.nix
+@@ -2,12 +2,12 @@
  
- stdenvNoCC.mkDerivation rec {
-@@ -31,8 +30,10 @@ stdenvNoCC.mkDerivation rec {
-   '';
+ stdenv.mkDerivation rec {
+   pname = "julia-bin";
+-  version = "1.6.6";
++  version = "1.6.7";
  
-   installPhase = ''
-+    runHook preInstall
-     mkdir -p $out
-     cp -vr * $out/
-+    runHook postInstall
-   '';
+   src = {
+     x86_64-linux = fetchurl {
+       url = "https://julialang-s3.julialang.org/bin/linux/x64/${lib.versions.majorMinor version}/julia-${version}-linux-x86_64.tar.gz";
+-      sha256 = "0ia9a4h7w0n5rg57fkl1kzcyj500ymfwq3qsd2r7l82288dgfpy2";
++      sha256 = "sha256-bEUi1ZXky80AFXrEWKcviuwBdXBT0gc/mdqjnkQrKjY=";
+     };
+   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
  
-   meta = with lib; {

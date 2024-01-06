@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] goxel: 0.12.0 -> 0.13.0
-Date: Sat, 06 Jan 2024 08:48:56 +0000
-Message-ID: <279115.patch.167ea1a9685a@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] fava: 1.26.2 -> 1.26.3
+Date: Sat, 06 Jan 2024 08:48:57 +0000
+Message-ID: <279115.patch.13d0ec838741@nixpkgs.nixlore.dev>
 In-Reply-To: <279115@nixpkgs.nixlore.dev>
 References: <279115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/167ea1a9685a87dd9282b36dc94dc715c09d7474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/13d0ec838741f87211e00de40ab33e2f07c7fb57
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d27086d24c0a4509e31eb8f5498e6eebbb697769)
+https://github.com/beancount/fava/releases/tag/v1.26.3
+(cherry picked from commit ea54d77bc8e8a79490240693b2eca4cc82ede7a6)
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/applications/graphics/goxel/default.nix | 4 ++--
+ pkgs/applications/office/fava/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/goxel/default.nix b/pkgs/applications/graphics/goxel/default.nix
-index 16b3a8c5037b..3e83ae777783 100644
---- a/pkgs/applications/graphics/goxel/default.nix
-+++ b/pkgs/applications/graphics/goxel/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
+index 2e869daff532..714feb8ab495 100644
+--- a/pkgs/applications/office/fava/default.nix
++++ b/pkgs/applications/office/fava/default.nix
+@@ -2,12 +2,12 @@
  
- stdenv.mkDerivation rec {
-   pname = "goxel";
--  version = "0.12.0";
-+  version = "0.13.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "fava";
+-  version = "1.26.2";
++  version = "1.26.3";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "guillaumechereau";
-     repo = "goxel";
-     rev = "v${version}";
--    hash = "sha256-taDe5xJU6ijikHaSMDYs/XE2O66X3J7jOKWzbj7hrN0=";
-+    hash = "sha256-mB4ln2uIhK/hsX+hUpeZ8H4aumaAUl5vaFkqolJtLRg=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-+rMuVfe6BDAcZgJkBb18YLFZirOBfad6WGbWtAT21uI=";
++    hash = "sha256-HjMcNZ+VV5PdTIW3q6Ja/gFIZl6xXDxk0pUCyIX4dPM=";
    };
  
-   nativeBuildInputs = [ scons pkg-config wrapGAppsHook ];
+   nativeBuildInputs = with python3.pkgs; [ setuptools-scm ];

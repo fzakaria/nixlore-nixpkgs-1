@@ -1,49 +1,50 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [backport release-23.11] just: 1.16.0 -> 1.22.0
-Date: Sat, 06 Jan 2024 18:25:19 +0000
-Message-ID: <279211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.zope-*: rename from zope_*
+Date: Sat, 06 Jan 2024 18:25:20 +0000
+Message-ID: <279208.c1879775400@nixpkgs.nixlore.dev>
+In-Reply-To: <279208@nixpkgs.nixlore.dev>
+References: <279208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279211
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279208#issuecomment-1879775400
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Result of `nixpkgs-review pr 279208` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-From #275552 #276567 #277482 #277663 #278880
+  32 packages built:
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279211
-base-commit: e496da52a549ba504917800da225c661e622db64
+- python310Packages.zope-copy
+- python310Packages.zope-copy.dist
+- python310Packages.zope-event
+- python310Packages.zope-event.dist
+- python310Packages.zope-filerepresentation
+- python310Packages.zope-filerepresentation.dist
+- python310Packages.zope-interface
+- python310Packages.zope-interface.dist
+- python310Packages.zope-location
+- python310Packages.zope-location.dist
+- python310Packages.zope-schema
+- python310Packages.zope-schema.dist
+- python310Packages.zope-size
+- python310Packages.zope-size.dist
+- python310Packages.zope-testrunner
+- python310Packages.zope-testrunner.dist
+- python311Packages.zope-copy
+- python311Packages.zope-copy.dist
+- python311Packages.zope-event
+- python311Packages.zope-event.dist
+- python311Packages.zope-filerepresentation
+- python311Packages.zope-filerepresentation.dist
+- python311Packages.zope-interface
+- python311Packages.zope-interface.dist
+- python311Packages.zope-location
+- python311Packages.zope-location.dist
+- python311Packages.zope-schema
+- python311Packages.zope-schema.dist
+- python311Packages.zope-size
+- python311Packages.zope-size.dist
+- python311Packages.zope-testrunner
+- python311Packages.zope-testrunner.dist

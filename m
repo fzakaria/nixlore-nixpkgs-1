@@ -1,60 +1,51 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/20] vigra: fix build with openexr 3
-Date: Sat, 06 Jan 2024 03:20:06 +0000
-Message-ID: <279061.patch.b84fba97f6ec@nixpkgs.nixlore.dev>
-In-Reply-To: <279061@nixpkgs.nixlore.dev>
-References: <279061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bws: 0.3.0 -> 0.4.0
+Date: Sat, 06 Jan 2024 03:34:31 +0000
+Message-ID: <279062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279061/commits/b84fba97f6ecd95cd5b674b98c296dba5cac2663
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279062
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/vigra/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/vigra/default.nix b/pkgs/development/libraries/vigra/default.nix
-index 320b43f0e51b..3a7c84cc3165 100644
---- a/pkgs/development/libraries/vigra/default.nix
-+++ b/pkgs/development/libraries/vigra/default.nix
-@@ -1,12 +1,12 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchurl
- , boost
- , cmake
- , fftw
- , fftwSinglePrec
- , hdf5
--, ilmbase
- , libjpeg
- , libpng
- , libtiff
-@@ -28,7 +28,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-pFANoT00Wkh1/Dyd2x75IVTfyaoVA7S86tafUSr29Og=";
-   };
- 
--  env.NIX_CFLAGS_COMPILE = "-I${ilmbase.dev}/include/OpenEXR";
-+  patches = [
-+    # Support OpenEXR 3.x
-+    # https://github.com/ukoethe/vigra/issues/496
-+    (fetchurl {
-+      url = "https://src.fedoraproject.org/rpms/vigra/raw/25fc581843ceffa0a7240cc5fed79f4af3fc94aa/f/vigra-openexr3.patch";
-+      hash = "sha256-L6S7nEgR6duqIgg816+EAp6jKbzxiF/lGOThWJb/4Vw=";
-+    })
-+  ];
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [
-@@ -36,7 +43,6 @@ stdenv.mkDerivation rec {
-     fftw
-     fftwSinglePrec
-     hdf5
--    ilmbase
-     libjpeg
-     libpng
-     libtiff
+https://github.com/bitwarden/sdk/compare/bws-v0.3.0...bws-v0.4.0
+
+Upstream now uses git dependencies and vendors `openssl`, which requires `perl` while building
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279062
+base-commit: 5d04f4477217fee4cda4af0304fc472d6595653d

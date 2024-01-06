@@ -1,19 +1,27 @@
-From: "tel" <tel@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: grafana on aarch64-darwin
-Date: Sat, 06 Jan 2024 18:14:12 +0000
-Message-ID: <273998.c1879772887@nixpkgs.nixlore.dev>
-In-Reply-To: <273998@nixpkgs.nixlore.dev>
-References: <273998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] heimdal: 7.8.0 -> 7.8.0-unstable-2023-11-29, large cleanup
+Date: Sat, 06 Jan 2024 20:02:37 +0000
+Message-ID: <273807.rc1443846907@nixpkgs.nixlore.dev>
+In-Reply-To: <273807.rc1428814298@nixpkgs.nixlore.dev>
+References: <273807@nixpkgs.nixlore.dev> <273807.rc1428814298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273998#issuecomment-1879772887
-X-GitHub-Login: tel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273807#discussion_r1443846907
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! That’s helpful to know.
+> diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
+> @@ -1,65 +1,119 @@
+> [...]
+> +    unzip
+> +    which
+> +  ];
+>  
+> -  ## ugly, X should be made an option
+>    configureFlags = [
+>      "--sysconfdir=/etc"
+>      "--localstatedir=/var"
 
-I didn’t check upstream, I’m not super familiar with Grafana or Go. Was just doing a quick prototype and was able to get it working with nixpkgs just before your commit but not after.
-
-We’re not moving forward with the prototype so I’m probably not going to keep looking on this issue.
+I'm not able to reproduce the `/var/user` thing. I've tried grepping through `result` with `rg --binary "/var/user"`. Do you mind writing up the commands you used to find these?

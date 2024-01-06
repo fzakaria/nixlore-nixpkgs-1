@@ -1,15 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PrismLauncher doesnt launch MineCraft anymore on 23.11
-Date: Sat, 06 Jan 2024 09:58:48 +0000
-Message-ID: <279003.c1879621023@nixpkgs.nixlore.dev>
-In-Reply-To: <279003@nixpkgs.nixlore.dev>
-References: <279003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comet-gog: init at 0-unstable-2024-05-25
+Date: Sat, 06 Jan 2024 10:02:16 +0000
+Message-ID: <278800.rc1443677850@nixpkgs.nixlore.dev>
+In-Reply-To: <278800.rc1443650645@nixpkgs.nixlore.dev>
+References: <278800@nixpkgs.nixlore.dev> <278800.rc1443650645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279003#issuecomment-1879621023
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278800#discussion_r1443677850
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Go into your Prism Launcher settings and update the Java runtime, by clicking Auto-detect. If you have per-instance overrides, make sure to do the same in your instance settings.
+> diff --git a/pkgs/by-name/co/comet/package.nix b/pkgs/by-name/co/comet/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    description = "Open Source implementation of GOG Galaxy's Communication Service";
+> +    homepage = "https://github.com/imLinguin/comet";
+> +    license = lib.licenses.gpl3Plus;
+> +    mainProgram = "comet";
+> +    maintainers = with lib.maintainers; [ tomasajt ];
+
+`buildPythonApplication` automatically inherits the `meta.platforms` from `python3` and AFAIK this app has support for all of those platforms

@@ -1,25 +1,31 @@
 From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ryzen_smu: init at 0.1.5, ryzen_monitor_ng: init at 2.0.5
-Date: Sat, 06 Jan 2024 01:04:10 +0000
-Message-ID: <271342.rc1443550184@nixpkgs.nixlore.dev>
-In-Reply-To: <271342.rc1442525497@nixpkgs.nixlore.dev>
-References: <271342@nixpkgs.nixlore.dev> <271342.rc1442525497@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jan 2024 01:05:33 +0000
+Message-ID: <271342.rc1443550350@nixpkgs.nixlore.dev>
+In-Reply-To: <271342.rc1442528820@nixpkgs.nixlore.dev>
+References: <271342@nixpkgs.nixlore.dev> <271342.rc1442528820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#discussion_r1443550184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#discussion_r1443550350
 X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ryzen-monitor-ng/default.nix b/pkgs/os-specific/linux/ryzen-monitor-ng/default.nix
-> @@ -0,0 +1,45 @@
-> +{ lib, stdenv, fetchFromGitHub }:
+> diff --git a/nixos/modules/programs/ryzen-monitor-ng.nix b/nixos/modules/programs/ryzen-monitor-ng.nix
+> @@ -0,0 +1,39 @@
+> [...]
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "ryzen_monitor_ng";
-> +  version = "2.0.5";
+> +        WARNING: Damage cause by use of your AMD processor outside of official AMD specifications or outside of factory settings are not covered under any AMD product warranty and may not be covered by your board or system manufacturer's warranty.
+> +      '');
+> +    };
+> +
+> +  };
+> +
+> +  config = mkIf cfg.enable (mkMerge [
 
-Agree. We are using repo heads.
+Copy paste from another package.
 
-It also says to keep the latest upstream version: `2.0.5-unstable-2023-11-05`
+That's a terrible reason : P
+
+I'm going to read up on it now.

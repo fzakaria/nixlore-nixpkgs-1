@@ -1,58 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.asyncstdlib: refactor
-Date: Sat, 06 Jan 2024 07:49:52 +0000
-Message-ID: <279100.patch.8e5d6afe9e5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.asyncstdlib: 3.10.9 -> 3.12.0
+Date: Sat, 06 Jan 2024 07:55:24 +0000
+Message-ID: <279100.c1879586965@nixpkgs.nixlore.dev>
 In-Reply-To: <279100@nixpkgs.nixlore.dev>
 References: <279100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279100/commits/8e5d6afe9e5c24b369cca75c69acf7e3a1f3cec6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279100#issuecomment-1879586965
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/asyncstdlib/default.nix            | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+Result of `nixpkgs-review pr 279100` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/asyncstdlib/default.nix b/pkgs/development/python-modules/asyncstdlib/default.nix
-index 34132f77afb5..e6b2a2769331 100644
---- a/pkgs/development/python-modules/asyncstdlib/default.nix
-+++ b/pkgs/development/python-modules/asyncstdlib/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, typing-extensions
- , flit-core
- , pytestCheckHook
- , pythonOlder
-@@ -10,13 +9,13 @@
- buildPythonPackage rec {
-   pname = "asyncstdlib";
-   version = "3.12.0";
--  format = "pyproject";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "maxfischer2781";
--    repo = pname;
-+    repo = "asyncstdlib";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-ZINCpUtwXZxGTMolfyZh5cBFZV0h7ODhsRcmkRzBTEI=";
-   };
-@@ -25,10 +24,6 @@ buildPythonPackage rec {
-     flit-core
-   ];
- 
--  propagatedBuildInputs = [
--    typing-extensions
--  ];
--
-   nativeCheckInputs = [
-     pytestCheckHook
-   ];
+  16 packages built:
+
+- python310Packages.asyncstdlib
+- python310Packages.asyncstdlib.dist
+- python310Packages.denonavr
+- python310Packages.denonavr.dist
+- python310Packages.icontract
+- python310Packages.icontract.dist
+- python310Packages.pylddwrap
+- python310Packages.pylddwrap.dist
+- python311Packages.asyncstdlib
+- python311Packages.asyncstdlib.dist
+- python311Packages.denonavr
+- python311Packages.denonavr.dist
+- python311Packages.icontract
+- python311Packages.icontract.dist
+- python311Packages.pylddwrap
+- python311Packages.pylddwrap.dist

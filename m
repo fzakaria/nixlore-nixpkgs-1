@@ -1,19 +1,17 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "birkb" <birkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capslock: init at 0.1.1
-Date: Sat, 06 Jan 2024 07:35:34 +0000
-Message-ID: <278968.c1879583426@nixpkgs.nixlore.dev>
-In-Reply-To: <278968@nixpkgs.nixlore.dev>
-References: <278968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] drbd: 9.19.1 -> 9.27.0 (utils), 9.2.7 kernel driver added
+Date: Sat, 06 Jan 2024 08:05:05 +0000
+Message-ID: <278984.c1879588771@nixpkgs.nixlore.dev>
+In-Reply-To: <278984@nixpkgs.nixlore.dev>
+References: <278984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278968#issuecomment-1879583426
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278984#issuecomment-1879588771
+X-GitHub-Login: birkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> the maintainer entry looks good. but please follow our commit conventions and try keeping a atomic commit history. For example the commit adding your self as maintainer should be called `maintainers: add birkb` and things like package updates should be called `$package: $old_versoin -> $new_version`
 
-  1 package built:
-
-- capslock
+Hi Janik, i have [tried](https://github.com/NixOS/nixpkgs/pull/278449#issuecomment-1876881859) it... :grin:

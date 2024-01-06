@@ -1,10 +1,12 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "Nathan Henrie" <nate@n8henrie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovide: fix build for aarch64-darwin
-Date: Sat, 06 Jan 2024 15:51:34 +0000
-Message-ID: <279185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovide: fix build for aarch64-darwin
+Date: Sat, 06 Jan 2024 15:51:35 +0000
+Message-ID: <279185.patch.e2bb36a115cf@nixpkgs.nixlore.dev>
+In-Reply-To: <279185@nixpkgs.nixlore.dev>
+References: <279185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279185/commits/e2bb36a115cfa0948c169c5d3566da6a1d695d42
 X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,52 @@ Content-Transfer-Encoding: 8bit
 
 Thanks to @wegank for https://github.com/NixOS/nixpkgs/pull/274839/files
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This also reenables checks, which pass once given access to neovim.
 ---
+ .../applications/editors/neovim/neovide/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279185
-base-commit: 7e35e2666883332e83bcddb05f392497e82172b6
+diff --git a/pkgs/applications/editors/neovim/neovide/default.nix b/pkgs/applications/editors/neovim/neovide/default.nix
+index 0142fde1726f..9f6e2a3f0739 100644
+--- a/pkgs/applications/editors/neovim/neovide/default.nix
++++ b/pkgs/applications/editors/neovim/neovide/default.nix
+@@ -6,6 +6,7 @@
+ , fetchgit
+ , runCommand
+ , gn
++, neovim
+ , ninja
+ , makeWrapper
+ , pkg-config
+@@ -67,11 +68,7 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+     removeReferencesTo
+   ] ++ lib.optionals stdenv.isDarwin [ xcbuild ];
+ 
+-  # All tests passes but at the end cargo prints for unknown reason:
+-  #   error: test failed, to rerun pass '--bin neovide'
+-  # Increasing the loglevel did not help. In a nix-shell environment
+-  # the failure do not occure.
+-  doCheck = false;
++  nativeCheckInputs = [ neovim ];
+ 
+   buildInputs = [
+     SDL2
+@@ -81,6 +78,11 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+     darwin.apple_sdk.frameworks.AppKit
+   ];
+ 
++  env = lib.optionalAttrs stdenv.isDarwin {
++    # Work around https://github.com/NixOS/nixpkgs/issues/166205
++    NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
++  };
++
+   postFixup = let
+     libPath = lib.makeLibraryPath ([
+       libglvnd
+@@ -117,6 +119,5 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ ck3d multisn8 ];
+     platforms = platforms.all;
+-    badPlatforms = platforms.darwin;
+   };
+ }

@@ -1,15 +1,15 @@
 From: "magicmonty" <magicmonty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_017/100]_Merge_pull_request_#277413_from_adamcstephens/b?= =?utf-8?q?ackport-277235-to-rele=E2=80=A6?=
-Date: Sat, 06 Jan 2024 21:38:19 +0000
-Message-ID: <279236.patch.00278fb7efa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] Merge pull request #277376 from NixOS/backport-276228-to-release-23.11
+Date: Sat, 06 Jan 2024 21:38:20 +0000
+Message-ID: <279236.patch.f48533293ca5@nixpkgs.nixlore.dev>
 In-Reply-To: <279236@nixpkgs.nixlore.dev>
 References: <279236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/00278fb7efa9d8b3457638d7577e96b7a549d59c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/f48533293ca59a2fb610b012e5f5019f27d8bd09
 X-GitHub-Login: magicmonty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 00278fb7efa9d8b3457638d7577e96b7a549d59c is a merge and has no patch of its own.]
+[nixlore: commit f48533293ca59a2fb610b012e5f5019f27d8bd09 is a merge and has no patch of its own.]

@@ -1,60 +1,49 @@
-From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
+From: "kouyk" <kouyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] changedetection-io: 0.45.9 -> 0.45.13
-Date: Sat, 06 Jan 2024 18:40:26 +0000
-Message-ID: <279212.patch.a77a12229b31@nixpkgs.nixlore.dev>
-In-Reply-To: <279212@nixpkgs.nixlore.dev>
-References: <279212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] joplin-desktop: 2.13.12 -> 2.13.13
+Date: Sat, 06 Jan 2024 18:44:26 +0000
+Message-ID: <279213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279212/commits/a77a12229b31f3826c02fd7111cbb4da4a086809
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279213
+X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/changedetection-io/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/web-apps/changedetection-io/default.nix b/pkgs/servers/web-apps/changedetection-io/default.nix
-index a162448e637e..b9156d2e5b7d 100644
---- a/pkgs/servers/web-apps/changedetection-io/default.nix
-+++ b/pkgs/servers/web-apps/changedetection-io/default.nix
-@@ -5,19 +5,19 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "changedetection-io";
--  version = "0.45.9";
-+  version = "0.45.14";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "dgtlmoon";
-     repo = "changedetection.io";
-     rev = version;
--    hash = "sha256-xiKXp9DBaiSteqZwQLZ4zLwT5MeETJx01rKRrWGYioc=";
-+    hash = "sha256-O+kWivVc/FZmIDjOE/fsUccrOyHrQ8GakjulEnm4w88=";
-   };
- 
-   postPatch = ''
-     substituteInPlace requirements.txt \
--      --replace "apprise~=1.6.0" "apprise" \
-+      --replace "apprise~=1.7.1" "apprise" \
-       --replace "cryptography~=3.4" "cryptography" \
-       --replace "dnspython~=2.4" "dnspython" \
-       --replace "pytest ~=7.2" "" \
-@@ -47,6 +47,7 @@ python3.pkgs.buildPythonApplication rec {
-     jinja2-time
-     jsonpath-ng
-     jq
-+    loguru
-     lxml
-     paho-mqtt
-     pillow
-@@ -76,5 +77,6 @@ python3.pkgs.buildPythonApplication rec {
-     changelog = "https://github.com/dgtlmoon/changedetection.io/releases/tag/${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ mikaelfangel ];
-+    mainProgram = "changedetection.io";
-   };
- }
+https://github.com/laurent22/joplin/releases/tag/v2.13.13
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279213
+base-commit: 4166d6026065b381ae0bb43ed10fcba2103238c4

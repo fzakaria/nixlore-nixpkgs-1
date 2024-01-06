@@ -1,41 +1,52 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] stdenv: rebuild gettext with working iconv
-Date: Sat, 06 Jan 2024 17:13:20 +0000
-Message-ID: <279197.patch.55f99bd850e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] gettext: implement clang 18 on Darwin workaround
+Date: Sat, 06 Jan 2024 17:13:21 +0000
+Message-ID: <279197.patch.a1a80a8033b6@nixpkgs.nixlore.dev>
 In-Reply-To: <279197@nixpkgs.nixlore.dev>
 References: <279197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279197/commits/55f99bd850e959632ae81184ee178bd847b90296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279197/commits/a1a80a8033b6bb5da56affad4bae9dc0693716b3
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/linux/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../development/libraries/gettext/default.nix | 23 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index b8111f34e30a..e5a225f15838 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -385,6 +385,9 @@ in
-             configureFlags = (a.configureFlags or []) ++ [
-               "--with-native-system-header-dir=/include"
-               "--with-build-sysroot=${lib.getDev self.stdenv.cc.libc}"
-+              # Don't assume that `gettext` was built with iconv support, since we don't have
-+              # our own `glibc` yet.
-+              "--disable-nls"
-             ];
+diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
+index bd3070d82efe..c5ca4a932fe6 100644
+--- a/pkgs/development/libraries/gettext/default.nix
++++ b/pkgs/development/libraries/gettext/default.nix
+@@ -47,10 +47,25 @@ stdenv.mkDerivation rec {
+   ];
  
-             # This is a separate phase because gcc assembles its phase scripts
-@@ -507,7 +510,7 @@ in
-     overrides = self: super: rec {
-       inherit (prevStage)
-         ccWrapperStdenv
--        binutils coreutils gnugrep gettext
-+        binutils coreutils gnugrep
-         perl patchelf linuxHeaders gnum4 bison libidn2 libunistring libxcrypt;
-         # We build a special copy of libgmp which doesn't use libstdc++, because
-         # xgcc++'s libstdc++ references the bootstrap-files (which is what
+   postPatch = ''
+-   substituteAllInPlace gettext-runtime/src/gettext.sh.in
+-   substituteInPlace gettext-tools/projects/KDE/trigger --replace "/bin/pwd" pwd
+-   substituteInPlace gettext-tools/projects/GNOME/trigger --replace "/bin/pwd" pwd
+-   substituteInPlace gettext-tools/src/project-id --replace "/bin/pwd" pwd
++    # Older versions of gettext come with a copy of `extern-inline.m4` that is not compatible with clang 18.
++    # When a project uses gettext + autoreconfPhase, autoreconfPhase will invoke `autopoint -f`, which will
++    # replace whatever (probably compatible) version of `extern-inline.m4` with one that probalby won’t work
++    # because `autopoint` will copy the autoconf macros from the project’s required version of gettext.
++    # Fixing this requires replacing all the older copies of the problematic file with a new one.
++    #
++    # This is ugly, but it avoids requiring workarounds in every package using gettext and autoreconfPhase.
++    declare -a oldFiles=($(tar tf gettext-tools/misc/archive.dir.tar | grep '^gettext-0\.[19].*/extern-inline.m4'))
++    oldFilesDir=$(mktemp -d)
++    for oldFile in "''${oldFiles[@]}"; do
++      mkdir -p "$oldFilesDir/$(dirname "$oldFile")"
++      cp gettext-tools/gnulib-m4/extern-inline.m4 "$oldFilesDir/$oldFile"
++    done
++    tar uf gettext-tools/misc/archive.dir.tar -C "$oldFilesDir" "''${oldFiles[@]}"
++
++    substituteAllInPlace gettext-runtime/src/gettext.sh.in
++    substituteInPlace gettext-tools/projects/KDE/trigger --replace "/bin/pwd" pwd
++    substituteInPlace gettext-tools/projects/GNOME/trigger --replace "/bin/pwd" pwd
++    substituteInPlace gettext-tools/src/project-id --replace "/bin/pwd" pwd
+   '' + lib.optionalString stdenv.hostPlatform.isCygwin ''
+     sed -i -e "s/\(cldr_plurals_LDADD = \)/\\1..\/gnulib-lib\/libxml_rpl.la /" gettext-tools/src/Makefile.in
+     sed -i -e "s/\(libgettextsrc_la_LDFLAGS = \)/\\1..\/gnulib-lib\/libxml_rpl.la /" gettext-tools/src/Makefile.in

@@ -1,15 +1,40 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] Merge staging-next-23.11 into staging-23.11
-Date: Sat, 06 Jan 2024 10:45:36 +0000
-Message-ID: <279139.patch.6bbceb4ebd6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] vim: 9.0.2048 -> 9.0.2116
+Date: Sat, 06 Jan 2024 10:45:37 +0000
+Message-ID: <279139.patch.66ea8309aecc@nixpkgs.nixlore.dev>
 In-Reply-To: <279139@nixpkgs.nixlore.dev>
 References: <279139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279139/commits/6bbceb4ebd6ee21eca7dd087f6cff01ec9bde35f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279139/commits/66ea8309aecc2942f498752f64ba4605284bf3bc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6bbceb4ebd6ee21eca7dd087f6cff01ec9bde35f is a merge and has no patch of its own.]
+See also: https://www.openwall.com/lists/oss-security/2023/11/16/1
+
+(cherry picked from commit 796079b2987b6910bd6f89e07c03da2196c3b706)
+---
+ pkgs/applications/editors/vim/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
+index 83d61b37bfc6..b392cc0aa565 100644
+--- a/pkgs/applications/editors/vim/common.nix
++++ b/pkgs/applications/editors/vim/common.nix
+@@ -1,12 +1,12 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "9.0.2048";
++  version = "9.0.2116";
+ 
+   src = fetchFromGitHub {
+     owner = "vim";
+     repo = "vim";
+     rev = "v${version}";
+-    hash = "sha256-zR2iPiD4/gf5BnxYoe3cx2ebGWE1P2bY4Cg15gveFgg=";
++    hash = "sha256-ZKcNg/RrjvEsxpIcTjzQYi1xig3zLeTV+PXaBb4gUuM=";
+   };
+ 
+   enableParallelBuilding = true;

@@ -1,32 +1,58 @@
 From: "Guillaume Maudoux" <guillaume.maudoux@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] bazel_7: rename protobuf test lockfile, part 2
-Date: Sat, 06 Jan 2024 08:49:51 +0000
-Message-ID: <279115.patch.e991b2b54a4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] bazel_7: darwin (sandbox) fixes
+Date: Sat, 06 Jan 2024 08:49:52 +0000
+Message-ID: <279115.patch.918e81950b74@nixpkgs.nixlore.dev>
 In-Reply-To: <279115@nixpkgs.nixlore.dev>
 References: <279115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/e991b2b54a4b09224816bc1dc2f3237ece892aab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/918e81950b74673512b3d27a271e20840cc54293
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7dd831bac7bf341efcd7914851ba8f0189e42d25)
+(cherry picked from commit 207fb75488d1321d96ff13ab919d37f5ec63e15a)
 ---
- .../tools/build-managers/bazel/bazel_7/protobuf-test.nix        | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../tools/build-managers/bazel/bazel_7/tests.nix     | 12 ++++++------
+ .../tools/build-managers/bazel/cpp-test.nix          |  1 +
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/protobuf-test.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/protobuf-test.nix
-index 0a781c9dca72..37520ad3008a 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel_7/protobuf-test.nix
-+++ b/pkgs/development/tools/build-managers/bazel/bazel_7/protobuf-test.nix
-@@ -108,7 +108,7 @@ let
-   workspaceDir = runLocal "our_workspace" { } (''
-     mkdir $out
-     cp ${MODULE} $out/MODULE.bazel
--    cp ${./tests.MODULE.bazel.lock} $out/MODULE.bazel.lock
-+    cp ${./protobuf-test.MODULE.bazel.lock} $out/MODULE.bazel.lock
-     #cp ${WORKSPACE} $out/WORKSPACE
-     touch $out/WORKSPACE
-     touch $out/BUILD.bazel
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/tests.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/tests.nix
+index 64f08352f541..ef8ec035e5a5 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_7/tests.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_7/tests.nix
+@@ -75,15 +75,15 @@ let
+       }
+       ''
+         # Bazel needs a real home for self-extraction and internal cache
+-        export HOME=$(mktemp -d)
++        mkdir bazel_home
++        export HOME=$PWD/bazel_home
+ 
+         ${# Concurrent bazel invocations have the same workspace path.
+-          # On darwin, for some reason, it means they access and corrupt the same execroot.
+-          # Having a different workspace path ensures we use different execroots.
+-          # A different user seems to be enough for a different bazel cache root.
++          # On darwin, for some reason, it means they access and corrupt the
++          # same outputRoot, outputUserRoot and outputBase
++          # Ensure they use build-local outputRoot by setting TEST_TMPDIR
+           lib.optionalString isDarwin ''
+-            export USER=$(basename $HOME)
+-            # cd $(mktemp --tmpdir=. -d)
++            export TEST_TMPDIR=$HOME/.cache/bazel
+           ''
+         }
+         ${# Speed-up tests by caching bazel extraction.
+diff --git a/pkgs/development/tools/build-managers/bazel/cpp-test.nix b/pkgs/development/tools/build-managers/bazel/cpp-test.nix
+index 22be00312be1..8129c3235f36 100644
+--- a/pkgs/development/tools/build-managers/bazel/cpp-test.nix
++++ b/pkgs/development/tools/build-managers/bazel/cpp-test.nix
+@@ -53,6 +53,7 @@ let
+     '' + lib.optionalString (stdenv.isDarwin) ''
+         --cxxopt=-x --cxxopt=c++ --host_cxxopt=-x --host_cxxopt=c++ \
+         --linkopt=-stdlib=libc++ --host_linkopt=-stdlib=libc++ \
++    '' + lib.optionalString (stdenv.isDarwin && Foundation != null) ''
+         --linkopt=-Wl,-F${Foundation}/Library/Frameworks \
+         --linkopt=-L${darwin.libobjc}/lib \
+     '';

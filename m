@@ -1,58 +1,20 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] opencv4: propagate optical flow sdk same as cuda
-Date: Sat, 06 Jan 2024 10:47:05 +0000
-Message-ID: <279139.patch.7be294a3c7f6@nixpkgs.nixlore.dev>
-In-Reply-To: <279139@nixpkgs.nixlore.dev>
-References: <279139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.11] Electron updates
+Date: Sat, 06 Jan 2024 10:48:19 +0000
+Message-ID: <279140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279139/commits/7be294a3c7f6a638d17078e316673f45eb8db170
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279140
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 45698380295187b35f3872542b71efc2223f8201)
----
- .../libraries/nvidia-optical-flow-sdk/default.nix            | 5 +++++
- pkgs/development/libraries/opencv/4.x.nix                    | 4 ++--
- 2 files changed, 7 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #279036.
 
-diff --git a/pkgs/development/libraries/nvidia-optical-flow-sdk/default.nix b/pkgs/development/libraries/nvidia-optical-flow-sdk/default.nix
-index a82fa9068c66..2914d059cfaf 100644
---- a/pkgs/development/libraries/nvidia-optical-flow-sdk/default.nix
-+++ b/pkgs/development/libraries/nvidia-optical-flow-sdk/default.nix
-@@ -18,6 +18,11 @@ stdenv.mkDerivation {
-     cp -R * $out/include
-   '';
- 
-+  postFixup = ''
-+    mkdir -p $out/nix-support
-+    echo $pname >> "$out/nix-support/include-in-cudatoolkit-root"
-+  '';
-+
-   meta = with lib; {
-     description = "Nvidia optical flow headers for computing the relative motion of pixels between images";
-     homepage = "https://developer.nvidia.com/opticalflow-sdk";
-diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-index 8cfb169a0bac..d7693a3077a8 100644
---- a/pkgs/development/libraries/opencv/4.x.nix
-+++ b/pkgs/development/libraries/opencv/4.x.nix
-@@ -334,6 +334,7 @@ effectiveStdenv.mkDerivation {
-       cuda_cudart
-       cuda_cccl # <thrust/*>
-       libnpp # npp.h
-+      nvidia-optical-flow-sdk
-     ] ++ lib.optionals enableCublas [
-       libcublas # cublas_v2.h
-     ] ++ lib.optionals enableCudnn [
-@@ -342,8 +343,7 @@ effectiveStdenv.mkDerivation {
-       libcufft # cufft.h
-     ]);
- 
--  propagatedBuildInputs = lib.optional enablePython pythonPackages.numpy
--    ++ lib.optionals enableCuda [ nvidia-optical-flow-sdk ];
-+  propagatedBuildInputs = lib.optionals enablePython [ pythonPackages.numpy ];
- 
-   nativeBuildInputs = [ cmake pkg-config unzip ]
-   ++ lib.optionals enablePython [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279140
+base-commit: 5391f1cee25cf622e3e8e0deb7c266279d53d0e2

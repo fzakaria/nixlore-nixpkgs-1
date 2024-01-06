@@ -1,53 +1,77 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "Isidor Zeuner" <nix@quidecco.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.PortMidi: more generic fix for ALSA plugin load path issue
-Date: Sat, 06 Jan 2024 00:08:59 +0000
-Message-ID: <279041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] alsa-lib: provide wrapper for run-time access to plugins
+Date: Sat, 06 Jan 2024 00:09:00 +0000
+Message-ID: <279041.patch.7e47069d067a@nixpkgs.nixlore.dev>
+In-Reply-To: <279041@nixpkgs.nixlore.dev>
+References: <279041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279041/commits/7e47069d067ad3667875d92c722308a41ebf8570
 X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Improved fix for https://github.com/NixOS/nixpkgs/issues/273407 which avoids having to patch the Haskell package since it solves the ALSA plugin loading using an alsa-lib wrapper suitable as a drop-in replacement.
-
-I regard this as a superior fix compared to https://github.com/NixOS/nixpkgs/pull/273955 because it works more transparently on the ALSA usage side. Therefore, I suggest it should supersede the previous fix.
-
-To allow CI, this includes the patch from https://github.com/NixOS/nixpkgs/pull/277180 it depends on.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../al/alsa-lib-with-plugins/package.nix      | 52 +++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/al/alsa-lib-with-plugins/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279041
-base-commit: 0fa5a936f203acc1b11ed20fe002320944a8363b
+diff --git a/pkgs/by-name/al/alsa-lib-with-plugins/package.nix b/pkgs/by-name/al/alsa-lib-with-plugins/package.nix
+new file mode 100644
+index 000000000000..4388884f75a6
+--- /dev/null
++++ b/pkgs/by-name/al/alsa-lib-with-plugins/package.nix
+@@ -0,0 +1,52 @@
++{ lib
++, pkgs
++, alsa-lib
++, plugins ? [ pkgs.alsa-plugins ]
++, lndir
++, symlinkJoin
++, runCommand
++}:
++let
++  merged = symlinkJoin { name = "alsa-plugins-merged"; paths = plugins; };
++in
++runCommand "${alsa-lib.pname}-${alsa-lib.version}" {
++  meta = with lib; {
++    description = "wrapper to ease access to ALSA plugins";
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ gm6k ];
++  };
++  outputs = alsa-lib.outputs;
++} (
++    (
++      lib.concatMapStringsSep "\n" (
++        output: ''
++          mkdir ${builtins.placeholder output}
++          ${lndir}/bin/lndir ${lib.attrByPath [output] null alsa-lib} \
++            ${builtins.placeholder output}
++        ''
++      ) alsa-lib.outputs
++    ) + ''
++    cp -r ${merged}/lib/alsa-lib $out/lib
++    (
++      echo $out | wc -c
++      echo ${alsa-lib} | wc -c
++    ) | xargs echo | grep -q "^\(.*\) \1$" || (
++      echo cannot binary patch
++      exit 1
++    )
++    rm $out/lib/libasound.la
++    rm $out/lib/libasound.so.?.?.?
++    rm $dev/lib/pkgconfig/alsa.pc
++    rm $dev/nix-support/propagated-build-inputs
++    cp ${alsa-lib}/lib/libasound.la $out/lib
++    cp ${alsa-lib}/lib/libasound.so.?.?.? $out/lib
++    cp ${alsa-lib.dev}/lib/pkgconfig/alsa.pc $dev/lib/pkgconfig
++    cp ${alsa-lib.dev}/nix-support/propagated-build-inputs $dev/nix-support
++    sed -i \
++        $out/lib/libasound.la \
++        $out/lib/libasound.so.?.?.? \
++        $dev/lib/pkgconfig/alsa.pc \
++        $dev/nix-support/propagated-build-inputs \
++      -e "s@${alsa-lib}@$out@g"
++  ''
++)

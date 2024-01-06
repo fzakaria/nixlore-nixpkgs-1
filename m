@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socat: enable parallel building
-Date: Sat, 06 Jan 2024 14:42:21 +0000
-Message-ID: <279038.merged.1704552141@nixpkgs.nixlore.dev>
-In-Reply-To: <279038@nixpkgs.nixlore.dev>
-References: <279038@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sage
+Date: Sat, 06 Jan 2024 14:44:11 +0000
+Message-ID: <279029.c1879717216@nixpkgs.nixlore.dev>
+In-Reply-To: <279029@nixpkgs.nixlore.dev>
+References: <279029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279038
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279029#issuecomment-1879717216
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e93080e68478dcc458d489337f39cdc4c14ab20.
+Thanks for the report! @nevivurn fixed the build failure in #278257 a few days ago, but the channel hasn't advanced yet. You can track progress at https://nixpk.gs/pr-tracker.html?pr=278257

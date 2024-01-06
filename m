@@ -1,99 +1,47 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portfolio: build from the sources
-Date: Sat, 06 Jan 2024 01:30:41 +0000
-Message-ID: <279051.patch.3253135e7e68@nixpkgs.nixlore.dev>
-In-Reply-To: <279051@nixpkgs.nixlore.dev>
-References: <279051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] leaf: 0.1.0 -> 0.2.0
+Date: Sat, 06 Jan 2024 01:38:12 +0000
+Message-ID: <279052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279051/commits/3253135e7e681e2e22edc7a74b840886ceb6ee08
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279052
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/office/portfolio/default.nix | 31 ++++++++++---------
- 1 file changed, 16 insertions(+), 15 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/office/portfolio/default.nix b/pkgs/applications/office/portfolio/default.nix
-index c426d342369e..9a1fca2abb36 100644
---- a/pkgs/applications/office/portfolio/default.nix
-+++ b/pkgs/applications/office/portfolio/default.nix
-@@ -1,7 +1,8 @@
- { lib
- , stdenv
-+, maven
- , autoPatchelfHook
--, fetchurl
-+, fetchFromGitHub
- , glib-networking
- , glibc
- , gcc-unwrapped
-@@ -11,7 +12,7 @@
- , makeDesktopItem
- , webkitgtk
- , wrapGAppsHook
--, writeScript
-+, nix-update-script
- }:
- let
-   desktopItem = makeDesktopItem {
-@@ -25,15 +26,21 @@ let
- 
-   runtimeLibs = lib.makeLibraryPath [ gtk3 webkitgtk ];
- in
--stdenv.mkDerivation rec {
-+maven.buildMavenPackage rec {
-   pname = "PortfolioPerformance";
-   version = "0.67.0";
- 
--  src = fetchurl {
--    url = "https://github.com/buchen/portfolio/releases/download/${version}/PortfolioPerformance-${version}-linux.gtk.x86_64.tar.gz";
--    hash = "sha256-bm38t8wgLEYZVDsMnOv3Wj6TgKu2s36wo8q0Sj7pPNI=";
-+  src = fetchFromGitHub {
-+    owner = "buchen";
-+    repo = "portfolio";
-+    rev = version;
-+    hash = "sha256-bZCWjJ0+yDu/oGGutebh5ZSaCF3lyn/ghSo73mpM8Po=";
-   };
- 
-+  mvnHash = "sha256-gbb/lhobNlAHggWIiAuPbQMYBak3b8F0mvLNEJ7sVOk=";
-+
-+  mvnParameters = "--file portfolio-app/pom.xml";
-+
-   nativeBuildInputs = [
-     autoPatchelfHook
-     wrapGAppsHook
-@@ -48,7 +55,7 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     mkdir -p $out/portfolio
--    cp -av ./* $out/portfolio
-+    cp -av ./portfolio-product/target/products/name.abuchen.portfolio.product/linux/gtk/${stdenv.targetPlatform.linuxArch}/portfolio/* $out/portfolio/
- 
-     makeWrapper $out/portfolio/PortfolioPerformance $out/bin/portfolio \
-       --prefix LD_LIBRARY_PATH : "${runtimeLibs}" \
-@@ -61,20 +68,14 @@ stdenv.mkDerivation rec {
-     ln -s $out/portfolio/icon.xpm $out/share/pixmaps/portfolio.xpm
-   '';
- 
--  passthru.updateScript = writeScript "update.sh" ''
--    #!/usr/bin/env nix-shell
--    #!nix-shell -i bash -p curl jq common-updater-scripts
--    version="$(curl -sL "https://api.github.com/repos/buchen/portfolio/tags" | jq '.[0].name' --raw-output)"
--    update-source-version portfolio "$version"
--  '';
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = with lib; {
-     description = "A simple tool to calculate the overall performance of an investment portfolio";
-     homepage = "https://www.portfolio-performance.info/";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.epl10;
-     maintainers = with maintainers; [ elohmeier kilianar oyren shawn8901 ];
-     mainProgram = "portfolio";
--    platforms = [ "x86_64-linux" ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279052
+base-commit: 127579d6f40593f9b9b461b17769c6c2793a053d

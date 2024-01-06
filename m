@@ -1,49 +1,79 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: 2024.1.1 -> 2024.1.2
-Date: Sat, 06 Jan 2024 15:30:43 +0000
-Message-ID: <279180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] home-assistant: 2024.1.1 -> 2024.1.2
+Date: Sat, 06 Jan 2024 15:30:44 +0000
+Message-ID: <279180.patch.4e85e829eb23@nixpkgs.nixlore.dev>
+In-Reply-To: <279180@nixpkgs.nixlore.dev>
+References: <279180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279180/commits/4e85e829eb230c6249e6b2473c2b1f93be52418d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/home-assistant/core/releases/tag/2024.1.2
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../home-assistant/component-packages.nix        |  2 +-
+ pkgs/servers/home-assistant/default.nix          | 16 +++++++++++++---
+ 2 files changed, 14 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279180
-base-commit: e55b4c1ec75d032bbe0d28f70260fbdb3f7fbbe5
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 2e93ed806231..d51f2542082a 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
+ 
+ {
+-  version = "2024.1.1";
++  version = "2024.1.2";
+   components = {
+     "3_day_blinds" = ps: with ps; [
+     ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 9a469d438f21..62abc5de309a 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -258,6 +258,16 @@ let
+         };
+       });
+ 
++      python-roborock = super.python-roborock.overridePythonAttrs (oldAttrs: rec {
++        version = "0.38.0";
++        src = fetchFromGitHub {
++          owner = "humbertogontijo";
++          repo = "python-roborock";
++          rev = "refs/tags/v${version}";
++          hash = "sha256-jYESUMhLb5oiM3PWIIIU4dn/waGUnCAaXe0URnIq0C8=";
++        };
++      });
++
+       python-slugify = super.python-slugify.overridePythonAttrs (oldAttrs: rec {
+         pname = "python-slugify";
+         version = "4.0.1";
+@@ -312,7 +322,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
+ 
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2024.1.1";
++  hassVersion = "2024.1.2";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -330,13 +340,13 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-jTBNjVBPtxNG+5Ju3Dgjnpl9i5DM6qo92yWKNaFzfCo=";
++    hash = "sha256-FlGSVYgKDw0x4l1z1qe+cUAuzFH0XrE2o7LC2ByY5Bo=";
+   };
+ 
+   # Secondary source is pypi sdist for translations
+   sdist = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-LpiZ9cvfMgzpDtEriiTeDGIsl9QX8LzebzUtb8H73VE=";
++    hash = "sha256-ijs9RNx17JI0nSHCBB3ysgrM4OdOtcH/96O9DcrTtFQ=";
+   };
+ 
+   nativeBuildInputs = with python.pkgs; [

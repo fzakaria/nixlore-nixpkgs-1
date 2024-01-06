@@ -1,50 +1,62 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "henningphan" <henningphan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencollada: fix build with gcc 13
-Date: Sat, 06 Jan 2024 01:11:14 +0000
-Message-ID: <279048.patch.2545b396dd9e@nixpkgs.nixlore.dev>
-In-Reply-To: <279048@nixpkgs.nixlore.dev>
-References: <279048@nixpkgs.nixlore.dev>
+Subject: transmission web interface no longer work out of the box
+Date: Sat, 06 Jan 2024 01:24:54 +0000
+Message-ID: <279049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279048/commits/2545b396dd9ec6faffe2a4f17d4d4c86cccf82f9
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279049
+X-GitHub-Login: henningphan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/opencollada/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+### Describe the bug
+If one installs the transmission service and go to the web interface it wont work, see screenshot.
+transmission default web interface no longer work out of the box, one has to set the path to the skins before.
+`webHome = "${pkgs.transmission}/share/transmission/web";
+`
 
-diff --git a/pkgs/development/libraries/opencollada/default.nix b/pkgs/development/libraries/opencollada/default.nix
-index d05822174339..340b1299e832 100644
---- a/pkgs/development/libraries/opencollada/default.nix
-+++ b/pkgs/development/libraries/opencollada/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, libxml2, pcre
-+{ lib, stdenv, fetchFromGitHub, fetchurl, cmake, pkg-config, libxml2, pcre
- , darwin}:
- 
- stdenv.mkDerivation rec {
-@@ -13,12 +13,20 @@ stdenv.mkDerivation rec {
-     sha256 = "1ym16fxx9qhf952vva71sdzgbm7ifis0h1n5fj1bfdj8zvvkbw5w";
-   };
- 
-+  patches = [
-+    # fix build with gcc 13
-+    (fetchurl {
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-libs/opencollada/files/opencollada-1.6.68-gcc13.patch?id=b76590f9fb8615da3da9d783ad841c0e3881a27b";
-+      hash = "sha256-uimeLGHgXaFi61mmoaloJ5vo83c8EIQmtHEMngC2Nq4=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake pkg-config ];
-   buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ AGL ]);
- 
-   propagatedBuildInputs = [ libxml2 pcre ];
- 
--  patchPhase = ''
-+  postPatch = ''
-     patch -p1 < ${./pcre.patch}
-   '' + lib.optionalString stdenv.isDarwin ''
-     substituteInPlace GeneratedSaxParser/src/GeneratedSaxParserUtils.cpp \
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. enable transmission service
+2. go to localhost:9091/transmission/web
+3. See the webpage says missing files
+
+### Expected behavior
+I expect to see a web interface that allows me to interact with transmission
+
+### Screenshots
+
+![image](https://github.com/NixOS/nixpkgs/assets/1679039/54a24e0b-8533-4534-b17f-35f33ce80ffb)
+
+### Additional context
+A line in transmission.nix, was introduced which to make it easier to point to different web skins I think. But if it isnt set; an empty environment variable is created instead which Im guessing blocks transmission from using its default web skin
+`      environment.TRANSMISSION_WEB_HOME = lib.optionalString (cfg.webHome != null) cfg.webHome;
+`
+Im thinking the solution if the webHome variable isnt set either the env var is removed, or it should default to the packages web skins
+
+### Notify maintainers
+@al3xtjames @JulienMalka
+(Sorry If I didnt get the right maintainers, the mappings from git to github is guesswork)
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.69, NixOS, 24.05 (Uakari), 24.05pre565234.bd645e8668ec`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279049

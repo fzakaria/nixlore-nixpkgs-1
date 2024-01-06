@@ -1,15 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: albert launcher license/distribution issues
-Date: Sat, 06 Jan 2024 19:49:34 +0000
-Message-ID: <279226.c1879800738@nixpkgs.nixlore.dev>
-In-Reply-To: <279226@nixpkgs.nixlore.dev>
-References: <279226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.233 -> 0.0.235
+Date: Sat, 06 Jan 2024 19:50:38 +0000
+Message-ID: <279199.closed.1704570638@nixpkgs.nixlore.dev>
+In-Reply-To: <279199@nixpkgs.nixlore.dev>
+References: <279199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279226#issuecomment-1879800738
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279199
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I'm a bit unsure if this prohibits us from redistributing the package through nix? Or if it's enough to set the license to unfree? 💭
+Closed without merging.

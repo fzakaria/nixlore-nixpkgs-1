@@ -1,15 +1,19 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: heynote
-Date: Sat, 06 Jan 2024 20:09:01 +0000
-Message-ID: <277545.c1879815695@nixpkgs.nixlore.dev>
-In-Reply-To: <277545@nixpkgs.nixlore.dev>
-References: <277545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] edgedb: 3.4.0 -> 4.0.2
+Date: Sat, 06 Jan 2024 21:42:19 +0000
+Message-ID: <277193.c1879836949@nixpkgs.nixlore.dev>
+In-Reply-To: <277193@nixpkgs.nixlore.dev>
+References: <277193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277545#issuecomment-1879815695
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277193#issuecomment-1879836949
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The appimage derivation is easy to write for this. I can open a PR with that if someone agrees to become a maintainer for this package.
+> > maintainers list
+> 
+> Are the thumbs up a vote for emtpy maintainer list or for @kirillrdy to step up? Not sure if an empty list is acceptable ;)
+
+empty list for existing package is acceptable. @ahirner if you are actively using edgedb then I would recommend you to add yourself as maintainer.  I am happy to be added as well. ( if you add yourself or not )

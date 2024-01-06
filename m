@@ -1,77 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vector: 0.34.1 -> 0.34.2
-Date: Sat, 06 Jan 2024 00:07:53 +0000
-Message-ID: <279040.patch.88ce05728f08@nixpkgs.nixlore.dev>
-In-Reply-To: <279040@nixpkgs.nixlore.dev>
-References: <279040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.PortMidi: more generic fix for ALSA plugin load path issue
+Date: Sat, 06 Jan 2024 00:08:59 +0000
+Message-ID: <279041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279040/commits/88ce05728f0821a6d9651cc7861ae3a11817b2bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279041
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vector/Cargo.lock  | 10 +++++-----
- pkgs/tools/misc/vector/default.nix |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/vector/Cargo.lock b/pkgs/tools/misc/vector/Cargo.lock
-index d5b347bb4155..adbac39dd892 100644
---- a/pkgs/tools/misc/vector/Cargo.lock
-+++ b/pkgs/tools/misc/vector/Cargo.lock
-@@ -9864,7 +9864,7 @@ checksum = "f1bddf1187be692e79c5ffeab891132dfb0f236ed36a43c7ed39f1165ee20191"
- 
- [[package]]
- name = "vector"
--version = "0.34.1"
-+version = "0.34.2"
- dependencies = [
-  "apache-avro",
-  "approx",
-@@ -10992,18 +10992,18 @@ checksum = "09041cd90cf85f7f8b2df60c646f853b7f535ce68f85244eb6731cf89fa498ec"
- 
- [[package]]
- name = "zerocopy"
--version = "0.7.21"
-+version = "0.7.31"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "686b7e407015242119c33dab17b8f61ba6843534de936d94368856528eae4dcc"
-+checksum = "1c4061bedbb353041c12f413700357bec76df2c7e2ca8e4df8bac24c6bf68e3d"
- dependencies = [
-  "zerocopy-derive",
- ]
- 
- [[package]]
- name = "zerocopy-derive"
--version = "0.7.21"
-+version = "0.7.31"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "020f3dfe25dfc38dfea49ce62d5d45ecdd7f0d8a724fa63eb36b6eba4ec76806"
-+checksum = "b3c129550b3e6de3fd0ba67ba5c81818f9805e58b8d7fee80a3a59d2c9fc601a"
- dependencies = [
-  "proc-macro2 1.0.69",
-  "quote 1.0.33",
-diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
-index 14048bc4845c..aef8bace56f7 100644
---- a/pkgs/tools/misc/vector/default.nix
-+++ b/pkgs/tools/misc/vector/default.nix
-@@ -35,7 +35,7 @@
- 
- let
-   pname = "vector";
--  version = "0.34.1";
-+  version = "0.34.2";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage {
-     owner = "vectordotdev";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-vK+k+VbUVgJ8idlvuod5ExAkkeTYDk/135dyLRct0zs=";
-+    hash = "sha256-XaX6C1kl908MG8SndT2sUDR09qbFCar4G7U7TYlLBR4=";
-   };
- 
-   patches = [ ./vector-pr19075.patch ];
+Improved fix for https://github.com/NixOS/nixpkgs/issues/273407 which avoids having to patch the Haskell package since it solves the ALSA plugin loading using an alsa-lib wrapper suitable as a drop-in replacement.
+
+I regard this as a superior fix compared to https://github.com/NixOS/nixpkgs/pull/273955 because it works more transparently on the ALSA usage side. Therefore, I suggest it should supersede the previous fix.
+
+To allow CI, this includes the patch from https://github.com/NixOS/nixpkgs/pull/277180 it depends on.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279041
+base-commit: 0fa5a936f203acc1b11ed20fe002320944a8363b

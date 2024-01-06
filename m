@@ -1,83 +1,59 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ttp-templates: 0.3.5 -> 0.3.6
-Date: Sat, 06 Jan 2024 00:34:02 +0000
-Message-ID: <279045.c1879459608@nixpkgs.nixlore.dev>
-In-Reply-To: <279045@nixpkgs.nixlore.dev>
-References: <279045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bintools: disable dynamic linker for static pie
+Date: Sat, 06 Jan 2024 00:52:06 +0000
+Message-ID: <279046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279045#issuecomment-1879459608
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279046
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279045` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  65 packages built:
+This mirrors what GCC does when given -static-pie, and fixes supposedly static executables being generated with potentially nonexistent dynamic linker paths.
 
-- ansible (python311Packages.ansible-core)
-- ansible-later
-- ansible-later.dist
-- ansible-lint
-- ansible-lint.dist
-- ansible.dist (python311Packages.ansible-core.dist)
-- ansible_2_13
-- ansible_2_13.dist
-- ansible_2_14
-- ansible_2_14.dist
-- kargo
-- kargo.dist
-- molecule (python311Packages.molecule)
-- molecule.dist (python311Packages.molecule.dist)
-- napalm
-- napalm.dist
-- peering-manager
-- python310Packages.ansible
-- python310Packages.ansible-compat
-- python310Packages.ansible-compat.dist
-- python310Packages.ansible-core
-- python310Packages.ansible-core.dist
-- python310Packages.ansible-kernel
-- python310Packages.ansible-kernel.dist
-- python310Packages.ansible-runner
-- python310Packages.ansible-runner.dist
-- python310Packages.ansible-vault-rw
-- python310Packages.ansible-vault-rw.dist
-- python310Packages.ansible.dist
-- python310Packages.molecule
-- python310Packages.molecule.dist
-- python310Packages.napalm
-- python310Packages.napalm-hp-procurve
-- python310Packages.napalm-hp-procurve.dist
-- python310Packages.napalm.dist
-- python310Packages.pytest-ansible
-- python310Packages.pytest-ansible.dist
-- python310Packages.pytest-testinfra
-- python310Packages.pytest-testinfra.dist
-- python310Packages.ttp
-- python310Packages.ttp-templates
-- python310Packages.ttp-templates.dist
-- python310Packages.ttp.dist
-- python311Packages.ansible
-- python311Packages.ansible-compat
-- python311Packages.ansible-compat.dist
-- python311Packages.ansible-kernel
-- python311Packages.ansible-kernel.dist
-- python311Packages.ansible-runner
-- python311Packages.ansible-runner.dist
-- python311Packages.ansible-vault-rw
-- python311Packages.ansible-vault-rw.dist
-- python311Packages.ansible.dist
-- python311Packages.napalm
-- python311Packages.napalm-hp-procurve
-- python311Packages.napalm-hp-procurve.dist
-- python311Packages.napalm.dist
-- python311Packages.pytest-ansible
-- python311Packages.pytest-ansible.dist
-- python311Packages.pytest-testinfra
-- python311Packages.pytest-testinfra.dist
-- ttp (python311Packages.ttp)
-- python311Packages.ttp-templates
-- python311Packages.ttp-templates.dist
-- ttp.dist (python311Packages.ttp.dist)
+Previously:
+
+	% file -L $(nix-build -A pkgsStatic.socat)/bin/socat
+	/nix/store/l3rkj19z2ak5935fs93pfxgrwq3qrklc-socat-static-aarch64-unknown-linux-musl-1.8.0.0/bin/socat: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, not stripped
+
+Now:
+
+	% file -L $(nix-build -A pkgsStatic.socat)/bin/socat
+	/nix/store/j80qv5qk37p106sc20zr2ydrpcsqs14g-socat-static-aarch64-unknown-linux-musl-1.8.0.0/bin/socat: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), static-pie linked, not stripped
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279046
+base-commit: 11aeca91bc939d6b92689b998e68cdcc6e838d59

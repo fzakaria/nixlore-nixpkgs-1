@@ -1,130 +1,43 @@
 From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] renode: init at 1.14.0
-Date: Sat, 06 Jan 2024 21:39:17 +0000
-Message-ID: <279236.patch.ee80c7e0e0dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] renode-unstable: init at 1.14.0+20231229gita76dac0ae
+Date: Sat, 06 Jan 2024 21:39:18 +0000
+Message-ID: <279236.patch.d87a6d92af79@nixpkgs.nixlore.dev>
 In-Reply-To: <279236@nixpkgs.nixlore.dev>
 References: <279236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/ee80c7e0e0dc6e38bb5ed191d7572d0d771ffc89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/d87a6d92af79b5e0d51c2cd5301ec4ba3f775aef
 X-GitHub-Login: magicmonty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
-(cherry picked from commit 3e98c29d350fbe9aacda8a3ad69a0e044419f01b)
+(cherry picked from commit db4f3f38315b4b953d58a47440901a1ff10bc318)
 ---
- pkgs/by-name/re/renode/package.nix | 103 +++++++++++++++++++++++++++++
- 1 file changed, 103 insertions(+)
- create mode 100644 pkgs/by-name/re/renode/package.nix
+ pkgs/by-name/re/renode-unstable/package.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+ create mode 100644 pkgs/by-name/re/renode-unstable/package.nix
 
-diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
+diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
 new file mode 100644
-index 000000000000..33646daac8c5
+index 000000000000..b94692a119ac
 --- /dev/null
-+++ b/pkgs/by-name/re/renode/package.nix
-@@ -0,0 +1,103 @@
-+{ stdenv
-+, lib
++++ b/pkgs/by-name/re/renode-unstable/package.nix
+@@ -0,0 +1,16 @@
++{ renode
 +, fetchurl
-+, autoPatchelfHook
-+, makeWrapper
-+, writeScript
-+, glibcLocales
-+, python3Packages
-+, gtk-sharp-2_0
-+, gtk2-x11
-+, screen
-+, buildUnstable ? false
++, buildUnstable ? true
 +}:
 +
-+let
-+  pythonLibs = with python3Packages; makePythonPath [
-+    construct
-+    psutil
-+    pyyaml
-+    requests
-+    robotframework
-+  ];
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "renode";
-+  version = "1.14.0";
++(renode.override {
++  inherit buildUnstable;
++}).overrideAttrs (finalAttrs: _: {
++  pname = "renode-unstable";
++  version = "1.14.0+20231229gita76dac0ae";
 +
 +  src = fetchurl {
 +    url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-portable.tar.gz";
-+    hash = "sha256-1wfVHtCYc99ACz8m2XEg1R0nIDh9xP4ffV/vxeeEHxE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    makeWrapper
-+  ];
-+
-+  propagatedBuildInputs = [
-+    gtk2-x11
-+    gtk-sharp-2_0
-+    screen
-+  ];
-+
-+  strictDeps = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/{bin,libexec/renode}
-+
-+    mv * $out/libexec/renode
-+    mv .renode-root $out/libexec/renode
-+    chmod +x $out/libexec/renode/*.so
-+
-+    makeWrapper "$out/libexec/renode/renode" "$out/bin/renode" \
-+      --prefix PATH : "$out/libexec/renode" \
-+      --suffix LD_LIBRARY_PATH : "${gtk2-x11}/lib" \
-+      --set LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive"
-+
-+    makeWrapper "$out/libexec/renode/renode-test" "$out/bin/renode-test" \
-+      --prefix PATH : "$out/libexec/renode" \
-+      --prefix PYTHONPATH : "${pythonLibs}" \
-+      --suffix LD_LIBRARY_PATH : "${gtk2-x11}/lib" \
-+      --set LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive"
-+
-+    substituteInPlace "$out/libexec/renode/renode-test" \
-+      --replace '$PYTHON_RUNNER' '${python3Packages.python}/bin/python3'
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript =
-+    let
-+      versionRegex =
-+        if buildUnstable
-+        then "[0-9\.\+]+[^\+]*."
-+        else "[0-9\.]+[^\+]*.";
-+    in
-+    writeScript "${finalAttrs.pname}-updater" ''
-+      #!/usr/bin/env nix-shell
-+      #!nix-shell -i bash -p common-updater-scripts curl gnugrep gnused pup
-+
-+      latestVersion=$(
-+        curl -sS https://builds.renode.io \
-+          | pup 'a text{}' \
-+          | egrep 'renode-${versionRegex}\.linux-portable\.tar\.gz' \
-+          | head -n1 \
-+          | sed -e 's,renode-\(.*\)\.linux-portable\.tar\.gz,\1,g'
-+      )
-+
-+      update-source-version ${finalAttrs.pname} "$latestVersion" \
-+        --file=pkgs/by-name/re/${finalAttrs.pname}/package.nix \
-+        --system=x86_64-linux
-+    '';
-+
-+  meta = {
-+    description = "Virtual development framework for complex embedded systems";
-+    homepage = "https://renode.org";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ otavio ];
-+    platforms = [ "x86_64-linux" ];
++    hash = "sha256-fvwNN3sT8VZ7XJPrfpAbjSiuAB274QhuPeekwz0AU3c=";
 +  };
 +})

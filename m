@@ -1,15 +1,32 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Merge pull request #278062 from NixOS/backport-277638-to-release-23.11
-Date: Sat, 06 Jan 2024 08:49:21 +0000
-Message-ID: <279115.patch.cf1ea7b87ed6@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] nixos/installation-device: remove warning about mdadm
+Date: Sat, 06 Jan 2024 08:49:22 +0000
+Message-ID: <279115.patch.96b2ad832f75@nixpkgs.nixlore.dev>
 In-Reply-To: <279115@nixpkgs.nixlore.dev>
 References: <279115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/cf1ea7b87ed619c12116837649b19e04fc1e009d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/96b2ad832f750c8c3f95787eae7b2a5c455cc193
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cf1ea7b87ed619c12116837649b19e04fc1e009d is a merge and has no patch of its own.]
+(cherry picked from commit 953752738923f68b041e0630b048c37ee9ffef8d)
+---
+ nixos/modules/profiles/installation-device.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
+index 52750cd472da..58f07b050b5c 100644
+--- a/nixos/modules/profiles/installation-device.nix
++++ b/nixos/modules/profiles/installation-device.nix
+@@ -105,6 +105,8 @@ with lib;
+       ];
+ 
+     boot.swraid.enable = true;
++    # remove warning about unset mail
++    boot.swraid.mdadmConf = "PROGRAM ${pkgs.coreutils}/bin/true";
+ 
+     # Show all debug messages from the kernel but don't log refused packets
+     # because we have the firewall enabled. This makes installs from the

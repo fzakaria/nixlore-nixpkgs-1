@@ -1,133 +1,49 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/portunus: add seedSettings option
-Date: Sat, 06 Jan 2024 01:26:36 +0000
-Message-ID: <279050.patch.fd199bdc5b31@nixpkgs.nixlore.dev>
-In-Reply-To: <279050@nixpkgs.nixlore.dev>
-References: <279050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] portfolio: build from the sources
+Date: Sat, 06 Jan 2024 01:30:40 +0000
+Message-ID: <279051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279050/commits/fd199bdc5b31e916101c3cc2b42ea6a000e3142e
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279051
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/portunus.nix | 95 ++++++++++++++----------
- 1 file changed, 54 insertions(+), 41 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/misc/portunus.nix b/nixos/modules/services/misc/portunus.nix
-index 7036a372d1ea..eb3d33844311 100644
---- a/nixos/modules/services/misc/portunus.nix
-+++ b/nixos/modules/services/misc/portunus.nix
-@@ -37,6 +37,15 @@ in
-       '';
-     };
- 
-+    seedSettings = lib.mkOption {
-+      type = with lib.types; nullOr (attrsOf (listOf (attrsOf anything)));
-+      default = null;
-+      description = lib.mdDoc ''
-+        Seed settings for users and groups.
-+        See upstream for format <https://github.com/majewsky/portunus#seeding-users-and-groups-from-static-configuration>
-+      '';
-+    };
-+
-     stateDir = mkOption {
-       type = types.path;
-       default = "/var/lib/portunus";
-@@ -172,49 +181,53 @@ in
-       "127.0.0.1" = [ cfg.domain ];
-     };
- 
--    services.dex = mkIf cfg.dex.enable {
--      enable = true;
--      settings = {
--        issuer = "https://${cfg.domain}/dex";
--        web.http = "127.0.0.1:${toString cfg.dex.port}";
--        storage = {
--          type = "sqlite3";
--          config.file = "/var/lib/dex/dex.db";
--        };
--        enablePasswordDB = false;
--        connectors = [{
--          type = "ldap";
--          id = "ldap";
--          name = "LDAP";
--          config = {
--            host = "${cfg.domain}:636";
--            bindDN = "uid=${cfg.ldap.searchUserName},ou=users,${cfg.ldap.suffix}";
--            bindPW = "$DEX_SEARCH_USER_PASSWORD";
--            userSearch = {
--              baseDN = "ou=users,${cfg.ldap.suffix}";
--              filter = "(objectclass=person)";
--              username = "uid";
--              idAttr = "uid";
--              emailAttr = "mail";
--              nameAttr = "cn";
--              preferredUsernameAttr = "uid";
--            };
--            groupSearch = {
--              baseDN = "ou=groups,${cfg.ldap.suffix}";
--              filter = "(objectclass=groupOfNames)";
--              nameAttr = "cn";
--              userMatchers = [{ userAttr = "DN"; groupAttr = "member"; }];
--            };
-+    services = {
-+      dex = mkIf cfg.dex.enable {
-+        enable = true;
-+        settings = {
-+          issuer = "https://${cfg.domain}/dex";
-+          web.http = "127.0.0.1:${toString cfg.dex.port}";
-+          storage = {
-+            type = "sqlite3";
-+            config.file = "/var/lib/dex/dex.db";
-           };
--        }];
--
--        staticClients = forEach cfg.dex.oidcClients (client: {
--          inherit (client) id;
--          redirectURIs = [ client.callbackURL ];
--          name = "OIDC for ${client.id}";
--          secretEnv = "DEX_CLIENT_${client.id}";
--        });
-+          enablePasswordDB = false;
-+          connectors = [{
-+            type = "ldap";
-+            id = "ldap";
-+            name = "LDAP";
-+            config = {
-+              host = "${cfg.domain}:636";
-+              bindDN = "uid=${cfg.ldap.searchUserName},ou=users,${cfg.ldap.suffix}";
-+              bindPW = "$DEX_SEARCH_USER_PASSWORD";
-+              userSearch = {
-+                baseDN = "ou=users,${cfg.ldap.suffix}";
-+                filter = "(objectclass=person)";
-+                username = "uid";
-+                idAttr = "uid";
-+                emailAttr = "mail";
-+                nameAttr = "cn";
-+                preferredUsernameAttr = "uid";
-+              };
-+              groupSearch = {
-+                baseDN = "ou=groups,${cfg.ldap.suffix}";
-+                filter = "(objectclass=groupOfNames)";
-+                nameAttr = "cn";
-+                userMatchers = [{ userAttr = "DN"; groupAttr = "member"; }];
-+              };
-+            };
-+          }];
-+
-+          staticClients = forEach cfg.dex.oidcClients (client: {
-+            inherit (client) id;
-+            redirectURIs = [ client.callbackURL ];
-+            name = "OIDC for ${client.id}";
-+            secretEnv = "DEX_CLIENT_${client.id}";
-+          });
-+        };
-       };
-+
-+      portunus.seedPath = lib.mkIf (cfg.seedSettings != null) (pkgs.writeText "seed.json" (builtins.toJSON cfg.seedSettings));
-     };
- 
-     systemd.services = {
+Package is now built from the sources directly using `buildMavenPackage`. It should also work on aarch64-linux.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279051
+base-commit: 127579d6f40593f9b9b461b17769c6c2793a053d

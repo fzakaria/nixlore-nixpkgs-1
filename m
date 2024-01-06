@@ -1,15 +1,32 @@
-From: "magicmonty" <magicmonty@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] Merge pull request #277532 from NixOS/backport-277277-to-release-23.11
-Date: Sat, 06 Jan 2024 21:38:33 +0000
-Message-ID: <279236.patch.4d0cb749033b@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] rmapi: set meta.mainProgram
+Date: Sat, 06 Jan 2024 21:38:34 +0000
+Message-ID: <279236.patch.ffaf67c78da6@nixpkgs.nixlore.dev>
 In-Reply-To: <279236@nixpkgs.nixlore.dev>
 References: <279236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/4d0cb749033bb1efb3224c8382c68701999e6085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/ffaf67c78da6c2564d70f168188289ffaa2424f8
 X-GitHub-Login: magicmonty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4d0cb749033bb1efb3224c8382c68701999e6085 is a merge and has no patch of its own.]
+One fewer warning when using `lib.getExe`.
+
+(cherry picked from commit 78ea7eac56c9454d57365e3a68c366a8a4c07375)
+---
+ pkgs/applications/misc/remarkable/rmapi/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/misc/remarkable/rmapi/default.nix b/pkgs/applications/misc/remarkable/rmapi/default.nix
+index b09e0fe04724..585a18bb3432 100644
+--- a/pkgs/applications/misc/remarkable/rmapi/default.nix
++++ b/pkgs/applications/misc/remarkable/rmapi/default.nix
+@@ -21,5 +21,6 @@ buildGoModule rec {
+     changelog = "https://github.com/juruen/rmapi/blob/v${version}/CHANGELOG.md";
+     license = licenses.agpl3Only;
+     maintainers = [ maintainers.nickhu ];
++    mainProgram = "rmapi";
+   };
+ }

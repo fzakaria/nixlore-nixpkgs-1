@@ -1,19 +1,20 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovide: fix build for aarch64-darwin
-Date: Sat, 06 Jan 2024 17:48:08 +0000
-Message-ID: <279185.r1807525503@nixpkgs.nixlore.dev>
-In-Reply-To: <279185@nixpkgs.nixlore.dev>
-References: <279185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] cargo-show-asm: 0.2.23 -> 0.2.24
+Date: Sat, 06 Jan 2024 17:49:05 +0000
+Message-ID: <279202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279185#pullrequestreview-1807525503
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279202
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #277864.
 
-LGTM, thanks for fixing
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279202
+base-commit: a8a75a82ab84a375eeef28c6fc5cbd5c3fb8a897

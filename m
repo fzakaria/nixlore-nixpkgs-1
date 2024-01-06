@@ -1,46 +1,33 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] linux/hardened: condition DEBUG_CREDENTIALS to whenOlder than 6.6
-Date: Sat, 06 Jan 2024 21:38:43 +0000
-Message-ID: <279236.patch.64008e247986@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] linux_testing: 6.7-rc6 -> 6.7-rc7
+Date: Sat, 06 Jan 2024 21:38:44 +0000
+Message-ID: <279236.patch.ba38cefd9ed5@nixpkgs.nixlore.dev>
 In-Reply-To: <279236@nixpkgs.nixlore.dev>
 References: <279236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/64008e2479862a23c554f2729468e18256feb9e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/ba38cefd9ed55072ab4927d668406029bfafbdee
 X-GitHub-Login: magicmonty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed on 6.6.8
-
-commit 207f135d819344c03333246f784f6666e652e081
-Author: Jens Axboe <axboe@kernel.dk>
-Date:   Fri Dec 15 13:40:57 2023 -0700
-
-    cred: get rid of CONFIG_DEBUG_CREDENTIALS
-
-    commit ae1914174a63a558113e80d24ccac2773f9f7b2b upstream.
-
-    This code is rarely (never?) enabled by distros, and it hasn't caught
-    anything in decades. Let's kill off this legacy debug code.
-
-https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.6.8
-(cherry picked from commit f3568456727d90cd0f612899f027175105c53327)
+(cherry picked from commit b76c2082ead2cbc13f8cc2c55b158eadeb1bc31b)
 ---
- pkgs/os-specific/linux/kernel/hardened/config.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/config.nix b/pkgs/os-specific/linux/kernel/hardened/config.nix
-index 92192eb79f89..7aa9c5117352 100644
---- a/pkgs/os-specific/linux/kernel/hardened/config.nix
-+++ b/pkgs/os-specific/linux/kernel/hardened/config.nix
-@@ -34,7 +34,7 @@ assert (versionAtLeast version "4.9");
-   STRICT_KERNEL_RWX = yes;
- 
-   # Perform additional validation of commonly targeted structures.
--  DEBUG_CREDENTIALS     = yes;
-+  DEBUG_CREDENTIALS     = whenOlder "6.6" yes;
-   DEBUG_NOTIFIERS       = yes;
-   DEBUG_PI_LIST         = whenOlder "5.2" yes; # doesn't BUG()
-   DEBUG_PLIST           = whenAtLeast "5.2" yes;
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index bddd68d46ae4..5fd27c761f67 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.7-rc6",
+-        "hash": "sha256:164jik11lv35jxfbci3vdb413qi241w51jrisilvfqy8ap0ccs4k"
++        "version": "6.7-rc7",
++        "hash": "sha256:1w1np05mqyviykj0gyx6z2l9ql4f909dy0ximh0gkcpkgy6zz9qc"
+     },
+     "6.5": {
+         "version": "6.5.13",

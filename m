@@ -1,47 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] process-compose: 0.77.6 -> 0.77.8
-Date: Sat, 06 Jan 2024 08:48:48 +0000
-Message-ID: <279116.patch.22691b606c11@nixpkgs.nixlore.dev>
-In-Reply-To: <279116@nixpkgs.nixlore.dev>
-References: <279116@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] door-knocker: 0.4.1 -> 0.4.2
+Date: Sat, 06 Jan 2024 08:48:49 +0000
+Message-ID: <279115.patch.40fb5aa1139a@nixpkgs.nixlore.dev>
+In-Reply-To: <279115@nixpkgs.nixlore.dev>
+References: <279115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279116/commits/22691b606c11df0e851e44f3a64726392b99f07d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/40fb5aa1139a2ff3c2e19dc308ed1810e92d06ae
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 8547ba30a26c8d3610939a143be2968dbe5d872c)
 ---
- pkgs/applications/misc/process-compose/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/do/door-knocker/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/process-compose/default.nix b/pkgs/applications/misc/process-compose/default.nix
-index bd60eb62379d..d0494c85b56b 100644
---- a/pkgs/applications/misc/process-compose/default.nix
-+++ b/pkgs/applications/misc/process-compose/default.nix
-@@ -8,13 +8,13 @@ let config-module = "github.com/f1bonacc1/process-compose/src/config";
- in
- buildGoModule rec {
-   pname = "process-compose";
--  version = "0.77.6";
-+  version = "0.77.8";
+diff --git a/pkgs/by-name/do/door-knocker/package.nix b/pkgs/by-name/do/door-knocker/package.nix
+index 74fc5e6470cf..30e78a72ddd2 100644
+--- a/pkgs/by-name/do/door-knocker/package.nix
++++ b/pkgs/by-name/do/door-knocker/package.nix
+@@ -14,14 +14,14 @@
  
-   src = fetchFromGitHub {
-     owner = "F1bonacc1";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-sTRKk74R60TPuYtAvmc1o0YA934SZx39DrjyGkc0smc=";
-+    hash = "sha256-9kDKNzehVcf+FF7OZoMdftp+uVoZ0Zu3ML3Tlor7Qc8=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -43,7 +43,7 @@ buildGoModule rec {
-     installShellFiles
-   ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "door-knocker";
+-  version = "0.4.1";
++  version = "0.4.2";
  
--  vendorHash = "sha256-0On/Rg8c9g45qbLuwhP/ZIGosu0X1uzXfAoddgTCDkg=";
-+  vendorHash = "sha256-NYb5FLMXRoOTEH7nD3+1LUGD7wY0N8FTTUZ85uxTPrk=";
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "tytan652";
+     repo = "door-knocker";
+     rev = finalAttrs.version;
+-    hash = "sha256-cJmb/T156K+nISPQImBFkF3OMg/gPpgz0jGVM7gCbP8=";
++    hash = "sha256-9kCEPo+rlR344uPGhuWxGq6dAPgyCFEQ1XPGkLfp/bA=";
+   };
  
-   doCheck = false;
- 
+   nativeBuildInputs = [
+@@ -45,5 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ symphorien ];
+     platforms = platforms.linux;
++    mainProgram = "door-knocker";
+   };
+ })

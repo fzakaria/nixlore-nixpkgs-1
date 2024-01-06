@@ -1,48 +1,37 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/20] opencv4: fix build with openexr 3
-Date: Sat, 06 Jan 2024 03:19:51 +0000
-Message-ID: <279061.patch.5caa5069274e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/20] openvdb: fix build with openexr 3
+Date: Sat, 06 Jan 2024 03:19:52 +0000
+Message-ID: <279061.patch.9cb15a091ec4@nixpkgs.nixlore.dev>
 In-Reply-To: <279061@nixpkgs.nixlore.dev>
 References: <279061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279061/commits/5caa5069274ec00d5aed44275f548cbc819a62a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279061/commits/9cb15a091ec428774c5ce6f85b0c8681db840dfd
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/opencv/4.x.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/libraries/openvdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-index 48cc2adc6c75..37ad3a279a88 100644
---- a/pkgs/development/libraries/opencv/4.x.nix
-+++ b/pkgs/development/libraries/opencv/4.x.nix
-@@ -28,7 +28,6 @@
- , libwebp
- , enableEXR ? !stdenv.isDarwin
- , openexr
--, ilmbase
- , enableJPEG2000 ? true
- , openjpeg
- , enableEigen ? true
-@@ -310,7 +309,7 @@ effectiveStdenv.mkDerivation {
-     ++ lib.optional enablePNG libpng
-     ++ lib.optional enableTIFF libtiff
-     ++ lib.optional enableWebP libwebp
--    ++ lib.optionals enableEXR [ openexr ilmbase ]
-+    ++ lib.optionals enableEXR [ openexr ]
-     ++ lib.optional enableJPEG2000 openjpeg
-     ++ lib.optional enableFfmpeg ffmpeg
-     ++ lib.optionals (enableFfmpeg && effectiveStdenv.isDarwin)
-@@ -366,8 +365,6 @@ effectiveStdenv.mkDerivation {
-     cudaPackages.cuda_nvcc
-   ];
+diff --git a/pkgs/development/libraries/openvdb/default.nix b/pkgs/development/libraries/openvdb/default.nix
+index 214149edad94..c6ecf40d84bc 100644
+--- a/pkgs/development/libraries/openvdb/default.nix
++++ b/pkgs/development/libraries/openvdb/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, openexr, boost, jemalloc, c-blosc, ilmbase, tbb }:
++{ lib, stdenv, fetchFromGitHub, cmake, openexr, boost, jemalloc, c-blosc, tbb, zlib }:
  
--  env.NIX_CFLAGS_COMPILE = lib.optionalString enableEXR "-I${ilmbase.dev}/include/OpenEXR";
--
-   # Configure can't find the library without this.
-   OpenBLAS_HOME = lib.optionalString withOpenblas openblas_.dev;
-   OpenBLAS = lib.optionalString withOpenblas openblas_;
+ stdenv.mkDerivation rec
+ {
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ openexr boost tbb jemalloc c-blosc ilmbase ];
++  buildInputs = [ openexr boost tbb jemalloc c-blosc zlib ];
+ 
+   cmakeFlags = [ "-DOPENVDB_CORE_STATIC=OFF" ];
+ 

@@ -1,45 +1,41 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.pypdf: add patch for CVE-2023-46250
-Date: Sat, 06 Jan 2024 08:48:52 +0000
-Message-ID: <279115.patch.86a67a6d56f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] telegram-desktop.tg_owt: unstable-2023-11-17 -> unstable-2023-12-21
+Date: Sat, 06 Jan 2024 08:48:53 +0000
+Message-ID: <279115.patch.6601ff68767f@nixpkgs.nixlore.dev>
 In-Reply-To: <279115@nixpkgs.nixlore.dev>
 References: <279115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/86a67a6d56f5b37a59e6647b6e927d2ccf119fca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279115/commits/6601ff68767fa5da336ddd4af8c0281d20960a95
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/desktop-app/tg_owt/compare/76a3513d7f25d6623d92463fbe6470d9001b66a8...afd9d5d31798d3eacf9ed6c30601e91d0f1e4d60
+(cherry picked from commit b442b2a9b54a4100dd564e370ebd3ad2f0d8e25c)
 ---
- pkgs/development/python-modules/pypdf/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../instant-messengers/telegram/telegram-desktop/tg_owt.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index df58a17aee20..d481265f1094 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , pythonOlder
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
+index 1964925924cd..b9059e17bc26 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
+@@ -9,13 +9,13 @@
  
- # build-system
-@@ -37,6 +38,14 @@ buildPythonPackage rec {
-     hash = "sha256-vE5ujknMpufBuwWqtjkLegTRe4eDAvBVPCVM6It2pHQ=";
+ stdenv.mkDerivation {
+   pname = "tg_owt";
+-  version = "unstable-2023-11-17";
++  version = "unstable-2023-12-21";
+ 
+   src = fetchFromGitHub {
+     owner = "desktop-app";
+     repo = "tg_owt";
+-    rev = "76a3513d7f25d6623d92463fbe6470d9001b66a8";
+-    sha256 = "sha256-nubFELIHxn9yQiFGDqcYtVN9rjXizzkiV07ypWY9v48=";
++    rev = "afd9d5d31798d3eacf9ed6c30601e91d0f1e4d60";
++    sha256 = "sha256-/1cghoxmm+6uFEUgCjh1Xhb0CTnd1XAq1M21FruDRek=";
+     fetchSubmodules = true;
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2023-46250.patch";
-+      url = "https://github.com/py-pdf/pypdf/commit/9b23ac3c9619492570011d551d521690de9a3e2d.patch";
-+      hash = "sha256-A6UEJzDAcDBoMirfow7oXLFAaDG/j4QXEHGbHBgoZA4=";
-+    })
-+  ];
-+
-   outputs = [
-     "out"
-     "doc"

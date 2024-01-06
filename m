@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gurk-rs: 0.4.0 -> 0.4.2
-Date: Sat, 06 Jan 2024 22:00:56 +0000
-Message-ID: <278963.merged.1704578456@nixpkgs.nixlore.dev>
-In-Reply-To: <278963@nixpkgs.nixlore.dev>
-References: <278963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sendme: init at 0.3.0
+Date: Sat, 06 Jan 2024 22:21:59 +0000
+Message-ID: <279002.c1879847712@nixpkgs.nixlore.dev>
+In-Reply-To: <279002@nixpkgs.nixlore.dev>
+References: <279002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278963
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279002#issuecomment-1879847712
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d86c8131dfd2a2310caaa34accb232fc6fbb6b95.
+sorry I just realised, all new packaged have to be added by-name https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md

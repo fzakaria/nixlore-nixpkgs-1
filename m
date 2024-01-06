@@ -1,47 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grype: 0.73.5 -> 0.74.0
-Date: Sat, 06 Jan 2024 08:28:02 +0000
-Message-ID: <279109.patch.eb8ace4263d2@nixpkgs.nixlore.dev>
-In-Reply-To: <279109@nixpkgs.nixlore.dev>
-References: <279109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rephrase versioning requirements on OBS
+Date: Sat, 06 Jan 2024 08:30:48 +0000
+Message-ID: <279056.c1879594022@nixpkgs.nixlore.dev>
+In-Reply-To: <279056@nixpkgs.nixlore.dev>
+References: <279056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279109/commits/eb8ace4263d243fff3c22ed2f1e65077241645e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279056#issuecomment-1879594022
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/grype/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hey! Two remarks on your PR. First, as noted by the bot, you should work against master, not any of the other branches.
 
-diff --git a/pkgs/tools/security/grype/default.nix b/pkgs/tools/security/grype/default.nix
-index e3f43157f614..de617344becc 100644
---- a/pkgs/tools/security/grype/default.nix
-+++ b/pkgs/tools/security/grype/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "grype";
--  version = "0.73.5";
-+  version = "0.74.0";
- 
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-a5Kna1axfA3uBHoTdT/B/6PA/Tr+w0bK6GeKcGIPRsQ=";
-+    hash = "sha256-M/PBsCZPMh2RSrTWqe5XjErVrSi39DbQpqSzbKXA/wI=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -28,7 +28,7 @@ buildGoModule rec {
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-eO0/kE0XPqsnoCBKxcwJjHoBhQlXlxVPcg6w1fHfWGs=";
-+  vendorHash = "sha256-h/rpDF1weo54DSHRM3eV//+WjSOI24zo1YmpTa3MRnE=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Second, your PR is wrong from my understanding. OBS 28 does offer websockets by default, yes, and the main plugin is not needed in that case, however the current websockets aren't "legacy websockets" and some programs still need those. This is covered by https://github.com/obsproject/obs-websocket/releases/tag/4.9.1-compat which this package is actually about:
+
+> Install this version only if you require legacy 4.9.1 protocol support and are using OBS 28.0.0 or above
+
+The built-in websockets version is 5 I believe and it's not perfectly downwards compatible, which is why this exists in the first place.

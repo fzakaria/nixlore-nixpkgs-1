@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fee1-dead" <fee1-dead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 2.8.4 -> 2.9.1
-Date: Sat, 06 Jan 2024 12:57:59 +0000
-Message-ID: <278594.merged.1704545879@nixpkgs.nixlore.dev>
-In-Reply-To: <278594@nixpkgs.nixlore.dev>
-References: <278594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pattypan: make deterministic and clean up
+Date: Sat, 06 Jan 2024 12:58:30 +0000
+Message-ID: <278590.c1879675059@nixpkgs.nixlore.dev>
+In-Reply-To: <278590@nixpkgs.nixlore.dev>
+References: <278590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278594
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278590#issuecomment-1879675059
+X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 228b638995ada988cc5a2efe1c3340aae13378ff.
+Result of `nixpkgs-review pr 278590` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pattypan

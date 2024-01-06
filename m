@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stress-ng: 0.17.03 -> 0.17.04
-Date: Sat, 06 Jan 2024 14:44:47 +0000
-Message-ID: <278935.merged.1704552287@nixpkgs.nixlore.dev>
-In-Reply-To: <278935@nixpkgs.nixlore.dev>
-References: <278935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulloak: 0.5.4 -> 0.6.1
+Date: Sat, 06 Jan 2024 14:47:36 +0000
+Message-ID: <278659.rc1443780294@nixpkgs.nixlore.dev>
+In-Reply-To: <278659.rc1442567108@nixpkgs.nixlore.dev>
+References: <278659@nixpkgs.nixlore.dev> <278659.rc1442567108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278935
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278659#discussion_r1443780294
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71328eb7f04eec1e59ee2e01a54f207bfc0c092d.
+> diff --git a/pkgs/by-name/bu/bulloak/package.nix b/pkgs/by-name/bu/bulloak/package.nix
+> @@ -1,24 +1,52 @@
+> [...]
+> +    };
+> +    aarch64-linux = fetchurl {
+> +      url = "https://github.com/nikitastupin/solc/blob/923ab4b852fadc00ffe87bb76fff21d0613bd280/linux/aarch64/list.json";
+> +      hash = "sha256-bqLP2XIEX8xi/6gO1guUdh7WuAf+aAvNP3arw1uhUh8=";
+> +    };
+> +    aarch64-darwin = fetchurl {
+> +      url = "https://github.com/alloy-rs/solc-builds/raw/260964c1fcae2502c0139070bdc5c83eb7036a68/macosx/aarch64/list.json";
+> +      hash = "sha256-xrtb3deMDAuDIjzN1pxm5NyW5NW5OyoOHTFsYyWJCYY=";
+
+Links were fixed and I checked support for x86_64-darwin just now (had to add some apple sdk buildInput)

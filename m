@@ -1,49 +1,46 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/20] prusa-slicer: fix build with openexr 3
-Date: Sat, 06 Jan 2024 03:19:54 +0000
-Message-ID: <279061.patch.32bad0845861@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/20] opencolorio: fix build with openexr 3
+Date: Sat, 06 Jan 2024 03:19:55 +0000
+Message-ID: <279061.patch.09f3f08f36fa@nixpkgs.nixlore.dev>
 In-Reply-To: <279061@nixpkgs.nixlore.dev>
 References: <279061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279061/commits/32bad0845861fc0094987a6e39ab43cbbbf0aa62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279061/commits/09f3f08f36faaca274e3f22ab096fd82b8a453e0
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/prusa-slicer/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/development/libraries/opencolorio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
-index dc5b2c68c632..09fb158f1545 100644
---- a/pkgs/applications/misc/prusa-slicer/default.nix
-+++ b/pkgs/applications/misc/prusa-slicer/default.nix
-@@ -20,7 +20,6 @@
- , gmp
- , gtk3
- , hicolor-icon-theme
+diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
+index 9b5018ef4182..747f5ba813a1 100644
+--- a/pkgs/development/libraries/opencolorio/default.nix
++++ b/pkgs/development/libraries/opencolorio/default.nix
+@@ -5,10 +5,10 @@
+ , cmake
+ , expat
+ , yaml-cpp
 -, ilmbase
- , libpng
- , mpfr
- , nanosvg
-@@ -63,9 +62,7 @@ let
-       hash = "sha256-WNdAYu66ggpSYJ8Kt57yEA4mSTv+Rvzj9Rm1q765HpY=";
-     };
-   });
--  openvdb_tbb_2021_8 = openvdb.overrideAttrs (old: rec {
--    buildInputs = [ openexr boost tbb_2021_8 jemalloc c-blosc ilmbase ];
--  });
-+  openvdb_tbb_2021_8 = openvdb.override { tbb = tbb_2021_8; };
-   wxGTK-override' = if wxGTK-override == null then wxGTK-prusa else wxGTK-override;
- in
- stdenv.mkDerivation (finalAttrs: {
-@@ -99,7 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
-     gmp
-     gtk3
-     hicolor-icon-theme
+ , pystring
+ , imath
+ , minizip-ng
++, zlib
+ # Only required on Linux
+ , glew
+ , freeglut
+@@ -60,10 +60,10 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     expat
+     yaml-cpp
 -    ilmbase
-     libpng
-     mpfr
-     nanosvg-fltk
+     pystring
+     imath
+     minizip-ng
++    zlib
+   ] ++ lib.optionals stdenv.hostPlatform.isLinux [ glew freeglut ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [ Carbon GLUT Cocoa ]
+     ++ lib.optionals pythonBindings [ python3Packages.python python3Packages.pybind11 ]

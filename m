@@ -1,30 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.asyncstdlib: 3.10.9 -> 3.12.0
-Date: Sat, 06 Jan 2024 14:35:17 +0000
-Message-ID: <279100.c1879714962@nixpkgs.nixlore.dev>
-In-Reply-To: <279100@nixpkgs.nixlore.dev>
-References: <279100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] gnucash: 5.4 -> 5.5
+Date: Sat, 06 Jan 2024 14:35:53 +0000
+Message-ID: <279171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279100#issuecomment-1879714962
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279171
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279100` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #275378.
 
-  12 packages built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- python310Packages.asyncstdlib
-- python310Packages.asyncstdlib.dist
-- python310Packages.denonavr
-- python310Packages.denonavr.dist
-- python310Packages.icontract
-- python310Packages.icontract.dist
-- python311Packages.asyncstdlib
-- python311Packages.asyncstdlib.dist
-- python311Packages.denonavr
-- python311Packages.denonavr.dist
-- python311Packages.icontract
-- python311Packages.icontract.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279171
+base-commit: 7e24730f7e0b6d3ee93ab492cd2479e953864d0e

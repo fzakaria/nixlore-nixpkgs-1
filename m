@@ -1,15 +1,15 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] raspberrypi-wireless-firmware, raspberrypi-firmware, linux-rpi: sync to Raspberry Pi OS Bookworm release
-Date: Fri, 05 Jan 2024 08:13:12 +0000
-Message-ID: <268280.c1878283372@nixpkgs.nixlore.dev>
-In-Reply-To: <268280@nixpkgs.nixlore.dev>
-References: <268280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [24.05] linux_testing_bcachefs: fully deprecate in favor of 'linux_testing'
+Date: Sat, 06 Jan 2024 02:21:25 +0000
+Message-ID: <268394.c1879501616@nixpkgs.nixlore.dev>
+In-Reply-To: <268394@nixpkgs.nixlore.dev>
+References: <268394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268280#issuecomment-1878283372
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268394#issuecomment-1879501616
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure... Although, if there will be one, I guess it makes more sense to have it in a separated PR, so it shouldn't block this PR.
+`linux_testing_bcachefs` is extremely buggy, I spent a solid month with Kent tracking down many issues in the rebalance and copygc paths, `linux_testing` is far more reliable at this stage, I think we should remove `linux_testing_bcachefs` and replace it with `linux_testing` (providing a synonym) and then `_latest`, remove unsupported kernels ASAP. We happily remove EOL kernels from stable, this would be no different.

@@ -1,17 +1,15 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] prometheus-restic-exporter: init at 1.4.0
-Date: Fri, 05 Jan 2024 23:07:04 +0000
-Message-ID: <270475.c1879363475@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jan 2024 02:09:56 +0000
+Message-ID: <270475.r1807146899@nixpkgs.nixlore.dev>
 In-Reply-To: <270475@nixpkgs.nixlore.dev>
 References: <270475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270475#issuecomment-1879363475
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270475#pullrequestreview-1807146899
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the Delay, I was preoccupied.
-
-I removed the commit with the restic backup module changes and rebased the commits.
+maintainers entry lgtm; @h7x4 feel free to ping me for a merger once this is ready if you don't have a commit bit until then anyways.

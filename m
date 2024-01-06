@@ -1,38 +1,35 @@
-From: "kilianar" <mail@kilianar.de>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fava: 1.26.4 -> 1.27
-Date: Sat, 06 Jan 2024 16:24:44 +0000
-Message-ID: <279189.patch.fefb7563c895@nixpkgs.nixlore.dev>
-In-Reply-To: <279189@nixpkgs.nixlore.dev>
-References: <279189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smag: init at 0.7.0
+Date: Sat, 06 Jan 2024 16:25:31 +0000
+Message-ID: <279190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279189/commits/fefb7563c895e49626d278dd05669fe9658f5b95
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279190
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/beancount/fava/releases/tag/v1.27
----
- pkgs/applications/office/fava/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
-index 1df9a4bbd028..fac8172c1d86 100644
---- a/pkgs/applications/office/fava/default.nix
-+++ b/pkgs/applications/office/fava/default.nix
-@@ -2,12 +2,12 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "fava";
--  version = "1.26.4";
-+  version = "1.27";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-kQXojI57NYZgu3qXjtOL/a48YnXhuA6FEazhJ7jntqk=";
-+    hash = "sha256-M2uE+/hYUP/l9l5zP/lHJsbMzfQ77cEJBFzbmX29gzM=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [ setuptools-scm ];
+[smag](https://github.com/aantn/smag) is a cli utility to create graphs from cli commands and view them in the terminal. Like the watch command but with a graph of the output.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279190
+base-commit: 750c0ff4e502e9bd84d912d98fc4d9be829f6167

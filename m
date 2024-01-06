@@ -1,51 +1,38 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.gevent: add some key reverse-dependencies to passthru.tests
-Date: Sat, 06 Jan 2024 10:45:46 +0000
-Message-ID: <279139.patch.0f6ba7d1a5b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] x264: fix runtime crash due to llvm-strip args
+Date: Sat, 06 Jan 2024 10:45:47 +0000
+Message-ID: <279139.patch.9ce730064c45@nixpkgs.nixlore.dev>
 In-Reply-To: <279139@nixpkgs.nixlore.dev>
 References: <279139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279139/commits/0f6ba7d1a5b53cf132e5c3ad5d7c3f2808004948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279139/commits/9ce730064c4545122671d09d2065448a79b746ef
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 96cb82f81bdfa757a062729f026ef5401f9529a9)
----
- pkgs/development/python-modules/gevent/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+This is a similar issue to https://github.com/NixOS/nixpkgs/pull/234868,
+but it crashes instead of failing to link. The same fix applies (using
+`-S` instead of `-x` with `llvm-strip`).
 
-diff --git a/pkgs/development/python-modules/gevent/default.nix b/pkgs/development/python-modules/gevent/default.nix
-index bb534d6b9cb5..a82e6472057c 100644
---- a/pkgs/development/python-modules/gevent/default.nix
-+++ b/pkgs/development/python-modules/gevent/default.nix
-@@ -14,6 +14,12 @@
- , zope_event
- , zope_interface
- , pythonOlder
-+
-+# for passthru.tests
-+, dulwich
-+, gunicorn
-+, opentracing
-+, pika
- }:
+(cherry picked from commit 0f0b89fc7bcea595d006f8323f40bb75c8a230af)
+---
+ pkgs/development/libraries/x264/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/x264/default.nix b/pkgs/development/libraries/x264/default.nix
+index e5ca1fc58edc..3f41657b2357 100644
+--- a/pkgs/development/libraries/x264/default.nix
++++ b/pkgs/development/libraries/x264/default.nix
+@@ -28,6 +28,10 @@ stdenv.mkDerivation rec {
  
- buildPythonPackage rec {
-@@ -66,6 +72,14 @@ buildPythonPackage rec {
-     "gevent.events"
-   ];
+   postPatch = ''
+     patchShebangs .
++  ''
++  # Darwin uses `llvm-strip`, which results in a crash at runtime in assembly-based routines when `-x` is specified.
++  + lib.optionalString stdenv.isDarwin ''
++    substituteInPlace Makefile --replace '$(if $(STRIP), $(STRIP) -x $@)' '$(if $(STRIP), $(STRIP) -S $@)'
+   '';
  
-+  passthru.tests = {
-+    inherit
-+      dulwich
-+      gunicorn
-+      opentracing
-+      pika;
-+  } // lib.filterAttrs (k: v: lib.hasInfix "gevent" k) python.pkgs;
-+
-   meta = with lib; {
-     description = "Coroutine-based networking library";
-     homepage = "http://www.gevent.org/";
+   enableParallelBuilding = true;

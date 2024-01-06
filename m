@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Jingles52" <Jingles52@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ablog: 0.11.4.post1 -> 0.11.6
-Date: Sat, 06 Jan 2024 01:47:36 +0000
-Message-ID: <278452.c1879490145@nixpkgs.nixlore.dev>
-In-Reply-To: <278452@nixpkgs.nixlore.dev>
-References: <278452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brainflow: init at 5.11.0
+Date: Sat, 06 Jan 2024 02:40:08 +0000
+Message-ID: <278412.rc1443568740@nixpkgs.nixlore.dev>
+In-Reply-To: <278412.rc1441599199@nixpkgs.nixlore.dev>
+References: <278412@nixpkgs.nixlore.dev> <278412.rc1441599199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278452#issuecomment-1879490145
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278412#discussion_r1443568740
+X-GitHub-Login: Jingles52
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18452,6 +18452,8 @@ with pkgs;
+>  
+>    aws-adfs = with python3Packages; toPythonApplication aws-adfs;
+>  
+> +  brainflow = callPackage ../development/libraries/brainflow { };
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3225
+Done.

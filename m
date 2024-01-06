@@ -1,27 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labwc-gtktheme: init at unstable-2022-17-17
-Date: Sat, 06 Jan 2024 20:31:28 +0000
-Message-ID: <278973.rc1443852213@nixpkgs.nixlore.dev>
-In-Reply-To: <278973.rc1443236392@nixpkgs.nixlore.dev>
-References: <278973@nixpkgs.nixlore.dev> <278973.rc1443236392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/transmission: fix webui if no custom webui is specified
+Date: Sat, 06 Jan 2024 20:43:19 +0000
+Message-ID: <278975.c1879823289@nixpkgs.nixlore.dev>
+In-Reply-To: <278975@nixpkgs.nixlore.dev>
+References: <278975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278973#discussion_r1443852213
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278975#issuecomment-1879823289
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/labwc-gtktheme/package.nix b/pkgs/by-name/la/labwc-gtktheme/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  ];
-> +
-> +  strictDeps = true;
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/bin
-> +    cp -a labwc-gtktheme.py $out/bin/
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-`meta.mainProgram` should also be changed
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3232

@@ -1,42 +1,39 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] mullvad-browser: 13.0.6 -> 13.0.7
-Date: Sat, 06 Jan 2024 21:38:09 +0000
-Message-ID: <279236.patch.3f9860c2e00d@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] glfw: add missing substitutions in wayland-minecraft edition
+Date: Sat, 06 Jan 2024 21:38:10 +0000
+Message-ID: <279236.patch.cc0f34b595f0@nixpkgs.nixlore.dev>
 In-Reply-To: <279236@nixpkgs.nixlore.dev>
 References: <279236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/3f9860c2e00dc985b7d64244b2d0d2cc9b80c45d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279236/commits/cc0f34b595f024bf164a2864c89e2668eb4732cb
 X-GitHub-Login: magicmonty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mullvad/mullvad-browser/releases/tag/13.0.7
-(cherry picked from commit 9a4106e62ca33c9f6b5c2906300a683a73da5ce6)
+(cherry picked from commit aceb671300ddb6dc7f9baf7ab9e4b1dd761a4da6)
 ---
- .../networking/browsers/mullvad-browser/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/libraries/glfw/3.x-wayland-minecraft.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-index ff26d1534b2e..3ab9e53b209c 100644
---- a/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-+++ b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-@@ -90,7 +90,7 @@ let
-       ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
+diff --git a/pkgs/development/libraries/glfw/3.x-wayland-minecraft.nix b/pkgs/development/libraries/glfw/3.x-wayland-minecraft.nix
+index 38821c7d9630..03baa891b3b4 100644
+--- a/pkgs/development/libraries/glfw/3.x-wayland-minecraft.nix
++++ b/pkgs/development/libraries/glfw/3.x-wayland-minecraft.nix
+@@ -43,6 +43,15 @@ stdenv.mkDerivation {
  
--  version = "13.0.6";
-+  version = "13.0.7";
+     substituteInPlace src/wl_init.c \
+       --replace "libdecor-0.so.0" "${lib.getLib libdecor}/lib/libdecor-0.so.0"
++
++    substituteInPlace src/wl_init.c \
++      --replace "libwayland-client.so.0" "${lib.getLib wayland}/lib/libwayland-client.so.0"
++
++    substituteInPlace src/wl_init.c \
++      --replace "libwayland-cursor.so.0" "${lib.getLib wayland}/lib/libwayland-cursor.so.0"
++
++    substituteInPlace src/wl_init.c \
++      --replace "libwayland-egl.so.1" "${lib.getLib wayland}/lib/libwayland-egl.so.1"
+   '';
  
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -102,7 +102,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-+CLMAXdyqp0HLe68lzp7p54n2HGZQPwZGckwVxOg4Pw=";
-+      hash = "sha256-8x0Qa+NasMq1JdrVnCWlCyPb+5UpJXK1VLFoY9lx+8Q=";
-     };
-   };
- 
+   meta = with lib; {

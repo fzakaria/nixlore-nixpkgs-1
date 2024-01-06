@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] home-assistant: 2024.1.0 -> 2024.1.1
-Date: Sat, 06 Jan 2024 03:38:44 +0000
-Message-ID: <278962.merged.1704512324@nixpkgs.nixlore.dev>
-In-Reply-To: <278962@nixpkgs.nixlore.dev>
-References: <278962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runme: 2.0.6 -> 2.0.7
+Date: Sat, 06 Jan 2024 03:39:27 +0000
+Message-ID: <278757.r1807202245@nixpkgs.nixlore.dev>
+In-Reply-To: <278757@nixpkgs.nixlore.dev>
+References: <278757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278962
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278757#pullrequestreview-1807202245
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6e019f833b7a75d2b770848d196145e5797507c.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>

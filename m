@@ -1,105 +1,57 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inetutils: 2.4 -> 2.5
-Date: Sun, 07 Jan 2024 17:52:04 +0000
-Message-ID: <279423.patch.d5d1581433ee@nixpkgs.nixlore.dev>
-In-Reply-To: <279423@nixpkgs.nixlore.dev>
-References: <279423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] martyr: remove
+Date: Sun, 07 Jan 2024 17:52:41 +0000
+Message-ID: <279424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279423/commits/d5d1581433eed00d25fe0274a4b272c3330ee8c9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279424
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-```
-* Noteworthy changes in release 2.4 (2022-10-25) [stable]
+## Description of changes
 
-** ifconfig
+This PR removes the `martyr` package.
 
-*** Support specifying prefix netmask lengths in -A.
-Patch by Samuel Thibault <samuel.thibault@gnu.org>.
+This package was added to Nixpkgs *19 YEARS* ago (wow), and hasn't received an update since.
 
-** Hurd: tell pfinet translator interfaces to configure
-Patch by Samuel Thibault <samuel.thibault@gnu.org>.
+The upstream has been unmaintained for a while (over 12 years), and the last release (4.0) is even older than that.
 
-** ftp
+The package contains a version of `log4j` so old that it's the lowest version listed on repology. (This probably means that it's vulnerable to `CVE-2021-44228`, but I haven't tested it)
 
-*** Avoid crash caused by signed integer overflow resulting in
-out-of-bounds buffer access.  Reported by AiDai in
-<https://lists.gnu.org/archive/html/bug-inetutils/2021-12/msg00003.html>.
+I highly doubt that anyone would be impacted after the removal of this package.
 
-*** Avoid crash caused by heap buffer overflow.  Reported by ZFeiXQ in
-<https://lists.gnu.org/archive/html/bug-inetutils/2021-12/msg00016.html>.
+## Things done
 
-*** Avoid crash caused by NULL pointer dereference.  Reported by AiDai in
-<https://lists.gnu.org/archive/html/bug-inetutils/2021-12/msg00004.html>.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-*** Avoid crash caused by infinite macro recursion.  Reported by AiDai in
-<https://lists.gnu.org/archive/html/bug-inetutils/2021-12/msg00005.html>.
-
-** telnetd
-
-*** Avoid crash on 0xff 0xf7 (IAC EC) or 0xff 0xf8 (IAC EL).  CVE-2022-39028
-https://pierrekim.github.io/blog/2022-08-24-2-byte-dos-freebsd-netbsd-telnetd-netkit-telnetd-inetutils-telnetd-kerberos-telnetd.html
-
-** telnet
-
-*** Fix a buffer overflow problem.  CVE-2019-0053
-https://cgit.freebsd.org/src/commit/?id=14aab889f4e50072a6b914eb95ebbfa939539dad
-
-** tftp
-
-*** Avoid crashing when given unexpected or invalid commands from tty.
-Reported by AiDai in
-<https://lists.gnu.org/archive/html/bug-inetutils/2021-12/msg00018.html>.
-
-** Various bugs fixes, internal improvements and clean ups.
-Update of gnulib and build fixes for C23.
-
-```
-
-(cherry picked from commit 448dd9faddfbc1052c8013f93d719f805230064b)
 ---
- pkgs/tools/networking/inetutils/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/networking/inetutils/default.nix b/pkgs/tools/networking/inetutils/default.nix
-index 9b1723a4d122..53901be2f592 100644
---- a/pkgs/tools/networking/inetutils/default.nix
-+++ b/pkgs/tools/networking/inetutils/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchurl
--, fetchpatch
- , ncurses
- , perl
- , help2man
-@@ -11,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "inetutils";
--  version = "2.4";
-+  version = "2.5";
- 
-   src = fetchurl {
-     url = "mirror://gnu/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-F4nWsbGlff4qere1M+6fXf2cv1tZuxuzwmEu0I0PaLI=";
-+    hash = "sha256-h2l9YKMeELXLhqnwZR4ex77pgyDQSMBzlDGqw9V2T7Y=";
-   };
- 
-   outputs = ["out" "apparmor"];
-@@ -23,11 +22,6 @@ stdenv.mkDerivation rec {
-   patches = [
-     # https://git.congatec.com/yocto/meta-openembedded/commit/3402bfac6b595c622e4590a8ff5eaaa854e2a2a3
-     ./inetutils-1_9-PATH_PROCNET_DEV.patch
--    (fetchpatch {
--      name = "CVE-2023-40303.patch";
--      url = "https://git.savannah.gnu.org/cgit/inetutils.git/patch/?id=e4e65c03f4c11292a3e40ef72ca3f194c8bffdd6";
--      hash = "sha256-I5skN537owfpFpAZr4vDKPHuERI6+oq5/hFW2RQeUxI=";
--    })
-   ];
- 
-   strictDeps = true;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279424
+base-commit: 57a00c9d0456576a5366a5cdebb2bcd12d983971

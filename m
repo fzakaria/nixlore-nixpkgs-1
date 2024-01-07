@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.wxpython: rename from wxPython_4_2
-Date: Sun, 07 Jan 2024 15:32:36 +0000
-Message-ID: <279359.c1880091130@nixpkgs.nixlore.dev>
-In-Reply-To: <279359@nixpkgs.nixlore.dev>
-References: <279359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apple-fonts: init at 1.0.3
+Date: Sun, 07 Jan 2024 15:32:42 +0000
+Message-ID: <279387.rc1444026442@nixpkgs.nixlore.dev>
+In-Reply-To: <279387@nixpkgs.nixlore.dev>
+References: <279387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279359#issuecomment-1880091130
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279387#discussion_r1444026442
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We used to mave multiple versions in parallel, I'm not sure if that was due to lazyness or for compat reasons. I'm okay with `wxpython` for now, we can split it into versioned attributes at a later point, if it becomes necessary.
+> diff --git a/pkgs/data/fonts/apple-fonts/default.nix b/pkgs/data/fonts/apple-fonts/default.nix
+> @@ -0,0 +1,70 @@
+> +{ lib, stdenv, fetchurl, unzip, p7zip }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "apple-fonts";
+> +  version = "1.0.3";
+
+Where does the version come from?

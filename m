@@ -1,17 +1,19 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valhalla: upstream fix for `gcc-13` build
-Date: Sun, 07 Jan 2024 15:37:16 +0000
-Message-ID: <279330.r1807828029@nixpkgs.nixlore.dev>
-In-Reply-To: <279330@nixpkgs.nixlore.dev>
-References: <279330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apple-fonts: init at 1.0.3
+Date: Sun, 07 Jan 2024 15:38:01 +0000
+Message-ID: <279387.c1880092471@nixpkgs.nixlore.dev>
+In-Reply-To: <279387@nixpkgs.nixlore.dev>
+References: <279387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279330#pullrequestreview-1807828029
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279387#issuecomment-1880092471
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> 
+> https://discourse.nixos.org/t/prs-ready-for-review/3032/3235
 
-Reviewed-by: Thra11 <Thra11@users.noreply.github.com>
+It's too early to declare the PR as ready, especially if CI hasn't even finished evaluating and building the package.

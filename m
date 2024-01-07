@@ -1,17 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] packagekit: 1.2.5.1pre -> 1.2.8
-Date: Sun, 07 Jan 2024 12:45:26 +0000
-Message-ID: <279253.c1880049937@nixpkgs.nixlore.dev>
-In-Reply-To: <279253@nixpkgs.nixlore.dev>
-References: <279253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyrfc3339: rename from pyRFC3339
+Date: Sun, 07 Jan 2024 12:45:37 +0000
+Message-ID: <279346.c1880049979@nixpkgs.nixlore.dev>
+In-Reply-To: <279346@nixpkgs.nixlore.dev>
+References: <279346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279253#issuecomment-1880049937
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279346#issuecomment-1880049979
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the nixos test is already broken, so this is going to be hard to test without some maintainer help.
+Please send this to staging branch.
 
-`packagekitd[751]: Failed to load the backend: opening module nix failed : /nix/store/zb5bwznknl8fh9q2yv5qrhpjmx1d0ad1-packagekit-1.2.8/lib/packagekit-backend/libpk_backend_nix.so: cannot open shared object file: No such file or directory`
+https://github.com/NixOS/nixpkgs/pull/276943#issuecomment-1871817445
+
+> Furthermore, if the change causes a mass rebuild, use the appropriate staging branch instead
+> As a rule of thumb, if the number of rebuilds is over 500, it can be considered a mass rebuild.

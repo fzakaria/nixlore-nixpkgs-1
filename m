@@ -1,22 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ax: 0.3.4 -> 0.3.6
-Date: Sun, 07 Jan 2024 13:22:22 +0000
-Message-ID: <279342.c1880059040@nixpkgs.nixlore.dev>
-In-Reply-To: <279342@nixpkgs.nixlore.dev>
-References: <279342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: add nssTools as a runtime dependency
+Date: Sun, 07 Jan 2024 13:22:34 +0000
+Message-ID: <279252.rc1444005356@nixpkgs.nixlore.dev>
+In-Reply-To: <279252.patch.0148d8e4d299@nixpkgs.nixlore.dev>
+References: <279252@nixpkgs.nixlore.dev> <279252.patch.0148d8e4d299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279342#issuecomment-1880059040
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279252#discussion_r1444005356
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279342` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
+> @@ -25,8 +27,12 @@ buildGoModule rec {
+> [...]
+>    ];
+>  
+> +  buildInputs = [ makeBinaryWrapper ];
+> +
+>    postInstall = ''
+>      mv $out/bin/symfony-cli $out/bin/symfony
+> +
+> +    wrapProgram $out/bin/symfony --prefix PATH : ${lib.makeBinPath [ nssTools ]}
 
-  4 packages built:
+Maybe something like this (I haven't tested):
 
-- python310Packages.ax
-- python310Packages.ax.dist
-- python311Packages.ax
-- python311Packages.ax.dist
+```shell
+makeWrapper $out/bin/symfony-cli $out/bin/symfony \
+  --prefix PATH : ${lib.makeBinPath [ nssTools ]}
+```

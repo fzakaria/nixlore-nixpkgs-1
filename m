@@ -1,81 +1,72 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python311Packages.jq: 1.5.0 -> 1.6.0, clean up, skip failing test
-Date: Sun, 07 Jan 2024 18:17:30 +0000
-Message-ID: <279427.patch.27a1884313d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] libreoffice: build with system liblangtag, backport libxml 2.12 build fixes
+Date: Sun, 07 Jan 2024 18:17:31 +0000
+Message-ID: <279427.patch.f1bd0e72c724@nixpkgs.nixlore.dev>
 In-Reply-To: <279427@nixpkgs.nixlore.dev>
 References: <279427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279427/commits/27a1884313d9ab2afc4553791a310532a6807b95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279427/commits/f1bd0e72c72425897dc2adeccc87b341f8ab3f20
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/jq/default.nix | 22 +++++++++----------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+ pkgs/applications/office/libreoffice/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/jq/default.nix b/pkgs/development/python-modules/jq/default.nix
-index d7dc37b06852..5b369d513cb1 100644
---- a/pkgs/development/python-modules/jq/default.nix
-+++ b/pkgs/development/python-modules/jq/default.nix
-@@ -2,15 +2,15 @@
- , buildPythonPackage
- , cython
- , fetchFromGitHub
--, fetchpatch
- , jq
-+, oniguruma
- , pytestCheckHook
- , pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "jq";
--  version = "1.5.0";
-+  version = "1.6.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,18 +19,10 @@ buildPythonPackage rec {
-     owner = "mwilliamson";
-     repo = "jq.py";
-     rev = "refs/tags/${version}";
--    hash = "sha256-mITk5y2AdUc9kZ/WrsnHxS1GRRmO4FDbPRgTtV2gIXI=";
-+    hash = "sha256-c6tJI/mPlBGIYTk5ObIQ1CUTq73HouQ2quMZVWG8FFg=";
-   };
- 
--  patches = [
--    # Removes vendoring
--    ./jq-py-setup.patch
--    (fetchpatch {
--      url = "https://github.com/mwilliamson/jq.py/commit/805705dde4beb9db9a1743663d415198fb02eb1a.patch";
--      includes = [ "tests/*" ];
--      hash = "sha256-AgdpwmtOTeJ4nSbM6IknKaIVqqtWkpxTTtblXjlbWeA=";
--    })
--  ];
-+  env.JQPY_USE_SYSTEM_LIBS = 1;
- 
-   nativeBuildInputs = [
-     cython
-@@ -38,6 +30,7 @@ buildPythonPackage rec {
- 
-   buildInputs = [
-     jq
-+    oniguruma
-   ];
- 
-   preBuild = ''
-@@ -48,6 +41,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = [
-+    # intentional behavior change in jq 1.7.1 not reflected upstream
-+    "test_given_json_text_then_strings_containing_null_characters_are_preserved"
-+  ];
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 6be1d11ae3b6..e7fa0c53f730 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -13,6 +13,7 @@
+ , IOCompress
+ , zlib
+ , libjpeg
++, liblangtag
+ , expat
+ , freetype
+ , libwpd
+@@ -225,6 +226,17 @@ in stdenv.mkDerivation (finalAttrs: {
+       url = "https://cgit.freedesktop.org/libreoffice/core/patch/?id=ececb678b8362e3be8e02768ddd5e4197d87dc2a";
+       hash = "sha256-TUfKlwNxUTOJ95VLqwVD+ez1xhu7bW6xZlgIaCyIiNg=";
+     })
 +
-   pythonImportsCheck = [
-     "jq"
++    # Backport libxml 2.12 build fixes
++    # FIXME: remove in next release
++    (fetchpatch {
++      url = "https://cgit.freedesktop.org/libreoffice/core/patch/?id=c8f7408db73d2f2ccacb25a2b4fef8dfebdfc6cb";
++      hash = "sha256-uEgRx1eyS3Wx2ZDWEsUmpIbuKezVrIbO++qSL2QI8Lk=";
++    })
++    (fetchpatch {
++      url = "https://cgit.freedesktop.org/libreoffice/core/patch/?id=cbb17a548b5cc6a99b6ed7735479bb4f2bc40f26";
++      hash = "sha256-ofhif37uvQI+gidaUpyr6XlyBc3gTJUDBRb3ootrzz0=";
++    })
    ];
+ 
+   # libreoffice tries to reference the BUILDCONFIG (e.g. PKG_CONFIG_PATH)
+@@ -436,6 +448,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     "--with-system-headers"
+     "--with-system-openssl"
+     "--with-system-libabw"
++    "--with-system-liblangtag"
+     "--without-system-libcmis"
+     "--with-system-libwps"
+     "--with-system-openldap"
+@@ -466,7 +479,6 @@ in stdenv.mkDerivation (finalAttrs: {
+     "--without-system-lpsolve"
+     "--without-system-libetonyek"
+     "--without-system-libfreehand"
+-    "--without-system-liblangtag"
+     "--without-system-libmspub"
+     "--without-system-libnumbertext"
+     "--without-system-libpagemaker"
+@@ -566,6 +578,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     libepoxy
+     libexttextcat
+     libjpeg
++    liblangtag
+     libmspack
+     libmwaw
+     libmysqlclient

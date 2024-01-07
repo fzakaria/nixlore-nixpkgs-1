@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: reorganize everything, use common updater scripts, actually update
-Date: Sun, 07 Jan 2024 00:15:58 +0000
-Message-ID: <277526.c1879888732@nixpkgs.nixlore.dev>
-In-Reply-To: <277526@nixpkgs.nixlore.dev>
-References: <277526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sbcl: 2.3.11 -> 2.4.0
+Date: Sun, 07 Jan 2024 00:32:08 +0000
+Message-ID: <277383.c1879893936@nixpkgs.nixlore.dev>
+In-Reply-To: <277383@nixpkgs.nixlore.dev>
+References: <277383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277526#issuecomment-1879888732
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277383#issuecomment-1879893936
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, dammit. It's not the splicing that gets you, it's the `callPackage` - it's trying to override the `early-access/default.nix` function now. I guess we can replace that with an `import` to make it not do that...
+Pinging @7c6f434c for a review

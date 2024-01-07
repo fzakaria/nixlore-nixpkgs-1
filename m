@@ -1,23 +1,20 @@
-From: "Emilia Zapata" <zapata.contact@gmail.com>
+From: "peterablehmann" <peterablehmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages: update to latest
-Date: Sun, 07 Jan 2024 22:44:19 +0000
-Message-ID: <279469.patch.331c2b3519d8@nixpkgs.nixlore.dev>
-In-Reply-To: <279469@nixpkgs.nixlore.dev>
-References: <279469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.schemdraw: 0.17 -> 0.18, update dependencies
+Date: Sun, 07 Jan 2024 22:45:33 +0000
+Message-ID: <279462.r1807894884@nixpkgs.nixlore.dev>
+In-Reply-To: <279462@nixpkgs.nixlore.dev>
+References: <279462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279469/commits/331c2b3519d8be1fbe7fe41bcddc35244463014d
-X-GitHub-Login: synecdokey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279462#pullrequestreview-1807894884
+X-GitHub-Login: peterablehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node-packages/node-packages.nix           | 12864 +++++++++-------
- 1 file changed, 7521 insertions(+), 5343 deletions(-)
+Approved.
 
-[nixlore: this patch is 1066640 bytes, so its hunks are left out. The file headers below are complete.]
+Diff looks good.
+Builds fine.
 
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/331c2b3519d8be1fbe7fe41bcddc35244463014d.patch
+Reviewed-by: peterablehmann <peterablehmann@users.noreply.github.com>

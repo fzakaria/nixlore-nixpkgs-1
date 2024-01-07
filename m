@@ -1,33 +1,47 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.matplotlib: enable_lto explicitly
-Date: Sun, 07 Jan 2024 08:35:04 +0000
-Message-ID: <279317.patch.e68cf14d27fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.matplotlib: comments fixes
+Date: Sun, 07 Jan 2024 08:35:05 +0000
+Message-ID: <279317.patch.eba8931d4c2c@nixpkgs.nixlore.dev>
 In-Reply-To: <279317@nixpkgs.nixlore.dev>
 References: <279317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279317/commits/e68cf14d27fbebf87656762c02ab980b19d7796b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279317/commits/eba8931d4c2cbe5b87c457a9e41eae8940ba62ee
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The link to the build docs is outdated, and it doesn't have an updated
+direct alternative. While I tried to enable at least some of the tests,
+I encountered https://github.com/NixOS/nixpkgs/issues/255262 which is
+now linked in a comment.
 ---
- pkgs/development/python-modules/matplotlib/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/python-modules/matplotlib/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index ac47a507ba29..bad385ee3ad9 100644
+index bad385ee3ad9..8fb5c7c292cf 100644
 --- a/pkgs/development/python-modules/matplotlib/default.nix
 +++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -175,9 +175,8 @@ buildPythonPackage rec {
-     libs = {
-       system_freetype = true;
-       system_qhull = true;
--    } // lib.optionalAttrs stdenv.isDarwin {
-       # LTO not working in darwin stdenv, see #19312
--      enable_lto = false;
-+      enable_lto = !stdenv.isDarwin;
-     };
-   };
+@@ -6,7 +6,6 @@
+ , isPyPy
+ , pythonOlder
  
+-# https://github.com/matplotlib/matplotlib/blob/main/doc/devel/dependencies.rst
+ # build-system
+ , certifi
+ , pkg-config
+@@ -182,8 +181,10 @@ buildPythonPackage rec {
+ 
+   env.MPLSETUPCFG = writeText "mplsetup.cfg" (lib.generators.toINI {} passthru.config);
+ 
+-  # Matplotlib needs to be built against a specific version of freetype in
+-  # order for all of the tests to pass.
++  # Encountering a ModuleNotFoundError, as describved and investigated at:
++  # https://github.com/NixOS/nixpkgs/issues/255262 . It could be that some of
++  # which may fail due to a freetype version that doesn't match the freetype
++  # version used by upstream.
+   doCheck = false;
+ 
+   meta = with lib; {

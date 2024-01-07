@@ -1,49 +1,103 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "Alexander Kiselyov" <aleksandr.kiselyov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.scikit-image: 0.21.0 -> 0.22.0
-Date: Sun, 07 Jan 2024 16:53:53 +0000
-Message-ID: <279415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.scikit-image: 0.21.0 -> 0.22.0
+Date: Sun, 07 Jan 2024 16:53:54 +0000
+Message-ID: <279415.patch.a4a1b149e54a@nixpkgs.nixlore.dev>
+In-Reply-To: <279415@nixpkgs.nixlore.dev>
+References: <279415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279415/commits/a4a1b149e54a3f843dfde0580882325ea3d799af
 X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated to the latest stable. Changelog (0.22.0 has only trivial changes compared to 0.22.0rc1): https://github.com/scikit-image/scikit-image/releases/tag/v0.22.0rc1.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/scikit-image/default.nix   | 13 +++-----
+ .../suppress-deprecation-warning.patch        | 30 -------------------
+ 2 files changed, 4 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/scikit-image/suppress-deprecation-warning.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279415
-base-commit: bb7d124cb5b1284218ae4b24eac7d4d267fc8f75
+diff --git a/pkgs/development/python-modules/scikit-image/default.nix b/pkgs/development/python-modules/scikit-image/default.nix
+index 7987f3bba1cb..de4075522d13 100644
+--- a/pkgs/development/python-modules/scikit-image/default.nix
++++ b/pkgs/development/python-modules/scikit-image/default.nix
+@@ -19,6 +19,7 @@
+ , pooch
+ , pyamg
+ , pytestCheckHook
++, numpydoc
+ , pythran
+ , pywavelets
+ , scikit-learn
+@@ -34,7 +35,7 @@ let
+   installedPackageRoot = "${builtins.placeholder "out"}/${python.sitePackages}";
+   self = buildPythonPackage rec {
+     pname = "scikit-image";
+-    version = "0.21.0";
++    version = "0.22.0";
+     format = "pyproject";
+ 
+     disabled = pythonOlder "3.8";
+@@ -43,15 +44,9 @@ let
+       owner = "scikit-image";
+       repo = "scikit-image";
+       rev = "v${version}";
+-      hash = "sha256-WJ2WNlcFCEtPr+bV/af6MoBBhbXDpOBEsJu4FmudoIo=";
++      hash = "sha256-M18y5JBPf3DR7SlJcCf82nG2MzwILg2w1AhJMzZXslg=";
+     };
+ 
+-    patches = [
+-      # https://github.com/scikit-image/scikit-image/pull/7052
+-      # prepare a patch file because the commit contains additional changes
+-      ./suppress-deprecation-warning.patch
+-    ];
+-
+     postPatch = ''
+       patchShebangs skimage/_build_utils/{version,cythoner}.py
+ 
+@@ -100,7 +95,7 @@ let
+ 
+     # test suite is very cpu intensive, move to passthru.tests
+     doCheck = false;
+-    nativeCheckInputs = [ pytestCheckHook ];
++    nativeCheckInputs = [ pytestCheckHook numpydoc ];
+ 
+     # (1) The package has cythonized modules, whose .so libs will appear only in the wheel, i.e. in nix store;
+     # (2) To stop Python from importing the wrong directory, i.e. the one in the build dir, not the one in nix store, `skimage` dir should be removed or renamed;
+diff --git a/pkgs/development/python-modules/scikit-image/suppress-deprecation-warning.patch b/pkgs/development/python-modules/scikit-image/suppress-deprecation-warning.patch
+deleted file mode 100644
+index f51f1d9860a4..000000000000
+--- a/pkgs/development/python-modules/scikit-image/suppress-deprecation-warning.patch
++++ /dev/null
+@@ -1,30 +0,0 @@
+-diff --git a/skimage/exposure/tests/test_exposure.py b/skimage/exposure/tests/test_exposure.py
+-index ed8dd6bc8..8ec7d13bf 100644
+---- a/skimage/exposure/tests/test_exposure.py
+-+++ b/skimage/exposure/tests/test_exposure.py
+-@@ -368,19 +368,16 @@ def test_rescale_nan_warning(in_range, out_range):
+-     )
+- 
+-     # 2019/11/10 Passing NaN to np.clip raises a DeprecationWarning for
+--    # versions above 1.17
+--    # TODO: Remove once NumPy removes this DeprecationWarning
+-+    # versions above 1.17, "|\A\Z" marks as optional warning
+-+    # TODO: Remove once NumPy 1.25.0 is minimal dependency
+-     numpy_warning_1_17_plus = (
+--        "Passing `np.nan` to mean no clipping in np.clip"
+-+        "|\\A\\ZPassing `np.nan` to mean no clipping in np.clip"
+-     )
+- 
+--    if in_range == "image":
+--        exp_warn = [msg, numpy_warning_1_17_plus]
+--    else:
+--        exp_warn = [msg]
+-+    with expected_warnings([msg, numpy_warning_1_17_plus]):
+-+        result = exposure.rescale_intensity(image, in_range, out_range)
+- 
+--    with expected_warnings(exp_warn):
+--        exposure.rescale_intensity(image, in_range, out_range)
+-+    assert np.all(np.isnan(result))
+- 
+- 
+- @pytest.mark.parametrize(

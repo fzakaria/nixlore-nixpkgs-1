@@ -1,36 +1,25 @@
-From: "Alexander Kiselyov" <aleksandr.kiselyov@gmail.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.scikit-image: fixed tests on darwin
-Date: Sun, 07 Jan 2024 16:53:55 +0000
-Message-ID: <279415.patch.2ec4c5285d29@nixpkgs.nixlore.dev>
-In-Reply-To: <279415@nixpkgs.nixlore.dev>
-References: <279415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.wxpython: rename from wxPython_4_2
+Date: Sun, 07 Jan 2024 16:58:04 +0000
+Message-ID: <279359.rc1444039371@nixpkgs.nixlore.dev>
+In-Reply-To: <279359.patch.7bc5606a9f5d@nixpkgs.nixlore.dev>
+References: <279359@nixpkgs.nixlore.dev> <279359.patch.7bc5606a9f5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279415/commits/2ec4c5285d290d760b4e62eccceff9d538a99f4b
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279359#discussion_r1444039371
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Expanded disabling of fit tests to both darwin platforms (thanks to
-@risicle for testing there).
----
- pkgs/development/python-modules/scikit-image/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -485,8 +485,9 @@ mapAliases ({
+>    webapp2 = throw "webapp2 is unmaintained since 2012"; # added 2022-05-29
+>    websocket_client = websocket-client; # added 2021-06-15
+>    word2vec = throw "word2vec has been removed because it is abandoned"; # added 2023-05-22
+> -  wxPython_4_0 = throw "wxPython_4_0 has been removed, use wxPython_4_2 instead"; # added 2023-03-19
+> -  wxPython_4_1 = throw "wxPython_4_1 has been removed, use wxPython_4_2 instead"; # added 2023-03-19
+> +  wxPython_4_0 = throw "wxPython_4_0 has been removed, use wxpython instead"; # added 2023-03-19
+> +  wxPython_4_1 = throw "wxPython_4_1 has been removed, use wxpython instead"; # added 2023-03-19
 
-diff --git a/pkgs/development/python-modules/scikit-image/default.nix b/pkgs/development/python-modules/scikit-image/default.nix
-index de4075522d13..9d57c585c2fc 100644
---- a/pkgs/development/python-modules/scikit-image/default.nix
-+++ b/pkgs/development/python-modules/scikit-image/default.nix
-@@ -121,9 +121,10 @@ let
-       "skimage/feature/tests/test_util.py::test_plot_matches"
-       "skimage/filters/tests/test_thresholding.py::TestSimpleImage::test_try_all_threshold"
-       "skimage/io/tests/test_mpl_imshow.py::"
-+      # See https://github.com/scikit-image/scikit-image/issues/7061 and https://github.com/scikit-image/scikit-image/issues/7104
-+      "skimage/measure/tests/test_fit.py"
-     ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
-       # https://github.com/scikit-image/scikit-image/issues/7104
--      "skimage/measure/tests/test_fit.py"
-       "skimage/measure/tests/test_moments.py"
-     ]);
- 
+Should there be an alias for `wxPython_4_2` as well?

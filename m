@@ -1,43 +1,44 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] opendmarc: 1.3.3 -> 1.4.2
-Date: Sun, 07 Jan 2024 11:23:23 +0000
-Message-ID: <279340.patch.27974dbb4e33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] perlPackages.FileFcntlLock: init at 0.22
+Date: Sun, 07 Jan 2024 11:23:24 +0000
+Message-ID: <279340.patch.4cdaaf49fd43@nixpkgs.nixlore.dev>
 In-Reply-To: <279340@nixpkgs.nixlore.dev>
 References: <279340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279340/commits/27974dbb4e3388c7d3c173819e2d25450146c7aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279340/commits/4cdaaf49fd43a3b2e9fc26503edbe2817bcece13
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/trusteddomainproject/OpenDMARC/releases/tag/rel-opendmarc-1-4-0
-https://github.com/trusteddomainproject/OpenDMARC/releases/tag/rel-opendmarc-1-4-1
-https://github.com/trusteddomainproject/OpenDMARC/releases/tag/rel-opendmarc-1-4-1-1
-https://github.com/trusteddomainproject/OpenDMARC/releases/tag/rel-opendmarc-1-4-2
-(cherry picked from commit f876c6c0047c255aa6cbadcb4e9e283fabe6bb3d)
+(cherry picked from commit 88ef13e3d811cd69abfb65e7bc9e4eb6a2798aa6)
 ---
- pkgs/development/libraries/opendmarc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/development/libraries/opendmarc/default.nix b/pkgs/development/libraries/opendmarc/default.nix
-index 0dedfa3a85ed..4fbd7d1b7b69 100644
---- a/pkgs/development/libraries/opendmarc/default.nix
-+++ b/pkgs/development/libraries/opendmarc/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "opendmarc";
--  version = "1.3.3";
-+  version = "1.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "trusteddomainproject";
-     repo = "opendmarc";
-     rev = "rel-opendmarc-${builtins.replaceStrings [ "." ] [ "-" ] version}";
--    sha256 = "sha256-SQH85FLfVEEtYhR1+A1XxCDMiTjDgLQX6zifbLxCa5c=";
-+    hash = "sha256-vnWtTvHhzCed7P6rN3wAz6zfRvtV0cLn5GhDxLF8H3c=";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 59f8235f62cb..531e0d31479f 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -9796,6 +9796,20 @@ with self; {
+     };
    };
  
-   outputs = [ "bin" "dev" "out" "doc" ];
++  FileFcntlLock = buildPerlPackage {
++    pname = "File-FcntlLock";
++    version = "0.22";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/J/JT/JTT/File-FcntlLock-0.22.tar.gz";
++      hash = "sha256-mpq7Lv/5Orc3QaEo0/cA5SUnNUbBXQTnxRxwSrCdvN8=";
++    };
++    meta = {
++      description = "File locking with fcntl(2)";
++      license = with lib.licenses; [ artistic1 ];
++      maintainers = with maintainers; [ ajs124 das_j ];
++    };
++  };
++
+   FileGrep = buildPerlPackage {
+     pname = "File-Grep";
+     version = "0.02";

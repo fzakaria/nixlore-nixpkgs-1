@@ -1,15 +1,16 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-wrapper: add `zerocallusedregs` hardening flag, add `pkgsExtraHardening` package set
-Date: Sat, 06 Jan 2024 23:20:49 +0000
-Message-ID: <274089.c1879873130@nixpkgs.nixlore.dev>
-In-Reply-To: <274089@nixpkgs.nixlore.dev>
-References: <274089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] wamr: 1.2.3 -> 1.3.0
+Date: Sun, 07 Jan 2024 01:16:38 +0000
+Message-ID: <274072.c1879904104@nixpkgs.nixlore.dev>
+In-Reply-To: <274072@nixpkgs.nixlore.dev>
+References: <274072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274089#issuecomment-1879873130
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274072#issuecomment-1879904104
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cole-h oh, could this be ofborg trying to extend its evaluation into `pkgsExtraHardening`? I think I just assumed that ofborg and hydra would ignore other package sets...
+Hi, sorry, I won't be able to find time for this any time soon.
+Hope you can find someone else who looks into this.

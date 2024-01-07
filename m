@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ax: 0.3.4 -> 0.3.6
-Date: Sun, 07 Jan 2024 13:31:29 +0000
-Message-ID: <279342.c1880061071@nixpkgs.nixlore.dev>
-In-Reply-To: <279342@nixpkgs.nixlore.dev>
-References: <279342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] packagekit: 1.2.5.1pre -> 1.2.8
+Date: Sun, 07 Jan 2024 13:31:30 +0000
+Message-ID: <279253.c1880061073@nixpkgs.nixlore.dev>
+In-Reply-To: <279253@nixpkgs.nixlore.dev>
+References: <279253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279342#issuecomment-1880061071
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279253#issuecomment-1880061073
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279342` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.ax
-- python310Packages.ax.dist
-- python311Packages.ax
-- python311Packages.ax.dist
+Think I've tested all I can myself.

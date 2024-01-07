@@ -1,37 +1,30 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fhs-bubblewrap: provide session dbus in privateTmp
-Date: Sun, 07 Jan 2024 22:15:33 +0000
-Message-ID: <279464.patch.c36e9a8130da@nixpkgs.nixlore.dev>
-In-Reply-To: <279464@nixpkgs.nixlore.dev>
-References: <279464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.schemdraw: 0.17 -> 0.18, update dependencies
+Date: Sun, 07 Jan 2024 22:17:08 +0000
+Message-ID: <279462.c1880194415@nixpkgs.nixlore.dev>
+In-Reply-To: <279462@nixpkgs.nixlore.dev>
+References: <279462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279464/commits/c36e9a8130dacc00d1fb0c1c1a07334c4c6fe5e5
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279462#issuecomment-1880194415
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/build-fhsenv-bubblewrap/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 279462` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-index e13288371b5d..5ea252e2d480 100644
---- a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-+++ b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-@@ -191,7 +191,13 @@ let
-     # sddm places XAUTHORITY in /tmp
-     if [[ "$XAUTHORITY" == /tmp/* ]]; then
-       x11_args+=(--ro-bind-try "$XAUTHORITY" "$XAUTHORITY")
--    fi''}
-+    fi
-+    # dbus session connectivity requires socket files in /tmp
-+    if [[ "$DBUS_SESSION_BUS_ADDRESS" =~ unix:path=([^,]*) ]]; then
-+      dbusSocket="''${BASH_REMATCH[1]}"
-+      x11_args+=(--ro-bind-try "$dbusSocket" "$dbusSocket")
-+    fi
-+    ''}
- 
-     cmd=(
-       ${bubblewrap}/bin/bwrap
+  12 packages built:
+
+- python310Packages.schemdraw
+- python310Packages.schemdraw.dist
+- python310Packages.ziafont
+- python310Packages.ziafont.dist
+- python310Packages.ziamath
+- python310Packages.ziamath.dist
+- python311Packages.schemdraw
+- python311Packages.schemdraw.dist
+- python311Packages.ziafont
+- python311Packages.ziafont.dist
+- python311Packages.ziamath
+- python311Packages.ziamath.dist

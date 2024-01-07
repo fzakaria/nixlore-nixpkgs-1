@@ -1,41 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_01/12]_cambalache:_0.12.1_=E2=86=92_0.16.0?=
-Date: Sun, 07 Jan 2024 08:27:44 +0000
-Message-ID: <279315.patch.e0612199110b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_02/12]_epiphany:_45.1_=E2=86=92_45.2?=
+Date: Sun, 07 Jan 2024 08:27:45 +0000
+Message-ID: <279315.patch.32eaad55ff6e@nixpkgs.nixlore.dev>
 In-Reply-To: <279315@nixpkgs.nixlore.dev>
 References: <279315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279315/commits/e0612199110bdaddb93d4c10e9568c3834f56c8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279315/commits/32eaad55ff6e56be06768461beebd40c4e9f85af
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/jpu/cambalache/-/compare/0.12.1...0.16.0
+https://gitlab.gnome.org/GNOME/epiphany/-/compare/45.1...45.2
 ---
- pkgs/development/tools/cambalache/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/epiphany/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/cambalache/default.nix b/pkgs/development/tools/cambalache/default.nix
-index d8a851cb5913..a6918b0476e4 100644
---- a/pkgs/development/tools/cambalache/default.nix
-+++ b/pkgs/development/tools/cambalache/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/desktops/gnome/core/epiphany/default.nix b/pkgs/desktops/gnome/core/epiphany/default.nix
+index 900b02bc3df6..871ee8dcaf08 100644
+--- a/pkgs/desktops/gnome/core/epiphany/default.nix
++++ b/pkgs/desktops/gnome/core/epiphany/default.nix
+@@ -36,11 +36,11 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "cambalache";
--  version = "0.12.1";
-+  version = "0.16.0";
+ stdenv.mkDerivation rec {
+   pname = "epiphany";
+-  version = "45.1";
++  version = "45.2";
  
-   format = "other";
- 
-@@ -32,7 +32,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "jpu";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-kGCpccWIhaeWrzLlrDI7Vzd0KuAIKxvLrDuSqWtpSLU=";
-+    sha256 = "sha256-Ha94Ca5a7EUBYuSJvMrLc5895Q2/01/tbKpwlHLmTDc=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "fJlO807NYOkV3jMe4SPAiTj5YjzvrabVC5njycWtgTU=";
++    sha256 = "eccUYL/+/M715nvj+1/KZXhT6CFstiY5nSuVDOAyDdw=";
    };
  
    nativeBuildInputs = [

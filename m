@@ -1,67 +1,42 @@
-From: "ajs124" <git@ajs124.de>
+From: "EwuUwe" <EwuUwe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] exim: 4.96.2 -> 4.97.1
-Date: Sun, 07 Jan 2024 11:23:25 +0000
-Message-ID: <279340.patch.0faf41ba7625@nixpkgs.nixlore.dev>
-In-Reply-To: <279340@nixpkgs.nixlore.dev>
-References: <279340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] parabolic: init at 2023.12.0
+Date: Sun, 07 Jan 2024 11:29:24 +0000
+Message-ID: <279341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279340/commits/0faf41ba7625960591073c9e6ad223ac595f36ed
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279341
+X-GitHub-Login: EwuUwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.exim.org/lurker/message/20231104.135832.37148bbd.en.html
-https://lists.exim.org/lurker/message/20231228.211920.dd3e6d22.en.html
-(cherry picked from commit fe7cd981dc7dd210ff749bfd71a6b099c3a594cc)
----
- pkgs/servers/mail/exim/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/mail/exim/default.nix b/pkgs/servers/mail/exim/default.nix
-index dc8d0dd648a1..f35a92590a43 100644
---- a/pkgs/servers/mail/exim/default.nix
-+++ b/pkgs/servers/mail/exim/default.nix
-@@ -1,4 +1,5 @@
- { coreutils, db, fetchurl, openssl, pcre2, perl, pkg-config, lib, stdenv
-+, libxcrypt
- , procps, killall
- , enableLDAP ? false, openldap
- , enableMySQL ? false, libmysqlclient, zlib
-@@ -8,20 +9,21 @@
- , enableDMARC ? true, opendmarc
- , enableRedis ? false, hiredis
- }:
--
--stdenv.mkDerivation rec {
-+let
-+  perl' = perl.withPackages (p: with p; [ FileFcntlLock ]);
-+in stdenv.mkDerivation rec {
-   pname = "exim";
--  version = "4.96.2";
-+  version = "4.97.1";
- 
-   src = fetchurl {
-     url = "https://ftp.exim.org/pub/exim/exim4/${pname}-${version}.tar.xz";
--    hash = "sha256-A44yfo0ek9AFusm7Bv0irsRNUCiTDW2+iBetRLv8HeY=";
-+    hash = "sha256-vXggV1CaeTWTUIUoWQYm0YXqFgzjLLNL7aJi6Zzv36k=";
-   };
- 
-   enableParallelBuilding = true;
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ coreutils db openssl perl pcre2 ]
-+  buildInputs = [ coreutils db openssl perl' pcre2 libxcrypt ]
-     ++ lib.optional enableLDAP openldap
-     ++ lib.optionals enableMySQL [ libmysqlclient zlib ]
-     ++ lib.optional enableAuthDovecot dovecot
-@@ -54,7 +56,7 @@ stdenv.mkDerivation rec {
-       s:^# \(MV_COMMAND\)=.*:\1=${coreutils}/bin/mv:
-       s:^# \(RM_COMMAND\)=.*:\1=${coreutils}/bin/rm:
-       s:^# \(TOUCH_COMMAND\)=.*:\1=${coreutils}/bin/touch:
--      s:^# \(PERL_COMMAND\)=.*:\1=${perl}/bin/perl:
-+      s:^# \(PERL_COMMAND\)=.*:\1=${perl'}/bin/perl:
-       s:^# \(LOOKUP_DSEARCH=yes\)$:\1:
-       ${lib.optionalString enableLDAP ''
-         s:^# \(LDAP_LIB_TYPE=OPENLDAP2\)$:\1:
+- Add [Parabolic](https://github.com/NickvisionApps/Parabolic), previously known as TubeConverter. A basic yt-dlp frontend for GNOME
+- Closes #256853 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279341
+base-commit: 317484b1ead87b9c1b8ac5261a8d2dd748a0492d

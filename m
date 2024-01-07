@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
-Date: Sun, 07 Jan 2024 14:47:09 +0000
-Message-ID: <265783.c1880079776@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jan 2024 15:28:04 +0000
+Message-ID: <265783.merged.1704641284@nixpkgs.nixlore.dev>
 In-Reply-To: <265783@nixpkgs.nixlore.dev>
 References: <265783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#issuecomment-1880079776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build bitwarden-directory-connector-cli
+Merged into master as 0b88c3d297db62082e9fa646427584cd302933a3.

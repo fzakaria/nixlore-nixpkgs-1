@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lavafroth" <lavafroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.fcitx5-qt: 5.1.3 -> 5.1.4
-Date: Sun, 07 Jan 2024 04:56:41 +0000
-Message-ID: <278853.closed.1704603401@nixpkgs.nixlore.dev>
-In-Reply-To: <278853@nixpkgs.nixlore.dev>
-References: <278853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add package s3scanner
+Date: Sun, 07 Jan 2024 04:59:57 +0000
+Message-ID: <278867.c1879942055@nixpkgs.nixlore.dev>
+In-Reply-To: <278867@nixpkgs.nixlore.dev>
+References: <278867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278853
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278867#issuecomment-1879942055
+X-GitHub-Login: lavafroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for the review!

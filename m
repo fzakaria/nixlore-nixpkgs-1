@@ -1,103 +1,36 @@
 From: "Alexander Kiselyov" <aleksandr.kiselyov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.scikit-image: 0.21.0 -> 0.22.0
-Date: Sun, 07 Jan 2024 16:53:54 +0000
-Message-ID: <279415.patch.a4a1b149e54a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.scikit-image: fixed tests on darwin
+Date: Sun, 07 Jan 2024 16:53:55 +0000
+Message-ID: <279415.patch.2ec4c5285d29@nixpkgs.nixlore.dev>
 In-Reply-To: <279415@nixpkgs.nixlore.dev>
 References: <279415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279415/commits/a4a1b149e54a3f843dfde0580882325ea3d799af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279415/commits/2ec4c5285d290d760b4e62eccceff9d538a99f4b
 X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Expanded disabling of fit tests to both darwin platforms (thanks to
+@risicle for testing there).
 ---
- .../python-modules/scikit-image/default.nix   | 13 +++-----
- .../suppress-deprecation-warning.patch        | 30 -------------------
- 2 files changed, 4 insertions(+), 39 deletions(-)
- delete mode 100644 pkgs/development/python-modules/scikit-image/suppress-deprecation-warning.patch
+ pkgs/development/python-modules/scikit-image/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/scikit-image/default.nix b/pkgs/development/python-modules/scikit-image/default.nix
-index 7987f3bba1cb..de4075522d13 100644
+index de4075522d13..9d57c585c2fc 100644
 --- a/pkgs/development/python-modules/scikit-image/default.nix
 +++ b/pkgs/development/python-modules/scikit-image/default.nix
-@@ -19,6 +19,7 @@
- , pooch
- , pyamg
- , pytestCheckHook
-+, numpydoc
- , pythran
- , pywavelets
- , scikit-learn
-@@ -34,7 +35,7 @@ let
-   installedPackageRoot = "${builtins.placeholder "out"}/${python.sitePackages}";
-   self = buildPythonPackage rec {
-     pname = "scikit-image";
--    version = "0.21.0";
-+    version = "0.22.0";
-     format = "pyproject";
+@@ -121,9 +121,10 @@ let
+       "skimage/feature/tests/test_util.py::test_plot_matches"
+       "skimage/filters/tests/test_thresholding.py::TestSimpleImage::test_try_all_threshold"
+       "skimage/io/tests/test_mpl_imshow.py::"
++      # See https://github.com/scikit-image/scikit-image/issues/7061 and https://github.com/scikit-image/scikit-image/issues/7104
++      "skimage/measure/tests/test_fit.py"
+     ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+       # https://github.com/scikit-image/scikit-image/issues/7104
+-      "skimage/measure/tests/test_fit.py"
+       "skimage/measure/tests/test_moments.py"
+     ]);
  
-     disabled = pythonOlder "3.8";
-@@ -43,15 +44,9 @@ let
-       owner = "scikit-image";
-       repo = "scikit-image";
-       rev = "v${version}";
--      hash = "sha256-WJ2WNlcFCEtPr+bV/af6MoBBhbXDpOBEsJu4FmudoIo=";
-+      hash = "sha256-M18y5JBPf3DR7SlJcCf82nG2MzwILg2w1AhJMzZXslg=";
-     };
- 
--    patches = [
--      # https://github.com/scikit-image/scikit-image/pull/7052
--      # prepare a patch file because the commit contains additional changes
--      ./suppress-deprecation-warning.patch
--    ];
--
-     postPatch = ''
-       patchShebangs skimage/_build_utils/{version,cythoner}.py
- 
-@@ -100,7 +95,7 @@ let
- 
-     # test suite is very cpu intensive, move to passthru.tests
-     doCheck = false;
--    nativeCheckInputs = [ pytestCheckHook ];
-+    nativeCheckInputs = [ pytestCheckHook numpydoc ];
- 
-     # (1) The package has cythonized modules, whose .so libs will appear only in the wheel, i.e. in nix store;
-     # (2) To stop Python from importing the wrong directory, i.e. the one in the build dir, not the one in nix store, `skimage` dir should be removed or renamed;
-diff --git a/pkgs/development/python-modules/scikit-image/suppress-deprecation-warning.patch b/pkgs/development/python-modules/scikit-image/suppress-deprecation-warning.patch
-deleted file mode 100644
-index f51f1d9860a4..000000000000
---- a/pkgs/development/python-modules/scikit-image/suppress-deprecation-warning.patch
-+++ /dev/null
-@@ -1,30 +0,0 @@
--diff --git a/skimage/exposure/tests/test_exposure.py b/skimage/exposure/tests/test_exposure.py
--index ed8dd6bc8..8ec7d13bf 100644
----- a/skimage/exposure/tests/test_exposure.py
--+++ b/skimage/exposure/tests/test_exposure.py
--@@ -368,19 +368,16 @@ def test_rescale_nan_warning(in_range, out_range):
--     )
-- 
--     # 2019/11/10 Passing NaN to np.clip raises a DeprecationWarning for
---    # versions above 1.17
---    # TODO: Remove once NumPy removes this DeprecationWarning
--+    # versions above 1.17, "|\A\Z" marks as optional warning
--+    # TODO: Remove once NumPy 1.25.0 is minimal dependency
--     numpy_warning_1_17_plus = (
---        "Passing `np.nan` to mean no clipping in np.clip"
--+        "|\\A\\ZPassing `np.nan` to mean no clipping in np.clip"
--     )
-- 
---    if in_range == "image":
---        exp_warn = [msg, numpy_warning_1_17_plus]
---    else:
---        exp_warn = [msg]
--+    with expected_warnings([msg, numpy_warning_1_17_plus]):
--+        result = exposure.rescale_intensity(image, in_range, out_range)
-- 
---    with expected_warnings(exp_warn):
---        exposure.rescale_intensity(image, in_range, out_range)
--+    assert np.all(np.isnan(result))
-- 
-- 
-- @pytest.mark.parametrize(

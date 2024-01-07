@@ -1,15 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alacritty: 0.12.3 -> 0.13.0
-Date: Sun, 07 Jan 2024 13:22:56 +0000
-Message-ID: <277316.c1880059166@nixpkgs.nixlore.dev>
-In-Reply-To: <277316@nixpkgs.nixlore.dev>
-References: <277316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lua-pam: init at unstable-2015-07-03
+Date: Sun, 07 Jan 2024 15:32:11 +0000
+Message-ID: <277393.rc1444026328@nixpkgs.nixlore.dev>
+In-Reply-To: <277393.patch.775b3f758598@nixpkgs.nixlore.dev>
+References: <277393@nixpkgs.nixlore.dev> <277393.patch.775b3f758598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277316#issuecomment-1880059166
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277393#discussion_r1444026328
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah they changed this upstream, thanks for the fix!
+> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+> @@ -59,6 +59,45 @@ rec {
+> [...]
+>  
+> + lua-pam = callPackage({fetchFromGitHub, linux-pam, openpam}: buildLuaPackage rec {
+> +    pname = "lua-pam";
+> +    version = "unstable-2015-07-03";
+> +    # Needed for `disabled`, overridden in buildLuaPackage
+> +    name = "${pname}-${version}";
+> +
+> +    src = pkgs.fetchFromGitHub {
+
+fetchFromGiHub from callPackage over pkgs

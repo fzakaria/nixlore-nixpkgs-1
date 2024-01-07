@@ -1,27 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xsimd: disable on PowerPC (no Altivec, build fails)
-Date: Sun, 07 Jan 2024 23:37:46 +0000
-Message-ID: <279475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xsimd: add isPower to badPlatforms
+Date: Sun, 07 Jan 2024 23:37:47 +0000
+Message-ID: <279475.patch.b48f51e537ed@nixpkgs.nixlore.dev>
+In-Reply-To: <279475@nixpkgs.nixlore.dev>
+References: <279475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279475/commits/b48f51e537edd7f142acfb2ddce434d4af74e641
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-xsimd does not support PowerPC SIMD primitives (Altivec).  Also, the build fails badly on PowerPC.  This commit adds `isPower` to `meta.badPlatforms` and then uses `lib.availableOn` to omit `xsimd` as a dependency from builds of `scipy` and `pythran`.
-
-This PR is necessary in order to build anything downstream of `scipy` on powerpc64le.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] powerpc64le-linux
-
+xsimd does not support PowerPC SIMD primitives (Altivec).  Also, the
+build fails badly on PowerPC.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/279475
-base-commit: 40830f825335d4f5400a5337e9139fe43113a69e
+ pkgs/development/libraries/xsimd/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/xsimd/default.nix b/pkgs/development/libraries/xsimd/default.nix
+index 3a9a90fbe2bc..2a72626bdd33 100644
+--- a/pkgs/development/libraries/xsimd/default.nix
++++ b/pkgs/development/libraries/xsimd/default.nix
+@@ -56,5 +56,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ tobim ];
+     platforms = platforms.all;
++    badPlatforms = [ lib.systems.inspect.patterns.isPower ];  # no AltiVec support, build fails
+   };
+ })

@@ -1,18 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_stdenv.adapters:_fix_`overrideLibcxx`_to_refer_to_e?= =?utf-8?q?xisting_`compiler=E2=80=A6?=
-Date: Sun, 07 Jan 2024 22:14:09 +0000
-Message-ID: <279463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv.adapters: fixx `overrideLibcxx` to refer to existing `compiler-rt`
+Date: Sun, 07 Jan 2024 22:14:10 +0000
+Message-ID: <279463.patch.55249c817f2a@nixpkgs.nixlore.dev>
+In-Reply-To: <279463@nixpkgs.nixlore.dev>
+References: <279463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279463/commits/55249c817f2a170e6a0b4d1f8f675bb0d3adf8e8
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…-rt`
-
-Before the change `pkgsLLVM` attributes were failing to pull in `compiler-rt` on `x86_64-linux`:
+Before the change `pkgsLLVM` attributes were failing to pull in
+`compiler-rt` on `x86_64-linux`:
 
     $ nix build --no-link -f. pkgsLLVM.asciidoc-full
     error:
@@ -25,40 +26,26 @@ Before the change `pkgsLLVM` attributes were failing to pull in `compiler-rt` on
              |                                ^
            87|     });
 
-It happens because `pkgs.pkgsTargetTarget` are always empty for cross-packages like `pkgsLLVM.`, `pkgsCross.*.` or `--arg crossSystem '...'`.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It happens because `pkgs.pkgsTargetTarget` are always empty for
+cross-packages like `pkgsLLVM.`, `pkgsCross.*.` or
+`--arg crossSystem '...'`.
 ---
+ pkgs/stdenv/adapters.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279463
-base-commit: 084ff5ef938e6a977bf5e261b50fe52f115ac092
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index dd2987190718..cde718df1aba 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -83,7 +83,10 @@ rec {
+     in
+     overrideCC stdenv (stdenv.cc.override {
+       inherit libcxx;
+-      extraPackages = [ cxxabi pkgs.pkgsTargetTarget."llvmPackages_${lib.versions.major llvmLibcxxVersion}".compiler-rt ];
++      extraPackages = [
++        cxxabi
++        pkgs.buildPackages.targetPackages."llvmPackages_${lib.versions.major llvmLibcxxVersion}".compiler-rt
++      ];
+     });
+ 
+   # Override the setup script of stdenv.  Useful for testing new

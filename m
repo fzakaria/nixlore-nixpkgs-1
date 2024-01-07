@@ -1,61 +1,39 @@
-From: "66Leo66" <66Leo66@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wpsoffice: bold text rendering issue due to incompatiblility with newer freetype
-Date: Sun, 07 Jan 2024 08:27:10 +0000
-Message-ID: <279314@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] GNOME updates 2024-01-07
+Date: Sun, 07 Jan 2024 08:27:43 +0000
+Message-ID: <279315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279314
-X-GitHub-Login: 66Leo66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279315
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Bold font rendered abnormally unless scaled large enough. (e.g. For font size 12, only normal after document scaled to 440%). I'm using wpsoffice chinese version.
-Note that some font are not affected. On my machine Source Han Sans is rendered normally but Noto Sans is not.
-WPS community members have located the issue related to freetype >2.13.0 (wpsoffice on nixpkgs is at 2.13.2), see additional context below.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create a document/slideshow/... in WPS Office.
-2. Type in some text and set it bold.
-3. Change to Noto Sans font and see how it "glitched".
+## Things done
 
-### Expected behavior
-Correct rendering of bold font.
-
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/33322229/91a3b25b-5b30-4e60-bd33-6044afc7bd55)
-![image](https://github.com/NixOS/nixpkgs/assets/33322229/86e71085-0993-49f0-8189-c0be0b1e485b)
-Expected:
-![image](https://github.com/NixOS/nixpkgs/assets/33322229/74bce3ae-770f-460a-ab04-3b9083a699dc)
-
-### Additional context
-[Community discussion in Chinese WPS forum.](https://home.wps.cn/topic/3137)
-[An archlinux fix package on AUR](https://aur.archlinux.org/packages/freetype2-wps)
-[Corresponding AUR PKGBUILD with some patches](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=freetype2-wps)
-
-### Notify maintainers
-
-@Ninlives @Th0rgal @wineee
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.1-zen1, NixOS, 23.11 (Tapir), 23.11.20240105.c1be43e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/etc/nix/path/nixpkgs`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/279314
+GitHub: https://github.com/NixOS/nixpkgs/pull/279315
+base-commit: 98a658c95481056d5b5ece170274cdbc035daf78

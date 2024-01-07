@@ -1,27 +1,20 @@
-From: "charlycoste" <charlycoste@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symfony-cli: add nssTools as a runtime dependency
-Date: Sun, 07 Jan 2024 17:46:09 +0000
-Message-ID: <279252.rc1444045635@nixpkgs.nixlore.dev>
-In-Reply-To: <279252.rc1444005356@nixpkgs.nixlore.dev>
-References: <279252@nixpkgs.nixlore.dev> <279252.rc1444005356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] difftastic: 0.53.1 -> 0.54.0
+Date: Sun, 07 Jan 2024 17:48:57 +0000
+Message-ID: <279344.c1880124427@nixpkgs.nixlore.dev>
+In-Reply-To: <279344@nixpkgs.nixlore.dev>
+References: <279344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279252#discussion_r1444045635
-X-GitHub-Login: charlycoste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279344#issuecomment-1880124427
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
-> @@ -25,8 +27,12 @@ buildGoModule rec {
-> [...]
->    ];
->  
-> +  buildInputs = [ makeBinaryWrapper ];
-> +
->    postInstall = ''
->      mv $out/bin/symfony-cli $out/bin/symfony
-> +
-> +    wrapProgram $out/bin/symfony --prefix PATH : ${lib.makeBinPath [ nssTools ]}
+Result of `nixpkgs-review pr 279344` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ok. So let’s go !
+  2 packages built:
+
+- difftastic
+- nix-unit

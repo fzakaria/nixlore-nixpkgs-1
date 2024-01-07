@@ -1,15 +1,15 @@
-From: "Jingles52" <Jingles52@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-files: init at unstable-2024-01-12
-Date: Sun, 07 Jan 2024 21:22:06 +0000
-Message-ID: <278745.c1880177980@nixpkgs.nixlore.dev>
-In-Reply-To: <278745@nixpkgs.nixlore.dev>
-References: <278745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libreoffice-still: 7.5.7.1 -> 7.5.9.2, libreoffice-fresh: 7.6.2.1 -> 7.6.4.1, libreoffice-bin: 7.5.5 -> 7.6.4
+Date: Sun, 07 Jan 2024 21:50:25 +0000
+Message-ID: <279007.merged.1704664225@nixpkgs.nixlore.dev>
+In-Reply-To: <279007@nixpkgs.nixlore.dev>
+References: <279007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278745#issuecomment-1880177980
-X-GitHub-Login: Jingles52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279007
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-working fine on hyprland for me
+Merged into master as 3fef41e96ce7bf481bb9818ea8d6553816e7e022.

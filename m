@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evcc: 0.123.2 -> 0.123.7
-Date: Sun, 07 Jan 2024 16:28:36 +0000
-Message-ID: <279410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evcc: 0.123.2 -> 0.123.7
+Date: Sun, 07 Jan 2024 16:28:37 +0000
+Message-ID: <279410.patch.cbcf1d977b94@nixpkgs.nixlore.dev>
+In-Reply-To: <279410@nixpkgs.nixlore.dev>
+References: <279410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279410/commits/cbcf1d977b94592aa375044a85d2977f7e8cdf0d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,41 +17,58 @@ https://github.com/evcc-io/evcc/releases/tag/0.123.6
 https://github.com/evcc-io/evcc/releases/tag/0.123.5
 https://github.com/evcc-io/evcc/releases/tag/0.123.4
 https://github.com/evcc-io/evcc/releases/tag/0.123.3
-
-## Description of changes
-
-Fixes the build after mockgen moved to the uber fork in #277625.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/home-automation/evcc/default.nix | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279410
-base-commit: 883d136078544fe53cab7410b557ba4f78c2df5d
+diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
+index a2652b1cb575..7be36afc6291 100644
+--- a/pkgs/servers/home-automation/evcc/default.nix
++++ b/pkgs/servers/home-automation/evcc/default.nix
+@@ -2,6 +2,7 @@
+ , buildGoModule
+ , fetchFromGitHub
+ , fetchNpmDeps
++, fetchpatch
+ , cacert
+ , go
+ , git
+@@ -16,16 +17,25 @@
+ 
+ buildGoModule rec {
+   pname = "evcc";
+-  version = "0.123.2";
++  version = "0.123.7";
+ 
+   src = fetchFromGitHub {
+     owner = "evcc-io";
+-    repo = pname;
++    repo = "evcc";
+     rev = version;
+-    hash = "sha256-iGt3j8q8dpQLUIHHnGHCgraPETk9GL9t/ygBZtPG7yM=";
++    hash = "sha256-I8qcKrCuiUpDdsWDMiEZdo+PBkMELo5V6GW+nKFaD3Y=";
+   };
+ 
+-  vendorHash = "sha256-rhGMN5v+JzNg1p2GptomDDtqS7M4EafROXXy185qtmU=";
++  patches = [
++    (fetchpatch {
++      # https://github.com/evcc-io/evcc/pull/11547
++      name = "evcc-mockgen.patch";
++      url = "https://github.com/evcc-io/evcc/commit/5ec02a9dba79a733f71fc02a9552eb01e4e08f0b.patch";
++      hash = "sha256-uxKdtwdhUcMFCMkG756OD9aSMP9rdOL4Tg0HBWwp3kw=";
++    })
++  ];
++
++  vendorHash = "sha256-FKF6+64mjrKgzFAb+O0QCURieOoRB//QNbpMFMcNG8s=";
+ 
+   npmDeps = fetchNpmDeps {
+     inherit src;
+@@ -46,6 +56,8 @@ buildGoModule rec {
+       mockgen
+     ];
+ 
++    inherit patches;
++
+     preBuild = ''
+       make assets
+     '';

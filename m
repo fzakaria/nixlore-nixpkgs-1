@@ -1,21 +1,16 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bytecode-viewer: init at 2.12
-Date: Sun, 07 Jan 2024 17:21:42 +0000
-Message-ID: <278498.c1880117856@nixpkgs.nixlore.dev>
-In-Reply-To: <278498@nixpkgs.nixlore.dev>
-References: <278498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 1.17.0 -> 1.17.1
+Date: Sun, 07 Jan 2024 17:31:46 +0000
+Message-ID: <278333.c1880120009@nixpkgs.nixlore.dev>
+In-Reply-To: <278333@nixpkgs.nixlore.dev>
+References: <278333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278498#issuecomment-1880117856
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278333#issuecomment-1880120009
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could either of you please GC and check what `nixpkgs-review pr 278498` says?
-
-Edit: Asking because it's not clear if both of you are using the same state of Nixpkgs that `nixpkgs-review` & OfBorg are using, which is [apparently something that requires extra attention with at least some `maven`-using packages](https://nixos.org/manual/nixpkgs/unstable/#stable-maven-plugins).
-
-Edit2: Adding to the above: Your branch has maven 3.9.5, master has 3.9.6. [maven updates](https://github.com/NixOS/nixpkgs/pull/274758) involve an update to every `buildMavenPackage`-using derivation's `mvnHash`.
-
-Edit3: You can take a look at how some [other](https://github.com/NixOS/nixpkgs/pull/245931) [inits](https://github.com/NixOS/nixpkgs/pull/251015) have solved this issue by making the projects' pom files more deterministic.
+@utkarshgupta137 
+I fixed it in https://github.com/NixOS/nixpkgs/pull/279419. Could you please try it?

@@ -1,27 +1,31 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clash-meta: rename to mihomo
-Date: Sun, 07 Jan 2024 13:13:02 +0000
-Message-ID: <271658.r1807803294@nixpkgs.nixlore.dev>
-In-Reply-To: <271658@nixpkgs.nixlore.dev>
-References: <271658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] authentik: init at 2023.10.7
+Date: Sun, 07 Jan 2024 13:34:04 +0000
+Message-ID: <271885.rc1444007398@nixpkgs.nixlore.dev>
+In-Reply-To: <271885.patch.3d9a9b12aba3@nixpkgs.nixlore.dev>
+References: <271885@nixpkgs.nixlore.dev> <271885.patch.3d9a9b12aba3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271658#pullrequestreview-1807803294
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271885#discussion_r1444007398
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+> @@ -0,0 +1,249 @@
+> [...]
+> +
+> +  proxy = buildGoModule {
+> +    pname = "authentik-proxy";
+> +    inherit version;
+> +
+> +    src = runCommand "authentik-proxy-source" {} ''
+> +       cp -r ${src} $out
+> +    '';
 
-2 packages built:
-clash-verge mihomo
+This should work, and saves a derivation
 
-Result of `nixpkgs-review pr 271658` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- clash-verge
-- mihomo
-
-Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
+```suggestion
+    inherit src;
+```

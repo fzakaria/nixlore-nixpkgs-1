@@ -1,27 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jesseylin" <jesseylin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] manifest-tool: fix static build and update 2.0.6 -> 2.1.5
-Date: Sun, 07 Jan 2024 21:14:38 +0000
-Message-ID: <279451.rc1444073843@nixpkgs.nixlore.dev>
-In-Reply-To: <279451.patch.e29446a630bd@nixpkgs.nixlore.dev>
-References: <279451@nixpkgs.nixlore.dev> <279451.patch.e29446a630bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibtool: init
+Date: Sun, 07 Jan 2024 21:16:32 +0000
+Message-ID: <279450.rc1444074041@nixpkgs.nixlore.dev>
+In-Reply-To: <279450.rc1444072992@nixpkgs.nixlore.dev>
+References: <279450@nixpkgs.nixlore.dev> <279450.rc1444072992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279451#discussion_r1444073843
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279450#discussion_r1444074041
+X-GitHub-Login: jesseylin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/manifest-tool/default.nix b/pkgs/development/tools/manifest-tool/default.nix
-> @@ -29,14 +28,23 @@ buildGoModule rec {
-> [...]
-> -  GO_EXTLINK_ENABLED = if stdenv.hostPlatform.isStatic then "0" else "1";
-> -  ldflags = lib.optionals stdenv.hostPlatform.isStatic [ "-w" "-extldflags" "-static" ];
-> -  tags = lib.optionals stdenv.hostPlatform.isStatic [ "netgo" ];
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X main.version=${version}"
-> +    "-X main.gitCommit=${builtins.readFile "${src}/.git-revision"}"
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19527,6 +19527,8 @@ with pkgs;
+>  
+>    libtool_2 = callPackage ../development/tools/misc/libtool/libtool2.nix { };
+>  
+> +  glibtool = callPackage ../development/tools/misc/libtool/glibtool.nix { };
 
-Looks like an IFD?
+Done.

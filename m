@@ -1,17 +1,20 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] difftastic: 0.53.1 -> 0.54.0
-Date: Sun, 07 Jan 2024 19:12:16 +0000
-Message-ID: <279344.r1807856682@nixpkgs.nixlore.dev>
-In-Reply-To: <279344@nixpkgs.nixlore.dev>
-References: <279344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] linux_xanmod, linux_xanmod_latest: 2024-01-01
+Date: Sun, 07 Jan 2024 19:18:14 +0000
+Message-ID: <279438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279344#pullrequestreview-1807856682
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279438
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #278193.
 
-Reviewed-by: aneeshusa <aneeshusa@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279438
+base-commit: ffa9c577cb4f0f429ffd8812d1491e41af7c4e51

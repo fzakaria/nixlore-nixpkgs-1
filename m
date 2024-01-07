@@ -1,15 +1,15 @@
-From: "jayveesea" <jayveesea@users.noreply.github.com>
+From: "eyeinsky" <eyeinsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: micromamba not running correctly
-Date: Sun, 07 Jan 2024 15:37:34 +0000
-Message-ID: <278397.c1880092372@nixpkgs.nixlore.dev>
-In-Reply-To: <278397@nixpkgs.nixlore.dev>
-References: <278397@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_keybase/kbfs/keybase-gui_6.2.3_=E2=86=92_6.?= =?utf-8?q?2.4?=
+Date: Sun, 07 Jan 2024 15:39:38 +0000
+Message-ID: <278277.c1880092905@nixpkgs.nixlore.dev>
+In-Reply-To: <278277@nixpkgs.nixlore.dev>
+References: <278277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278397#issuecomment-1880092372
-X-GitHub-Login: jayveesea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278277#issuecomment-1880092905
+X-GitHub-Login: eyeinsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the remaining question is... are the instructions [here](https://nixos.wiki/wiki/Python#micromamba) correct?  Seems like it would help if they were updated with what I have above, which just uses the base environment.  That said, I believe people will want to use alternate environments and I still haven't achieved this yet.  thanks for your patience.
+@239 It has actually been the same for me (for me, probably even more than weeks, maybe months or so). It also seemed to depend on my nixos install -- an older install it kept working for a while, while a newer machine I had it didn't work right from the start (IIRC).

@@ -1,88 +1,98 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] obs-studio: cherry-pick a bunch of build fixes, remove extremely misleadingly named argument
-Date: Sun, 07 Jan 2024 18:17:34 +0000
-Message-ID: <279427.patch.a819be8645e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python311Packages.streaming-form-data: excise smart_open dependency
+Date: Sun, 07 Jan 2024 18:17:35 +0000
+Message-ID: <279427.patch.5308573c13f2@nixpkgs.nixlore.dev>
 In-Reply-To: <279427@nixpkgs.nixlore.dev>
 References: <279427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279427/commits/a819be8645e74d68cd530ae42410e82597f0f077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279427/commits/5308573c13f2cf45b4ee8ec6a09742ad2adcd8b8
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Causes massive closure bloat, does not do anything useful for the only consumer.
 ---
- .../applications/video/obs-studio/default.nix | 28 +++++++++++++++++--
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 27 insertions(+), 3 deletions(-)
+ .../streaming-form-data/default.nix           | 13 ++++--
+ .../streaming-form-data/drop-smart-open.patch | 40 +++++++++++++++++++
+ 2 files changed, 49 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/python-modules/streaming-form-data/drop-smart-open.patch
 
-diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-index a19e996064a0..c6183f514899 100644
---- a/pkgs/applications/video/obs-studio/default.nix
-+++ b/pkgs/applications/video/obs-studio/default.nix
-@@ -2,10 +2,11 @@
- , lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , addOpenGLRunpath
- , cmake
- , fdk_aac
--, ffmpeg_4
-+, ffmpeg
- , jansson
- , libjack2
- , libxkbcommon
-@@ -70,6 +71,29 @@ stdenv.mkDerivation rec {
-     # Lets obs-browser build against CEF 90.1.0+
-     ./Enable-file-access-and-universal-access-for-file-URL.patch
-     ./fix-nix-plugin-path.patch
-+
-+    # Backport ffmpeg 6.1 / GCC 13 build fixes
-+    # FIXME: remove in next release
-+    (fetchpatch {
-+      url = "https://github.com/obsproject/obs-studio/commit/cd784644f5e82b9988043f229c19603289c6d32c.patch";
-+      hash = "sha256-S4JE5kgr4x3uMHY2GRh0GBJpb7o/wYZb/v0CDITFNnQ=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/obsproject/obs-studio/commit/758b47d4ed9a25b8d64ad481d8d039990b9e57c9.patch";
-+      hash = "sha256-jYpjwhx6e+dhN3kzbd6FcdjQ+WhIX0/BOu9PSkt+2yI=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/obsproject/obs-studio/commit/4b5be75c7e4b8cee908ed4a02fe0078285b4e8c9.patch";
-+      hash = "sha256-tuOevhyxchwG42ilrplbiWoiDAKaY4HgzShlvp4VSQI=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/obsproject/obs-studio/commit/6e080a68067b27fe5463f0f4eee7df690451f3d7.patch";
-+      hash = "sha256-nbn/q3uszoHaDvaW8Et1MS1sgQzMsJRmjGSMHzUxV70=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/obsproject/obs-studio/commit/df70743385965f979f922e05af9a249f20f94869.patch";
-+      hash = "sha256-uIBsFuggz8SgQsQ0Ry2lvSPeMm63lgVe7oFx/3aT12k=";
-+    })
-   ];
+diff --git a/pkgs/development/python-modules/streaming-form-data/default.nix b/pkgs/development/python-modules/streaming-form-data/default.nix
+index 8c631510ec43..18df3a778da2 100644
+--- a/pkgs/development/python-modules/streaming-form-data/default.nix
++++ b/pkgs/development/python-modules/streaming-form-data/default.nix
+@@ -1,5 +1,5 @@
+ { lib, fetchFromGitHub, buildPythonPackage, pythonOlder,
+-cython, smart-open, pytestCheckHook, moto, requests-toolbelt }:
++cython, pytestCheckHook, requests-toolbelt }:
  
-   nativeBuildInputs = [
-@@ -84,7 +108,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     curl
-     fdk_aac
--    ffmpeg_4
-+    ffmpeg
-     jansson
-     libcef
-     libjack2
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9216524afa74..f146eac64815 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34385,7 +34385,7 @@ with pkgs;
-   obs-cli = callPackage ../applications/misc/obs-cli { };
- 
-   obs-studio = qt6Packages.callPackage ../applications/video/obs-studio {
--    ffmpeg_4 = ffmpeg-full;
-+    ffmpeg = ffmpeg-full;
+ buildPythonPackage rec {
+   pname = "streaming-form-data";
+@@ -14,11 +14,16 @@ buildPythonPackage rec {
+     hash = "sha256-Ntiad5GZtfRd+2uDPgbDzLBzErGFroffK6ZAmMcsfXA=";
    };
  
-   obs-studio-plugins = recurseIntoAttrs (callPackage ../applications/video/obs-studio/plugins {});
+-  nativeBuildInputs = [ cython ];
++  # streaming-form-data has a small bit of code that uses smart_open, which has a massive closure.
++  # The only consumer of streaming-form-data is Moonraker, which doesn't use that code.
++  # So, just drop the dependency to not have to deal with it.
++  patches = [
++    ./drop-smart-open.patch
++  ];
+ 
+-  propagatedBuildInputs = [ smart-open ];
++  nativeBuildInputs = [ cython ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook moto requests-toolbelt ];
++  nativeCheckInputs = [ pytestCheckHook requests-toolbelt ];
+ 
+   pytestFlagsArray = [ "tests" ];
+ 
+diff --git a/pkgs/development/python-modules/streaming-form-data/drop-smart-open.patch b/pkgs/development/python-modules/streaming-form-data/drop-smart-open.patch
+new file mode 100644
+index 000000000000..6c0946c926ec
+--- /dev/null
++++ b/pkgs/development/python-modules/streaming-form-data/drop-smart-open.patch
+@@ -0,0 +1,40 @@
++diff --git a/streaming_form_data/targets.py b/streaming_form_data/targets.py
++index a399f3a..b816714 100644
++--- a/streaming_form_data/targets.py
+++++ b/streaming_form_data/targets.py
++@@ -1,6 +1,5 @@
++ import hashlib
++ from pathlib import Path
++-import smart_open  # type: ignore
++ from typing import Callable, List, Optional
++ 
++ 
++@@ -164,6 +163,7 @@ class S3Target(BaseTarget):
++     S3Target enables chunked uploads to S3 buckets (using smart_open)"""
++ 
++     def __init__(self, file_path, mode, transport_params=None, **kwargs):
+++        raise Exception("Nixpkgs: disabled")
++         super().__init__(**kwargs)
++ 
++         self._file_path = file_path
++diff --git a/tests/test_targets.py b/tests/test_targets.py
++index 0cc79ab..78ab40b 100644
++--- a/tests/test_targets.py
+++++ b/tests/test_targets.py
++@@ -2,8 +2,6 @@ import os.path
++ import tempfile
++ 
++ import pytest
++-from moto import mock_s3
++-import boto3
++ 
++ from streaming_form_data.targets import (
++     BaseTarget,
++@@ -271,6 +269,7 @@ def mock_client():
++         yield client
++ 
++ 
+++@pytest.mark.skip
++ def test_s3_upload(mock_client):
++     test_key = "test.txt"
++     path = f"s3://{BUCKET_NAME}/{test_key}"

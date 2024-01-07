@@ -1,15 +1,32 @@
-From: "omgbebebe" <omgbebebe@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gxkb: 0.9.3 -> 0.9.5
-Date: Sun, 07 Jan 2024 08:33:00 +0000
-Message-ID: <279293.r1807762902@nixpkgs.nixlore.dev>
-In-Reply-To: <279293@nixpkgs.nixlore.dev>
-References: <279293@nixpkgs.nixlore.dev>
+Subject: Package request: Immich
+Date: Sun, 07 Jan 2024 08:33:28 +0000
+Message-ID: <279316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279293#pullrequestreview-1807762902
-X-GitHub-Login: omgbebebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279316
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no useful changes. Let's skip this version one more time.
+**Project description**
+
+A self hosted alternative to google photos.
+
+**Metadata**
+
+* homepage URL: https://immich.app/
+* source URL: https://github.com/immich-app/immich
+* license: MIT
+* platforms: Preferred unix-based operating system (Ubuntu, Debian, MacOS, etc) (https://immich.app/docs/install/requirements)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279316

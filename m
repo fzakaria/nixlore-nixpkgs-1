@@ -1,17 +1,20 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.wxpython: rename from wxPython_4_2
-Date: Sun, 07 Jan 2024 15:41:36 +0000
-Message-ID: <279359.c1880093363@nixpkgs.nixlore.dev>
-In-Reply-To: <279359@nixpkgs.nixlore.dev>
-References: <279359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] apktool: 2.9.0 -> 2.9.1
+Date: Sun, 07 Jan 2024 15:41:52 +0000
+Message-ID: <279403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279359#issuecomment-1880093363
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279403
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my idea was to keep the "latest" package always named `wxpython` and the "older" ones with a version suffix.
+Bot-based backport to `release-23.11`, triggered by a label in #272867.
 
-I am fine with both, the hard part is to make the decision here... Please let me know if I should change it.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279403
+base-commit: 30d73d4d4ae1ac446cf3916710546002acd276dc

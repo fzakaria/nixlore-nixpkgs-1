@@ -1,39 +1,41 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] GNOME updates 2024-01-07
-Date: Sun, 07 Jan 2024 08:27:43 +0000
-Message-ID: <279315@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_01/12]_cambalache:_0.12.1_=E2=86=92_0.16.0?=
+Date: Sun, 07 Jan 2024 08:27:44 +0000
+Message-ID: <279315.patch.e0612199110b@nixpkgs.nixlore.dev>
+In-Reply-To: <279315@nixpkgs.nixlore.dev>
+References: <279315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279315/commits/e0612199110bdaddb93d4c10e9568c3834f56c8b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.gnome.org/jpu/cambalache/-/compare/0.12.1...0.16.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/279315
-base-commit: 98a658c95481056d5b5ece170274cdbc035daf78
+ pkgs/development/tools/cambalache/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/cambalache/default.nix b/pkgs/development/tools/cambalache/default.nix
+index d8a851cb5913..a6918b0476e4 100644
+--- a/pkgs/development/tools/cambalache/default.nix
++++ b/pkgs/development/tools/cambalache/default.nix
+@@ -22,7 +22,7 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "cambalache";
+-  version = "0.12.1";
++  version = "0.16.0";
+ 
+   format = "other";
+ 
+@@ -32,7 +32,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "jpu";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-kGCpccWIhaeWrzLlrDI7Vzd0KuAIKxvLrDuSqWtpSLU=";
++    sha256 = "sha256-Ha94Ca5a7EUBYuSJvMrLc5895Q2/01/tbKpwlHLmTDc=";
+   };
+ 
+   nativeBuildInputs = [

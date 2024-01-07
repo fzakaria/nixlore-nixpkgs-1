@@ -1,19 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update hardened profile to new recommendations
-Date: Sun, 07 Jan 2024 14:31:00 +0000
-Message-ID: <275579.r1807818419@nixpkgs.nixlore.dev>
-In-Reply-To: <275579@nixpkgs.nixlore.dev>
-References: <275579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firefox: disable updates when policies when programs.firefox.policies is defined
+Date: Sun, 07 Jan 2024 15:29:43 +0000
+Message-ID: <275637.merged.1704641383@nixpkgs.nixlore.dev>
+In-Reply-To: <275637@nixpkgs.nixlore.dev>
+References: <275637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275579#pullrequestreview-1807818419
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275637
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.  Thank you for updating these settings to current recommendations; the implication of enabling a few of these appear to have changed significantly since they were added.
-
-Reviewed-by: joachifm <joachifm@users.noreply.github.com>
+Merged into master as 59eabdc943a6a14e26f1fff23714d9a533200d8d.

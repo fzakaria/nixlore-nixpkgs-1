@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quake3e: add desktop-icon
-Date: Sun, 07 Jan 2024 22:01:29 +0000
-Message-ID: <279461.r1807884272@nixpkgs.nixlore.dev>
-In-Reply-To: <279461@nixpkgs.nixlore.dev>
-References: <279461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.spark-parser: rename from spark_parser
+Date: Sun, 07 Jan 2024 22:04:58 +0000
+Message-ID: <279358.merged.1704665098@nixpkgs.nixlore.dev>
+In-Reply-To: <279358@nixpkgs.nixlore.dev>
+References: <279358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279461#pullrequestreview-1807884272
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279358
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 084ff5ef938e6a977bf5e261b50fe52f115ac092.

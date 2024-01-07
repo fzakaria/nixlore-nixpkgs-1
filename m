@@ -1,49 +1,107 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.sysv-ipc: rename from sysv_ipc
-Date: Sun, 07 Jan 2024 11:57:10 +0000
-Message-ID: <279355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.sysv-ipc: rename from sysv_ipc
+Date: Sun, 07 Jan 2024 11:57:11 +0000
+Message-ID: <279355.patch.f85116aa0d54@nixpkgs.nixlore.dev>
+In-Reply-To: <279355@nixpkgs.nixlore.dev>
+References: <279355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279355/commits/f85116aa0d54e30ac4850176436b0cd5333c4d32
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/sysv-ipc/default.nix       | 24 +++++++++++++++++++
+ .../python-modules/sysv_ipc/default.nix       | 23 ------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 4 files changed, 26 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/python-modules/sysv-ipc/default.nix
+ delete mode 100644 pkgs/development/python-modules/sysv_ipc/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279355
-base-commit: 24fe8bb4f552ad3926274d29e083b79d84707da6
+diff --git a/pkgs/development/python-modules/sysv-ipc/default.nix b/pkgs/development/python-modules/sysv-ipc/default.nix
+new file mode 100644
+index 000000000000..e6e1db135a05
+--- /dev/null
++++ b/pkgs/development/python-modules/sysv-ipc/default.nix
+@@ -0,0 +1,24 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "sysv-ipc";
++  version = "1.1.0";
++  format = "setuptools";
++
++  src = fetchPypi {
++    pname = "sysv_ipc";
++    inherit version;
++    sha256 = "0f063cbd36ec232032e425769ebc871f195a7d183b9af32f9901589ea7129ac3";
++  };
++
++  meta = with lib; {
++    description = "SysV IPC primitives (semaphores, shared memory and message queues)";
++    license = licenses.bsd3;
++    homepage = "http://semanchuk.com/philip/sysv_ipc/";
++    maintainers = with maintainers; [ ris ];
++  };
++
++}
+diff --git a/pkgs/development/python-modules/sysv_ipc/default.nix b/pkgs/development/python-modules/sysv_ipc/default.nix
+deleted file mode 100644
+index faf5b5d7d992..000000000000
+--- a/pkgs/development/python-modules/sysv_ipc/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "sysv_ipc";
+-  version = "1.1.0";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0f063cbd36ec232032e425769ebc871f195a7d183b9af32f9901589ea7129ac3";
+-  };
+-
+-  meta = with lib; {
+-    description = "SysV IPC primitives (semaphores, shared memory and message queues)";
+-    license = licenses.bsd3;
+-    homepage = "http://semanchuk.com/philip/sysv_ipc/";
+-    maintainers = with maintainers; [ ris ];
+-  };
+-
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 55637f24f480..fad1cba94af4 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -447,6 +447,7 @@ mapAliases ({
+   suds-jurko = throw "suds-jurko has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2023-02-27
+   supervise_api = supervise-api; # added 2023-10-11
+   suseapi = throw "suseapi has been removed because it is no longer maintained"; # added 2023-02-27
++  sysv_ipc = sysv-ipc; # added 2024-01-07
+   tensorflow-bin_2 = tensorflow-bin; # added 2021-11-25
+   tensorflow-build_2 = tensorflow-build; # added 2021-11-25
+   tensorflow-estimator = tensorflow-estimator-bin; # added 2023-01-17
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6036bfd2fd3d..a8beca87595d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13918,7 +13918,7 @@ self: super: with self; {
+     inherit (pkgs) systemd;
+   };
+ 
+-  sysv_ipc = callPackage ../development/python-modules/sysv_ipc { };
++  sysv-ipc = callPackage ../development/python-modules/sysv-ipc { };
+ 
+   syrupy = callPackage ../development/python-modules/syrupy { };
+ 

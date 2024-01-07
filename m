@@ -1,15 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge master into haskell-updates
-Date: Sun, 07 Jan 2024 16:43:21 +0000
-Message-ID: <279413.patch.34dab68635ec@nixpkgs.nixlore.dev>
-In-Reply-To: <279413@nixpkgs.nixlore.dev>
-References: <279413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] monitoring-plugins: 2.3.0 -> 2.3.5
+Date: Sun, 07 Jan 2024 16:46:50 +0000
+Message-ID: <279414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279413/commits/34dab68635ecf2188361867eea9e9d49429d393d
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279414
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 34dab68635ecf2188361867eea9e9d49429d393d is a merge and has no patch of its own.]
+Bot-based backport to `release-23.11`, triggered by a label in #276091.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279414
+base-commit: faea92734c81e0ed955271468322f529c206ac04

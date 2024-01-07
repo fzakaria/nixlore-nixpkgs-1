@@ -1,32 +1,20 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] apptainer: unbreak --nv
-Date: Sun, 07 Jan 2024 16:16:47 +0000
-Message-ID: <279235.rc1444032859@nixpkgs.nixlore.dev>
-In-Reply-To: <279235.rc1443864009@nixpkgs.nixlore.dev>
-References: <279235@nixpkgs.nixlore.dev> <279235.rc1443864009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: set CONFIG_X86_GENERIC
+Date: Sun, 07 Jan 2024 16:24:01 +0000
+Message-ID: <279372.r1807834526@nixpkgs.nixlore.dev>
+In-Reply-To: <279372@nixpkgs.nixlore.dev>
+References: <279372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279235#discussion_r1444032859
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279372#pullrequestreview-1807834526
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/singularity.nix b/nixos/modules/programs/singularity.nix
-> @@ -61,7 +61,12 @@ in
-> [...]
->        type = types.bool;
-> -      default = true;
-> +      # SingularityCE requires SETUID for most things. Apptainer prefers user
-> +      # namespaces, e.g. `apptainer exec --nv` would fail if built
-> +      # `--with-suid`:
-> +      # > `FATAL: nvidia-container-cli not allowed in setuid mode`
-> +      default = cfg.packageOverriden.pname != "apptainer";
-> +      defaultText = literalExpression ''config.services.singularity.packageOverriden.pname != "apptainer"'';
+Approved.
 
-Update: We should get it from `cfg.package`, since we are deciding on how to build `cfg.packageOverridden`.
+Sounds like what we want:
+https://www.kernelconfig.io/config_x86_generic?q=&kernelversion=6.1.71&arch=x86
 
-```suggestion
-      default = cfg.package.projectName != "apptainer";
-      defaultText = literalExpression ''config.services.singularity.package.projectName != "apptainer"'';
-```
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>

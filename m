@@ -1,39 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_11/12]_orca:_45.1_=E2=86=92_45.2?=
-Date: Sun, 07 Jan 2024 08:27:54 +0000
-Message-ID: <279315.patch.dbfe04d85412@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_12/12]_snapshot:_45.1_=E2=86=92_45.2?=
+Date: Sun, 07 Jan 2024 08:27:55 +0000
+Message-ID: <279315.patch.01dbc95b2d9e@nixpkgs.nixlore.dev>
 In-Reply-To: <279315@nixpkgs.nixlore.dev>
 References: <279315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279315/commits/dbfe04d85412da86cd26d45fb7ba3c3417cf01f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279315/commits/01dbc95b2d9e7c73667c90dbc3b63f06b9d345a7
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/orca/-/compare/ORCA_45_1...ORCA_45_2
+https://gitlab.gnome.org/GNOME/snapshot/-/compare/45.1...45.2
 ---
- pkgs/applications/misc/orca/default.nix | 4 ++--
+ pkgs/applications/graphics/snapshot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
-index cbdc8e64aa9d..fdb7d3ac9879 100644
---- a/pkgs/applications/misc/orca/default.nix
-+++ b/pkgs/applications/misc/orca/default.nix
-@@ -34,13 +34,13 @@
+diff --git a/pkgs/applications/graphics/snapshot/default.nix b/pkgs/applications/graphics/snapshot/default.nix
+index 4b0c5f5f2cc2..88fc83f93c8b 100644
+--- a/pkgs/applications/graphics/snapshot/default.nix
++++ b/pkgs/applications/graphics/snapshot/default.nix
+@@ -18,11 +18,11 @@
  
- buildPythonApplication rec {
-   pname = "orca";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "snapshot";
 -  version = "45.1";
 +  version = "45.2";
  
-   format = "other";
- 
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "v8wGv0vEe70CwVaNHkZL8Wox5iv3A7SaoTsI2zihqMo=";
-+    sha256 = "8PLFeaW+7f5WU7x/4kSBxNaqxd0fccHnoghZXzx473Y=";
+     url = "mirror://gnome/sources/snapshot/${lib.versions.major finalAttrs.version}/snapshot-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-/kRifa7zrZbBaaLlRhDmZxj4k9cN/SXUDTBskYQ7zjk=";
++    hash = "sha256-iQd4F/xzXMjonbUWKPUuqKxmwZTfxqekLgA8TCnE3T4=";
    };
  
-   patches = [
+   nativeBuildInputs = [

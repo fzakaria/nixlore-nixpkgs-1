@@ -1,37 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_08/12]_gnome.gnome-sudoku:_45.3_=E2=86=92_45.4?=
-Date: Sun, 07 Jan 2024 08:27:51 +0000
-Message-ID: <279315.patch.1c83fb9294b6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_09/12]_gnome.zenity:_4.0.0_=E2=86=92_4.0.1?=
+Date: Sun, 07 Jan 2024 08:27:52 +0000
+Message-ID: <279315.patch.e65466e20f77@nixpkgs.nixlore.dev>
 In-Reply-To: <279315@nixpkgs.nixlore.dev>
 References: <279315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279315/commits/1c83fb9294b6f4f21902b6c79618eefb3affb6f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279315/commits/e65466e20f779ebad4f4911c8ec466b4379ddcd9
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-sudoku/-/compare/45.3...45.4
+https://gitlab.gnome.org/GNOME/zenity/-/compare/4.0.0...4.0.1
 ---
- pkgs/desktops/gnome/games/gnome-sudoku/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/zenity/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/games/gnome-sudoku/default.nix b/pkgs/desktops/gnome/games/gnome-sudoku/default.nix
-index ffd5573d0154..cf936f835ec0 100644
---- a/pkgs/desktops/gnome/games/gnome-sudoku/default.nix
-+++ b/pkgs/desktops/gnome/games/gnome-sudoku/default.nix
-@@ -21,11 +21,11 @@
+diff --git a/pkgs/desktops/gnome/core/zenity/default.nix b/pkgs/desktops/gnome/core/zenity/default.nix
+index 277d00f19d61..a203e540555e 100644
+--- a/pkgs/desktops/gnome/core/zenity/default.nix
++++ b/pkgs/desktops/gnome/core/zenity/default.nix
+@@ -16,11 +16,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "gnome-sudoku";
--  version = "45.3";
-+  version = "45.4";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zenity";
+-  version = "4.0.0";
++  version = "4.0.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-sudoku/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "27xURAbO54QRBBeOpKk742EH2dfsplVf0wGJzRQ41ko=";
-+    sha256 = "edNZV6oWj0pWPmAW+5dQs1hlJgEkEVg4CkxLebdAAZ0=";
+     url = "mirror://gnome/sources/zenity/${lib.versions.majorMinor finalAttrs.version}/zenity-${finalAttrs.version}.tar.xz";
+-    sha256 = "C4yN7xjasFzEm9RkuQyn+UWuUv9eCSQtpwKhXZTT6N0=";
++    sha256 = "DC9TeBOxD3KEcNnQXWyVcT2yUS+clQluHoWxpnOWBeY=";
    };
  
    nativeBuildInputs = [

@@ -1,15 +1,30 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcmi: 1.4.1 -> 1.4.2
-Date: Sat, 06 Jan 2024 23:44:35 +0000
-Message-ID: <279034.merged.1704584675@nixpkgs.nixlore.dev>
-In-Reply-To: <279034@nixpkgs.nixlore.dev>
-References: <279034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elmPackages: update node-packages.nix
+Date: Sun, 07 Jan 2024 03:35:27 +0000
+Message-ID: <279022.c1879926734@nixpkgs.nixlore.dev>
+In-Reply-To: <279022@nixpkgs.nixlore.dev>
+References: <279022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279034
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279022#issuecomment-1879926734
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4b028b60e4937c939125fd4b544c6872e0fb1ff.
+Result of `nixpkgs-review pr 279022` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- elmPackages.create-elm-app
+- elmPackages.elm-coverage
+- elmPackages.elm-doc-preview
+- elmPackages.elm-git-install
+- elmPackages.elm-land
+- elmPackages.elm-language-server
+- elmPackages.elm-live
+- elmPackages.elm-pages
+- elmPackages.elm-review
+- elmPackages.elm-spa
+- elmPackages.elm-upgrade
+- elmPackages.elm-verify-examples

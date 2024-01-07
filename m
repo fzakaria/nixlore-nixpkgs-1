@@ -1,21 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ayushtiwari134" <ayushtiwari134@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiowithings: 2.0.0 -> 2.1.0
-Date: Sun, 07 Jan 2024 14:05:34 +0000
-Message-ID: <279370.c1880069235@nixpkgs.nixlore.dev>
-In-Reply-To: <279370@nixpkgs.nixlore.dev>
-References: <279370@nixpkgs.nixlore.dev>
+Subject: Package request: anaconda
+Date: Sun, 07 Jan 2024 14:06:25 +0000
+Message-ID: <279375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279370#issuecomment-1880069235
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279375
+X-GitHub-Login: ayushtiwari134
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279370` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  3 packages built:
+**Metadata**
 
-- home-assistant-component-tests.withings
-- python311Packages.aiowithings
-- python311Packages.aiowithings.dist
+* homepage URL:
+* source URL:
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279375

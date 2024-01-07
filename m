@@ -1,42 +1,46 @@
 From: =?utf-8?q?Markus_L=C3=A4ll?= <markus.l2ll@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] keybase-gui: 6.0.2 -> 6.2.4
-Date: Sun, 07 Jan 2024 19:03:51 +0000
-Message-ID: <279435.patch.f1c8d80ef5d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] keybase: mark as broken on x86_64-darwin
+Date: Sun, 07 Jan 2024 19:03:52 +0000
+Message-ID: <279435.patch.c26ee97c273e@nixpkgs.nixlore.dev>
 In-Reply-To: <279435@nixpkgs.nixlore.dev>
 References: <279435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279435/commits/f1c8d80ef5d258ec1dd98dfa536a4bf90ac2e0c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279435/commits/c26ee97c273ea4073767f3502ac720aa7643d6a5
 X-GitHub-Login: eyeinsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/keybase/gui.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Error from CI job "OfBorg / keybase, keybase-gui, keybase-gui.passthru.tests, keybase.passthru.tests on x86_64-darwin":
 
-diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
-index 6b218de45dc2..8541b02d583e 100644
---- a/pkgs/tools/security/keybase/gui.nix
-+++ b/pkgs/tools/security/keybase/gui.nix
-@@ -4,16 +4,16 @@
- , runtimeShell, gsettings-desktop-schemas }:
- 
- let
--  versionSuffix = "20220610191041.a459abf326";
-+  versionSuffix = "20240101011938.ae7e4a1c15";
- in
- 
- stdenv.mkDerivation rec {
-   pname = "keybase-gui";
--  version = "6.0.2"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
-+  version = "6.2.4"; # Find latest version and versionSuffix from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
- 
-   src = fetchurl {
-     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
--    hash = "sha256-FMhbMSuJHq5d5E0dTVAk02y85UXmhtKZYk4qcbnhRxI=";
-+    hash = "sha256-XyGb9F83z8+OSjxOaO5k+h2qIY78ofS/ZfTXki54E5Q=";
+```
+> In file included from /nix/store/xxbz3p03wa8wlbhb8c91ndh3f2rad1jp-apple-framework-CoreMedia/Library/Frameworks/CoreMedia.framework/Headers/CMSampleBuffer.h:56:
+> In file included from /nix/store/xxbz3p03wa8wlbhb8c91ndh3f2rad1jp-apple-framework-CoreMedia/Library/Frameworks/CoreMedia.framework/Headers/CMFormatDescription.h:27:
+> /nix/store/bvqircp5apqaqyk57r8m4z38hfbdabfq-apple-framework-AudioToolbox/Library/Frameworks/AudioToolbox.framework/Headers/AudioFormat.h:161:8: error: redefinition of 'AudioFormatListItem'
+> struct AudioFormatListItem
+>        ^
+> /nix/store/a67qmarhk5cca9a4s19r0ys3q99kyndp-apple-framework-CoreAudioTypes-11.0.0/Library/Frameworks/CoreAudioTypes.framework/Headers/CoreAudioBaseTypes.h:1412:8: note: previous definition is here
+> struct AudioFormatListItem
+>        ^
+> 1 error generated.
+For full logs, run 'nix log /nix/store/2avqqjb3svdzmnqn608vm79z2w9vx8zj-keybase-6.2.4.drv'.
+```
+
+From: https://github.com/NixOS/nixpkgs/pull/279435/checks?check_run_id=20351324899
+---
+ pkgs/tools/security/keybase/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index d29f17679c85..beaf507a0f71 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -38,5 +38,7 @@ buildGoModule rec {
+     platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ avaq carlsverre np rvolosatovs Br1ght0ne shofius ];
+     license = licenses.bsd3;
++
++    broken = stdenv.isDarwin && stdenv.isx86_64;
    };
- 
-   nativeBuildInputs = [
+ }

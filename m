@@ -1,49 +1,139 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.mir-eval: rename from mir_eval
-Date: Sun, 07 Jan 2024 11:07:55 +0000
-Message-ID: <279334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.mir-eval: rename from mir_eval
+Date: Sun, 07 Jan 2024 11:07:56 +0000
+Message-ID: <279334.patch.0e7499d40713@nixpkgs.nixlore.dev>
+In-Reply-To: <279334@nixpkgs.nixlore.dev>
+References: <279334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279334/commits/0e7499d40713e023b431271f5ad5c26e8d1adb3c
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/mir-eval/default.nix       | 40 +++++++++++++++++++
+ .../python-modules/mir_eval/default.nix       | 39 ------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 4 files changed, 42 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/development/python-modules/mir-eval/default.nix
+ delete mode 100644 pkgs/development/python-modules/mir_eval/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279334
-base-commit: f63f7f6bf6e97c97bedc9c07be49a365a4f068a1
+diff --git a/pkgs/development/python-modules/mir-eval/default.nix b/pkgs/development/python-modules/mir-eval/default.nix
+new file mode 100644
+index 000000000000..b06ce5960362
+--- /dev/null
++++ b/pkgs/development/python-modules/mir-eval/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, future
++, six
++, numpy
++, scipy
++, matplotlib
++}:
++
++buildPythonPackage rec {
++  pname = "mir-eval";
++  version = "0.7";
++  format = "setuptools";
++
++  src = fetchPypi {
++    pname = "mir_eval";
++    inherit version;
++    hash = "sha256-4f66pXZsZadUXCoXCyQUkPR6mJhzcLHgZ0JCTF3r5l4=";
++  };
++
++  propagatedBuildInputs = [
++    future
++    six
++    numpy
++    scipy
++    matplotlib
++  ];
++
++  pythonImportsCheck = [
++    "mir_eval"
++  ];
++
++  meta = with lib; {
++    description = "Common metrics for common audio/music processing tasks";
++    homepage = "https://github.com/craffel/mir_eval";
++    license = licenses.mit;
++    maintainers = with maintainers; [ carlthome ];
++  };
++}
+diff --git a/pkgs/development/python-modules/mir_eval/default.nix b/pkgs/development/python-modules/mir_eval/default.nix
+deleted file mode 100644
+index eaf4a9e4f535..000000000000
+--- a/pkgs/development/python-modules/mir_eval/default.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, future
+-, six
+-, numpy
+-, scipy
+-, matplotlib
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "mir_eval";
+-  version = "0.7";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-4f66pXZsZadUXCoXCyQUkPR6mJhzcLHgZ0JCTF3r5l4=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    future
+-    six
+-    numpy
+-    scipy
+-    matplotlib
+-  ];
+-
+-  pythonImportsCheck = [
+-    "mir_eval"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Common metrics for common audio/music processing tasks";
+-    homepage = "https://github.com/craffel/mir_eval";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ carlthome ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 55637f24f480..248f0a016ee4 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -257,6 +257,7 @@ mapAliases ({
+   manticore = throw "manticore has been removed because its dependency wasm no longer builds and is unmaintained"; # added 2023-05-20
+   markerlib = throw "markerlib has been removed because it's abandoned since 2013"; # added 2023-05-19
+   memory_profiler = memory-profiler; # added 2023-10-09
++  mir_eval = mir-eval; # added 2024-01-07
+   mistune_0_8 = throw "mistune_0_8 was removed because it was outdated and insecure"; # added 2022-08-12
+   mistune_2_0 = mistune; # added 2022-08-12
+   mox = throw "mox was removed because it is unmaintained"; # added 2023-02-21
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6036bfd2fd3d..f9d12e2dc40d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7036,7 +7036,7 @@ self: super: with self; {
+ 
+   mip = callPackage ../development/python-modules/mip { };
+ 
+-  mir_eval = callPackage ../development/python-modules/mir_eval { };
++  mir-eval = callPackage ../development/python-modules/mir-eval { };
+ 
+   mirakuru = callPackage ../development/python-modules/mirakuru { };
+ 

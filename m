@@ -1,37 +1,20 @@
-From: "charlycoste" <charlycoste@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symfony-cli: add nssTools as a runtime dependency
-Date: Sun, 07 Jan 2024 14:02:10 +0000
-Message-ID: <279252.rc1444011662@nixpkgs.nixlore.dev>
-In-Reply-To: <279252.rc1444005356@nixpkgs.nixlore.dev>
-References: <279252@nixpkgs.nixlore.dev> <279252.rc1444005356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] dnf5: 5.1.9 -> 5.1.10
+Date: Sun, 07 Jan 2024 14:05:17 +0000
+Message-ID: <279374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279252#discussion_r1444011662
-X-GitHub-Login: charlycoste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279374
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
-> @@ -25,8 +27,12 @@ buildGoModule rec {
-> [...]
->    ];
->  
-> +  buildInputs = [ makeBinaryWrapper ];
-> +
->    postInstall = ''
->      mv $out/bin/symfony-cli $out/bin/symfony
-> +
-> +    wrapProgram $out/bin/symfony --prefix PATH : ${lib.makeBinPath [ nssTools ]}
+Bot-based backport to `release-23.11`, triggered by a label in #278279.
 
-It doesn’t work. What do you think about this ?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-```
-  postInstall = ''
-    mkdir $out/libexec
-    mv $out/bin/symfony-cli $out/libexec/symfony
-
-    makeBinaryWrapper $out/libexec/symfony $out/bin/symfony \
-      --prefix PATH : ${lib.makeBinPath [ nssTools ]}
-  '';
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279374
+base-commit: 207b14c6bd1065255e6ecffcfe0c36a7b54f8e48

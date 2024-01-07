@@ -1,15 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swig4: 4.0.2 -> 4.2.1
-Date: Sat, 06 Jan 2024 22:53:35 +0000
-Message-ID: <277049.r1798283913@nixpkgs.nixlore.dev>
-In-Reply-To: <277049@nixpkgs.nixlore.dev>
-References: <277049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocode: remove
+Date: Sun, 07 Jan 2024 01:12:33 +0000
+Message-ID: <276887.c1879903108@nixpkgs.nixlore.dev>
+In-Reply-To: <276887@nixpkgs.nixlore.dev>
+References: <276887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277049#pullrequestreview-1798283913
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276887#issuecomment-1879903108
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+oops. I _thought_ I checked that. Has the revert already happened, since the currently open follow up goes to staging?

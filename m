@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memtree: unstable-2023-11-22 -> unstable-2024-01-04
-Date: Sun, 07 Jan 2024 15:51:43 +0000
-Message-ID: <279335.merged.1704642703@nixpkgs.nixlore.dev>
-In-Reply-To: <279335@nixpkgs.nixlore.dev>
-References: <279335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maskromtool: 2023-12-07 -> 2024-01-1
+Date: Sun, 07 Jan 2024 15:52:22 +0000
+Message-ID: <279331.r1807830225@nixpkgs.nixlore.dev>
+In-Reply-To: <279331@nixpkgs.nixlore.dev>
+References: <279331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279331#pullrequestreview-1807830225
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c319c7f4e91d6bba20ac5a8de41c25ac4754e6e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

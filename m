@@ -1,47 +1,47 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qmk-udev-rules: 0.22.3 -> 0.23.3
-Date: Sun, 07 Jan 2024 03:50:55 +0000
-Message-ID: <279287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qmk-udev-rules: 0.22.3 -> 0.23.3
+Date: Sun, 07 Jan 2024 03:50:56 +0000
+Message-ID: <279287.patch.efec500a7f86@nixpkgs.nixlore.dev>
+In-Reply-To: <279287@nixpkgs.nixlore.dev>
+References: <279287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279287/commits/efec500a7f86239f91375825ded6135257372dc8
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no actual change to the udev rules, but I figured I'd bump it while updating the comment to call out that there's a nixos module for this specifically, without having to update udev packages.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+There's no actual change to the udev rules, but I figured I'd bump it
+while updating the comment to call out that there's a nixos module for
+this specifically, without having to update udev packages.
 ---
+ pkgs/os-specific/linux/qmk-udev-rules/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279287
-base-commit: 9633dfd30fe51e392d100475f324982e2df628c3
+diff --git a/pkgs/os-specific/linux/qmk-udev-rules/default.nix b/pkgs/os-specific/linux/qmk-udev-rules/default.nix
+index 5b627ea9033b..bd322bfa100e 100644
+--- a/pkgs/os-specific/linux/qmk-udev-rules/default.nix
++++ b/pkgs/os-specific/linux/qmk-udev-rules/default.nix
+@@ -1,18 +1,17 @@
+ { lib, stdenv, fetchFromGitHub }:
+ 
+ ## Usage
+-# In NixOS, simply add this package to services.udev.packages:
+-#   services.udev.packages = [ pkgs.qmk-udev-rules ];
++# In NixOS, set hardware.keyboard.qmk.enable = true;
+ 
+ stdenv.mkDerivation rec {
+   pname = "qmk-udev-rules";
+-  version = "0.22.3";
++  version = "0.23.3";
+ 
+   src = fetchFromGitHub {
+     owner = "qmk";
+     repo = "qmk_firmware";
+     rev = version;
+-    hash = "sha256-HLQxmBlzTdsOAMqfc4taoMM+V2G5novMsbc1drZlNGg=";
++    hash = "sha256-dFc6S9x7sBYZAQn0coZJpmGz66Fx0l4rrexjyB4k0zA=";
+   };
+ 
+   dontBuild = true;

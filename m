@@ -1,42 +1,72 @@
-From: =?utf-8?q?F=C3=A9lix_Baylac_Jacqu=C3=A9?= <felix@alternativebit.fr>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pleroma: 2.6.0 -> 2.6.1
-Date: Sun, 07 Jan 2024 15:05:34 +0000
-Message-ID: <279393.patch.71424b18b570@nixpkgs.nixlore.dev>
-In-Reply-To: <279393@nixpkgs.nixlore.dev>
-References: <279393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: announce removal of `buildFlags` and `buildFlagsArray`
+Date: Sun, 07 Jan 2024 15:05:51 +0000
+Message-ID: <279391.c1880084551@nixpkgs.nixlore.dev>
+In-Reply-To: <279391@nixpkgs.nixlore.dev>
+References: <279391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279393/commits/71424b18b570b78f937c2ff52c1241f9cd3b8dc6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279391#issuecomment-1880084551
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://git.pleroma.social/pleroma/pleroma/-/releases/v2.6.1
+I have tested the tree-wide cleanup by cherry-picking it on top of master and running `nixpkgs-review rev HEAD`:
 
-(cherry picked from commit 86416834d5bb85f9300d43d61598b79a7721a758)
----
- pkgs/servers/pleroma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/pleroma/default.nix b/pkgs/servers/pleroma/default.nix
-index fc5d0b4ce7c2..485c27e12da8 100644
---- a/pkgs/servers/pleroma/default.nix
-+++ b/pkgs/servers/pleroma/default.nix
-@@ -7,14 +7,14 @@
- 
- beamPackages.mixRelease rec {
-   pname = "pleroma";
--  version = "2.6.0";
-+  version = "2.6.1";
- 
-   src = fetchFromGitLab {
-     domain = "git.pleroma.social";
-     owner = "pleroma";
-     repo = "pleroma";
-     rev = "v${version}";
--    sha256 = "sha256-VFyFQ3c4EEbQAj3bUgjWbmpCyugcpfz0phgBz0ZUB/Q=";
-+    sha256 = "sha256-VIGlJ5+99l+VSUl7c9jiQf94X/JV0+HFgI8xQ4ZLQ9s=";
-   };
- 
-   patches = [
+  31 packages built:
+
+- adb-sync
+- blockbook
+- corerad
+- fishPlugins.wakatime-fish
+- gcsfuse
+- git-town
+- gitbatch
+- go-mtpfs
+- goconvey
+- google-cloud-bigtable-tool
+- google-cloud-sql-proxy
+- gucci
+- ignite
+- incus
+- incus-unwrapped
+- infracost
+- lnd
+- lxd
+- lxd-unwrapped
+- massren
+- podman-tui
+- prometheus-graphite-exporter
+- prometheus-mysqld-exporter
+- pulsarctl
+- pulumi
+- skeema
+- sunpaper
+- traefik
+- trickster
+- wakatime
+- wallutils
+
+I've also ensured the ldflags injection still works correct for the affected packages:
+```
+$ result/bin/traefik version
+Version:      2.10.7
+Codename:     cheddar
+Go version:   go1.21.5
+Built:        I don't remember exactly
+OS/Arch:      linux/amd64
+
+$ result/bin/pulsarctl --version
+Release Version: 2.11.1.3
+Git Commit Hash: v2.11.1.3
+Git Branch: None
+UTC Build Time: None
+Go Version: go1.21.5
+
+$ result/bin/corerad --version
+flag provided but not defined: -version
+CoreRAD v1.2.2 (2023-04-25)
+```

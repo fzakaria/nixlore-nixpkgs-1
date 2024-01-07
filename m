@@ -1,47 +1,40 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.textual: 0.41.0 -> 0.47.1 and dooit: 2.1.0 -> 2.1.1
-Date: Sun, 07 Jan 2024 16:38:53 +0000
-Message-ID: <279411.c1880107888@nixpkgs.nixlore.dev>
-In-Reply-To: <279411@nixpkgs.nixlore.dev>
-References: <279411@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] haskellPackages: Stackage LTS 21.25 -> 22.7; ghc: 9.4.8 -> 9.6.4
+Date: Sun, 07 Jan 2024 16:41:41 +0000
+Message-ID: <279413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279411#issuecomment-1880107888
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279413
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279411` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+### This Merge
 
-  2 packages marked as broken and skipped:
+This PR is the regular merge of the `haskell-updates` branch into `master`.
 
-- browsr
-- browsr.dist
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
 
-  24 packages built:
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
 
-- dooit
-- dooit.dist
-- frogmouth
-- frogmouth.dist
-- oterm
-- oterm.dist
-- python310Packages.manifestoo
-- python310Packages.manifestoo.dist
-- python310Packages.textual
-- python310Packages.textual-dev
-- python310Packages.textual-dev.dist
-- python310Packages.textual-universal-directorytree
-- python310Packages.textual-universal-directorytree.dist
-- python310Packages.textual.dist
-- python311Packages.manifestoo
-- python311Packages.manifestoo.dist
-- python311Packages.textual
-- python311Packages.textual-dev
-- python311Packages.textual-dev.dist
-- python311Packages.textual-universal-directorytree
-- python311Packages.textual-universal-directorytree.dist
-- python311Packages.textual.dist
-- upiano
-- upiano.dist
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
+
+---
+
+This is the follow-up to #278674. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279413
+base-commit: 7431fec51f55c6e31a6108e816fd384c15a28304

@@ -1,15 +1,15 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.6.9-zen1 -> 6.6.10-zen1 ; linuxKernel.kernels.linux_lqx: 6.6.9-lqx1 -> 6.6.10-lqx1
-Date: Sun, 07 Jan 2024 00:53:02 +0000
-Message-ID: <279267.c1879898805@nixpkgs.nixlore.dev>
-In-Reply-To: <279267@nixpkgs.nixlore.dev>
-References: <279267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit: 307 -> 308
+Date: Sun, 07 Jan 2024 00:53:16 +0000
+Message-ID: <279163.merged.1704588796@nixpkgs.nixlore.dev>
+In-Reply-To: <279163@nixpkgs.nixlore.dev>
+References: <279163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279267#issuecomment-1879898805
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279163
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @thiagokokada if you want to look over it real quick.
+Merged into master as 2c92367fc6afb7df4700782bccae881d81e02de9.

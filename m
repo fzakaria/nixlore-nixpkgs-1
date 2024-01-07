@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-24 -> 7.1.1-25
-Date: Sun, 07 Jan 2024 20:14:56 +0000
-Message-ID: <278247.c1880159712@nixpkgs.nixlore.dev>
-In-Reply-To: <278247@nixpkgs.nixlore.dev>
-References: <278247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteta: 0.26.14 -> 0.26.15
+Date: Sun, 07 Jan 2024 20:26:57 +0000
+Message-ID: <278435.merged.1704659217@nixpkgs.nixlore.dev>
+In-Reply-To: <278435@nixpkgs.nixlore.dev>
+References: <278435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278247#issuecomment-1880159712
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278435
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #279445
+Merged into master as 5ec5f0477181d16ffbb16dec4bf7127c50910150.

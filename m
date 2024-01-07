@@ -1,60 +1,51 @@
-From: "hcsch" <hcsch@users.noreply.github.com>
+From: "eyeinsky" <eyeinsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `xdg-desktop-portal.service` started without required environment variables on login
-Date: Sun, 07 Jan 2024 18:59:04 +0000
-Message-ID: <279434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] keybase: 6.0.2 -> 6.2.4; keybase-gui: 6.0.2 -> 6.2.4; backport to 23.05
+Date: Sun, 07 Jan 2024 19:03:49 +0000
+Message-ID: <279435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279434
-X-GitHub-Login: hcsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279435
+X-GitHub-Login: eyeinsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Calling the `org.freedesktop.portal.OpenURI.OpenFile` method the xdg-desktop-portal with `gdbus` (either directly or through `xdg-open` which uses it to open files) always fails with reason 2 ("The user interaction was ended in some other way", see [docs](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Request.html#org-freedesktop-portal-request-response)).
+## Description of changes
 
-When setting the `ask` option to `true` (see [docs](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.OpenURI.html#org-freedesktop-portal-openuri-openfile)), no dialog is opened in which to choose an app (unlike with `org.freedesktop.portal.OpenURI.OpenURI`, where a dialog is openend and choosing an app opens the URI in that app). The same response is returned.
+This is a backport to ~~23.11~~ (typo, correct: 23.05), both commits are already in unstable via these PRs:
+- https://github.com/NixOS/nixpkgs/pull/278033
+- https://github.com/NixOS/nixpkgs/pull/278346
 
-My DE is GNOME 45 (from nixos-unstable) running a Wayland session.
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-0. Be running a Wayland session of GNOME 45
-1. Start `dbus-monitor` to monitor requests and responses
-2. Run `gdbus call --session --dest org.freedesktop.portal.Desktop --object-path /org/freedesktop/portal/desktop --method org.freedesktop.portal.OpenURI.OpenFile --timeout 5 '' 3 '{}' < <path-to-a-html-file>`
-3. Observe how the browser (in my case firefox) isn't being opened, even though it is available for the OpenURI call
-4. Observe the response singal of `(uint32 2, array [])` in the `dbus-monitor` output
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Expected behavior
-The dbus call to `org.freedesktop.portal.OpenURI.OpenFile` via `gdbus` succeeds and causes the file to be opened in the appropriate app (in the case of a html file, the default browser). Calling the dbus method with the `ask` option set to `true` opens a picker dialog in which an app can be chosen.
-
-`xdg-open <html-file>` succeeds and opens the default browser with the given file.
-
-### Additional context
-Very likely related to https://github.com/NixOS/nixpkgs/issues/189851. Not sure though if this is quite the same issue, but both issues have something to do with the desktop portal. If you believe this to be the same issue, feel free to close (apologies in that case).
-
-### Notify maintainers
-
-@edolstra
-@jtojnar
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.8, NixOS, 24.05 (Uakari), 24.05.20240102.bd645e8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/279434
+GitHub: https://github.com/NixOS/nixpkgs/pull/279435
+base-commit: a1982c92d8980a0114372973cbdfe0a307f1bdea

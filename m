@@ -1,15 +1,17 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "stehessel" <stehessel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_calamares_3.2.62=E2=86=92_3.3.0?=
-Date: Sun, 07 Jan 2024 20:39:27 +0000
-Message-ID: <279444.c1880165233@nixpkgs.nixlore.dev>
-In-Reply-To: <279444@nixpkgs.nixlore.dev>
-References: <279444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-ls: 0.0.8 -> 0.0.9
+Date: Sun, 07 Jan 2024 20:40:08 +0000
+Message-ID: <279405.r1807867544@nixpkgs.nixlore.dev>
+In-Reply-To: <279405@nixpkgs.nixlore.dev>
+References: <279405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279444#issuecomment-1880165233
-X-GitHub-Login: vlinkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279405#pullrequestreview-1807867544
+X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To test, read here: https://github.com/NixOS/calamares-nixos-extensions/pull/26
+Approved.
+
+Reviewed-by: stehessel <stehessel@users.noreply.github.com>

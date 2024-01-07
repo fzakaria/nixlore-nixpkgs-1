@@ -1,49 +1,124 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ignite: remove
-Date: Sun, 07 Jan 2024 15:13:51 +0000
-Message-ID: <279397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ignite: remove
+Date: Sun, 07 Jan 2024 15:13:52 +0000
+Message-ID: <279397.patch.0626f988a87d@nixpkgs.nixlore.dev>
+In-Reply-To: <279397@nixpkgs.nixlore.dev>
+References: <279397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279397/commits/0626f988a87d30f78aed9dd080b93ee0c1463972
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Project has been archived: https://github.com/weaveworks/ignite
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../virtualization/ignite/default.nix         | 72 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 74 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/ignite/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279397
-base-commit: 866ddabd0d99f92d427c487d44dcf6fa917a9d77
+diff --git a/pkgs/applications/virtualization/ignite/default.nix b/pkgs/applications/virtualization/ignite/default.nix
+deleted file mode 100644
+index 89387e822d86..000000000000
+--- a/pkgs/applications/virtualization/ignite/default.nix
++++ /dev/null
+@@ -1,72 +0,0 @@
+-{ lib
+-, cni-plugins
+-, buildGoModule
+-, firecracker
+-, containerd
+-, runc
+-, makeWrapper
+-, fetchFromGitHub
+-, git
+-}:
+-
+-buildGoModule rec{
+-  pname = "ignite";
+-  version = "0.10.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "weaveworks";
+-    repo = "ignite";
+-    rev = "v${version}";
+-    sha256 = "sha256-WCgNh+iLtxLslzcHuIwVLZpUEhvBJFe1Y84PaPtbtcY=";
+-    leaveDotGit = true;
+-  };
+-
+-  vendorHash = null;
+-
+-  doCheck = false;
+-
+-  postPatch = ''
+-    # ignite tries to run cni-plugins programs from /opt/cni/bin
+-    substituteInPlace pkg/constants/dependencies.go \
+-      --replace "/opt/cni/bin/loopback" ${cni-plugins}/bin/loopback \
+-      --replace "/opt/cni/bin/bridge" ${cni-plugins}/bin/bridge
+-
+-    # ignite tries to run cni-plugins programs from /opt/cni/bin
+-    substituteInPlace pkg/network/cni/cni.go \
+-      --replace "/opt/cni/bin" ${cni-plugins}/bin
+-
+-    # fetchgit doesn't fetch tags from git repository so it's necessary to force IGNITE_GIT_VERSION to be ${version}
+-    # also forcing git state to be clean because if it's dirty ignite will try to fetch the image weaveworks/ignite:dev
+-    # which is not in docker.io, we want it to fetch the image weaveworks/ignite:v${version}
+-    substituteInPlace hack/ldflags.sh \
+-      --replace '$(git describe --tags --abbrev=14 "''${IGNITE_GIT_COMMIT}^{commit}" 2>/dev/null)' "v${version}" \
+-      --replace 'IGNITE_GIT_TREE_STATE="dirty"' 'IGNITE_GIT_TREE_STATE="clean"'
+-  '';
+-
+-  nativeBuildInputs = [
+-    git
+-    makeWrapper
+-  ];
+-
+-  buildInputs = [
+-    firecracker
+-  ];
+-
+-  preBuild = ''
+-    patchShebangs ./hack/ldflags.sh
+-    export buildFlagsArray+=("-ldflags=$(./hack/ldflags.sh)")
+-  '';
+-
+-  postInstall = ''
+-    for prog in hack ignite ignited ignite-spawn; do
+-        wrapProgram "$out/bin/$prog" --prefix PATH : ${lib.makeBinPath [ cni-plugins firecracker containerd runc ]}
+-    done
+-  '';
+-
+-  meta = with lib; {
+-    description = "Ignite a Firecracker microVM";
+-    homepage = "https://github.com/weaveworks/ignite";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ tfmoraes ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 9d4939c34cbf..6a9b88cd9b2a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -417,6 +417,7 @@ mapAliases ({
+   i3-gaps = i3; # Added 2023-01-03
+   icedtea8_web = throw "'icedtea8_web' has been renamed to/replaced by 'adoptopenjdk-icedtea-web'"; # Converted to throw 2023-09-10
+   icedtea_web = throw "'icedtea_web' has been renamed to/replaced by 'adoptopenjdk-icedtea-web'"; # Converted to throw 2023-09-10
++  ignite = throw "'ignite' has been removed as the upstream project was archived, please use 'flintlock' instead"; # Added 2024-01-07
+   imag = throw "'imag' has been removed, upstream gone"; # Added 2023-01-13
+   imagemagick7Big = imagemagickBig; # Added 2021-02-22
+   imagemagick7 = imagemagick; # Added 2021-02-22
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2df02fe4415b..884710ac1b08 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9377,8 +9377,6 @@ with pkgs;
+     irods
+     irods-icommands;
+ 
+-  ignite = callPackage ../applications/virtualization/ignite { };
+-
+   igmpproxy = callPackage ../tools/networking/igmpproxy { };
+ 
+   ihaskell = callPackage ../development/tools/haskell/ihaskell/wrapper.nix {

@@ -1,81 +1,49 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mapserver: fix build with libxml2 2.12
-Date: Sun, 07 Jan 2024 17:25:38 +0000
-Message-ID: <279418.patch.b91c46910355@nixpkgs.nixlore.dev>
-In-Reply-To: <279418@nixpkgs.nixlore.dev>
-References: <279418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starship: fix aarch64-darwin build
+Date: Sun, 07 Jan 2024 17:26:16 +0000
+Message-ID: <279419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279418/commits/b91c469103551d9f9c6943a4e4a80a9f85bcf9b1
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279419
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/geospatial/mapserver/default.nix |  5 +++
- .../mapserver/fix-build-w-libxml2-12.patch    | 39 +++++++++++++++++++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/servers/geospatial/mapserver/fix-build-w-libxml2-12.patch
+## Description of changes
 
-diff --git a/pkgs/servers/geospatial/mapserver/default.nix b/pkgs/servers/geospatial/mapserver/default.nix
-index c46aa3d48d0d..922f0864b841 100644
---- a/pkgs/servers/geospatial/mapserver/default.nix
-+++ b/pkgs/servers/geospatial/mapserver/default.nix
-@@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-fAf4kOe/6bQW0i46+EZbD/6iWI2Bjkn2no6XeR/+mg4=";
-   };
- 
-+  patches = [
-+    # drop this patch for version 8.0.2
-+    ./fix-build-w-libxml2-12.patch
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-diff --git a/pkgs/servers/geospatial/mapserver/fix-build-w-libxml2-12.patch b/pkgs/servers/geospatial/mapserver/fix-build-w-libxml2-12.patch
-new file mode 100644
-index 000000000000..e33a7f7bc44c
---- /dev/null
-+++ b/pkgs/servers/geospatial/mapserver/fix-build-w-libxml2-12.patch
-@@ -0,0 +1,39 @@
-+diff --git a/mapows.c b/mapows.c
-+index f141a7b..5a94ecb 100644
-+--- a/mapows.c
-++++ b/mapows.c
-+@@ -168,7 +168,7 @@ static int msOWSPreParseRequest(cgiRequestObj *request,
-+ #endif
-+     if (ows_request->document == NULL
-+         || (root = xmlDocGetRootElement(ows_request->document)) == NULL) {
-+-      xmlErrorPtr error = xmlGetLastError();
-++      const xmlError *error = xmlGetLastError();
-+       msSetError(MS_OWSERR, "XML parsing error: %s",
-+                  "msOWSPreParseRequest()", error->message);
-+       return MS_FAILURE;
-+diff --git a/mapwcs.cpp b/mapwcs.cpp
-+index 70e63b8..19afa79 100644
-+--- a/mapwcs.cpp
-++++ b/mapwcs.cpp
-+@@ -362,7 +362,7 @@ static int msWCSParseRequest(cgiRequestObj *request, wcsParamsObj *params, mapOb
-+     /* parse to DOM-Structure and get root element */
-+     if((doc = xmlParseMemory(request->postrequest, strlen(request->postrequest)))
-+         == NULL) {
-+-      xmlErrorPtr error = xmlGetLastError();
-++      const xmlError *error = xmlGetLastError();
-+       msSetError(MS_WCSERR, "XML parsing error: %s",
-+                  "msWCSParseRequest()", error->message);
-+       return MS_FAILURE;
-+diff --git a/mapwcs20.cpp b/mapwcs20.cpp
-+index b35e803..2431bdc 100644
-+--- a/mapwcs20.cpp
-++++ b/mapwcs20.cpp
-+@@ -1446,7 +1446,7 @@ int msWCSParseRequest20(mapObj *map,
-+ 
-+     /* parse to DOM-Structure and get root element */
-+     if(doc == NULL) {
-+-      xmlErrorPtr error = xmlGetLastError();
-++      const xmlError *error = xmlGetLastError();
-+       msSetError(MS_WCSERR, "XML parsing error: %s",
-+                  "msWCSParseRequest20()", error->message);
-+       return MS_FAILURE;
+fixes https://github.com/NixOS/nixpkgs/pull/278333#issuecomment-1875167621
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279419
+base-commit: bb7d124cb5b1284218ae4b24eac7d4d267fc8f75

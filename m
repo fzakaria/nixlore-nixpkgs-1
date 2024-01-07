@@ -1,55 +1,201 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gcs: 4.8.0 -> 5.20.4, adopt, refactor
-Date: Sun, 07 Jan 2024 01:47:57 +0000
-Message-ID: <279271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gcs: 4.8.0 -> 5.20.3, adopt, refactor
+Date: Sun, 07 Jan 2024 01:47:58 +0000
+Message-ID: <279271.patch.2b2f74bd2c84@nixpkgs.nixlore.dev>
+In-Reply-To: <279271@nixpkgs.nixlore.dev>
+References: <279271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279271/commits/2b2f74bd2c8431d7cfe2a47f5d1d69e681cf49c0
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The `gcs` package has changed its build system over to `go` from `java/ant`
-
-The original commit which added this package didn't set `meta.maintainers` so added myself to it.
-
-I moved the package over to `pkgs/by-name`
-
-I had to use a hack to get `mupdf` to be linked properly (weird upstream configs)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gc/gcs/package.nix | 73 +++++++++++++++++++++++++++++
+ pkgs/games/gcs/default.nix      | 81 ---------------------------------
+ pkgs/top-level/all-packages.nix |  2 -
+ 3 files changed, 73 insertions(+), 83 deletions(-)
+ create mode 100644 pkgs/by-name/gc/gcs/package.nix
+ delete mode 100644 pkgs/games/gcs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279271
-base-commit: 327b7e010458028a6595460f848dcea6428a57c2
+diff --git a/pkgs/by-name/gc/gcs/package.nix b/pkgs/by-name/gc/gcs/package.nix
+new file mode 100644
+index 000000000000..43165e5cd61b
+--- /dev/null
++++ b/pkgs/by-name/gc/gcs/package.nix
+@@ -0,0 +1,73 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, pkg-config
++, moreutils
++, libGL
++, libX11
++, libXcursor
++, libXrandr
++, libXinerama
++, libXi
++, libXxf86vm
++, mupdf
++, fontconfig
++, freetype
++, nix-update-script
++}:
++
++buildGoModule rec {
++  pname = "gcs";
++  version = "5.20.3";
++
++  src = fetchFromGitHub {
++    owner = "richardwilkes";
++    repo = "gcs";
++    rev = "v${version}";
++    hash = "sha256-BdoKyK+V/lMp27CorUWjilZDZzFiv9z7kyq3wWVehzk=";
++  };
++
++  vendorHash = "sha256-Y5iyOMOtfGnJjxv2qLIOAMJmv6eqBsIFe870SyX/jtA=";
++
++  nativeBuildInputs = [ pkg-config moreutils ];
++
++  buildInputs = [
++    libGL
++    libX11
++    libXcursor
++    libXrandr
++    libXinerama
++    libXi
++    libXxf86vm
++    mupdf
++    fontconfig
++    freetype
++  ];
++
++  preBuild = ''
++    chmod +w vendor/github.com/richardwilkes/pdf
++    sed -i 's|-lmupdf[^ ]* |-lmupdf |g' vendor/github.com/richardwilkes/pdf/pdf.go
++  '';
++
++  # flags are based on https://github.com/richardwilkes/gcs/blob/master/build.sh
++  flags = [ "-a -trimpath" ];
++  ldflags = [ "-s" "-w" "-X github.com/richardwilkes/toolbox/cmdline.AppVersion=${version}" ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 $GOPATH/bin/gcs -t $out/bin
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    changelog = "https://github.com/richardwilkes/gcs/releases/tag/${src.rev}";
++    description = "A stand-alone, interactive, character sheet editor for the GURPS 4th Edition roleplaying game system";
++    homepage = "https://gurpscharactersheet.com/";
++    license = lib.licenses.mpl20;
++    mainProgram = "gcs";
++    maintainers = with lib.maintainers; [ tomasajt ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++}
+diff --git a/pkgs/games/gcs/default.nix b/pkgs/games/gcs/default.nix
+deleted file mode 100644
+index be8bb7017863..000000000000
+--- a/pkgs/games/gcs/default.nix
++++ /dev/null
+@@ -1,81 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, runCommand
+-, jdk8, ant
+-, jre8, makeWrapper
+-}:
+-
+-let
+-  gcs = fetchFromGitHub {
+-    owner = "richardwilkes";
+-    repo = "gcs";
+-    rev = "gcs-4.8.0";
+-    sha256 = "0k8am8vfwls5s2z4zj1p1aqy8gapn5vbr9zy66s5g048ch8ah1hm";
+-  };
+-  appleStubs = fetchFromGitHub {
+-    owner = "richardwilkes";
+-    repo = "apple_stubs";
+-    rev = "gcs-4.3.0";
+-    sha256 = "0m1qw30b19s04hj7nch1mbvv5s698g5dr1d1r7r07ykvk1yh7zsa";
+-  };
+-  toolkit = fetchFromGitHub {
+-    owner = "richardwilkes";
+-    repo = "toolkit";
+-    rev = "gcs-4.8.0";
+-    sha256 = "1ciwwh0wxk3pzsj6rbggsbg3l2f741qy7yx1ca4v7vflsma84f1n";
+-  };
+-  library = fetchFromGitHub {
+-    owner = "richardwilkes";
+-    repo = "gcs_library";
+-    rev = "gcs-4.8.0";
+-    sha256 = "085jpp9mpv5kw00zds9sywmfq31mrlbrgahnwcjkx0z9i22amz4g";
+-  };
+-in stdenv.mkDerivation rec {
+-  pname = "gcs";
+-  version = "4.8.0";
+-
+-  src = runCommand "${pname}-${version}-src" { preferLocalBuild = true; } ''
+-    mkdir -p $out
+-    cd $out
+-
+-    cp -r ${gcs} gcs
+-    cp -r ${appleStubs} apple_stubs
+-    cp -r ${toolkit} toolkit
+-    cp -r ${library} gcs_library
+-  '';
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ jdk8 jre8 ant ];
+-  buildPhase = ''
+-    cd apple_stubs
+-    ant
+-
+-    cd ../toolkit
+-    ant
+-
+-    cd ../gcs
+-    ant
+-
+-    cd ..
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin $out/share/java
+-
+-    find gcs/libraries toolkit/libraries apple_stubs/ \( -name '*.jar' -and -not -name '*-src.jar' \) -exec cp '{}' $out/share/java ';'
+-
+-    makeWrapper ${jre8}/bin/java $out/bin/gcs \
+-      --set GCS_LIBRARY ${library} \
+-      --add-flags "-cp $out/share/java/gcs-${version}.jar com.trollworks.gcs.app.GCS"
+-  '';
+-
+-  meta = with lib; {
+-    description = "A stand-alone, interactive, character sheet editor for the GURPS 4th Edition roleplaying game system";
+-    homepage = "https://gurpscharactersheet.com/";
+-    sourceProvenance = with sourceTypes; [
+-      fromSource
+-      binaryBytecode  # source bundles dependencies as jars
+-    ];
+-    license = licenses.mpl20;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ef6243e254c3..5982e0147d5b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37733,8 +37733,6 @@ with pkgs;
+ 
+   gav = callPackage ../games/gav { };
+ 
+-  gcs = callPackage ../games/gcs { };
+-
+   gcompris = libsForQt5.callPackage ../games/gcompris { };
+ 
+   gemrb = callPackage ../games/gemrb { };

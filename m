@@ -1,34 +1,20 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcs: 4.8.0 -> 5.20.4, adopt, refactor
-Date: Sun, 07 Jan 2024 11:18:03 +0000
-Message-ID: <279271.rc1443985657@nixpkgs.nixlore.dev>
-In-Reply-To: <279271.rc1443981618@nixpkgs.nixlore.dev>
-References: <279271@nixpkgs.nixlore.dev> <279271.rc1443981618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.11] exim: 4.96.2 -> 4.97.1
+Date: Sun, 07 Jan 2024 11:23:22 +0000
+Message-ID: <279340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279271#discussion_r1443985657
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279340
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gc/gcs/package.nix b/pkgs/by-name/gc/gcs/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  meta = {
-> +    changelog = "https://github.com/richardwilkes/gcs/releases/tag/${src.rev}";
-> +    description = "A stand-alone, interactive, character sheet editor for the GURPS 4th Edition roleplaying game system";
-> +    homepage = "https://gurpscharactersheet.com/";
-> +    license = lib.licenses.mpl20;
-> +    mainProgram = "gcs";
-> +    maintainers = with lib.maintainers; [ tomasajt ];
-> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+Bot-based backport to `release-23.11`, triggered by a label in #266312.
 
-https://github.com/richardwilkes/gcs/blob/master/build.sh#L102
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Upstream has this limitatation, though I am not sure what are the exact reasons for it
-
-Maybe it was that weird `mupdf` thingy with the `pdf` repo from the same account.
-(Haven't checked the other deps, though)
-
-Sadly, I don't have any other platforms than x86_64-linux
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279340
+base-commit: 207b14c6bd1065255e6ecffcfe0c36a7b54f8e48

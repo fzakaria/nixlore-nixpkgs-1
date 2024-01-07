@@ -1,31 +1,33 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] haskellPackages.hasql-pool: remove redundant override
-Date: Sun, 07 Jan 2024 22:43:10 +0000
-Message-ID: <279468.patch.2a4051d5456c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] haskellPackages.{fuzzyset_0_2_4,swagger2}: jailbreak for hspec
+Date: Sun, 07 Jan 2024 22:43:11 +0000
+Message-ID: <279468.patch.e65dbc5fd85d@nixpkgs.nixlore.dev>
 In-Reply-To: <279468@nixpkgs.nixlore.dev>
 References: <279468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279468/commits/2a4051d5456c28bcb3314885ee635df568f6c391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279468/commits/e65dbc5fd85dbc40bc514e3375e724454d4e1527
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This attribute no longer exists at all
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 4db37ee1b2d4..154ce8f0d8c0 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -428,7 +428,6 @@ self: super: builtins.intersectAttrs super {
-   hasql-interpolate = dontCheck super.hasql-interpolate;
-   hasql-notifications = dontCheck super.hasql-notifications;
-   hasql-pool = dontCheck super.hasql-pool;
--  hasql-pool_0_10_0_1 = doDistribute (dontCheck super.hasql-pool_0_10_0_1);
-   hasql-transaction = dontCheck super.hasql-transaction;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 681544713e05..be164bfbfe0a 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2672,6 +2672,10 @@ self: super: {
+     })
+   ];
  
-   # Test suite requires a running postgresql server,
++  # Too strict bounds on hspec < 2.11
++  fuzzyset_0_2_4 = doJailbreak super.fuzzyset_0_2_4;
++  swagger2 = doJailbreak super.swagger2;
++
+   html-charset = dontCheck super.html-charset;
+ 
+   # true-name-0.1.0.4 has been tagged, but has not been released to Hackage.

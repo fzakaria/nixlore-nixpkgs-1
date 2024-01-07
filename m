@@ -1,67 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] windows.mingw_w64: 10.0.0 -> 11.0.1
-Date: Sun, 07 Jan 2024 15:26:12 +0000
-Message-ID: <279039.c1880089537@nixpkgs.nixlore.dev>
-In-Reply-To: <279039@nixpkgs.nixlore.dev>
-References: <279039@nixpkgs.nixlore.dev>
+Subject: Re: transmission web interface no longer work out of the box
+Date: Sun, 07 Jan 2024 17:14:22 +0000
+Message-ID: <279049.c1880116203@nixpkgs.nixlore.dev>
+In-Reply-To: <279049@nixpkgs.nixlore.dev>
+References: <279049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279039#issuecomment-1880089537
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279049#issuecomment-1880116203
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279039` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://github.com/NixOS/nixpkgs/pull/278975 was merged, closing this.
 
-  49 packages built:
-
-- dxvk
-- dxvk.bin
-- dxvk.lib
-- exactaudiocopy
-- grapejuice
-- grapejuice.dist
-- pipelight
-- playonlinux
-- q4wine
-- synthesia
-- vinegar
-- vkd3d
-- vkd3d-proton
-- winbox
-- wine (winePackages.full ,winePackages.stableFull)
-- wine-staging (winePackages.stagingFull)
-- wine-wayland (winePackages.waylandFull)
-- wine64 (wine64Packages.full ,wine64Packages.stableFull)
-- wine64Packages.base (wine64Packages.stable)
-- wine64Packages.staging
-- wine64Packages.stagingFull
-- wine64Packages.unstable
-- wine64Packages.unstableFull
-- wine64Packages.wayland
-- wine64Packages.waylandFull
-- winePackages.base (winePackages.stable)
-- winePackages.staging
-- winePackages.unstable
-- winePackages.unstableFull
-- winePackages.wayland
-- wineWow64Packages.base (wineWow64Packages.stable)
-- wineWow64Packages.full (wineWow64Packages.stableFull)
-- wineWow64Packages.staging
-- wineWow64Packages.stagingFull
-- wineWow64Packages.unstable
-- wineWow64Packages.unstableFull
-- wineWow64Packages.wayland
-- wineWow64Packages.waylandFull
-- wineWowPackages.base (wineWowPackages.stable)
-- wineWowPackages.full (wineWowPackages.stableFull)
-- wineWowPackages.staging
-- wineWowPackages.stagingFull
-- wineWowPackages.unstable
-- wineWowPackages.unstableFull
-- wineWowPackages.wayland
-- wineWowPackages.waylandFull
-- wineasio
-- yabridge
-- yabridgectl
+Here we can track when the fix gets included in the channel: https://nixpk.gs/pr-tracker.html?pr=278975

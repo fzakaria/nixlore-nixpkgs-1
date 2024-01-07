@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-spotify: unstable-2023-12-20 -> unstable-2024-01-02
-Date: Sun, 07 Jan 2024 17:58:59 +0000
-Message-ID: <279425.patch.16c6469fe95b@nixpkgs.nixlore.dev>
-In-Reply-To: <279425@nixpkgs.nixlore.dev>
-References: <279425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrpn: 2016-08-27 -> 07.35, refactor
+Date: Sun, 07 Jan 2024 18:00:00 +0000
+Message-ID: <279244.c1880127166@nixpkgs.nixlore.dev>
+In-Reply-To: <279244@nixpkgs.nixlore.dev>
+References: <279244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279425/commits/16c6469fe95b9cd96aba39201a04820bf1fe4a1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279244#issuecomment-1880127166
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/spotify.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 279244` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/mopidy/spotify.nix b/pkgs/applications/audio/mopidy/spotify.nix
-index 3e75eef6dc2f..2e793df95efa 100644
---- a/pkgs/applications/audio/mopidy/spotify.nix
-+++ b/pkgs/applications/audio/mopidy/spotify.nix
-@@ -2,13 +2,13 @@
- 
- pythonPackages.buildPythonApplication rec {
-   pname = "mopidy-spotify";
--  version = "unstable-2023-12-20";
-+  version = "unstable-2024-01-02";
- 
-   src = fetchFromGitHub {
-     owner = "mopidy";
-     repo = "mopidy-spotify";
--    rev = "2d26b54900bc1fdb974f571036f7101f6e6a3846";
--    hash = "sha256-T5lWgjDhYCUe/mWAM1SFHzWbxyJ7US1fn0sPTVi/s2s=";
-+    rev = "ede555c4c6e5f198659a979b85c69294d148c8f3";
-+    hash = "sha256-G2SPzMAfJK3mOUJ+odmaugMoAyIAU1J6OXk25J/oXI0=";
-   };
- 
-   propagatedBuildInputs = [
+  3 packages built:
+
+- haskellPackages.vrpn
+- haskellPackages.vrpn.doc
+- vrpn

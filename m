@@ -1,57 +1,54 @@
-From: "hellwolf" <hellwolf@freehell.org>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] insync: 3.8.6.50504 -> 3.8.7.50516
-Date: Sun, 07 Jan 2024 18:11:03 +0000
-Message-ID: <279426.patch.f7b7bf991245@nixpkgs.nixlore.dev>
-In-Reply-To: <279426@nixpkgs.nixlore.dev>
-References: <279426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [staging-next] Pile of fixes, part 2
+Date: Sun, 07 Jan 2024 18:17:28 +0000
+Message-ID: <279427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279426/commits/f7b7bf991245f944a8bafc05518054289279c8e3
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279427
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/insync/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/in/insync/package.nix b/pkgs/by-name/in/insync/package.nix
-index fb004a6a3e0d..b8206c38ce90 100644
---- a/pkgs/by-name/in/insync/package.nix
-+++ b/pkgs/by-name/in/insync/package.nix
-@@ -20,7 +20,7 @@
- let
-   pname = "insync";
-   # Find a binary from https://www.insynchq.com/downloads/linux#ubuntu.
--  version = "3.8.6.50504";
-+  version = "3.8.7.50516";
-   ubuntu-dist = "mantic_amd64";
-   meta = with lib; {
-     platforms = ["x86_64-linux"];
-@@ -50,7 +50,7 @@ let
- 
-     src = fetchurl {
-       url = "https://cdn.insynchq.com/builds/linux/insync_${version}-${ubuntu-dist}.deb";
--      sha256 = "sha256-QfSfTJjMTWShQETlUQqXQTYT7mBNhmj0HHoT5bjF0o8=";
-+      sha256 = "sha256-U7BcgghbdR7r9WiZpEOka+BzXwnxrzL6p4imGESuB/k=";
-     };
- 
-     nativeBuildInputs = [
-@@ -92,7 +92,6 @@ in buildFHSEnv {
-   inherit meta;
- 
-   targetPkgs = pkgs: with pkgs; [
--    cacert
-     libudev0-shim
-     insync-pkg
-   ];
-@@ -108,7 +107,7 @@ in buildFHSEnv {
-     # For debugging:
-     # export QT_DEBUG_PLUGINS=1
- 
--    QT_QPA_PLATFORMTHEME=hicolor QT_STYLE_OVERRIDE=hicolor LC_TIME=C exec /usr/lib/insync/insync "$@"
-+    exec /usr/lib/insync/insync "$@"
-     '';
- 
-   # As intended by this bubble wrap, share as much namespaces as possible with user.
+Fixes the stuff I found while rebuilding my config:
+- [x] urlwatch
+- [x] moonraker
+- [x] libreoffice
+- [x] home-assistant
+- [x] noto-fonts-emoji
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279427
+base-commit: dddfe17b163d04cc619b53ad7d1a4ffa98d8cc46

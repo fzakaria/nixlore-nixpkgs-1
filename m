@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] imagemagick: 7.1.1-23 -> 7.1.1-24
-Date: Sun, 07 Jan 2024 20:13:30 +0000
-Message-ID: <279269.merged.1704658410@nixpkgs.nixlore.dev>
-In-Reply-To: <279269@nixpkgs.nixlore.dev>
-References: <279269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapserver: fix build with libxml2 2.12
+Date: Sun, 07 Jan 2024 20:14:22 +0000
+Message-ID: <279418.c1880159595@nixpkgs.nixlore.dev>
+In-Reply-To: <279418@nixpkgs.nixlore.dev>
+References: <279418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279269
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279418#issuecomment-1880159595
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 08c11d58094b2b81fe289a90908d9609b3a7f8d5.
+Most probably that patches has been added in the meantime on the development branch.
+
+Anyway, your PR LGTM.

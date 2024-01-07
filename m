@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] terraform-providers.flexibleengine: 1.44.0 -> 1.45.0
-Date: Sun, 07 Jan 2024 05:57:47 +0000
-Message-ID: <279300.patch.9c0beed30e16@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] terraform-providers.huaweicloud: 1.59.1 -> 1.60.1
+Date: Sun, 07 Jan 2024 05:57:48 +0000
+Message-ID: <279300.patch.35931bb4b3b3@nixpkgs.nixlore.dev>
 In-Reply-To: <279300@nixpkgs.nixlore.dev>
 References: <279300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279300/commits/9c0beed30e16a5d047424a6256ba8da3ac75f948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279300/commits/35931bb4b3b3ede40ba941debe67bbd2754912cc
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 92e60af8e135..bef788a026f2 100644
+index bef788a026f2..1c2567e13ffa 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -417,13 +417,13 @@
+@@ -565,11 +565,11 @@
+     "vendorHash": "sha256-1gWC+HAwb9kzyhxlgQG7bky2VjGzCzFUFQGQzbrmmPg="
+   },
+   "huaweicloud": {
+-    "hash": "sha256-ZY3HhTn53rO+vzBWdrNflafuBOSEIM6AvskqbLXHjfs=",
++    "hash": "sha256-r9JZjOOy1HT7A3Ds90z77ql/xfP3oDcS6kNrK2g94SI=",
+     "homepage": "https://registry.terraform.io/providers/huaweicloud/huaweicloud",
+     "owner": "huaweicloud",
+     "repo": "terraform-provider-huaweicloud",
+-    "rev": "v1.59.1",
++    "rev": "v1.60.1",
+     "spdx": "MPL-2.0",
      "vendorHash": null
    },
-   "flexibleengine": {
--    "hash": "sha256-YWVJhBkhc62VabppH6TMO51PfaBwsLdakHOpmWXAprQ=",
-+    "hash": "sha256-8wp6chQBysKEZ2088PY+h62FnTI8nIapmhQpTHO1TIQ=",
-     "homepage": "https://registry.terraform.io/providers/FlexibleEngineCloud/flexibleengine",
-     "owner": "FlexibleEngineCloud",
-     "repo": "terraform-provider-flexibleengine",
--    "rev": "v1.44.0",
-+    "rev": "v1.45.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-bvMetztfnT7gSkTfhpnkvlnZeAAzuehuNqYN/Gx+DmY="
-+    "vendorHash": "sha256-hpoeXO3RfnI49UAqtF4rmX75DXCfsl4XTjIPGFyI/Nc="
-   },
-   "fortios": {
-     "hash": "sha256-3fcbUH3/LjsdNbomN2tl2WN/P0rpf0ZsILVkAOLUbt0=",

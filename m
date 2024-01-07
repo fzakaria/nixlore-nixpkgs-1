@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] putty: 0.76 -> 0.80
-Date: Sat, 06 Jan 2024 21:38:06 +0000
-Message-ID: <275497.merged.1704577086@nixpkgs.nixlore.dev>
-In-Reply-To: <275497@nixpkgs.nixlore.dev>
-References: <275497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.{idea,pycharm}-community-src: 2023.2.2 -> 2023.3.2
+Date: Sun, 07 Jan 2024 11:42:05 +0000
+Message-ID: <275418.c1880034166@nixpkgs.nixlore.dev>
+In-Reply-To: <275418@nixpkgs.nixlore.dev>
+References: <275418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275497
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275418#issuecomment-1880034166
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6a6bca17cb482c832dcf339a0be3b8da357d8e6.
+Would you mind bumping to 2023.3.2 so we can get the fix for CVE-2023-51655?

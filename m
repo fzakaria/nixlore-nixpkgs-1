@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qrtool: 0.10.1 -> 0.10.2
-Date: Sun, 07 Jan 2024 16:38:07 +0000
-Message-ID: <279412.patch.d4b11ca47ce5@nixpkgs.nixlore.dev>
-In-Reply-To: <279412@nixpkgs.nixlore.dev>
-References: <279412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.textual: 0.41.0 -> 0.47.1 and dooit: 2.1.0 -> 2.1.1
+Date: Sun, 07 Jan 2024 16:38:53 +0000
+Message-ID: <279411.c1880107888@nixpkgs.nixlore.dev>
+In-Reply-To: <279411@nixpkgs.nixlore.dev>
+References: <279411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279412/commits/d4b11ca47ce5944e0331895ff50fce1391d2b24f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279411#issuecomment-1880107888
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qr/qrtool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 279411` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/qr/qrtool/package.nix b/pkgs/by-name/qr/qrtool/package.nix
-index 306950a51532..79791ddb0ca2 100644
---- a/pkgs/by-name/qr/qrtool/package.nix
-+++ b/pkgs/by-name/qr/qrtool/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "qrtool";
--  version = "0.10.1";
-+  version = "0.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "sorairolake";
-     repo = "qrtool";
-     rev = "v${version}";
--    sha256 = "sha256-96k3VgxVGuKPLA4rD9B20AigFW03YvedT04UUzzmX38=";
-+    sha256 = "sha256-caQoV0qAj2VXbEaYHsGOqCZCVyb4s1JJbBl7H0X5xEI=";
-   };
- 
--  cargoHash = "sha256-nAfW66vasnR0JHhz7n1XGA+OpPavOnGB6D6TfK9cr9Y=";
-+  cargoHash = "sha256-V9TopADUGBR0MdOTIq1Tiee3NEzLa76zRq5bjULoLVI=";
- 
-   nativeBuildInputs = [ asciidoctor installShellFiles ];
- 
+  2 packages marked as broken and skipped:
+
+- browsr
+- browsr.dist
+
+  24 packages built:
+
+- dooit
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- oterm
+- oterm.dist
+- python310Packages.manifestoo
+- python310Packages.manifestoo.dist
+- python310Packages.textual
+- python310Packages.textual-dev
+- python310Packages.textual-dev.dist
+- python310Packages.textual-universal-directorytree
+- python310Packages.textual-universal-directorytree.dist
+- python310Packages.textual.dist
+- python311Packages.manifestoo
+- python311Packages.manifestoo.dist
+- python311Packages.textual
+- python311Packages.textual-dev
+- python311Packages.textual-dev.dist
+- python311Packages.textual-universal-directorytree
+- python311Packages.textual-universal-directorytree.dist
+- python311Packages.textual.dist
+- upiano
+- upiano.dist

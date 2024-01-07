@@ -1,37 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_03/12]_evolution-ews:_3.50.2_=E2=86=92_3.50.3?=
-Date: Sun, 07 Jan 2024 08:27:46 +0000
-Message-ID: <279315.patch.e75a471cf6b3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_04/12]_gnome.eog:_45.1_=E2=86=92_45.2?=
+Date: Sun, 07 Jan 2024 08:27:47 +0000
+Message-ID: <279315.patch.ab4a44cd73d1@nixpkgs.nixlore.dev>
 In-Reply-To: <279315@nixpkgs.nixlore.dev>
 References: <279315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279315/commits/e75a471cf6b3ce5d49f94b66650c1dacf4548838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279315/commits/ab4a44cd73d16abbe9773e52ddaf4e6da9ea12a6
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution-ews/-/compare/3.50.2...3.50.3
+https://gitlab.gnome.org/GNOME/eog/-/compare/45.1...45.2
 ---
- .../mailreaders/evolution/evolution-ews/default.nix           | 4 ++--
+ pkgs/desktops/gnome/core/eog/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-index 792a785317f8..a6a6efa77266 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-@@ -22,11 +22,11 @@
+diff --git a/pkgs/desktops/gnome/core/eog/default.nix b/pkgs/desktops/gnome/core/eog/default.nix
+index 1641fa5bbf60..968d059ed625 100644
+--- a/pkgs/desktops/gnome/core/eog/default.nix
++++ b/pkgs/desktops/gnome/core/eog/default.nix
+@@ -31,13 +31,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "evolution-ews";
--  version = "3.50.2";
-+  version = "3.50.3";
+   pname = "eog";
+-  version = "45.1";
++  version = "45.2";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "gYgjez2TGnOrire1c5/0Pqoky8mtjnK4I5KZ9pizHmY=";
-+    sha256 = "4vpZQTdq1X4H0mc/hnbDH38rBo1J9o6g+4uv6rtSm+0=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-wX+GcExyKzbAGhaPHlFDm+C7J58sZkb0i2bp0POiTNI=";
++    sha256 = "sha256-2UzDnYLIDO5ygbgqzkLIIll2rV0MPvmVx+Aw9rqyIZw=";
    };
  
    patches = [

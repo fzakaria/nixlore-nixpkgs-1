@@ -1,16 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-01-01
-Date: Sun, 07 Jan 2024 19:18:15 +0000
-Message-ID: <278193.c1880146796@nixpkgs.nixlore.dev>
-In-Reply-To: <278193@nixpkgs.nixlore.dev>
-References: <278193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bytecode-viewer: init at 2.12
+Date: Sun, 07 Jan 2024 19:28:42 +0000
+Message-ID: <278498.c1880149057@nixpkgs.nixlore.dev>
+In-Reply-To: <278498@nixpkgs.nixlore.dev>
+References: <278498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278193#issuecomment-1880146796
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278498#issuecomment-1880149057
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #279438
+Fetch updated Nixpkgs master in your local checkout and `git rebase --onto` it. I don't know your setup or workflow, but this is what I would do in my checkout:
+
+```sh
+# "upstream" remote is https://github.com/NixOS/nixpkgs
+# git remote add upstream 'https://github.com/NixOS/nixpkgs'
+git switch my-branch
+git fetch upstream master
+git rebase --onto upstream/master -i HEAD~1 # or however many commits i want to rebase onto it
+# check in the rebase editor that everything looks good, then save & exit
+# double-check that everything looks correct and still works before force-pushing!
+git push -f
+```

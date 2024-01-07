@@ -1,20 +1,16 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sip4: rename from sip_4
-Date: Sun, 07 Jan 2024 15:15:56 +0000
-Message-ID: <279367.c1880087065@nixpkgs.nixlore.dev>
-In-Reply-To: <279367@nixpkgs.nixlore.dev>
-References: <279367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Keyd application mapping
+Date: Sun, 07 Jan 2024 15:16:17 +0000
+Message-ID: <279348.c1880087146@nixpkgs.nixlore.dev>
+In-Reply-To: <279348@nixpkgs.nixlore.dev>
+References: <279348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279367#issuecomment-1880087065
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279348#issuecomment-1880087146
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279367` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.sip4
-- python311Packages.sip4
+Good job. I'll be able to test it later (maybe next weekend), it looks good from a quick review.
+But you removed all systemd hardening, which is not good. I guess you can only remove `RestrictSUIDSGID`. See https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#RestrictSUIDSGID=

@@ -1,15 +1,16 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gocode: remove
-Date: Sun, 07 Jan 2024 01:12:33 +0000
-Message-ID: <276887.c1879903108@nixpkgs.nixlore.dev>
-In-Reply-To: <276887@nixpkgs.nixlore.dev>
-References: <276887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-23 -> 7.1.1-24
+Date: Sun, 07 Jan 2024 01:25:34 +0000
+Message-ID: <276909.c1879905851@nixpkgs.nixlore.dev>
+In-Reply-To: <276909@nixpkgs.nixlore.dev>
+References: <276909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276887#issuecomment-1879903108
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276909#issuecomment-1879905851
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oops. I _thought_ I checked that. Has the revert already happened, since the currently open follow up goes to staging?
+Successfully created backport PR for `release-23.11`:
+- #279269

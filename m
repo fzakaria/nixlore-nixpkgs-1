@@ -1,21 +1,22 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sysv-ipc: rename from sysv_ipc
-Date: Sun, 07 Jan 2024 13:30:28 +0000
-Message-ID: <279355.r1807807632@nixpkgs.nixlore.dev>
-In-Reply-To: <279355@nixpkgs.nixlore.dev>
-References: <279355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ax: 0.3.4 -> 0.3.6
+Date: Sun, 07 Jan 2024 13:31:29 +0000
+Message-ID: <279342.c1880061071@nixpkgs.nixlore.dev>
+In-Reply-To: <279342@nixpkgs.nixlore.dev>
+References: <279342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279355#pullrequestreview-1807807632
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279342#issuecomment-1880061071
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 279342` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fair enough.
+  4 packages built:
 
-`nixpkgs-review` happy, macos 12 x86_64, nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+- python310Packages.ax
+- python310Packages.ax.dist
+- python311Packages.ax
+- python311Packages.ax.dist

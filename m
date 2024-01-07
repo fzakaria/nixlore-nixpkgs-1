@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgres: doc: Fix markup for attribute name and path
-Date: Sun, 07 Jan 2024 18:02:27 +0000
-Message-ID: <276721.closed.1704650547@nixpkgs.nixlore.dev>
-In-Reply-To: <276721@nixpkgs.nixlore.dev>
-References: <276721@nixpkgs.nixlore.dev>
+Subject: Re: Package request: apt-mirror
+Date: Sun, 07 Jan 2024 18:35:37 +0000
+Message-ID: <276763.c1880137048@nixpkgs.nixlore.dev>
+In-Reply-To: <276763@nixpkgs.nixlore.dev>
+References: <276763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276721
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276763#issuecomment-1880137048
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Related: We have https://www.aptly.info/ in nixpkgs.

@@ -1,49 +1,113 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fira: refactor
-Date: Sun, 07 Jan 2024 19:41:22 +0000
-Message-ID: <279441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fira-mono: migrate to by-name
+Date: Sun, 07 Jan 2024 19:41:23 +0000
+Message-ID: <279441.patch.ee967c77a2ce@nixpkgs.nixlore.dev>
+In-Reply-To: <279441@nixpkgs.nixlore.dev>
+References: <279441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279441/commits/ee967c77a2cea3caf4981a6aec84b33133165a59
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes #222714, without introducing breaking changes.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fi/fira-mono/package.nix | 33 +++++++++++++++++++++++++++
+ pkgs/data/fonts/fira-mono/default.nix | 33 ---------------------------
+ pkgs/top-level/all-packages.nix       |  2 --
+ 3 files changed, 33 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/fi/fira-mono/package.nix
+ delete mode 100644 pkgs/data/fonts/fira-mono/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279441
-base-commit: 015448a913f3bcf72bfbc28cd34ac06ba99c1f1b
+diff --git a/pkgs/by-name/fi/fira-mono/package.nix b/pkgs/by-name/fi/fira-mono/package.nix
+new file mode 100644
+index 000000000000..5d059dbf88e0
+--- /dev/null
++++ b/pkgs/by-name/fi/fira-mono/package.nix
+@@ -0,0 +1,33 @@
++{ lib, stdenvNoCC, fetchzip }:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "fira-mono";
++  version = "4.202";
++
++  src = fetchzip {
++    url = "https://github.com/mozilla/Fira/archive/${version}.zip";
++    hash = "sha256-HLReqgL0PXF5vOpwLN0GiRwnzkjGkEVEyOEV2Z4R0oQ=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 otf/FiraMono*.otf -t $out/share/fonts/opentype
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://mozilla.github.io/Fira/";
++    description = "Monospace font for Firefox OS";
++    longDescription = ''
++      Fira Mono is a monospace font designed by Erik Spiekermann,
++      Ralph du Carrois, Anja Meiners and Botio Nikoltchev of Carrois
++      Type Design for Mozilla Firefox OS. Available in Regular,
++      Medium, and Bold.
++    '';
++    license = licenses.ofl;
++    maintainers = [ maintainers.rycee ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/data/fonts/fira-mono/default.nix b/pkgs/data/fonts/fira-mono/default.nix
+deleted file mode 100644
+index 5d059dbf88e0..000000000000
+--- a/pkgs/data/fonts/fira-mono/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib, stdenvNoCC, fetchzip }:
+-
+-stdenvNoCC.mkDerivation rec {
+-  pname = "fira-mono";
+-  version = "4.202";
+-
+-  src = fetchzip {
+-    url = "https://github.com/mozilla/Fira/archive/${version}.zip";
+-    hash = "sha256-HLReqgL0PXF5vOpwLN0GiRwnzkjGkEVEyOEV2Z4R0oQ=";
+-  };
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm644 otf/FiraMono*.otf -t $out/share/fonts/opentype
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://mozilla.github.io/Fira/";
+-    description = "Monospace font for Firefox OS";
+-    longDescription = ''
+-      Fira Mono is a monospace font designed by Erik Spiekermann,
+-      Ralph du Carrois, Anja Meiners and Botio Nikoltchev of Carrois
+-      Type Design for Mozilla Firefox OS. Available in Regular,
+-      Medium, and Bold.
+-    '';
+-    license = licenses.ofl;
+-    maintainers = [ maintainers.rycee ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 939ef3b0819e..3b7e7f083db7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29322,8 +29322,6 @@ with pkgs;
+ 
+   fira-go = callPackage ../data/fonts/fira-go { };
+ 
+-  fira-mono = callPackage ../data/fonts/fira-mono { };
+-
+   flat-remix-icon-theme = callPackage ../data/icons/flat-remix-icon-theme {
+     inherit (plasma5Packages) breeze-icons;
+   };

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lepton-eda: 1.9.17-20211219 -> 1.9.18-20220529
-Date: Sun, 07 Jan 2024 00:51:07 +0000
-Message-ID: <278952.merged.1704588667@nixpkgs.nixlore.dev>
-In-Reply-To: <278952@nixpkgs.nixlore.dev>
-References: <278952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc-gtktheme: init at unstable-2022-17-17
+Date: Sun, 07 Jan 2024 01:57:37 +0000
+Message-ID: <278973.merged.1704592657@nixpkgs.nixlore.dev>
+In-Reply-To: <278973@nixpkgs.nixlore.dev>
+References: <278973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278952
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278973
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1648566d06274c77e1eccd52304f6c7e905da49.
+Merged into master as d06090e6a06485a2ab8c23c3a798ab56e9f44e93.

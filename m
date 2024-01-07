@@ -1,12 +1,12 @@
 From: "octodi" <octodi@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] exiflooter: init at 1.0.0
-Date: Sun, 07 Jan 2024 12:40:41 +0000
-Message-ID: <279360.patch.5e5ccdccc599@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] exiflooter: init at 1.0.0
+Date: Sun, 07 Jan 2024 12:40:42 +0000
+Message-ID: <279360.patch.4cf306e18d94@nixpkgs.nixlore.dev>
 In-Reply-To: <279360@nixpkgs.nixlore.dev>
 References: <279360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279360/commits/5e5ccdccc599b6cab03ed9e1fdbba2ae90111d65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279360/commits/4cf306e18d941d0a8d7004695a7787ea611ebe7d
 X-GitHub-Login: octodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc963Binary: init at 9.6.3
-Date: Sun, 07 Jan 2024 12:48:42 +0000
-Message-ID: <274245.merged.1704631722@nixpkgs.nixlore.dev>
-In-Reply-To: <274245@nixpkgs.nixlore.dev>
-References: <274245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: 1.1.94 -> 1.1.100
+Date: Sun, 07 Jan 2024 16:16:31 +0000
+Message-ID: <274155.c1880102198@nixpkgs.nixlore.dev>
+In-Reply-To: <274155@nixpkgs.nixlore.dev>
+References: <274155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274245
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274155#issuecomment-1880102198
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as edebca765c17d551b9634c02f6a02f1b122e0ba0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3236

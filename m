@@ -1,25 +1,22 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Pantheon: Random crashes since upgrading to 23.11
-Date: Sun, 07 Jan 2024 14:15:30 +0000
-Message-ID: <274999.c1880071929@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jan 2024 15:04:42 +0000
+Message-ID: <274999.c1880084266@nixpkgs.nixlore.dev>
 In-Reply-To: <274999@nixpkgs.nixlore.dev>
 References: <274999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274999#issuecomment-1880071929
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274999#issuecomment-1880084266
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In addition to the above, the crashes from the OP came back yesterday. After getting 6 crashes in a row doing the same things post-login during a pair programming meetup, I had to give up on my graphical setup. I'll just list what I did after logging in:
+Honestly I don't think I can actually help fix such issue since I don't know much other than packaging, though Pantheon runs fine for me so far. Some random thing I can think of so far
 
-- launch `protonmail-bridge` in `kitty`
-- launch `thunderbird`
-- switch workspace to the right
-- launch `element-desktop`
-- launch `discord` and join a call
-- press alt-tab
-- crash
+1. Did `systemctl status bamfdaemon.service --user` failed?
+2. Any Pantheon stuff in `coredumpctl`? Then follow https://discourse.nixos.org/t/how-to-investigate-gnome-crashing/19726/2 to get a backtrace
+   - For projects written in Vala, you will need overriding the package with `VALAFLAGS = "-g";` to get correct line numbers.
+3. If you see criticals, to trigger a core dump when criticals appear you can set `G_DEBUG=fatal-criticals`, then go back to step 2
 
-Any suggestion for what I could do to provide more details would still be appreciated, because I know this isn't super helpful so far. Syslogs don't seem to have any details as-is, just a message that gala crashes along with the normal assertion failures.
+And after getting a backtrace with debug symbols, and if you see lines pointing to mutter's source files, you can probably check which commit later touches those lines and try to backport it to the mutter Pantheon uses and see how it goes

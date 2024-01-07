@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apple-fonts: init at 1.0.3
-Date: Sun, 07 Jan 2024 15:36:22 +0000
-Message-ID: <279387.rc1444026906@nixpkgs.nixlore.dev>
-In-Reply-To: <279387@nixpkgs.nixlore.dev>
-References: <279387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valhalla: upstream fix for `gcc-13` build
+Date: Sun, 07 Jan 2024 15:37:16 +0000
+Message-ID: <279330.r1807828029@nixpkgs.nixlore.dev>
+In-Reply-To: <279330@nixpkgs.nixlore.dev>
+References: <279330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279387#discussion_r1444026906
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279330#pullrequestreview-1807828029
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/apple-fonts/default.nix b/pkgs/data/fonts/apple-fonts/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +    mv Library/Fonts/* $out/fontfiles
-> +    mkdir -p $out/usr/share/fonts/OTF $out/usr/share/fonts/TTF
-> +    mv $out/fontfiles/*.otf $out/usr/share/fonts/OTF
-> +    mv $out/fontfiles/*.ttf $out/usr/share/fonts/TTF
-> +    rm -rf $out/fontfiles
-> +  '';
-> +
-> +  meta = with lib; {
+Approved.
 
-`meta.platforms` is missing.
+Reviewed-by: Thra11 <Thra11@users.noreply.github.com>

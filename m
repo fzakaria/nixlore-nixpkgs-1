@@ -1,50 +1,66 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "Ludovico Piero" <lewdovico@gnuweeb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nwg-panel: 0.9.16 -> 0.9.20
-Date: Sun, 07 Jan 2024 19:56:53 +0000
-Message-ID: <279443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nwg-panel: 0.9.16 -> 0.9.20
+Date: Sun, 07 Jan 2024 19:56:54 +0000
+Message-ID: <279443.patch.ed2b5d11c16a@nixpkgs.nixlore.dev>
+In-Reply-To: <279443@nixpkgs.nixlore.dev>
+References: <279443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279443/commits/ed2b5d11c16ad517238bd6a65dfa5cf3c88e389d
 X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #279398
-Diff: https://github.com/nwg-piotr/nwg-panel/compare/v0.9.16...v0.9.20
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ludovico Piero <lewdovico@gnuweeb.org>
 ---
+ pkgs/applications/misc/nwg-panel/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279443
-base-commit: 1892682ab5a5afc665f8e005bfc8ad52e1b2a49d
+diff --git a/pkgs/applications/misc/nwg-panel/default.nix b/pkgs/applications/misc/nwg-panel/default.nix
+index ddc427654e98..67eb8cc314c4 100644
+--- a/pkgs/applications/misc/nwg-panel/default.nix
++++ b/pkgs/applications/misc/nwg-panel/default.nix
+@@ -2,6 +2,7 @@
+ , python3Packages, wrapGAppsHook, gobject-introspection
+ , gtk-layer-shell, pango, gdk-pixbuf, atk
+ # Extra packages called by various internal nwg-panel modules
++, hyprland         # hyprctl
+ , sway             # swaylock, swaymsg
+ , systemd          # systemctl
+ , wlr-randr        # wlr-randr
+@@ -15,13 +16,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "nwg-panel";
+-  version = "0.9.16";
++  version = "0.9.20";
+ 
+   src = fetchFromGitHub {
+     owner = "nwg-piotr";
+     repo = "nwg-panel";
+     rev = "v${version}";
+-    hash = "sha256-xHAn8NWSWSm95SIX1M8HIQwgNBq5/K5xsanbkAKfXSw=";
++    hash = "sha256-Cq/kj61OmnHLd8EQK6QF67ALv3lMXKPGYUvTIeh90zQ=";
+   };
+ 
+   # No tests
+@@ -40,15 +41,15 @@ python3Packages.buildPythonApplication rec {
+ 
+   postInstall = ''
+     mkdir -p $out/share/{applications,pixmaps}
+-    cp $src/nwg-panel-config.desktop $out/share/applications/
+-    cp $src/nwg-shell.svg $src/nwg-panel.svg $out/share/pixmaps/
++    cp $src/nwg-panel-config.desktop nwg-processes.desktop $out/share/applications/
++    cp $src/nwg-shell.svg $src/nwg-panel.svg nwg-processes.svg $out/share/pixmaps/
+   '';
+ 
+   preFixup = ''
+     makeWrapperArgs+=(
+       "''${gappsWrapperArgs[@]}"
+       --prefix XDG_DATA_DIRS : "$out/share"
+-      --prefix PATH : "${lib.makeBinPath [ light nwg-menu pamixer pulseaudio sway systemd wlr-randr ]}"
++      --prefix PATH : "${lib.makeBinPath [ hyprland light nwg-menu pamixer pulseaudio sway systemd wlr-randr ]}"
+     )
+   '';
+ 

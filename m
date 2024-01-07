@@ -1,24 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyqt5-multimedia: rename from pyqt5_with_qtmultimedia
+Subject: Re: [PATCH 0/1] mapserver: fix build with libxml2 2.12
 Date: Sun, 07 Jan 2024 17:29:07 +0000
-Message-ID: <279394.c1880119450@nixpkgs.nixlore.dev>
-In-Reply-To: <279394@nixpkgs.nixlore.dev>
-References: <279394@nixpkgs.nixlore.dev>
+Message-ID: <279418.c1880119447@nixpkgs.nixlore.dev>
+In-Reply-To: <279418@nixpkgs.nixlore.dev>
+References: <279418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279394#issuecomment-1880119450
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279418#issuecomment-1880119447
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279394` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- python310Packages.pyqt5-multimedia
-- python310Packages.pyqt5-multimedia.dev
-- python310Packages.pyqt5-multimedia.dist
-- python311Packages.pyqt5-multimedia
-- python311Packages.pyqt5-multimedia.dev
-- python311Packages.pyqt5-multimedia.dist
+Can't you use this URL instead: https://github.com/MapServer/MapServer/commit/2c1d4f928b9657dbb4517ecbfc8cac30cc73ae9f.patch ?

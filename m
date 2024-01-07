@@ -1,49 +1,140 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.spark-parser: rename from spark_parser
-Date: Sun, 07 Jan 2024 12:12:57 +0000
-Message-ID: <279358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.spark-parser: rename from spark_parser
+Date: Sun, 07 Jan 2024 12:12:58 +0000
+Message-ID: <279358.patch.fd33bbc7af13@nixpkgs.nixlore.dev>
+In-Reply-To: <279358@nixpkgs.nixlore.dev>
+References: <279358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279358/commits/fd33bbc7af1306687f32ff50abd26ff61d13e95e
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/spark-parser/default.nix   | 29 +++++++++++++++++++
+ .../python-modules/spark_parser/default.nix   | 28 ------------------
+ .../python-modules/uncompyle6/default.nix     |  4 +--
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 5 files changed, 33 insertions(+), 31 deletions(-)
+ create mode 100644 pkgs/development/python-modules/spark-parser/default.nix
+ delete mode 100644 pkgs/development/python-modules/spark_parser/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279358
-base-commit: 5570f4ba1eeacb9d5be7daba5a381fecf5c45081
+diff --git a/pkgs/development/python-modules/spark-parser/default.nix b/pkgs/development/python-modules/spark-parser/default.nix
+new file mode 100644
+index 000000000000..2dabd3cc1003
+--- /dev/null
++++ b/pkgs/development/python-modules/spark-parser/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, nose
++, click
++}:
++
++buildPythonPackage rec {
++  pname = "spark-parser";
++  version = "1.8.9";
++  format = "setuptools";
++
++  src = fetchPypi {
++    pname = "spark_parser";
++    inherit version;
++    sha256 = "0np2y4jcir4a4j18wws7yzkz2zj6nqhdhn41rpq8pyskg6wrgfx7";
++  };
++
++  buildInputs = [ nose ];
++  propagatedBuildInputs = [ click ];
++
++  meta = with lib; {
++    description = "An Early-Algorithm Context-free grammar Parser";
++    homepage = "https://github.com/rocky/python-spark";
++    license = licenses.mit;
++    maintainers = with maintainers; [raskin];
++  };
++
++}
+diff --git a/pkgs/development/python-modules/spark_parser/default.nix b/pkgs/development/python-modules/spark_parser/default.nix
+deleted file mode 100644
+index 6751a8f3cfec..000000000000
+--- a/pkgs/development/python-modules/spark_parser/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, nose
+-, click
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "spark_parser";
+-  version = "1.8.9";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0np2y4jcir4a4j18wws7yzkz2zj6nqhdhn41rpq8pyskg6wrgfx7";
+-  };
+-
+-  buildInputs = [ nose ];
+-  propagatedBuildInputs = [ click ];
+-
+-  meta = with lib; {
+-    description = "An Early-Algorithm Context-free grammar Parser";
+-    homepage = "https://github.com/rocky/python-spark";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [raskin];
+-  };
+-
+-}
+diff --git a/pkgs/development/python-modules/uncompyle6/default.nix b/pkgs/development/python-modules/uncompyle6/default.nix
+index db7972fb5143..9820902a69a4 100644
+--- a/pkgs/development/python-modules/uncompyle6/default.nix
++++ b/pkgs/development/python-modules/uncompyle6/default.nix
+@@ -2,7 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonAtLeast
+-, spark_parser
++, spark-parser
+ , xdis
+ , nose
+ , pytest
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   };
+ 
+   nativeCheckInputs = [ nose pytest hypothesis six ];
+-  propagatedBuildInputs = [ spark_parser xdis ];
++  propagatedBuildInputs = [ spark-parser xdis ];
+ 
+   # six import errors (yet it is supplied...)
+   checkPhase = ''
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 86f10c04908e..45519981fb78 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -440,6 +440,7 @@ mapAliases ({
+   somecomfort = throw "somecomfort was removed because Home Assistant switched to aiosomecomfort"; # added 2023-02-01
+   sorl_thumbnail = sorl-thumbnail; # added 2023-11-12
+   SPARQLWrapper = sparqlwrapper;
++  spark_parser = spark-parser; # added 2024-01-07
+   sphinx-jquery = sphinxcontrib-jquery; # added 2023-02-24
+   sphinx_pypi_upload = throw "sphinx_pypi_upload has been removed since it is abandoned."; # added 2023-10-11
+   sphinx_rtd_theme = sphinx-rtd-theme; # added 2022-08-03
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 73ace0d799d5..87b783d2b3fd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13424,7 +13424,7 @@ self: super: with self; {
+ 
+   spake2 = callPackage ../development/python-modules/spake2 { };
+ 
+-  spark_parser = callPackage ../development/python-modules/spark_parser { };
++  spark-parser = callPackage ../development/python-modules/spark-parser { };
+ 
+   sparklines = callPackage ../development/python-modules/sparklines { };
+ 

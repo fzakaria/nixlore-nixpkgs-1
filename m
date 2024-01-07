@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "hcsch" <hcsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: 2.03.22 -> 2.03.23
-Date: Sun, 07 Jan 2024 11:17:10 +0000
-Message-ID: <269612.merged.1704626230@nixpkgs.nixlore.dev>
-In-Reply-To: <269612@nixpkgs.nixlore.dev>
-References: <269612@nixpkgs.nixlore.dev>
+Subject: Re: Spotify window can't be resized/interacted with
+Date: Sun, 07 Jan 2024 13:25:21 +0000
+Message-ID: <269790.c1880059726@nixpkgs.nixlore.dev>
+In-Reply-To: <269790@nixpkgs.nixlore.dev>
+References: <269790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269612
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269790#issuecomment-1880059726
+X-GitHub-Login: hcsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 11f2d0ffe87b96b8d7afe62da0d38f02ae59b662.
+I just added `"scale-monitor-framebuffer"` to the `org.gnome.mutter` `experimental-features`  dconf array. That enables fractional scaling support with GNOME 45 (which by default is off, because it is still experimental). This fixes the spotify issue for me and also causes VSCodium, element-desktop and the like to no longer be blurry for me. `--disable-features=WaylandFractionalScaleV1` as a launch parameter for electron apps should also fix the issue if you have an integer scaling factor and don't want to enable the experimental feature.

@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dnglab: 0.5.2 -> 0.6.3
-Date: Sun, 07 Jan 2024 01:50:08 +0000
-Message-ID: <279273.patch.9faaa27620c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dnglab: fix hash mismatch
+Date: Sun, 07 Jan 2024 01:50:09 +0000
+Message-ID: <279273.patch.0bd382c5c8a9@nixpkgs.nixlore.dev>
 In-Reply-To: <279273@nixpkgs.nixlore.dev>
 References: <279273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279273/commits/9faaa27620c96e7e3e4384341b7f1d8c1b0c0abd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279273/commits/0bd382c5c8a9f0bbe65b98733307d364626eb5ff
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/dnglab/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/graphics/dnglab/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/graphics/dnglab/default.nix b/pkgs/tools/graphics/dnglab/default.nix
-index 6354c4f495fe..ebcced6e2e23 100644
+index ebcced6e2e23..3d9ffbeba2ef 100644
 --- a/pkgs/tools/graphics/dnglab/default.nix
 +++ b/pkgs/tools/graphics/dnglab/default.nix
-@@ -4,16 +4,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "dnglab";
--  version = "0.5.2";
-+  version = "0.6.3";
+@@ -8,9 +8,13 @@ rustPlatform.buildRustPackage rec {
  
    src = fetchFromGitHub {
      owner = "dnglab";
-     repo = pname;
+-    repo = pname;
++    repo = "dnglab";
      rev = "v${version}";
--    sha256 = "sha256-jkOkkcMFK1RLY8Hn/bMMuMZtyGwnwGdm0os8QKhcWqo=";
-+    sha256 = "sha256-EJ0uWc3pp7ixRxDIdTIVVaT2ph3P2IvuK+ecBSB5HYw=";
+-    sha256 = "sha256-EJ0uWc3pp7ixRxDIdTIVVaT2ph3P2IvuK+ecBSB5HYw=";
++    # darwin/linux hash mismatch
++    postFetch = ''
++      rm -rf "$out"/rawler/data/testdata/cameras/Canon/{"EOS REBEL T7i","EOS Rebel T7i"}
++    '';
++    hash = "sha256-k0tKNtVDzE5vVi/953aEQihh+5BsVneqauTr9WRFFrY=";
    };
  
--  cargoHash = "sha256-qwhOJxFYRJC51dKB1pi/WVJs7H955jM6KmKbxsAScDI=";
-+  cargoHash = "sha256-6qJFNfgWh3i1CpuM/QdLksVAFz4XIV8uT5oz5BZ3U30=";
- 
-   postInstall = ''
-     rm $out/bin/benchmark $out/bin/identify
+   cargoHash = "sha256-6qJFNfgWh3i1CpuM/QdLksVAFz4XIV8uT5oz5BZ3U30=";

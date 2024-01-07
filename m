@@ -1,49 +1,64 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] disko: init at 1.3.0
-Date: Sun, 07 Jan 2024 12:48:52 +0000
-Message-ID: <279363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] disko: init at 1.3.0
+Date: Sun, 07 Jan 2024 12:48:53 +0000
+Message-ID: <279363.patch.9df8e99f3db2@nixpkgs.nixlore.dev>
+In-Reply-To: <279363@nixpkgs.nixlore.dev>
+References: <279363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279363/commits/9df8e99f3db26d188d946cd74daa2fef601846b2
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is useful i.e. in installer or rescue systems (it can mount a nixos system by referencing a flake)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/di/disko/package.nix | 39 +++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/di/disko/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279363
-base-commit: 9f492f91953a5a3f1d6bd3bf0338c5516cf75c2a
+diff --git a/pkgs/by-name/di/disko/package.nix b/pkgs/by-name/di/disko/package.nix
+new file mode 100644
+index 000000000000..0ac7101283eb
+--- /dev/null
++++ b/pkgs/by-name/di/disko/package.nix
+@@ -0,0 +1,39 @@
++{ stdenvNoCC
++, makeWrapper
++, lib
++, fetchFromGitHub
++, bash
++, nix
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  name = "disko";
++  version = "1.3.0";
++  src = fetchFromGitHub {
++    owner = "nix-community";
++    repo = "disko";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-wOIJwAsnZhM0NlFRwYJRgO4Lldh8j9viyzwQXtrbNtM=";
++  };
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [ bash ];
++  installPhase = ''
++    mkdir -p $out/bin $out/share/disko
++    cp -r cli.nix default.nix disk-deactivate lib $out/share/disko
++    sed -e "s|libexec_dir=\".*\"|libexec_dir=\"$out/share/disko\"|" disko > $out/bin/disko
++    chmod 755 $out/bin/disko
++    wrapProgram $out/bin/disko --prefix PATH : ${lib.makeBinPath [ nix ]}
++  '';
++  doInstallCheck = true;
++  installCheckPhase = ''
++    $out/bin/disko --help
++  '';
++  meta = {
++    homepage = "https://github.com/nix-community/disko";
++    description = "Declarative disk partitioning and formatting using nix";
++    license = lib.licenses.mit;
++    mainProgram = "disko";
++    maintainers = with lib.maintainers; [ mic92 lassulus ];
++    platforms = lib.platforms.linux;
++  };
++})

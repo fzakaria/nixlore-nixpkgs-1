@@ -1,53 +1,300 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "Miao, ZhiCheng" <zhicheng.miao@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Insync: bugfix of 3.8.6.50504, and upgrade to 3.8.7.50516
-Date: Sun, 07 Jan 2024 18:11:01 +0000
-Message-ID: <279426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] insync: bugfix of 3.8.6.50504
+Date: Sun, 07 Jan 2024 18:11:02 +0000
+Message-ID: <279426.patch.c83f685cfa6e@nixpkgs.nixlore.dev>
+In-Reply-To: <279426@nixpkgs.nixlore.dev>
+References: <279426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279426/commits/c83f685cfa6eea50cd271f2e621cbda343589e9f
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:warning: this PR is stalled, please see the vote https://github.com/NixOS/nixpkgs/pull/279426#issuecomment-1925651826
+other changes:
 
-- fix #258359
-  - applied a workaround to the start command's deamon crashing issue in the fhs wrapper.
-- moved under pkgs/by-name/.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] ~aarch64-linux~
-  - [ ] ~x86_64-darwin~
-  - [ ] ~aarch64-darwin~
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- moved under pkgs/by-name/
+- applied a hugly workaround to the start command's deamon crashing issue in the fhs wrapper.
 ---
+ .../networking/insync/default.nix             | 126 ------------------
+ pkgs/by-name/in/insync/package.nix            | 123 +++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 123 insertions(+), 128 deletions(-)
+ delete mode 100644 pkgs/applications/networking/insync/default.nix
+ create mode 100644 pkgs/by-name/in/insync/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279426
-base-commit: 2af438f836f5a6a5b2c240a72fa07140f4ab4fa3
+diff --git a/pkgs/applications/networking/insync/default.nix b/pkgs/applications/networking/insync/default.nix
+deleted file mode 100644
+index 844b8648d6c8..000000000000
+--- a/pkgs/applications/networking/insync/default.nix
++++ /dev/null
+@@ -1,126 +0,0 @@
+-{ lib
+-, writeShellScript
+-, buildFHSEnvBubblewrap
+-, stdenvNoCC
+-, fetchurl
+-, autoPatchelfHook
+-, dpkg
+-, nss
+-, libvorbis
+-, libdrm
+-, libGL
+-, wayland
+-, xkeyboard_config
+-, libthai
+-}:
+-
+-let
+-  pname = "insync";
+-  version = "3.8.6.50504";
+-  meta = with lib; {
+-    platforms = ["x86_64-linux"];
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ hellwolf ];
+-    homepage = "https://www.insynchq.com";
+-    description = "Google Drive sync and backup with multiple account support";
+-    longDescription = ''
+-     Insync is a commercial application that syncs your Drive files to your
+-     computer.  It has more advanced features than Google's official client
+-     such as multiple account support, Google Doc conversion, symlink support,
+-     and built in sharing.
+-
+-     There is a 15-day free trial, and it is a paid application after that.
+-
+-     Known bug(s):
+-
+-     1) Currently the system try icon does not render correctly.
+-     2) libqtvirtualkeyboardplugin does not have necessary Qt library shipped from vendor.
+-    '';
+-    mainProgram = "insync";
+-  };
+-
+-  insync-pkg = stdenvNoCC.mkDerivation {
+-    name = "${pname}-pkg-${version}";
+-    inherit version meta;
+-
+-    src = fetchurl {
+-      # Find a binary from https://www.insynchq.com/downloads/linux#ubuntu.
+-      url = "https://cdn.insynchq.com/builds/linux/insync_${version}-lunar_amd64.deb";
+-      sha256 = "sha256-BxTFtQ1rAsOuhKnH5vsl3zkM7WOd+vjA4LKZGxl4jk0=";
+-    };
+-
+-    buildInputs = [
+-      nss
+-      libvorbis
+-      libdrm
+-      libGL
+-      wayland
+-      libthai
+-    ];
+-
+-    nativeBuildInputs = [ autoPatchelfHook dpkg ];
+-
+-    unpackPhase = ''
+-      dpkg-deb --fsys-tarfile $src | tar -x --no-same-permissions --no-same-owner
+-    '';
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      mkdir -p $out
+-      cp -R usr/* $out/
+-
+-      # use system glibc
+-      rm $out/lib/insync/{libgcc_s.so.1,libstdc++.so.6}
+-
+-      # remove badly packaged plugins
+-      rm $out/lib/insync/PySide2/plugins/platforminputcontexts/libqtvirtualkeyboardplugin.so
+-
+-      # remove the unused vendor wrapper
+-      rm $out/bin/insync
+-
+-      runHook postInstall
+-    '';
+-
+-    # NB! This did the trick, otherwise it segfaults! However I don't understand why!
+-    dontStrip = true;
+-  };
+-
+-in buildFHSEnvBubblewrap {
+-  name = pname;
+-  inherit meta;
+-
+-  targetPkgs = pkgs: with pkgs; [
+-    insync-pkg
+-    libudev0-shim
+-  ];
+-
+-  runScript = writeShellScript "insync-wrapper.sh" ''
+-    # QT_STYLE_OVERRIDE was used to suppress a QT warning, it should have no actual effect for this binary.
+-    echo Unsetting QT_STYLE_OVERRIDE=$QT_STYLE_OVERRIDE
+-    echo Unsetting QT_QPA_PLATFORMTHEME=$QT_QPA_PLATFORMTHEME
+-    unset QT_STYLE_OVERRIDE
+-    unset QPA_PLATFORMTHEME
+-
+-    # xkb configuration needed: https://github.com/NixOS/nixpkgs/issues/236365
+-    export XKB_CONFIG_ROOT=${xkeyboard_config}/share/X11/xkb/
+-    echo XKB_CONFIG_ROOT=$XKB_CONFIG_ROOT
+-
+-    # For debuging:
+-    # export QT_DEBUG_PLUGINS=1
+-    # find -L /usr/share -name "*insync*"
+-
+-    exec /usr/lib/insync/insync "$@"
+-    '';
+-
+-  # As intended by this bubble wrap, share as much namespaces as possible with user.
+-  unshareUser   = false;
+-  unshareIpc    = false;
+-  unsharePid    = false;
+-  unshareNet    = false;
+-  unshareUts    = false;
+-  unshareCgroup = false;
+-  # Since "insync start" command starts a daemon, this daemon should die with it.
+-  dieWithParent = false;
+-}
+diff --git a/pkgs/by-name/in/insync/package.nix b/pkgs/by-name/in/insync/package.nix
+new file mode 100644
+index 000000000000..fb004a6a3e0d
+--- /dev/null
++++ b/pkgs/by-name/in/insync/package.nix
+@@ -0,0 +1,123 @@
++{ lib
++, writeShellScript
++, buildFHSEnv
++, stdenvNoCC
++, fetchurl
++, autoPatchelfHook
++, dpkg
++, nss
++, cacert
++, alsa-lib
++, libvorbis
++, libdrm
++, libGL
++, wayland
++, xkeyboard_config
++, libthai
++, libsForQt5
++}:
++
++let
++  pname = "insync";
++  # Find a binary from https://www.insynchq.com/downloads/linux#ubuntu.
++  version = "3.8.6.50504";
++  ubuntu-dist = "mantic_amd64";
++  meta = with lib; {
++    platforms = ["x86_64-linux"];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = licenses.unfree;
++    maintainers = with maintainers; [ hellwolf ];
++    homepage = "https://www.insynchq.com";
++    description = "Google Drive sync and backup with multiple account support";
++    longDescription = ''
++     Insync is a commercial application that syncs your Drive files to your
++     computer.  It has more advanced features than Google's official client
++     such as multiple account support, Google Doc conversion, symlink support,
++     and built in sharing.
++
++     There is a 15-day free trial, and it is a paid application after that.
++
++     Known bug(s):
++
++     1) Currently the system try icon does not render correctly.
++    '';
++    mainProgram = "insync";
++  };
++
++  insync-pkg = stdenvNoCC.mkDerivation {
++    name = "${pname}-pkg-${version}";
++    inherit version meta;
++
++    src = fetchurl {
++      url = "https://cdn.insynchq.com/builds/linux/insync_${version}-${ubuntu-dist}.deb";
++      sha256 = "sha256-QfSfTJjMTWShQETlUQqXQTYT7mBNhmj0HHoT5bjF0o8=";
++    };
++
++    nativeBuildInputs = [
++      dpkg
++      autoPatchelfHook
++      libsForQt5.qt5.wrapQtAppsHook
++    ];
++
++    buildInputs = [
++      nss
++      alsa-lib
++      libvorbis
++      libdrm
++      libGL
++      wayland
++      libthai
++      libsForQt5.qt5.qtvirtualkeyboard
++    ];
++
++    unpackPhase = ''
++      dpkg-deb --fsys-tarfile $src | tar -x --no-same-permissions --no-same-owner
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out
++      cp -R usr/* $out/
++
++      runHook postInstall
++    '';
++
++    # NB! This did the trick, otherwise it segfaults! However I don't understand why!
++    dontStrip = true;
++  };
++
++in buildFHSEnv {
++  name = pname;
++  inherit meta;
++
++  targetPkgs = pkgs: with pkgs; [
++    cacert
++    libudev0-shim
++    insync-pkg
++  ];
++
++  extraInstallCommands = ''
++    cp -rsHf "${insync-pkg}"/share $out
++  '';
++
++  runScript = writeShellScript "insync-wrapper.sh" ''
++    # xkb configuration needed: https://github.com/NixOS/nixpkgs/issues/236365
++    export XKB_CONFIG_ROOT=${xkeyboard_config}/share/X11/xkb/
++
++    # For debugging:
++    # export QT_DEBUG_PLUGINS=1
++
++    QT_QPA_PLATFORMTHEME=hicolor QT_STYLE_OVERRIDE=hicolor LC_TIME=C exec /usr/lib/insync/insync "$@"
++    '';
++
++  # As intended by this bubble wrap, share as much namespaces as possible with user.
++  unshareUser   = false;
++  unshareIpc    = false;
++  unsharePid    = false;
++  unshareNet    = false;
++  unshareUts    = false;
++  unshareCgroup = false;
++
++  dieWithParent = true;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b682c3501ecd..e2cdc1cc0323 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34742,8 +34742,6 @@ with pkgs;
+ 
+   myfitnesspal = with python3Packages; toPythonApplication myfitnesspal;
+ 
+-  insync = callPackage ../applications/networking/insync { };
+-
+   lemurs = callPackage ../applications/display-managers/lemurs { };
+ 
+   libstrangle = callPackage ../tools/X11/libstrangle {

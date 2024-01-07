@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] dnf5: 5.1.9 -> 5.1.10
-Date: Sun, 07 Jan 2024 14:05:17 +0000
-Message-ID: <279374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnf5: 5.1.9 -> 5.1.10
+Date: Sun, 07 Jan 2024 14:05:18 +0000
+Message-ID: <279374.patch.5c6d4c9953e7@nixpkgs.nixlore.dev>
+In-Reply-To: <279374@nixpkgs.nixlore.dev>
+References: <279374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279374/commits/5c6d4c9953e73f89edf4770b4493dfb28f8f0314
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #278279.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 4d5d0dd7716739bfe11d287998c9804a8a2aa877)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/279374
-base-commit: 207b14c6bd1065255e6ecffcfe0c36a7b54f8e48
+ pkgs/tools/package-management/dnf5/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/dnf5/default.nix b/pkgs/tools/package-management/dnf5/default.nix
+index 41e7fe04480e..31a19b542e70 100644
+--- a/pkgs/tools/package-management/dnf5/default.nix
++++ b/pkgs/tools/package-management/dnf5/default.nix
+@@ -30,7 +30,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dnf5";
+-  version = "5.1.9";
++  version = "5.1.10";
+ 
+   outputs = [ "out" "man" ];
+ 
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "rpm-software-management";
+     repo = "dnf5";
+     rev = finalAttrs.version;
+-    hash = "sha256-H8zbxNsGkuKIDPwGWfKJEy5gTo2Mm13VKwce+h9NEro=";
++    hash = "sha256-u+UiiCl67VtIedW4kn3fycafkgBVsFFkWQcN3NXQKl4=";
+   };
+ 
+   nativeBuildInputs = [

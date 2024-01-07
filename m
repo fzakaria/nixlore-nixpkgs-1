@@ -1,19 +1,32 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-layer-shell: 0.8.1 -> 0.8.2
-Date: Sun, 07 Jan 2024 20:19:38 +0000
-Message-ID: <278869.r1807865190@nixpkgs.nixlore.dev>
-In-Reply-To: <278869@nixpkgs.nixlore.dev>
-References: <278869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuxpaint: 0.9.28 -> 0.9.31, refactor
+Date: Sun, 07 Jan 2024 20:20:36 +0000
+Message-ID: <278761.rc1444066485@nixpkgs.nixlore.dev>
+In-Reply-To: <278761.patch.225b3bf66e04@nixpkgs.nixlore.dev>
+References: <278761@nixpkgs.nixlore.dev> <278761.patch.225b3bf66e04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278869#pullrequestreview-1807865190
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278761#discussion_r1444066485
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sd/SDL2_Pango/package.nix b/pkgs/by-name/sd/SDL2_Pango/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-8SL5ylxi87TuKreC8m2kxlLr8rcmwYYvwkp4vQZ9dkc=";
+> +  };
+> +
+> +  outputs = [ "out" "dev" ];
+> +
+> +  nativeBuildInputs = [
+> +    autoreconfHook
 
-Build failure of `sirula` is unrelated to this change. See: https://github.com/DorianRudolph/sirula/issues/37
+Does it work with `strictDeps = true;`?
 
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+```suggestion
+    SDL2
+    autoreconfHook
+```

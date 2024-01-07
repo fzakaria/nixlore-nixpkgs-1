@@ -1,15 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vesktop: Unable to screenshare on Wayland
-Date: Sat, 06 Jan 2024 23:55:49 +0000
-Message-ID: <277230.c1879882366@nixpkgs.nixlore.dev>
-In-Reply-To: <277230@nixpkgs.nixlore.dev>
-References: <277230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/prowlarr: check for folder existence
+Date: Sun, 07 Jan 2024 00:04:03 +0000
+Message-ID: <277501.c1879884585@nixpkgs.nixlore.dev>
+In-Reply-To: <277501@nixpkgs.nixlore.dev>
+References: <277501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277230#issuecomment-1879882366
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277501#issuecomment-1879884585
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it looks like the fixes for screen sharing were included in [v1.3.0](https://github.com/hyprwm/xdg-desktop-portal-hyprland/releases/tag/v1.3.0), so this should be resolved in nixpkgs with https://github.com/NixOS/nixpkgs/pull/278784
+ping @jdreaver ?

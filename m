@@ -1,39 +1,39 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] fcitx5-table-extra: 5.1.1 -> 5.1.2
-Date: Sun, 07 Jan 2024 04:22:16 +0000
-Message-ID: <279288.patch.6c61e1affb90@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] libime: 1.1.3 -> 1.1.4
+Date: Sun, 07 Jan 2024 04:22:17 +0000
+Message-ID: <279288.patch.69039ee2664b@nixpkgs.nixlore.dev>
 In-Reply-To: <279288@nixpkgs.nixlore.dev>
 References: <279288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279288/commits/6c61e1affb90033dc7a85d4d47ec9b4b74726732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279288/commits/69039ee2664b1d40c012f45af6eebb7864badde3
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/fcitx5-table-extra/compare/5.1.1...5.1.2
+Diff: https://github.com/fcitx/libime/compare/1.1.3...1.1.4
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-table-extra.nix | 4 ++--
+ pkgs/development/libraries/libime/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-table-extra.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-table-extra.nix
-index 059ae4be5d36..539c263b9ac2 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-table-extra.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-table-extra.nix
-@@ -10,13 +10,13 @@
- 
+diff --git a/pkgs/development/libraries/libime/default.nix b/pkgs/development/libraries/libime/default.nix
+index d10020fa992d..4c12e261f442 100644
+--- a/pkgs/development/libraries/libime/default.nix
++++ b/pkgs/development/libraries/libime/default.nix
+@@ -28,13 +28,13 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "fcitx5-table-extra";
--  version = "5.1.1";
-+  version = "5.1.2";
+   pname = "libime";
+-  version = "1.1.3";
++  version = "1.1.4";
  
    src = fetchFromGitHub {
      owner = "fcitx";
-     repo = pname;
+     repo = "libime";
      rev = version;
--    sha256 = "sha256-sQWqJHxA/vGzVI+eaRigzsgBKK68K8qY79P+WZv7gIw=";
-+    sha256 = "sha256-QkOEycKFDvrT+iOQM8/7JUb4iBlX7ZA9av5flZijNDI=";
+-    sha256 = "sha256-C34hcea0htc9ayytjqy/t08yA2xMC18sAkDc9PK/Hhc=";
++    sha256 = "sha256-cjlclemt4xsQcpmZ8CflN79QkOE4m07O4hLOQcLF1nA=";
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [

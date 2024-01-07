@@ -1,31 +1,15 @@
-From: "js6pak" <me@6pak.dev>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-utils: add relativeLocation in toExtensionJson
-Date: Sun, 07 Jan 2024 15:28:13 +0000
-Message-ID: <279400.patch.08d28f1f1d93@nixpkgs.nixlore.dev>
-In-Reply-To: <279400@nixpkgs.nixlore.dev>
-References: <279400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.py-scrypt: rename from py_scrypt
+Date: Sun, 07 Jan 2024 15:29:05 +0000
+Message-ID: <279350.merged.1704641345@nixpkgs.nixlore.dev>
+In-Reply-To: <279350@nixpkgs.nixlore.dev>
+References: <279350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279400/commits/08d28f1f1d93fc453e14d600036d982a1fb4fbf4
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279350
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/vscode-utils.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-index 0eba230ad8e0..940636606001 100644
---- a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-+++ b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-@@ -109,6 +109,8 @@ let
- 
-     version = ext.version;
- 
-+    relativeLocation = ext.vscodeExtUniqueId;
-+
-     location = {
-       "$mid" = 1;
-       fsPath = ext.outPath + "/share/vscode/extensions/${ext.vscodeExtUniqueId}";
+Merged into master as 560694bec2da60f32f920db0ad240ba4411e1a50.

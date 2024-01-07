@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] terraform-providers: update 2024-01-07
-Date: Sun, 07 Jan 2024 05:58:59 +0000
-Message-ID: <279300.c1879965207@nixpkgs.nixlore.dev>
-In-Reply-To: <279300@nixpkgs.nixlore.dev>
-References: <279300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcitx5: various cleanup
+Date: Sun, 07 Jan 2024 06:00:45 +0000
+Message-ID: <279294.rc1443941071@nixpkgs.nixlore.dev>
+In-Reply-To: <279294.patch.d5ce3d54ebb0@nixpkgs.nixlore.dev>
+References: <279294@nixpkgs.nixlore.dev> <279294.patch.d5ce3d54ebb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279300#issuecomment-1879965207
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279294#discussion_r1443941071
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build opentofu.full
+> diff --git a/pkgs/tools/inputmethods/fcitx5/default.nix b/pkgs/tools/inputmethods/fcitx5/default.nix
+> @@ -20,7 +20,6 @@
+>  , enchant
+>  , gdk-pixbuf
+>  , libGL
+> -, libuv
+
+I am opposite to removing libuv because fcitx5 can be used with nix on non-nixos system which based on openrc or something else, though those cases are uncommon.
+
+Or we can make it as an option.

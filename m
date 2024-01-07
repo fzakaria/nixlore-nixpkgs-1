@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beancount_share: init at 2023-12-31
-Date: Sun, 07 Jan 2024 09:25:30 +0000
-Message-ID: <277895.merged.1704619530@nixpkgs.nixlore.dev>
-In-Reply-To: <277895@nixpkgs.nixlore.dev>
-References: <277895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaults: init at 0.6.1
+Date: Sun, 07 Jan 2024 11:05:24 +0000
+Message-ID: <277746.c1880025837@nixpkgs.nixlore.dev>
+In-Reply-To: <277746@nixpkgs.nixlore.dev>
+References: <277746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277895
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277746#issuecomment-1880025837
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1f18ac206aad5c185b2b633bd67ae42a254ab18.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3233

@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libreoffice-still: 7.5.7.1 -> 7.5.9.2, libreoffice-fresh: 7.6.2.1 -> 7.6.4.1, libreoffice-bin: 7.5.5 -> 7.6.4
-Date: Sun, 07 Jan 2024 21:50:25 +0000
-Message-ID: <279007.merged.1704664225@nixpkgs.nixlore.dev>
-In-Reply-To: <279007@nixpkgs.nixlore.dev>
-References: <279007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: bind dbus session bus into place when privateTmp enabled
+Date: Sun, 07 Jan 2024 22:17:41 +0000
+Message-ID: <278917.c1880194530@nixpkgs.nixlore.dev>
+In-Reply-To: <278917@nixpkgs.nixlore.dev>
+References: <278917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279007
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278917#issuecomment-1880194530
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fef41e96ce7bf481bb9818ea8d6553816e7e022.
+I made something very similar to this, before I saw that you already had this up, @tejing1
+
+I still made my PR https://github.com/NixOS/nixpkgs/pull/279464, because I think my variant for parsing is a lot simpler, if using a bash-specific regex parsing ...

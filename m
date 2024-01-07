@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] terraform-providers: update 2024-01-07
-Date: Sun, 07 Jan 2024 08:57:03 +0000
-Message-ID: <279300.merged.1704617823@nixpkgs.nixlore.dev>
-In-Reply-To: <279300@nixpkgs.nixlore.dev>
-References: <279300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.azure-mgmt-batch: 17.1.0 -> 17.2.0
+Date: Sun, 07 Jan 2024 08:58:53 +0000
+Message-ID: <279143.merged.1704617933@nixpkgs.nixlore.dev>
+In-Reply-To: <279143@nixpkgs.nixlore.dev>
+References: <279143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279300
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279143
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a928c61aa552b876fc56d2838adefbb327b6856.
+Merged into master as 3cea5c6659d414f9c9a1c0cdcd9e3c3eb4f69c98.

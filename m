@@ -1,43 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Markus_L=C3=A4ll?= <markus.l2ll@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] keybase: 6.0.2 -> 6.2.4
-Date: Sun, 07 Jan 2024 19:03:50 +0000
-Message-ID: <279435.patch.039b37366f8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] keybase-gui: 6.0.2 -> 6.2.4
+Date: Sun, 07 Jan 2024 19:03:51 +0000
+Message-ID: <279435.patch.f1c8d80ef5d2@nixpkgs.nixlore.dev>
 In-Reply-To: <279435@nixpkgs.nixlore.dev>
 References: <279435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279435/commits/039b37366f8e220e0f957e340b4972703ca64715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279435/commits/f1c8d80ef5d258ec1dd98dfa536a4bf90ac2e0c0
 X-GitHub-Login: eyeinsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/keybase/default.nix | 6 +++---
+ pkgs/tools/security/keybase/gui.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index afc2eadb63fc..d29f17679c85 100644
---- a/pkgs/tools/security/keybase/default.nix
-+++ b/pkgs/tools/security/keybase/default.nix
-@@ -5,7 +5,7 @@
+diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
+index 6b218de45dc2..8541b02d583e 100644
+--- a/pkgs/tools/security/keybase/gui.nix
++++ b/pkgs/tools/security/keybase/gui.nix
+@@ -4,16 +4,16 @@
+ , runtimeShell, gsettings-desktop-schemas }:
  
- buildGoModule rec {
-   pname = "keybase";
--  version = "6.0.2";
-+  version = "6.2.4";
+ let
+-  versionSuffix = "20220610191041.a459abf326";
++  versionSuffix = "20240101011938.ae7e4a1c15";
+ in
  
-   modRoot = "go";
-   subPackages = [ "kbnm" "keybase" ];
-@@ -16,9 +16,9 @@ buildGoModule rec {
-     owner = "keybase";
-     repo = "client";
-     rev = "v${version}";
--    sha256 = "sha256-JiYufEsoj/98An2qKdm/Uu4YHJr6ttc/VHn4kMgkuwI=";
-+    hash = "sha256-z7vpCUK+NU7xU9sNBlQnSy9sjXD7/m8jSRKfJAgyyN8=";
+ stdenv.mkDerivation rec {
+   pname = "keybase-gui";
+-  version = "6.0.2"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
++  version = "6.2.4"; # Find latest version and versionSuffix from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
+ 
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
+-    hash = "sha256-FMhbMSuJHq5d5E0dTVAk02y85UXmhtKZYk4qcbnhRxI=";
++    hash = "sha256-XyGb9F83z8+OSjxOaO5k+h2qIY78ofS/ZfTXki54E5Q=";
    };
--  vendorSha256 = "sha256-D8b/pvmBGCnaRuf92FYgRcSSbN59Yu0CHKxAybdYjS4=";
-+  vendorHash = "sha256-tXEEVEfjoKub2A4m7F3hDc5ABJ+R+axwX1+1j7e3BAM=";
  
-   patches = [
-     (substituteAll {
+   nativeBuildInputs = [

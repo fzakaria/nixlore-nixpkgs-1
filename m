@@ -1,19 +1,17 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firefox: disable updates when policies when programs.firefox.policies is defined
-Date: Sat, 06 Jan 2024 22:48:11 +0000
-Message-ID: <275637.r1807620384@nixpkgs.nixlore.dev>
-In-Reply-To: <275637@nixpkgs.nixlore.dev>
-References: <275637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-12-20
+Date: Sun, 07 Jan 2024 08:29:23 +0000
+Message-ID: <275620.c1879992439@nixpkgs.nixlore.dev>
+In-Reply-To: <275620@nixpkgs.nixlore.dev>
+References: <275620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275637#pullrequestreview-1807620384
-X-GitHub-Login: danth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275620#issuecomment-1879992439
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Looks good to me.
-
-Reviewed-by: danth <danth@users.noreply.github.com>
+https://discourse.nixos.org/t/limited-cache-availability-for-i686-32-bits-x86-architecture/37626/3

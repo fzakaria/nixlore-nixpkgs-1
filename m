@@ -1,19 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] GNOME updates 2024-01-07
-Date: Sun, 07 Jan 2024 12:02:44 +0000
-Message-ID: <279315.r1807793342@nixpkgs.nixlore.dev>
-In-Reply-To: <279315@nixpkgs.nixlore.dev>
-References: <279315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mir-eval: rename from mir_eval
+Date: Sun, 07 Jan 2024 12:02:46 +0000
+Message-ID: <279334.c1880038909@nixpkgs.nixlore.dev>
+In-Reply-To: <279334@nixpkgs.nixlore.dev>
+References: <279334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279315#pullrequestreview-1807793342
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279334#issuecomment-1880038909
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 279334` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-NEWS/diffs look okay. Tested sudoku, opening a project in cambalache, and snapshot.
+  4 packages built:
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+- python310Packages.mir-eval
+- python310Packages.mir-eval.dist
+- python311Packages.mir-eval
+- python311Packages.mir-eval.dist

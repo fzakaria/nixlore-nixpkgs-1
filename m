@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive.bin.dvisvgm: fix `gcc-13` build
-Date: Sun, 07 Jan 2024 06:57:29 +0000
-Message-ID: <278797.merged.1704610649@nixpkgs.nixlore.dev>
-In-Reply-To: <278797@nixpkgs.nixlore.dev>
-References: <278797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] evolution{,-data-server}: 3.50.2 -> 3.50.3
+Date: Sun, 07 Jan 2024 07:05:20 +0000
+Message-ID: <278939.merged.1704611120@nixpkgs.nixlore.dev>
+In-Reply-To: <278939@nixpkgs.nixlore.dev>
+References: <278939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278797
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278939
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 66d8a281699408c167f7fa9f87d27f5edde30377.
+Merged into master as 0269b2a485fd519114310540c483ecada2ec38da.

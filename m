@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk-pipe-viewer: 0.4.8 -> 0.4.9
-Date: Sun, 07 Jan 2024 04:57:36 +0000
-Message-ID: <279292.patch.ab297f4e2930@nixpkgs.nixlore.dev>
-In-Reply-To: <279292@nixpkgs.nixlore.dev>
-References: <279292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-23.11: unbreak hopenpgp-tools
+Date: Sun, 07 Jan 2024 04:58:28 +0000
+Message-ID: <279117.merged.1704603508@nixpkgs.nixlore.dev>
+In-Reply-To: <279117@nixpkgs.nixlore.dev>
+References: <279117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279292/commits/ab297f4e293046bc17d67135e8f5c361312de54f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279117
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/pipe-viewer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/video/pipe-viewer/default.nix b/pkgs/applications/video/pipe-viewer/default.nix
-index adf5fcb50487..536b904fd858 100644
---- a/pkgs/applications/video/pipe-viewer/default.nix
-+++ b/pkgs/applications/video/pipe-viewer/default.nix
-@@ -38,13 +38,13 @@ let
- in
- buildPerlModule rec {
-   pname = "pipe-viewer";
--  version = "0.4.8";
-+  version = "0.4.9";
- 
-   src = fetchFromGitHub {
-     owner = "trizen";
-     repo = "pipe-viewer";
-     rev = version;
--    hash = "sha256-bFbriqpy+Jjwv/s4PZmLdL3hFtM8gfIn+yJjk3fCsnQ=";
-+    hash = "sha256-7l8exCC9robe1hKnQAaIVfnn8L+FuwTOkxaxlwJmpe0=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ]
+Merged into release-23.11 as 9d32f336987b2d4aad7e29ae6476759521a41419.

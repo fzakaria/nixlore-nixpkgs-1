@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thymelizabeth" <Thymelizabeth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wch-isp: 0.3.0 -> 0.4.0
-Date: Sun, 07 Jan 2024 03:21:45 +0000
-Message-ID: <279279.patch.37fd124e1983@nixpkgs.nixlore.dev>
-In-Reply-To: <279279@nixpkgs.nixlore.dev>
-References: <279279@nixpkgs.nixlore.dev>
+Subject: Incorrect license for Albert (No longer GPL)
+Date: Sun, 07 Jan 2024 03:24:47 +0000
+Message-ID: <279280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279279/commits/37fd124e198389a4c65e51b257234ac3580d7c3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279280
+X-GitHub-Login: Thymelizabeth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/embedded/wch-isp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Since version 0.21.0, Albert is no longer GPL licensed, and cannot be distributed in binary form without written permission.
 
-diff --git a/pkgs/development/embedded/wch-isp/default.nix b/pkgs/development/embedded/wch-isp/default.nix
-index 4bc2e0615724..87f241813e03 100644
---- a/pkgs/development/embedded/wch-isp/default.nix
-+++ b/pkgs/development/embedded/wch-isp/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wch-isp";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "jmaselbas";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-cbQJgHZAdSfzRsf/srMlRd+QgGUPpP5r3kBTNCgINDw=";
-+    hash = "sha256-cTePTpzvWf2DdInhBxFY72aVNb0SAlCHb/tUwNqqX1U=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Check license of Albert in [its package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/albert/default.nix)
+2. Check license of Albert on its [Github](https://github.com/albertlauncher/albert/blob/master/LICENSE.md)
+
+### Expected behavior
+The license in the package should match the one on Github.
+
+### Additional context
+See [this issue](https://web.archive.org/web/20210225183856/https://github.com/albertlauncher/albert/issues/765) for the developer's intentions.
+
+### Notify maintainers
+@ericsagnes @Synthetica9
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279280

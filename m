@@ -1,25 +1,37 @@
-From: "mgoral" <mgoral@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_i3a_metadata_and_2.0.1_=E2=86=92_2.1.1?=
-Date: Sun, 07 Jan 2024 21:29:58 +0000
-Message-ID: <279457@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_libation_11.1_=E2=86=92_11.3.1?=
+Date: Sun, 07 Jan 2024 21:30:01 +0000
+Message-ID: <279458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279457
-X-GitHub-Login: mgoral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279458
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+- Package name: libation
+- Latest released version: 11.3.1
 
-I'm the author of i3a. Thanks for packaging it for nix.
+- Current version on the unstable channel: 11.1.0
+- Current version on the stable/release channel: 11.1.0
 
-I noticed that nix package contains outdated metadata. It would be great for nix users if you could update it. Current homepage for i3a is https://git.goral.net.pl/i3a.git/about/ and source code link is https://git.goral.net.pl/i3a.git.
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-The latest version is 2.1.1: https://pypi.org/project/i3a/2.1.1/
+**Notify maintainers**
 
-Thanks,
-mg
+@tomasajt
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/279457
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279458

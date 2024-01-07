@@ -1,39 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_04/12]_gnome.eog:_45.1_=E2=86=92_45.2?=
-Date: Sun, 07 Jan 2024 08:27:47 +0000
-Message-ID: <279315.patch.ab4a44cd73d1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_05/12]_gnome.gnome-maps:_45.2_=E2=86=92_45.3?=
+Date: Sun, 07 Jan 2024 08:27:48 +0000
+Message-ID: <279315.patch.c6a8328bcfc7@nixpkgs.nixlore.dev>
 In-Reply-To: <279315@nixpkgs.nixlore.dev>
 References: <279315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279315/commits/ab4a44cd73d16abbe9773e52ddaf4e6da9ea12a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279315/commits/c6a8328bcfc7638a4afce7ce0da35e2c2c3fd081
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/eog/-/compare/45.1...45.2
+https://gitlab.gnome.org/GNOME/gnome-maps/-/compare/v45.2...v45.3
 ---
- pkgs/desktops/gnome/core/eog/default.nix | 4 ++--
+ pkgs/desktops/gnome/apps/gnome-maps/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/eog/default.nix b/pkgs/desktops/gnome/core/eog/default.nix
-index 1641fa5bbf60..968d059ed625 100644
---- a/pkgs/desktops/gnome/core/eog/default.nix
-+++ b/pkgs/desktops/gnome/core/eog/default.nix
-@@ -31,13 +31,13 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-maps/default.nix b/pkgs/desktops/gnome/apps/gnome-maps/default.nix
+index 5203941d06f1..24ac471d6090 100644
+--- a/pkgs/desktops/gnome/apps/gnome-maps/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-maps/default.nix
+@@ -28,11 +28,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "eog";
--  version = "45.1";
-+  version = "45.2";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-maps";
+-  version = "45.2";
++  version = "45.3";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-wX+GcExyKzbAGhaPHlFDm+C7J58sZkb0i2bp0POiTNI=";
-+    sha256 = "sha256-2UzDnYLIDO5ygbgqzkLIIll2rV0MPvmVx+Aw9rqyIZw=";
+     url = "mirror://gnome/sources/gnome-maps/${lib.versions.major finalAttrs.version}/gnome-maps-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-6es3CnlxtPhC+qME0xpIXb2P+K7EKnZScvL8GnqAmPI=";
++    hash = "sha256-Lxs6DZZC+MOwyyi3v1ZCgqwspdbE4MBe5gCy9EfxYCo=";
    };
  
-   patches = [
+   doCheck = true;

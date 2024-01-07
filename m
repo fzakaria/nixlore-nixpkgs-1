@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] godns: 3.0.4 -> 3.0.5
-Date: Sun, 07 Jan 2024 04:26:39 +0000
-Message-ID: <279289.patch.71bd7952e2fe@nixpkgs.nixlore.dev>
-In-Reply-To: <279289@nixpkgs.nixlore.dev>
-References: <279289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fcitx5: 5.1.5 -> 5.1.6
+Date: Sun, 07 Jan 2024 04:34:52 +0000
+Message-ID: <279288.c1879934818@nixpkgs.nixlore.dev>
+In-Reply-To: <279288@nixpkgs.nixlore.dev>
+References: <279288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279289/commits/71bd7952e2fefe9410bff1bf1ae2060d506ac563
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279288#issuecomment-1879934818
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/godns/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 279288` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/godns/default.nix b/pkgs/tools/networking/godns/default.nix
-index 56b8bf7760b2..ad6652a67081 100644
---- a/pkgs/tools/networking/godns/default.nix
-+++ b/pkgs/tools/networking/godns/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "godns";
--  version = "3.0.4";
-+  version = "3.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "TimothyYe";
-     repo = "godns";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-1eJAGBKyTXcFFB7HKkljYQkkidQ3VicHy5MMwHY6iHU=";
-+    hash = "sha256-pp4dWc9jqBOsriCL0giBJ9S8a6hXRXfLXMBZMX0hCo4=";
-   };
- 
--  vendorHash = "sha256-iAU62/0MjzxwuMvIobhIZEqDJUpRqwEabnazH7jBRTE=";
-+  vendorHash = "sha256-PVp09gWk35T0gQoYOPzaVFtrqua0a8cNjPOgfYyu7zg=";
- 
-   # Some tests require internet access, broken in sandbox
-   doCheck = false;
+  24 packages built:
+
+- fcitx5
+- fcitx5-anthy
+- fcitx5-bamboo
+- fcitx5-chewing
+- fcitx5-chinese-addons
+- fcitx5-configtool
+- fcitx5-gtk
+- fcitx5-gtk.dev
+- fcitx5-hangul
+- fcitx5-lua
+- fcitx5-m17n
+- fcitx5-mozc
+- fcitx5-openbangla-keyboard
+- fcitx5-rime
+- fcitx5-skk
+- fcitx5-skk-qt
+- fcitx5-table-extra
+- fcitx5-table-other
+- fcitx5-unikey
+- fcitx5-with-addons
+- libime
+- libsForQt5.fcitx5-qt
+- mlterm
+- mlterm-wayland

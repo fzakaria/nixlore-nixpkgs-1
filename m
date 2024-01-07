@@ -1,60 +1,39 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] haskellPackages.postgresql-simple-migration: Enable check
-Date: Sun, 07 Jan 2024 16:41:56 +0000
-Message-ID: <279413.patch.488534ae5e62@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] haskellPackages.extensions: jailbreak
+Date: Sun, 07 Jan 2024 16:41:57 +0000
+Message-ID: <279413.patch.83c6ef3b9c75@nixpkgs.nixlore.dev>
 In-Reply-To: <279413@nixpkgs.nixlore.dev>
 References: <279413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279413/commits/488534ae5e6286c6b364d59708d1d09115482e44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279413/commits/83c6ef3b9c75a50456309d5e1361c86311e43d69
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Allow building with hspec-hedgehog 0.1.1.0 https://github.com/kowainik/extensions/pull/92
 ---
- .../haskell-modules/configuration-common.nix          | 11 ++++++++++-
- .../configuration-hackage2nix/broken.yaml             |  1 -
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 412510f9988c..2b35c4d56b10 100644
+index 2d02fa5f2765..19be69145ca3 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -688,7 +688,6 @@ self: super: {
-   pipes-websockets = dontCheck super.pipes-websockets;
-   posix-pty = dontCheck super.posix-pty; # https://github.com/merijn/posix-pty/issues/12
-   postgresql-binary = dontCheck super.postgresql-binary; # needs a running postgresql server
--  postgresql-simple-migration = dontCheck super.postgresql-simple-migration;
-   powerdns = dontCheck super.powerdns; # Tests require networking and external services
-   process-streaming = dontCheck super.process-streaming;
-   punycode = dontCheck super.punycode;
-@@ -1365,6 +1364,16 @@ self: super: {
-       ];
-     })
-     super.postgresql-simple;
-+  postgresql-simple-migration = overrideCabal (drv: {
-+      preCheck = ''
-+        PGUSER=test
-+        PGDATABASE=test
-+      '';
-+      testToolDepends = drv.testToolDepends or [] ++ [
-+        pkgs.postgresql
-+        pkgs.postgresqlTestHook
-+      ];
-+    }) (doJailbreak super.postgresql-simple-migration);
-   beam-postgres = overrideCabal (drv: {
-     # https://github.com/NixOS/nixpkgs/issues/198495
-     doCheck = pkgs.postgresql.doCheck;
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index c0d8dbe177e2..77762ba01020 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4303,7 +4303,6 @@ broken-packages:
-   - postgresql-replicant # failure in job https://hydra.nixos.org/build/233247943 at 2023-09-02
-   - postgresql-resilient # failure in job https://hydra.nixos.org/build/233212362 at 2023-09-02
-   - postgresql-simple-bind # failure in job https://hydra.nixos.org/build/233220640 at 2023-09-02
--  - postgresql-simple-migration # failure in job https://hydra.nixos.org/build/233222723 at 2023-09-02
-   - postgresql-simple-named # failure in job https://hydra.nixos.org/build/233202481 at 2023-09-02
-   - postgresql-simple-sop # failure in job https://hydra.nixos.org/build/233249757 at 2023-09-02
-   - postgresql-tx-monad-logger # failure in job https://hydra.nixos.org/build/233227034 at 2023-09-02
+@@ -77,12 +77,13 @@ self: super: {
+ 
+   # Extensions wants the latest version of Cabal for its list of Haskell
+   # language extensions.
+-  extensions = super.extensions.override {
++  # 2024-01-15: jailbreak to allow hspec-hedgehog 0.1.1.0 https://github.com/kowainik/extensions/pull/92
++  extensions = doJailbreak (super.extensions.override {
+     Cabal =
+       if versionOlder self.ghc.version "9.6"
+       then self.Cabal_3_10_2_1
+       else null; # use GHC bundled version
+-  };
++  });
+ 
+   #######################################
+   ### HASKELL-LANGUAGE-SERVER SECTION ###

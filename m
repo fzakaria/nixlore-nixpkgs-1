@@ -1,36 +1,59 @@
 From: "Deniz Alp Durmaz" <denalp@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] haskellPackages.espial: Remove no longer needed patch
-Date: Sun, 07 Jan 2024 16:42:33 +0000
-Message-ID: <279413.patch.c7c93d47ac77@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] haskellPackages.svgcairo: Set revision to null
+Date: Sun, 07 Jan 2024 16:42:34 +0000
+Message-ID: <279413.patch.05abc0d3ef01@nixpkgs.nixlore.dev>
 In-Reply-To: <279413@nixpkgs.nixlore.dev>
 References: <279413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279413/commits/c7c93d47ac77bd3c911467aba632ba2d77a9570d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279413/commits/05abc0d3ef015cdd64ba0f70dcda8a6ac0ed1fa3
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+There's a hackage revision adding an upper bound on librsvg-2.0, which would
+be unavailable on haskell-updates, so still need the patches being applied.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ .../haskell-modules/configuration-common.nix  | 28 +++++++++++--------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 28908d5c32b8..2cdc28b710d7 100644
+index 2cdc28b710d7..afcf70bea240 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -317,13 +317,6 @@ self: super: {
-     })
-   ]) super.memory;
+@@ -1643,18 +1643,22 @@ self: super: {
+     libraryToolDepends = (drv.libraryToolDepends or []) ++ [self.buildHaskellPackages.c2hs];
+   }) super.libsodium;
  
--  # Waiting for the commit being fetched as a patch to get a release.
--  espial = appendPatch (fetchpatch {
--    url = "https://github.com/jonschoning/espial/commit/70375db7e245207b3572779288eade3252c4d9e3.patch";
--    sha256 = "sha256-fto8fdFbZkzn7dwCCsGw+j+5HSvEvyvU5VzYDn4F2G8=";
--    excludes = ["*.yaml" "*.lock" "*.json"];
--  }) super.espial;
--
-   # 2023-06-10: Too strict version bound on https://github.com/haskell/ThreadScope/issues/118
-   threadscope = doJailbreak super.threadscope;
+-  svgcairo = appendPatches [
+-    # Remove when https://github.com/gtk2hs/svgcairo/pull/12 goes in.
+-    (fetchpatch {
+-      url = "https://github.com/gtk2hs/svgcairo/commit/348c60b99c284557a522baaf47db69322a0a8b67.patch";
+-      sha256 = "0akhq6klmykvqd5wsbdfnnl309f80ds19zgq06sh1mmggi54dnf3";
+-    })
+-    # Remove when https://github.com/gtk2hs/svgcairo/pull/13 goes in.
+-    (fetchpatch {
+-      url = "https://github.com/dalpd/svgcairo/commit/d1e0d7ae04c1edca83d5b782e464524cdda6ae85.patch";
+-      sha256 = "1pq9ld9z67zsxj8vqjf82qwckcp69lvvnrjb7wsyb5jc6jaj3q0a";
+-    })
+-  ] super.svgcairo;
++  svgcairo = overrideCabal (drv: {
++    patches = drv.patches or [ ] ++ [
++      # Remove when https://github.com/gtk2hs/svgcairo/pull/12 goes in.
++      (fetchpatch {
++        url = "https://github.com/gtk2hs/svgcairo/commit/348c60b99c284557a522baaf47db69322a0a8b67.patch";
++        sha256 = "0akhq6klmykvqd5wsbdfnnl309f80ds19zgq06sh1mmggi54dnf3";
++      })
++      # Remove when https://github.com/gtk2hs/svgcairo/pull/13 goes in.
++      (fetchpatch {
++        url = "https://github.com/dalpd/svgcairo/commit/d1e0d7ae04c1edca83d5b782e464524cdda6ae85.patch";
++        sha256 = "1pq9ld9z67zsxj8vqjf82qwckcp69lvvnrjb7wsyb5jc6jaj3q0a";
++      })
++    ];
++    editedCabalFile = null;
++    revision = null;
++  }) super.svgcairo;
  
+   # Upstream PR: https://github.com/jkff/splot/pull/9
+   splot = appendPatch (fetchpatch {

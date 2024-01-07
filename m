@@ -1,49 +1,89 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "qubitnano" <shane.longshore@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dolphin-emu: 5.0-19870 -> 5.0-20347
-Date: Sun, 07 Jan 2024 19:18:36 +0000
-Message-ID: <279439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolphin-emu: 5.0-19870 -> 5.0-20347
+Date: Sun, 07 Jan 2024 19:18:37 +0000
+Message-ID: <279439.patch.7d8120a72eef@nixpkgs.nixlore.dev>
+In-Reply-To: <279439@nixpkgs.nixlore.dev>
+References: <279439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279439/commits/7d8120a72eef91609c066db1067d377e20bf7ae3
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://dolphin-emu.org/blog/2023/11/25/dolphin-progress-report-august-september-and-october-2023/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emulators/dolphin-emu/default.nix           | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279439
-base-commit: 87b0b2088f2f6bd5fe5897260577450c2108d0bd
+diff --git a/pkgs/applications/emulators/dolphin-emu/default.nix b/pkgs/applications/emulators/dolphin-emu/default.nix
+index 664399f75739..52a7f8a1ba6e 100644
+--- a/pkgs/applications/emulators/dolphin-emu/default.nix
++++ b/pkgs/applications/emulators/dolphin-emu/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , pkg-config
+ , wrapQtAppsHook
+@@ -12,7 +11,7 @@
+ , curl
+ , enet
+ , ffmpeg
+-, fmt_8
++, fmt_10
+ , gtest
+ , hidapi
+ , libevdev
+@@ -24,6 +23,7 @@
+ , libXdmcp
+ , libXext
+ , libXrandr
++, lz4
+ , lzo
+ , mbedtls_2
+ , miniupnpc
+@@ -57,21 +57,17 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dolphin-emu";
+-  version = "5.0-19870";
++  version = "5.0-20347";
+ 
+   src = fetchFromGitHub {
+     owner = "dolphin-emu";
+     repo = "dolphin";
+-    rev = "032c77b462a220016f23c5079e71bb23e0ad2adf";
+-    sha256 = "sha256-TgRattksYsMGcbfu4T5mCFO9BkkHRX0NswFxGwZWjEw=";
++    rev = "dc0814ae4622313d513468bdc377ee9c031de199";
++    hash = "sha256-s3mGwXkgdoLLfPEUVyjaqXb+a5KPKC3dhHIyKC2BF1w=";
+     fetchSubmodules = true;
+   };
+ 
+   patches = [
+-    (fetchpatch {
+-      url = "https://github.com/dolphin-emu/dolphin/commit/c43c9101c07376297abbbbc40ef9a1965a1681cd.diff";
+-      sha256 = "sha256-yHlyG86ta76YKrJsyefvFh521dNbQOqiPOpRUVxKuZM=";
+-    })
+     # Remove when merged https://github.com/dolphin-emu/dolphin/pull/12070
+     ./find-minizip-ng.patch
+   ];
+@@ -99,7 +95,7 @@ stdenv.mkDerivation rec {
+     curl
+     enet
+     ffmpeg
+-    fmt_8
++    fmt_10
+     gtest
+     hidapi
+     libiconv
+@@ -107,6 +103,7 @@ stdenv.mkDerivation rec {
+     libspng
+     libusb1
+     libXdmcp
++    lz4
+     lzo
+     mbedtls_2
+     miniupnpc

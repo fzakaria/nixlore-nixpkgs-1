@@ -1,134 +1,133 @@
-From: "Doosty" <blaz.prah071@gmail.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update keyd.nix
-Date: Sun, 07 Jan 2024 11:40:57 +0000
-Message-ID: <279348.patch.44c33507363e@nixpkgs.nixlore.dev>
-In-Reply-To: <279348@nixpkgs.nixlore.dev>
-References: <279348@nixpkgs.nixlore.dev>
+Subject: [Feature request] fcitx5 `table` configuration option as nix
+Date: Sun, 07 Jan 2024 11:41:05 +0000
+Message-ID: <279349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279348/commits/44c33507363e97655b226177aeaa4fdb43541e7b
-X-GitHub-Login: Doosty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279349
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re-add the systemd hardening but with the thing that was causing problems commented out, add a couple of assertions, some minor changes to the module and its descriptions
----
- nixos/modules/services/hardware/keyd.nix | 77 +++++++++++++++++++++---
- 1 file changed, 67 insertions(+), 10 deletions(-)
+## Issue description
+I would like to remap the "fuzzy" key in the Cangjie input method. This option is found in the path `$XDG_CONFIG/fcitx5/table/cangjie5.conf`.
+There is no such configuration option to do this in nix currently. Being able to change this setting is crucial to be since it makes fcitx5's behaviour more coherent with input methods on macOS or Windows.
+This `cangjie5.conf` is also in `ini` format.
 
-diff --git a/nixos/modules/services/hardware/keyd.nix b/nixos/modules/services/hardware/keyd.nix
-index c1fce321e812..95ebd2ddafd5 100644
---- a/nixos/modules/services/hardware/keyd.nix
-+++ b/nixos/modules/services/hardware/keyd.nix
-@@ -95,12 +95,14 @@ in
-     };
- 
-     application-mapping = {
--      enable = mkEnableOption (lib.mdDoc "keyd-application-mapper script, which allows for different sets of keybindings based on the application window that is currently in focus");
-       users = mkOption {
-         type = types.listOf types.str;
-         default = [];
-+        example = literalExpression ''
-+          [ "alice" "bob" ]
-+        '';
-         description = ''
--          List of users which are allowed to run the application mapping script.
-+          List of users that will have keyd-application-mapper enabled. Note that because this also sets a group `keyd` for the user, it might require a re-login to start functioning.
-         '';
-       };
-       settings = mkOption {
-@@ -185,30 +187,85 @@ in
-           config.users.groups.input.name
-           config.users.groups.uinput.name
-         ];
-+
-+        # Hardening
-+        # CapabilityBoundingSet = [ "CAP_SYS_NICE" ];
-+        DeviceAllow = [
-+          "char-input rw"
-+          "/dev/uinput rw"
-+        ];
-+        ProtectClock = true;
-+        PrivateNetwork = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        PrivateUsers = false;
-+        PrivateMounts = true;
-+        PrivateTmp = true;
-+        RestrictNamespaces = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectControlGroups = true;
-+        MemoryDenyWriteExecute = true;
-+        RestrictRealtime = true;
-+        LockPersonality = true;
-+        ProtectProc = "invisible";
-+        SystemCallFilter = [
-+          "nice"
-+          "@system-service"
-+          "~@privileged"
-+        ];
-+        RestrictAddressFamilies = [ "AF_UNIX" ];
-+        RestrictSUIDSGID = true;
-+        IPAddressDeny = [ "any" ];
-+        NoNewPrivileges = true;
-+        ProtectSystem = "strict";
-+        ProcSubset = "pid";
-+        UMask = "0077";
-       };
-     };
- 
--    systemd.user.services.keyd-application-mapper = {
--      description = "partner script to keyd";
-+    systemd.user.services.keyd-application-mapper = mkIf (
-+    cfg.application-mapping.settings != {} &&
-+    cfg.application-mapping.users != []) {
-+      description = "keyd-application-mapper";
-       partOf = ["graphical-session.target"];
-       after = ["graphical-session.target"];
-+      wantedBy = ["graphical-session.target"];
-       serviceConfig = {
-         Environment = "PATH=${cfg.package}/bin/:$PATH";
-         ExecStart = "${cfg.package}/bin/keyd-application-mapper -v";
--        Restart = "on-failure";
-+        Restart = "always";
-         RestartSec = 1;
-         TimeoutStopSec = 10;
-       };
--      wantedBy = ["graphical-session.target"];
-+      restartTriggers = [
-+        config.environment.etc."keyd/application-mapper/app.conf".source
-+      ];
-+      unitConfig = {
-+        ConditionGroup = "keyd";
-+      };
-     };
- 
--    systemd.services.keyd-config-permissions = {
-+    systemd.services.setup-keyd-directory = {
-       wantedBy = [ "multi-user.target" ];
-       script = ''
--        ${pkgs.coreutils}/bin/mkdir -p /etc/keyd
--        ${pkgs.coreutils}/bin/chmod -R 775 /etc/keyd
--        ${pkgs.coreutils}/bin/chown -R root:keyd /etc/keyd
-+        mkdir -p /etc/keyd
-+        chmod -R 775 /etc/keyd
-+        chown -R root:keyd /etc/keyd
-       '';
-     };
-+
-+    assertions = [
-+        {
-+          assertion = !(cfg.application-mapping.settings != {} && cfg.application-mapping.users == []);
-+          message = "ERROR: `keyd.application-mapping.users` should not be empty if you want keyd application mapping to have any effect";
-+        }
-+        {
-+          assertion = !(cfg.application-mapping.settings == {} && cfg.application-mapping.users != []);
-+          message = "ERROR: `keyd.application-mapping.settings` should not be empty if you want keyd application mapping to have any effect";
-+        }
-+      ];
-+
-   };
- }
+Here's the related part in the source code. Considering it's well structured, adding this option might be quite simple. However, I'm not sure to be able to write or test this given my lack of experience in nix.
+https://github.com/NixOS/nixpkgs/blob/c1be43e8e837b8dbee2b3665a007e761680f0c3d/nixos/modules/i18n/input-method/fcitx5.nix#L110-L118
+
+Here's my `$XDG_CONFIG/fcitx5/table/cangjie5.conf` generated by `fcitx5-configtool`. This might be useful for testing purposes.
+```ini
+[Table]
+# Select Second Candidate
+SecondCandidate=
+# Select Third Candidate
+ThirdCandidate=
+# Page size
+PageSize=3
+# Commit after auto select candidates
+CommitAfterSelect=True
+# Commit buffer when deactivating input method
+CommitWhenDeactivate=True
+# Commit Invalid Segment
+CommitInvalidSegment=False
+# Use full width
+UseFullWidth=True
+# Ignore built in punctuation
+IgnorePunc=False
+# First candidate as Preedit
+FirstCandidateAsPreedit=False
+# Fix embedded preedit cursor at the beginning of the preedit
+PreeditCursorPositionAtBeginning=True
+# Key to trigger quickphrase
+QuickPhraseKey=
+# Text to trigger quickphrase
+QuickPhraseText=
+# Don't sort word shorter than
+NoSortInputLength=0
+# Sort candidate by code length
+SortByCodeLength=True
+# Order policy
+OrderPolicy=Freq
+# Use system language model
+UseSystemLanguageModel=True
+# Sort candidates based on current context
+UseContextRelatedOrder=True
+# Wildcard matching Key
+MatchingKey=z
+# Prefix key to trigger Pinyin
+PinyinKey=grave
+# Auto select candidate
+AutoSelect=True
+# Length limit of selecting the only candidate
+AutoSelectLength=-1
+# Regular expression for selecting the only candidate
+AutoSelectRegex=
+# Auto select when no match is found
+NoMatchAutoSelectLength=2
+# Regular expression for auto select when no match is found
+NoMatchAutoSelectRegex=
+# Auto phrase length
+AutoPhraseLength=-1
+# Learn auto phrase with phrase
+AutoPhraseWithPhrase=False
+# Marker for auto phrase in the candidates
+MarkerForAutoPhrase=*
+# Save auto phrase after being typed for ... times
+SaveAutoPhraseAfter=-1
+# Exact Match
+ExactMatch=False
+# Learning
+Learning=True
+# Display Hint for word
+Hint=False
+# Display custom hint
+DisplayCustomHint=True
+# Separator text between hint and candidate
+HintSeparator=" ~ "
+# Candidate List orientation
+CandidateLayoutHint=Vertical
+# Allow use keypad key as table input
+KeypadAsInput=False
+
+[Table/PrevPage]
+0=Up
+1=minus
+
+[Table/NextPage]
+0=Down
+1=equal
+
+[Table/PrevCandidate]
+0=Left
+
+[Table/NextCandidate]
+0=Right
+
+[Table/DefaultCandidate]
+0=space
+```
+## Notify maintainers
+
+@ericsagnes 
+
+Thank you for maintaining this module and reading this issue ! 
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```text
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.68, NixOS, 23.11 (Tapir), 23.11.20231220.d65bcea`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Thank you, have a great day !
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279349

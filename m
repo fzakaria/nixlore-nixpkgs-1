@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] authentik: init at 2023.10.7
-Date: Sun, 07 Jan 2024 13:35:29 +0000
-Message-ID: <271885.rc1444007564@nixpkgs.nixlore.dev>
-In-Reply-To: <271885.patch.8c335258bdb9@nixpkgs.nixlore.dev>
-References: <271885@nixpkgs.nixlore.dev> <271885.patch.8c335258bdb9@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jan 2024 13:35:47 +0000
+Message-ID: <271885.rc1444007609@nixpkgs.nixlore.dev>
+In-Reply-To: <271885.rc1444007564@nixpkgs.nixlore.dev>
+References: <271885@nixpkgs.nixlore.dev> <271885.rc1444007564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271885#discussion_r1444007564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271885#discussion_r1444007609
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  subPackages = [ "cmd/ldap" ];
 > +}
 
-```suggestion
-
-  meta = authentik.meta // {
-    mainProgram = "ldap";
-  };
-}
-```
+Perhaps a few other changes as well, explaining what this outpost is and does

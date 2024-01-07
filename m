@@ -1,18 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Jingles52" <Jingles52@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: trivialBuild should retire in favor of melpaBuild
-Date: Sun, 07 Jan 2024 21:16:58 +0000
-Message-ID: <278925.c1880176181@nixpkgs.nixlore.dev>
-In-Reply-To: <278925@nixpkgs.nixlore.dev>
-References: <278925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-files: init at unstable-2024-01-12
+Date: Sun, 07 Jan 2024 21:22:06 +0000
+Message-ID: <278745.c1880177980@nixpkgs.nixlore.dev>
+In-Reply-To: <278745@nixpkgs.nixlore.dev>
+References: <278745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278925#issuecomment-1880176181
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278745#issuecomment-1880177980
+X-GitHub-Login: Jingles52
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some obvious findings:
-
-- The recipe format is described here: https://github.com/melpa/melpa#recipe-format
-   maybe it can be Nixified.
+working fine on hyprland for me

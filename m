@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faust: 2.69.3 -> 2.70.3
-Date: Sun, 07 Jan 2024 17:02:14 +0000
-Message-ID: <279416.patch.d03d8f8045b1@nixpkgs.nixlore.dev>
-In-Reply-To: <279416@nixpkgs.nixlore.dev>
-References: <279416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyqt5-webkit: rename from pyqt5_with_qtwebkit
+Date: Sun, 07 Jan 2024 17:02:58 +0000
+Message-ID: <279392.c1880113553@nixpkgs.nixlore.dev>
+In-Reply-To: <279392@nixpkgs.nixlore.dev>
+References: <279392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279416/commits/d03d8f8045b1f5bce42df10809d116606b0e6ba4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279392#issuecomment-1880113553
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/faust/faust2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
-index b087639ff878..3e90236f872a 100644
---- a/pkgs/applications/audio/faust/faust2.nix
-+++ b/pkgs/applications/audio/faust/faust2.nix
-@@ -23,13 +23,13 @@ with lib.strings;
- 
- let
- 
--  version = "2.69.3";
-+  version = "2.70.3";
- 
-   src = fetchFromGitHub {
-     owner = "grame-cncm";
-     repo = "faust";
-     rev = version;
--    sha256 = "sha256-V2oDP17omIU9Waz5zrOyEHnWrVIfdDRM4KxHb01eyd8=";
-+    sha256 = "sha256-z6fW/T7wJZxugmvABlpvyMXvR4WkmC16INOKyyfKx8k=";
-     fetchSubmodules = true;
-   };
- 
+Result of `nixpkgs-review pr 279392` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)

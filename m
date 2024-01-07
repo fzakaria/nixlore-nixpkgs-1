@@ -1,24 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.py-scrypt: rename from py_scrypt
-Date: Sun, 07 Jan 2024 12:15:57 +0000
-Message-ID: <279350.c1880042486@nixpkgs.nixlore.dev>
-In-Reply-To: <279350@nixpkgs.nixlore.dev>
-References: <279350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovide: fix build for aarch64-darwin
+Date: Sun, 07 Jan 2024 12:23:54 +0000
+Message-ID: <279185.c1880044453@nixpkgs.nixlore.dev>
+In-Reply-To: <279185@nixpkgs.nixlore.dev>
+References: <279185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279350#issuecomment-1880042486
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279185#issuecomment-1880044453
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279350` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- electrum-ltc
-- electrum-ltc.dist
-- python310Packages.py-scrypt
-- python310Packages.py-scrypt.dist
-- python311Packages.py-scrypt
-- python311Packages.py-scrypt.dist
+Of course. It also looks like x86-64 darwin is failing, I'm investigating whether I can debug this cross compiling from aarch64.

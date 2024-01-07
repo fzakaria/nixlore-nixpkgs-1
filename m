@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] terraform-providers.aiven: 4.9.4 -> 4.12.1
-Date: Sun, 07 Jan 2024 05:57:39 +0000
-Message-ID: <279300.patch.0a893cc9c7e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] terraform-providers.alicloud: 1.214.0 -> 1.214.1
+Date: Sun, 07 Jan 2024 05:57:40 +0000
+Message-ID: <279300.patch.e2cce1ed1e99@nixpkgs.nixlore.dev>
 In-Reply-To: <279300@nixpkgs.nixlore.dev>
 References: <279300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279300/commits/0a893cc9c7e3cf834eb665a0ece5b9c427f31da1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279300/commits/e2cce1ed1e994edf231798df45803fa0d5c55e98
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index f43440829b39..9eb370ba200c 100644
+index 9eb370ba200c..4537721ec565 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -28,13 +28,13 @@
-     "vendorHash": "sha256-jK7JuARpoxq7hvq5+vTtUwcYot0YqlOZdtDwq4IqKvk="
+@@ -46,11 +46,11 @@
+     "vendorHash": "sha256-Y30DSv7gAW7JzaTYt0XGwLhTArFILPPnxYmP2mKe9Sc="
    },
-   "aiven": {
--    "hash": "sha256-7rwkwOrE9nznB6G96ZF/nnRVlxS+7XnOyziPLGpM61w=",
-+    "hash": "sha256-GlrHHg3byM18P2YSRoZGsJe+IH1DyYqey18KbkjpYrs=",
-     "homepage": "https://registry.terraform.io/providers/aiven/aiven",
-     "owner": "aiven",
-     "repo": "terraform-provider-aiven",
--    "rev": "v4.9.4",
-+    "rev": "v4.12.1",
-     "spdx": "MIT",
--    "vendorHash": "sha256-gRcWzrI8qNpP/xxGV6MOYm79h4mH4hH+NW8W2BbGdYw="
-+    "vendorHash": "sha256-S0C5utY/xNs8Jh1vOCFiq/GM/GV/Dt6jJmsnrAAsVSI="
+   "alicloud": {
+-    "hash": "sha256-jTTpnuU/3VuPi1LKglQhuBVKM2m9ddJdRnbTnyBK16I=",
++    "hash": "sha256-We0Dfqh7qCY2XSQ5Jj+vFtTf2YIsZmCCxufC8vUeoDw=",
+     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
+     "owner": "aliyun",
+     "repo": "terraform-provider-alicloud",
+-    "rev": "v1.214.0",
++    "rev": "v1.214.1",
+     "spdx": "MPL-2.0",
+     "vendorHash": null
    },
-   "akamai": {
-     "hash": "sha256-CBBrX0mm6hyobOdhbDaud4HKupIMnDTJp7+kWSej+NI=",

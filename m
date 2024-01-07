@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env upgrade replaces sqlite 3.43.2 with sqlite-20190813-git with missing sqlite3 binary
-Date: Sun, 07 Jan 2024 00:45:27 +0000
-Message-ID: <277571.closed.1704588327@nixpkgs.nixlore.dev>
-In-Reply-To: <277571@nixpkgs.nixlore.dev>
-References: <277571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pegasus: update unstable-2023-05-22 -> unstable-2023-12-05
+Date: Sun, 07 Jan 2024 04:24:19 +0000
+Message-ID: <277929.c1879933480@nixpkgs.nixlore.dev>
+In-Reply-To: <277929@nixpkgs.nixlore.dev>
+References: <277929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277571
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277929#issuecomment-1879933480
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hello, this PR have already been approved, anyone can merge this?

@@ -1,19 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update-melpa: try to fix some compatiblility issues on cl-lib and url-retrive.
-Date: Sun, 07 Jan 2024 12:46:32 +0000
-Message-ID: <277455.r1807800042@nixpkgs.nixlore.dev>
-In-Reply-To: <277455@nixpkgs.nixlore.dev>
-References: <277455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alacritty: 0.12.3 -> 0.13.0
+Date: Sun, 07 Jan 2024 13:22:56 +0000
+Message-ID: <277316.c1880059166@nixpkgs.nixlore.dev>
+In-Reply-To: <277316@nixpkgs.nixlore.dev>
+References: <277316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277455#pullrequestreview-1807800042
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277316#issuecomment-1880059166
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Waiting for mergers
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Yeah they changed this upstream, thanks for the fix!

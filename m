@@ -1,36 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] micronaut: 4.2.2 -> 4.2.3
-Date: Sun, 07 Jan 2024 11:16:48 +0000
-Message-ID: <279339.patch.6dca6dc2f0f4@nixpkgs.nixlore.dev>
-In-Reply-To: <279339@nixpkgs.nixlore.dev>
-References: <279339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcs: 4.8.0 -> 5.20.4, adopt, refactor
+Date: Sun, 07 Jan 2024 11:18:03 +0000
+Message-ID: <279271.rc1443985657@nixpkgs.nixlore.dev>
+In-Reply-To: <279271.rc1443981618@nixpkgs.nixlore.dev>
+References: <279271@nixpkgs.nixlore.dev> <279271.rc1443981618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279339/commits/6dca6dc2f0f491fa1ac39fc99b13a0fd08949257
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279271#discussion_r1443985657
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/micronaut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gc/gcs/package.nix b/pkgs/by-name/gc/gcs/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  meta = {
+> +    changelog = "https://github.com/richardwilkes/gcs/releases/tag/${src.rev}";
+> +    description = "A stand-alone, interactive, character sheet editor for the GURPS 4th Edition roleplaying game system";
+> +    homepage = "https://gurpscharactersheet.com/";
+> +    license = lib.licenses.mpl20;
+> +    mainProgram = "gcs";
+> +    maintainers = with lib.maintainers; [ tomasajt ];
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 
-diff --git a/pkgs/development/tools/micronaut/default.nix b/pkgs/development/tools/micronaut/default.nix
-index 2cda52135e97..92db12ce89ac 100644
---- a/pkgs/development/tools/micronaut/default.nix
-+++ b/pkgs/development/tools/micronaut/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "micronaut";
--  version = "4.2.2";
-+  version = "4.2.3";
- 
-   src = fetchzip {
-     url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v${version}/micronaut-cli-${version}.zip";
--    sha256 = "sha256-3YKKFWJvTwe/g/+9yAYHTU6chE48zdXpKXDpwLlM7eU=";
-+    sha256 = "sha256-+03wjNxIZr8vhvK3zfvFBwXC5WmEs5A6mydGXsmGuCI=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
+https://github.com/richardwilkes/gcs/blob/master/build.sh#L102
+
+Upstream has this limitatation, though I am not sure what are the exact reasons for it
+
+Maybe it was that weird `mupdf` thingy with the `pdf` repo from the same account.
+(Haven't checked the other deps, though)
+
+Sadly, I don't have any other platforms than x86_64-linux

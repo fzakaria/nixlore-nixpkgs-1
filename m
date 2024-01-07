@@ -1,57 +1,24 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "hcsch" <hcsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust2: 2.69.3 -> 2.70.3
-Date: Sun, 07 Jan 2024 23:44:51 +0000
-Message-ID: <279407.r1807904972@nixpkgs.nixlore.dev>
-In-Reply-To: <279407@nixpkgs.nixlore.dev>
-References: <279407@nixpkgs.nixlore.dev>
+Subject: Re: `xdg-desktop-portal.service` started without required environment variables on login
+Date: Sun, 07 Jan 2024 23:45:30 +0000
+Message-ID: <279434.c1880221673@nixpkgs.nixlore.dev>
+In-Reply-To: <279434@nixpkgs.nixlore.dev>
+References: <279434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279407#pullrequestreview-1807904972
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279434#issuecomment-1880221673
+X-GitHub-Login: hcsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I just compared the output of `env` in a terminal emulator to the output of `sudo strings /proc/<service-pid>/environ` and the following (possibly relevant-ish) environment variables are missing:
+- `DBUS_STARTER_ADDRESS`
+- `DBUS_STARTER_BUS_TYPE`
+- `DISPLAY`
+- `GNOME_SETUP_DISPLAY`
+- `SESSION_MANAGER`
+- `WAYLAND_DISPLAY`
+- `XAUTHORITY`
 
-Result of `nixpkgs-review pr 279407` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- magnetophonDSP.ConstantDetuneChorus
-
-  1 package failed to build:
-
-- open-music-kontrollers.mephisto
-
-  27 packages built:
-
-- faust (faust2)
-- faust2alqt
-- faust2alsa
-- faust2csound
-- faust2firefox
-- faust2jack
-- faust2jackrust
-- faust2jaqt
-- faust2ladspa
-- faust2lv2
-- faust2sc
-- faustPhysicalModeling
-- faustlive
-- guitarix
-- kapitonov-plugins-pack
-- magnetophonDSP.CharacterCompressor
-- magnetophonDSP.CompBus
-- magnetophonDSP.LazyLimiter
-- magnetophonDSP.MBdistortion
-- magnetophonDSP.RhythmDelay
-- magnetophonDSP.VoiceOfFaust
-- magnetophonDSP.faustCompressors
-- magnetophonDSP.pluginUtils
-- magnetophonDSP.shelfMultiBand
-- mooSpace
-- tambura
-- zrythm
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+Various xdg environment variables, nix, gdm, gio, etc. variables are set though. Including `DESKTOP_SESSION`, `GTK_PATH` and the like.

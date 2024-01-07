@@ -1,49 +1,162 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.update-checker: rename from update_checker
-Date: Sun, 07 Jan 2024 11:46:22 +0000
-Message-ID: <279351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.update-checker: rename from update_checker
+Date: Sun, 07 Jan 2024 11:46:23 +0000
+Message-ID: <279351.patch.85b774a543f2@nixpkgs.nixlore.dev>
+In-Reply-To: <279351@nixpkgs.nixlore.dev>
+References: <279351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279351/commits/85b774a543f2ab6ceb67e4e56fb1c974a2f124bf
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/praw/default.nix           |  4 +--
+ .../python-modules/update-checker/default.nix | 26 +++++++++++++++++++
+ .../python-modules/update_checker/default.nix | 25 ------------------
+ .../tools/analysis/checkov/default.nix        |  2 +-
+ pkgs/development/tools/circup/default.nix     |  2 +-
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 7 files changed, 32 insertions(+), 30 deletions(-)
+ create mode 100644 pkgs/development/python-modules/update-checker/default.nix
+ delete mode 100644 pkgs/development/python-modules/update_checker/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279351
-base-commit: c7efe762fe3abd0f465d13641382ee622956034d
+diff --git a/pkgs/development/python-modules/praw/default.nix b/pkgs/development/python-modules/praw/default.nix
+index 0243ef1bd1b4..09417a8d82b5 100644
+--- a/pkgs/development/python-modules/praw/default.nix
++++ b/pkgs/development/python-modules/praw/default.nix
+@@ -9,7 +9,7 @@
+ , pytestCheckHook
+ , pythonOlder
+ , requests-toolbelt
+-, update_checker
++, update-checker
+ , websocket-client
+ }:
+ 
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     mock
+     prawcore
+-    update_checker
++    update-checker
+     websocket-client
+   ];
+ 
+diff --git a/pkgs/development/python-modules/update-checker/default.nix b/pkgs/development/python-modules/update-checker/default.nix
+new file mode 100644
+index 000000000000..4a6056a99f7b
+--- /dev/null
++++ b/pkgs/development/python-modules/update-checker/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildPythonPackage, fetchPypi, requests, isPy27
++}:
++
++buildPythonPackage rec {
++  pname = "update-checker";
++  version = "0.18.0";
++  format = "setuptools";
++  disabled = isPy27;
++
++  src = fetchPypi {
++    pname = "update_checker";
++    inherit version;
++    sha256 = "6a2d45bb4ac585884a6b03f9eade9161cedd9e8111545141e9aa9058932acb13";
++  };
++
++  propagatedBuildInputs = [ requests ];
++
++  # requires network
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A python module that will check for package updates";
++    homepage = "https://github.com/bboe/update_checker";
++    license = licenses.bsd2;
++  };
++}
+diff --git a/pkgs/development/python-modules/update_checker/default.nix b/pkgs/development/python-modules/update_checker/default.nix
+deleted file mode 100644
+index d3bd5522d122..000000000000
+--- a/pkgs/development/python-modules/update_checker/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib, buildPythonPackage, fetchPypi, requests, isPy27
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "update_checker";
+-  version = "0.18.0";
+-  format = "setuptools";
+-  disabled = isPy27;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "6a2d45bb4ac585884a6b03f9eade9161cedd9e8111545141e9aa9058932acb13";
+-  };
+-
+-  propagatedBuildInputs = [ requests ];
+-
+-  # requires network
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "A python module that will check for package updates";
+-    homepage = "https://github.com/bboe/update_checker";
+-    license = licenses.bsd2;
+-  };
+-}
+diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+index 650f58463823..497791ca961f 100644
+--- a/pkgs/development/tools/analysis/checkov/default.nix
++++ b/pkgs/development/tools/analysis/checkov/default.nix
+@@ -73,7 +73,7 @@ python3.pkgs.buildPythonApplication rec {
+     termcolor
+     tqdm
+     typing-extensions
+-    update_checker
++    update-checker
+   ];
+ 
+   nativeCheckInputs = with python3.pkgs; [
+diff --git a/pkgs/development/tools/circup/default.nix b/pkgs/development/tools/circup/default.nix
+index f96010662914..a22f2ee23663 100644
+--- a/pkgs/development/tools/circup/default.nix
++++ b/pkgs/development/tools/circup/default.nix
+@@ -33,7 +33,7 @@ python3.pkgs.buildPythonApplication rec {
+     requests
+     semver
+     setuptools
+-    update_checker
++    update-checker
+   ];
+ 
+   nativeCheckInputs = with python3.pkgs; [
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 55637f24f480..75478ef8a06d 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -465,6 +465,7 @@ mapAliases ({
+   types-paramiko = throw "types-paramiko has been removed because it was unused."; # added 2022-05-30
+   ukrainealarm = throw "ukrainealarm has been removed, as it has been replaced as a home-assistant dependency by uasiren."; # added 2024-01-05
+   unittest2 = throw "unittest2 has been removed as it's a backport of unittest that's unmaintained and not needed beyond Python 3.4."; # added 2022-12-01
++  update_checker = update-checker; # added 2024-01-07
+   uproot3 = throw "uproot3 has been removed, use uproot instead"; # added 2022-12-13
+   uproot3-methods = throw "uproot3-methods has been removed"; # added 2022-12-13
+   validictory = throw "validictory has been removed, since it abandoned"; # added 2023-07-07
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6036bfd2fd3d..dc0bbf725d3a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15607,7 +15607,7 @@ self: super: with self; {
+ 
+   upcloud-api = callPackage ../development/python-modules/upcloud-api { };
+ 
+-  update_checker = callPackage ../development/python-modules/update_checker { };
++  update-checker = callPackage ../development/python-modules/update-checker { };
+ 
+   update-copyright = callPackage ../development/python-modules/update-copyright { };
+ 

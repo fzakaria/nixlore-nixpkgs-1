@@ -1,92 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] termcap: init at 1.3.1
-Date: Mon, 08 Jan 2024 02:34:03 +0000
-Message-ID: <279491.patch.77b22b043cc7@nixpkgs.nixlore.dev>
-In-Reply-To: <279491@nixpkgs.nixlore.dev>
-References: <279491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] apktool: 2.9.1 -> 2.9.2
+Date: Mon, 08 Jan 2024 02:56:04 +0000
+Message-ID: <279406.merged.1704682564@nixpkgs.nixlore.dev>
+In-Reply-To: <279406@nixpkgs.nixlore.dev>
+References: <279406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279491/commits/77b22b043cc7a2787e2683bd594020f8a1356972
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279406
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/termcap/package.nix | 67 +++++++++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/te/termcap/package.nix
-
-diff --git a/pkgs/by-name/te/termcap/package.nix b/pkgs/by-name/te/termcap/package.nix
-new file mode 100644
-index 000000000000..6382ade90ea7
---- /dev/null
-+++ b/pkgs/by-name/te/termcap/package.nix
-@@ -0,0 +1,67 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, autoreconfHook
-+, enableStatic ? stdenv.hostPlatform.isStatic
-+, enableShared ? !stdenv.hostPlatform.isStatic
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "termcap";
-+  version = "1.3.1";
-+
-+  src = fetchurl {
-+    url = "mirror://gnu/termcap/termcap-${version}.tar.gz";
-+    hash = "sha256-kaDiLlOHykRntbyxjt8cUbkwJi/UZtX9o5bdnSZxkQA=";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "0001-tparam-replace-write-with-fprintf.patch";
-+      url = "https://github.com/msys2/MINGW-packages/raw/c6691ad1bd9d4c6823a18068ca0683c3e32ea005/mingw-w64-termcap/0001-tparam-replace-write-with-fprintf.patch";
-+      hash = "sha256-R9XaLfa8fzQBt+M+uA1AFTvKYCeOWLUD/7GViazXwto=";
-+    })
-+  ];
-+
-+  outputs = [ "out" "dev" ];
-+
-+  enableParallelBuilding = true;
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  makeFlags = [
-+    "AR=${stdenv.cc.targetPrefix}ar"
-+  ];
-+
-+  env.NIX_CFLAGS_COMPILE = toString ([
-+    "-DSTDC_HEADERS"
-+  ] ++ lib.optionals stdenv.cc.isClang [
-+    "-Wno-implicit-function-declaration"
-+  ]);
-+
-+  # Library only statically links by default
-+  postInstall = lib.optionalString (!enableStatic) ''
-+    rm $out/lib/libtermcap.a
-+  '' + lib.optionalString enableShared (let
-+    libName = "lib${pname}${stdenv.hostPlatform.extensions.sharedLibrary}";
-+    impLibName = "lib${pname}.dll.a";
-+    winImpLib = lib.optionalString stdenv.hostPlatform.isWindows
-+      "-Wl,--out-implib,${impLibName}";
-+  in ''
-+    ${stdenv.cc.targetPrefix}cc -shared -o ${libName} termcap.o tparam.o version.o ${winImpLib}
-+    install -Dm644 ${libName} $out/lib
-+  '' + lib.optionalString stdenv.hostPlatform.isWindows ''
-+    install -Dm644 ${impLibName} $out/lib
-+  '');
-+
-+  meta = {
-+    description = "Terminal feature database";
-+    homepage = "https://www.gnu.org/software/termutils/";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ wegank ];
-+    platforms = lib.platforms.all;
-+  };
-+}
+Merged into release-23.11 as 68678e5a4479742a1ff750e5c42aa4ec6aea8553.

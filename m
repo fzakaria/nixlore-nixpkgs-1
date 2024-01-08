@@ -1,40 +1,49 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "PAI5REECHO" <PAI5REECHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] discord-development: 0.0.17 -> 0.0.18
-Date: Mon, 08 Jan 2024 15:04:54 +0000
-Message-ID: <279614.patch.8ab312cd2b4c@nixpkgs.nixlore.dev>
-In-Reply-To: <279614@nixpkgs.nixlore.dev>
-References: <279614@nixpkgs.nixlore.dev>
+Subject: bazecor missing .desktop entry for application launchers
+Date: Mon, 08 Jan 2024 15:10:45 +0000
+Message-ID: <279615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279614/commits/8ab312cd2b4cd0fe548cfa9fd81672e2dc9c19a7
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279615
+X-GitHub-Login: PAI5REECHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The `bazecor` package is missing a `.desktop` entry for application launchers.
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 231e6e045183..2fc338c8e774 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -10,7 +10,7 @@ let
-       stable = "0.0.290";
-       ptb = "0.0.94";
-       canary = "0.0.381";
--      development = "0.0.17";
-+      development = "0.0.18";
-     };
-   version = versions.${branch};
-   srcs = rec {
-@@ -47,7 +47,7 @@ let
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
--        hash = "sha256-A8Dg1r7iGJyfB6VgzpyZj1CogPwQgZ3aMIKUoN0WlbY=";
-+        hash = "sha256-q/8hHRBK9Quj2S1n5QQC3u3yF9OvxqWrC+ge4Jh9i0U=";
-       };
-     };
-     aarch64-darwin = x86_64-darwin;
+### Steps To Reproduce
+```console
+$ which bazecor
+/run/current-system/sw/bin/bazecor
+
+$ grep -Ri bazecor /run/current-system/sw/share/applications/
+
+```
+
+### Expected behavior
+It should have a `.desktop` entry for application launchers.
+
+### Notify maintainers
+@amesgen
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.8, NixOS, 24.05 (Uakari), 24.05.20231224.5f64a12`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.19.2`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279615

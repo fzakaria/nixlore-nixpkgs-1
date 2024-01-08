@@ -1,52 +1,139 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cpuset: 1.6 -> 1.6.2
-Date: Mon, 08 Jan 2024 11:56:45 +0000
-Message-ID: <279590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cpuset: migrate to by-name
+Date: Mon, 08 Jan 2024 11:56:46 +0000
+Message-ID: <279590.patch.cb3e12604280@nixpkgs.nixlore.dev>
+In-Reply-To: <279590@nixpkgs.nixlore.dev>
+References: <279590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279590/commits/cb3e1260428060ce7ef30fcefe5f9ab29f72f1d1
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Move to `by-name`
-- Set `meta.platforms = platforms.linux`
-- Bump: 1.6 -> 1.6.2
-- Remove myself from maintainers (not using this package in a while)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cp/cpuset/package.nix        | 45 +++++++++++++++++++++++
+ pkgs/os-specific/linux/cpuset/default.nix | 45 -----------------------
+ pkgs/top-level/all-packages.nix           |  4 --
+ 3 files changed, 45 insertions(+), 49 deletions(-)
+ create mode 100644 pkgs/by-name/cp/cpuset/package.nix
+ delete mode 100644 pkgs/os-specific/linux/cpuset/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279590
-base-commit: a0337f22b1bd3c582e7418e8d9f7ecf3a6debdef
+diff --git a/pkgs/by-name/cp/cpuset/package.nix b/pkgs/by-name/cp/cpuset/package.nix
+new file mode 100644
+index 000000000000..ab7e5c3c38ec
+--- /dev/null
++++ b/pkgs/by-name/cp/cpuset/package.nix
+@@ -0,0 +1,45 @@
++{ lib
++, fetchFromGitHub
++, fetchpatch
++, python3
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "cpuset";
++  version = "1.6";
++
++  propagatedBuildInputs = with python3.pkgs; [
++    configparser
++    future
++  ];
++
++  # https://github.com/lpechacek/cpuset/pull/36
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/MawKKe/cpuset/commit/a4b6b275d0a43d2794ab9e82922d3431aeea9903.patch";
++      sha256 = "1mi1xrql81iczl67s4dk2rm9r1mk36qhsa19wn7zgryf95krsix2";
++    })
++  ];
++
++  makeFlags = [ "prefix=$(out)" ];
++
++  src = fetchFromGitHub {
++    owner = "lpechacek";
++    repo = "cpuset";
++    rev = "v${version}";
++    sha256 = "0ig0ml2zd5542d0989872vmy7cs3qg7nxwa93k42bdkm50amhar4";
++  };
++
++  checkPhase = ''
++    cd t
++    make
++  '';
++
++  meta = with lib; {
++    description = "Python application that forms a wrapper around the standard Linux filesystem calls to make using the cpusets facilities in the Linux kernel easier";
++    homepage = "https://github.com/lpechacek/cpuset";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ thiagokokada wykurz ];
++    mainProgram = "cset";
++  };
++}
+diff --git a/pkgs/os-specific/linux/cpuset/default.nix b/pkgs/os-specific/linux/cpuset/default.nix
+deleted file mode 100644
+index bb7a953c1195..000000000000
+--- a/pkgs/os-specific/linux/cpuset/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, fetchpatch
+-, pythonPackages
+-}:
+-
+-pythonPackages.buildPythonApplication rec {
+-  pname = "cpuset";
+-  version = "1.6";
+-
+-  propagatedBuildInputs = with pythonPackages; [
+-    configparser
+-    future
+-  ];
+-
+-  # https://github.com/lpechacek/cpuset/pull/36
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/MawKKe/cpuset/commit/a4b6b275d0a43d2794ab9e82922d3431aeea9903.patch";
+-      sha256 = "1mi1xrql81iczl67s4dk2rm9r1mk36qhsa19wn7zgryf95krsix2";
+-    })
+-  ];
+-
+-  makeFlags = [ "prefix=$(out)" ];
+-
+-  src = fetchFromGitHub {
+-    owner = "lpechacek";
+-    repo = "cpuset";
+-    rev = "v${version}";
+-    sha256 = "0ig0ml2zd5542d0989872vmy7cs3qg7nxwa93k42bdkm50amhar4";
+-  };
+-
+-  checkPhase = ''
+-    cd t
+-    make
+-  '';
+-
+-  meta = with lib; {
+-    description = "Python application that forms a wrapper around the standard Linux filesystem calls to make using the cpusets facilities in the Linux kernel easier";
+-    homepage    = "https://github.com/lpechacek/cpuset";
+-    license     = licenses.gpl2;
+-    maintainers = with maintainers; [ thiagokokada wykurz ];
+-    mainProgram = "cset";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d2a0095f6243..ca0d9df03d0e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27731,10 +27731,6 @@ with pkgs;
+     inherit (pkgs) meson;
+   };
+ 
+-  cpuset = callPackage ../os-specific/linux/cpuset {
+-    pythonPackages = python3Packages;
+-  };
+-
+   criu = callPackage ../os-specific/linux/criu { };
+ 
+   cryptomator = callPackage ../tools/security/cryptomator {

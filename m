@@ -1,17 +1,19 @@
-From: "shard77" <shard77@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bytecode-viewer: init at 2.12
-Date: Mon, 08 Jan 2024 22:02:26 +0000
-Message-ID: <278498.c1881891724@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jan 2024 22:08:14 +0000
+Message-ID: <278498.c1881898654@nixpkgs.nixlore.dev>
 In-Reply-To: <278498@nixpkgs.nixlore.dev>
 References: <278498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278498#issuecomment-1881891724
-X-GitHub-Login: shard77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278498#issuecomment-1881898654
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `--check` only works if you've already built that exact same output, you need to build it without `--check` first if you haven't done so yet.
-
-Ahhh, right! Silly error from my side, when building before without `--check` it works fine. I'll hand the files to @D3vil0p3r and he'll update this. Thanks!
+Thanks @shard77 . @OPNA2608 I tested and committed. It seems to work. I just don't understand the EditorConfig error. I don't see any newline at the end of the file. The error is:
+```
+pkgs/by-name/by/bytecode-viewer/package.nix:
+	Wrong line endings or new final newline
+```

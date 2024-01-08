@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ytmusicapi: 1.4.0 -> 1.4.2
-Date: Mon, 08 Jan 2024 21:57:02 +0000
-Message-ID: <279519.merged.1704751022@nixpkgs.nixlore.dev>
-In-Reply-To: <279519@nixpkgs.nixlore.dev>
-References: <279519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] runiq: 1.2.2 -> 2.0.0
+Date: Mon, 08 Jan 2024 22:05:22 +0000
+Message-ID: <279088.merged.1704751522@nixpkgs.nixlore.dev>
+In-Reply-To: <279088@nixpkgs.nixlore.dev>
+References: <279088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279519
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279088
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaed3661b81a8a2fd2032cfcfebb623a22c12e89.
+Merged into master as 1c5baba2557a9465a5c5c4cbea19429f62c402c7.

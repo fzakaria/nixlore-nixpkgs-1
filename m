@@ -1,15 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/c2fmzq-server: allow setting bool settings to false
-Date: Mon, 08 Jan 2024 08:15:20 +0000
-Message-ID: <279479.r1808273818@nixpkgs.nixlore.dev>
-In-Reply-To: <279479@nixpkgs.nixlore.dev>
-References: <279479@nixpkgs.nixlore.dev>
+Subject: Re: wolfram-notebook: Qt issued a fatal error: Cannot find libdbus-1 in your system to resolve symbol 'dbus_get_local_machine_id'.
+Date: Mon, 08 Jan 2024 08:15:54 +0000
+Message-ID: <279311.c1880545789@nixpkgs.nixlore.dev>
+In-Reply-To: <279311@nixpkgs.nixlore.dev>
+References: <279311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279479#pullrequestreview-1808273818
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279311#issuecomment-1880545789
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we maybe use `apply` in the `settings` option to perform the bool to string conversion on that level?
+Given that you can't reproduce it, I'd close this issue.

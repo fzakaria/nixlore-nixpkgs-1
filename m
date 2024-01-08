@@ -1,43 +1,36 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.types-requests: 2.31.0.10 -> 2.31.0.20240106
-Date: Mon, 08 Jan 2024 09:53:28 +0000
-Message-ID: <279553.c1880680378@nixpkgs.nixlore.dev>
-In-Reply-To: <279553@nixpkgs.nixlore.dev>
-References: <279553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.11 -> 1.34.14
+Date: Mon, 08 Jan 2024 09:53:35 +0000
+Message-ID: <279555.c1880680546@nixpkgs.nixlore.dev>
+In-Reply-To: <279555@nixpkgs.nixlore.dev>
+References: <279555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279553#issuecomment-1880680378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279555#issuecomment-1880680546
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279553` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 279555` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages failed to build:
+  18 packages built:
 
-- python310Packages.djangorestframework-stubs
-- python310Packages.djangorestframework-stubs.dist
-- python310Packages.pyarr
-- python310Packages.pyarr.dist
-- python311Packages.djangorestframework-stubs
-- python311Packages.djangorestframework-stubs.dist
-- python311Packages.pyarr
-- python311Packages.pyarr.dist
-
-  14 packages built:
-
-- gphotos-sync
-- gphotos-sync.dist
-- python310Packages.tabcmd
-- python310Packages.tabcmd.dist
-- python310Packages.types-requests
-- python310Packages.types-requests.dist
-- python310Packages.unstructured-api-tools
-- python310Packages.unstructured-api-tools.dist
-- python311Packages.tabcmd
-- python311Packages.tabcmd.dist
-- python311Packages.types-requests
-- python311Packages.types-requests.dist
-- python311Packages.unstructured-api-tools
-- python311Packages.unstructured-api-tools.dist
+- aws-sam-cli
+- aws-sam-cli.dist
+- python310Packages.boto3-stubs
+- python310Packages.boto3-stubs.dist
+- python310Packages.botocore-stubs
+- python310Packages.botocore-stubs.dist
+- python310Packages.dsnap
+- python310Packages.dsnap.dist
+- python310Packages.types-aiobotocore
+- python310Packages.types-aiobotocore.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist

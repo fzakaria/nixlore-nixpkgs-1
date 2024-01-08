@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.zm-py: 0.5.2 -> 0.5.4
-Date: Mon, 08 Jan 2024 20:41:54 +0000
-Message-ID: <279678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.zm-py: 0.5.2 -> 0.5.4
+Date: Mon, 08 Jan 2024 20:41:55 +0000
+Message-ID: <279678.patch.32672cdcb53e@nixpkgs.nixlore.dev>
+In-Reply-To: <279678@nixpkgs.nixlore.dev>
+References: <279678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279678/commits/32672cdcb53e276039042b75fc12cc673a060ea6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,71 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/rohankapoorcom/zm-py/compare/refs/tags/v0.5.2...v0.5.4
 
 Changelog: https://github.com/rohankapoorcom/zm-py/releases/tag/v0.5.4
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/zm-py/default.nix          | 43 +++++++++++++------
+ 1 file changed, 30 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279678
-base-commit: a9544429263d81a3a45270559bb84c568cd5aa9b
+diff --git a/pkgs/development/python-modules/zm-py/default.nix b/pkgs/development/python-modules/zm-py/default.nix
+index 633cf9c15f6b..ddd5b72b929d 100644
+--- a/pkgs/development/python-modules/zm-py/default.nix
++++ b/pkgs/development/python-modules/zm-py/default.nix
+@@ -1,29 +1,46 @@
+-{ lib, fetchPypi, buildPythonPackage, isPy3k
+-, pytest, requests }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, poetry-core
++, pytestCheckHook
++, pythonOlder
++, requests
++}:
+ 
+ buildPythonPackage rec {
+   pname = "zm-py";
+-  version = "0.5.2";
+-  format = "setuptools";
++  version = "0.5.4";
++  pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "b391cca0e52f2a887aa7a46c314b73335b7e3341c428b425fcf314983e5ebb36";
++  disabled = pythonOlder "3.11";
++
++  src = fetchFromGitHub {
++    owner = "rohankapoorcom";
++    repo = "zm-py";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-n9FRX2Pnn96H0HVT4SHLJgONc0XzQ005itMNpvl9IYg=";
+   };
+ 
+-  disabled = !isPy3k;
++  nativeBuildInputs = [
++    poetry-core
++  ];
+ 
+-  propagatedBuildInputs = [ requests ];
++  propagatedBuildInputs = [
++    requests
++  ];
+ 
+-  nativeCheckInputs = [ pytest ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+-  checkPhase = ''
+-    PYTHONPATH="./zoneminder:$PYTHONPATH" pytest
+-  '';
++  pythonImportsCheck = [
++    "zoneminder"
++  ];
+ 
+   meta = with lib; {
+     description = "A loose python wrapper around the ZoneMinder REST API";
+     homepage = "https://github.com/rohankapoorcom/zm-py";
++    changelog = "https://github.com/rohankapoorcom/zm-py/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ peterhoeg ];
+   };

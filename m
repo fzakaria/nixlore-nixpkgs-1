@@ -1,51 +1,71 @@
-From: "lzszt" <lzszt@users.noreply.github.com>
+From: "Felix Leitz" <felix.leitz@active-group.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mattermost-desktop gitlab sso login fix.
-Date: Mon, 08 Jan 2024 17:31:41 +0000
-Message-ID: <279645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mattermost-desktop gitlab sso login fix.
+Date: Mon, 08 Jan 2024 17:31:42 +0000
+Message-ID: <279645.patch.36f57efd8206@nixpkgs.nixlore.dev>
+In-Reply-To: <279645@nixpkgs.nixlore.dev>
+References: <279645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279645/commits/36f57efd82062a44f420d97ddb02b0bf3853ecfe
 X-GitHub-Login: lzszt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The mattermost desktop app has a problem with SSO using GitLab.
-The redirect on successfull authorization back to the mattermost app fails due to some bugs in the mattermost app (https://github.com/mattermost/mattermost/issues/28446).
-This PR temporarily fixes this until the mattermost-desktop team can fix the issues on their end.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../mattermost-desktop/default.nix                   |  2 ++
+ .../instant-messengers/mattermost-desktop/exec.patch | 12 ++++++++++++
+ .../mattermost-desktop/mime-type.patch               | 12 ++++++++++++
+ 3 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/mattermost-desktop/exec.patch
+ create mode 100644 pkgs/applications/networking/instant-messengers/mattermost-desktop/mime-type.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279645
-base-commit: f6b397eed0767da4c99441853573dbf2a5f2ff8f
+diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+index 56bc542d4206..3b054bd2318a 100644
+--- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+@@ -31,6 +31,8 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl (srcs."${system}" or (throw "Unsupported system ${system}"));
+ 
++  patches = [ ./mime-type.patch ./exec.patch ];
++
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   installPhase = ''
+diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/exec.patch b/pkgs/applications/networking/instant-messengers/mattermost-desktop/exec.patch
+new file mode 100644
+index 000000000000..87d85e423d5a
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/exec.patch
+@@ -0,0 +1,12 @@
++diff --git a/src/assets/linux/create_desktop_file.sh b/src/assets/linux/create_desktop_file.sh
++index dd9cf292..636c5ed3 100755
++--- a/create_desktop_file.sh
+++++ b/create_desktop_file.sh
++@@ -9,7 +9,7 @@ cat <<EOS > Mattermost.desktop
++ [Desktop Entry]
++ Name=Mattermost
++ Comment=Mattermost Desktop application for Linux
++-Exec="${FULL_PATH}/mattermost-desktop"
+++Exec=${FULL_PATH}/mattermost-desktop %U
++ Terminal=false
++ Type=Application
+diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/mime-type.patch b/pkgs/applications/networking/instant-messengers/mattermost-desktop/mime-type.patch
+new file mode 100644
+index 000000000000..0537971f67de
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/mime-type.patch
+@@ -0,0 +1,12 @@
++diff --git a/src/assets/linux/create_desktop_file.sh b/src/assets/linux/create_desktop_file.sh
++index 63aabe8b..dd9cf292 100755
++--- a/create_desktop_file.sh
+++++ b/create_desktop_file.sh
++@@ -12,6 +12,7 @@ Comment=Mattermost Desktop application for Linux
++ Exec="${FULL_PATH}/mattermost-desktop" %U
++ Terminal=false
++ Type=Application
+++MimeType=x-scheme-handler/mattermost-dev
++ Icon=${FULL_PATH}/app_icon.png
++ Categories=Network;InstantMessaging;
++ EOS

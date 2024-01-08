@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.0.20231214 -> 0.10.0.20240108
-Date: Mon, 08 Jan 2024 16:44:07 +0000
-Message-ID: <279541.merged.1704732247@nixpkgs.nixlore.dev>
-In-Reply-To: <279541@nixpkgs.nixlore.dev>
-References: <279541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.nomadnet: 0.4.2 -> 0.4.4
+Date: Mon, 08 Jan 2024 16:44:25 +0000
+Message-ID: <279540.r1809590728@nixpkgs.nixlore.dev>
+In-Reply-To: <279540@nixpkgs.nixlore.dev>
+References: <279540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279540#pullrequestreview-1809590728
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f89e51bcc58dcc94a43de87d80b4297989509aac.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

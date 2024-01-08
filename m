@@ -1,15 +1,35 @@
-From: "wexder" <wexder@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: Flutter Flake
-Date: Sun, 07 Jan 2024 16:45:54 +0000
-Message-ID: <267263.c1880109541@nixpkgs.nixlore.dev>
-In-Reply-To: <267263@nixpkgs.nixlore.dev>
-References: <267263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: add note on which variables are effective for `runCommand`
+Date: Mon, 08 Jan 2024 11:02:51 +0000
+Message-ID: <267294.rc1444455386@nixpkgs.nixlore.dev>
+In-Reply-To: <267294.patch.25c0077a3120@nixpkgs.nixlore.dev>
+References: <267294@nixpkgs.nixlore.dev> <267294.patch.25c0077a3120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267263#issuecomment-1880109541
-X-GitHub-Login: wexder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267294#discussion_r1444455386
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone struggling to make https://github.com/contrun/nix-flutter-project-template work, make sure you don't have any config set in flutter. Clear it with `flutter config --android-sdk=` and `flutter config --android-studio-dir=`
+> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+> @@ -9,31 +9,35 @@ in
+> [...]
+> +     `runCommandCC` uses the default stdenv, `pkgs.stdenv`.
+>  
+> -   runCommand "name" {envVariable = true;} ''echo hello > $out''
+> -   runCommandCC "name" {} ''gcc -o myfile myfile.c; cp myfile $out'';
+> +     Example:
+>  
+> +     runCommand "name" {envVariable = true;} ''echo hello > $out''
+> +     runCommandCC "name" {} ''gcc -o myfile myfile.c; cp myfile $out'';
+
+```suggestion
+     ```nix
+     runCommand "name" {envVariable = true;} ''echo hello > $out'';
+     ```
+
+     ```nix
+     runCommandCC "name" {} ''gcc -o myfile myfile.c; cp myfile $out'';
+     ```
+```

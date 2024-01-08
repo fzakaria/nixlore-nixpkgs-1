@@ -1,24 +1,22 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-guest-configs: 20211116.00 -> 20231214.00
-Date: Mon, 08 Jan 2024 22:02:42 +0000
-Message-ID: <279690.rc1445393968@nixpkgs.nixlore.dev>
-In-Reply-To: <279690.patch.26e2b7b42dcc@nixpkgs.nixlore.dev>
-References: <279690@nixpkgs.nixlore.dev> <279690.patch.26e2b7b42dcc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyoctoprintapi: 0.1.12 -> 0.1.14
+Date: Mon, 08 Jan 2024 22:13:45 +0000
+Message-ID: <279696.c1881904685@nixpkgs.nixlore.dev>
+In-Reply-To: <279696@nixpkgs.nixlore.dev>
+References: <279696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279690#discussion_r1445393968
-X-GitHub-Login: jkachmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279696#issuecomment-1881904685
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/google-guest-configs/default.nix b/pkgs/tools/virtualization/google-guest-configs/default.nix
-> @@ -23,9 +23,7 @@ stdenv.mkDerivation rec {
->      substitute ${./fix-paths.patch} fix-paths.patch \
->        --subst-var out \
->        --subst-var-by nvme "${nvme-cli}/bin/nvme" \
-> -      --subst-var-by sh "${stdenv.shell}" \
-> -      --subst-var-by umount "${util-linux}/bin/umount" \
-> -      --subst-var-by logger "${util-linux}/bin/logger"
+Result of `nixpkgs-review pr 279696` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-unclear if we still need `util-linux` as a `binDep` if we aren't patching anything in? probably not, but i guess i need to test this on a GCE VM
+  4 packages built:
+
+- python310Packages.pyoctoprintapi
+- python310Packages.pyoctoprintapi.dist
+- python311Packages.pyoctoprintapi
+- python311Packages.pyoctoprintapi.dist

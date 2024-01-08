@@ -1,21 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "abbec" <abbec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider renaming `backblaze-b2`'s executable to `b2`
-Date: Mon, 08 Jan 2024 09:57:54 +0000
-Message-ID: <278098.c1880686904@nixpkgs.nixlore.dev>
-In-Reply-To: <278098@nixpkgs.nixlore.dev>
-References: <278098@nixpkgs.nixlore.dev>
+Subject: Re: Clippy not working for cross targets
+Date: Mon, 08 Jan 2024 10:11:33 +0000
+Message-ID: <278508.c1880707973@nixpkgs.nixlore.dev>
+In-Reply-To: <278508@nixpkgs.nixlore.dev>
+References: <278508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278098#issuecomment-1880686904
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278508#issuecomment-1880707973
+X-GitHub-Login: abbec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Overall I still think making the less ambiguous name the default is the best choice. However it would be nice to make it as easy as possible to install with the b2 name for those who prefer/depend on it. For example maybe we could add support for backblaze-b2.override { name = "b2"; }. The default value could remain backblaze-b2.
 
-I would be fine with that. 
 
-> (Or even better, is there a common alias helper in nixpkgs? It may be nice to have something like lib.aliasExecutable "${pkgs.backblaze-b2}/bin/backblaze-b2" "b2" that can be used for any executable)
 
-while I like the idea, I think this would be tricky to get right with autocompletions and all.
+> > Note the path used in LD_LIBRARY_PATH which is also in the output from clippy-driver --print=sysroot:
+> 
+> do not be fooled by the name. With the cross compilation optimization rustc the $target- prefix can not be relied upon. You'd have to actually check the contents of that store path to be sure it does not contain the cross std library.
+
+It does not though.

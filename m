@@ -1,19 +1,27 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vimPlugins.clang=5Fcomplete,_vimPlugins.clighte?= =?utf-8?q?r8:_use_default_`llvmPac=E2=80=A6?=
-Date: Mon, 08 Jan 2024 19:28:43 +0000
-Message-ID: <279576.r1809884930@nixpkgs.nixlore.dev>
-In-Reply-To: <279576@nixpkgs.nixlore.dev>
-References: <279576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clang6Stdenv, clang-tools_6, clang_6, lld_6, lldb_6, llvm_6: remove
+Date: Mon, 08 Jan 2024 19:29:41 +0000
+Message-ID: <279581.rc1445233935@nixpkgs.nixlore.dev>
+In-Reply-To: <279581.patch.927f9393c1f6@nixpkgs.nixlore.dev>
+References: <279581@nixpkgs.nixlore.dev> <279581.patch.927f9393c1f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279576#pullrequestreview-1809884930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279581#discussion_r1445233935
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -593,9 +595,12 @@ mapAliases ({
+> [...]
+>    linux_testing_bcachefs = throw "'linux_testing_bcachefs' has been removed, please use 'linux_testing', or any other linux kernel with bcachefs support";
+>  
+> +  lld_6 = throw "lld_6 has been removed from nixpkgs"; # Added 2024-01-08
+>    lld_7 = throw "lld_7 has been removed from nixpkgs"; # Added 2023-11-19
+> +  lldb_6 = throw "lldb_6 has been removed from nixpkgs"; # Added 2024-01-08
+>    lldb_7 = throw "lldb_7 has been removed from nixpkgs"; # Added 2023-11-19
+>    llvmPackages_7 = throw "llvmPackages_7 has been removed from nixpkgs"; # Added 2023-11-19
+> +  llvm_6 = throw "llvm_7 has been removed from nixpkgs"; # Added 2023-11-19
 
-Tested locally. ✅
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+this one is wrong

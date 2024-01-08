@@ -1,51 +1,80 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brlcad: 7.34.2 -> 7.38.2
-Date: Mon, 08 Jan 2024 22:40:20 +0000
-Message-ID: <279705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brlcad: 7.34.2 -> 7.38.2
+Date: Mon, 08 Jan 2024 22:40:21 +0000
+Message-ID: <279705.patch.1eca3fd31ccd@nixpkgs.nixlore.dev>
+In-Reply-To: <279705@nixpkgs.nixlore.dev>
+References: <279705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279705/commits/1eca3fd31ccdc90408d06995ebf00cbeae648388
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://github.com/BRL-CAD/brlcad/releases/tag/rel-7-38-2
-
-Fixes #279151
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/brlcad/default.nix | 25 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279705
-base-commit: 11a4ca1b3dd672d68021165579941e950da2650a
+diff --git a/pkgs/applications/graphics/brlcad/default.nix b/pkgs/applications/graphics/brlcad/default.nix
+index f30a6acbbbee..91b063f8fc93 100644
+--- a/pkgs/applications/graphics/brlcad/default.nix
++++ b/pkgs/applications/graphics/brlcad/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , cmake
+ , fontconfig
+ , libX11
+@@ -11,15 +12,25 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "brlcad";
+-  version = "7.34.2";
++  version = "7.38.2";
+ 
+   src = fetchFromGitHub {
+     owner = "BRL-CAD";
+-    repo = pname;
++    repo = "brlcad";
+     rev = "refs/tags/rel-${lib.replaceStrings [ "." ] [ "-" ] version}";
+-    hash = "sha256-oafu255xElEIk8p4yvNyR2maykUfxQui/L5MkicA+JA=";
++    hash = "sha256-23UTeH4gY2x/QGYZ64glAkf6LmsXBAppIOHgoUdxgpo=";
+   };
+ 
++  patches = [
++    # This commit was bringing an impurity in the rpath resulting in:
++    # RPATH of binary /nix/store/rq2hjvfgq2nvh5zxch51ij34rqqdpark-brlcad-7.38.0/bin/tclsh contains a forbidden reference to /build/
++    (fetchpatch {
++      url = "https://github.com/BRL-CAD/brlcad/commit/fbdbf042b2db4c7d46839a17bbf4985cdb81f0ae.patch";
++      revert = true;
++      hash = "sha256-Wfihd7TLkE8aOpLdDtYmhhd7nZijiVGh1nbUjWr/BjQ=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+   ];
+@@ -36,11 +47,19 @@ stdenv.mkDerivation rec {
+     "-DBRLCAD_ENABLE_STRICT=OFF"
+   ];
+ 
++  env.NIX_CFLAGS_COMPILE = toString [
++    # Needed with GCC 12
++    "-Wno-error=array-bounds"
++  ];
++
+   meta = with lib; {
+     homepage = "https://brlcad.org";
+     description = "BRL-CAD is a powerful cross-platform open source combinatorial solid modeling system";
++    changelog = "https://github.com/BRL-CAD/brlcad/releases/tag/${src.rev}";
+     license = with licenses; [ lgpl21 bsd2 ];
+     maintainers = with maintainers; [ GaetanLepage ];
+     platforms = platforms.linux;
++    # error Exactly one of ON_LITTLE_ENDIAN or ON_BIG_ENDIAN should be defined.
++    broken = stdenv.system == "aarch64-linux";
+   };
+ }

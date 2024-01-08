@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.epion: init at 0.0.1
-Date: Mon, 08 Jan 2024 19:47:57 +0000
-Message-ID: <279665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.epion: init at 0.0.1
+Date: Mon, 08 Jan 2024 19:47:58 +0000
+Message-ID: <279665.patch.0f2622e75f9c@nixpkgs.nixlore.dev>
+In-Reply-To: <279665@nixpkgs.nixlore.dev>
+References: <279665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279665/commits/0f2622e75f9cf2c3b1bf2d7914252a9b3bccaf66
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,77 @@ Content-Transfer-Encoding: 8bit
 Module to access Epion sensor data
 
 https://github.com/devenzo-com/epion_python
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/epion/default.nix          | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/epion/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279665
-base-commit: d2415e5194fe30c317ca3a871482f88926c8fc02
+diff --git a/pkgs/development/python-modules/epion/default.nix b/pkgs/development/python-modules/epion/default.nix
+new file mode 100644
+index 000000000000..f286e67ba267
+--- /dev/null
++++ b/pkgs/development/python-modules/epion/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, buildPythonPackage
++, docopt
++, fetchFromGitHub
++, pythonOlder
++, pytz
++, requests
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "epion";
++  version = "0.0.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "devenzo-com";
++    repo = "epion_python";
++    # https://github.com/devenzo-com/epion_python/issues/1
++    rev = "d8759951fc7bfd1507abe725b2bc98754cbbf505";
++    hash = "sha256-uC227rlu4NB5lpca02QLi2JZ5SKklLfv7rXvvJA1aCA=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    docopt
++    pytz
++    requests
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "epion"
++  ];
++
++  meta = with lib; {
++    description = "Module to access Epion sensor data";
++    homepage = "https://github.com/devenzo-com/epion_python";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ef66c1202c3f..cd7418ece28e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3678,6 +3678,8 @@ self: super: with self; {
+ 
+   ephemeral-port-reserve = callPackage ../development/python-modules/ephemeral-port-reserve { };
+ 
++  epion = callPackage ../development/python-modules/epion { };
++
+   epson-projector = callPackage ../development/python-modules/epson-projector { };
+ 
+   equinox = callPackage ../development/python-modules/equinox { };

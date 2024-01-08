@@ -1,49 +1,105 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "Jacob Moody" <moody@posixcafe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rc-9front: introduce package tests & do not assume /usr/bin/env and import from coreutils
-Date: Mon, 08 Jan 2024 20:38:59 +0000
-Message-ID: <279676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rc-9front: do not assume /usr/bin/env instead import from coreutils and add package tests
+Date: Mon, 08 Jan 2024 20:39:00 +0000
+Message-ID: <279676.patch.3e4621e5d917@nixpkgs.nixlore.dev>
+In-Reply-To: <279676@nixpkgs.nixlore.dev>
+References: <279676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279676/commits/3e4621e5d917859427ff1f634a79a8c81e667965
 X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A user reached out and sent me a patch that fixed an issue they were running in to with using this package within a restrictive sandbox. This patch removes the assumption about `/usr/bin/env` availability within the runtime environment of the package by correctly importing coretuils for the `env` binary.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rc/rc-9front/package.nix | 36 +++++++++++++++++++++++----
+ pkgs/by-name/rc/rc-9front/path.patch  | 13 ----------
+ 2 files changed, 31 insertions(+), 18 deletions(-)
+ delete mode 100644 pkgs/by-name/rc/rc-9front/path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279676
-base-commit: de7e4fd245f78ca0f0ffaadb4f4049e78d032c1b
+diff --git a/pkgs/by-name/rc/rc-9front/package.nix b/pkgs/by-name/rc/rc-9front/package.nix
+index 995aa8e35b6a..9b921013babd 100644
+--- a/pkgs/by-name/rc/rc-9front/package.nix
++++ b/pkgs/by-name/rc/rc-9front/package.nix
+@@ -5,6 +5,11 @@
+   unstableGitUpdater,
+   byacc,
+   installShellFiles,
++  coreutils,
++  # for tests only
++  rc-9front,
++  runCommand,
++  nawk,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -25,7 +30,15 @@ stdenv.mkDerivation {
+     installShellFiles
+   ];
+   enableParallelBuilding = true;
+-  patches = [ ./path.patch ];
++  # Rc bootstraps the new $path by hardcoding a common list
++  # of binary locations common to most POSIX-y systems.
++  # On NixOS the average $PATH is a lot more involved and
++  # as such the resulting environment that rcmain.unix dumps you
++  # into is not particularly useful. This patch instead makes
++  # rc bootstrap the new $path using the existing $PATH.
++  postPatch = ''
++    substituteInPlace ./rcmain.unix --replace-fail 'path=(. /bin /usr/bin /usr/local/bin)' 'path=`:{${coreutils}/bin/env echo -n $PATH}'
++  '';
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
+   installPhase = ''
+@@ -42,15 +55,28 @@ stdenv.mkDerivation {
+   passthru = {
+     shellPath = "/bin/rc";
+     updateScript = unstableGitUpdater { shallowClone = false; };
++    tests = {
++      simple = runCommand "rc-test" { } ''
++        ${lib.getExe rc-9front} -c 'nl=`{echo} && \
++          res=`$nl{for(i in `{seq 1 10}) echo $i} && \
++          echo -n $res' >$out
++        [ "$(wc -l $out | ${lib.getExe nawk} '{ print $1 }' )" = 10 ]
++        [ "$(${lib.getExe nawk} '{ a=a+$1 } END{ print a }' < $out)" = "$((10+9+8+7+6+5+4+3+2+1))" ]
++      '';
++      path = runCommand "rc-path" { } ''
++        PATH='${coreutils}/bin:/a:/b:/c' ${lib.getExe rc-9front} -c 'echo $path(2-)' >$out
++        [ '/a /b /c' = "$(cat $out)" ]
++      '';
++    };
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "9front shell";
+     longDescription = "unix port of 9front rc";
+     homepage = "http://shithub.us/cinap_lenrek/rc/HEAD/info.html";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ moody ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ moody ];
+     mainProgram = "rc";
+-    platforms = platforms.all;
++    platforms = lib.platforms.all;
+   };
+ }
+diff --git a/pkgs/by-name/rc/rc-9front/path.patch b/pkgs/by-name/rc/rc-9front/path.patch
+deleted file mode 100644
+index 7deef2cebfcd..000000000000
+--- a/pkgs/by-name/rc/rc-9front/path.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/rcmain.unix b/rcmain.unix
+-index 7ccbe1b..691f493 100644
+---- a/rcmain.unix
+-+++ b/rcmain.unix
+-@@ -13,7 +13,7 @@ if(~ $rcname ?.out) prompt=('broken! ' '	')
+- if(flag p) path=/bin
+- if not {
+- 	finit
+--	if(~ $#path 0) path=(. /bin /usr/bin /usr/local/bin)
+-+	if(~ $#path 0) path=`:{/usr/bin/env echo -n $PATH}
+- }
+- fn sigexit
+- if(! ~ $#cflag 0){

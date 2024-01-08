@@ -1,22 +1,32 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.peaqevcore: 19.5.23 -> 19.6.3
-Date: Mon, 08 Jan 2024 08:57:39 +0000
-Message-ID: <279542.c1880598715@nixpkgs.nixlore.dev>
-In-Reply-To: <279542@nixpkgs.nixlore.dev>
-References: <279542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.0.20231214 -> 0.10.0.20240108
+Date: Mon, 08 Jan 2024 08:57:42 +0000
+Message-ID: <279541.c1880598765@nixpkgs.nixlore.dev>
+In-Reply-To: <279541@nixpkgs.nixlore.dev>
+References: <279541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279542#issuecomment-1880598715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279541#issuecomment-1880598765
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279542` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 279541` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  14 packages built:
 
-- python310Packages.peaqevcore
-- python310Packages.peaqevcore.dist
-- python311Packages.peaqevcore
-- python311Packages.peaqevcore.dist
+- parsedmarc (python311Packages.parsedmarc)
+- parsedmarc.dist (python311Packages.parsedmarc.dist)
+- python310Packages.checkdmarc
+- python310Packages.checkdmarc.dist
+- python310Packages.parsedmarc
+- python310Packages.parsedmarc.dist
+- python310Packages.publicsuffixlist
+- python310Packages.publicsuffixlist.dist
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

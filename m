@@ -1,15 +1,27 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libtensorflow: 2.13.0 -> 2.14.0
-Date: Mon, 08 Jan 2024 11:51:18 +0000
-Message-ID: <272838.c1880854789@nixpkgs.nixlore.dev>
-In-Reply-To: <272838@nixpkgs.nixlore.dev>
-References: <272838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wg-access-server: init at 0.12.1
+Date: Mon, 08 Jan 2024 19:20:35 +0000
+Message-ID: <272895.rc1445224354@nixpkgs.nixlore.dev>
+In-Reply-To: <272895.rc1441377484@nixpkgs.nixlore.dev>
+References: <272895@nixpkgs.nixlore.dev> <272895.rc1441377484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272838#issuecomment-1880854789
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272895#discussion_r1445224354
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All darwin fixes so far - feel free to grab those: https://github.com/NixOS/nixpkgs/commit/e33b69ac9d700bf7a7bb965b228caeb1e1232117
+> diff --git a/pkgs/by-name/wg/wg-access-server/package.nix b/pkgs/by-name/wg/wg-access-server/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +
+> +    npmDepsHash = "sha256-NDjADRnJHOA2gbj7Ah5BQkFZPbqx2vZjarQeO4LBITI=";
+> +
+> +    sourceRoot = "${src.name}/website";
+> +
+> +    installPhase = ''
+> +      mkdir -p $out
+> +      mv build/ $out/site
+
+I've handled this in a yet to be upstreamed nixos module for wg-access-server. But i agree that the ui should be copied into the output.

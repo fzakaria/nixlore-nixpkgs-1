@@ -1,19 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bootspec: do not render initrd secrets needlessly
-Date: Mon, 08 Jan 2024 10:21:35 +0000
-Message-ID: <278609.c1880726033@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jan 2024 10:39:37 +0000
+Message-ID: <278609.c1880753177@nixpkgs.nixlore.dev>
 In-Reply-To: <278609@nixpkgs.nixlore.dev>
 References: <278609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278609#issuecomment-1880726033
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278609#issuecomment-1880753177
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand, no easy way out for regular users.
+So just to be clear: 
+1) This only affect users following the `unstable` channel
+2) That wish to downgrade to nixpkgs versions before this change (you can still change generation via the boot menu)
 
-I found a walkarond by reverting one of commits in this PR and then remove all other generations. 
-
-Hopefully google will find this and people that try to downgrade will know why.
+If you still want to do that what you can do is indeed delete all generations from *after* that change.

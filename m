@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jfrog-cli: 2.52.8 -> 2.52.9
-Date: Mon, 08 Jan 2024 09:25:10 +0000
-Message-ID: <279563.patch.66047aa1b9fd@nixpkgs.nixlore.dev>
-In-Reply-To: <279563@nixpkgs.nixlore.dev>
-References: <279563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages.image-nvim: correct magick dependency
+Date: Mon, 08 Jan 2024 09:28:33 +0000
+Message-ID: <279564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279563/commits/66047aa1b9fd1e25b9391718e95df15264ee4765
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279564
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/jfrog-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/jfrog-cli/default.nix b/pkgs/tools/misc/jfrog-cli/default.nix
-index 51b6422c086d..1f4636907057 100644
---- a/pkgs/tools/misc/jfrog-cli/default.nix
-+++ b/pkgs/tools/misc/jfrog-cli/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "jfrog-cli";
--  version = "2.52.8";
-+  version = "2.52.9";
- 
-   src = fetchFromGitHub {
-     owner = "jfrog";
-     repo = "jfrog-cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-u7hq0VHHcSZ7uiYEz6cqZ7CN0iwKRSwKmAh5+Hf17WU=";
-+    hash = "sha256-VzItfVmt/+B+rTBxKIjhdrI1B+Xq2ca/VG+EXm99Bw4=";
-   };
- 
--  vendorHash = "sha256-xLkzoQWT4jRBC5+11pAboxlynu+cmhynMnh3yh+qn/8=";
-+  vendorHash = "sha256-zGhVAcTQN//YIQQhD9qLN5BTJZ54cVGj1NZd6NXNgjI=";
- 
-   postInstall = ''
-     # Name the output the same way as the original build script does
+This is an attempt at fixing `luaPackages.image-nvim` (and thus `vimPlugins.image-nvim`).
+The script has detected that this lua module was depending on `magick`.
+However, `luaPackages.magick` is broken as it only works with JIT.
+Thus we should use `luajitPackages.magick`.
+
+~~Also, I got rid of the `magick.patch` because I think that it is not relevant anymore.~~
+
+cc @donovanglover
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279564
+base-commit: 7b4e618602b6c415dc119dcdd1ae5d174117e8b2

@@ -1,40 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python311Packages.django-stubs: 4.2.6 -> 4.2.7
-Date: Mon, 08 Jan 2024 22:20:06 +0000
-Message-ID: <279699.patch.78a929caf9ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python311Packages.types-markdown: init at 3.5.0.20240106
+Date: Mon, 08 Jan 2024 22:20:07 +0000
+Message-ID: <279699.patch.8bc72925aa90@nixpkgs.nixlore.dev>
 In-Reply-To: <279699@nixpkgs.nixlore.dev>
 References: <279699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279699/commits/78a929caf9cad5a6ba1961109dd5d0bd766abfa6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279699/commits/8bc72925aa9079e6bf8ec07715417b64603b2a5f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/typeddjango/django-stubs/releases/tag/4.2.7
 ---
- pkgs/development/python-modules/django-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/types-markdown/default.nix | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/types-markdown/default.nix
 
-diff --git a/pkgs/development/python-modules/django-stubs/default.nix b/pkgs/development/python-modules/django-stubs/default.nix
-index ca4b9209a818..a0b8d8128a76 100644
---- a/pkgs/development/python-modules/django-stubs/default.nix
-+++ b/pkgs/development/python-modules/django-stubs/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/types-markdown/default.nix b/pkgs/development/python-modules/types-markdown/default.nix
+new file mode 100644
+index 000000000000..8b65e9c05945
+--- /dev/null
++++ b/pkgs/development/python-modules/types-markdown/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "types-markdown";
++  version = "3.5.0.20240106";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "types-Markdown";
++    inherit version;
++    hash = "sha256-vkfTXL5h1Fi9F67BJ/HaIzzW7Zb6mhMccQN4pOiFcDA=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  pythonImportsCheck = [
++    "markdown-stubs"
++  ];
++
++  meta = with lib; {
++    description = "Typing stubs for Markdown";
++    homepage = "https://pypi.org/project/types-Markdown/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ef66c1202c3f..5d0235a9e0f7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15407,6 +15407,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "django-stubs";
--  version = "4.2.6";
-+  version = "4.2.7";
-   pyproject = true;
+   types-ipaddress = callPackage ../development/python-modules/types-ipaddress { };
  
-   disabled = pythonOlder "3.8";
++  types-markdown = callPackage ../development/python-modules/types-markdown { };
++
+   types-mock = callPackage ../development/python-modules/types-mock { };
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-5gtD3mYqGZ20sVyAPAZmngrFA1YUrykcvTuRWR99zJQ=";
-+    hash = "sha256-jM0v9O5a3yK547expRbS4cIZHp2U5nLDXMK8PdYeD2s=";
-   };
- 
-   nativeBuildInputs = [
+   types-pillow = callPackage ../development/python-modules/types-pillow { };

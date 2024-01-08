@@ -1,26 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.types-mock: 5.1.0.3 -> 5.1.0.20240106
-Date: Mon, 08 Jan 2024 19:27:10 +0000
-Message-ID: <279646.c1881694548@nixpkgs.nixlore.dev>
-In-Reply-To: <279646@nixpkgs.nixlore.dev>
-References: <279646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beignet: remove the package
+Date: Mon, 08 Jan 2024 19:28:11 +0000
+Message-ID: <279578.r1809884256@nixpkgs.nixlore.dev>
+In-Reply-To: <279578@nixpkgs.nixlore.dev>
+References: <279578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279646#issuecomment-1881694548
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279578#pullrequestreview-1809884256
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
+Yeah, five years is long enough.
 
-- python310Packages.tabcmd
-- python310Packages.tabcmd.dist
-- python310Packages.types-mock
-- python310Packages.types-mock.dist
-- python311Packages.tabcmd
-- python311Packages.tabcmd.dist
-- python311Packages.types-mock
-- python311Packages.types-mock.dist
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: 7.0.9 -> 7.0.10
-Date: Mon, 08 Jan 2024 05:49:17 +0000
-Message-ID: <273720.c1880418704@nixpkgs.nixlore.dev>
-In-Reply-To: <273720@nixpkgs.nixlore.dev>
-References: <273720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] Changes to build GHC 9.8 (and HLS) on `aarch64-darwin`
+Date: Mon, 08 Jan 2024 11:00:26 +0000
+Message-ID: <273710.c1880784945@nixpkgs.nixlore.dev>
+In-Reply-To: <273710@nixpkgs.nixlore.dev>
+References: <273710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273720#issuecomment-1880418704
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273710#issuecomment-1880784945
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-breaks unstable, and until i resolve #255271 that's always updated together...
+I've used your PR as a reference point, HLS is now available for 9.8 on master. Let me know if there are any aarch64-darwin specific issues.
+
+9.8 support in general should improve with Stackage LTS 22 being used in the future (see WIP changes on haskell-updates).

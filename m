@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: eliminate exceptions
-Date: Mon, 08 Jan 2024 21:17:23 +0000
-Message-ID: <276800.c1881835371@nixpkgs.nixlore.dev>
-In-Reply-To: <276800@nixpkgs.nixlore.dev>
-References: <276800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gjs: remove dependency on gtk3 when tests are disabled; nixos/no-x-libs: add gjs
+Date: Mon, 08 Jan 2024 22:50:08 +0000
+Message-ID: <276773.rc1445443123@nixpkgs.nixlore.dev>
+In-Reply-To: <276773.rc1436151323@nixpkgs.nixlore.dev>
+References: <276773@nixpkgs.nixlore.dev> <276773.rc1436151323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276800#issuecomment-1881835371
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276773#discussion_r1445443123
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This indirectly broke the channel build, fix in https://github.com/NixOS/nixpkgs/pull/279684
+> diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
+> @@ -107,12 +107,12 @@ in stdenv.mkDerivation rec {
+> [...]
+> -    installedTestsSchemaDatadir="$installedTests/share/gsettings-schemas/${pname}-${version}"
+> +    installedTestsSchemaDatadir="$installedTests/share/gsettings-schemas/gjs-${finalAttrs.version}"
+>      mkdir -p "$installedTestsSchemaDatadir"
+>      mv "$installedTests/share/glib-2.0" "$installedTestsSchemaDatadir"
+>    '';
+>  
+> -  postFixup = ''
+> +  postFixup = lib.optionalString finalAttrs.finalPackage.doCheck ''
+
+I've added a new option to do that

@@ -1,26 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyoctoprintapi: 0.1.12 -> 0.1.14
-Date: Mon, 08 Jan 2024 21:56:01 +0000
-Message-ID: <279696.c1881883876@nixpkgs.nixlore.dev>
-In-Reply-To: <279696@nixpkgs.nixlore.dev>
-References: <279696@nixpkgs.nixlore.dev>
+Subject: Feature Request: Simplify VMware Installation
+Date: Mon, 08 Jan 2024 22:01:15 +0000
+Message-ID: <279697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279696#issuecomment-1881883876
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279697
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279696` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Feature Request: Simplify VMware Installation
 
-  1 package failed to build:
+I compared activating VirtualBox & VMware in NixOS:
+- https://wiki.nixos.org/wiki/VirtualBox
+- https://wiki.nixos.org/wiki/Virtualization#VMware_2
 
-- home-assistant-component-tests.octoprint
+VirtualBox could be simply installed by adding one simple line =>
+`virtualisation.virtualbox.host.enable = true;`
 
-  4 packages built:
+In order to install VMware, more steps are neede:
+```
+virtualisation.vmware.host.enable = true;
+environment.systemPackages = [
+	pkgs.linuxKernel.packages.linux_6_1.vmware
+	pkgs.vmware-workstation
+];
+```
 
-- python310Packages.pyoctoprintapi
-- python310Packages.pyoctoprintapi.dist
-- python311Packages.pyoctoprintapi
-- python311Packages.pyoctoprintapi.dist
+It would be really nice, if the kernel in use (and the needed modules) are detected automatically,
+so that VMware (incl. VMware Player, Workstation & Network Editor) would simply get installed
+by adding only one line to the configuration (like VirtualBox) =>
+
+`virtualisation.vmware.host.enable = true;`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279697

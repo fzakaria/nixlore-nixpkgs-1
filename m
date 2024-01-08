@@ -1,51 +1,66 @@
-From: "octodi" <octodi@users.noreply.github.com>
+From: "octodi" <127038896+octodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] muffon: init at 2.0.3
-Date: Mon, 08 Jan 2024 09:14:40 +0000
-Message-ID: <279560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] muffon: init at 2.0.3
+Date: Mon, 08 Jan 2024 09:14:41 +0000
+Message-ID: <279560.patch.ae94be272036@nixpkgs.nixlore.dev>
+In-Reply-To: <279560@nixpkgs.nixlore.dev>
+References: <279560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279560/commits/ae94be272036ce6b821d0ceae70226d255529e96
 X-GitHub-Login: octodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added muffon a [Advanced multi-source music streaming client](https://muffon.netlify.app/)
-
-https://github.com/staniel359/muffon
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mu/muffon/package.nix | 41 ++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/mu/muffon/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279560
-base-commit: 23eb799048bbcef423f5a93a2864c0987cd2368e
+diff --git a/pkgs/by-name/mu/muffon/package.nix b/pkgs/by-name/mu/muffon/package.nix
+new file mode 100644
+index 000000000000..43a5f135b844
+--- /dev/null
++++ b/pkgs/by-name/mu/muffon/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  fetchurl,
++  appimageTools,
++  makeWrapper,
++}:
++
++let
++  pname = "muffon";
++  version = "2.0.3";
++  src = fetchurl {
++    url = "https://github.com/staniel359/muffon/releases/download/v${version}/muffon-${version}-linux-x86_64.AppImage";
++    hash = "sha256-2eLe/xvdWcOcUSE0D+pMOcOYCfFVEyKO13LiaJiZgX0=";
++  };
++  appimageContents = appimageTools.extractType2 { inherit pname src version; };
++in
++appimageTools.wrapType2 {
++  inherit pname src version;
++
++  extraInstallCommands = ''
++    source "${makeWrapper}/nix-support/setup-hook"
++    wrapProgram $out/bin/muffon \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
++    install -m 444 -D ${appimageContents}/muffon.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/muffon.desktop \
++      --replace-fail 'Exec=AppRun' 'Exec=muffon'
++    install -m 444 -D ${appimageContents}/muffon.png \
++      $out/share/icons/hicolor/512x512/apps/muffon.png
++  '';
++
++  meta = {
++    description = "Advanced multi-source music streaming client";
++    homepage = "https://muffon.netlify.app/";
++    changelog = "https://github.com/staniel359/muffon/releases/tag/v${version}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ octodi ];
++    mainProgram = "muffon";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    platforms = [ "x86_64-linux" ];
++  };
++}

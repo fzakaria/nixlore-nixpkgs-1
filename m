@@ -1,15 +1,15 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fhs-bubblewrap: provide session dbus in privateTmp
-Date: Mon, 08 Jan 2024 02:16:41 +0000
-Message-ID: <279464.c1880301543@nixpkgs.nixlore.dev>
-In-Reply-To: <279464@nixpkgs.nixlore.dev>
-References: <279464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] pleroma: 2.6.0 -> 2.6.1
+Date: Mon, 08 Jan 2024 02:21:23 +0000
+Message-ID: <279393.merged.1704680483@nixpkgs.nixlore.dev>
+In-Reply-To: <279393@nixpkgs.nixlore.dev>
+References: <279393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279464#issuecomment-1880301543
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279393
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I misread the regexp. In that case I'm not personally aware of an actual piece of software it would be incompatible with. I do think parsing according to the spec is better, though.
+Merged into release-23.11 as 744ebf480e149615a7d575ce92564c051c384843.

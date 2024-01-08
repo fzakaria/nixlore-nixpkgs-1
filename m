@@ -1,41 +1,68 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pipenv-poetry-migrate: 0.5.1 -> 0.5.2
-Date: Mon, 08 Jan 2024 12:25:04 +0000
-Message-ID: <279593.patch.d2cbcbcb6e22@nixpkgs.nixlore.dev>
-In-Reply-To: <279593@nixpkgs.nixlore.dev>
-References: <279593@nixpkgs.nixlore.dev>
+Subject: musescore segfaults
+Date: Mon, 08 Jan 2024 12:28:01 +0000
+Message-ID: <279594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279593/commits/d2cbcbcb6e226197e0cf20d97f4dd8d66c3e4ea7
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279594
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- .../python-modules/pipenv-poetry-migrate/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
-index 1359096853ce..c40bcae0348e 100644
---- a/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
-+++ b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pipenv-poetry-migrate";
--  version = "0.5.1";
-+  version = "0.5.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "yhino";
-     repo = "pipenv-poetry-migrate";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-b1ONVJzwvpuLKAtv2Rk3uUNt85mMChfGrlM+CpPACUw=";
-+    hash = "sha256-bTlDDg3iIab75QynAkXU5u4fgTylPeE6OdiQb8hqP8s=";
-   };
- 
-   nativeBuildInputs = [
+`musescore` segfaults when running like this:
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix run nixpkgs#musescore`
+2. segfault
+
+### Additional context
+
+```
+13:24:38.593 | INFO  | main_thread     | GlobalModule::onPreInit | log path: /home/m/.local/share/MuseScore/MuseScore4/logs/MuseScore_240108_132438.log
+13:24:38.593 | INFO  | main_thread     | GlobalModule::onPreInit | === Started MuseScore 4.2.0, build number  ===
+13:24:38.596 | WARN  | main_thread     | IpcSocket::connect | failed connect to server
+13:24:38.596 | WARN  | main_thread     | IpcSocket::connect | failed connect to server
+13:24:38.597 | INFO  | main_thread     | IpcSocket::connect | success connected to ipc server
+13:24:38.597 | INFO  | 140550011455168 | IpcServer::listen | id: "9a19ea8036f440ccbe5852d70fb74f85" 
+13:24:38.649 | WARN  | main_thread     | DiagnosticsModule::onInit | crash handling disabled
+13:24:38.689 | ERROR | main_thread     | MuseSamplerLibHandler::MuseSamplerLibHandler | Unable to open MuseSampler library, path: /home/m/.local/share/MuseSampler/lib/libMuseSamplerCoreLib.so
+13:24:38.689 | ERROR | main_thread     | MuseSamplerResolver::checkLibrary | Incompatible MuseSampler library; ignoring
+13:24:38.691 | ERROR | main_thread     | MuseSamplerLibHandler::MuseSamplerLibHandler | Unable to open MuseSampler library, path: libMuseSamplerCoreLib.so
+13:24:38.691 | ERROR | main_thread     | MuseSamplerResolver::checkLibrary | Incompatible MuseSampler library; ignoring
+13:24:38.693 | WARN  | main_thread     | Qt              | QIODevice::read (QFile, "/home/m/.local/share/MuseScore/MuseScore4/shortcuts.xml"): device not open
+13:24:38.693 | WARN  | main_thread     | Qt              | QIODevice::read (QFile, "/home/m/.local/share/MuseScore/MuseScore4/midi_mappings.xml"): device not open
+13:24:38.709 | WARN  | main_thread     | AbstractCloudService::readTokens | Could not find the tokens file: /home/m/.local/share/MuseScore/MuseScore4/musescorecom_cred.dat
+13:24:38.709 | WARN  | main_thread     | AbstractCloudService::readTokens | Could not find the tokens file: /home/m/.local/share/MuseScore/MuseScore4/audiocom_cred.dat
+Segmentation fault 
+```
+
+### Notify maintainers
+
+@doronbehar @schuelermine @turion 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.69, NixOS, 23.11 (Tapir), 23.11.git.d02d818f22c7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/var/src/nixpkgs`
+
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279594

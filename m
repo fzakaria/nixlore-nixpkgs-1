@@ -1,45 +1,31 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos/sudo{,-rs}: Remove unused `enableSSHAgentAuth` let-binding
-Date: Mon, 08 Jan 2024 17:26:58 +0000
-Message-ID: <279641.patch.1c70aeea4a0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] fixup! nixos/doc: Add release note for `pam.sshAgentAuth`
+Date: Mon, 08 Jan 2024 17:26:59 +0000
+Message-ID: <279641.patch.2b6adf009c4b@nixpkgs.nixlore.dev>
 In-Reply-To: <279641@nixpkgs.nixlore.dev>
 References: <279641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279641/commits/1c70aeea4a0ee2c6ca122ded89dbd7febc2ecfd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279641/commits/2b6adf009c4bb4252c0dedbf5e92e96826eb800d
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/sudo-rs.nix | 2 --
- nixos/modules/security/sudo.nix    | 2 --
- 2 files changed, 4 deletions(-)
+ nixos/doc/manual/release-notes/rl-2311.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/security/sudo-rs.nix b/nixos/modules/security/sudo-rs.nix
-index f991675827ef..b4376562c34d 100644
---- a/nixos/modules/security/sudo-rs.nix
-+++ b/nixos/modules/security/sudo-rs.nix
-@@ -6,8 +6,6 @@ let
- 
-   cfg = config.security.sudo-rs;
- 
--  inherit (config.security.pam) enableSSHAgentAuth;
--
-   toUserString = user: if (isInt user) then "#${toString user}" else "${user}";
-   toGroupString = group: if (isInt group) then "%#${toString group}" else "%${group}";
- 
-diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
-index 3dd5d2e525d9..6aa9445eab65 100644
---- a/nixos/modules/security/sudo.nix
-+++ b/nixos/modules/security/sudo.nix
-@@ -6,8 +6,6 @@ let
- 
-   cfg = config.security.sudo;
- 
--  inherit (config.security.pam) enableSSHAgentAuth;
--
-   toUserString = user: if (isInt user) then "#${toString user}" else "${user}";
-   toGroupString = group: if (isInt group) then "%#${toString group}" else "%${group}";
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index aa5331c8a3df..d547a9bf8262 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -1110,7 +1110,7 @@ Make sure to also check the many updates in the [Nixpkgs library](#sec-release-2
+  `security.pam.enableSSHAgentAuth` was renamed to `security.pam.sshAgentAuth.enable` and an `authorizedKeysFiles`
+   option was added, to control which `authorized_keys` files are trusted.  It defaults to the previous behaviour,
+   **which is insecure**: see [#31611](https://github.com/NixOS/nixpkgs/issues/31611).
+-  
++
+ - The iptables firewall module installs the `nixos-firewall-tool` now which
+   allows the user to easily temporarily open ports through the firewall.
  

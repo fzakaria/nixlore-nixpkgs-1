@@ -1,52 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] purescript: 0.15.13 -> 0.15.14
-Date: Mon, 08 Jan 2024 10:54:29 +0000
-Message-ID: <279580.patch.ea1b75479a5e@nixpkgs.nixlore.dev>
-In-Reply-To: <279580@nixpkgs.nixlore.dev>
-References: <279580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] clang6Stdenv, clang-tools_6, clang_6, lld_6, lldb_6, llvm_6: remove
+Date: Mon, 08 Jan 2024 10:54:35 +0000
+Message-ID: <279581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279580/commits/ea1b75479a5e33f48885255ed5166272f396c328
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279581
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/purescript/purescript/default.nix           | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+~~Remove all the aliases for `llvmPackages_6` except the `llvmPackages_6` itself.~~
 
-diff --git a/pkgs/development/compilers/purescript/purescript/default.nix b/pkgs/development/compilers/purescript/purescript/default.nix
-index 4c9f2862752c..35fdf3d369b1 100644
---- a/pkgs/development/compilers/purescript/purescript/default.nix
-+++ b/pkgs/development/compilers/purescript/purescript/default.nix
-@@ -15,7 +15,7 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "purescript";
--  version = "0.15.13";
-+  version = "0.15.14";
- 
-   # These hashes can be updated automatically by running the ./update.sh script.
-   src =
-@@ -25,17 +25,17 @@ in stdenv.mkDerivation rec {
-       then
-       fetchurl {
-         url = "https://github.com/${pname}/${pname}/releases/download/v${version}/macos-arm64.tar.gz";
--        sha256 = "0wdh9gv0qnrgsyvrzj1whyvbc5pf0vbk5wgcwh9vdpr2dw90m0ps";
-+        sha256 = "1sc8ygiha980wbg60bkinvvpdn4bdasq9zffanbxck8msdwxc4zx";
-       }
-       else
-       fetchurl {
-         url = "https://github.com/${pname}/${pname}/releases/download/v${version}/macos.tar.gz";
--        sha256 = "0z2fyckyk5nx7awigsjfi4ybd5jn7hxvpq6i5wpx407xfwbhl554";
-+        sha256 = "01973wiybblfbgjbqrhr8435y6jk6c94i667nr3zxkxy4np3lv3q";
-       })
-     else
-     fetchurl {
-       url = "https://github.com/${pname}/${pname}/releases/download/v${version}/linux64.tar.gz";
--      sha256 = "0sr2k9awgjjz0k6lkd78kjmyv4wdgnwy3837bcw13mzg7j7bmrmi";
-+      sha256 = "0i717gb4d21m0pi1k90g5diq3yja1pwlw6ripv0d70jdnd9gsdl9";
-     };
- 
- 
+~~We can remove `llvmPackages_6` once last two users are gone:~~
+
+- vimPlugins: https://github.com/NixOS/nixpkgs/pull/279576
+- beignet: https://github.com/NixOS/nixpkgs/pull/279578
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279581
+base-commit: 8f45528bd189037d2488650c59855cb8c46c60b9

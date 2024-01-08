@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "hirenashah" <hirenashah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] python311Packages.pydantic: 1.10.12 -> 2.3.0
-Date: Mon, 08 Jan 2024 05:32:36 +0000
-Message-ID: <269633.rc1444184329@nixpkgs.nixlore.dev>
-In-Reply-To: <269633.rc1444176311@nixpkgs.nixlore.dev>
-References: <269633@nixpkgs.nixlore.dev> <269633.rc1444176311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildMozillaMach: addon signing and sideloading fixes
+Date: Mon, 08 Jan 2024 16:11:09 +0000
+Message-ID: <269817.c1881380993@nixpkgs.nixlore.dev>
+In-Reply-To: <269817@nixpkgs.nixlore.dev>
+References: <269817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269633#discussion_r1444184329
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269817#issuecomment-1881380993
+X-GitHub-Login: hirenashah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
-> @@ -1,127 +1,77 @@
-> [...]
-> +    hatchling
->    ];
->  
->    propagatedBuildInputs = [
-> -    devtools
-> -    pyupgrade
-> +    annotated-types
-> +    pydantic-core
-
-https://github.com/pydantic/pydantic/blob/main/pyproject.toml#L68
+@mweinelt Can this get merged? I'm waiting on it for a few machines I manage.

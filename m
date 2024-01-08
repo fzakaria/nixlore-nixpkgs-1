@@ -1,113 +1,111 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] fcitx5-skk: build for both qt versions
-Date: Mon, 08 Jan 2024 21:16:03 +0000
-Message-ID: <279683.patch.0b5b74bbeb4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] fcitx5-unikey: build for both qt versions
+Date: Mon, 08 Jan 2024 21:16:04 +0000
+Message-ID: <279683.patch.51f1291ea509@nixpkgs.nixlore.dev>
 In-Reply-To: <279683@nixpkgs.nixlore.dev>
 References: <279683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279683/commits/0b5b74bbeb4b881b2d4e9c4fb87fcca72fe99301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279683/commits/51f1291ea5091d226228255beb2adf6a9ea04fb6
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix | 8 +++++---
- pkgs/top-level/aliases.nix                    | 2 ++
- pkgs/top-level/all-packages.nix               | 6 +-----
- pkgs/top-level/qt5-packages.nix               | 2 ++
- pkgs/top-level/qt6-packages.nix               | 2 ++
- 5 files changed, 12 insertions(+), 8 deletions(-)
+ .../inputmethods/fcitx5/fcitx5-unikey.nix     | 20 ++++++++++++++++---
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 --
+ pkgs/top-level/qt5-packages.nix               |  2 ++
+ pkgs/top-level/qt6-packages.nix               |  2 ++
+ 5 files changed, 22 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
-index 3bb5f66a5148..6cfced6a632e 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
-@@ -10,7 +10,6 @@
- , libskk
- , qtbase
- , skk-dicts
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
+index d2d02843c93e..a1a077264b3a 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
+@@ -6,7 +6,7 @@
+ , fcitx5
+ , fcitx5-qt
+ , gettext
 -, wrapQtAppsHook
- , enableQt ? false
++, qtbase
  }:
  
-@@ -30,7 +29,7 @@ stdenv.mkDerivation rec {
-     extra-cmake-modules
-     gettext
-     pkg-config
--  ] ++ lib.optional enableQt wrapQtAppsHook;
-+  ];
- 
-   buildInputs = [
-     fcitx5
-@@ -41,10 +40,13 @@ stdenv.mkDerivation rec {
-   ];
- 
-   cmakeFlags = [
--    "-DENABLE_QT=${toString enableQt}"
-+    (lib.cmakeBool "ENABLE_QT" enableQt)
-+    (lib.cmakeBool "USE_QT6" (lib.versions.major qtbase.version == "6"))
-     "-DSKK_DEFAULT_PATH=${skk-dicts}/share/SKK-JISYO.L"
-   ];
- 
-+  dontWrapQtApps = true;
-+
-   meta = with lib; {
-     description = "Input method engine for Fcitx5, which uses libskk as its backend";
-     homepage = "https://github.com/fcitx/fcitx5-skk";
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index b8c60841bb76..a5296a47bd51 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -321,6 +321,8 @@ mapAliases ({
-   fcitx-engines = throw "fcitx-engines is deprecated, please use fcitx5 instead."; # Added 2023-03-13
-   fcitx-configtool = throw "fcitx-configtool is deprecated, please use fcitx5 instead."; # Added 2023-03-13
- 
-+  fcitx5-skk-qt = libsForQt5.fcitx5-skk-qt; # Added 2024-03-01
-+
-   ### G ###
- 
-   g4py = python3Packages.geant4; # Added 2020-06-06
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eb3c504e945b..c661f92d8570 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8056,11 +8056,7 @@ with pkgs;
-     };
+ stdenv.mkDerivation rec {
+@@ -20,9 +20,23 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-wrsA0gSexOZgsJunozt49GyP9R3Xe2Aci7Q8p3zAM9Q=";
    };
  
--  fcitx5-skk = libsForQt5.callPackage ../tools/inputmethods/fcitx5/fcitx5-skk.nix { };
+-  nativeBuildInputs = [ cmake extra-cmake-modules wrapQtAppsHook ];
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++  ];
+ 
+-  buildInputs = [ fcitx5 fcitx5-qt gettext ];
++  buildInputs = [
++    qtbase
++    fcitx5
++    fcitx5-qt
++    gettext
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "USE_QT6" (lib.versions.major qtbase.version == "6"))
++  ];
++
++  dontWrapQtApps = true;
+ 
+   meta = with lib; {
+     description = "Unikey engine support for Fcitx5";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a5296a47bd51..a66e3da5a316 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -322,6 +322,7 @@ mapAliases ({
+   fcitx-configtool = throw "fcitx-configtool is deprecated, please use fcitx5 instead."; # Added 2023-03-13
+ 
+   fcitx5-skk-qt = libsForQt5.fcitx5-skk-qt; # Added 2024-03-01
++  fcitx5-unikey = libsForQt5.fcitx5-unikey; # Added 2024-03-01
+ 
+   ### G ###
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c661f92d8570..191e8b385428 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8058,8 +8058,6 @@ with pkgs;
+ 
+   fcitx5-skk = qt6Packages.callPackage ../tools/inputmethods/fcitx5/fcitx5-skk.nix { };
+ 
+-  fcitx5-unikey = libsForQt5.callPackage ../tools/inputmethods/fcitx5/fcitx5-unikey.nix { };
 -
--  fcitx5-skk-qt = fcitx5-skk.override {
--    enableQt = true;
--  };
-+  fcitx5-skk = qt6Packages.callPackage ../tools/inputmethods/fcitx5/fcitx5-skk.nix { };
+   fcitx5-configtool = libsForQt5.callPackage ../tools/inputmethods/fcitx5/fcitx5-configtool.nix { };
  
-   fcitx5-unikey = libsForQt5.callPackage ../tools/inputmethods/fcitx5/fcitx5-unikey.nix { };
- 
+   fcitx5-anthy = callPackage ../tools/inputmethods/fcitx5/fcitx5-anthy.nix { };
 diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index e6d5aab36956..f00d65d22488 100644
+index f00d65d22488..bfde2a2c79ef 100644
 --- a/pkgs/top-level/qt5-packages.nix
 +++ b/pkgs/top-level/qt5-packages.nix
-@@ -100,6 +100,8 @@ in (noExtraAttrs (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdP
+@@ -102,6 +102,8 @@ in (noExtraAttrs (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdP
  
-   fcitx5-qt = callPackage ../tools/inputmethods/fcitx5/fcitx5-qt.nix { };
+   fcitx5-skk-qt = callPackage ../tools/inputmethods/fcitx5/fcitx5-skk.nix { enableQt = true; };
  
-+  fcitx5-skk-qt = callPackage ../tools/inputmethods/fcitx5/fcitx5-skk.nix { enableQt = true; };
++  fcitx5-unikey = callPackage ../tools/inputmethods/fcitx5/fcitx5-unikey.nix { };
 +
    futuresql = callPackage ../development/libraries/futuresql { };
  
    qgpgme = callPackage ../development/libraries/gpgme { };
 diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
-index 68f73dad7634..d99ad26aa2fc 100644
+index d99ad26aa2fc..992b8be11825 100644
 --- a/pkgs/top-level/qt6-packages.nix
 +++ b/pkgs/top-level/qt6-packages.nix
-@@ -34,6 +34,8 @@ makeScopeWithSplicing' {
+@@ -36,6 +36,8 @@ makeScopeWithSplicing' {
  
-   fcitx5-qt = callPackage ../tools/inputmethods/fcitx5/fcitx5-qt.nix { };
+   fcitx5-skk-qt = callPackage ../tools/inputmethods/fcitx5/fcitx5-skk.nix { enableQt = true; };
  
-+  fcitx5-skk-qt = callPackage ../tools/inputmethods/fcitx5/fcitx5-skk.nix { enableQt = true; };
++  fcitx5-unikey = callPackage ../tools/inputmethods/fcitx5/fcitx5-unikey.nix { };
 +
    kdsoap = callPackage ../development/libraries/kdsoap { };
  

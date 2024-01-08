@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.notifications-python-client: 8.1.0 -> 9.0.0
-Date: Mon, 08 Jan 2024 09:46:45 +0000
-Message-ID: <279557.c1880669833@nixpkgs.nixlore.dev>
-In-Reply-To: <279557@nixpkgs.nixlore.dev>
-References: <279557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.image-nvim: correct magick dependency
+Date: Mon, 08 Jan 2024 09:51:04 +0000
+Message-ID: <279564.c1880675987@nixpkgs.nixlore.dev>
+In-Reply-To: <279564@nixpkgs.nixlore.dev>
+References: <279564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279557#issuecomment-1880669833
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279564#issuecomment-1880675987
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279557` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.notifications-python-client
-- python310Packages.notifications-python-client.dist
-- python311Packages.notifications-python-client
-- python311Packages.notifications-python-client.dist
+In the end, I left the patch and now the plugin works fine.

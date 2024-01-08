@@ -1,15 +1,26 @@
-From: "shard77" <shard77@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bytecode-viewer: init at 2.12
-Date: Mon, 08 Jan 2024 11:45:37 +0000
-Message-ID: <278498.c1880847385@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jan 2024 12:17:48 +0000
+Message-ID: <278498.c1880892270@nixpkgs.nixlore.dev>
 In-Reply-To: <278498@nixpkgs.nixlore.dev>
 References: <278498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278498#issuecomment-1880847385
-X-GitHub-Login: shard77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278498#issuecomment-1880892270
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OPNA2608 I've gone through some PRs and the issue you've mentioned, from what I see, they add the maven enforcer plugin to create a rule for versioning and make sure that the plugins/deps have pinned versioning. I've added the enforcer plugin, created the rule and made sure that my plugins/deps are versioned, but I'm still questioning about the determinism of the `<repositories>` section, it does not seem like it is, since it only contains `id` and `url`. Do you have any recommendations/insights on what could be applied? I couldn't find an example on other PRs. Also, is there anything else to patch concerning the non-determinism?
+> I'm still questioning about the determinism of the `<repositories>` section, it does not seem like it is, since it only contains `id` and `url`
+
+As long as all dependencies the project depends on are appropriately pinned to a `<version>`, then the `<repositories>` should be fine. If those remotes deliver different contents for the same package release at different times then… I'm not sure what else you could do about that, aside from reuploading fixed versions somewhere else.
+
+> Also, is there anything else to patch concerning the non-determinism?
+
+Nothing further for determinism of the dependency fetching AFAICT. Looking at one of the fixes from the issue, I think
+```nix
+  # fix jar timestamps for reproducibility
+  mvnParameters = "-Dproject.build.outputTimestamp=1980-01-01T00:00:02Z";
+```
+would also help with making sure that the resulting jar passes a rebuild test with `nix-build -A bytecode-viewer --check`.

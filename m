@@ -1,22 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.epion: init at 0.0.1
-Date: Mon, 08 Jan 2024 20:02:08 +0000
-Message-ID: <279665.c1881739294@nixpkgs.nixlore.dev>
-In-Reply-To: <279665@nixpkgs.nixlore.dev>
-References: <279665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mcomix: 2.2.1 -> 3.0.0
+Date: Mon, 08 Jan 2024 20:11:08 +0000
+Message-ID: <279598.rc1445276303@nixpkgs.nixlore.dev>
+In-Reply-To: <279598.rc1445070629@nixpkgs.nixlore.dev>
+References: <279598@nixpkgs.nixlore.dev> <279598.rc1445070629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279665#issuecomment-1881739294
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279598#discussion_r1445276303
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279665` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/mc/mcomix/package.nix b/pkgs/by-name/mc/mcomix/package.nix
+> @@ -8,37 +8,53 @@
+> [...]
+> -  version = "2.2.1";
+> +  version = "3.0.0";
+> +  pyproject = true;
+>  
+>    src = fetchurl {
+> -    url = "mirror://sourceforge/mcomix/${pname}-${version}.tar.gz";
+> -    hash = "sha256-fmnlPhNCN6YR3lW2YCMEAbEiWVigcfFDq1tDQ1eTNkA=";
+> +    url = "mirror://sourceforge/mcomix/mcomix-${version}.tar.gz";
 
-  4 packages built:
-
-- python310Packages.epion
-- python310Packages.epion.dist
-- python311Packages.epion
-- python311Packages.epion.dist
+Also
+https://github.com/NixOS/nixpkgs/issues/277994

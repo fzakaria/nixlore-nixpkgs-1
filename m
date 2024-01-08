@@ -1,20 +1,26 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking issue: ensure `strictDeps = true`
-Date: Mon, 08 Jan 2024 19:25:11 +0000
-Message-ID: <279658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.types-mock: 5.1.0.3 -> 5.1.0.20240106
+Date: Mon, 08 Jan 2024 19:26:50 +0000
+Message-ID: <279646.c1881694104@nixpkgs.nixlore.dev>
+In-Reply-To: <279646@nixpkgs.nixlore.dev>
+References: <279646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279658
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279646#issuecomment-1881694104
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Among other confusing corners of Nixpkgs is that `strictDeps` attribute.
+Result of `nixpkgs-review pr 279646` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I believe we should set it to true always when possible and explain why it needed to be set as false.
+  8 packages built:
 
-However I have few to no experience on Nixpkgs internals.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/279658
+- python310Packages.tabcmd
+- python310Packages.tabcmd.dist
+- python310Packages.types-mock
+- python310Packages.types-mock.dist
+- python311Packages.tabcmd
+- python311Packages.tabcmd.dist
+- python311Packages.types-mock
+- python311Packages.types-mock.dist

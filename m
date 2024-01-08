@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pygame-sdl2: rename from pygame_sdl2
-Date: Mon, 08 Jan 2024 17:46:24 +0000
-Message-ID: <279396.merged.1704735984@nixpkgs.nixlore.dev>
-In-Reply-To: <279396@nixpkgs.nixlore.dev>
-References: <279396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] checkpointBuildTools: mkCheckpointedBuild -> mkCheckpointBuild
+Date: Mon, 08 Jan 2024 17:49:55 +0000
+Message-ID: <279487.r1809701586@nixpkgs.nixlore.dev>
+In-Reply-To: <279487@nixpkgs.nixlore.dev>
+References: <279487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279396
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279487#pullrequestreview-1809701586
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b817555a443dc727a8c2d5aaf02ec64dab41eb61.
+Approved.
+
+(CI failure is unrelated)
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

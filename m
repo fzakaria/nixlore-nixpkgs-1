@@ -1,69 +1,33 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_6_7: init at 6.7
-Date: Mon, 08 Jan 2024 07:21:09 +0000
-Message-ID: <279531.patch.549529d55489@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/bcachefs: use linuxPackages_latest
+Date: Mon, 08 Jan 2024 07:21:10 +0000
+Message-ID: <279531.patch.ef190570b863@nixpkgs.nixlore.dev>
 In-Reply-To: <279531@nixpkgs.nixlore.dev>
 References: <279531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279531/commits/549529d5548919eb85c12dfce536643b9015e0ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279531/commits/ef190570b8639a8d96c2e1cd25be117d79d5d5ef
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json |  4 ++++
- pkgs/top-level/linux-kernels.nix               | 11 ++++++++++-
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ nixos/modules/tasks/filesystems/bcachefs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 836d1a359589..515fbed1636c 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -30,5 +30,9 @@
-     "6.6": {
-         "version": "6.6.10",
-         "hash": "sha256:0v2l0l90w7scv7bxkxxjgqnay0fjh678k9gdlgycgbh9q7j2grly"
-+    },
-+    "6.7": {
-+        "version": "6.7",
-+        "hash": "sha256:0s8hbcsg7fdvspqam8kzcxygjsznr4zfi60nqgc81l3n4m518cgg"
+diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
+index e771b706bece..fdb149a3d9a1 100644
+--- a/nixos/modules/tasks/filesystems/bcachefs.nix
++++ b/nixos/modules/tasks/filesystems/bcachefs.nix
+@@ -123,8 +123,8 @@ in
+       inherit assertions;
+       # needed for systemd-remount-fs
+       system.fsPackages = [ pkgs.bcachefs-tools ];
+-      # FIXME: Replace this with `linuxPackages_latest` when 6.7 is released, remove this line when the LTS version is at least 6.7
+-      boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_testing;
++      # FIXME: Remove this line when the default kernel has bcachefs
++      boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
+       systemd.services = lib.mapAttrs' (mkUnits "") (lib.filterAttrs (n: fs: (fs.fsType == "bcachefs") && (!utils.fsNeededForBoot fs)) config.fileSystems);
      }
- }
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 0783f358a4a6..92e527c735a8 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -185,6 +185,14 @@ in {
-       ];
-     };
  
-+    linux_6_7 = callPackage ../os-specific/linux/kernel/mainline.nix {
-+      branch = "6.7";
-+      kernelPatches = [
-+        kernelPatches.bridge_stp_helper
-+        kernelPatches.request_key_helper
-+      ];
-+    };
-+
-     linux_testing = let
-       testing = callPackage ../os-specific/linux/kernel/mainline.nix {
-         # A special branch that tracks the kernel under the release process
-@@ -586,6 +594,7 @@ in {
-     linux_6_1 = recurseIntoAttrs (packagesFor kernels.linux_6_1);
-     linux_6_5 = recurseIntoAttrs (packagesFor kernels.linux_6_5);
-     linux_6_6 = recurseIntoAttrs (packagesFor kernels.linux_6_6);
-+    linux_6_7 = recurseIntoAttrs (packagesFor kernels.linux_6_7);
-     __attrsFailEvaluation = true;
-   } // lib.optionalAttrs config.allowAliases {
-     linux_4_9 = throw "linux 4.9 was removed because it will reach its end of life within 22.11"; # Added 2022-11-08
-@@ -650,7 +659,7 @@ in {
-   packageAliases = {
-     linux_default = packages.linux_6_1;
-     # Update this when adding the newest kernel major version!
--    linux_latest = packages.linux_6_6;
-+    linux_latest = packages.linux_6_7;
-     linux_mptcp = throw "'linux_mptcp' has been moved to https://github.com/teto/mptcp-flake";
-     linux_rt_default = packages.linux_rt_5_4;
-     linux_rt_latest = packages.linux_rt_6_1;

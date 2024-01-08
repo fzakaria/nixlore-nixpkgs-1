@@ -1,17 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdal: 2.5.6 -> 2.6.2
-Date: Mon, 08 Jan 2024 16:18:45 +0000
-Message-ID: <273948.c1881395938@nixpkgs.nixlore.dev>
-In-Reply-To: <273948@nixpkgs.nixlore.dev>
-References: <273948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] heimdal: 7.8.0 -> 7.8.0-unstable-2023-11-29, large cleanup
+Date: Mon, 08 Jan 2024 18:50:48 +0000
+Message-ID: <273807.c1881643315@nixpkgs.nixlore.dev>
+In-Reply-To: <273807@nixpkgs.nixlore.dev>
+References: <273807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273948#issuecomment-1881395938
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273807#issuecomment-1881643315
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we merge this to staging-next?
+Hmm, same test fails merging c97390760ba69438203f7dc9ed9b093f3ad708b7 into master.
 
-@jtojnar , this PR is ready for review now.
+https://gist.github.com/2xsaiko/2beea4b9638225b23e477f63e7bd9987

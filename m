@@ -1,34 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/top-level/release.nix: drop already removed `llvmPackages_7` mention
-Date: Mon, 08 Jan 2024 10:40:03 +0000
-Message-ID: <279579.patch.b227d7851b5b@nixpkgs.nixlore.dev>
-In-Reply-To: <279579@nixpkgs.nixlore.dev>
-References: <279579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komga: 1.9.2 -> 1.10.0
+Date: Mon, 08 Jan 2024 10:48:17 +0000
+Message-ID: <279561.r1808748371@nixpkgs.nixlore.dev>
+In-Reply-To: <279561@nixpkgs.nixlore.dev>
+References: <279561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279579/commits/b227d7851b5b38ccbe5eef1b8fedf57981a115ee
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279561#pullrequestreview-1808748371
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the entries are in comments.
----
- pkgs/top-level/release.nix | 4 ----
- 1 file changed, 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index f2b38b4a8964..fd05bae549f4 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -158,10 +158,6 @@ let
-               jobs.tests.cc-wrapper.llvmPackages.libcxx.x86_64-linux
-               jobs.tests.cc-wrapper.llvmPackages_6.clang.x86_64-linux
-               jobs.tests.cc-wrapper.llvmPackages_6.libcxx.x86_64-linux
--              jobs.tests.cc-wrapper.llvmPackages_7.clang.x86_64-linux
--              jobs.tests.cc-wrapper.llvmPackages_7.libcxx.x86_64-linux
--              jobs.tests.cc-wrapper.llvmPackages_7.clang.x86_64-linux
--              jobs.tests.cc-wrapper.llvmPackages_7.libcxx.x86_64-linux
-               jobs.tests.cc-multilib-gcc.x86_64-linux
-               jobs.tests.cc-multilib-clang.x86_64-linux
-               jobs.tests.stdenv-inputs.x86_64-linux
+Reviewed-by: GovanifY <GovanifY@users.noreply.github.com>

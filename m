@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kgeotag: 1.4.0 -> 1.5.0
-Date: Mon, 08 Jan 2024 05:04:39 +0000
-Message-ID: <278852.merged.1704690279@nixpkgs.nixlore.dev>
-In-Reply-To: <278852@nixpkgs.nixlore.dev>
-References: <278852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bootspec: do not render initrd secrets needlessly
+Date: Mon, 08 Jan 2024 05:09:40 +0000
+Message-ID: <278609.c1880393070@nixpkgs.nixlore.dev>
+In-Reply-To: <278609@nixpkgs.nixlore.dev>
+References: <278609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278852
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278609#issuecomment-1880393070
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03564f172b2eed98473dc6897f9ced4b9bc5dac0.
+Yeah, unfortunately, the code before was not honoring bootspec "optional" field of `initrdSecrets`, so now that we are producing bootspec without initrd secrets, all previous code of the systemd boot builder is failing.
+
+I'm not sure if there's a way to forward fix previous commits as it's generational-based.

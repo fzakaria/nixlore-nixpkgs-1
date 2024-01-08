@@ -1,17 +1,24 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3a: 2.0.1 -> 2.1.1
-Date: Mon, 08 Jan 2024 11:22:07 +0000
-Message-ID: <279482.r1808848803@nixpkgs.nixlore.dev>
-In-Reply-To: <279482@nixpkgs.nixlore.dev>
-References: <279482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.google-cloud-container: 2.36.0 -> 2.37.0
+Date: Mon, 08 Jan 2024 11:25:01 +0000
+Message-ID: <279169.c1880820089@nixpkgs.nixlore.dev>
+In-Reply-To: <279169@nixpkgs.nixlore.dev>
+References: <279169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279482#pullrequestreview-1808848803
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279169#issuecomment-1880820089
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 279169` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
+  6 packages built:
+
+- gcp-scanner
+- gcp-scanner.dist
+- python310Packages.google-cloud-container
+- python310Packages.google-cloud-container.dist
+- python311Packages.google-cloud-container
+- python311Packages.google-cloud-container.dist

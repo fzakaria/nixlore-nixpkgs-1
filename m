@@ -1,17 +1,18 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clippy not working for cross targets
-Date: Mon, 08 Jan 2024 08:57:30 +0000
-Message-ID: <278508.c1880598498@nixpkgs.nixlore.dev>
-In-Reply-To: <278508@nixpkgs.nixlore.dev>
-References: <278508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
+Date: Mon, 08 Jan 2024 09:05:51 +0000
+Message-ID: <278454.c1880610611@nixpkgs.nixlore.dev>
+In-Reply-To: <278454@nixpkgs.nixlore.dev>
+References: <278454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278508#issuecomment-1880598498
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#issuecomment-1880610611
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note the path used in LD_LIBRARY_PATH which is also in the output from clippy-driver --print=sysroot:
+@ambroisie No worries, as it's my first contribution, I prefer that you really look closely at what I attempt to merge :sweat_smile:
+@fleaz I am having some issues regarding ingredient parsing, I'm gonna look at this, it seams like a missing dependency
 
-do not be fooled by the name. With the cross compilation optimization rustc the $target- prefix can not be relied upon. You'd have to actually check the contents of that store path to be sure it does not contain the cross std library.
+EDIT: It also requires a runtime dependency to https://github.com/mealie-recipes/crfpp , taking care of this now ...

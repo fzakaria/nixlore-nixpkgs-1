@@ -1,55 +1,108 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "Bryan Lai" <bryanlais@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] checkpointBuildTools: mkCheckpointedBuild -> mkCheckpointBuild
-Date: Mon, 08 Jan 2024 01:50:17 +0000
-Message-ID: <279487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] checkpointBuildTools: mkCheckpointedBuild -> mkCheckpointBuild
+Date: Mon, 08 Jan 2024 01:50:18 +0000
+Message-ID: <279487.patch.df62c3c87f35@nixpkgs.nixlore.dev>
+In-Reply-To: <279487@nixpkgs.nixlore.dev>
+References: <279487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279487/commits/df62c3c87f35cd50d6ee20ea92900bb03ad827c9
 X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+All other functions are in the form of `*{c,C}heckpointBuild*`, so we
+deprecate the `mkCheckpointedBuild` function in favor of `mkCheckpointBuild`.
 
-This PR follows from https://github.com/NixOS/nixpkgs/pull/167670#issuecomment-1880066916 @messemar.
-
-All other functions in `checkpointBuildTools` are in the form of `*CheckpointBuild*` without the `ed`, so we trade the `mkCheckpointedBuild` name in favor of `mkCheckpointBuild` for a uniformed look (and link `mkCheckpointedBuild` to `mkCheckpointBuild` with a `lib.warn "deprecated",` although [currently there is no such usage yet in nixpkgs](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+mkCheckpointedBuild&type=code)).
-
-Also, apply suggestions from @phip1611 and @infinisil that did not make into the last PR.
-
-**Note:** https://github.com/NixOS/nixpkgs/pull/167670#discussion_r1052295282 actually does not work: the `sourceDifference.patch` file gets deleted by `rm -r *` in the subshell (yeah shell is weird and surprising, as usual!). Instead, we use `mktemp` to create a temporary file to store the patch. The downside of this is that the patch size is limited by the size of `/tmp`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also address some inconsistencies in the docs: some `buildOutput` should
+actually be `incrementalBuildArtifacts`.
 ---
+ doc/build-helpers/special/checkpoint-build.section.md |  2 +-
+ pkgs/build-support/checkpoint-build.nix               | 10 +++++++---
+ pkgs/test/checkpointBuild/default.nix                 |  4 ++--
+ pkgs/test/default.nix                                 |  2 +-
+ 4 files changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279487
-base-commit: c360b497043731eceab5fabed0a456028a97f036
+diff --git a/doc/build-helpers/special/checkpoint-build.section.md b/doc/build-helpers/special/checkpoint-build.section.md
+index 5f01e699b947..676f04aa7a4e 100644
+--- a/doc/build-helpers/special/checkpoint-build.section.md
++++ b/doc/build-helpers/special/checkpoint-build.section.md
+@@ -18,7 +18,7 @@ changedVBox = pkgs.virtualbox.overrideAttrs (old: {
+   src = path/to/vbox/sources;
+ }
+ ```
+-  - use `mkCheckpointedBuild changedVBox buildOutput`
++  - use `mkCheckpointBuild changedVBox incrementalBuildArtifacts`
+   - enjoy shorter build times
+ 
+ ## Example {#sec-checkpoint-build-example}
+diff --git a/pkgs/build-support/checkpoint-build.nix b/pkgs/build-support/checkpoint-build.nix
+index e08dde353e89..5876202b0bd0 100644
+--- a/pkgs/build-support/checkpoint-build.nix
++++ b/pkgs/build-support/checkpoint-build.nix
+@@ -14,7 +14,7 @@ rec {
+     *   changedVBox = pkgs.virtuabox.overrideAttrs (old: {
+     *      src = path/to/vbox/sources;
+     *   }
+-    * - use `mkCheckpointedBuild changedVBox buildOutput`
++    * - use `mkCheckpointBuild changedVBox incrementalBuildArtifacts`
+     * - enjoy shorter build times
+   */
+   prepareCheckpointBuild = drv: drv.overrideAttrs (old: {
+@@ -49,9 +49,9 @@ rec {
+     * Usage:
+     * let
+     *   checkpointArtifacts = prepareCheckpointBuild drv
+-    * in mkCheckpointedBuild drv checkpointArtifacts
++    * in mkCheckpointBuild drv checkpointArtifacts
+   */
+-  mkCheckpointedBuild = drv: previousBuildArtifacts: drv.overrideAttrs (old: {
++  mkCheckpointBuild = drv: previousBuildArtifacts: drv.overrideAttrs (old: {
+     # The actual checkpoint build phase.
+     # We compare the changed sources from a previous build with the current and create a patch
+     # Afterwards we clean the build directory to copy the previous output files (Including the sources)
+@@ -66,4 +66,8 @@ rec {
+       patch -p 1 -i sourceDifference.patch
+     '';
+   });
++
++  mkCheckpointedBuild = pkgs.lib.warn
++    "`mkCheckpointedBuild` is deprecated, use `mkCheckpointBuild` instead!"
++    mkCheckpointBuild;
+ }
+diff --git a/pkgs/test/checkpointBuild/default.nix b/pkgs/test/checkpointBuild/default.nix
+index 4a59760230a6..923726264099 100644
+--- a/pkgs/test/checkpointBuild/default.nix
++++ b/pkgs/test/checkpointBuild/default.nix
+@@ -10,7 +10,7 @@ let
+       patch -p1 < ${./hello.patch}
+     '';
+   });
+-  checkpointBuiltHello = checkpointBuildTools.mkCheckpointedBuild patchedHello baseHelloArtifacts;
++  checkpointBuiltHello = checkpointBuildTools.mkCheckpointBuild patchedHello baseHelloArtifacts;
+ 
+   checkpointBuiltHelloWithCheck = checkpointBuiltHello.overrideAttrs (old: {
+     doCheck = true;
+@@ -41,7 +41,7 @@ let
+     '';
+   });
+ 
+-  checkpointBuiltHelloWithRemovedFile = checkpointBuildTools.mkCheckpointedBuild patchedHelloRemoveFile baseHelloRemoveFileArtifacts;
++  checkpointBuiltHelloWithRemovedFile = checkpointBuildTools.mkCheckpointBuild patchedHelloRemoveFile baseHelloRemoveFileArtifacts;
+ in
+ stdenv.mkDerivation {
+   name = "patched-hello-returns-correct-output";
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index 1459e9c310da..30a284fd1fc3 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -113,7 +113,7 @@ with pkgs;
+ 
+   install-shell-files = callPackage ./install-shell-files {};
+ 
+-  checkpoint-build = callPackage ./checkpointBuild {};
++  checkpointBuildTools = callPackage ./checkpointBuild {};
+ 
+   kernel-config = callPackage ./kernel.nix {};
+ 

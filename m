@@ -1,27 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mcomix: 2.2.1 -> 3.0.0
-Date: Mon, 08 Jan 2024 17:46:50 +0000
-Message-ID: <279598.rc1445070629@nixpkgs.nixlore.dev>
-In-Reply-To: <279598.patch.42a3cb8ea4b1@nixpkgs.nixlore.dev>
-References: <279598@nixpkgs.nixlore.dev> <279598.patch.42a3cb8ea4b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-23.11] discord updates
+Date: Mon, 08 Jan 2024 17:47:54 +0000
+Message-ID: <279643.merged.1704736074@nixpkgs.nixlore.dev>
+In-Reply-To: <279643@nixpkgs.nixlore.dev>
+References: <279643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279598#discussion_r1445070629
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279643
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcomix/package.nix b/pkgs/by-name/mc/mcomix/package.nix
-> @@ -8,37 +8,53 @@
-> [...]
-> -  version = "2.2.1";
-> +  version = "3.0.0";
-> +  pyproject = true;
->  
->    src = fetchurl {
-> -    url = "mirror://sourceforge/mcomix/${pname}-${version}.tar.gz";
-> -    hash = "sha256-fmnlPhNCN6YR3lW2YCMEAbEiWVigcfFDq1tDQ1eTNkA=";
-> +    url = "mirror://sourceforge/mcomix/mcomix-${version}.tar.gz";
-
-why pname has been removed?
+Merged into release-23.11 as 12736b8e0a90e5f69051007d8a244137577885f4.

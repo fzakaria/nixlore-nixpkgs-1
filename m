@@ -1,39 +1,55 @@
-From: "zebreus" <zebreus@users.noreply.github.com>
+From: "Lennart" <lennarteichhorn@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] med: init at 3.10.1
-Date: Mon, 08 Jan 2024 15:21:43 +0000
-Message-ID: <279618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] med: init at 3.10.1
+Date: Mon, 08 Jan 2024 15:21:44 +0000
+Message-ID: <279618.patch.7b3431e72ffa@nixpkgs.nixlore.dev>
+In-Reply-To: <279618@nixpkgs.nixlore.dev>
+References: <279618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279618/commits/7b3431e72ffa3e023a1802f5d3baf2e64ab67d1b
 X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[med](https://github.com/allencch/med) is a graphical memory scanner and editor similar to scanmem/gameconquerer. It offers more filter options than gameconquerer but is a bit slower and more unstable.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/me/med/package.nix | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/me/med/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279618
-base-commit: 0cfd293af3249b214085553e0ef053141f32099a
+diff --git a/pkgs/by-name/me/med/package.nix b/pkgs/by-name/me/med/package.nix
+new file mode 100644
+index 000000000000..5edc2e3201bd
+--- /dev/null
++++ b/pkgs/by-name/me/med/package.nix
+@@ -0,0 +1,30 @@
++{ stdenv, lib, qt6, fetchFromGitHub, cmake, pkg-config, jsoncpp, readline }:
++
++stdenv.mkDerivation rec {
++  pname = "med";
++  version = "3.10.1";
++
++  src = fetchFromGitHub {
++    owner = "allencch";
++    repo = "med";
++    rev = version;
++    sha256 = "sha256-m2lVRSNaklB0Xfqgtyc0lNWXfTD8wTWsE06eGv4FOBE=";
++  };
++
++  nativeBuildInputs = [ qt6.wrapQtAppsHook cmake pkg-config ];
++  buildInputs = [ qt6.qtbase qt6.qttools qt6.qtwayland jsoncpp readline ];
++
++  postPatch = ''
++    find . -type f -exec sed -i "s|/opt/med|$out/share/med|g" {} +
++  '';
++
++  meta = with lib; {
++    description = "GUI game memory scanner and editor";
++    homepage = "https://github.com/allencch/med";
++    changelog = "https://github.com/allencch/med/releases/tag/${version}";
++    maintainers = with maintainers; [ zebreus ];
++    platforms = platforms.linux;
++    license = licenses.bsd3;
++    mainProgram = "med";
++  };
++}

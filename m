@@ -1,15 +1,17 @@
-From: "hariroshan" <hariroshan@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Parcel fails to build on NixOS 23.11 channel
-Date: Mon, 08 Jan 2024 05:50:17 +0000
-Message-ID: <278462.closed.1704693017@nixpkgs.nixlore.dev>
-In-Reply-To: <278462@nixpkgs.nixlore.dev>
-References: <278462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dua: 2.24.2 -> 2.26.0
+Date: Mon, 08 Jan 2024 08:17:25 +0000
+Message-ID: <278520.r1808279327@nixpkgs.nixlore.dev>
+In-Reply-To: <278520@nixpkgs.nixlore.dev>
+References: <278520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278462
-X-GitHub-Login: hariroshan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278520#pullrequestreview-1808279327
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>

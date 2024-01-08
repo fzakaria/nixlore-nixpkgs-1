@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.hahomematic: 2024.1.0 -> 2024.1.3
-Date: Mon, 08 Jan 2024 16:42:27 +0000
-Message-ID: <279544.merged.1704732147@nixpkgs.nixlore.dev>
-In-Reply-To: <279544@nixpkgs.nixlore.dev>
-References: <279544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.meshtastic: 2.2.16 -> 2.2.17
+Date: Mon, 08 Jan 2024 16:42:42 +0000
+Message-ID: <279543.r1809587634@nixpkgs.nixlore.dev>
+In-Reply-To: <279543@nixpkgs.nixlore.dev>
+References: <279543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279543#pullrequestreview-1809587634
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02717d07cfbc7ebb51339816d974f368aa08ba01.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

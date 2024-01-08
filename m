@@ -1,68 +1,38 @@
-From: "MarwinKreuzig" <MarwinKreuzig@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: alacritty-theme
-Date: Mon, 08 Jan 2024 22:48:35 +0000
-Message-ID: <279707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.django-stubs: 4.2.6 -> 4.2.7, python311Packages.types-markdown: init at 3.5.0.20240106, python311Packages.django-stubs-ext: 4.2.5 -> 4.2.7
+Date: Mon, 08 Jan 2024 22:49:53 +0000
+Message-ID: <279699.c1881944714@nixpkgs.nixlore.dev>
+In-Reply-To: <279699@nixpkgs.nixlore.dev>
+References: <279699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279707
-X-GitHub-Login: MarwinKreuzig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279699#issuecomment-1881944714
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Result of `nixpkgs-review pr 279699` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Steps to reproduce the behavior:
-1. build `alacritty-theme`
+  20 packages built:
 
-### Build log
-
-```
-warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/28v4wdzdz8xnf5d61yfi2bymg3gmi17a-alacritty-theme.drv^*'
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-Running phase: unpackPhase
-unpacking source archive /nix/store/fspc2v4jrpfx30avp5aagfigq0vhy8pz-source
-source root is source/themes
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "installPhase" }
-Running phase: installPhase
-install: missing file operand
-Try 'install --help' for more information.
-```
-
-### Additional context
-
-The default.nix appears to still assume that the themes are yaml files. They were recently switched to the toml format.
-
-### Notify maintainers
-@nbraud 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/8ckiaa7f3lzzb6mqvr32kavbmwf8s8fg-nix-info
-copying path '/nix/store/8ckiaa7f3lzzb6mqvr32kavbmwf8s8fg-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.69, NixOS, 24.05 (Uakari), 24.05.20240102.bd645e8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/279707
+- python310Packages.django-stubs
+- python310Packages.django-stubs-ext
+- python310Packages.django-stubs-ext.dist
+- python310Packages.django-stubs.dist
+- python310Packages.djangorestframework-stubs
+- python310Packages.djangorestframework-stubs.dist
+- python310Packages.pyngo
+- python310Packages.pyngo.dist
+- python310Packages.types-markdown
+- python310Packages.types-markdown.dist
+- python311Packages.django-stubs
+- python311Packages.django-stubs-ext
+- python311Packages.django-stubs-ext.dist
+- python311Packages.django-stubs.dist
+- python311Packages.djangorestframework-stubs
+- python311Packages.djangorestframework-stubs.dist
+- python311Packages.pyngo
+- python311Packages.pyngo.dist
+- python311Packages.types-markdown
+- python311Packages.types-markdown.dist

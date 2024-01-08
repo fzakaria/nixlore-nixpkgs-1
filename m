@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "naturallaw777" <naturallaw777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.cstruct: 5.2 -> 5.3
-Date: Mon, 08 Jan 2024 17:12:06 +0000
-Message-ID: <279637.patch.31d1b744d365@nixpkgs.nixlore.dev>
-In-Reply-To: <279637@nixpkgs.nixlore.dev>
-References: <279637@nixpkgs.nixlore.dev>
+Subject: gnomeExtensions.systemd-manager outdated and crashes in Gnome 45.2 Wayland
+Date: Mon, 08 Jan 2024 17:13:34 +0000
+Message-ID: <279638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279637/commits/31d1b744d3651751fca90f63657a637a6f3a50d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279638
+X-GitHub-Login: naturallaw777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cstruct/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+After reboot, while systemd units are still loading, if user clicks on Systemd-Manger extension the entire DE will crash and Gnome will force a log out of that user.
 
-diff --git a/pkgs/development/python-modules/cstruct/default.nix b/pkgs/development/python-modules/cstruct/default.nix
-index 688fe787af2b..5c0baaf88f20 100644
---- a/pkgs/development/python-modules/cstruct/default.nix
-+++ b/pkgs/development/python-modules/cstruct/default.nix
-@@ -6,14 +6,14 @@
+Moreover, Systemd-Manager is at v14 when v15 is out from the developer.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Restart Computer
+2. After DE loads and user is logged in
+3. Click on Systemd-Manager (while the systemd units [custom added systemd units by the user into the extension] are still loading for example "bitcoind")
+4. DE crashes and forces log out
+
+### Expected behavior
+No crashing of DE and you should be able to see in Systemd-Manager the units that have not started without it crashing
+
+### Notify maintainers
+
+@piegamesde 
+
+### Metadata
+
+``` 
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.6.10, NixOS, 24.05 (Uakari), 24.05.20240106.46ae021`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
  
- buildPythonPackage rec {
-   pname = "cstruct";
--  version = "5.2";
-+  version = "5.3";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "andreax79";
-     repo = "python-cstruct";
--    rev = "v${version}";
--    hash = "sha256-Dwogf0mmxFyBV7tPsuKV6gMZLPSCm7YhzqgJNHpaPFA=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-VDJ0k3cOuHjckujf9yD1GVE+UM/Y9rjqhiq+MqGq2eM=";
-   };
- 
-   pythonImportsCheck = [
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279638

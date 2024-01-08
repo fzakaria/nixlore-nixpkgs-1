@@ -1,54 +1,68 @@
-From: "m1dugh" <m1dugh@users.noreply.github.com>
+From: "MarwinKreuzig" <MarwinKreuzig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GLIBC 2.38 linking error with fsanitize with nixpkgs/nixos-23.11
-Date: Mon, 08 Jan 2024 22:41:17 +0000
-Message-ID: <279706@nixpkgs.nixlore.dev>
+Subject: Build failure: alacritty-theme
+Date: Mon, 08 Jan 2024 22:48:35 +0000
+Message-ID: <279707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279706
-X-GitHub-Login: m1dugh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279707
+X-GitHub-Login: MarwinKreuzig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-With nixpkgs 23.11, when building a C project with automake using -fsanitize=address flags, a build error occurs involving `libstdc++`.
-
 ### Steps To Reproduce
+
 Steps to reproduce the behavior:
-1. Create a C project with automake
-2. Compile and link with -fsanitize=address
+1. build `alacritty-theme`
 
-### Observed behavior
+### Build log
+
 ```
-...
-/nix/store/1fn92b0783crypjcxvdv6ycmvi27by0j-binutils-2.40/bin/ld:
-/nix/store/myw67gkgayf3s2mniij7zwd79lxy8v0k-gcc-12.3.0-lib/lib/libstdc++.so.6:
-undefined reference to `__isoc23_strtoul@GLIBC_2.38'
-collect2: error: ld returned 1 exit status
+warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/28v4wdzdz8xnf5d61yfi2bymg3gmi17a-alacritty-theme.drv^*'
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+Running phase: unpackPhase
+unpacking source archive /nix/store/fspc2v4jrpfx30avp5aagfigq0vhy8pz-source
+source root is source/themes
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "installPhase" }
+Running phase: installPhase
+install: missing file operand
+Try 'install --help' for more information.
 ```
-
-### Expected behavior
-Proper linking not involving `libstdc++`.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
 
 ### Additional context
-Add any other context about the problem here.
+
+The default.nix appears to still assume that the themes are yaml files. They were recently switched to the toml format.
+
+### Notify maintainers
+@nbraud 
 
 ### Metadata
 
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
 ```console
 [user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/8ckiaa7f3lzzb6mqvr32kavbmwf8s8fg-nix-info
+copying path '/nix/store/8ckiaa7f3lzzb6mqvr32kavbmwf8s8fg-nix-info' from 'https://cache.nixos.org'...
  - system: `"x86_64-linux"`
- - host os: `Linux 6.1.45, NixOS, 23.05 (Stoat), 23.05.20230815.bfd953b`
+ - host os: `Linux 6.1.69, NixOS, 24.05 (Uakari), 24.05.20240102.bd645e8`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(user): `"home-manager-23.05.tar.gz"`
- - nixpkgs: `/nix/store/zq7ldyawbgkjhj0k0fphrds5dphm4ksy-source`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
-PS: This has been run using a flake running `nixpkgs/nixos-23.11`, despite the environment, and works properly in `nixpkgs/nixos-23.05`.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/279706
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279707

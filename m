@@ -1,39 +1,54 @@
 From: "Unidealistic Raccoon" <me@ursuslotor.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add unidealisticraccoon
-Date: Mon, 08 Jan 2024 19:40:26 +0000
-Message-ID: <279663.patch.5ad5ad8467f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] oxycards: init at unstable-2023-03-11
+Date: Mon, 08 Jan 2024 19:40:27 +0000
+Message-ID: <279663.patch.d2fb8cadf381@nixpkgs.nixlore.dev>
 In-Reply-To: <279663@nixpkgs.nixlore.dev>
 References: <279663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279663/commits/5ad5ad8467f3cec3e51dfcfaf2305fc69dbbe0dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279663/commits/d2fb8cadf381dec9fda2cd48762b4a188e126d3f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/ox/oxycards/package.nix | 29 ++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/ox/oxycards/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 26f6ef935e0c..b74672504b26 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19134,6 +19134,16 @@
-       fingerprint = "50D4 8796 0B86 3F05 4B6A  12F9 7426 06DE 766A C60C";
-     }];
-   };
-+  unidealisticraccoon = {
-+    name = "Unidealistic Raccoon";
-+    email = "me@ursuslotor.xyz";
-+    matrix = "@unidealisticraccoon:gitter.im";
-+    github = "UnidealisticRaccoon";
-+    githubId = 147833293;
-+    keys = [{
-+      fingerprint = "2764 AA78 791D 69DF 7E89  16D6 4080 2D09 19B2 FB7D";
-+    }];
+diff --git a/pkgs/by-name/ox/oxycards/package.nix b/pkgs/by-name/ox/oxycards/package.nix
+new file mode 100644
+index 000000000000..16207a6346aa
+--- /dev/null
++++ b/pkgs/by-name/ox/oxycards/package.nix
+@@ -0,0 +1,29 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, unstableGitUpdater
++}:
++
++rustPlatform.buildRustPackage {
++  pname = "oxycards";
++  version = "unstable-2023-03-11";
++
++  src = fetchFromGitHub {
++    owner = "BrookJeynes";
++    repo = "oxycards";
++    rev = "aef415f17ee30b6af897121091912e190b70537d";
++    hash = "sha256-YNqNNW7sozuWppuRoM8dfx+HaIuLvqriq7V0KJJJkGI=";
 +  };
-   uniquepointer = {
-     email = "uniquepointer@mailbox.org";
-     matrix = "@uniquepointer:matrix.org";
++
++  cargoHash = "sha256-0mA5OAWL8pNP3riu2lBmmvMtYIBJH6eNX3Ibp5ikNj4=";
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = with lib; {
++    description = "Oxycards is a quiz card application built within the terminal";
++    homepage = "https://github.com/BrookJeynes/oxycards";
++    license = licenses.mit;
++    maintainers = with maintainers; [ unidealisticraccoon ];
++    mainProgram = "oxycards";
++  };
++}

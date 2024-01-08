@@ -1,27 +1,28 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.11] linux_6_7: init
-Date: Mon, 08 Jan 2024 13:21:44 +0000
-Message-ID: <279602.rc1444627430@nixpkgs.nixlore.dev>
-In-Reply-To: <279602.patch.566bb906e578@nixpkgs.nixlore.dev>
-References: <279602@nixpkgs.nixlore.dev> <279602.patch.566bb906e578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mcomix: 2.2.1 -> 3.0.0
+Date: Mon, 08 Jan 2024 13:22:12 +0000
+Message-ID: <279598.rc1444628075@nixpkgs.nixlore.dev>
+In-Reply-To: <279598.rc1444618997@nixpkgs.nixlore.dev>
+References: <279598@nixpkgs.nixlore.dev> <279598.rc1444618997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279602#discussion_r1444627430
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279598#discussion_r1444628075
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-> @@ -114,15 +114,8 @@ in
+> diff --git a/pkgs/by-name/mc/mcomix/package.nix b/pkgs/by-name/mc/mcomix/package.nix
+> @@ -8,37 +8,53 @@
 > [...]
-> -      boot.kernelPackages = lib.mkDefault (
-> -        # FIXME: Remove warning after NixOS 23.11 is released
-> -        lib.warn "Please upgrade to Linux 6.7-rc1 or later: 'linuxPackages_testing_bcachefs' is deprecated. Use 'boot.kernelPackages = pkgs.linuxPackages_testing;' to silence this warning"
-> -        pkgs.linuxPackages_testing_bcachefs
-> -      );
-> -
-> +      # FIXME: Remove this line when the default kernel has bcachefs
-> +      boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
+> +  # Prevent double wrapping
+>    dontWrapGApps = true;
+>  
+>    preFixup = ''
+>      makeWrapperArgs+=(
+>        "''${gappsWrapperArgs[@]}"
+> -      "--prefix" "PATH" ":" "${lib.makeBinPath ([ p7zip lhasa mupdf ] ++ lib.optional (unrarSupport) unrar)}"
+> +      "--prefix" "PATH" ":" "${lib.makeBinPath ([ p7zip ] ++ lib.optional unrarSupport unrar)}"
 
-I think this is fine? We could maybe keep the warning but ehhhhhhh
+- `mupdf` was replaced with `pymupdf`
+- if `p7zip` is installed it is preferred over `lhasa`: https://sourceforge.net/p/mcomix/git/ci/master/tree/mcomix/archive_tools.py. So doesn't make sense to include both

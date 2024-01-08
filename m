@@ -1,32 +1,33 @@
-From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/by-name/v4/v4l2-to-ndi/package.nix
-Date: Mon, 08 Jan 2024 11:31:29 +0000
-Message-ID: <279586.patch.7c9ed8196298@nixpkgs.nixlore.dev>
-In-Reply-To: <279586@nixpkgs.nixlore.dev>
-References: <279586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.db-dtypes: 1.1.1 -> 1.2.0
+Date: Mon, 08 Jan 2024 11:35:17 +0000
+Message-ID: <279585.c1880833753@nixpkgs.nixlore.dev>
+In-Reply-To: <279585@nixpkgs.nixlore.dev>
+References: <279585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279586/commits/7c9ed8196298b2016ddb23e84824c05550623a1a
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279585#issuecomment-1880833753
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
----
- pkgs/by-name/v4/v4l2-to-ndi/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 279585` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/v4/v4l2-to-ndi/package.nix b/pkgs/by-name/v4/v4l2-to-ndi/package.nix
-index 52a57927659c..4912c362692b 100644
---- a/pkgs/by-name/v4/v4l2-to-ndi/package.nix
-+++ b/pkgs/by-name/v4/v4l2-to-ndi/package.nix
-@@ -55,7 +55,7 @@ stdenv.mkDerivation {
-       pinpox
-       MayNiklas
-     ];
--    mainProgram = "v4l2-to-ndi";
-+    mainProgram = "v4l2ndi";
-     platforms = platforms.linux;
-   };
- }
+  8 packages marked as broken and skipped:
+
+- python310Packages.dbt-bigquery
+- python310Packages.dbt-bigquery.dist
+- python310Packages.google-cloud-bigquery
+- python310Packages.google-cloud-bigquery.dist
+- python311Packages.dbt-bigquery
+- python311Packages.dbt-bigquery.dist
+- python311Packages.google-cloud-bigquery
+- python311Packages.google-cloud-bigquery.dist
+
+  4 packages built:
+
+- python310Packages.db-dtypes
+- python310Packages.db-dtypes.dist
+- python311Packages.db-dtypes
+- python311Packages.db-dtypes.dist

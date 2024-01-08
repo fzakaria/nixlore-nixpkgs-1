@@ -1,24 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.google-cloud-container: 2.36.0 -> 2.37.0
-Date: Mon, 08 Jan 2024 11:30:45 +0000
-Message-ID: <279169.c1880827728@nixpkgs.nixlore.dev>
-In-Reply-To: <279169@nixpkgs.nixlore.dev>
-References: <279169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add ebpf-usb python application
+Date: Mon, 08 Jan 2024 11:30:46 +0000
+Message-ID: <279488.rc1444481649@nixpkgs.nixlore.dev>
+In-Reply-To: <279488.rc1444121784@nixpkgs.nixlore.dev>
+References: <279488@nixpkgs.nixlore.dev> <279488.rc1444121784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279169#issuecomment-1880827728
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279488#discussion_r1444481649
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279169` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -11890,6 +11890,11 @@
+>      github = "Mephistophiles";
+>      githubId = 4850908;
+>    };
+> +  mevatron = {
+> +    name = "mevatron";
+> +    github = "mevatron";
+> +    githubId = 714585;
+> +  };
 
-  6 packages built:
-
-- gcp-scanner
-- gcp-scanner.dist
-- python310Packages.google-cloud-container
-- python310Packages.google-cloud-container.dist
-- python311Packages.google-cloud-container
-- python311Packages.google-cloud-container.dist
+This is not required.
+But it is still useful, so it is not wrong to ask.

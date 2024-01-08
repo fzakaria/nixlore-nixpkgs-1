@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.pyzabbix: init at 1.3.1
-Date: Mon, 08 Jan 2024 20:24:01 +0000
-Message-ID: <279669.c1881767203@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jan 2024 20:24:02 +0000
+Message-ID: <279669.c1881767233@nixpkgs.nixlore.dev>
 In-Reply-To: <279669@nixpkgs.nixlore.dev>
 References: <279669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279669#issuecomment-1881767203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279669#issuecomment-1881767233
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279669` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 279669` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   4 packages built:
 

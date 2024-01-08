@@ -1,19 +1,24 @@
-From: "sochotnicky" <sochotnicky@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tremotesf: 2.5.0 -> 2.6.0
-Date: Mon, 08 Jan 2024 18:15:01 +0000
-Message-ID: <279522.r1809737984@nixpkgs.nixlore.dev>
-In-Reply-To: <279522@nixpkgs.nixlore.dev>
-References: <279522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] apptainer: unbreak --nv
+Date: Mon, 08 Jan 2024 18:25:52 +0000
+Message-ID: <279235.rc1445114775@nixpkgs.nixlore.dev>
+In-Reply-To: <279235.patch.35b1062d5899@nixpkgs.nixlore.dev>
+References: <279235@nixpkgs.nixlore.dev> <279235.patch.35b1062d5899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279522#pullrequestreview-1809737984
-X-GitHub-Login: sochotnicky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279235#discussion_r1445114775
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/virtualization/libnvidia-container/default.nix b/pkgs/applications/virtualization/libnvidia-container/default.nix
 
-lgtm, things work as expected
+This currently breaks `virtualisation.docker.enableNvidia`:
 
-Reviewed-by: sochotnicky <sochotnicky@users.noreply.github.com>
+```
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error running hook #0: error running hook: exit status 1, stdout: , stderr: Auto-detected mode as 'legacy'
+nvidia-container-cli: ldcache error: open failed: /sbin/ldconfig: No such file or directory.  ...
+```
+
+...the cause is likely in the update, rather than in the patches

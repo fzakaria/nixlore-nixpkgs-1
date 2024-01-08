@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.11 -> 1.34.14
-Date: Mon, 08 Jan 2024 16:45:29 +0000
-Message-ID: <279555.merged.1704732329@nixpkgs.nixlore.dev>
-In-Reply-To: <279555@nixpkgs.nixlore.dev>
-References: <279555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] checkpointBuildTools: mkCheckpointedBuild -> mkCheckpointBuild
+Date: Mon, 08 Jan 2024 17:17:34 +0000
+Message-ID: <279487.rc1445035188@nixpkgs.nixlore.dev>
+In-Reply-To: <279487.rc1444447344@nixpkgs.nixlore.dev>
+References: <279487@nixpkgs.nixlore.dev> <279487.rc1444447344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279555
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279487#discussion_r1445035188
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdcf376111fe328f757a40d30baf64a155712da3.
+> diff --git a/pkgs/build-support/checkpoint-build.nix b/pkgs/build-support/checkpoint-build.nix
+> @@ -44,26 +48,31 @@ rec {
+> [...]
+> +      patch -p 1 -i "$sourceDifferencePatchFile"
+> +      rm "$sourceDifferencePatchFile"
+>      '';
+>    });
+> +
+> +  mkCheckpointedBuild = lib.warn
+> +    "`mkCheckpointedBuild` is deprecated, use `mkCheckpointBuild` instead!"
+> +    mkCheckpointBuild;
+
+Restored! I will mark this as resolved for now, but if you disagree, feel free to unresolve!

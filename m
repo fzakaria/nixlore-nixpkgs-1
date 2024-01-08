@@ -1,19 +1,22 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bytecode-viewer: init at 2.12
-Date: Mon, 08 Jan 2024 10:49:45 +0000
-Message-ID: <278498.r1808752665@nixpkgs.nixlore.dev>
-In-Reply-To: <278498@nixpkgs.nixlore.dev>
-References: <278498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dayon: make deterministic and clean up
+Date: Mon, 08 Jan 2024 11:11:53 +0000
+Message-ID: <278532.c1880801471@nixpkgs.nixlore.dev>
+In-Reply-To: <278532@nixpkgs.nixlore.dev>
+References: <278532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278498#pullrequestreview-1808752665
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278532#issuecomment-1880801471
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Changes:
+>
+> * use finalAttrs instead of rec
+> * use canonicalize-jars-hook (related issue:  https://github.com/NixOS/nixpkgs/issues/278518)
+> * manually install .desktop files, because the icon paths were broken
+> * add meta.mainProgram
 
-Awesome job
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+IMHO, this should be in the commit message body.

@@ -1,18 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lua-pam: init at unstable-2015-07-03
-Date: Sun, 07 Jan 2024 17:58:11 +0000
-Message-ID: <277393.c1880126683@nixpkgs.nixlore.dev>
-In-Reply-To: <277393@nixpkgs.nixlore.dev>
-References: <277393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] edgedb: 3.4.0 -> 4.0.2
+Date: Mon, 08 Jan 2024 01:02:56 +0000
+Message-ID: <277193.rc1444109419@nixpkgs.nixlore.dev>
+In-Reply-To: <277193.patch.ebb198fb483e@nixpkgs.nixlore.dev>
+References: <277193@nixpkgs.nixlore.dev> <277193.patch.ebb198fb483e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277393#issuecomment-1880126683
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277193#discussion_r1444109419
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage you requested a review, bur I.m not familiar with either of lua or pam. I'll happily merge if someone involved with these subsystems approves
+> diff --git a/pkgs/tools/networking/edgedb/default.nix b/pkgs/tools/networking/edgedb/default.nix
+> @@ -68,6 +68,6 @@ rustPlatform.buildRustPackage rec {
+>      description = "EdgeDB cli";
+>      homepage = "https://www.edgedb.com/docs/cli/index";
+>      license = with licenses; [ asl20 /* or */ mit ];
+> -    maintainers = [ maintainers.ranfdev ];
+> +    maintainers = with maintainers; [ahirner kirillrd];
 
-All right, sorry for the ping then.
- Thank you for your comments and suggestions anyway :)
+```suggestion
+    maintainers = with maintainers; [ ahirner kirillrdy ];
+```

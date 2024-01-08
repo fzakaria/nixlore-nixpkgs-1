@@ -1,34 +1,43 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.types-python-dateutil: 2.8.19.14 -> 2.8.19.20240106
-Date: Mon, 08 Jan 2024 10:38:30 +0000
-Message-ID: <279551.c1880751552@nixpkgs.nixlore.dev>
-In-Reply-To: <279551@nixpkgs.nixlore.dev>
-References: <279551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.types-requests: 2.31.0.10 -> 2.31.0.20240106
+Date: Mon, 08 Jan 2024 10:38:52 +0000
+Message-ID: <279553.c1880752079@nixpkgs.nixlore.dev>
+In-Reply-To: <279553@nixpkgs.nixlore.dev>
+References: <279553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279551#issuecomment-1880751552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279553#issuecomment-1880752079
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279551` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 279553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  16 packages built:
+  8 packages failed to build:
 
-- python310Packages.cirq
-- python310Packages.cirq-rigetti
-- python310Packages.cirq-rigetti.dist
-- python310Packages.cirq.dist
-- python310Packages.pyquil
-- python310Packages.pyquil.dist
-- python310Packages.types-python-dateutil
-- python310Packages.types-python-dateutil.dist
-- python311Packages.cirq
-- python311Packages.cirq-rigetti
-- python311Packages.cirq-rigetti.dist
-- python311Packages.cirq.dist
-- python311Packages.pyquil
-- python311Packages.pyquil.dist
-- python311Packages.types-python-dateutil
-- python311Packages.types-python-dateutil.dist
+- python310Packages.djangorestframework-stubs
+- python310Packages.djangorestframework-stubs.dist
+- python310Packages.pyarr
+- python310Packages.pyarr.dist
+- python311Packages.djangorestframework-stubs
+- python311Packages.djangorestframework-stubs.dist
+- python311Packages.pyarr
+- python311Packages.pyarr.dist
+
+  14 packages built:
+
+- gphotos-sync
+- gphotos-sync.dist
+- python310Packages.tabcmd
+- python310Packages.tabcmd.dist
+- python310Packages.types-requests
+- python310Packages.types-requests.dist
+- python310Packages.unstructured-api-tools
+- python310Packages.unstructured-api-tools.dist
+- python311Packages.tabcmd
+- python311Packages.tabcmd.dist
+- python311Packages.types-requests
+- python311Packages.types-requests.dist
+- python311Packages.unstructured-api-tools
+- python311Packages.unstructured-api-tools.dist

@@ -1,24 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pycfmodel: 0.21.1 -> 0.21.2
-Date: Mon, 08 Jan 2024 21:36:48 +0000
-Message-ID: <279688.c1881860694@nixpkgs.nixlore.dev>
-In-Reply-To: <279688@nixpkgs.nixlore.dev>
-References: <279688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unrar-free: init at 0.1.3
+Date: Mon, 08 Jan 2024 21:43:14 +0000
+Message-ID: <279653.rc1445375030@nixpkgs.nixlore.dev>
+In-Reply-To: <279653.rc1445315757@nixpkgs.nixlore.dev>
+References: <279653@nixpkgs.nixlore.dev> <279653.rc1445315757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279688#issuecomment-1881860694
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279653#discussion_r1445375030
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279688` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/un/unrar-free/package.nix b/pkgs/by-name/un/unrar-free/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +      special care has been taken to ensure it meets most user's needs.
+> +    '';
+> +    homepage = "https://gitlab.com/bgermann/unrar-free";
+> +    license = lib.licenses.gpl2Plus;
+> +    mainProgram = "unrar";
+> +    maintainers = with lib.maintainers; [ thiagokokada ];
+> +    platforms = lib.platforms.unix;
+> +    broken = stdenv.isDarwin;
 
-  6 packages built:
-
-- cfripper
-- cfripper.dist
-- python310Packages.pycfmodel
-- python310Packages.pycfmodel.dist
-- python311Packages.pycfmodel
-- python311Packages.pycfmodel.dist
+https://gitlab.com/bgermann/unrar-free/-/issues/4

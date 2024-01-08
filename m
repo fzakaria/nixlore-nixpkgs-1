@@ -1,34 +1,39 @@
 From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nltk_data: add snowball_data
-Date: Mon, 08 Jan 2024 20:41:21 +0000
-Message-ID: <279677.patch.74548117cdca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] paperless-ngx: add passthru.nltkData
+Date: Mon, 08 Jan 2024 20:41:22 +0000
+Message-ID: <279677.patch.3d195bb8598a@nixpkgs.nixlore.dev>
 In-Reply-To: <279677@nixpkgs.nixlore.dev>
 References: <279677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279677/commits/74548117cdca4a1f42bfdcbe3424b6ed84d3e541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279677/commits/3d195bb8598ac46b3316e9e3bff213ec020e7116
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is used in the NixOS module to build the NLTK data directory
 ---
- pkgs/tools/text/nltk_data/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/office/paperless-ngx/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/text/nltk_data/default.nix b/pkgs/tools/text/nltk_data/default.nix
-index 118598083d5d..6445dd8c06e2 100644
---- a/pkgs/tools/text/nltk_data/default.nix
-+++ b/pkgs/tools/text/nltk_data/default.nix
-@@ -48,6 +48,11 @@ lib.makeScope newScope (self: {
-     location = "taggers";
-     hash = "sha256-ilTs4HWPUoHxQb4kWEy3wJ6QsE/98+EQya44gtV2inw=";
-   });
-+  snowball_data = makeNltkDataPackage ({
-+    pname = "snowball_data";
-+    location = "stemmers";
-+    hash = "sha256-Y6LERPtaRbCtWmJCvMAd2xH02xdrevZBFNYvP9N4+3s=";
-+  });
-   stopwords = makeNltkDataPackage ({
-     pname = "stopwords";
-     location = "corpora";
+diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
+index ebd70eac7ea9..12f4a51c99ef 100644
+--- a/pkgs/applications/office/paperless-ngx/default.nix
++++ b/pkgs/applications/office/paperless-ngx/default.nix
+@@ -18,6 +18,7 @@
+ , xcbuild
+ , pango
+ , pkg-config
++, nltk-data
+ }:
+ 
+ let
+@@ -293,6 +294,7 @@ python.pkgs.buildPythonApplication rec {
+ 
+   passthru = {
+     inherit python path frontend;
++    nltkData = with nltk-data; [ punkt snowball_data stopwords ];
+     tests = { inherit (nixosTests) paperless; };
+   };
+ 

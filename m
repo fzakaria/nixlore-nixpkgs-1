@@ -1,24 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.google-cloud-container: 2.36.0 -> 2.37.0
-Date: Mon, 08 Jan 2024 11:25:01 +0000
-Message-ID: <279169.c1880820089@nixpkgs.nixlore.dev>
-In-Reply-To: <279169@nixpkgs.nixlore.dev>
-References: <279169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapserver: fix build with libxml2 2.12
+Date: Mon, 08 Jan 2024 11:25:05 +0000
+Message-ID: <279418.c1880820175@nixpkgs.nixlore.dev>
+In-Reply-To: <279418@nixpkgs.nixlore.dev>
+References: <279418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279169#issuecomment-1880820089
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279418#issuecomment-1880820175
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279169` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Do you mean keep using clang 15 by changing 
 
-  6 packages built:
+```
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27559,7 +27559,9 @@ with pkgs;
 
-- gcp-scanner
-- gcp-scanner.dist
-- python310Packages.google-cloud-container
-- python310Packages.google-cloud-container.dist
-- python311Packages.google-cloud-container
-- python311Packages.google-cloud-container.dist
+   mapproxy = callPackage ../servers/geospatial/mapproxy { };
+
+-  mapserver = callPackage ../servers/geospatial/mapserver { };
++  mapserver = callPackage ../servers/geospatial/mapserver {
++    stdenv = if stdenv.isDarwin then overrideLibcxx llvmPackages_15.stdenv else stdenv;
++  };
+```
+
+Sorry, I am not Darwin user.

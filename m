@@ -1,17 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rar: 6.21 -> 6.24
-Date: Mon, 08 Jan 2024 20:50:10 +0000
-Message-ID: <279608.r1809991277@nixpkgs.nixlore.dev>
-In-Reply-To: <279608@nixpkgs.nixlore.dev>
-References: <279608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.zm-py: 0.5.2 -> 0.5.4
+Date: Mon, 08 Jan 2024 20:50:42 +0000
+Message-ID: <279678.c1881800281@nixpkgs.nixlore.dev>
+In-Reply-To: <279678@nixpkgs.nixlore.dev>
+References: <279678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279608#pullrequestreview-1809991277
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279678#issuecomment-1881800281
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 279678` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+  2 packages built:
+
+- python311Packages.zm-py
+- python311Packages.zm-py.dist

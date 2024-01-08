@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdrPlugins.softhddevice: 2.0.7 -> 2.0.9
-Date: Mon, 08 Jan 2024 07:05:23 +0000
-Message-ID: <279526.merged.1704697523@nixpkgs.nixlore.dev>
-In-Reply-To: <279526@nixpkgs.nixlore.dev>
-References: <279526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pypaBuildHook: fix conflicts via propagated inputs 2
+Date: Mon, 08 Jan 2024 07:07:57 +0000
+Message-ID: <279496.c1880479120@nixpkgs.nixlore.dev>
+In-Reply-To: <279496@nixpkgs.nixlore.dev>
+References: <279496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279526
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279496#issuecomment-1880479120
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca6499e8e4e841e4f3a53c6cc91a5db6532114f3.
+Having a [hard time debugging the ofborg jobs](https://github.com/NixOS/ofborg/issues/671)

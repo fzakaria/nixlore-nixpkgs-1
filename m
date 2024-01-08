@@ -1,19 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cuda-library-samples: Only enable on Linux, fix channel
-Date: Mon, 08 Jan 2024 21:49:37 +0000
-Message-ID: <279684.c1881875723@nixpkgs.nixlore.dev>
-In-Reply-To: <279684@nixpkgs.nixlore.dev>
-References: <279684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pymeteoclimatic: 0.0.6 -> 0.1.0
+Date: Mon, 08 Jan 2024 21:49:38 +0000
+Message-ID: <279692.c1881875735@nixpkgs.nixlore.dev>
+In-Reply-To: <279692@nixpkgs.nixlore.dev>
+References: <279692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279684#issuecomment-1881875723
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279692#issuecomment-1881875735
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The more cursed that the linked PR didn't even touch cuda-library-samples directly (must've relaxes some filters at the scope level?)
+Result of `nixpkgs-review pr 279692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yeah this was a pain to figure out. Apparently the files `pkgs/test/cuda/*/extension.nix` are being used to extend the `cudaPackages` set: https://github.com/NixOS/nixpkgs/blob/2c9008a9452ba947753c501d70bbe80e44187338/pkgs/top-level/cuda-packages.nix#L116-L117
+  5 packages built:
 
-This is not great, it violates implicit Nixpkgs boundary: `pkgs/test` should only contain files to test the entire package set, the package set should not depend on this.
+- home-assistant-component-tests.meteoclimatic
+- python310Packages.pymeteoclimatic
+- python310Packages.pymeteoclimatic.dist
+- python311Packages.pymeteoclimatic
+- python311Packages.pymeteoclimatic.dist

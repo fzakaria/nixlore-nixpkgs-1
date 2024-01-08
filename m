@@ -1,57 +1,50 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nonnull-ca" <nonnull-ca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-licenses: fix returning empty output when GOROOT differs from built environment
-Date: Mon, 08 Jan 2024 15:31:10 +0000
-Message-ID: <279620.patch.ea633d632d54@nixpkgs.nixlore.dev>
-In-Reply-To: <279620@nixpkgs.nixlore.dev>
-References: <279620@nixpkgs.nixlore.dev>
+Subject: Package request: rtl-sdr-blog
+Date: Mon, 08 Jan 2024 15:32:13 +0000
+Message-ID: <279621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279620/commits/ea633d632d542c4f5a2c56bb9c80d864c8e80fdc
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279621
+X-GitHub-Login: nonnull-ca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/google/go-licenses/issues/149
----
- pkgs/development/tools/misc/go-licenses/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+**Project description**
 
-diff --git a/pkgs/development/tools/misc/go-licenses/default.nix b/pkgs/development/tools/misc/go-licenses/default.nix
-index c9bc25973a4e..d6bea02c05bd 100644
---- a/pkgs/development/tools/misc/go-licenses/default.nix
-+++ b/pkgs/development/tools/misc/go-licenses/default.nix
-@@ -1,7 +1,9 @@
- { lib
- , buildGoModule
- , fetchFromGitHub
-+, go
- , installShellFiles
-+, makeWrapper
- }:
- 
- buildGoModule rec {
-@@ -26,13 +28,23 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [
-     installShellFiles
-+    makeWrapper
-   ];
- 
-+  subPackages = [ "." ];
-+
-+  allowGoReference = true;
-+
-   postInstall = ''
-     installShellCompletion --cmd go-licenses \
-       --bash <("$out/bin/go-licenses" completion bash) \
-       --fish <("$out/bin/go-licenses" completion fish) \
-       --zsh  <("$out/bin/go-licenses" completion zsh)
-+
-+    # workaround empty output when GOROOT differs from built environment
-+    # see https://github.com/google/go-licenses/issues/149
-+    wrapProgram "$out/bin/go-licenses" \
-+      --set GOROOT '${go}/share/go'
-   '';
- 
-   # Tests require internet connection
+[rtl-sdr-blog](https://github.com/rtlsdrblog/rtl-sdr-blog) is a fork of [rtl-sdr](https://github.com/osmocom/rtl-sdr) with support for the RTL-SDR-BLOG dongles. The upstream rtl-sdr does not support the RTL-SDR-BLOG-V4. rtl-sdr is [already](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/radio/rtl-sdr/default.nix) packaged.
+
+I'm not sure of the correct way to handle this. Upstream and said fork are mostly compatible for downstream users, but have mildly diverged (+79/-10 commits). For now I have been doing a package override:
+
+```
+nixpkgs.config.packageOverrides = pkgs: {
+  # Replace rtl-sdr with rtl-sdr-blog, because the vanilla version does not appear to work with the rtl-sdr-blog dongle.
+  rtl-sdr = pkgs.rtl-sdr.overrideAttrs (oldAttrs: {
+    src = pkgs.fetchFromGitHub {
+      owner = "rtlsdrblog";
+      repo = "rtl-sdr-blog";
+      rev = "V1.3.4";
+      hash = "sha256-4Qeawd8V68j9Gfw+AgLXHhiiTpyJM1/eb16AZCTa0Vc=";
+    };
+  });
+};
+```
+
+...which 'works', but which forces me to rebuild every downstream package. (And requires manual updates.) (And prevents me from using the vanilla rtl-sdr library without additional work although that is not an issue for me currently.)
+
+**Metadata**
+
+* homepage URL: https://www.rtl-sdr.com/rtl-sdr-quick-start-guide/
+* source URL: https://github.com/rtlsdrblog/rtl-sdr-blog
+* license: gpl2
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279621

@@ -1,15 +1,15 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "Dines97" <Dines97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frei0r: 1.8.0 -> 2.3.1
-Date: Mon, 08 Jan 2024 14:49:48 +0000
-Message-ID: <277934.c1881156493@nixpkgs.nixlore.dev>
-In-Reply-To: <277934@nixpkgs.nixlore.dev>
-References: <277934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] remote-desktop-manager: init at 2023.3.1.4
+Date: Mon, 08 Jan 2024 15:53:30 +0000
+Message-ID: <277724.c1881328901@nixpkgs.nixlore.dev>
+In-Reply-To: <277724@nixpkgs.nixlore.dev>
+References: <277724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277934#issuecomment-1881156493
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277724#issuecomment-1881328901
+X-GitHub-Login: Dines97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cillianderoiste Could you review this boring version bump, please?
+@piegamesde what should I do now? Or can I get approval?

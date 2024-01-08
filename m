@@ -1,27 +1,17 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] javacc: make deterministic and clean up
-Date: Mon, 08 Jan 2024 10:46:13 +0000
-Message-ID: <278577.rc1444436163@nixpkgs.nixlore.dev>
-In-Reply-To: <278577.patch.45f234686c02@nixpkgs.nixlore.dev>
-References: <278577@nixpkgs.nixlore.dev> <278577.patch.45f234686c02@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bootspec: do not render initrd secrets needlessly
+Date: Mon, 08 Jan 2024 10:46:35 +0000
+Message-ID: <278609.c1880763963@nixpkgs.nixlore.dev>
+In-Reply-To: <278609@nixpkgs.nixlore.dev>
+References: <278609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278577#discussion_r1444436163
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278609#issuecomment-1880763963
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/javacc/default.nix b/pkgs/development/tools/parsing/javacc/default.nix
-> @@ -1,39 +1,64 @@
-> [...]
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +, ant
-> +, jdk
-> +, jre
-> +, makeWrapper
-> +, canonicalize-jars-hook
+Yes, sorry when I meant regular users, I meant users possibly downgrading from 24.05 to 23.11
 
-nit: could alphabetize these better
+I was just unlucky not to have any generations before this PR and I wanted to test something in commits from last year

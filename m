@@ -1,15 +1,26 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailspin: 2.2.0 -> 2.3.0
-Date: Mon, 08 Jan 2024 19:27:06 +0000
-Message-ID: <279574.merged.1704742026@nixpkgs.nixlore.dev>
-In-Reply-To: <279574@nixpkgs.nixlore.dev>
-References: <279574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.types-mock: 5.1.0.3 -> 5.1.0.20240106
+Date: Mon, 08 Jan 2024 19:27:10 +0000
+Message-ID: <279646.c1881694548@nixpkgs.nixlore.dev>
+In-Reply-To: <279646@nixpkgs.nixlore.dev>
+References: <279646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279574
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279646#issuecomment-1881694548
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41f755c004babe8659f2d13c1fb096517021b39a.
+Result of `nixpkgs-review pr 279646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python310Packages.tabcmd
+- python310Packages.tabcmd.dist
+- python310Packages.types-mock
+- python310Packages.types-mock.dist
+- python311Packages.tabcmd
+- python311Packages.tabcmd.dist
+- python311Packages.types-mock
+- python311Packages.types-mock.dist

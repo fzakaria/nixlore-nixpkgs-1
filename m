@@ -1,22 +1,30 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.types-decorator: 5.1.8.4 -> 5.1.8.20240106
-Date: Mon, 08 Jan 2024 10:38:16 +0000
-Message-ID: <279548.c1880751213@nixpkgs.nixlore.dev>
-In-Reply-To: <279548@nixpkgs.nixlore.dev>
-References: <279548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-colorama: 0.4.15.12 -> 0.4.15.20240106
+Date: Mon, 08 Jan 2024 10:38:20 +0000
+Message-ID: <279549.c1880751300@nixpkgs.nixlore.dev>
+In-Reply-To: <279549@nixpkgs.nixlore.dev>
+References: <279549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279548#issuecomment-1880751213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279549#issuecomment-1880751300
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 279549` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  12 packages built:
 
-- python310Packages.types-decorator
-- python310Packages.types-decorator.dist
-- python311Packages.types-decorator
-- python311Packages.types-decorator.dist
+- beautysh (python311Packages.beautysh)
+- beautysh.dist (python311Packages.beautysh.dist)
+- python310Packages.beautysh
+- python310Packages.beautysh.dist
+- python310Packages.mdformat-beautysh
+- python310Packages.mdformat-beautysh.dist
+- python310Packages.types-colorama
+- python310Packages.types-colorama.dist
+- python311Packages.mdformat-beautysh
+- python311Packages.mdformat-beautysh.dist
+- python311Packages.types-colorama
+- python311Packages.types-colorama.dist

@@ -1,25 +1,30 @@
-From: "lydell" <lydell@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] elmPackages.elm: use ghc96
-Date: Mon, 08 Jan 2024 10:58:59 +0000
-Message-ID: <277326.rc1444450994@nixpkgs.nixlore.dev>
-In-Reply-To: <277326.rc1444429579@nixpkgs.nixlore.dev>
-References: <277326@nixpkgs.nixlore.dev> <277326.rc1444429579@nixpkgs.nixlore.dev>
+Subject: Re: `gitlab-rails console` fails with "Peer authentication failed for user "gitlab" (PG::ConnectionBad)"
+Date: Mon, 08 Jan 2024 18:54:27 +0000
+Message-ID: <277488.c1881648373@nixpkgs.nixlore.dev>
+In-Reply-To: <277488@nixpkgs.nixlore.dev>
+References: <277488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277326#discussion_r1444450994
-X-GitHub-Login: lydell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277488#issuecomment-1881648373
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/packages/elm.nix b/pkgs/development/compilers/elm/packages/elm.nix
-> @@ -11,8 +11,8 @@ mkDerivation {
->    version = "0.19.1";
->    src = fetchgit {
->      url = "https://github.com/elm/compiler";
-> -    sha256 = "1rdg3xp3js9xadclk3cdypkscm5wahgsfmm4ldcw3xswzhw6ri8w";
-> -    rev = "c9aefb6230f5e0bda03205ab0499f6e4af924495";
-> +    sha256 = "1h9jhwlv1pqqna5s09vd72arwhhjn0dlhv0w9xx5771x0xryxxg8";
-> +    rev = "2f6dd29258e880dbb7effd57a829a0470d8da48b";
+Couldn't reproduce with `release-23.11`:
 
-It’s up to you if you want it to be as close as possible to the official one, now you know about it at least. :+1:
+```console
+# sudo -u gitlab gitlab-rails console
+[... unrelated warnings omitted ...]
+--------------------------------------------------------------------------------
+ Ruby:         ruby 3.1.4p223 (2023-03-30 revision 957bb7cb81) [x86_64-linux]
+ GitLab:       16.5.3-ee (Unknown) EE
+ GitLab Shell: 14.29.0
+ PostgreSQL:   15.5
+------------------------------------------------------------[ booted in 98.84s ]
+Loading production environment (Rails 7.0.8)
+irb(main):001:0>
+```
+
+Have you started `gitlab-rails` as the `gitlab` user?

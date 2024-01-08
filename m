@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtail: 3.0.0-rc52 -> 3.0.0-rc53
-Date: Mon, 08 Jan 2024 16:02:22 +0000
-Message-ID: <279575.merged.1704729742@nixpkgs.nixlore.dev>
-In-Reply-To: <279575@nixpkgs.nixlore.dev>
-References: <279575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: 4.8.2 -> 4.8.3
+Date: Mon, 08 Jan 2024 16:04:16 +0000
+Message-ID: <279573.r1809483147@nixpkgs.nixlore.dev>
+In-Reply-To: <279573@nixpkgs.nixlore.dev>
+References: <279573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279575
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279573#pullrequestreview-1809483147
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c46c2de58fa3b3cf6a7bb87a0cdae5cfb0509d7.
+Approved.
+
+LGTM 🐯
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

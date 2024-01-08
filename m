@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdatachannel: 0.19.4 -> 0.19.5
-Date: Mon, 08 Jan 2024 16:36:23 +0000
-Message-ID: <279513.merged.1704731783@nixpkgs.nixlore.dev>
-In-Reply-To: <279513@nixpkgs.nixlore.dev>
-References: <279513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.types-python-dateutil: 2.8.19.14 -> 2.8.19.20240106
+Date: Mon, 08 Jan 2024 16:39:52 +0000
+Message-ID: <279551.r1809581413@nixpkgs.nixlore.dev>
+In-Reply-To: <279551@nixpkgs.nixlore.dev>
+References: <279551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279551#pullrequestreview-1809581413
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e3954b71c44471daaa4d48f71e0dc3ad26aab78.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

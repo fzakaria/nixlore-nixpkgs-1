@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.clarifai-grpc: 9.11.5 -> 10.0.0
-Date: Mon, 08 Jan 2024 16:06:13 +0000
-Message-ID: <279626.patch.f054e602f32a@nixpkgs.nixlore.dev>
-In-Reply-To: <279626@nixpkgs.nixlore.dev>
-References: <279626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] med: init at 3.10.1
+Date: Mon, 08 Jan 2024 16:09:08 +0000
+Message-ID: <279618.rc1444924878@nixpkgs.nixlore.dev>
+In-Reply-To: <279618.patch.7b3431e72ffa@nixpkgs.nixlore.dev>
+References: <279618@nixpkgs.nixlore.dev> <279618.patch.7b3431e72ffa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279626/commits/f054e602f32a6a4f09259febdd39066945249061
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279618#discussion_r1444924878
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/clarifai-grpc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/me/med/package.nix b/pkgs/by-name/me/med/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "med";
+> +  version = "3.10.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "allencch";
+> +    repo = "med";
+> +    rev = "${version}";
 
-diff --git a/pkgs/development/python-modules/clarifai-grpc/default.nix b/pkgs/development/python-modules/clarifai-grpc/default.nix
-index c0cee1aaf3a9..7225f683c31b 100644
---- a/pkgs/development/python-modules/clarifai-grpc/default.nix
-+++ b/pkgs/development/python-modules/clarifai-grpc/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "clarifai-grpc";
--  version = "9.11.5";
-+  version = "10.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "Clarifai";
-     repo = "clarifai-python-grpc";
-     rev = "refs/tags/${version}";
--    hash = "sha256-jH5B3iakMj7tyKWREicrqmBvekjocRbYuvuUjudB8vg=";
-+    hash = "sha256-FpBrVoKwuKLanF0SYJLO1cd8qhI1xgBVa1wVpojG8p8=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    rev = version;
+```

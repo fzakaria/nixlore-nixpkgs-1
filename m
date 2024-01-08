@@ -1,15 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapserver: fix build with libxml2 2.12
-Date: Mon, 08 Jan 2024 10:37:15 +0000
-Message-ID: <279418.c1880749738@nixpkgs.nixlore.dev>
-In-Reply-To: <279418@nixpkgs.nixlore.dev>
-References: <279418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.types-docutils: 0.20.0.3 -> 0.20.0.20240106
+Date: Mon, 08 Jan 2024 10:38:04 +0000
+Message-ID: <279546.c1880750912@nixpkgs.nixlore.dev>
+In-Reply-To: <279546@nixpkgs.nixlore.dev>
+References: <279546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279418#issuecomment-1880749738
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279546#issuecomment-1880750912
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC, the prerequisite is Clang 16. You can try replacing `stdenv` with `llvmPackages_16.stdenv`.
+Result of `nixpkgs-review pr 279546` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- python310Packages.rstcheck
+- python310Packages.rstcheck-core
+- python310Packages.rstcheck-core.dist
+- python310Packages.rstcheck.dist
+- python310Packages.types-docutils
+- python310Packages.types-docutils.dist
+- rstcheck (python311Packages.rstcheck)
+- python311Packages.rstcheck-core
+- python311Packages.rstcheck-core.dist
+- rstcheck.dist (python311Packages.rstcheck.dist)
+- python311Packages.types-docutils
+- python311Packages.types-docutils.dist

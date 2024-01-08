@@ -1,12 +1,12 @@
 From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.0.33 -> 0.0.34
-Date: Mon, 08 Jan 2024 00:00:03 +0000
-Message-ID: <279448.r1807910583@nixpkgs.nixlore.dev>
-In-Reply-To: <279448@nixpkgs.nixlore.dev>
-References: <279448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oelint-adv: 3.26.6 -> 3.26.12
+Date: Mon, 08 Jan 2024 00:00:36 +0000
+Message-ID: <279470.r1807910680@nixpkgs.nixlore.dev>
+In-Reply-To: <279470@nixpkgs.nixlore.dev>
+References: <279470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279448#pullrequestreview-1807910583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279470#pullrequestreview-1807910680
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

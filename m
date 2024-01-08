@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libsForQt5.kpmcore, partition-manager: move to applications/kde
-Date: Mon, 08 Jan 2024 12:40:06 +0000
-Message-ID: <279422.merged.1704717606@nixpkgs.nixlore.dev>
-In-Reply-To: <279422@nixpkgs.nixlore.dev>
-References: <279422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] manifest-tool: fix static build and update 2.0.6 -> 2.1.5
+Date: Mon, 08 Jan 2024 12:43:32 +0000
+Message-ID: <279451.r1809019063@nixpkgs.nixlore.dev>
+In-Reply-To: <279451@nixpkgs.nixlore.dev>
+References: <279451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279422
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279451#pullrequestreview-1809019063
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c56a751cb0b16e5e3c3ac79dbeaf0ca60722e44.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

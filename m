@@ -1,17 +1,17 @@
-From: "crimeminister" <crimeminister@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iroh: 0.11 -> 0.12
-Date: Mon, 08 Jan 2024 18:01:07 +0000
-Message-ID: <276099.c1881574716@nixpkgs.nixlore.dev>
-In-Reply-To: <276099@nixpkgs.nixlore.dev>
-References: <276099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nftables: split python package from main
+Date: Mon, 08 Jan 2024 18:18:37 +0000
+Message-ID: <276123.r1809742916@nixpkgs.nixlore.dev>
+In-Reply-To: <276123@nixpkgs.nixlore.dev>
+References: <276123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276099#issuecomment-1881574716
-X-GitHub-Login: crimeminister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276123#pullrequestreview-1809742916
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> not allowed. You can remedy this by copying an
+Approved.
 
-Thanks so much for your investigation @cameronfyfe. I'll include the `Cargo.lock` file for now, and track the progress of your PR with the plan of sending another update for the next version, assuming you don't get there first.
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

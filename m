@@ -1,54 +1,49 @@
-From: "Sebastien Iooss" <archimist.linux@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Package.pylsp-mypy: fix build
-Date: Mon, 08 Jan 2024 17:03:52 +0000
-Message-ID: <279634.patch.1857cadd1db2@nixpkgs.nixlore.dev>
-In-Reply-To: <279634@nixpkgs.nixlore.dev>
-References: <279634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] k0sctl: 0.16.0 -> 0.17.3
+Date: Mon, 08 Jan 2024 17:04:07 +0000
+Message-ID: <279635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279634/commits/1857cadd1db27cf4817c022e39efe9e7b6dc1d6d
-X-GitHub-Login: Net-Mist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279635
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pylsp-mypy/default.nix | 11 -----------
- 1 file changed, 11 deletions(-)
+Diff: https://github.com/k0sproject/k0sctl/compare/v0.16.0...v0.17.2
 
-diff --git a/pkgs/development/python-modules/pylsp-mypy/default.nix b/pkgs/development/python-modules/pylsp-mypy/default.nix
-index 3d4ed4141473..e93e24406341 100644
---- a/pkgs/development/python-modules/pylsp-mypy/default.nix
-+++ b/pkgs/development/python-modules/pylsp-mypy/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, fetchpatch
- , setuptools
- , mypy
- , pytestCheckHook
-@@ -24,15 +23,6 @@ buildPythonPackage rec {
-     hash = "sha256-oEWUXkE8U7/ye6puJZRSkQFi10BPGuc8XZQbHwqOPEI=";
-   };
- 
--  patches = [
--    # https://github.com/python-lsp/pylsp-mypy/pull/64
--    (fetchpatch {
--      name = "fix-hanging-test.patch";
--      url = "https://github.com/python-lsp/pylsp-mypy/commit/90d28edb474135007804f1e041f88713a95736f9.patch";
--      hash = "sha256-3DVyUXVImRemXCuyoXlYbPJm6p8OnhBdEKmwjx88ets=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     setuptools
-   ];
-@@ -40,7 +30,6 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     mypy
-     python-lsp-server
--  ] ++ lib.optionals (pythonOlder "3.11") [
-     tomli
-   ];
- 
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279635
+base-commit: c289413caa1848cfb651b460d477074c191a5b22

@@ -1,24 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pycfmodel: 0.21.1 -> 0.21.2
-Date: Mon, 08 Jan 2024 21:31:04 +0000
-Message-ID: <279688.c1881852781@nixpkgs.nixlore.dev>
-In-Reply-To: <279688@nixpkgs.nixlore.dev>
-References: <279688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cuda-library-samples: Only enable on Linux, fix channel
+Date: Mon, 08 Jan 2024 21:31:44 +0000
+Message-ID: <279684.r1810059198@nixpkgs.nixlore.dev>
+In-Reply-To: <279684@nixpkgs.nixlore.dev>
+References: <279684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279688#issuecomment-1881852781
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279684#pullrequestreview-1810059198
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279688` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
+The more cursed that the linked PR didn't even touch `cuda-library-samples` directly (must've relaxes some filters at the scope level?)
 
-- cfripper
-- cfripper.dist
-- python310Packages.pycfmodel
-- python310Packages.pycfmodel.dist
-- python311Packages.pycfmodel
-- python311Packages.pycfmodel.dist
+The "package" is in a pretty horrible shape, almost unmaintained, doesn't set neither `platforms` nor `badPlatforms`. It's also somehwat un-packageable: the upstream uses recursive-gnumake which eventually calls cmake.
+
+I also think that `optionalAttrs` is a good way to create more eval erros in the future, but if this fixes Hydra right now we should just merge
+
+Thanks for the ping and for the fix
+
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>

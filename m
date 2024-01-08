@@ -1,88 +1,51 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/paperless: use nltk_data package as NLTK data source
-Date: Mon, 08 Jan 2024 20:41:23 +0000
-Message-ID: <279677.patch.6300f478e9d9@nixpkgs.nixlore.dev>
-In-Reply-To: <279677@nixpkgs.nixlore.dev>
-References: <279677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.zm-py: 0.5.2 -> 0.5.4
+Date: Mon, 08 Jan 2024 20:41:54 +0000
+Message-ID: <279678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279677/commits/6300f478e9d9a9a0f0d66004e50e67a107f9cea3
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279678
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos
----
- .../manual/release-notes/rl-2405.section.md   |  2 ++
- nixos/modules/services/misc/paperless.nix     | 24 ++++---------------
- 2 files changed, 7 insertions(+), 19 deletions(-)
+Diff: https://github.com/rohankapoorcom/zm-py/compare/refs/tags/v0.5.2...v0.5.4
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index b6af5fc6c3cc..32e2fb569237 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -268,6 +268,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
-   - Custom themes and other assets that were previously stored in `custom/public/*` now belong in `custom/public/assets/*`
-   - New instances of Gitea using MySQL now ignore the `[database].CHARSET` config option and always use the `utf8mb4` charset, existing instances should migrate via the `gitea doctor convert` CLI command.
- 
-+- The `services.paperless` module no longer uses the previously downloaded NLTK data stored in `/var/cache/paperless/nltk`. This directory can be removed.
-+
- - The `hardware.pulseaudio` module now sets permission of pulse user home directory to 755 when running in "systemWide" mode. It fixes [issue 114399](https://github.com/NixOS/nixpkgs/issues/114399).
- 
- - The `btrbk` module now automatically selects and provides required compression
-diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index ca34a327dbdf..5193cabe63ac 100644
---- a/nixos/modules/services/misc/paperless.nix
-+++ b/nixos/modules/services/misc/paperless.nix
-@@ -6,7 +6,6 @@ let
-   pkg = cfg.package;
- 
-   defaultUser = "paperless";
--  nltkDir = "/var/cache/paperless/nltk";
-   defaultFont = "${pkgs.liberation_ttf}/share/fonts/truetype/LiberationSerif-Regular.ttf";
- 
-   # Don't start a redis instance if the user sets a custom redis connection
-@@ -17,13 +16,17 @@ let
-     PAPERLESS_DATA_DIR = cfg.dataDir;
-     PAPERLESS_MEDIA_ROOT = cfg.mediaDir;
-     PAPERLESS_CONSUMPTION_DIR = cfg.consumptionDir;
--    PAPERLESS_NLTK_DIR = nltkDir;
-     PAPERLESS_THUMBNAIL_FONT_NAME = defaultFont;
-     GUNICORN_CMD_ARGS = "--bind=${cfg.address}:${toString cfg.port}";
-   } // optionalAttrs (config.time.timeZone != null) {
-     PAPERLESS_TIME_ZONE = config.time.timeZone;
-   } // optionalAttrs enableRedis {
-     PAPERLESS_REDIS = "unix://${redisServer.unixSocket}";
-+  } // optionalAttrs (cfg.settings.PAPERLESS_ENABLE_NLTK or true) {
-+    PAPERLESS_NLTK_DIR = pkgs.symlinkJoin {
-+      name = "paperless_ngx_nltk_data";
-+      paths = pkg.nltkData;
-+    };
-   } // (lib.mapAttrs (_: s:
-     if (lib.isAttrs s || lib.isList s) then builtins.toJSON s
-     else if lib.isBool s then lib.boolToString s
-@@ -292,23 +295,6 @@ in
-       };
-     };
- 
--    # Download NLTK corpus data
--    systemd.services.paperless-download-nltk-data = {
--      wantedBy = [ "paperless-scheduler.service" ];
--      before = [ "paperless-scheduler.service" ];
--      after = [ "network-online.target" ];
--      wants = [ "network-online.target" ];
--      serviceConfig = defaultServiceConfig // {
--        User = cfg.user;
--        Type = "oneshot";
--        # Enable internet access
--        PrivateNetwork = false;
--        ExecStart = let pythonWithNltk = pkg.python.withPackages (ps: [ ps.nltk ]); in ''
--          ${pythonWithNltk}/bin/python -m nltk.downloader -d '${nltkDir}' punkt snowball_data stopwords
--        '';
--      };
--    };
--
-     systemd.services.paperless-consumer = {
-       description = "Paperless document consumer";
-       # Bind to `paperless-scheduler` so that the consumer never runs
+Changelog: https://github.com/rohankapoorcom/zm-py/releases/tag/v0.5.4
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279678
+base-commit: a9544429263d81a3a45270559bb84c568cd5aa9b

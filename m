@@ -1,16 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: Use secure default for `sshAgentAuth.authorizedKeysFiles`
-Date: Mon, 08 Jan 2024 18:22:46 +0000
-Message-ID: <277626.c1881604797@nixpkgs.nixlore.dev>
-In-Reply-To: <277626@nixpkgs.nixlore.dev>
-References: <277626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.oelint-parser: 2.12.3 -> 2.13.3
+Date: Mon, 08 Jan 2024 19:14:26 +0000
+Message-ID: <277956.c1881678001@nixpkgs.nixlore.dev>
+In-Reply-To: <277956@nixpkgs.nixlore.dev>
+References: <277956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277626#issuecomment-1881604797
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277956#issuecomment-1881678001
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-eval failure fixed in `master`
-@ofborg eval
+Already upgraded in #278144

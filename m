@@ -1,27 +1,15 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] checkpointBuildTools: mkCheckpointedBuild -> mkCheckpointBuild
-Date: Mon, 08 Jan 2024 11:56:02 +0000
-Message-ID: <279487.rc1444504781@nixpkgs.nixlore.dev>
-In-Reply-To: <279487.rc1444447344@nixpkgs.nixlore.dev>
-References: <279487@nixpkgs.nixlore.dev> <279487.rc1444447344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapserver: fix build with libxml2 2.12
+Date: Mon, 08 Jan 2024 11:56:27 +0000
+Message-ID: <279418.c1880861591@nixpkgs.nixlore.dev>
+In-Reply-To: <279418@nixpkgs.nixlore.dev>
+References: <279418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279487#discussion_r1444504781
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279418#issuecomment-1880861591
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/checkpoint-build.nix b/pkgs/build-support/checkpoint-build.nix
-> @@ -44,26 +48,31 @@ rec {
-> [...]
-> +      patch -p 1 -i "$sourceDifferencePatchFile"
-> +      rm "$sourceDifferencePatchFile"
->      '';
->    });
-> +
-> +  mkCheckpointedBuild = lib.warn
-> +    "`mkCheckpointedBuild` is deprecated, use `mkCheckpointBuild` instead!"
-> +    mkCheckpointBuild;
-
-I have **removed the old `mkCheckpointedBuild = lib.warn ...` completely**. Please ping me if this is not desired!
+Actually, it might be that mapserver just has bad platform detection or something. I can reproduce the same error with `clangStdenv` on master. I retract my objection.

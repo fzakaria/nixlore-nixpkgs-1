@@ -1,47 +1,89 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wineditline: init at 2.206
-Date: Mon, 08 Jan 2024 01:19:36 +0000
-Message-ID: <279483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wineditline: init at 2.206
+Date: Mon, 08 Jan 2024 01:19:37 +0000
+Message-ID: <279483.patch.eabae548c47e@nixpkgs.nixlore.dev>
+In-Reply-To: <279483@nixpkgs.nixlore.dev>
+References: <279483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279483/commits/eabae548c47e7412238c1fd4a0b2a1220c8aa946
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wi/wineditline/package.nix | 64 +++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/wi/wineditline/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279483
-base-commit: 1bf1c7a244e63f4e550815ea3432fb83c5f69b8a
+diff --git a/pkgs/by-name/wi/wineditline/package.nix b/pkgs/by-name/wi/wineditline/package.nix
+new file mode 100644
+index 000000000000..fe1781ed018b
+--- /dev/null
++++ b/pkgs/by-name/wi/wineditline/package.nix
+@@ -0,0 +1,64 @@
++{ lib
++, fetchurl
++, fetchpatch
++, stdenv
++, cmake
++, dos2unix
++, pkg-config
++}:
++
++stdenv.mkDerivation rec {
++  pname = "wineditline";
++  version = "2.206";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/mingweditline/wineditline-${version}.tar.bz2";
++    hash = "sha256-NzP1FEPb3jprvn0MbHY+beTGBclfBL1WnuP0RzyyG3E=";
++  };
++
++  prePatch = ''
++    find . -type f -exec dos2unix {} \;
++  '';
++
++  patches = [
++    (fetchpatch {
++      name = "001-fix-installing.patch";
++      url = "https://github.com/msys2/MINGW-packages/raw/9c315e395cab2fc7c9188ee8879f91a9dcec98e6/mingw-w64-wineditline/001-fix-installing.patch";
++      hash = "sha256-gh0KNhFYMqdkl9xtfqS25F5M5zYhAwpZhl+FEwn42zQ=";
++    })
++    (fetchpatch {
++      name = "002-fix-exports.patch";
++      url = "https://github.com/msys2/MINGW-packages/raw/a27ed41197add64cea95e521edbf86b27d78df7c/mingw-w64-wineditline/002-fix-exports.patch";
++      hash = "sha256-OOd5+96/LykDi1mJIOczpKUWOINAE8PMc/uFp9UM/9I=";
++    })
++    (fetchpatch {
++      name = "003-dont-link-with-def.patch";
++      url = "https://github.com/msys2/MINGW-packages/raw/29ed2670ffe210ee56f4ef1a6cabecaa43747d27/mingw-w64-wineditline/003-dont-link-with-def.patch";
++      hash = "sha256-GQd3JnWN53gM1o8/R9g1NRb9hk7eGQPVUoCh+z2+QI0=";
++    })
++    (fetchpatch {
++      name = "004-add-pkgconfig.patch";
++      url = "https://github.com/msys2/MINGW-packages/raw/6409528ef7f6fd9df8691bdcef8524420a4a5915/mingw-w64-wineditline/004-add-pkgconfig.patch";
++      hash = "sha256-PoEFsuWiCVApFw5BWjcXPInzMzcsjfEpJwRTV0LftPw=";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace src/fn_complete.c \
++      --replace "Strsafe.h" "strsafe.h"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    dos2unix
++    pkg-config
++  ];
++
++  meta = with lib; {
++    description = "An EditLine API implementation for the native Windows Console";
++    homepage = "https://sourceforge.net/projects/mingweditline/";
++    license = licenses.bsdOriginal;
++    maintainers = with maintainers; [ wegank ];
++    platforms = platforms.windows;
++  };
++}

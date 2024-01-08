@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env upgrade replaces sqlite 3.43.2 with sqlite-20190813-git with missing sqlite3 binary
-Date: Mon, 08 Jan 2024 02:05:15 +0000
-Message-ID: <277571.c1880295690@nixpkgs.nixlore.dev>
-In-Reply-To: <277571@nixpkgs.nixlore.dev>
-References: <277571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper: unstable-2023-12-13 -> unstable-2024-01-06
+Date: Mon, 08 Jan 2024 02:15:34 +0000
+Message-ID: <278035.merged.1704680134@nixpkgs.nixlore.dev>
+In-Reply-To: <278035@nixpkgs.nixlore.dev>
+References: <278035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277571#issuecomment-1880295690
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278035
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, nix profile should track the variable and not pname.
+Merged into master as 61402f77f693f5b1091bb8807e0a6be1a5b65997.

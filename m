@@ -1,17 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] `lib.callPackageWith`: Use abort again instead of throw and fix evaluation errors caused by it
-Date: Mon, 08 Jan 2024 21:16:45 +0000
-Message-ID: <278777.c1881834540@nixpkgs.nixlore.dev>
-In-Reply-To: <278777@nixpkgs.nixlore.dev>
-References: <278777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jugglinglab: 1.6.3 -> 1.6.5, move to buildMavenPackage
+Date: Mon, 08 Jan 2024 21:17:14 +0000
+Message-ID: <278788.r1810034744@nixpkgs.nixlore.dev>
+In-Reply-To: <278788@nixpkgs.nixlore.dev>
+References: <278788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278777#issuecomment-1881834540
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278788#pullrequestreview-1810034744
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tracked down the root problem to https://github.com/NixOS/nixpkgs/pull/276800.
+Approved.
 
-Fixed with https://github.com/NixOS/nixpkgs/pull/279684
+Reviewed-by: wegank <wegank@users.noreply.github.com>

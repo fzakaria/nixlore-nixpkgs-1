@@ -1,25 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ahirner" <ahirner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] edgedb: 3.4.0 -> 4.0.2
-Date: Mon, 08 Jan 2024 01:02:56 +0000
-Message-ID: <277193.rc1444109419@nixpkgs.nixlore.dev>
-In-Reply-To: <277193.patch.ebb198fb483e@nixpkgs.nixlore.dev>
-References: <277193@nixpkgs.nixlore.dev> <277193.patch.ebb198fb483e@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jan 2024 01:03:06 +0000
+Message-ID: <277193.c1880260479@nixpkgs.nixlore.dev>
+In-Reply-To: <277193@nixpkgs.nixlore.dev>
+References: <277193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277193#discussion_r1444109419
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277193#issuecomment-1880260479
+X-GitHub-Login: ahirner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/edgedb/default.nix b/pkgs/tools/networking/edgedb/default.nix
-> @@ -68,6 +68,6 @@ rustPlatform.buildRustPackage rec {
->      description = "EdgeDB cli";
->      homepage = "https://www.edgedb.com/docs/cli/index";
->      license = with licenses; [ asl20 /* or */ mit ];
-> -    maintainers = [ maintainers.ranfdev ];
-> +    maintainers = with maintainers; [ahirner kirillrd];
+> using edgedb ... happy to be added as well
 
-```suggestion
-    maintainers = with maintainers; [ ahirner kirillrdy ];
-```
+Sounds great! I know the package but not enough of nix(pkgs).

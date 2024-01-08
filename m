@@ -1,51 +1,155 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lshw: unstable-2023-03-20 -> 02.20
-Date: Mon, 08 Jan 2024 12:21:35 +0000
-Message-ID: <279592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lshw: migrate to by-name
+Date: Mon, 08 Jan 2024 12:21:36 +0000
+Message-ID: <279592.patch.61c34fe142fd@nixpkgs.nixlore.dev>
+In-Reply-To: <279592@nixpkgs.nixlore.dev>
+References: <279592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279592/commits/61c34fe142fda3b69fac1ad5ce823548ca9ffe3c
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Migrate to `by-name`
-- Bump: unstable-2023-03-20 -> 02.20 (actually called B02.20 upstream, but we have a workaround because limitations in our Repology export)
-- ~~Enable GUI by default (and fix it)~~
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ls/lshw/package.nix   | 54 ++++++++++++++++++++++++++++++
+ pkgs/tools/system/lshw/default.nix | 54 ------------------------------
+ pkgs/top-level/all-packages.nix    |  2 --
+ 3 files changed, 54 insertions(+), 56 deletions(-)
+ create mode 100644 pkgs/by-name/ls/lshw/package.nix
+ delete mode 100644 pkgs/tools/system/lshw/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279592
-base-commit: 317484b1ead87b9c1b8ac5261a8d2dd748a0492d
+diff --git a/pkgs/by-name/ls/lshw/package.nix b/pkgs/by-name/ls/lshw/package.nix
+new file mode 100644
+index 000000000000..5a6318ea4c21
+--- /dev/null
++++ b/pkgs/by-name/ls/lshw/package.nix
+@@ -0,0 +1,54 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, hwdata
++, gtk2
++, pkg-config
++, gettext
++, sqlite # compile GUI
++, withGUI ? false
++}:
++
++stdenv.mkDerivation rec {
++  pname = "lshw";
++  # FIXME: when switching to a stable release:
++  # Fix repology.org by not including the prefixed B, otherwise the `pname` attr
++  # gets filled as `lshw-B.XX.XX` in `nix-env --query --available --attr nixpkgs.lshw --meta`
++  # See https://github.com/NixOS/nix/pull/4463 for a definitive fix
++  version = "unstable-2023-03-20";
++
++  src = fetchFromGitHub {
++    owner = "lyonel";
++    repo = pname;
++    rev = "b4e067307906ec6f277cce5c8a882f5edd03cbbc";
++    #rev = "B.${version}";
++    sha256 = "sha256-ahdaQeYZEFCVxwAMJPMB9bfo3ndIiqFyM6OghXwtm1A=";
++  };
++
++  nativeBuildInputs = [ pkg-config gettext ];
++
++  buildInputs = [ hwdata ]
++    ++ lib.optionals withGUI [ gtk2 sqlite ];
++
++  makeFlags = [
++    "PREFIX=$(out)"
++    "VERSION=${src.rev}"
++  ];
++
++  buildFlags = [ "all" ] ++ lib.optional withGUI "gui";
++
++  hardeningDisable = lib.optionals stdenv.hostPlatform.isStatic [ "fortify" ];
++
++  installTargets = [ "install" ] ++ lib.optional withGUI "install-gui";
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    homepage = "https://ezix.org/project/wiki/HardwareLiSter";
++    description = "Provide detailed information on the hardware configuration of the machine";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ thiagokokada ];
++    platforms = platforms.linux;
++    mainProgram = "lshw";
++  };
++}
+diff --git a/pkgs/tools/system/lshw/default.nix b/pkgs/tools/system/lshw/default.nix
+deleted file mode 100644
+index 5a6318ea4c21..000000000000
+--- a/pkgs/tools/system/lshw/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub
+-, hwdata
+-, gtk2
+-, pkg-config
+-, gettext
+-, sqlite # compile GUI
+-, withGUI ? false
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "lshw";
+-  # FIXME: when switching to a stable release:
+-  # Fix repology.org by not including the prefixed B, otherwise the `pname` attr
+-  # gets filled as `lshw-B.XX.XX` in `nix-env --query --available --attr nixpkgs.lshw --meta`
+-  # See https://github.com/NixOS/nix/pull/4463 for a definitive fix
+-  version = "unstable-2023-03-20";
+-
+-  src = fetchFromGitHub {
+-    owner = "lyonel";
+-    repo = pname;
+-    rev = "b4e067307906ec6f277cce5c8a882f5edd03cbbc";
+-    #rev = "B.${version}";
+-    sha256 = "sha256-ahdaQeYZEFCVxwAMJPMB9bfo3ndIiqFyM6OghXwtm1A=";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config gettext ];
+-
+-  buildInputs = [ hwdata ]
+-    ++ lib.optionals withGUI [ gtk2 sqlite ];
+-
+-  makeFlags = [
+-    "PREFIX=$(out)"
+-    "VERSION=${src.rev}"
+-  ];
+-
+-  buildFlags = [ "all" ] ++ lib.optional withGUI "gui";
+-
+-  hardeningDisable = lib.optionals stdenv.hostPlatform.isStatic [ "fortify" ];
+-
+-  installTargets = [ "install" ] ++ lib.optional withGUI "install-gui";
+-
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
+-    homepage = "https://ezix.org/project/wiki/HardwareLiSter";
+-    description = "Provide detailed information on the hardware configuration of the machine";
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [ thiagokokada ];
+-    platforms = platforms.linux;
+-    mainProgram = "lshw";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d2a0095f6243..bb7ebf389035 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10686,8 +10686,6 @@ with pkgs;
+   # former a lower priority than Nettle.
+   lsh = lowPrio (callPackage ../tools/networking/lsh { });
+ 
+-  lshw = callPackage ../tools/system/lshw { };
+-
+   lunatic = callPackage ../development/interpreters/lunatic { };
+ 
+   lux = callPackage ../tools/video/lux { };

@@ -1,36 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bootspec: do not render initrd secrets needlessly
-Date: Mon, 08 Jan 2024 02:34:41 +0000
-Message-ID: <278609.c1880310532@nixpkgs.nixlore.dev>
-In-Reply-To: <278609@nixpkgs.nixlore.dev>
-References: <278609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] `lib.callPackageWith`: Use abort again instead of throw and fix evaluation errors caused by it
+Date: Mon, 08 Jan 2024 02:50:58 +0000
+Message-ID: <278777.merged.1704682258@nixpkgs.nixlore.dev>
+In-Reply-To: <278777@nixpkgs.nixlore.dev>
+References: <278777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278609#issuecomment-1880310532
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278777
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-after this PR i can not switch into commits before this
-```
-sudo nixos-rebuild boot --flake .
-Traceback (most recent call last):
-  File "/nix/store/xznxfas4x3syacx53gcjpiv0k07xfg85-systemd-boot", line 344, in <module>
-    main()
-  File "/nix/store/xznxfas4x3syacx53gcjpiv0k07xfg85-systemd-boot", line 332, in main
-    install_bootloader(args)
-  File "/nix/store/xznxfas4x3syacx53gcjpiv0k07xfg85-systemd-boot", line 288, in install_bootloader
-    remove_old_entries(gens)
-  File "/nix/store/xznxfas4x3syacx53gcjpiv0k07xfg85-systemd-boot", line 197, in remove_old_entries
-    bootspec = get_bootspec(gen.profile, gen.generation)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/xznxfas4x3syacx53gcjpiv0k07xfg85-systemd-boot", line 105, in get_bootspec
-    return bootspec_from_json(bootspec_json)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/xznxfas4x3syacx53gcjpiv0k07xfg85-systemd-boot", line 110, in bootspec_from_json
-    return BootSpec(**bootspec_json['org.nixos.bootspec.v1'], specialisations=specialisations)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: BootSpec.__init__() missing 1 required positional argument: 'initrdSecrets'
-warning: error(s) occurred while switching to the new configuration
-```
+Merged into master as 0ed96eed101462bf05e1e99e1bbadcd49b4eb302.

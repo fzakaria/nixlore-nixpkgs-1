@@ -1,43 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.types-requests: 2.31.0.10 -> 2.31.0.20240106
-Date: Mon, 08 Jan 2024 22:38:51 +0000
-Message-ID: <279553.c1881932179@nixpkgs.nixlore.dev>
-In-Reply-To: <279553@nixpkgs.nixlore.dev>
-References: <279553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qemu: add rutabaga support (using releases)
+Date: Mon, 08 Jan 2024 22:40:35 +0000
+Message-ID: <279205.c1881934098@nixpkgs.nixlore.dev>
+In-Reply-To: <279205@nixpkgs.nixlore.dev>
+References: <279205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279553#issuecomment-1881932179
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279205#issuecomment-1881934098
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+OfBorg seems to have not had a full checkout on aarch64?
 
-  4 packages failed to build:
-
-- python310Packages.djangorestframework-stubs
-- python310Packages.djangorestframework-stubs.dist
-- python311Packages.djangorestframework-stubs
-- python311Packages.djangorestframework-stubs.dist
-
-  18 packages built:
-
-- gphotos-sync
-- gphotos-sync.dist
-- python310Packages.pyarr
-- python310Packages.pyarr.dist
-- python310Packages.tabcmd
-- python310Packages.tabcmd.dist
-- python310Packages.types-requests
-- python310Packages.types-requests.dist
-- python310Packages.unstructured-api-tools
-- python310Packages.unstructured-api-tools.dist
-- python311Packages.pyarr
-- python311Packages.pyarr.dist
-- python311Packages.tabcmd
-- python311Packages.tabcmd.dist
-- python311Packages.types-requests
-- python311Packages.types-requests.dist
-- python311Packages.unstructured-api-tools
-- python311Packages.unstructured-api-tools.dist
+@OfBorg build qemu rutabaga_gfx

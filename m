@@ -1,96 +1,155 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] retroshare: 0.6.6 -> 0.6.7.2, split into retroshare-service and retroshare-gui
-Date: Mon, 08 Jan 2024 02:09:30 +0000
-Message-ID: <279489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] retroshare: 0.6.6 -> 0.6.7.2
+Date: Mon, 08 Jan 2024 02:09:31 +0000
+Message-ID: <279489.patch.314a6986ecbc@nixpkgs.nixlore.dev>
+In-Reply-To: <279489@nixpkgs.nixlore.dev>
+References: <279489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279489/commits/314a6986ecbc2ff0b6c6067b7eb6178bc285c6e9
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/RetroShare/RetroShare/compare/v0.6.6...v0.6.7.2
 
-This PR updates and cleans up the retroshare package.
-
-Additionally it splits the two main programs off into `retroshare-service` a headless retroshare node and `retroshare-gui` for the qt5 app. These two applications use different build systems.
-
-accordin to upstream libretroshare is not yet suitable to be built separately and used as a standalone library, so it is not split off into it's own package yet.
-
-I've also taken the liberty to convert an alias from before 2016 to a throw, so we can remove it soon.
-
-The fetcher downloads a lot of very old commits of some deps via `fetchSubmodules`, but that is the status quo, this package bump does not change anything regarding how this is handled.
-Most of the submodules are retroshare specific, but there are a few that aren't:
-
-* i2p/libsam3
-  * This uses a custom patch not yet merged upstream
-  * Not in nixpkgs
-  * Can and is disabled by build flags because it is broken
-* commonmark/cmark
-  * Not actually used by default
-* mapbox/jni.hpp
-  * Fork for retroshare
-  * only used on android (I believe)
-  * Not in nixpkgs
-* Tencent/rapidjson
-  * Not used, system rapidjson is prefered
-  * in nixpkgs
-* Corvusoft/restbed
-  * Unfortunately this seems to be used,
-  * Not in nixpkgs
-  * Can be turned off with a compile flag (json-api/webui)
-* truvorskameikin/udp-discovery-cpp
-  * Unfortunately this is used
-  * Not in nixpkgs
-  * Can be turned off by `RS_BRODCAST_DISCOVERY=OFF`
-
-I think it makes sense to largely keep it like this for now, but If we want to be extra sure we could delete most of the in a `postPatch` or similar
-
-## TODO:
-
-While the package is good for use/testing there are a few things left on the table
-
-* [ ] Fix darwin build
-* [ ] Write release notes
-* [ ] Investigate why deep-search build options are off by default
-* [ ] Investigate if `rs_use_native_dialogs` shoud be on
-* [ ] Investigate building plugins
-* [ ] Decide if `retroshare-gui` should ship with json api enabled in the build by default
-  * Mostly needed for webui
-  * The webui is not built properly in `gui`
-  * Not automatically set to the right path so can't be easily enabled
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Had to disable libsam to build
 ---
+ .../p2p/retroshare/cpp-filesystem.patch       | 12 -------
+ .../networking/p2p/retroshare/default.nix     | 12 ++++---
+ .../p2p/retroshare/no-submodules.patch        | 34 ++++++++++++++-----
+ 3 files changed, 34 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/applications/networking/p2p/retroshare/cpp-filesystem.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279489
-base-commit: 1b5f3af7041f8815599a6ee2334b53bc9863cae2
+diff --git a/pkgs/applications/networking/p2p/retroshare/cpp-filesystem.patch b/pkgs/applications/networking/p2p/retroshare/cpp-filesystem.patch
+deleted file mode 100644
+index e9aa64e2871a..000000000000
+--- a/pkgs/applications/networking/p2p/retroshare/cpp-filesystem.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/libretroshare/src/util/rsdir.cc b/libretroshare/src/util/rsdir.cc
+-index 8556b8198..d63699216 100644
+---- a/libretroshare/src/util/rsdir.cc
+-+++ b/libretroshare/src/util/rsdir.cc
+-@@ -47,6 +47,7 @@
+- 
+- #include <fstream>
+- #include <stdexcept>
+-+#include <filesystem>
+- 
+- #if defined(WIN32) || defined(__CYGWIN__)
+- #include "util/rsstring.h"
+diff --git a/pkgs/applications/networking/p2p/retroshare/default.nix b/pkgs/applications/networking/p2p/retroshare/default.nix
+index 680905e42bca..40ae3239a732 100644
+--- a/pkgs/applications/networking/p2p/retroshare/default.nix
++++ b/pkgs/applications/networking/p2p/retroshare/default.nix
+@@ -5,13 +5,13 @@
+ 
+ mkDerivation rec {
+   pname = "retroshare";
+-  version = "0.6.6";
++  version = "0.6.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "RetroShare";
+     repo = "RetroShare";
+     rev = "v${version}";
+-    sha256 = "1hsymbhsfgycj39mdkrdp2hgq8irmvxa4a6jx2gg339m1fgf2xmh";
++    sha256 = "sha256-1A1YvOWIiWlP1JPUTg5Z/lxVGCBv4tCPf5sZdPogitU=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -19,7 +19,6 @@ mkDerivation rec {
+     # The build normally tries to get git sub-modules during build
+     # but we already have them checked out
+     ./no-submodules.patch
+-    ./cpp-filesystem.patch
+   ];
+ 
+   nativeBuildInputs = [ pkg-config qmake cmake ];
+@@ -29,6 +28,11 @@ mkDerivation rec {
+   ];
+ 
+   qmakeFlags = [
++    # LIBSAM3 does not compile, so i2p support is broken
++    # https://github.com/RetroShare/RetroShare/issues/2811 might be related
++    "CONFIG+=no_rs_sam3"
++    "CONFIG+=no_rs_sam3_libsam3"
++
+     # Upnp library autodetection doesn't work
+     "RS_UPNP_LIB=miniupnpc"
+ 
+@@ -36,7 +40,7 @@ mkDerivation rec {
+     "RS_MAJOR_VERSION=${lib.versions.major version}"
+     "RS_MINOR_VERSION=${lib.versions.minor version}"
+     "RS_MINI_VERSION=${lib.versions.patch version}"
+-    "RS_EXTRA_VERSION="
++    "RS_EXTRA_VERSION=.2"
+   ];
+ 
+   postInstall = ''
+diff --git a/pkgs/applications/networking/p2p/retroshare/no-submodules.patch b/pkgs/applications/networking/p2p/retroshare/no-submodules.patch
+index d47268003090..44c2d06fa39f 100644
+--- a/pkgs/applications/networking/p2p/retroshare/no-submodules.patch
++++ b/pkgs/applications/networking/p2p/retroshare/no-submodules.patch
+@@ -1,8 +1,8 @@
+ diff --git a/libretroshare/src/libretroshare.pro b/libretroshare/src/libretroshare.pro
+-index 84d18944e..71aeb67d2 100644
++index 611918a..1554701 100644
+ --- a/libretroshare/src/libretroshare.pro
+ +++ b/libretroshare/src/libretroshare.pro
+-@@ -870,20 +870,14 @@ rs_jsonapi {
++@@ -929,20 +929,14 @@ rs_jsonapi {
+          genrestbedlib.variable_out = PRE_TARGETDEPS
+          win32-g++:isEmpty(QMAKE_SH) {
+              genrestbedlib.commands = \
+@@ -28,24 +28,42 @@ index 84d18944e..71aeb67d2 100644
+                  mkdir -p $${RESTBED_BUILD_PATH} &&
+          }
+          genrestbedlib.commands += \
+-@@ -991,14 +985,9 @@ rs_broadcast_discovery {
++@@ -1062,13 +1056,11 @@ rs_broadcast_discovery {
+          udpdiscoverycpplib.variable_out = PRE_TARGETDEPS
+          win32-g++:isEmpty(QMAKE_SH) {
+              udpdiscoverycpplib.commands = \
+ -                cd /D $$shell_path($${RS_SRC_PATH}) && git submodule update --init supportlibs/udp-discovery-cpp || cd . $$escape_expand(\\n\\t) \
+++                cd /D $$shell_path($${RS_SRC_PATH}) && cd . $$escape_expand(\\n\\t) \
+                  $(CHK_DIR_EXISTS) $$shell_path($$UDP_DISCOVERY_BUILD_PATH) $(MKDIR) $$shell_path($${UDP_DISCOVERY_BUILD_PATH}) $$escape_expand(\\n\\t)
+          } else {
+--            udpdiscoverycpplib.commands = \
++             udpdiscoverycpplib.commands = \
+ -                cd $${RS_SRC_PATH} && ( \
+ -                git submodule update --init supportlibs/udp-discovery-cpp || \
+ -                true ) && \
+--                mkdir -p $${UDP_DISCOVERY_BUILD_PATH} &&
+-+            udpdiscoverycpplib.commands = mkdir -p $${UDP_DISCOVERY_BUILD_PATH} &&
+++                cd $${RS_SRC_PATH} && \
++                 mkdir -p $${UDP_DISCOVERY_BUILD_PATH} &&
+          }
+          udpdiscoverycpplib.commands += \
+-             cd $$shell_path($${UDP_DISCOVERY_BUILD_PATH}) && \
++@@ -1105,15 +1097,13 @@ rs_sam3_libsam3 {
++     win32-g++:isEmpty(QMAKE_SH) {
++         LIBSAM3_MAKE_PARAMS = CC=gcc
++         libsam3.commands = \
++-            cd /D $$shell_path($${RS_SRC_PATH}) && git submodule update --init supportlibs/libsam3 || cd . $$escape_expand(\\n\\t) \
+++            cd /D $$shell_path($${RS_SRC_PATH}) && cd . $$escape_expand(\\n\\t) \
++             $(CHK_DIR_EXISTS) $$shell_path($$LIBSAM3_BUILD_PATH) $(MKDIR) $$shell_path($${LIBSAM3_BUILD_PATH}) $$escape_expand(\\n\\t) \
++             $(COPY_DIR) $$shell_path($${LIBSAM3_SRC_PATH}) $$shell_path($${LIBSAM3_BUILD_PATH}) || cd . $$escape_expand(\\n\\t)
++     } else {
++         LIBSAM3_MAKE_PARAMS =
++         libsam3.commands = \
++-            cd $${RS_SRC_PATH} && ( \
++-            git submodule update --init supportlibs/libsam3 || \
++-            true ) && \
+++            cd $${RS_SRC_PATH} && \
++             mkdir -p $${LIBSAM3_BUILD_PATH} && \
++             (cp -r $${LIBSAM3_SRC_PATH}/* $${LIBSAM3_BUILD_PATH} || true) &&
++     }
+ diff --git a/retroshare-gui/src/retroshare-gui.pro b/retroshare-gui/src/retroshare-gui.pro
+-index 654efd170..06cba9ba3 100644
++index 93734b4..ae5c576 100644
+ --- a/retroshare-gui/src/retroshare-gui.pro
+ +++ b/retroshare-gui/src/retroshare-gui.pro
+ @@ -66,10 +66,7 @@ rs_gui_cmark {

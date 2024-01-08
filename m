@@ -1,50 +1,167 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mcomix: 2.2.1 -> 3.0.0
-Date: Mon, 08 Jan 2024 12:52:35 +0000
-Message-ID: <279598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mcomix: migrate to by-name
+Date: Mon, 08 Jan 2024 12:52:36 +0000
+Message-ID: <279598.patch.b2d520bd14e5@nixpkgs.nixlore.dev>
+In-Reply-To: <279598@nixpkgs.nixlore.dev>
+References: <279598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279598/commits/b2d520bd14e5d6f0eb5ff48617c5013b0cc6c3a3
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Migrate to by-name
-- Bump: 2.2.1 -> 3.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/mcomix/default.nix | 60 -------------------
+ pkgs/by-name/mc/mcomix/package.nix            | 60 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 60 insertions(+), 62 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/mcomix/default.nix
+ create mode 100644 pkgs/by-name/mc/mcomix/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279598
-base-commit: b43946170e3b176b6bfcf6b4df8a051b337b0394
+diff --git a/pkgs/applications/graphics/mcomix/default.nix b/pkgs/applications/graphics/mcomix/default.nix
+deleted file mode 100644
+index aa022cf232ab..000000000000
+--- a/pkgs/applications/graphics/mcomix/default.nix
++++ /dev/null
+@@ -1,60 +0,0 @@
+-{ lib
+-, fetchurl
+-, gdk-pixbuf
+-, gobject-introspection
+-, gtk3
+-, mcomix
+-, python3
+-, testers
+-, wrapGAppsHook
+-
+-# Recommended Dependencies:
+-, lhasa
+-, mupdf
+-, p7zip
+-, unrar
+-, unrarSupport ? false  # unfree software
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "mcomix";
+-  version = "2.2.1";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/mcomix/${pname}-${version}.tar.gz";
+-    hash = "sha256-fmnlPhNCN6YR3lW2YCMEAbEiWVigcfFDq1tDQ1eTNkA=";
+-  };
+-
+-  buildInputs = [ gtk3 gdk-pixbuf ];
+-  nativeBuildInputs = [ wrapGAppsHook gobject-introspection ];
+-  propagatedBuildInputs = (with python3.pkgs; [ pillow pygobject3 pycairo ]);
+-
+-  # Tests are broken
+-  doCheck = false;
+-
+-  # prevent double wrapping
+-  dontWrapGApps = true;
+-
+-  preFixup = ''
+-    makeWrapperArgs+=(
+-      "''${gappsWrapperArgs[@]}"
+-      "--prefix" "PATH" ":" "${lib.makeBinPath ([ p7zip lhasa mupdf ] ++ lib.optional (unrarSupport) unrar)}"
+-    )
+-  '';
+-
+-  passthru.tests.version = testers.testVersion {
+-    package = mcomix;
+-  };
+-
+-  meta = with lib; {
+-    description = "Comic book reader and image viewer";
+-    longDescription = ''
+-      User-friendly, customizable image viewer, specifically designed to handle
+-      comic books and manga supporting a variety of container formats
+-      (including CBR, CBZ, CB7, CBT, LHA and PDF)
+-    '';
+-    homepage = "https://sourceforge.net/projects/mcomix/";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ thiagokokada ];
+-  };
+-}
+diff --git a/pkgs/by-name/mc/mcomix/package.nix b/pkgs/by-name/mc/mcomix/package.nix
+new file mode 100644
+index 000000000000..aa022cf232ab
+--- /dev/null
++++ b/pkgs/by-name/mc/mcomix/package.nix
+@@ -0,0 +1,60 @@
++{ lib
++, fetchurl
++, gdk-pixbuf
++, gobject-introspection
++, gtk3
++, mcomix
++, python3
++, testers
++, wrapGAppsHook
++
++# Recommended Dependencies:
++, lhasa
++, mupdf
++, p7zip
++, unrar
++, unrarSupport ? false  # unfree software
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "mcomix";
++  version = "2.2.1";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/mcomix/${pname}-${version}.tar.gz";
++    hash = "sha256-fmnlPhNCN6YR3lW2YCMEAbEiWVigcfFDq1tDQ1eTNkA=";
++  };
++
++  buildInputs = [ gtk3 gdk-pixbuf ];
++  nativeBuildInputs = [ wrapGAppsHook gobject-introspection ];
++  propagatedBuildInputs = (with python3.pkgs; [ pillow pygobject3 pycairo ]);
++
++  # Tests are broken
++  doCheck = false;
++
++  # prevent double wrapping
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=(
++      "''${gappsWrapperArgs[@]}"
++      "--prefix" "PATH" ":" "${lib.makeBinPath ([ p7zip lhasa mupdf ] ++ lib.optional (unrarSupport) unrar)}"
++    )
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = mcomix;
++  };
++
++  meta = with lib; {
++    description = "Comic book reader and image viewer";
++    longDescription = ''
++      User-friendly, customizable image viewer, specifically designed to handle
++      comic books and manga supporting a variety of container formats
++      (including CBR, CBZ, CB7, CBT, LHA and PDF)
++    '';
++    homepage = "https://sourceforge.net/projects/mcomix/";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ thiagokokada ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d2a0095f6243..a1e135e22d41 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33548,8 +33548,6 @@ with pkgs;
+ 
+   mbrola = callPackage ../applications/audio/mbrola { };
+ 
+-  mcomix = callPackage ../applications/graphics/mcomix { };
+-
+   mcpp = callPackage ../development/compilers/mcpp { };
+ 
+   mda_lv2 = callPackage ../applications/audio/mda-lv2 { };

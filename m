@@ -1,50 +1,40 @@
-From: "Net-Mist" <Net-Mist@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Package.blosc2: force cython3
+Subject: [PATCH 1/1] python310Packages.cstruct: 5.2 -> 5.3
 Date: Mon, 08 Jan 2024 17:12:06 +0000
-Message-ID: <279630.c1881498561@nixpkgs.nixlore.dev>
-In-Reply-To: <279630@nixpkgs.nixlore.dev>
-References: <279630@nixpkgs.nixlore.dev>
+Message-ID: <279637.patch.31d1b744d365@nixpkgs.nixlore.dev>
+In-Reply-To: <279637@nixpkgs.nixlore.dev>
+References: <279637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279630#issuecomment-1881498561
-X-GitHub-Login: Net-Mist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279637/commits/31d1b744d3651751fca90f63657a637a6f3a50d3
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279630` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+---
+ pkgs/development/python-modules/cstruct/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  4 packages marked as broken and skipped:
-
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.stytra
-- python311Packages.stytra.dist
-
-  20 packages failed to build:
-
-- python311Packages.apptools
-- python311Packages.apptools.dist
-- python311Packages.deepdish
-- python311Packages.deepdish.dist
-- python311Packages.envisage
-- python311Packages.envisage.dist
-- python311Packages.flammkuchen
-- python311Packages.flammkuchen.dist
-- python311Packages.layoutparser
-- python311Packages.layoutparser.dist
-- python311Packages.mdtraj
-- python311Packages.mdtraj.dist
-- python311Packages.pandas-stubs
-- python311Packages.pandas-stubs.dist
-- python311Packages.pdfplumber
-- python311Packages.pdfplumber.dist
-- python311Packages.sfepy
-- python311Packages.sfepy.dist
-- python311Packages.tables
-- python311Packages.tables.dist
-
-  2 packages built:
-
-- python311Packages.blosc2
-- python311Packages.blosc2.dist
+diff --git a/pkgs/development/python-modules/cstruct/default.nix b/pkgs/development/python-modules/cstruct/default.nix
+index 688fe787af2b..5c0baaf88f20 100644
+--- a/pkgs/development/python-modules/cstruct/default.nix
++++ b/pkgs/development/python-modules/cstruct/default.nix
+@@ -6,14 +6,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "cstruct";
+-  version = "5.2";
++  version = "5.3";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "andreax79";
+     repo = "python-cstruct";
+-    rev = "v${version}";
+-    hash = "sha256-Dwogf0mmxFyBV7tPsuKV6gMZLPSCm7YhzqgJNHpaPFA=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-VDJ0k3cOuHjckujf9yD1GVE+UM/Y9rjqhiq+MqGq2eM=";
+   };
+ 
+   pythonImportsCheck = [

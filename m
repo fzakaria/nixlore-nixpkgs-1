@@ -1,26 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mcstatus: 11.0.1 -> 11.1.1
-Date: Mon, 08 Jan 2024 23:18:07 +0000
-Message-ID: <279714.c1881971692@nixpkgs.nixlore.dev>
-In-Reply-To: <279714@nixpkgs.nixlore.dev>
-References: <279714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djgpp: disable strip phase
+Date: Mon, 08 Jan 2024 23:31:39 +0000
+Message-ID: <279685.c1881983675@nixpkgs.nixlore.dev>
+In-Reply-To: <279685@nixpkgs.nixlore.dev>
+References: <279685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279714#issuecomment-1881971692
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279685#issuecomment-1881983675
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279714` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 279685` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  2 packages built:
 
-- home-assistant-component-tests.minecraft_server
-
-  4 packages built:
-
-- mcstatus (python311Packages.mcstatus)
-- mcstatus.dist (python311Packages.mcstatus.dist)
-- python310Packages.mcstatus
-- python310Packages.mcstatus.dist
+- djgpp (djgpp_i586)
+- djgpp_i686

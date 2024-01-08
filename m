@@ -1,50 +1,114 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] degate: init at 2.0.0
-Date: Mon, 08 Jan 2024 19:07:14 +0000
-Message-ID: <279656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] degate: init at 2.0.0
+Date: Mon, 08 Jan 2024 19:07:15 +0000
+Message-ID: <279656.patch.b5dfa01e6781@nixpkgs.nixlore.dev>
+In-Reply-To: <279656@nixpkgs.nixlore.dev>
+References: <279656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279656/commits/b5dfa01e6781cf907109567d5ca994a80e0be02f
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-http://degate.readthedocs.io/
-https://media.ccc.de/v/37c3-12033-unlocking_hardware_security_red_team_blue_team_and_trojan_tales
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/electronics/degate/default.nix    | 75 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/applications/science/electronics/degate/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279656
-base-commit: c92e12d81eca4be5fb7b37727eeab3f594c3b8a9
+diff --git a/pkgs/applications/science/electronics/degate/default.nix b/pkgs/applications/science/electronics/degate/default.nix
+new file mode 100644
+index 000000000000..2aa20aec6503
+--- /dev/null
++++ b/pkgs/applications/science/electronics/degate/default.nix
+@@ -0,0 +1,75 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, cmake
++, boost
++, qtbase
++, qtimageformats
++, qttools
++, wrapQtAppsHook
++}:
++
++let
++  boost_static = boost.override { enableStatic = true; };
++
++in stdenv.mkDerivation rec {
++  pname = "degate";
++  version = "2.0.0";
++
++  src = fetchFromGitHub {
++    owner = "DegateCommunity";
++    repo = "Degate";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-INoA3Z6ya03ZMn6E+nOCkXZLoxoo2WgPDw9v5miI09A=";
++  };
++
++  patches = [
++    # bump bundled catch2 to avoid incompatibility with modern glibc
++    (fetchpatch {
++      name = "catch2-2.13.9.patch";
++      url = "https://github.com/DegateCommunity/Degate/commit/06346dde4312cbb867854899eacf58679d6ac7e2.patch";
++      includes = [ "tests/catch2/catch.hpp" ];
++      hash = "sha256-SbSA813QI8RRVy1lvAOGMGAC2KUQKjwYR2imqX40pvU=";
++    })
++  ];
++
++  postPatch = ''
++    sed -i -E '/(_OUTPUT_DIRECTORY|DESTINATION)/s|\bout/||g' CMakeLists.txt
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    qttools
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    boost_static
++    qtbase
++  ];
++
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++
++    (
++      cd tests/out/bin
++
++      # provide qtimageformats plugin to allow tests to read tiff files
++      export QT_PLUGIN_PATH="${qtimageformats}/${qtbase.qtPluginPrefix}"
++
++      ./DegateTests
++    )
++
++    runHook postCheck
++  '';
++
++  meta = with lib; {
++    description = "A modern and open-source cross-platform software for chips reverse engineering";
++    homepage = "https://degate.readthedocs.io/";
++    license = licenses.gpl3;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ ris ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 33e87aa81623..f78a58dc2734 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39698,6 +39698,8 @@ with pkgs;
+     jdk = jdk17;
+   };
+ 
++  degate = libsForQt5.callPackage ../applications/science/electronics/degate { };
++
+   diylc = callPackage ../applications/science/electronics/diylc { };
+ 
+   flatcam = python39.pkgs.callPackage ../applications/science/electronics/flatcam { };

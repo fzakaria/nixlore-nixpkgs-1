@@ -1,10 +1,12 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "Ludovico Piero" <lewdovico@gnuweeb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.11] difftastic: 0.53.1 -> 0.54.0
-Date: Mon, 08 Jan 2024 12:46:15 +0000
-Message-ID: <279597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] difftastic: 0.53.1 -> 0.54.0
+Date: Mon, 08 Jan 2024 12:46:16 +0000
+Message-ID: <279597.patch.6b524256727d@nixpkgs.nixlore.dev>
+In-Reply-To: <279597@nixpkgs.nixlore.dev>
+References: <279597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279597/commits/6b524256727ddda23c586b670c4bc0a2126d8405
 X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,63 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ludovico Piero <lewdovico@gnuweeb.org>
 (cherry picked from commit 0668d341012923d2a2a129959619dba6d1b48059)
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/difftastic/Cargo.lock  | 8 ++++----
+ pkgs/tools/text/difftastic/default.nix | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279597
-base-commit: 217c3d0d697b94f0826d11b233275d8fe1c55015
+diff --git a/pkgs/tools/text/difftastic/Cargo.lock b/pkgs/tools/text/difftastic/Cargo.lock
+index 31879866de58..3170c0454f42 100644
+--- a/pkgs/tools/text/difftastic/Cargo.lock
++++ b/pkgs/tools/text/difftastic/Cargo.lock
+@@ -15,9 +15,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "aho-corasick"
+-version = "1.1.2"
++version = "1.0.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b2969dcb958b36655471fc61f7e416fa76033bdd4bfed0678d8fee1e2d07a1f0"
++checksum = "0c378d78423fdad8089616f827526ee33c19f2fddbd5de1629152c9593ba4783"
+ dependencies = [
+  "memchr",
+ ]
+@@ -253,8 +253,9 @@ checksum = "6184e33543162437515c2e2b48714794e37845ec9851711914eec9d308f6ebe8"
+ 
+ [[package]]
+ name = "difftastic"
+-version = "0.53.0"
++version = "0.54.0"
+ dependencies = [
++ "aho-corasick",
+  "assert_cmd",
+  "bumpalo",
+  "cc",
+@@ -265,7 +266,6 @@ dependencies = [
+  "hashbrown 0.12.3",
+  "humansize",
+  "ignore",
+- "is-terminal",
+  "itertools 0.11.0",
+  "lazy_static",
+  "libc",
+diff --git a/pkgs/tools/text/difftastic/default.nix b/pkgs/tools/text/difftastic/default.nix
+index 94fd1fe96077..c38edc9af64f 100644
+--- a/pkgs/tools/text/difftastic/default.nix
++++ b/pkgs/tools/text/difftastic/default.nix
+@@ -17,13 +17,13 @@ in
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "difftastic";
+-  version = "0.53.0";
++  version = "0.54.0";
+ 
+   src = fetchFromGitHub {
+     owner = "wilfred";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-fLn+Ibe6i6pI6yDCWkDAUMl2wOVSFXBCqidT6iNCSGM=";
++    hash = "sha256-1QnDBRhJGzKKMmvnwVoi8rTd6acBFO0hITF9d1HkizM=";
+   };
+ 
+   cargoLock = {

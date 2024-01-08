@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] herwig: 7.2.3 -> 7.3.0
-Date: Mon, 08 Jan 2024 05:32:13 +0000
-Message-ID: <279507.patch.20c1101eb817@nixpkgs.nixlore.dev>
-In-Reply-To: <279507@nixpkgs.nixlore.dev>
-References: <279507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: update meta.description to fit the guidelines
+Date: Mon, 08 Jan 2024 05:33:04 +0000
+Message-ID: <279508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279507/commits/20c1101eb817c8e1b1ffae11f78e69f8d760a232
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279508
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/physics/herwig/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/physics/herwig/default.nix b/pkgs/development/libraries/physics/herwig/default.nix
-index 569f8d80e542..c5849f93c5e3 100644
---- a/pkgs/development/libraries/physics/herwig/default.nix
-+++ b/pkgs/development/libraries/physics/herwig/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "herwig";
--  version = "7.2.3";
-+  version = "7.3.0";
- 
-   src = fetchurl {
-     url = "https://www.hepforge.org/archive/herwig/Herwig-${version}.tar.bz2";
--    hash = "sha256-VZmJk3mwGwnjMaJCbXjTm39uwSbbJUPp00Cu/mqlD4Q=";
-+    hash = "sha256-JiSBnS3/EFupUuobXPEutvSSbUlRd0pBkHaZ4vVnaGw=";
-   };
- 
-   nativeBuildInputs = [ autoconf automake libtool gfortran ];
+Trying to fix descriptions in packages once and for all. Hopefully in the future these don't get merged in the first place :)
+
+This PR ONLY touches `meta.description` (also removed `meta.longDescription` in one place) and nothing else in the derivations. I tried to do this as non-intrusively as possible. Good luck reviewers :P
+
+### Note
+
+I have only done this for packages within `pkgs/tools` for now. Wanted to gather comments; plus it was just exhausting to do it all at once.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279508
+base-commit: f78ec5fae4d494731f936b6999c78a525faf834c

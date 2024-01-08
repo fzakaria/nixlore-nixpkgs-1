@@ -1,45 +1,49 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: musescore segfaults
-Date: Mon, 08 Jan 2024 13:19:24 +0000
-Message-ID: <279594.c1880993145@nixpkgs.nixlore.dev>
-In-Reply-To: <279594@nixpkgs.nixlore.dev>
-References: <279594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [23.11] linux_6_7: init
+Date: Mon, 08 Jan 2024 13:20:57 +0000
+Message-ID: <279602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279594#issuecomment-1880993145
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279602
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot reproduce. For comparison:
+## Description of changes
 
-```
-❯ nix run nixpkgs#musescore
-warning: AWS error uploading 'nix-cache-info': Access Denied
-14:13:20.394 | INFO  | main_thread     | GlobalModule::onPreInit | log path: /home/turion/.local/share/MuseScore/MuseScore4/logs/MuseScore_240108_141320.log
-14:13:20.394 | INFO  | main_thread     | GlobalModule::onPreInit | === Started MuseScore 4.2.0, build number  ===
-14:13:20.395 | WARN  | main_thread     | IpcSocket::connect | failed connect to server
-14:13:20.395 | WARN  | main_thread     | IpcSocket::connect | failed connect to server
-14:13:20.395 | INFO  | main_thread     | IpcSocket::connect | success connected to ipc server
-14:13:20.395 | INFO  | 139679427241664 | IpcServer::listen | id: "1d18ad6e899f4f75a6fd94b195e85dd8" 
-14:13:20.464 | WARN  | main_thread     | DiagnosticsModule::onInit | crash handling disabled
-14:13:20.520 | ERROR | main_thread     | MuseSamplerLibHandler::MuseSamplerLibHandler | Unable to open MuseSampler library, path: /home/turion/.local/share/MuseSampler/lib/libMuseSamplerCoreLib.so
-14:13:20.520 | ERROR | main_thread     | MuseSamplerResolver::checkLibrary | Incompatible MuseSampler library; ignoring
-14:13:20.521 | ERROR | main_thread     | MuseSamplerLibHandler::MuseSamplerLibHandler | Unable to open MuseSampler library, path: libMuseSamplerCoreLib.so
-14:13:20.521 | ERROR | main_thread     | MuseSamplerResolver::checkLibrary | Incompatible MuseSampler library; ignoring
-14:13:20.523 | WARN  | main_thread     | Qt              | QIODevice::read (QFile, "/home/turion/.local/share/MuseScore/MuseScore4/shortcuts.xml"): device not open
-14:13:20.523 | WARN  | main_thread     | Qt              | QIODevice::read (QFile, "/home/turion/.local/share/MuseScore/MuseScore4/midi_mappings.xml"): device not open
-14:13:20.544 | WARN  | main_thread     | AbstractCloudService::readTokens | Could not find the tokens file: /home/turion/.local/share/MuseScore/MuseScore4/musescorecom_cred.dat
-14:13:20.545 | WARN  | main_thread     | AbstractCloudService::readTokens | Could not find the tokens file: /home/turion/.local/share/MuseScore/MuseScore4/audiocom_cred.dat
-14:13:20.883 | ERROR | main_thread     | PluginsConfiguration::updatePluginsConfiguration | [401] Die Datei existiert nicht
-14:13:21.738 | ERROR | main_thread     | App::run        | error: qrc:/qml/MuseScore/UiComponents/FlatButton.qml:179:5: QML Loader: Binding loop detected for property "itemImplicitWidth"
-[...]
-```
+Manual backport of #279531
 
-Can you run:
+## Things done
 
-```
-❯ nix shell nixpkgs#musescore -c which mscore 
-/nix/store/hm1yqnljprcna5f7849asqm91fhw9caz-musescore-4.2.0/bin/mscore
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279602
+base-commit: 217c3d0d697b94f0826d11b233275d8fe1c55015

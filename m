@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] visidata: 3.0 -> 3.0.1
-Date: Mon, 08 Jan 2024 17:22:37 +0000
-Message-ID: <279558.merged.1704734557@nixpkgs.nixlore.dev>
-In-Reply-To: <279558@nixpkgs.nixlore.dev>
-References: <279558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] updatecli: init at 0.70.0
+Date: Mon, 08 Jan 2024 17:23:30 +0000
+Message-ID: <279640.r1809658873@nixpkgs.nixlore.dev>
+In-Reply-To: <279640@nixpkgs.nixlore.dev>
+References: <279640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279558
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279640#pullrequestreview-1809658873
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c7cb86a948cb8cfdf50417b6675d60313fa54c5.
+Please use the [by-name category](https://github.com/NixOS/nixpkgs/tree/master/pkgs#category-hierarchy).

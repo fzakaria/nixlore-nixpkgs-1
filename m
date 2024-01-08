@@ -1,25 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] edgedb: 3.4.0 -> 4.0.2
-Date: Mon, 08 Jan 2024 01:48:58 +0000
-Message-ID: <277193.rc1444118829@nixpkgs.nixlore.dev>
-In-Reply-To: <277193.patch.ebb198fb483e@nixpkgs.nixlore.dev>
-References: <277193@nixpkgs.nixlore.dev> <277193.patch.ebb198fb483e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.formulaic: 0.6.6 -> 1.0.1
+Date: Mon, 08 Jan 2024 05:08:38 +0000
+Message-ID: <277202.merged.1704690518@nixpkgs.nixlore.dev>
+In-Reply-To: <277202@nixpkgs.nixlore.dev>
+References: <277202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277193#discussion_r1444118829
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277202
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/edgedb/default.nix b/pkgs/tools/networking/edgedb/default.nix
-> @@ -68,6 +68,6 @@ rustPlatform.buildRustPackage rec {
->      description = "EdgeDB cli";
->      homepage = "https://www.edgedb.com/docs/cli/index";
->      license = with licenses; [ asl20 /* or */ mit ];
-> -    maintainers = [ maintainers.ranfdev ];
-> +    maintainers = with maintainers; [ ahirner kirillrd ];
-
-```suggestion
-    maintainers = with maintainers; [ ahirner kirillrdy ];
-```
+Merged into master as d2a205b5e441f2d3aad4f005bf0d8e12b9ed1e7a.

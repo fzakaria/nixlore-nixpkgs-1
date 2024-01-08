@@ -1,49 +1,41 @@
-From: "roconnor-blockstream" <roconnor-blockstream@users.noreply.github.com>
+From: "Russell O'Connor" <roconnor@blockstream.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gperftools: Add runtime perl dependency
-Date: Mon, 08 Jan 2024 15:52:49 +0000
-Message-ID: <279623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gperftools: Add runtime perl dependency
+Date: Mon, 08 Jan 2024 15:52:50 +0000
+Message-ID: <279623.patch.3f4ed1565b0f@nixpkgs.nixlore.dev>
+In-Reply-To: <279623@nixpkgs.nixlore.dev>
+References: <279623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279623/commits/3f4ed1565b0fead4feaee6795aa60e78847cd1ed
 X-GitHub-Login: roconnor-blockstream
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 pprof requires perl at run time.  Adding perl as a runtime dependencies lets the autoPatchSheBangs to patch up the programs in /bin.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gperftools/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279623
-base-commit: f645fe070c3ff629811049309e69cd7e9aba1e75
+diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
+index da40c66e9fe5..132ae64577a7 100644
+--- a/pkgs/development/libraries/gperftools/default.nix
++++ b/pkgs/development/libraries/gperftools/default.nix
+@@ -4,6 +4,7 @@
+ , fetchpatch
+ , autoreconfHook
+ , libunwind
++, perl
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -29,7 +30,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoreconfHook ];
+ 
+   # tcmalloc uses libunwind in a way that works correctly only on non-ARM dynamically linked linux
+-  buildInputs = lib.optional (stdenv.isLinux && !(stdenv.hostPlatform.isAarch || stdenv.hostPlatform.isStatic )) libunwind;
++  buildInputs = [ perl ]
++             ++ lib.optional (stdenv.isLinux && !(stdenv.hostPlatform.isAarch || stdenv.hostPlatform.isStatic )) libunwind;
+ 
+   # Disable general dynamic TLS on AArch to support dlopen()'ing the library:
+   # https://bugzilla.redhat.com/show_bug.cgi?id=1483558

@@ -1,15 +1,20 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport #277620] nixos/pam: Add option for ssh-agent auth's trusted authorized_keys files
-Date: Mon, 08 Jan 2024 17:29:34 +0000
-Message-ID: <279641.c1881527234@nixpkgs.nixlore.dev>
-In-Reply-To: <279641@nixpkgs.nixlore.dev>
-References: <279641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] nixos/vaultwarden: create backupDir using tmpfiles.d
+Date: Mon, 08 Jan 2024 17:30:34 +0000
+Message-ID: <279644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279641#issuecomment-1881527234
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279644
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Majiir, @mkg20001, @wrvsrx Could you review this backport PR, since you reviewed the original?
+Bot-based backport to `release-23.11`, triggered by a label in #259849.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279644
+base-commit: 6723fa4e4f1a30d42a633bef5eb01caeb281adc3

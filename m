@@ -1,49 +1,61 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openscenegraph: build with openexr 3
-Date: Tue, 09 Jan 2024 23:02:01 +0000
-Message-ID: <279921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openscenegraph: build with openexr 3
+Date: Tue, 09 Jan 2024 23:02:02 +0000
+Message-ID: <279921.patch.27c4a813331d@nixpkgs.nixlore.dev>
+In-Reply-To: <279921@nixpkgs.nixlore.dev>
+References: <279921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279921/commits/27c4a813331d9a881353a16a2310355f49c39d8a
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Reason for patching: upstream is dead
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/openscenegraph/default.nix          | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279921
-base-commit: 2a322ea8df2247f9e64ef8e9403c692e769d922d
+diff --git a/pkgs/development/libraries/openscenegraph/default.nix b/pkgs/development/libraries/openscenegraph/default.nix
+index f45bda41b863..62f45de2bebf 100644
+--- a/pkgs/development/libraries/openscenegraph/default.nix
++++ b/pkgs/development/libraries/openscenegraph/default.nix
+@@ -1,10 +1,10 @@
+-{ stdenv, lib, fetchFromGitHub, fetchpatch, cmake, pkg-config, doxygen,
++{ stdenv, lib, fetchFromGitHub, fetchpatch, fetchurl, cmake, pkg-config, doxygen,
+   libX11, libXinerama, libXrandr, libGLU, libGL,
+-  glib, ilmbase, libxml2, pcre, zlib,
++  glib, libxml2, pcre, zlib,
+   AGL, Accelerate, Carbon, Cocoa, Foundation,
+   boost,
+   jpegSupport ? true, libjpeg,
+-  exrSupport ? false, openexr,
++  exrSupport ? false, openexr_3,
+   gifSupport ? true, giflib,
+   pngSupport ? true, libpng,
+   tiffSupport ? true, libtiff,
+@@ -42,9 +42,9 @@ stdenv.mkDerivation rec {
+   buildInputs = lib.optionals (!stdenv.isDarwin) [
+     libX11 libXinerama libXrandr libGLU libGL
+   ] ++ [
+-    glib ilmbase libxml2 pcre zlib
++    glib libxml2 pcre zlib
+   ] ++ lib.optional jpegSupport libjpeg
+-    ++ lib.optional exrSupport openexr
++    ++ lib.optional exrSupport openexr_3
+     ++ lib.optional gifSupport giflib
+     ++ lib.optional pngSupport libpng
+     ++ lib.optional tiffSupport libtiff
+@@ -74,6 +74,11 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/openscenegraph/OpenSceneGraph/commit/bc2daf9b3239c42d7e51ecd7947d31a92a7dc82b.patch";
+       hash = "sha256-VR8YKOV/YihB5eEGZOGaIfJNrig1EPS/PJmpKsK284c=";
+     })
++    # OpenEXR 3 support: https://github.com/openscenegraph/OpenSceneGraph/issues/1075
++    (fetchurl {
++      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-games/openscenegraph/files/openscenegraph-3.6.5-openexr3.patch?id=0f642d8f09b589166f0e0c0fc84df7673990bf3f";
++      hash = "sha256-fdNbkg6Vp7DeDBTe5Zso8qJ5v9uPSXHpQ5XlGkvputk=";
++    })
+   ];
+ 
+   cmakeFlags = lib.optional (!withApps) "-DBUILD_OSG_APPLICATIONS=OFF" ++ lib.optional withExamples "-DBUILD_OSG_EXAMPLES=ON";

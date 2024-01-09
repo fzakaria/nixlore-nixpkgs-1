@@ -1,24 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rich-click: 1.7.2 -> 1.7.3
-Date: Tue, 09 Jan 2024 15:25:29 +0000
-Message-ID: <279851.c1883258981@nixpkgs.nixlore.dev>
-In-Reply-To: <279851@nixpkgs.nixlore.dev>
-References: <279851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] bcachefs: update comments, release-notes, only use IFS for bcachefs, update bcachefs-tools and module
+Date: Tue, 09 Jan 2024 15:25:37 +0000
+Message-ID: <279852.rc1446236664@nixpkgs.nixlore.dev>
+In-Reply-To: <279852.patch.5a06c7fc22d6@nixpkgs.nixlore.dev>
+References: <279852@nixpkgs.nixlore.dev> <279852.patch.5a06c7fc22d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279851#issuecomment-1883258981
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279852#discussion_r1446236664
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279851` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+> @@ -19,21 +20,38 @@
+> [...]
+> -    hash = "sha256-Yq631LPpWal0hsEJS0dOtiox1295tYgUWJVIw+bsbnw=";
+> +    hash = "sha256-zb2ROcOZ9e4/h9OM/iSEO9VfgIYzLnZSBHVVi/ipLNM=";
+>    };
+>  
+> +  # FIXME: Remove next versioned tag
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "use-libexec-instead-of-lib.patch";
 
-  6 packages built:
-
-- browsr
-- browsr.dist
-- python310Packages.rich-click
-- python310Packages.rich-click.dist
-- python311Packages.rich-click
-- python311Packages.rich-click.dist
+Not strictly necessary, but it seems saner to include it than not.

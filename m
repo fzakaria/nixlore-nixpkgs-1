@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonInterpreters.pypy39_prebuilt: fix `tests` eval
-Date: Tue, 09 Jan 2024 17:46:57 +0000
-Message-ID: <278950.c1883514185@nixpkgs.nixlore.dev>
-In-Reply-To: <278950@nixpkgs.nixlore.dev>
-References: <278950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Hledger: add bash completion
+Date: Tue, 09 Jan 2024 18:22:18 +0000
+Message-ID: <278755.c1883563999@nixpkgs.nixlore.dev>
+In-Reply-To: <278755@nixpkgs.nixlore.dev>
+References: <278755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278950#issuecomment-1883514185
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278755#issuecomment-1883563999
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks you!
+Sorry, I meant to test this, but didn’t get to it. Look also good to me. Thank you.

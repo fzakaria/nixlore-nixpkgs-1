@@ -1,77 +1,54 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pygraphviz: 1.11 -> 1.12
-Date: Tue, 09 Jan 2024 20:38:09 +0000
-Message-ID: <279818.c1883757261@nixpkgs.nixlore.dev>
-In-Reply-To: <279818@nixpkgs.nixlore.dev>
-References: <279818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opensuperclone: init at 2.4.1
+Date: Tue, 09 Jan 2024 20:47:30 +0000
+Message-ID: <279900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279818#issuecomment-1883757261
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279900
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279818` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  3 packages marked as broken and skipped:
+Package request: https://github.com/NixOS/nixpkgs/issues/271938
 
-- home-assistant-component-tests.roomba
-- home-assistant-component-tests.snooz
-- home-assistant-component-tests.volvooncall
+I didn't try to package the other one, because it didn't use `cmake`.
 
-  53 packages built:
+I do not have experience with this, so I couldn't really test it out.
+I'll leave this PR here, so someone who needs this and knows about this program can test it out.
 
-- dnsviz
-- dnsviz.dist
-- napalm
-- napalm.dist
-- peering-manager
-- python310Packages.amqtt
-- python310Packages.amqtt.dist
-- python310Packages.consonance
-- python310Packages.consonance.dist
-- python310Packages.dissononce
-- python310Packages.dissononce.dist
-- python310Packages.junos-eznc
-- python310Packages.junos-eznc.dist
-- python310Packages.napalm
-- python310Packages.napalm-hp-procurve
-- python310Packages.napalm-hp-procurve.dist
-- python310Packages.napalm.dist
-- python310Packages.pygraphviz
-- python310Packages.pygraphviz.dist
-- python310Packages.pysnooz
-- python310Packages.pysnooz.dist
-- python310Packages.roombapy
-- python310Packages.roombapy.dist
-- python310Packages.transitions
-- python310Packages.transitions.dist
-- python310Packages.volvooncall
-- python310Packages.volvooncall.dist
-- python310Packages.yowsup
-- python310Packages.yowsup.dist
-- python311Packages.amqtt
-- python311Packages.amqtt.dist
-- python311Packages.consonance
-- python311Packages.consonance.dist
-- python311Packages.dissononce
-- python311Packages.dissononce.dist
-- python311Packages.junos-eznc
-- python311Packages.junos-eznc.dist
-- python311Packages.napalm
-- python311Packages.napalm-hp-procurve
-- python311Packages.napalm-hp-procurve.dist
-- python311Packages.napalm.dist
-- python311Packages.pygraphviz
-- python311Packages.pygraphviz.dist
-- python311Packages.pysnooz
-- python311Packages.pysnooz.dist
-- python311Packages.roombapy
-- python311Packages.roombapy.dist
-- python311Packages.transitions
-- python311Packages.transitions.dist
-- python311Packages.volvooncall
-- python311Packages.volvooncall.dist
-- python311Packages.yowsup
-- python311Packages.yowsup.dist
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279900
+base-commit: 4f6df22dc45dea1cd3fc7aa494d76cb40511403f

@@ -1,34 +1,24 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python311Packages.rlax: fix build
-Date: Tue, 09 Jan 2024 15:42:25 +0000
-Message-ID: <275438.c1883291777@nixpkgs.nixlore.dev>
-In-Reply-To: <275438@nixpkgs.nixlore.dev>
-References: <275438@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jan 2024 15:43:55 +0000
+Message-ID: <275438.rc1446263042@nixpkgs.nixlore.dev>
+In-Reply-To: <275438.rc1432022458@nixpkgs.nixlore.dev>
+References: <275438@nixpkgs.nixlore.dev> <275438.rc1432022458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275438#issuecomment-1883291777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275438#discussion_r1446263042
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275438` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/mizani/default.nix b/pkgs/development/python-modules/mizani/default.nix
+> @@ -12,16 +12,16 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "mizani";
+> -  version = "0.10.0";
+> -  format = "pyproject";
+> +  version = "0.9.3";
 
-  16 packages built:
-
-- python310Packages.bsuite
-- python310Packages.bsuite.dist
-- python310Packages.mizani
-- python310Packages.mizani.dist
-- python310Packages.plotnine
-- python310Packages.plotnine.dist
-- python310Packages.rlax
-- python310Packages.rlax.dist
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.mizani
-- python311Packages.mizani.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
+Also, only two packages depend on `mizani`: `bsuite` and `plotnine` which latest versions both work fine with `mizani`==0.9.3

@@ -1,17 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdc: 1.23.1 -> 1.24
-Date: Tue, 09 Jan 2024 10:57:58 +0000
-Message-ID: <279787.r1810909347@nixpkgs.nixlore.dev>
-In-Reply-To: <279787@nixpkgs.nixlore.dev>
-References: <279787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuleap-cli: init at 1.0.0
+Date: Tue, 09 Jan 2024 11:02:03 +0000
+Message-ID: <279794.rc1445945654@nixpkgs.nixlore.dev>
+In-Reply-To: <279794.patch.9b94259208ca@nixpkgs.nixlore.dev>
+References: <279794@nixpkgs.nixlore.dev> <279794.patch.9b94259208ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279787#pullrequestreview-1810909347
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279794#discussion_r1445945654
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/tu/tuleap-cli/package.nix b/pkgs/by-name/tu/tuleap-cli/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    "-s"
+> +    "-w"
+> +  ];
+> +
+> +  postInstall = ''
+> +    installShellCompletion --cmd tuleap-cli \
+> +      --bash <($out/bin/tuleap-cli -s tuleap.example.com completion bash) \
+> +      --fish <($out/bin/tuleap-cli  -s tuleap.example.com completion fish) \
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+```suggestion
+      --fish <($out/bin/tuleap-cli -s tuleap.example.com completion fish) \
+```

@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fernsehmuell" <fernsehmuell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minder: 1.15.6 -> 1.16.0
-Date: Tue, 09 Jan 2024 11:58:19 +0000
-Message-ID: <279810.patch.1d390a949c62@nixpkgs.nixlore.dev>
-In-Reply-To: <279810@nixpkgs.nixlore.dev>
-References: <279810@nixpkgs.nixlore.dev>
+Subject: Jibri in nixos 23.11 is broken
+Date: Tue, 09 Jan 2024 12:04:51 +0000
+Message-ID: <279811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279810/commits/1d390a949c62d8c4cefa617747ec7e46b0e13c0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279811
+X-GitHub-Login: fernsehmuell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/minder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+If you want to record in jitsi using jibri, you get a ffmpeg error described here:
+https://github.com/jitsi/jibri/issues/521 and fixed here: https://github.com/jitsi/jibri/pull/522
 
-diff --git a/pkgs/applications/misc/minder/default.nix b/pkgs/applications/misc/minder/default.nix
-index 6f3687b228a8..537905b08ecd 100644
---- a/pkgs/applications/misc/minder/default.nix
-+++ b/pkgs/applications/misc/minder/default.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "minder";
--  version = "1.15.6";
-+  version = "1.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "phase1geo";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-vxUZo68QdeuFlQxLldWplmeGtyX2NHo3AJZmt+JLCF4=";
-+    sha256 = "sha256-1yFRwVjHLgjDxflFoSmB5254J7dRJ4Ymv3fAWZxb9is=";
-   };
- 
-   nativeBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. setup jibri in jitsi-meet
+2. start a recording
+3. after a few seconds the recording stops.
+
+### Expected behavior
+It should tell you that the recording started. And only stop, if you press the stop button.
+
+The easiest fix would be to upgrade the version to 8.0-160-g5af7dd7 (like in unstable)
+Or patch the [xorg-video-dummy.conf](https://github.com/jitsi/jibri/pull/522/files#diff-0ac8721d266f43634213ca1b1995f895c0d892ca413b28164853790a60d1e2de) file.
+
+### Notify maintainers
+@cleeyv
+@ryantm
+@yuka
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279811

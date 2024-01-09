@@ -1,31 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.py-serializable: refactor
-Date: Tue, 09 Jan 2024 08:57:51 +0000
-Message-ID: <279760.patch.cf3a576e495c@nixpkgs.nixlore.dev>
-In-Reply-To: <279760@nixpkgs.nixlore.dev>
-References: <279760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maestro: 1.34.1 -> 1.35.0
+Date: Tue, 09 Jan 2024 09:00:12 +0000
+Message-ID: <279691.r1810685047@nixpkgs.nixlore.dev>
+In-Reply-To: <279691@nixpkgs.nixlore.dev>
+References: <279691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279760/commits/cf3a576e495cf3e41ef4d0d3b5a1c0989d4823c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279691#pullrequestreview-1810685047
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/py-serializable/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/py-serializable/default.nix b/pkgs/development/python-modules/py-serializable/default.nix
-index df2863e5b92b..3f342a1469ca 100644
---- a/pkgs/development/python-modules/py-serializable/default.nix
-+++ b/pkgs/development/python-modules/py-serializable/default.nix
-@@ -12,7 +12,7 @@
- buildPythonPackage rec {
-   pname = "py-serializable";
-   version = "0.17.1";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>

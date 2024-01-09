@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.open-clip-torch: 2.23.0 -> 2.24.0
-Date: Tue, 09 Jan 2024 06:32:55 +0000
-Message-ID: <279744.patch.a317b9cf28d7@nixpkgs.nixlore.dev>
-In-Reply-To: <279744@nixpkgs.nixlore.dev>
-References: <279744@nixpkgs.nixlore.dev>
+Subject: Request I2PD udpserver Types support
+Date: Tue, 09 Jan 2024 06:37:12 +0000
+Message-ID: <279745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279744/commits/a317b9cf28d7b9ee5110c6ba201866ab96924feb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279745
+X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/open-clip-torch/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/NixOS/nixpkgs/blob/nixos-23.11/nixos/modules/services/networking/i2pd.nix
 
-diff --git a/pkgs/development/python-modules/open-clip-torch/default.nix b/pkgs/development/python-modules/open-clip-torch/default.nix
-index f1272e1e3640..6de2c610fbf6 100644
---- a/pkgs/development/python-modules/open-clip-torch/default.nix
-+++ b/pkgs/development/python-modules/open-clip-torch/default.nix
-@@ -21,14 +21,14 @@
- }:
- buildPythonPackage rec {
-   pname = "open-clip-torch";
--  version = "2.23.0";
-+  version = "2.24.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mlfoundations";
-     repo = "open_clip";
--    rev = "v${version}";
--    hash = "sha256-Txm47Tc4KMbz1i2mROT+IYbgS1Y0yHK80xY0YldgBFQ=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-ugbXnXiOY9FrNvr8ZxnAgZO/SLCVoXbRgupi8cUwflU=";
-   };
- 
-   nativeBuildInputs = [
+### Describe the bug
+My apologies in advance. I wasn't sure if I should file this under Bug or Package Request? But i2pd already has a package and service definition.
+
+I run a private Mumble (Murmur) voice chat server over i2pd.
+
+I'd like to request adding support for other tunnel types. With Mumble, I would use the udpclient/udpserver types on i2pd.
+
+https://www.reddit.com/r/i2p/comments/om43ky/udp_support/?rdt=36702
+
+
+### Notify maintainers
+@anthonyroussel @Mic92 @AndersonTorres @figsoda @nagy @pennae @kurnevsky @Luflosi @yesbox @ncfavier @edwtjo @worldofpeace @bjornfor @Stunkymonkey
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279745

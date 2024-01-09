@@ -1,35 +1,34 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cudaPackages.setupCudaHook: <crt/host_defines.h> not visible to the host compiler
-Date: Tue, 09 Jan 2024 17:17:18 +0000
-Message-ID: <279872@nixpkgs.nixlore.dev>
+Subject: Package request: marimo
+Date: Tue, 09 Jan 2024 17:17:56 +0000
+Message-ID: <279873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279872
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279873
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+**Project description**
 
-Our `${cuda_nvcc}/bin/nvcc.profile` contains `INCLUDES        +=  "-I/nix/store/rzmh6kycxiimqpbbzwwwrd1gvwiq7qm7-cuda_nvcc-11.8.89-dev/include" $(_SPACE_)` which probably makes it visible when compiling a `.cu` file (useless?). With the host part however, I'm still observing
+`marimo` is a reactive notebook for Python. It allows you to rapidly experiment with data and models, code with confidence in your notebook’s correctness, and productionize notebooks as pipelines or interactive web apps.
 
-```
-       > /nix/store/6xbwsr4z38idr6c0kv62rjy8fdjxjz4y-cuda_cudart-11.8.89/include/vector_types.h:65:10: fatal error: crt/host_defines.h: No such file or directory
-       >    65 | #include "crt/host_defines.h"
-```
+**Metadata**
 
-We should update the hook (I guess) to extend something like NIX_CFLAGS_COMPILE instead
+* homepage URL: https://docs.marimo.io/index.html
+* source URL: https://github.com/marimo-team/marimo
+* license: apache
+* platforms: unix, linux, darwin (agnostic, python package)
+---
 
-@NixOS/cuda-maintainers 
+Add a :+1: [reaction] to [issues you find important].
 
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/279872
+I don't think I will have time to package this soon, but I am putting it on my radar and creating the issue for other interested parties.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279873

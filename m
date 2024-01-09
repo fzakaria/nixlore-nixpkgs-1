@@ -1,27 +1,36 @@
-From: "Hobr" <Hobr@users.noreply.github.com>
+From: "kquote03" <kquote03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clash-meta: rename to mihomo
-Date: Tue, 09 Jan 2024 04:12:52 +0000
-Message-ID: <271658.rc1445607282@nixpkgs.nixlore.dev>
-In-Reply-To: <271658.patch.c1ddba9c47b7@nixpkgs.nixlore.dev>
-References: <271658@nixpkgs.nixlore.dev> <271658.patch.c1ddba9c47b7@nixpkgs.nixlore.dev>
+Subject: Re: Pipewire Microphone detected but no Sound recieved
+Date: Tue, 09 Jan 2024 05:37:46 +0000
+Message-ID: <271847.c1882442291@nixpkgs.nixlore.dev>
+In-Reply-To: <271847@nixpkgs.nixlore.dev>
+References: <271847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271658#discussion_r1445607282
-X-GitHub-Login: Hobr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271847#issuecomment-1882442291
+X-GitHub-Login: kquote03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mihomo/package.nix b/pkgs/by-name/mi/mihomo/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    "with_gvisor"
-> +  ];
-> +
-> +  # network required
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "A simple Python Pydantic model for Honkai: Star Rail; former clash-meta";
+I have the same issue with the same errors in journalctl https://github.com/NixOS/nixpkgs/issues/275431#issuecomment-1882431145
 
-Mihomo's **main** branch is just to avoid China government's censorship, really main branch is [Alpha Branch](https://github.com/MetaCubeX/mihomo/tree/Alpha), so description would better be "Another Clash Kernel." or others?
+My internal laptop mic isnt recognized by pipewire or pulse, but I tried to record from a sink (using an application called broo, it just redirects mumble output to a sink) and when I connect the output of mumble to me speakers I can definitely hear my voice, but when I connect it to the sink, the application (firefox, discord, etc) doesnt receive any audio.
+
+What's interesting is audacity's behaviour:
+On the ALSA backend my laptop's internal mic IS recognized and works just fine! (I thought it was a driver bug). However, when switching to the "pulse" ALSA device it doesn't work.
+On the JACK backend my laptop's internal mic is also recognized (unlike in pulse/pavucontrol) but it doesn't get any data.
+
+I've tried this on both 23.11 and unstable. Here's my audio config:
+```
+  # Enable sound.
+  sound.enable = true;
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    jack.enable = true;
+  };
+
+```

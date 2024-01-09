@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.matplotlib: multiple cleanup commits
-Date: Tue, 09 Jan 2024 15:48:22 +0000
-Message-ID: <279317.c1883302773@nixpkgs.nixlore.dev>
-In-Reply-To: <279317@nixpkgs.nixlore.dev>
-References: <279317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: update meta.description to fit the guidelines
+Date: Tue, 09 Jan 2024 16:12:31 +0000
+Message-ID: <279508.merged.1704816751@nixpkgs.nixlore.dev>
+In-Reply-To: <279508@nixpkgs.nixlore.dev>
+References: <279508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279317#issuecomment-1883302773
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279508
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed the target to staging.
+Merged into master as f98ec4f73c762223d62bee706726138cb6ea27cc.

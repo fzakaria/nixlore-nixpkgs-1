@@ -1,51 +1,67 @@
-From: "Strum355" <Strum355@users.noreply.github.com>
+From: "Noah Santschi-Cooney" <noah@santschi-cooney.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bazel-watcher: 0.23.1 -> 0.24.0
-Date: Tue, 09 Jan 2024 20:23:49 +0000
-Message-ID: <279898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bazel-watcher: 0.23.1 -> 0.24.0
+Date: Tue, 09 Jan 2024 20:23:50 +0000
+Message-ID: <279898.patch.8b2fa0fb39b0@nixpkgs.nixlore.dev>
+In-Reply-To: <279898@nixpkgs.nixlore.dev>
+References: <279898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279898/commits/8b2fa0fb39b09fbf0bf865bf58638b5a8fc16c2d
 X-GitHub-Login: Strum355
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog: https://github.com/bazelbuild/bazel-watcher/releases
-
-Closes #253706.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/bazel-watcher/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279898
-base-commit: 5b91a0cca2543f429f1b8cb3ff704228f95ad929
+diff --git a/pkgs/development/tools/bazel-watcher/default.nix b/pkgs/development/tools/bazel-watcher/default.nix
+index 3805111268e4..23d2c904022d 100644
+--- a/pkgs/development/tools/bazel-watcher/default.nix
++++ b/pkgs/development/tools/bazel-watcher/default.nix
+@@ -16,8 +16,8 @@ let
+   rulesProto = fetchFromGitHub {
+     owner = "bazelbuild";
+     repo = "rules_proto";
+-    rev = "4.0.0-3.19.2";
+-    sha256 = "sha256-wdmp+Tmf63PPr7G4X5F7rDas45WEETU3eKb47PFVI6o=";
++    rev = "4.0.0";
++    hash = "sha256-WVPZx14thneAC4PdiDhBibnPwlCKEF9c93CHR0t1Efo=";
+     postFetch = ''
+       sed -i 's|name = "protoc"|name = "_protoc_original"|' $out/proto/private/BUILD.release
+       cat <<EOF >>$out/proto/private/BUILD.release
+@@ -29,13 +29,13 @@ let
+ in
+ buildBazelPackage rec {
+   pname = "bazel-watcher";
+-  version = "0.23.1";
++  version = "0.24.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bazelbuild";
+     repo = "bazel-watcher";
+     rev = "v${version}";
+-    sha256 = "sha256-fnhbxrgwffFQDIRLGisi1Wk3EjfkN8Mi8wtWT/Gy+78=";
++    hash = "sha256-ebNHAYKyE3226KiCc2/VSz1OSITuPwuYlAIS3JrWzj0=";
+   };
+ 
+   nativeBuildInputs = [ go git python3 ];
+@@ -63,7 +63,7 @@ buildBazelPackage rec {
+       # currently present in PATH. Without removing the go_sdk from the marker
+       # file, the hash of it will change anytime the Go derivation changes and
+       # that would lead to impurities in the marker files which would result in
+-      # a different sha256 for the fetch phase.
++      # a different hash for the fetch phase.
+       rm -rf $bazelOut/external/{go_sdk,\@go_sdk.marker}
+       sed -e '/^FILE:@go_sdk.*/d' -i $bazelOut/external/\@*.marker
+ 
+@@ -81,7 +81,7 @@ buildBazelPackage rec {
+       rm -rf $bazelOut/external/com_google_protobuf
+     '';
+ 
+-    sha256 = "sha256-7/sLGgUCG4SU2nbK0596467dlrKylewiewhIvNFTMvY=";
++    sha256 = "sha256-B2KVD/FmkAa7MNhLaH286gF3uA20qjN3CoA83KRB9E8=";
+   };
+ 
+   buildAttrs = {

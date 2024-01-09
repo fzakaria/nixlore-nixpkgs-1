@@ -1,15 +1,17 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] checkpointBuildTools: mkCheckpointedBuild -> mkCheckpointBuild
-Date: Tue, 09 Jan 2024 01:54:54 +0000
-Message-ID: <279487.c1882155184@nixpkgs.nixlore.dev>
-In-Reply-To: <279487@nixpkgs.nixlore.dev>
-References: <279487@nixpkgs.nixlore.dev>
+Subject: Re: cling possibly using outdated libraries
+Date: Tue, 09 Jan 2024 01:57:28 +0000
+Message-ID: <279428.c1882159910@nixpkgs.nixlore.dev>
+In-Reply-To: <279428@nixpkgs.nixlore.dev>
+References: <279428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279487#issuecomment-1882155184
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279428#issuecomment-1882159910
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Update:** CI all green now!
+I tried overriding with GCC 13.2.0 and got the same result (plus a warning about a possible ABI mismatch).
+
+Found this: https://github.com/clangd/clangd/issues/1079

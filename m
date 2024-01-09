@@ -1,15 +1,15 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazecor: 1.3.8 -> 1.3.9, install `.desktop` entry and icon
-Date: Tue, 09 Jan 2024 10:22:53 +0000
-Message-ID: <279652.r1810844917@nixpkgs.nixlore.dev>
-In-Reply-To: <279652@nixpkgs.nixlore.dev>
-References: <279652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] renode-dts2repl: init at unstable-2024-01-06
+Date: Tue, 09 Jan 2024 10:24:30 +0000
+Message-ID: <279649.merged.1704795870@nixpkgs.nixlore.dev>
+In-Reply-To: <279649@nixpkgs.nixlore.dev>
+References: <279649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279652#pullrequestreview-1810844917
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279649
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM; was just curious about the paths
+Merged into release-23.11 as 72f7568a6d748d87e878098957077118a6af91f8.

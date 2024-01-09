@@ -1,20 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.evohome-async: 0.4.16 -> 0.4.17
-Date: Tue, 09 Jan 2024 09:52:48 +0000
-Message-ID: <279762.c1882746103@nixpkgs.nixlore.dev>
-In-Reply-To: <279762@nixpkgs.nixlore.dev>
-References: <279762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pygitguardian: 1.11.0 -> 1.12.0, ggshield: 1.22.0 -> 1.23.0
+Date: Tue, 09 Jan 2024 09:52:52 +0000
+Message-ID: <279761.c1882746223@nixpkgs.nixlore.dev>
+In-Reply-To: <279761@nixpkgs.nixlore.dev>
+References: <279761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279762#issuecomment-1882746103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279761#issuecomment-1882746223
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279762` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 279761` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  2 packages failed to build:
 
-- python311Packages.evohome-async
-- python311Packages.evohome-async.dist
+- ggshield
+- ggshield.dist
+
+  4 packages built:
+
+- python310Packages.pygitguardian
+- python310Packages.pygitguardian.dist
+- python311Packages.pygitguardian
+- python311Packages.pygitguardian.dist

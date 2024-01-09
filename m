@@ -1,27 +1,27 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] [RFC 140 2a] `pkgs/by-name`: Enforce for new packages
-Date: Tue, 09 Jan 2024 22:25:53 +0000
-Message-ID: <275539.rc1446685107@nixpkgs.nixlore.dev>
-In-Reply-To: <275539.patch.aa7dd0b5964f@nixpkgs.nixlore.dev>
-References: <275539@nixpkgs.nixlore.dev> <275539.patch.aa7dd0b5964f@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jan 2024 22:27:23 +0000
+Message-ID: <275539.rc1446686252@nixpkgs.nixlore.dev>
+In-Reply-To: <275539.patch.cbff02834f3c@nixpkgs.nixlore.dev>
+References: <275539@nixpkgs.nixlore.dev> <275539.patch.cbff02834f3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275539#discussion_r1446685107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275539#discussion_r1446686252
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
-> @@ -133,30 +148,86 @@ pub fn check_values(
+> diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.nix b/pkgs/test/nixpkgs-check-by-name/src/eval.nix
+> @@ -79,15 +79,34 @@ let
 > [...]
-> +                    // This is a bit of an odd case: We don't even _know_ whether this attribute
-> +                    // would qualify for using pkgs/by-name. We can either:
-> +                    // - Assume it's not using pkgs/by-name, which has the problem that if a
-> +                    //   package evaluation gets broken temporarily, the fix can remove it from
-> +                    //   pkgs/by-name again
-> +                    // - Assume it's using pkgs/by-name already, which has the problem that if a
-> +                    //   package evaluation gets broken temporarily, fixing it requires a move to
-> +                    //   pkgs/by-name
+> +          else
+> +            { EvalFailure = null; };
+> +      }
+> +    ]
+> +  ) (builtins.attrNames (builtins.removeAttrs pkgs attrs));
+>  in
+> -attrInfos
+> +byNameAttrs ++ nonByNameAttrs
 
-Future ratchets might try to drive this number down, I might imagine.
+I don't think this is sorted anymore. Might not matter.

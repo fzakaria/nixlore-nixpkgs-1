@@ -1,80 +1,51 @@
-From: "hensou" <hensou@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: azure-cli: Could not start dynamically linked executable: /home/<user>/.azure/bin/bicep
-Date: Tue, 09 Jan 2024 17:13:36 +0000
-Message-ID: <279870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gjs: 1.78.1 -> 1.78.3
+Date: Tue, 09 Jan 2024 17:17:10 +0000
+Message-ID: <279871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279870
-X-GitHub-Login: hensou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279871
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The `azure-cli` package includes a binary `bicep` that compiles and analyses `.bicep` files.
+Changes:
+- https://gitlab.gnome.org/GNOME/gjs/-/blob/1.78.2/NEWS
+- https://gitlab.gnome.org/GNOME/gjs/-/blob/1.78.3/NEWS
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install `azure-cli`
-2. Login
-3. Create this simple example.bicep file:
-```bicep
-targetScope='subscription'
+## Description of changes
 
-// Resource creation
-resource newResourceGroup 'Microsoft.Resources/resourceGroups@2023-07-01' = {
-  name: 'test'
-  location: 'germanywestcentral'
-  properties: {}
-}
+## Things done
 
-```
-4. Try to deploy it with:
-```console
-az deployment sub create \
-    --location germanywestcentral \
-    --template-file example.bicep
-```
-
-### Expected behavior
-It should not fail.
-
-### Additional context
-I get the following log:
-
-```console
-➜  🫠 azure-iac-experiments git:(main) ✗ az deployment sub create --location germanywestcentral                           --template-file infra/resource-group/resource-group.bicep
-                                                 
-Could not start dynamically linked executable: /home/hensou/.azure/bin/bicep
-NixOS cannot run dynamically linked executables intended for generic
-linux environments out of the box. For more information, see:
-https://nix.dev/permalink/stub-ld
-```
-
-### Notify maintainers
-
-@AkechiShiro @jonringer  
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.10, NixOS, 24.05 (Uakari), 24.05pre567011.46ae0210ce16`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"home-manager, nixos, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/279870
+GitHub: https://github.com/NixOS/nixpkgs/pull/279871
+base-commit: 2e3bd45592612cfdc5fa6b00c67aeeb7760d4834

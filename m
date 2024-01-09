@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nebula: 1.8.1 -> 1.8.2
-Date: Tue, 09 Jan 2024 18:02:58 +0000
-Message-ID: <279826.c1883536964@nixpkgs.nixlore.dev>
-In-Reply-To: <279826@nixpkgs.nixlore.dev>
-References: <279826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailspring: 1.13.2 -> 1.13.3
+Date: Tue, 09 Jan 2024 18:03:01 +0000
+Message-ID: <279824.c1883537050@nixpkgs.nixlore.dev>
+In-Reply-To: <279824@nixpkgs.nixlore.dev>
+References: <279824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279826#issuecomment-1883536964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279824#issuecomment-1883537050
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

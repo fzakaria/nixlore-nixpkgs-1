@@ -1,42 +1,138 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sbclPackages.nyxt-gtk: 3.10.0 -> 3.11.0
-Date: Tue, 09 Jan 2024 10:45:26 +0000
-Message-ID: <279792.patch.bd427105210d@nixpkgs.nixlore.dev>
-In-Reply-To: <279792@nixpkgs.nixlore.dev>
-References: <279792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: 3.8.2 -> 3.8.3
+Date: Tue, 09 Jan 2024 10:46:16 +0000
+Message-ID: <279765.c1882836733@nixpkgs.nixlore.dev>
+In-Reply-To: <279765@nixpkgs.nixlore.dev>
+References: <279765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279792/commits/bd427105210d15f3311a6f36772b2fef8deb9fe4
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279765#issuecomment-1882836733
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lisp-modules/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 279765` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index 77a5bb714b02..aef2b84b1c04 100644
---- a/pkgs/development/lisp-modules/packages.nix
-+++ b/pkgs/development/lisp-modules/packages.nix
-@@ -362,7 +362,7 @@ let
- 
-   nyxt-gtk = build-asdf-system {
-     pname = "nyxt";
--    version = "3.10.0";
-+    version = "3.11.0";
- 
-     lispLibs = (with super; [
-       alexandria
-@@ -470,8 +470,8 @@ let
-     src = pkgs.fetchFromGitHub {
-       owner = "atlas-engineer";
-       repo = "nyxt";
--      rev = "3.10.0";
--      sha256 = "sha256-yEa5Lx1egkg9Jh3EQfvaBQicm31uxIq/3s2NOQUC4uc=";
-+      rev = "3.11.0";
-+      hash = "sha256-Nw2r3FdqwxHlq8CrZo7Z423xe0rR5zu+U4dDPdG880M=";
-     };
- 
-     nativeBuildInputs = [ pkgs.makeWrapper ];
+  7 packages marked as broken and skipped:
+
+- python310Packages.worldengine
+- python310Packages.worldengine.dist
+- python311Packages.worldengine
+- python311Packages.worldengine.dist
+- t-rex
+- worldengine-cli
+- worldengine-cli.dist
+
+  12 packages failed to build:
+
+- python310Packages.bsuite
+- python310Packages.bsuite.dist
+- python310Packages.plotnine
+- python310Packages.plotnine.dist
+- python310Packages.rlax
+- python310Packages.rlax.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.rlax
+- python311Packages.rlax.dist
+
+  95 packages built:
+
+- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
+- cloudcompare
+- entwine
+- gdal (python311Packages.gdal)
+- gdalMinimal
+- gmt
+- gplates
+- grass
+- haskellPackages.hgdal
+- haskellPackages.hgdal.doc
+- mapcache
+- mapnik
+- mapproxy
+- mapproxy.dist
+- mapserver
+- merkaartor
+- mysql-workbench
+- octavePackages.mapping
+- openorienteering-mapper
+- paraview
+- pdal
+- perl536Packages.Tirex
+- perl536Packages.Tirex.devdoc
+- perl538Packages.Tirex
+- perl538Packages.Tirex.devdoc
+- postgresql12JitPackages.postgis
+- postgresql12JitPackages.postgis.doc
+- postgresql12Packages.postgis
+- postgresql12Packages.postgis.doc
+- postgresql13JitPackages.postgis
+- postgresql13JitPackages.postgis.doc
+- postgresql13Packages.postgis
+- postgresql13Packages.postgis.doc
+- postgresql14JitPackages.postgis
+- postgresql14JitPackages.postgis.doc
+- postgresql14Packages.postgis
+- postgresql14Packages.postgis.doc
+- postgresqlJitPackages.postgis (postgresql15JitPackages.postgis)
+- postgresqlJitPackages.postgis.doc (postgresql15JitPackages.postgis.doc)
+- postgresqlPackages.postgis (postgresql15Packages.postgis)
+- postgresqlPackages.postgis.doc (postgresql15Packages.postgis.doc)
+- postgresql16JitPackages.postgis
+- postgresql16JitPackages.postgis.doc
+- postgresql16Packages.postgis
+- postgresql16Packages.postgis.doc
+- python310Packages.cartopy
+- python310Packages.cartopy.dist
+- python310Packages.django-bootstrap4
+- python310Packages.django-bootstrap4.dist
+- python310Packages.fiona
+- python310Packages.fiona.dist
+- python310Packages.folium
+- python310Packages.folium.dist
+- python310Packages.gdal
+- python310Packages.geopandas
+- python310Packages.geopandas.dist
+- python310Packages.osmnx
+- python310Packages.osmnx.dist
+- python310Packages.pygmt
+- python310Packages.pygmt.dist
+- python310Packages.python-mapnik
+- python310Packages.python-mapnik.dist
+- python310Packages.rasterio
+- python310Packages.rasterio.dist
+- python310Packages.wktutils
+- python310Packages.wktutils.dist
+- python311Packages.cartopy
+- python311Packages.cartopy.dist
+- python311Packages.django-bootstrap4
+- python311Packages.django-bootstrap4.dist
+- python311Packages.fiona
+- python311Packages.fiona.dist
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.pygmt
+- python311Packages.pygmt.dist
+- python311Packages.python-mapnik
+- python311Packages.python-mapnik.dist
+- python311Packages.rasterio
+- python311Packages.rasterio.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist
+- pytrainer
+- pytrainer.dist
+- qgis
+- qgis-ltr
+- qmapshack
+- saga
+- sumo
+- udig
+- vpv

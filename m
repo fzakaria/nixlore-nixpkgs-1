@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python311Packages.rlax: fix build
-Date: Tue, 09 Jan 2024 15:50:42 +0000
-Message-ID: <275438.rc1446272246@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jan 2024 15:51:26 +0000
+Message-ID: <275438.rc1446273143@nixpkgs.nixlore.dev>
 In-Reply-To: <275438.rc1432023552@nixpkgs.nixlore.dev>
 References: <275438@nixpkgs.nixlore.dev> <275438.rc1432023552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275438#discussion_r1446272246
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275438#discussion_r1446273143
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # Linting / formatting: useless as it has nothing to do with the package functionning
 
-I guess they just unnecessarily pull in the linters.
+Yes, I clarified the comment.

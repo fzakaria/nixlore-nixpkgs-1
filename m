@@ -1,42 +1,49 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/ssh: Make `~/.ssh/authorized_keys` optional in AuthorizedKeysFiles
-Date: Tue, 09 Jan 2024 20:14:06 +0000
-Message-ID: <279894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/sshd: Make `%h/.ssh/authorized_keys` an optional part of `AuthorizedKeysFiles`
+Date: Tue, 09 Jan 2024 20:14:07 +0000
+Message-ID: <279894.patch.d745d837dccf@nixpkgs.nixlore.dev>
+In-Reply-To: <279894@nixpkgs.nixlore.dev>
+References: <279894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279894/commits/d745d837dccf7f7476c15bf3e786700c6971ff85
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Add option `services.openssh.authorizedKeysInHomedir` to control whether to include `~/.ssh/authorized_keys` in the `AuthorizedKeysFiles` list.
-  Not sure about the name, maybe `mutableAuthorizedKeys` would make more sense?
-
-cc @ajs124, @dasJ (OpenSSH drv maintainers)
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [x] Tested, as applicable:
-  - `nixosTests.openssh`
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [x] (Module updates) Added a release notes entry if the change is significant
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ nixos/modules/services/networking/ssh/sshd.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279894
-base-commit: eb8c39c6ca32f651e909f3f16ea25085fbac52e5
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index c62bccd462d3..0fdb708bf052 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -296,6 +296,17 @@ in
+         '';
+       };
+ 
++      authorizedKeysInHomedir = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Enables the use of the `~/.ssh/authorized_keys` file.
++
++          Otherwise, the only files trusted by default are those in `/etc/ssh/authorized_keys.d`,
++          *i.e.* SSH keys from [](#opt-users.users._name_.openssh.authorizedKeys.keys).
++        '';
++      };
++
+       authorizedKeysCommand = mkOption {
+         type = types.str;
+         default = "none";
+@@ -635,7 +646,7 @@ in
+     # https://github.com/NixOS/nixpkgs/pull/10155
+     # https://github.com/NixOS/nixpkgs/pull/41745
+     services.openssh.authorizedKeysFiles =
+-      [ "%h/.ssh/authorized_keys" "/etc/ssh/authorized_keys.d/%u" ];
++      lib.optional cfg.authorizedKeysInHomedir "%h/.ssh/authorized_keys" ++ [ "/etc/ssh/authorized_keys.d/%u" ];
+ 
+     services.openssh.settings.AuthorizedPrincipalsFile = mkIf (authPrincipalsFiles != {}) "/etc/ssh/authorized_principals.d/%u";
+ 

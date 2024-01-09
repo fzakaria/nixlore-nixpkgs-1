@@ -1,15 +1,29 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protontricks: 1.10.1 -> 1.11.0
-Date: Tue, 09 Jan 2024 21:51:14 +0000
-Message-ID: <279749.c1883854881@nixpkgs.nixlore.dev>
-In-Reply-To: <279749@nixpkgs.nixlore.dev>
-References: <279749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powersploit: init at 3.0.0-unstable-2020-08-22
+Date: Tue, 09 Jan 2024 21:52:08 +0000
+Message-ID: <279790.rc1446654284@nixpkgs.nixlore.dev>
+In-Reply-To: <279790.patch.d37cc3f3e6c9@nixpkgs.nixlore.dev>
+References: <279790@nixpkgs.nixlore.dev> <279790.patch.d37cc3f3e6c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279749#issuecomment-1883854881
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279790#discussion_r1446654284
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know how to use this soft, but the diff looks ok to me
+> diff --git a/pkgs/by-name/po/powersploit/package.nix b/pkgs/by-name/po/powersploit/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "powersploit";
+> +  version = "3.0.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "PowerShellMafia";
+> +    repo = "PowerSploit";
+> +    rev = finalAttrs.version;
+
+```suggestion
+    rev = "v${finalAttrs.version}";
+```

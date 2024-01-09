@@ -1,32 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Linux kernels 2024-01-09
-Date: Tue, 09 Jan 2024 21:27:03 +0000
-Message-ID: <279815.c1883821631@nixpkgs.nixlore.dev>
-In-Reply-To: <279815@nixpkgs.nixlore.dev>
-References: <279815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plocate: 1.1.20 -> 1.1.21
+Date: Tue, 09 Jan 2024 21:27:19 +0000
+Message-ID: <279846.r1812038198@nixpkgs.nixlore.dev>
+In-Reply-To: <279846@nixpkgs.nixlore.dev>
+References: <279846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279815#issuecomment-1883821631
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279846#pullrequestreview-1812038198
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-already succeeded on linux platforms:
+Approved.
 
-```
-@ofborg
-linux_latest-libre, linux_latest-libre.passthru.tests on aarch64-linux — Success
-[Details](https://github.com/NixOS/nixpkgs/pull/279815/checks?check_run_id=20318531464)
-@ofborg
-linux_latest-libre, linux_latest-libre.passthru.tests on x86_64-linux — Success
-```
-
-only queued for darwin:
-
-```
-@ofborg
-linux_latest-libre, linux_latest-libre.passthru.tests on aarch64-darwin Queued — Waiting to run this check...
-```
-
-merging as is
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

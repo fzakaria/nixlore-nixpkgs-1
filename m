@@ -1,17 +1,20 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
-Date: Tue, 09 Jan 2024 14:46:41 +0000
-Message-ID: <279789.c1883184664@nixpkgs.nixlore.dev>
-In-Reply-To: <279789@nixpkgs.nixlore.dev>
-References: <279789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] ferretdb: 1.16.0 -> 1.17.0
+Date: Tue, 09 Jan 2024 14:46:53 +0000
+Message-ID: <279848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#issuecomment-1883184664
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279848
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Works correctly with nice logging. Only nitpick i have is to document this specific handling of `lib/firmware/edid` somewhere. As it might not be clear to an end user that edids are required to be put into the `edid` folder to function correctly.
+Bot-based backport to `release-23.11`, triggered by a label in #275286.
 
-Yeah, I also had trouble with discovering where to put edids and how to link them together on the system, but I have no idea where to document it.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279848
+base-commit: ac913a8832b156b071cab9bd344078f58affd74e

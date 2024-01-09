@@ -1,19 +1,17 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oxycards: init at unstable-2023-03-11
-Date: Tue, 09 Jan 2024 17:54:12 +0000
-Message-ID: <279663.r1811703061@nixpkgs.nixlore.dev>
-In-Reply-To: <279663@nixpkgs.nixlore.dev>
-References: <279663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.1.136 -> 0.1.137
+Date: Tue, 09 Jan 2024 17:55:03 +0000
+Message-ID: <279722.r1811704378@nixpkgs.nixlore.dev>
+In-Reply-To: <279722@nixpkgs.nixlore.dev>
+References: <279722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279663#pullrequestreview-1811703061
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279722#pullrequestreview-1811704378
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

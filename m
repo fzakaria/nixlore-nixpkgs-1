@@ -1,18 +1,36 @@
-From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tauri: Add darwin SystemConfiguration
-Date: Tue, 09 Jan 2024 09:47:54 +0000
-Message-ID: <279771.c1882738037@nixpkgs.nixlore.dev>
-In-Reply-To: <279771@nixpkgs.nixlore.dev>
-References: <279771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.14 -> 1.34.15
+Date: Tue, 09 Jan 2024 09:49:37 +0000
+Message-ID: <279764.c1882740939@nixpkgs.nixlore.dev>
+In-Reply-To: <279764@nixpkgs.nixlore.dev>
+References: <279764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279771#issuecomment-1882738037
-X-GitHub-Login: thedavidmeister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279764#issuecomment-1882740939
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it works now
+Result of `nixpkgs-review pr 279764` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ubuntu build: https://github.com/rainlanguage/rainix/actions/runs/7459203317/job/20294699171?pr=4#step:8:1
-Mac build: https://github.com/rainlanguage/rainix/actions/runs/7459203317/job/20294699491?pr=4#step:8:1
+  18 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python310Packages.boto3-stubs
+- python310Packages.boto3-stubs.dist
+- python310Packages.botocore-stubs
+- python310Packages.botocore-stubs.dist
+- python310Packages.dsnap
+- python310Packages.dsnap.dist
+- python310Packages.types-aiobotocore
+- python310Packages.types-aiobotocore.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist

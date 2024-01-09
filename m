@@ -1,42 +1,25 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prusa-slicer: openvdb overrideAttrs -> override
-Date: Tue, 09 Jan 2024 22:57:11 +0000
-Message-ID: <279920.patch.3a0bfddfe392@nixpkgs.nixlore.dev>
-In-Reply-To: <279920@nixpkgs.nixlore.dev>
-References: <279920@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.trace:_0.3_=E2=86=92_0.5?=
+Date: Tue, 09 Jan 2024 23:00:00 +0000
+Message-ID: <279671.rc1446707428@nixpkgs.nixlore.dev>
+In-Reply-To: <279671.patch.8bf17d903dfc@nixpkgs.nixlore.dev>
+References: <279671@nixpkgs.nixlore.dev> <279671.patch.8bf17d903dfc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279920/commits/3a0bfddfe392a6005601d1afc82f359504ea4cc8
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279671#discussion_r1446707428
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/prusa-slicer/default.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/trace/tef.nix b/pkgs/development/ocaml-modules/trace/tef.nix
+> @@ -4,6 +4,12 @@ buildDunePackage {
+>    pname = "trace-tef";
+>    inherit (trace) src version;
+>  
+> +  minimalOCamlVersion = "4.12";
+> +
+> +  postPatch = ''
+> +    substituteInPlace src/tef/dune --replace 'atomic ' ""
 
-diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
-index dc5b2c68c632..ab13a68d60e5 100644
---- a/pkgs/applications/misc/prusa-slicer/default.nix
-+++ b/pkgs/applications/misc/prusa-slicer/default.nix
-@@ -1,8 +1,5 @@
- { stdenv
- , lib
--, openexr
--, jemalloc
--, c-blosc
- , binutils
- , fetchFromGitHub
- , cmake
-@@ -63,9 +60,7 @@ let
-       hash = "sha256-WNdAYu66ggpSYJ8Kt57yEA4mSTv+Rvzj9Rm1q765HpY=";
-     };
-   });
--  openvdb_tbb_2021_8 = openvdb.overrideAttrs (old: rec {
--    buildInputs = [ openexr boost tbb_2021_8 jemalloc c-blosc ilmbase ];
--  });
-+  openvdb_tbb_2021_8 = openvdb.override { tbb = tbb_2021_8; };
-   wxGTK-override' = if wxGTK-override == null then wxGTK-prusa else wxGTK-override;
- in
- stdenv.mkDerivation (finalAttrs: {
+Please add a comment explaining why

@@ -1,19 +1,26 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.67.0 -> 0.67.1
-Date: Tue, 09 Jan 2024 10:20:09 +0000
-Message-ID: <279758.c1882792614@nixpkgs.nixlore.dev>
-In-Reply-To: <279758@nixpkgs.nixlore.dev>
-References: <279758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazecor: 1.3.8 -> 1.3.9, install `.desktop` entry and icon
+Date: Tue, 09 Jan 2024 10:22:17 +0000
+Message-ID: <279652.rc1445900550@nixpkgs.nixlore.dev>
+In-Reply-To: <279652.patch.6a83a89aeebc@nixpkgs.nixlore.dev>
+References: <279652@nixpkgs.nixlore.dev> <279652.patch.6a83a89aeebc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279758#issuecomment-1882792614
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279652#discussion_r1445900550
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279758` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/bazecor/default.nix b/pkgs/applications/misc/bazecor/default.nix
+> @@ -39,6 +39,12 @@ appimageTools.wrapAppImage rec {
+>    extraInstallCommands = ''
+>      mv $out/bin/bazecor-* $out/bin/bazecor
+>  
+> +    install -m 444 -D ${src}/Bazecor.desktop -t $out/share/applications
+> +    substituteInPlace $out/share/applications/Bazecor.desktop \
+> +      --replace 'Exec=Bazecor' 'Exec=bazecor'
+> +
+> +    install -m 444 -D ${src}/bazecor.png -t $out/share/pixmaps
 
-  1 package built:
-
-- portfolio
+Is explicitly stating `${src}` required? It's definitely not _too_ verbose, but I don't think it's needed.

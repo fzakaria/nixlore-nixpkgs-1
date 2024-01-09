@@ -1,49 +1,118 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/dokuwiki: Remove old migration warnings
-Date: Tue, 09 Jan 2024 19:51:48 +0000
-Message-ID: <279887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/dokuwiki: Remove old migration warnings
+Date: Tue, 09 Jan 2024 19:51:49 +0000
+Message-ID: <279887.patch.d71dc05e82fa@nixpkgs.nixlore.dev>
+In-Reply-To: <279887@nixpkgs.nixlore.dev>
+References: <279887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279887/commits/d71dc05e82fa821345a79302e1e56660fe73aea4
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Remove old deprecation warnings which got introduced in 23.05
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/dokuwiki.nix | 73 --------------------
+ 1 file changed, 73 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279887
-base-commit: 519c93eda20a7c361e6159d853bf33b1e6236141
+diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
+index 1df1cbf9f0e1..256ab3229ea6 100644
+--- a/nixos/modules/services/web-apps/dokuwiki.nix
++++ b/nixos/modules/services/web-apps/dokuwiki.nix
+@@ -122,62 +122,8 @@ let
+     };
+   };
+ 
+-  # The current implementations of `doRename`,  `mkRenamedOptionModule` do not provide the full options path when used with submodules.
+-  # They would only show `settings.useacl' instead of `services.dokuwiki.sites."site1.local".settings.useacl'
+-  # The partial re-implementation of these functions is done to help users in debugging by showing the full path.
+-  mkRenamed = from: to: { config, options, name, ... }: let
+-    pathPrefix = [ "services" "dokuwiki" "sites" name ];
+-    fromPath = pathPrefix  ++ from;
+-    fromOpt = getAttrFromPath from options;
+-    toOp = getAttrsFromPath to config;
+-    toPath = pathPrefix ++ to;
+-  in {
+-    options = setAttrByPath from (mkOption {
+-      visible = false;
+-      description = lib.mdDoc "Alias of {option}${showOption toPath}";
+-      apply = x: builtins.trace "Obsolete option `${showOption fromPath}' is used. It was renamed to ${showOption toPath}" toOp;
+-    });
+-    config = mkMerge [
+-      {
+-        warnings = optional fromOpt.isDefined
+-          "The option `${showOption fromPath}' defined in ${showFiles fromOpt.files} has been renamed to `${showOption toPath}'.";
+-      }
+-      (lib.modules.mkAliasAndWrapDefsWithPriority (setAttrByPath to) fromOpt)
+-    ];
+-  };
+-
+   siteOpts = { options, config, lib, name, ... }:
+     {
+-      imports = [
+-        (mkRenamed [ "aclUse" ] [ "settings" "useacl" ])
+-        (mkRenamed [ "superUser" ] [ "settings" "superuser" ])
+-        (mkRenamed [ "disableActions" ] [ "settings"  "disableactions" ])
+-        ({ config, options, ... }: let
+-          showPath = suffix: lib.options.showOption ([ "services" "dokuwiki" "sites" name ] ++ suffix);
+-          replaceExtraConfig = "Please use `${showPath ["settings"]}' to pass structured settings instead.";
+-          ecOpt = options.extraConfig;
+-          ecPath = showPath [ "extraConfig" ];
+-        in {
+-          options.extraConfig = mkOption {
+-            visible = false;
+-            apply = x: throw "The option ${ecPath} can no longer be used since it's been removed.\n${replaceExtraConfig}";
+-          };
+-          config.assertions = [
+-            {
+-              assertion = !ecOpt.isDefined;
+-              message = "The option definition `${ecPath}' in ${showFiles ecOpt.files} no longer has any effect; please remove it.\n${replaceExtraConfig}";
+-            }
+-            {
+-              assertion = config.mergedConfig.useacl -> (config.acl != null || config.aclFile != null);
+-              message = "Either ${showPath [ "acl" ]} or ${showPath [ "aclFile" ]} is mandatory if ${showPath [ "settings" "useacl" ]} is true";
+-            }
+-            {
+-              assertion = config.usersFile != null -> config.mergedConfig.useacl != false;
+-              message = "${showPath [ "settings" "useacl" ]} is required when ${showPath [ "usersFile" ]} is set (Currently defined as `${config.usersFile}' in ${showFiles options.usersFile.files}).";
+-            }
+-          ];
+-        })
+-      ];
+ 
+       options = {
+         enable = mkEnableOption (lib.mdDoc "DokuWiki web application");
+@@ -392,21 +338,6 @@ let
+           '';
+         };
+ 
+-      # Required for the mkRenamedOptionModule
+-      # TODO: Remove me once https://github.com/NixOS/nixpkgs/issues/96006 is fixed
+-      # or we don't have any more notes about the removal of extraConfig, ...
+-      warnings = mkOption {
+-        type = types.listOf types.unspecified;
+-        default = [ ];
+-        visible = false;
+-        internal = true;
+-      };
+-      assertions = mkOption {
+-        type = types.listOf types.unspecified;
+-        default = [ ];
+-        visible = false;
+-        internal = true;
+-      };
+     };
+   };
+ in
+@@ -440,10 +371,6 @@ in
+   # implementation
+   config = mkIf (eachSite != {}) (mkMerge [{
+ 
+-    warnings = flatten (mapAttrsToList (_: cfg: cfg.warnings) eachSite);
+-
+-    assertions = flatten (mapAttrsToList (_: cfg: cfg.assertions) eachSite);
+-
+     services.phpfpm.pools = mapAttrs' (hostName: cfg: (
+       nameValuePair "dokuwiki-${hostName}" {
+         inherit user;

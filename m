@@ -1,34 +1,17 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] heimdal: 7.8.0 -> 7.8.0-unstable-2023-11-29, large cleanup
-Date: Mon, 08 Jan 2024 19:09:48 +0000
-Message-ID: <273807.rc1445177023@nixpkgs.nixlore.dev>
-In-Reply-To: <273807.rc1428814298@nixpkgs.nixlore.dev>
-References: <273807@nixpkgs.nixlore.dev> <273807.rc1428814298@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jan 2024 08:16:24 +0000
+Message-ID: <273807.c1882592391@nixpkgs.nixlore.dev>
+In-Reply-To: <273807@nixpkgs.nixlore.dev>
+References: <273807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273807#discussion_r1445177023
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273807#issuecomment-1882592391
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
-> @@ -1,65 +1,119 @@
-> [...]
-> +    unzip
-> +    which
-> +  ];
->  
-> -  ## ugly, X should be made an option
->    configureFlags = [
->      "--sysconfdir=/etc"
->      "--localstatedir=/var"
+> Hmm, same test fails merging https://github.com/NixOS/nixpkgs/commit/c97390760ba69438203f7dc9ed9b093f3ad708b7 into master.
 
-> I'm not able to reproduce the `/var/user` thing. I've tried grepping through `result` with `rg --binary "/var/user"`. Do you mind writing up the commands you used to find these?
-
-```
-% nix run nixpkgs#nixpkgs-review pr 273807
- [...]
-[nix-shell:~/.cache/nixpkgs-review/pr-273807/results/heimdal]$ strings lib/libkrb5.so | grep /var/user
-FILE:/var/user/%{euid}/client.keytab
-```
+Sorry, forgot to export an envvar. Should be working now.

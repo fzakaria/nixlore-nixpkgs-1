@@ -1,97 +1,65 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cp2k: fix CUDA support
-Date: Tue, 09 Jan 2024 13:18:32 +0000
-Message-ID: <279827.patch.930e7fe5d198@nixpkgs.nixlore.dev>
-In-Reply-To: <279827@nixpkgs.nixlore.dev>
-References: <279827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] compressFirmwareXz: never compress lib/firmware/edid
+Date: Tue, 09 Jan 2024 13:19:17 +0000
+Message-ID: <279828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279827/commits/930e7fe5d198e688653204cfcff352e44bb64b32
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279828
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note, that it currently does not build with cufft support.
-Any attempt to build it cufft suport results in missing symbols from
-CP2K itself.
----
- .../science/chemistry/cp2k/default.nix        | 27 ++++++++++++-------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+this allows us not to pass `compressFirmware = false;` inside EDID derivations as this mechanic very tricky to discover.
 
-diff --git a/pkgs/applications/science/chemistry/cp2k/default.nix b/pkgs/applications/science/chemistry/cp2k/default.nix
-index 16eabbcbcaa1..ae8eec38c197 100644
---- a/pkgs/applications/science/chemistry/cp2k/default.nix
-+++ b/pkgs/applications/science/chemistry/cp2k/default.nix
-@@ -38,13 +38,11 @@
-   then "rocm"
-   else "none"
- )
--# gpuVersion needs to be set for both CUDA as well as ROCM hardware.
--# gpuArch is only required for the ROCM stack.
- # Change to a value suitable for your target GPU.
- # For AMD values see https://github.com/cp2k/cp2k/blob/master/INSTALL.md#2v-rocmhip-support-for-amd-gpu
- # and for Nvidia see https://github.com/cp2k/cp2k/blob/master/INSTALL.md#2i-cuda-optional-improved-performance-on-gpu-systems
--, gpuVersion ? "Mi100"
--, gpuArch ? "gfx908"
-+, gpuVersion ? ( if gpuBackend == "cuda" then "A100" else "Mi100" )
-+, gpuArch ? ( if gpuBackend == "cuda" then "sm_80" else "gfx908" )
- }:
- 
- assert builtins.elem gpuBackend [ "none" "cuda" "rocm" ];
-@@ -66,7 +64,9 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ python3 which openssh makeWrapper pkg-config ];
-+  nativeBuildInputs = [ python3 which openssh makeWrapper pkg-config ]
-+    ++ lib.optional (gpuBackend == "cuda") cudaPackages.cuda_nvcc;
-+
-   buildInputs = [
-     gfortran
-     fftw
-@@ -88,8 +88,11 @@ stdenv.mkDerivation rec {
-     libvdwxc
-   ]
-   ++ lib.optional enableElpa elpa
--  ++ lib.optional (gpuBackend == "cuda") cudaPackages.cudatoolkit
--  ++ lib.optional (gpuBackend == "rocm") [
-+  ++ lib.optionals (gpuBackend == "cuda") [
-+    cudaPackages.cuda_cudart
-+    cudaPackages.libcublas
-+    cudaPackages.cuda_nvrtc
-+  ] ++ lib.optionals (gpuBackend == "rocm") [
-     rocmPackages.clr
-     rocmPackages.rocm-core
-     rocmPackages.hipblas
-@@ -126,7 +129,7 @@ stdenv.mkDerivation rec {
-     AR         = ar -r
-     ${lib.strings.optionalString (gpuBackend == "cuda") ''
-     OFFLOAD_CC = nvcc
--    OFFLOAD_FLAGS = -O3 -g -w --std=c++11
-+    OFFLOAD_FLAGS = -O3 -g -w --std=c++11 -arch ${gpuArch}
-     OFFLOAD_TARGET = cuda
-     GPUVER = ${gpuVersion}
-     CXX = mpicxx
-@@ -144,7 +147,7 @@ stdenv.mkDerivation rec {
-                  -D__MPI_VERSION=3 -D__F2008 -D__LIBXSMM -D__SPGLIB \
-                  -D__MAX_CONTR=4 -D__LIBVORI ${lib.optionalString enableElpa "-D__ELPA"} \
-                  -D__PLUMED2 -D__HDF5 -D__GSL -D__SIRIUS -D__LIBVDWXC -D__SPFFT -D__SPLA \
--                 ${lib.strings.optionalString (gpuBackend == "cuda") "-D__OFFLOAD_CUDA -D__DBCSR_ACC"} \
-+                 ${lib.strings.optionalString (gpuBackend == "cuda") "-D__OFFLOAD_CUDA -D__ACC -D__DBCSR_ACC -D__NO_OFFLOAD_PW"} \
-                  ${lib.strings.optionalString (gpuBackend == "rocm") "-D__OFFLOAD_HIP -D__DBCSR_ACC -D__NO_OFFLOAD_PW"}
-     CFLAGS    = -fopenmp -I${lib.getDev hdf5-fortran}/include -I${lib.getDev gsl}/include
-     FCFLAGS    = \$(DFLAGS) -O2 -ffree-form -ffree-line-length-none \
-@@ -163,7 +166,11 @@ stdenv.mkDerivation rec {
-                  -fopenmp ${lib.optionalString enableElpa "$(pkg-config --libs elpa)"} \
-                  -lz -ldl ${lib.optionalString (mpi.pname == "openmpi") "$(mpicxx --showme:link)"} \
-                  -lplumed -lhdf5_fortran -lhdf5_hl -lhdf5 -lgsl -lsirius -lspla -lspfft -lvdwxc \
--                 ${lib.strings.optionalString (gpuBackend == "cuda") "-lcudart -lnvrtc -lcuda -lcublas"} \
-+                 ${lib.strings.optionalString (gpuBackend == "cuda") ''
-+                   -L${cudaPackages.cuda_cudart}/lib/stubs/ \
-+                   -lcudart -lnvrtc -lcuda -lcublas
-+                   ''
-+                 } \
-                  ${lib.strings.optionalString (gpuBackend == "rocm") "-lamdhip64 -lhipfft -lhipblas -lrocblas"}
-     LDFLAGS    = \$(FCFLAGS) \$(LIBS)
-     include ${plumed}/lib/plumed/src/lib/Plumed.inc
+related to #279789
+
+## Description of changes
+
+Always skips `edid` directory when doing compression, leaving it intact.
+
+## Things done
+
+I have tested it end-to-end through https://github.com/nazarewk-iac/nix-configs/commit/b9d935fca851e63a719e9bf6242c91bb10e1fe7d by using `nixos-rebuild switch` and inspecting image with `lsinitrd`:
+```shell
+$ lsinitrd $(cat /boot/loader/entries/*.conf | grep initrd | tail -n 1 | sed 's#initrd /efi#/boot/EFI#g') | grep 'firmware'
+drwxr-xr-x   0 root     root            0 Jan  1  1970 ./nix/store/1419nq86gk6fkicq1y847d0ivgikap74-linux-6.6.10-modules-shrunk/lib/firmware/
+drwxr-xr-x   0 root     root            0 Jan  1  1970 ./nix/store/1419nq86gk6fkicq1y847d0ivgikap74-linux-6.6.10-modules-shrunk/lib/firmware/edid/
+-r--r--r--   0 root     root          128 Jan  1  1970 ./nix/store/1419nq86gk6fkicq1y847d0ivgikap74-linux-6.6.10-modules-shrunk/lib/firmware/edid/PG278Q_120.bin
+-r--r--r--   0 root     root          128 Jan  1  1970 ./nix/store/1419nq86gk6fkicq1y847d0ivgikap74-linux-6.6.10-modules-shrunk/lib/firmware/edid/PG278Q_60.bin
+-r--r--r--   0 root     root          128 Jan  1  1970 ./nix/store/1419nq86gk6fkicq1y847d0ivgikap74-linux-6.6.10-modules-shrunk/lib/firmware/edid/U2711_60.bin
+drwxr-xr-x   0 root     root            0 Jan  1  1970 ./nix/store/1419nq86gk6fkicq1y847d0ivgikap74-linux-6.6.10-modules-shrunk/lib/firmware/rtl_nic/
+-r--r--r--   0 root     root          864 Jan  1  1970 ./nix/store/1419nq86gk6fkicq1y847d0ivgikap74-linux-6.6.10-modules-shrunk/lib/firmware/rtl_nic/rtl8105e-1.fw.xz
+...
+```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279828
+base-commit: 25458834aaff8a1da5027fd7b9e808e5d059f973

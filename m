@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atlantis: 0.22.3 -> 0.27.0
-Date: Tue, 09 Jan 2024 16:52:10 +0000
-Message-ID: <279776.rc1446351827@nixpkgs.nixlore.dev>
-In-Reply-To: <279776.patch.3144139e39ed@nixpkgs.nixlore.dev>
-References: <279776@nixpkgs.nixlore.dev> <279776.patch.3144139e39ed@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jan 2024 16:54:09 +0000
+Message-ID: <279776.rc1446354219@nixpkgs.nixlore.dev>
+In-Reply-To: <279776.rc1446351827@nixpkgs.nixlore.dev>
+References: <279776@nixpkgs.nixlore.dev> <279776.rc1446351827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279776#discussion_r1446351827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279776#discussion_r1446354219
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace main.go --replace dev ${version}
 > +  '';
 
-Can you set using it with Go flags instead?
-```suggestion
-  ldflags = [ "-X=main.version=${version}" ];
-```
+https://github.com/runatlantis/atlantis/blob/cea2db5fb0690b91f85f5da8cb0113a2cfac0e5c/Dockerfile#L40
 
-(I am not 100% sure if this works in non-public vars, but we should at least try).
-
-BTW, we probably also should set the `commit` and `date` (with Unix epoch) flags: https://github.com/runatlantis/atlantis/blob/main/main.go#L30-L32
+It definitely seems to work, so we should use it instead of fragile `substituteInPlace` hacks.

@@ -1,16 +1,17 @@
-From: "timthelion" <timthelion@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openssh PasswordAuthentication should default to "false"
-Date: Tue, 09 Jan 2024 11:44:33 +0000
-Message-ID: <279808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.oelint-parser: 2.13.3 -> 2.13.11
+Date: Tue, 09 Jan 2024 11:45:45 +0000
+Message-ID: <279742.r1810985631@nixpkgs.nixlore.dev>
+In-Reply-To: <279742@nixpkgs.nixlore.dev>
+References: <279742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279808
-X-GitHub-Login: timthelion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279742#pullrequestreview-1810985631
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that the openssh setting `PasswordAuthentication` defaults to `true` on my system. I believe that the relevant line is here https://github.com/NixOS/nixpkgs/blob/f7f4ca1a9c40721968fa604ff9cfe130c9ae0a46/nixos/modules/services/networking/ssh/lshd.nix#L67 this should be false as setting this to true is insecure in most cases.
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/279808
+Reviewed-by: otavio <otavio@users.noreply.github.com>

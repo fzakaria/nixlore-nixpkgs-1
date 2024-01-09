@@ -1,15 +1,17 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
-Date: Tue, 09 Jan 2024 15:33:17 +0000
-Message-ID: <279789.c1883274502@nixpkgs.nixlore.dev>
-In-Reply-To: <279789@nixpkgs.nixlore.dev>
-References: <279789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scribus: 1.6.0 -> 1.6.1
+Date: Tue, 09 Jan 2024 15:33:52 +0000
+Message-ID: <279850.r1811415522@nixpkgs.nixlore.dev>
+In-Reply-To: <279850@nixpkgs.nixlore.dev>
+References: <279850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#issuecomment-1883274502
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279850#pullrequestreview-1811415522
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure either. But i could see a subsection like `Using Custom EDID files` under https://nixos.org/manual/nixos/stable/#sec-kernel-config could be possible. As its very close to where `boot.initrd.kernelModules` is taught.
+Approved.
+
+Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>

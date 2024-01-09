@@ -1,43 +1,118 @@
-From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
+From: "Valter Nazianzeno" <manipuladordedados@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] emilua: 0.5.1 -> 0.6.0
-Date: Tue, 09 Jan 2024 19:03:44 +0000
-Message-ID: <279880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] emilua: 0.5.1 -> 0.6.0
+Date: Tue, 09 Jan 2024 19:03:45 +0000
+Message-ID: <279880.patch.d98794fdc8bf@nixpkgs.nixlore.dev>
+In-Reply-To: <279880@nixpkgs.nixlore.dev>
+References: <279880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279880/commits/d98794fdc8bff03f41adf667ac84d215957210da
 X-GitHub-Login: manipuladordedados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-version update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../interpreters/emilua/default.nix           | 45 +++++++------------
+ 1 file changed, 17 insertions(+), 28 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279880
-base-commit: ae34cddb51a9ed2c1c32b0fd7d5d6f8029509c4c
+diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
+index 341888f6cda7..a278207f821e 100644
+--- a/pkgs/development/interpreters/emilua/default.nix
++++ b/pkgs/development/interpreters/emilua/default.nix
+@@ -21,16 +21,8 @@
+ , cmake
+ , asciidoctor
+ }:
+-
++ 
+ let
+-  emilua-http-wrap = fetchFromGitHub {
+-      owner = "BoostGSoC14";
+-      repo = "boost.http";
+-      rev = "93ae527c89ffc517862e1f5f54c8a257278f1195";
+-      name = "emilua-http";
+-      hash = "sha256-MN29YwkTi0TJ2V+vRI9nUIxvJKsG+j3nT3o0yQB3p0o=";
+-  };
+-
+   trial-protocol-wrap = fetchFromGitHub {
+       owner = "breese";
+       repo = "trial.protocol";
+@@ -41,15 +33,15 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "emilua";
+-  version = "0.5.1";
+-
++  version = "0.6.0";
++ 
+   src = fetchFromGitLab {
+       owner = "emilua";
+       repo = "emilua";
+       rev = "v${version}";
+-      hash = "sha256-5NzxZHdQGw3qLEzW/mv1sLCuqehn5pjUYkCna4PUzDQ=";
++      hash = "sha256-cW2b+jUQT60hCCirBzxZltzA7KvBihnzWNPkKDID6kU=";
+   };
+-
++ 
+   buildInputs = [
+     luajit_openresty
+     boost182
+@@ -62,7 +54,7 @@ stdenv.mkDerivation rec {
+     openssl
+     cereal
+   ];
+-
++ 
+   nativeBuildInputs = [
+     re2c
+     gperf
+@@ -73,37 +65,34 @@ stdenv.mkDerivation rec {
+     cmake
+     ninja
+   ];
+-
++ 
+   dontUseCmakeConfigure = true;
+-
++ 
+   # Meson is no longer able to pick up Boost automatically.
+   # https://github.com/NixOS/nixpkgs/issues/86131
+   env = {
+     BOOST_INCLUDEDIR = "${lib.getDev boost182}/include";
+     BOOST_LIBRARYDIR = "${lib.getLib boost182}/lib";
+   };
+-
++ 
+   mesonFlags = [
++	(lib.mesonBool "enable_file_io" true)
++	(lib.mesonBool "enable_io_uring" true)
++	(lib.mesonBool "enable_tests" true)
++	(lib.mesonBool "enable_manpages" true)
+     (lib.mesonOption "version_suffix" "-nixpkgs1")
+-    (lib.mesonBool "enable_http" true)
+-    (lib.mesonBool "enable_file_io" true)
+-    (lib.mesonBool "enable_io_uring" true)
+-    (lib.mesonBool "enable_tests" true)
+-    (lib.mesonBool "enable_manpages" true)
+   ];
+-
++ 
+   postPatch = ''
+     pushd subprojects
+-    cp -r ${emilua-http-wrap} emilua-http
+     cp -r ${trial-protocol-wrap} trial-protocol
+-    chmod +w emilua-http trial-protocol
+-    cp "packagefiles/emilua-http/meson.build" "emilua-http/"
++    chmod +w trial-protocol
+     cp "packagefiles/trial.protocol/meson.build" "trial-protocol/"
+     popd
+-
++ 
+     substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${gawk}/bin/gawk -f'
+   '';
+-
++ 
+   meta = with lib; {
+     description = "Lua execution engine";
+     homepage = "https://emilua.org/";

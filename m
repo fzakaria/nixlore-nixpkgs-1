@@ -1,37 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.connect-box: 0.3.0 -> 0.3.1
-Date: Tue, 09 Jan 2024 09:21:56 +0000
-Message-ID: <279773.patch.3a93306b1602@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.connect-box: refactor
+Date: Tue, 09 Jan 2024 09:21:57 +0000
+Message-ID: <279773.patch.a51bef69e4c9@nixpkgs.nixlore.dev>
 In-Reply-To: <279773@nixpkgs.nixlore.dev>
 References: <279773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279773/commits/3a93306b1602add42d1147ad03dde44776dc8f33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279773/commits/a51bef69e4c92cbaa47cda21a53e833604dfd13b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/connect_box/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/connect_box/default.nix        | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/connect_box/default.nix b/pkgs/development/python-modules/connect_box/default.nix
-index 01d7c2b2feca..4f85634bd77c 100644
+index 4f85634bd77c..b7ba433478b2 100644
 --- a/pkgs/development/python-modules/connect_box/default.nix
 +++ b/pkgs/development/python-modules/connect_box/default.nix
-@@ -8,12 +8,12 @@
+@@ -1,14 +1,18 @@
+ { lib
+-, buildPythonPackage
+-, fetchPypi
+ , aiohttp
+ , attrs
++, buildPythonPackage
+ , defusedxml
++, fetchPypi
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "connect-box";
--  version = "0.3.0";
-+  version = "0.3.1";
+   version = "0.3.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.9";
  
    src = fetchPypi {
      pname = "connect_box";
-     inherit version;
--    hash = "sha256-d1KqVKaHlZDm2o1GJ7r8KoONwfd1lxXexJxavCvjfW8=";
-+    hash = "sha256-x1ozcj3IL+iI/QtS12yEudCqNknCmyb5ew88Z39xaLA=";
-   };
+@@ -22,10 +26,12 @@ buildPythonPackage rec {
+     defusedxml
+   ];
  
-   propagatedBuildInputs = [
+-  # no tests are present
++  # No tests are present
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "connect_box" ];
++  pythonImportsCheck = [
++    "connect_box"
++  ];
+ 
+   meta = with lib; {
+     description = "Interact with a Compal CH7465LG cable modem/router";
+@@ -36,6 +42,7 @@ buildPythonPackage rec {
+       Hub 3.0 (IE), Ziggo Connectbox (NL) or Unitymedia Connect Box (DE).
+     '';
+     homepage = "https://github.com/home-assistant-ecosystem/python-connect-box";
++    changelog = "https://github.com/home-assistant-ecosystem/python-connect-box/releases/tag/${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };

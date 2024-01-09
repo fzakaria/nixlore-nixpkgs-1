@@ -1,43 +1,28 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-desktop: 4.14.3 -> 4.14.4
-Date: Tue, 09 Jan 2024 09:50:56 +0000
-Message-ID: <279782.patch.1c6856fae22b@nixpkgs.nixlore.dev>
-In-Reply-To: <279782@nixpkgs.nixlore.dev>
-References: <279782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.14 -> 1.34.15
+Date: Tue, 09 Jan 2024 09:52:32 +0000
+Message-ID: <279766.c1882745641@nixpkgs.nixlore.dev>
+In-Reply-To: <279766@nixpkgs.nixlore.dev>
+References: <279766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279782/commits/1c6856fae22bdbf47f29204b7d7a0b254b043c3c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279766#issuecomment-1882745641
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v4.14.3...v4.14.4
+Result of `nixpkgs-review pr 279766` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v4.14.4
-(cherry picked from commit e06ec9d7518683c2d4cef2a4064e33d8dd5ec517)
----
- .../instant-messengers/telegram/telegram-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  10 packages built:
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index 748ecb560fe6..b8a4fb697df1 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -64,14 +64,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "telegram-desktop";
--  version = "4.14.3";
-+  version = "4.14.4";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-xFbS8nhtWzIu+b/Hlnvtp925cf8UuBDywNnq5spMQ5Q=";
-+    hash = "sha256-kApiPJN9hdOv9WLRiqIO94Pd3Stuv+wrV4RM6x8Ak9M=";
-   };
- 
-   patches = [
+- aws-sam-cli
+- aws-sam-cli.dist
+- python310Packages.boto3-stubs
+- python310Packages.boto3-stubs.dist
+- python310Packages.dsnap
+- python310Packages.dsnap.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist

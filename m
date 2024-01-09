@@ -1,23 +1,19 @@
-From: "asmir-abdulahovic" <asmir-abdulahovic@users.noreply.github.com>
+From: "angaz" <angaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: stm32cubemx: Can't initiate JxBrowser engine
-Date: Tue, 09 Jan 2024 21:11:08 +0000
-Message-ID: <272342.c1883798366@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jan 2024 21:22:22 +0000
+Message-ID: <272342.c1883815816@nixpkgs.nixlore.dev>
 In-Reply-To: <272342@nixpkgs.nixlore.dev>
 References: <272342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272342#issuecomment-1883798366
-X-GitHub-Login: asmir-abdulahovic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272342#issuecomment-1883815816
+X-GitHub-Login: angaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've kinda got it to work using FHS env.
+> CubeMX now requires login for code generation
+It is sad to see ST hurt us like this.
 
-Only issue I have is that the CubeMX now requires login for code generation, and the login window (embedded browser) takes a while to appear on Wayland (Sway) and uses a lot of the CPU for no reason, while it appears OK on X11. 
-Though you only need to login once, and than it works normaly.
-
-I have updated package here :
-https://git.project-cloud.net/asmir/nixos_flake_config/src/branch/master/packages/stm32cubemx/default.nix
-
-I guess I shold make a pull request out of it.
+I would appreciate a PR, it seems to be a good solution. You can ping me and I'll have a look.
+Not really sure what we can do about the wait and high CPU. I think getting the package usable again, and then trying to fix that problem sounds like a good way to progress.

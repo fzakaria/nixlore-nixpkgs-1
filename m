@@ -1,35 +1,27 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "birkb" <birkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.1.1102 -> 1.1.1154
-Date: Tue, 09 Jan 2024 07:35:53 +0000
-Message-ID: <278605.c1882545264@nixpkgs.nixlore.dev>
-In-Reply-To: <278605@nixpkgs.nixlore.dev>
-References: <278605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] drbd: 9.19.1 -> 9.27.0 (utils), 9.2.7 kernel driver added
+Date: Tue, 09 Jan 2024 07:54:06 +0000
+Message-ID: <278984.rc1445736322@nixpkgs.nixlore.dev>
+In-Reply-To: <278984.rc1443767233@nixpkgs.nixlore.dev>
+References: <278984@nixpkgs.nixlore.dev> <278984.rc1443767233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278605#issuecomment-1882545264
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278984#discussion_r1445736322
+X-GitHub-Login: birkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More information.
+> diff --git a/pkgs/os-specific/linux/drbd/driver.nix b/pkgs/os-specific/linux/drbd/driver.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    license = licenses.gpl2Plus;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ birkb ];
+> +    longDescription = ''
+> +       DRBD is a software-based, shared-nothing, replicated storage solution
+> +       mirroring the content of block devices (hard disks, partitions, logical volumes, and so on) between hosts.
+> +    '';
+> +    broken = kernel.version == "6.5.13-bcachefs-unstable-2023-06-28";
 
-If I launched `Ryujinx.desktop`, I get this...
-
-![image](https://github.com/NixOS/nixpkgs/assets/852504/f9671a1b-4136-4ea4-8492-23523252f909)
-
-```shell
-❯ realpath (which Ryujinx)
-/nix/store/hph0ciwb2lxmnvhgp6ks1n9nyhqb09f6-ryujinx-1.1.1102/bin/Ryujinx
-```
-```shell
-❯ tree /nix/store/hph0ciwb2lxmnvhgp6ks1n9nyhqb09f6-ryujinx-1.1.1102/bin/
-/nix/store/hph0ciwb2lxmnvhgp6ks1n9nyhqb09f6-ryujinx-1.1.1102/bin/
-├── Ryujinx
-├── Ryujinx.Ava
-├── Ryujinx.Headless.SDL2
-└── ryujinx -> Ryujinx
-
-1 directory, 4 files
-```
-No `Ryujinx.sh` in bin.
+Yes, since https://github.com/NixOS/nixpkgs/pull/268394 has been accepted the problem has gone away. The intention for `broken = !kernel.meta.broken;` is to not let the local `nixpkgs-review` run fail because drbd cannot be build because of a broken kernel. This should also help the central [hydra](https://github.com/NixOS/hydra) builds, or?

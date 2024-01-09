@@ -1,37 +1,15 @@
-From: "Harsh Thakur" <harshthakur9030@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go: 1.21.5 -> 1.21.6 Changelog: https://go.dev/doc/devel/release#go1.21
-Date: Tue, 09 Jan 2024 21:02:58 +0000
-Message-ID: <279903.patch.1332fa0d74e3@nixpkgs.nixlore.dev>
-In-Reply-To: <279903@nixpkgs.nixlore.dev>
-References: <279903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maestro: 1.34.1 -> 1.35.0
+Date: Tue, 09 Jan 2024 21:03:22 +0000
+Message-ID: <279691.merged.1704834202@nixpkgs.nixlore.dev>
+In-Reply-To: <279691@nixpkgs.nixlore.dev>
+References: <279691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279903/commits/1332fa0d74e3b403d8540640cb185203e5994ec4
-X-GitHub-Login: RealHarshThakur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279691
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Harsh Thakur <harshthakur9030@gmail.com>
----
- pkgs/development/compilers/go/1.21.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/go/1.21.nix b/pkgs/development/compilers/go/1.21.nix
-index 5dec10e3e477..06391b1740a6 100644
---- a/pkgs/development/compilers/go/1.21.nix
-+++ b/pkgs/development/compilers/go/1.21.nix
-@@ -46,11 +46,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.21.5";
-+  version = "1.21.6";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-KFy730tubmLtWPNw8/bYwwgl1uVsWFPGbTwjvNsJ2xk=";
-+    hash = "sha256-Ekkmpi5F942qu67bnAEdl2MxhqM8I4/8HiUyDAIEYkg=";
-   };
- 
-   strictDeps = true;
+Merged into master as ff0ae026f759f03e0abfff06141ca0c86fef69cc.

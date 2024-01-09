@@ -1,18 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: ensure `strictDeps = true`
-Date: Tue, 09 Jan 2024 08:20:57 +0000
-Message-ID: <279658.c1882598080@nixpkgs.nixlore.dev>
-In-Reply-To: <279658@nixpkgs.nixlore.dev>
-References: <279658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.reolink-aio: 0.8.5 -> 0.8.6
+Date: Tue, 09 Jan 2024 08:21:04 +0000
+Message-ID: <279710.merged.1704788464@nixpkgs.nixlore.dev>
+In-Reply-To: <279710@nixpkgs.nixlore.dev>
+References: <279710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279658#issuecomment-1882598080
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279710
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good to know.
-I didn't find it on search, tho.
-
-Closing.
+Merged into master as 04bb4244adb3eb86db6d6f91cd1752c0789f594e.

@@ -1,33 +1,33 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] linux_4_19: 4.19.303 -> 4.19.304
-Date: Tue, 09 Jan 2024 12:44:34 +0000
-Message-ID: <279815.patch.c3be792800ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] linux_latest-libre: 19459 -> 19473
+Date: Tue, 09 Jan 2024 12:44:35 +0000
+Message-ID: <279815.patch.32a919a3efb0@nixpkgs.nixlore.dev>
 In-Reply-To: <279815@nixpkgs.nixlore.dev>
 References: <279815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279815/commits/c3be792800ab8d92cc66f8f0a364cd0d30c73a7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279815/commits/32a919a3efb0a7f6e21bd2b07f6917d1313e2dfe
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index f27f8dc1e3b5..b66a1fcc9259 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -24,8 +24,8 @@
-         "hash": "sha256:1dmcn9i3nvf1gldm1a32gnl5ybwbk2lizb3wa4gc06g7dxz2y1ys"
-     },
-     "4.19": {
--        "version": "4.19.303",
--        "hash": "sha256:0dlbl47xs7z4yf9cxbxqzd7zs1f9070jr6ck231wgppa6lwwwb82"
-+        "version": "4.19.304",
-+        "hash": "sha256:165mljr8v1cf4vf4a4b44hx089rprkssvi2azq5wbxxg3basbind"
-     },
-     "6.6": {
-         "version": "6.6.10",
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index b41551b24593..05b18383303f 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -1,8 +1,8 @@
+ { stdenv, lib, fetchsvn, linux
+ , scripts ? fetchsvn {
+     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
+-    rev = "19459";
+-    sha256 = "12qx165i6dp9mrsbmizw6ynyxwvq11dmwz00xgy5qgr4ag3y4z4c";
++    rev = "19473";
++    sha256 = "0k9pgjg6k9j00x4m3g6chnhgznr5r1yyqd9x8q7a9q9j88vygszs";
+   }
+ , ...
+ }:

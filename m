@@ -1,17 +1,48 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature Request: Simplify VMware Installation
-Date: Tue, 09 Jan 2024 07:31:32 +0000
-Message-ID: <279697.c1882540758@nixpkgs.nixlore.dev>
-In-Reply-To: <279697@nixpkgs.nixlore.dev>
-References: <279697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.geopandas: 0.14.1 -> 0.14.2
+Date: Tue, 09 Jan 2024 07:34:55 +0000
+Message-ID: <279713.c1882544177@nixpkgs.nixlore.dev>
+In-Reply-To: <279713@nixpkgs.nixlore.dev>
+References: <279713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279697#issuecomment-1882540758
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279713#issuecomment-1882544177
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`virtualisation.vmware.host.enable = true;` already includes vmware-workstation and the vmware module
+Result of `nixpkgs-review pr 279713` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Also updated the wiki to remove the unnecesary step
+  4 packages marked as broken and skipped:
+
+- python310Packages.bsuite
+- python310Packages.bsuite.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+
+  12 packages failed to build:
+
+- python310Packages.folium
+- python310Packages.folium.dist
+- python310Packages.geopandas
+- python310Packages.geopandas.dist
+- python310Packages.osmnx
+- python310Packages.osmnx.dist
+- python310Packages.plotnine
+- python310Packages.plotnine.dist
+- python310Packages.wktutils
+- python310Packages.wktutils.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+
+  8 packages built:
+
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist

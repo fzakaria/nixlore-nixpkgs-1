@@ -1,27 +1,24 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] bcachefs: update comments, release-notes, only use IFS for bcachefs, update bcachefs-tools and module
-Date: Tue, 09 Jan 2024 15:24:43 +0000
-Message-ID: <279852.rc1446235357@nixpkgs.nixlore.dev>
-In-Reply-To: <279852.patch.c3316bcce4ba@nixpkgs.nixlore.dev>
-References: <279852@nixpkgs.nixlore.dev> <279852.patch.c3316bcce4ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rich-click: 1.7.2 -> 1.7.3
+Date: Tue, 09 Jan 2024 15:25:24 +0000
+Message-ID: <279851.c1883258808@nixpkgs.nixlore.dev>
+In-Reply-To: <279851@nixpkgs.nixlore.dev>
+References: <279851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279852#discussion_r1446235357
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279851#issuecomment-1883258808
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-> @@ -123,9 +123,14 @@ in
-> [...]
-> -      # FIXME: Remove this line when the default kernel has bcachefs
-> +      # FIXME: Remove this line when the LTS (default) kernel is at least version 6.7
->        boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
-> -      systemd.services = lib.mapAttrs' (mkUnits "") (lib.filterAttrs (n: fs: (fs.fsType == "bcachefs") && (!utils.fsNeededForBoot fs)) config.fileSystems);
-> +      services.udev.packages = [ pkgs.bcachefs-tools ];
-> +
-> +      systemd = {
-> +        packages = [ pkgs.bcachefs-tools ];
+Result of `nixpkgs-review pr 279851` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I wonder if we should be adding these or just like the ``udev`` one to the initramfs version?
+  6 packages built:
+
+- browsr
+- browsr.dist
+- python310Packages.rich-click
+- python310Packages.rich-click.dist
+- python311Packages.rich-click
+- python311Packages.rich-click.dist

@@ -1,49 +1,60 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ci: Check if all nix files are parseable
-Date: Tue, 09 Jan 2024 20:05:01 +0000
-Message-ID: <279892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ci: Check if all nix files are parseable
+Date: Tue, 09 Jan 2024 20:05:02 +0000
+Message-ID: <279892.patch.f7a175776eeb@nixpkgs.nixlore.dev>
+In-Reply-To: <279892@nixpkgs.nixlore.dev>
+References: <279892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279892/commits/f7a175776eeb7dda707d88d7ae7b0621727a4543
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I have no idea how GitHub CI works, I just hope this works as-is.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .github/workflows/nix-parse.yml | 35 +++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 .github/workflows/nix-parse.yml
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279892
-base-commit: cf53751a16df6ae52eb3be7019aa9c34017e490b
+diff --git a/.github/workflows/nix-parse.yml b/.github/workflows/nix-parse.yml
+new file mode 100644
+index 000000000000..8b2ef0b8da49
+--- /dev/null
++++ b/.github/workflows/nix-parse.yml
+@@ -0,0 +1,35 @@
++name: "Check whether nix files are parseable"
++
++permissions: read-all
++
++on:
++  # avoids approving first time contributors
++  pull_request_target:
++    branches-ignore:
++      - 'release-**'
++
++jobs:
++  tests:
++    runs-on: ubuntu-latest
++    if: "github.repository_owner == 'NixOS' && !contains(github.event.pull_request.title, '[skip treewide]')"
++    steps:
++    - name: Get list of changed files from PR
++      env:
++        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
++      run: |
++        gh api \
++          repos/NixOS/nixpkgs/pulls/${{github.event.number}}/files --paginate \
++          | jq '.[] | select(.status != "removed" and (.filename | endswith(".nix"))) | .filename' \
++          > "$HOME/changed_files"
++    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
++      with:
++        # pull_request_target checks out the base branch by default
++        ref: refs/pull/${{ github.event.pull_request.number }}/merge
++    - uses: cachix/install-nix-action@7ac1ec25491415c381d9b62f0657c7a028df52a7 # v24
++    - name: Parse all changed or added nix files
++      run: |
++        ret=0
++        while IFS= read -r file; do
++          out="$(nix-instantiate --parse "$file")" || { echo "$out" && ret=1; }
++        done < "$HOME/changed_files"
++        exit "$ret"

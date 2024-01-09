@@ -1,38 +1,39 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdal: 3.8.2 -> 3.8.3
+Subject: [PATCH 1/1] python311Packages.boto3-stubs: 1.34.14 -> 1.34.15
 Date: Tue, 09 Jan 2024 09:01:42 +0000
-Message-ID: <279765.patch.0473a5e25e50@nixpkgs.nixlore.dev>
-In-Reply-To: <279765@nixpkgs.nixlore.dev>
-References: <279765@nixpkgs.nixlore.dev>
+Message-ID: <279766.patch.7dd9a0febe2a@nixpkgs.nixlore.dev>
+In-Reply-To: <279766@nixpkgs.nixlore.dev>
+References: <279766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279765/commits/0473a5e25e508ede5d8eaf7f4255e0ffba386e0e
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279766/commits/7dd9a0febe2a5f1127f240be1a88a2c77615b604
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gdal/default.nix | 4 ++--
+ pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index 9c321bb1231a..6f0e06213626 100644
---- a/pkgs/development/libraries/gdal/default.nix
-+++ b/pkgs/development/libraries/gdal/default.nix
-@@ -76,13 +76,13 @@
+diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
+index e7908d89a6c9..29990c02ed09 100644
+--- a/pkgs/development/python-modules/boto3-stubs/default.nix
++++ b/pkgs/development/python-modules/boto3-stubs/default.nix
+@@ -365,14 +365,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gdal";
--  version = "3.8.2";
-+  version = "3.8.3";
+ buildPythonPackage rec {
+   pname = "boto3-stubs";
+-  version = "1.34.14";
++  version = "1.34.15";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "gdal";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-R21zRjEvJO+97yXJDvzDJryQ7ps9uEN62DZ0GCxdoFk=";
-+    hash = "sha256-GYBGGZ2bobVYElO0WJrsQzLMdNR5AfQwgdjBtPeGH1g=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-KSb5k/b6iTa3xN0VUsHrFhimZGV7XbWVsj63o4lmbV4=";
++    hash = "sha256-kzIc/TsvFh7Tuf30F25a7UpvWg0STLlmHMI4hDGA5uA=";
    };
  
    nativeBuildInputs = [

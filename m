@@ -1,35 +1,53 @@
-From: "Valter Nazianzeno" <manipuladordedados@gmail.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] emilua: 0.5.1 -> 0.6.0
-Date: Tue, 09 Jan 2024 19:03:47 +0000
-Message-ID: <279880.patch.390083deabb2@nixpkgs.nixlore.dev>
-In-Reply-To: <279880@nixpkgs.nixlore.dev>
-References: <279880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crunchy-cli: 3.0.0-dev.10 -> 3.2.2
+Date: Tue, 09 Jan 2024 19:06:16 +0000
+Message-ID: <279881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279880/commits/390083deabb20bc9f1f7101a59b4cb1a9db5dbb7
-X-GitHub-Login: manipuladordedados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279881
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/emilua/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
-index bd01b4cadc97..c44621d661b1 100644
---- a/pkgs/development/interpreters/emilua/default.nix
-+++ b/pkgs/development/interpreters/emilua/default.nix
-@@ -76,9 +76,9 @@ stdenv.mkDerivation rec {
-   };
- 
-   mesonFlags = [
--	  (lib.mesonBool "enable_file_io" true)
--	  (lib.mesonBool "enable_io_uring" true)
--	  (lib.mesonBool "enable_tests" true)
-+    (lib.mesonBool "enable_file_io" true)
-+    (lib.mesonBool "enable_io_uring" true)
-+    (lib.mesonBool "enable_tests" true)
-     (lib.mesonBool "enable_manpages" true)
-     (lib.mesonOption "version_suffix" "-nixpkgs1")
-   ];
+closes https://github.com/NixOS/nixpkgs/issues/279867
+
+crunchy-cli: 3.0.0-dev.10 -> 3.2.2
+repo: <https://github.com/crunchy-labs/crunchy-cli>
+change log: <https://github.com/crunchy-labs/crunchy-cli/releases/tag/v3.2.2>
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279881
+base-commit: ae34cddb51a9ed2c1c32b0fd7d5d6f8029509c4c

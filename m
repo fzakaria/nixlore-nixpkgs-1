@@ -1,15 +1,22 @@
-From: "deviantsemicolon" <deviantsemicolon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_linuxKernel.kernels.linux=5Fzen_6.6.9_?= =?utf-8?q?=E2=86=92_6.6.10?=
-Date: Tue, 09 Jan 2024 09:33:50 +0000
-Message-ID: <279775.c1882708597@nixpkgs.nixlore.dev>
-In-Reply-To: <279775@nixpkgs.nixlore.dev>
-References: <279775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.connect-box: 0.3.0 -> 0.3.1
+Date: Tue, 09 Jan 2024 09:35:29 +0000
+Message-ID: <279773.c1882712949@nixpkgs.nixlore.dev>
+In-Reply-To: <279773@nixpkgs.nixlore.dev>
+References: <279773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279775#issuecomment-1882708597
-X-GitHub-Login: deviantsemicolon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279773#issuecomment-1882712949
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed it was merged in the master branch but not the unstable one.
+Result of `nixpkgs-review pr 279773` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.connect-box
+- python310Packages.connect-box.dist
+- python311Packages.connect-box
+- python311Packages.connect-box.dist

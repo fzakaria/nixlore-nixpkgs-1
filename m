@@ -1,39 +1,31 @@
 From: "Nadir Ishiguro" <nadir-yttrium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] clifm: 1.15 -> 1.16
-Date: Tue, 09 Jan 2024 23:10:20 +0000
-Message-ID: <279922.patch.98d053498705@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nom: add maintainer nadir-ishiguro
+Date: Tue, 09 Jan 2024 23:10:21 +0000
+Message-ID: <279922.patch.5e13517a9ccc@nixpkgs.nixlore.dev>
 In-Reply-To: <279922@nixpkgs.nixlore.dev>
 References: <279922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279922/commits/98d0534987054f78855d3f241e9edb3942b3ec01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279922/commits/5e13517a9ccca918d8b6de0bda509e261e2db8d8
 X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/leo-arch/clifm/releases/tag/v1.16
 ---
- pkgs/applications/file-managers/clifm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/file-managers/clifm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/file-managers/clifm/default.nix b/pkgs/applications/file-managers/clifm/default.nix
-index 577bad9e6945..0e2fab714958 100644
+index 0e2fab714958..fdabc61aeb46 100644
 --- a/pkgs/applications/file-managers/clifm/default.nix
 +++ b/pkgs/applications/file-managers/clifm/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clifm";
--  version = "1.15";
-+  version = "1.16";
- 
-   src = fetchFromGitHub {
-     owner = "leo-arch";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-4Z2u1APNfJ9Ai95MMWb5FCUgCA2Hrbp+5eBJZD3tN+U=";
-+    sha256 = "sha256-tjxsJv5w0Rvk2XYisncytcRdZLRnOSDJmNJN4kkzr7U=";
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/leo-arch/clifm";
+     description = "CliFM is a CLI-based, shell-like, and non-curses terminal file manager written in C: simple, fast, extensible, and lightweight as hell";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ nadir-ishiguro ];
+     platforms = platforms.unix;
    };
- 
-   buildInputs = [ libcap acl file readline python3];
+ }

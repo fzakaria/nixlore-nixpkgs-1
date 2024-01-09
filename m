@@ -1,30 +1,30 @@
-From: "Madoura" <madouura@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] bcachefs-tools: add comment on when to enable build tests
-Date: Tue, 09 Jan 2024 15:22:09 +0000
-Message-ID: <279852.patch.5a06c7fc22d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] linux: drop redundant bcachefs option hint
+Date: Tue, 09 Jan 2024 15:22:10 +0000
+Message-ID: <279852.patch.874c91834c0b@nixpkgs.nixlore.dev>
 In-Reply-To: <279852@nixpkgs.nixlore.dev>
 References: <279852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279852/commits/5a06c7fc22d66e3ba031ab42f1dae04a418f6cda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279852/commits/874c91834c0be39e7e9dbb366d2a1d309a4f928c
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/bcachefs-tools/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index 31d46d098978..f45e4b51953f 100644
---- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -65,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
-     udev
-   ] ++ lib.optional fuseSupport fuse3;
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index ecab205f989a..2aacb88dc87e 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -478,7 +478,6 @@ let
  
-+  # FIXME: Try enabling this once the default linux kernel is at least 6.7
-   doCheck = false; # needs bcachefs module loaded on builder
-   checkFlags = [ "BCACHEFS_TEST_USE_VALGRIND=no" ];
+       BTRFS_FS_POSIX_ACL = yes;
+ 
+-      # FIXME: Make these by default 'yes' when LTS kernel (default) is at least version 6.7
+       BCACHEFS_QUOTA = whenAtLeast "6.7" (option yes);
+       BCACHEFS_POSIX_ACL = whenAtLeast "6.7" (option yes);
  

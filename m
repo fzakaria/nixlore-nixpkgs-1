@@ -1,18 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: poetry with python 3.8 `sphinx-7.2.6 not supported for interpreter python3.8`
-Date: Mon, 08 Jan 2024 07:02:35 +0000
-Message-ID: <268731.c1880474664@nixpkgs.nixlore.dev>
-In-Reply-To: <268731@nixpkgs.nixlore.dev>
-References: <268731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] swift: force-unwrap file handles in `swift-tools-support-core`
+Date: Tue, 09 Jan 2024 18:30:56 +0000
+Message-ID: <269015.r1811760371@nixpkgs.nixlore.dev>
+In-Reply-To: <269015@nixpkgs.nixlore.dev>
+References: <269015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268731#issuecomment-1880474664
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269015#pullrequestreview-1811760371
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Python 3.8 is not EOL.
-> I think if someone fixed this in a PR we'd definitely consider it.
+Approved.
 
-It is in nixpkgs because we don't recurse into it anymore.
+Sorry for the delay. Maybe the Swift toolchain needs some more maintainers, in light of this.
+
+The change looks good, though.
+
+Reviewed-by: stephank <stephank@users.noreply.github.com>

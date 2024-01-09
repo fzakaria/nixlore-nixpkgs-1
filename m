@@ -1,27 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] netexec: fix packaging
-Date: Tue, 09 Jan 2024 18:58:24 +0000
-Message-ID: <279879.rc1446485695@nixpkgs.nixlore.dev>
-In-Reply-To: <279879@nixpkgs.nixlore.dev>
-References: <279879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megapixels: Drop OPNA2608 from maintainers
+Date: Tue, 09 Jan 2024 18:59:58 +0000
+Message-ID: <279719.c1883614998@nixpkgs.nixlore.dev>
+In-Reply-To: <279719@nixpkgs.nixlore.dev>
+References: <279719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279879#discussion_r1446485695
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279719#issuecomment-1883614998
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jsonsir/default.nix b/pkgs/development/python-modules/jsonsir/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    setuptools
-> +  ];
-> +
-> +  pythonImportsCheck = [ "jsonsir" ];
-> +
-> +  # No tests in PyPi release
-> +  doCheck = false;
-
-There are tests in the GitHub repository, however it is not tagged so it seems the PyPi release is more reliable in this case.
+I own a PinePhone but don't use it at all and never got around to installing Mobile NixOS, so I guess there's no one using this package.

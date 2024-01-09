@@ -1,27 +1,29 @@
-From: "tensor5" <tensor5@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitbox: init at 4.46.3
-Date: Tue, 09 Jan 2024 19:45:04 +0000
-Message-ID: <267064.rc1446527764@nixpkgs.nixlore.dev>
-In-Reply-To: <267064.rc1438919558@nixpkgs.nixlore.dev>
-References: <267064@nixpkgs.nixlore.dev> <267064.rc1438919558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elmPackages.elm-i18next-gen: init at 1.1.0
+Date: Tue, 09 Jan 2024 21:16:28 +0000
+Message-ID: <267454.rc1446621997@nixpkgs.nixlore.dev>
+In-Reply-To: <267454.patch.d6ba455abefc@nixpkgs.nixlore.dev>
+References: <267454@nixpkgs.nixlore.dev> <267454.patch.d6ba455abefc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267064#discussion_r1446527764
-X-GitHub-Login: tensor5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267454#discussion_r1446621997
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/bitbox/default.nix b/pkgs/applications/blockchains/bitbox/default.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/pkgs/development/compilers/elm/packages/elm-i18next-gen.nix b/pkgs/development/compilers/elm/packages/elm-i18next-gen.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +    ./desktop.patch
-> +    ./genassets.patch
-> +  ];
 > +
-> +  dontConfigure = true;
+> +buildNpmPackage rec {
+> +  pname = "elm-i18next-gen";
+> +  version = "1.1.0";
 > +
-> +  buildPhase = ''
-> +    ln -s ${web} frontends/web/build
+> +  src = fetchFromGitHub {
+> +    owner = "yonigibbs";
+> +    repo = pname;
 
-`web` here is a separate derivation because I want to use `buildNpmPackage` to build what's inside `frontends/web`.
+```suggestion
+    repo = "elm-i18next-gen";
+```

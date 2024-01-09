@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.django-stubs: 4.2.6 -> 4.2.7, python311Packages.types-markdown: init at 3.5.0.20240106, python311Packages.django-stubs-ext: 4.2.5 -> 4.2.7
-Date: Tue, 09 Jan 2024 17:57:25 +0000
-Message-ID: <279699.merged.1704823045@nixpkgs.nixlore.dev>
-In-Reply-To: <279699@nixpkgs.nixlore.dev>
-References: <279699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.14 -> 1.34.15
+Date: Tue, 09 Jan 2024 18:00:03 +0000
+Message-ID: <279766.r1811712393@nixpkgs.nixlore.dev>
+In-Reply-To: <279766@nixpkgs.nixlore.dev>
+References: <279766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279766#pullrequestreview-1811712393
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55deebe55c32076ecd8a10e6a59cc01d6adae241.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

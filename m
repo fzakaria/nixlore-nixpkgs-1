@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beignet: remove the package
-Date: Tue, 09 Jan 2024 08:49:30 +0000
-Message-ID: <279578.merged.1704790170@nixpkgs.nixlore.dev>
-In-Reply-To: <279578@nixpkgs.nixlore.dev>
-References: <279578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.open-clip-torch: 2.23.0 -> 2.24.0
+Date: Tue, 09 Jan 2024 08:51:22 +0000
+Message-ID: <279744.c1882640062@nixpkgs.nixlore.dev>
+In-Reply-To: <279744@nixpkgs.nixlore.dev>
+References: <279744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279578
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279744#issuecomment-1882640062
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f77dbdbd09b5a61763a63718eaaae509c6cc4b2.
+LGTM, built rclip with new version and ran it with no issues

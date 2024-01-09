@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] [RFC 140 2a] `pkgs/by-name`: Enforce for new packages
-Date: Tue, 09 Jan 2024 22:18:03 +0000
-Message-ID: <275539.rc1446679592@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jan 2024 22:20:30 +0000
+Message-ID: <275539.rc1446681315@nixpkgs.nixlore.dev>
 In-Reply-To: <275539.patch.57afdc545bdc@nixpkgs.nixlore.dev>
 References: <275539@nixpkgs.nixlore.dev> <275539.patch.57afdc545bdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275539#discussion_r1446679592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275539#discussion_r1446681315
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/test/nixpkgs-check-by-name/src/nixpkgs_problem.rs b/pkgs/test/nixpkgs-check-by-name/src/nixpkgs_problem.rs
 > @@ -213,6 +227,53 @@ impl fmt::Display for NixpkgsProblem {
 > [...]
-> +                }
-> +            },
-> +            NixpkgsProblem::NewPackageNotUsingByName { package_name, call_package_path, empty_arg } => {
-> +                let call_package_arg =
-> +                    if let Some(path) = &call_package_path {
-> +                        format!("./{}", path.display())
+> +                    if *empty_arg {
+> +                        "Since the second `callPackage` argument is `{ }`, no manual `callPackage` (e.g. in `pkgs/top-level/all-packages.nix`) is needed anymore."
 > +                    } else {
-> +                        "...".into()
+> +                        "Since the second `callPackage` argument is not `{ }`, the manual `callPackage` (e.g. in `pkgs/top-level/all-packages.nix`) is still needed."
+> +                    };
+> +                write!(
+> +                    f,
+> +                    "pkgs.{package_name}: This is a new top-level package of the form `callPackage {call_package_arg} {{ }}`, as such it must be defined in {}, see `pkgs/by-name/README.md` for more details. {extra}",
 
-For my notes: [pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/expected](https://github.com/NixOS/nixpkgs/pull/275539/files#diff-1c1e6bc11bf7b0b34e539456211d57c10e9418043fda5d9c3e512a5ee96c4a51) is the test of this.
+Comma splice, add period to avoid.
+
+This is a new top-level package of the form `callPackage {call_package_arg} {{ }}`. Define it in {}. See `pkgs/by-name/README.md` for more details.

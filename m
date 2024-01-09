@@ -1,17 +1,16 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "timthelion" <timthelion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tauri: Add darwin SystemConfiguration
-Date: Tue, 09 Jan 2024 11:44:14 +0000
-Message-ID: <279771.c1882920306@nixpkgs.nixlore.dev>
-In-Reply-To: <279771@nixpkgs.nixlore.dev>
-References: <279771@nixpkgs.nixlore.dev>
+Subject: openssh PasswordAuthentication should default to "false"
+Date: Tue, 09 Jan 2024 11:44:33 +0000
+Message-ID: <279808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279771#issuecomment-1882920306
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279808
+X-GitHub-Login: timthelion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thedavidmeister greetings !
+I noticed that the openssh setting `PasswordAuthentication` defaults to `true` on my system. I believe that the relevant line is here https://github.com/NixOS/nixpkgs/blob/f7f4ca1a9c40721968fa604ff9cfe130c9ae0a46/nixos/modules/services/networking/ssh/lshd.nix#L67 this should be false as setting this to true is insecure in most cases.
 
-can you please update commit message to match https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279808

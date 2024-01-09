@@ -1,15 +1,17 @@
-From: "malkmusl" <malkmusl@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: howdy
-Date: Tue, 09 Jan 2024 20:55:41 +0000
-Message-ID: <279731.c1883778517@nixpkgs.nixlore.dev>
-In-Reply-To: <279731@nixpkgs.nixlore.dev>
-References: <279731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keycloak: 23.0.3 -> 23.0.4
+Date: Tue, 09 Jan 2024 20:55:46 +0000
+Message-ID: <279631.r1811992308@nixpkgs.nixlore.dev>
+In-Reply-To: <279631@nixpkgs.nixlore.dev>
+References: <279631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279731#issuecomment-1883778517
-X-GitHub-Login: malkmusl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279631#pullrequestreview-1811992308
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to complicated an deprecated
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

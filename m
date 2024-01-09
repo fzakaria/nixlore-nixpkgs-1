@@ -1,64 +1,26 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.mautrix: 0.20.3 -> 0.20.4
-Date: Tue, 09 Jan 2024 15:47:46 +0000
-Message-ID: <279859.patch.e4895d1a548e@nixpkgs.nixlore.dev>
-In-Reply-To: <279859@nixpkgs.nixlore.dev>
-References: <279859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazecor: 1.3.8 -> 1.3.9, install `.desktop` entry and icon
+Date: Tue, 09 Jan 2024 15:50:26 +0000
+Message-ID: <279652.rc1446271853@nixpkgs.nixlore.dev>
+In-Reply-To: <279652.rc1445900550@nixpkgs.nixlore.dev>
+References: <279652@nixpkgs.nixlore.dev> <279652.rc1445900550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279859/commits/e4895d1a548e48c2eb920a18e9ec77ddfa0a7c53
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279652#discussion_r1446271853
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mautrix/python/compare/refs/tags/v0.20.3...v0.20.4
+> diff --git a/pkgs/applications/misc/bazecor/default.nix b/pkgs/applications/misc/bazecor/default.nix
+> @@ -39,6 +39,12 @@ appimageTools.wrapAppImage rec {
+>    extraInstallCommands = ''
+>      mv $out/bin/bazecor-* $out/bin/bazecor
+>  
+> +    install -m 444 -D ${src}/Bazecor.desktop -t $out/share/applications
+> +    substituteInPlace $out/share/applications/Bazecor.desktop \
+> +      --replace 'Exec=Bazecor' 'Exec=bazecor'
+> +
+> +    install -m 444 -D ${src}/bazecor.png -t $out/share/pixmaps
 
-Changelog: https://github.com/mautrix/python/releases/tag/v0.20.4
----
- pkgs/development/python-modules/mautrix/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
-index 199b4ab8a696..c054cc25a533 100644
---- a/pkgs/development/python-modules/mautrix/default.nix
-+++ b/pkgs/development/python-modules/mautrix/default.nix
-@@ -16,20 +16,21 @@
- , pytest-asyncio
- , aiosqlite
- , asyncpg
-+, ruamel-yaml
- }:
- 
- buildPythonPackage rec {
-   pname = "mautrix";
--  version = "0.20.3";
-+  version = "0.20.4";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.9";
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7ZSPxKRLAgwC1ECxa1eOTH60cMJXs1iv2PE2Vq9f0co=";
-+    hash = "sha256-A9d/r4Caeo4tO82/MMXgU5xKvXRDnK0iQUm8AFhDPLM=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -51,12 +52,10 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
--  ];
--
--  checkInputs = [
-     pytest-asyncio
-     aiosqlite
-     asyncpg
-+    ruamel-yaml
-   ] ++ passthru.optional-dependencies.encryption;
- 
-   pythonImportsCheck = [
+Right. I did see that but had a bias since I have packaged using `appimageTools` myself but the only things I used in `extraInstallcommands` were things from the ENV so it was explicit there anyway. This is fine, then :D

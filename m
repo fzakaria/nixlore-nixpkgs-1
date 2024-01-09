@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pygitguardian: 1.11.0 -> 1.12.0, ggshield: 1.22.0 -> 1.23.0
-Date: Tue, 09 Jan 2024 09:49:54 +0000
-Message-ID: <279761.c1882741390@nixpkgs.nixlore.dev>
-In-Reply-To: <279761@nixpkgs.nixlore.dev>
-References: <279761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: 4.14.3 -> 4.14.4
+Date: Tue, 09 Jan 2024 09:50:20 +0000
+Message-ID: <279668.merged.1704793820@nixpkgs.nixlore.dev>
+In-Reply-To: <279668@nixpkgs.nixlore.dev>
+References: <279668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279761#issuecomment-1882741390
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279668
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279761` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- ggshield
-- ggshield.dist
-
-  4 packages built:
-
-- python310Packages.pygitguardian
-- python310Packages.pygitguardian.dist
-- python311Packages.pygitguardian
-- python311Packages.pygitguardian.dist
+Merged into master as 94e7fbc6d32ece63839f2b6cd1dfe8aa426ecf49.

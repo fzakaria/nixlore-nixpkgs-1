@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] GNOME updates 2024-01-09
-Date: Tue, 09 Jan 2024 15:14:17 +0000
-Message-ID: <279843.c1883237716@nixpkgs.nixlore.dev>
-In-Reply-To: <279843@nixpkgs.nixlore.dev>
-References: <279843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 5.7.8 -> 5.8.0
+Date: Tue, 09 Jan 2024 15:16:58 +0000
+Message-ID: <279822.c1883242686@nixpkgs.nixlore.dev>
+In-Reply-To: <279822@nixpkgs.nixlore.dev>
+References: <279822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279843#issuecomment-1883237716
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279822#issuecomment-1883242686
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~@ofborg build folks~~ [Builds on github-actions macos-latest](https://github.com/bobby285271/nixpkgs-test/actions/runs/7464102478/job/20310300880), going to sleep. I will give +1 if dropping darwin support is preferred here.
+@GrahamcOfBorg build symfony-cli

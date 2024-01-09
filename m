@@ -1,15 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.types-setuptools: 68.2.0.2 -> 69.0.0.20240106
-Date: Mon, 08 Jan 2024 22:49:12 +0000
-Message-ID: <279554.c1881944075@nixpkgs.nixlore.dev>
-In-Reply-To: <279554@nixpkgs.nixlore.dev>
-References: <279554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] denaro: 2023.11.0 -> 2024.1.0
+Date: Tue, 09 Jan 2024 00:12:48 +0000
+Message-ID: <279191.c1882021073@nixpkgs.nixlore.dev>
+In-Reply-To: <279191@nixpkgs.nixlore.dev>
+References: <279191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279554#issuecomment-1881944075
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279191#issuecomment-1882021073
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`djangorestframework-stubs` failure: #279699
+> It does run on my computer tho. @kashw2 could you provide more details?
+
+Sure, when I'm attempting to start the application after building I'm given the error: 
+`(process:42096): Gtk-WARNING **: 10:10:25.407: Failed to open display` I haven't tried it in Gnome or another X Server DE however this looks like a message I've seen from other applications when launched on Wayland.

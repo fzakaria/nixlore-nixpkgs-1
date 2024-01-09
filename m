@@ -1,62 +1,21 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] abcm2ps: add version test
-Date: Tue, 09 Jan 2024 09:11:22 +0000
-Message-ID: <279770.patch.5df8c87c209a@nixpkgs.nixlore.dev>
-In-Reply-To: <279770@nixpkgs.nixlore.dev>
-References: <279770@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_zulip:_5.10.3_=E2=86=92_5.10.4?=
+Date: Tue, 09 Jan 2024 09:13:17 +0000
+Message-ID: <279756.r1810709297@nixpkgs.nixlore.dev>
+In-Reply-To: <279756@nixpkgs.nixlore.dev>
+References: <279756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279770/commits/5df8c87c209a4c101c784914f1a4ff5e7da72abf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279756#pullrequestreview-1810709297
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/abcm2ps/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+I got
+```
+error: unable to execute '/nix/store/6v6gwf5kg4xpi1arxb6wx82c60dv8hln-zulip-5.10.4/bin/zulip-5.10.4': No such file or directory
+```
+when doing `nix run` (opening shell and execute zulip shows it's working).
 
-diff --git a/pkgs/tools/audio/abcm2ps/default.nix b/pkgs/tools/audio/abcm2ps/default.nix
-index b10bf19f8b0d..96893b8fe072 100644
---- a/pkgs/tools/audio/abcm2ps/default.nix
-+++ b/pkgs/tools/audio/abcm2ps/default.nix
-@@ -5,16 +5,17 @@
- , pkg-config
- , freetype
- , pango
-+, testers
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "abcm2ps";
-   version = "8.14.15";
- 
-   src = fetchFromGitHub {
-     owner = "leesavide";
-     repo = "abcm2ps";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-0ZSMKARX16/33sIWR8LOVOFblI/Q+iZgnfVq/xqRMnI=";
-   };
- 
-@@ -26,6 +27,13 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ freetype pango ];
- 
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+      command = "abcm2ps -V";
-+    };
-+  };
-+
-   meta = with lib; {
-     homepage = "http://moinejf.free.fr/";
-     license = licenses.lgpl3Plus;
-@@ -34,4 +42,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ maintainers.dotlambda ];
-     mainProgram = "abcm2ps";
-   };
--}
-+})
+Do you want to take the opportunity to add meta.mainProgram?

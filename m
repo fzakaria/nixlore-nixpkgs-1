@@ -1,17 +1,17 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] updatecli: init at 0.70.0
-Date: Tue, 09 Jan 2024 12:08:22 +0000
-Message-ID: <279640.r1811024714@nixpkgs.nixlore.dev>
-In-Reply-To: <279640@nixpkgs.nixlore.dev>
-References: <279640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.paperless: Convert paperless extraConfig to settings
+Date: Tue, 09 Jan 2024 12:09:57 +0000
+Message-ID: <279806.r1811027268@nixpkgs.nixlore.dev>
+In-Reply-To: <279806@nixpkgs.nixlore.dev>
+References: <279806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279640#pullrequestreview-1811024714
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279806#pullrequestreview-1811027268
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,15 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.open-clip-torch: 2.23.0 -> 2.24.0
-Date: Tue, 09 Jan 2024 10:34:49 +0000
-Message-ID: <279744.merged.1704796489@nixpkgs.nixlore.dev>
-In-Reply-To: <279744@nixpkgs.nixlore.dev>
-References: <279744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnquery: 9.12.3 -> 9.13.0
+Date: Tue, 09 Jan 2024 10:34:56 +0000
+Message-ID: <279725.r1810867891@nixpkgs.nixlore.dev>
+In-Reply-To: <279725@nixpkgs.nixlore.dev>
+References: <279725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279725#pullrequestreview-1810867891
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96daadac1ca36e43c84db2154999543a84029e84.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

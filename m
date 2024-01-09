@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] powersploit: init at 3.0.0-unstable-2020-08-22
-Date: Tue, 09 Jan 2024 11:42:19 +0000
-Message-ID: <279790.rc1445984800@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jan 2024 11:42:21 +0000
+Message-ID: <279790.rc1445984833@nixpkgs.nixlore.dev>
 In-Reply-To: <279790.patch.d37cc3f3e6c9@nixpkgs.nixlore.dev>
 References: <279790@nixpkgs.nixlore.dev> <279790.patch.d37cc3f3e6c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279790#discussion_r1445984800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279790#discussion_r1445984833
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,9 +21,10 @@ Content-Transfer-Encoding: 8bit
 > +
 > +stdenv.mkDerivation (finalAttrs: {
 > +  pname = "PowerSploit";
+> +  version = "v3.0.0";
 
-`pname`s should be normalized.
+No prefix for our version.
 
 ```suggestion
-  pname = "powersploit";
+  version = "3.0.0";
 ```

@@ -1,15 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.19.3 -> 4.19.4
-Date: Tue, 09 Jan 2024 18:03:23 +0000
-Message-ID: <279813.c1883537529@nixpkgs.nixlore.dev>
-In-Reply-To: <279813@nixpkgs.nixlore.dev>
-References: <279813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pdf2image: 1.16.3 -> 1.17.0
+Date: Tue, 09 Jan 2024 18:03:26 +0000
+Message-ID: <279752.r1811717533@nixpkgs.nixlore.dev>
+In-Reply-To: <279752@nixpkgs.nixlore.dev>
+References: <279752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279813#issuecomment-1883537529
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279752#pullrequestreview-1811717533
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

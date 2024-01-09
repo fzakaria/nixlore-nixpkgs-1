@@ -1,51 +1,85 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python311Packages.dm-haiku: 0.10.0 -> 0.11.0
-Date: Tue, 09 Jan 2024 20:56:02 +0000
-Message-ID: <279901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python311Packages.dm-haiku: 0.10.0 -> 0.11.0
+Date: Tue, 09 Jan 2024 20:56:03 +0000
+Message-ID: <279901.patch.0e1746ad5783@nixpkgs.nixlore.dev>
+In-Reply-To: <279901@nixpkgs.nixlore.dev>
+References: <279901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279901/commits/0e1746ad578321d7a977dce44072341dd9bf04fd
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://github.com/google-deepmind/dm-haiku/releases/tag/v0.0.11
-
-cc @ndl
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/dm-haiku/default.nix        | 18 +++++++++---------
+ .../python-modules/dm-haiku/tests.nix          |  1 +
+ 2 files changed, 10 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279901
-base-commit: ab3a622dddafab27db6e47fec69118b9285ee524
+diff --git a/pkgs/development/python-modules/dm-haiku/default.nix b/pkgs/development/python-modules/dm-haiku/default.nix
+index 08c1716867a7..6ff6ff412b7e 100644
+--- a/pkgs/development/python-modules/dm-haiku/default.nix
++++ b/pkgs/development/python-modules/dm-haiku/default.nix
+@@ -1,6 +1,9 @@
+ { buildPythonPackage
+ , fetchFromGitHub
+ , fetchpatch
++, absl-py
++, flax
++, numpy
+ , callPackage
+ , lib
+ , jmp
+@@ -10,23 +13,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "dm-haiku";
+-  version = "0.0.10";
++  version = "0.0.11";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "deepmind";
+-    repo = pname;
++    repo = "dm-haiku";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-EZx3o6PgTeFjTwI9Ko9H39EqPSE0yLWWpsdqX6ALlo4=";
++    hash = "sha256-xve1vNsVOC6/HVtzmzswM/Sk3uUNaTtqNAKheFb/tmI=";
+   };
+ 
+   patches = [
+-    # https://github.com/deepmind/dm-haiku/issues/717
+-    (fetchpatch {
+-      name = "remove-typing-extensions.patch";
+-      url = "https://github.com/deepmind/dm-haiku/commit/c22867db1a3314a382bd2ce36511e2b756dc32a8.patch";
+-      hash = "sha256-SxJc8FrImwMqTJ5OuJ1f4T+HfHgW/sGqXeIqlxEatlE=";
+-    })
+     # https://github.com/deepmind/dm-haiku/pull/672
+     (fetchpatch {
+       name = "fix-find-namespace-packages.patch";
+@@ -41,8 +38,11 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
++    absl-py
++    flax
+     jaxlib
+     jmp
++    numpy
+     tabulate
+   ];
+ 
+diff --git a/pkgs/development/python-modules/dm-haiku/tests.nix b/pkgs/development/python-modules/dm-haiku/tests.nix
+index dec909729dcf..3a99bd3ac85a 100644
+--- a/pkgs/development/python-modules/dm-haiku/tests.nix
++++ b/pkgs/development/python-modules/dm-haiku/tests.nix
+@@ -20,6 +20,7 @@
+ 
+ buildPythonPackage {
+   pname = "dm-haiku-tests";
++  format = "other";
+   inherit (dm-haiku) version;
+ 
+   src = dm-haiku.testsout;

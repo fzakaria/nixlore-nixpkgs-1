@@ -1,16 +1,17 @@
-From: "Sporesirius" <Sporesirius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_alsa-ucm-conf:_apply_patch_to_fix_SplitPCM:_Dev?= =?utf-8?q?ice_argument_may_not_b=E2=80=A6?=
-Date: Tue, 09 Jan 2024 16:31:09 +0000
-Message-ID: <272991.c1883381268@nixpkgs.nixlore.dev>
-In-Reply-To: <272991@nixpkgs.nixlore.dev>
-References: <272991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tautulli: 2.13.2 -> 2.13.4
+Date: Tue, 09 Jan 2024 21:48:33 +0000
+Message-ID: <272722.r1812071737@nixpkgs.nixlore.dev>
+In-Reply-To: <272722@nixpkgs.nixlore.dev>
+References: <272722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272991#issuecomment-1883381268
-X-GitHub-Login: Sporesirius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272722#pullrequestreview-1812071737
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build alsa-ucm-conf
-@ofborg eval
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

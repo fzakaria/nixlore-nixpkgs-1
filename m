@@ -1,23 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.reolink-aio: 0.8.5 -> 0.8.6
-Date: Tue, 09 Jan 2024 08:19:33 +0000
-Message-ID: <279710.c1882596334@nixpkgs.nixlore.dev>
-In-Reply-To: <279710@nixpkgs.nixlore.dev>
-References: <279710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pex: 2.1.153 -> 2.1.156
+Date: Tue, 09 Jan 2024 08:20:33 +0000
+Message-ID: <279755.r1810616289@nixpkgs.nixlore.dev>
+In-Reply-To: <279755@nixpkgs.nixlore.dev>
+References: <279755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279710#issuecomment-1882596334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279755#pullrequestreview-1810616289
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279710` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
+Change looks good to me.
 
-- home-assistant-component-tests.reolink
-- python310Packages.reolink-aio
-- python310Packages.reolink-aio.dist
-- python311Packages.reolink-aio
-- python311Packages.reolink-aio.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

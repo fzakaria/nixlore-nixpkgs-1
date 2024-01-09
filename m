@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: simplify exec format conditionals
-Date: Tue, 09 Jan 2024 08:44:34 +0000
-Message-ID: <279486.merged.1704789874@nixpkgs.nixlore.dev>
-In-Reply-To: <279486@nixpkgs.nixlore.dev>
-References: <279486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapserver: fix build with libxml2 2.12
+Date: Tue, 09 Jan 2024 08:49:14 +0000
+Message-ID: <279418.c1882637025@nixpkgs.nixlore.dev>
+In-Reply-To: <279418@nixpkgs.nixlore.dev>
+References: <279418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279486
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279418#issuecomment-1882637025
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99d3b3d7bf2a21e688fab66276666630635f901a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/week-in-geospatial-team/37035/2

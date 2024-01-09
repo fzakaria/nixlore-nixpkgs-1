@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draco: fix build with GCC 13
-Date: Tue, 09 Jan 2024 19:43:46 +0000
-Message-ID: <279885.merged.1704829426@nixpkgs.nixlore.dev>
-In-Reply-To: <279885@nixpkgs.nixlore.dev>
-References: <279885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bearer: 1.33.1 -> 1.34.0
+Date: Tue, 09 Jan 2024 19:46:24 +0000
+Message-ID: <279860.r1811873436@nixpkgs.nixlore.dev>
+In-Reply-To: <279860@nixpkgs.nixlore.dev>
+References: <279860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279885
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279860#pullrequestreview-1811873436
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as fcff3d7883a38ef71832899085ba365658c96867.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

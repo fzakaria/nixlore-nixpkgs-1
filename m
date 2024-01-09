@@ -1,15 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3a: 2.0.1 -> 2.1.1
-Date: Tue, 09 Jan 2024 10:25:55 +0000
-Message-ID: <279482.merged.1704795955@nixpkgs.nixlore.dev>
-In-Reply-To: <279482@nixpkgs.nixlore.dev>
-References: <279482@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_i3a_metadata_and_2.0.1_=E2=86=92_2.1.1?=
+Date: Tue, 09 Jan 2024 10:25:56 +0000
+Message-ID: <279457.closed.1704795956@nixpkgs.nixlore.dev>
+In-Reply-To: <279457@nixpkgs.nixlore.dev>
+References: <279457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279457
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c22a98f11bad269efeab7324247d0e327f7f82b.
+Closed.

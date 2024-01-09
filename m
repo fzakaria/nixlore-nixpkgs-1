@@ -1,15 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Alacritty 0.13.0 on x86_64-darwin
-Date: Tue, 09 Jan 2024 21:09:31 +0000
-Message-ID: <279778.c1883795914@nixpkgs.nixlore.dev>
-In-Reply-To: <279778@nixpkgs.nixlore.dev>
-References: <279778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tauri: Add darwin SystemConfiguration
+Date: Tue, 09 Jan 2024 21:10:24 +0000
+Message-ID: <279771.c1883797408@nixpkgs.nixlore.dev>
+In-Reply-To: <279771@nixpkgs.nixlore.dev>
+References: <279771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279778#issuecomment-1883795914
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279771#issuecomment-1883797408
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It’s failing because `NSPasteboardTypeFileURL` requires a newer SDK. Using the 11.0 SDK should fix the problem.
+> @kirillrdy hmm, doesn't github have a "squash merge" option where you can just set the commit message when you merge it?
+
+formatting of commit messages is what triggers CI to run the correct build jobs, we want to know that CI passed before merging.
+
+All requirements are outlined in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md

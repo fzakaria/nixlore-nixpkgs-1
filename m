@@ -1,17 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salesforce-cli: init at 2.17.14
-Date: Tue, 09 Jan 2024 21:14:19 +0000
-Message-ID: <271133.c1883802184@nixpkgs.nixlore.dev>
-In-Reply-To: <271133@nixpkgs.nixlore.dev>
-References: <271133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librenms-agent: init, nixos/librenms-agent: init
+Date: Tue, 09 Jan 2024 21:34:26 +0000
+Message-ID: <271427.rc1446639787@nixpkgs.nixlore.dev>
+In-Reply-To: <271427.rc1442340679@nixpkgs.nixlore.dev>
+References: <271427@nixpkgs.nixlore.dev> <271427.rc1442340679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271133#issuecomment-1883802184
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271427#discussion_r1446639787
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unfortunately `mkYarnPackage` is unable to prune devDependencies and using it yield a closure of 1.2 GB in size, while with the current method is about 460 MB.
+> diff --git a/nixos/modules/services/monitoring/librenms-agent.nix b/nixos/modules/services/monitoring/librenms-agent.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +      after = [ "network.target" "librenms-agent.socket" ];
+> +      requires = [ "librenms-agent.socket" ];
+> +      serviceConfig = {
+> +        ExecStart = lib.getExe cfg.package;
+> +        StandardOutput = "socket";
+> +        IPAddressDeny = "any";
+> +        IPAddressAllow = cfg.ipAddressAllow;
+> +      };
 
-You can do so manually by running the appropriate command in `preInstall` or similar.
+@pbsds , should we really do this?
+
+Please note what I mentioned initially.
+
+> In addition, added customizable listenStream and ipAddressAllow options for slightly better security. Since the agent itself has no authentication, I've made ipAddressAllow mandatory.
+
+If you think it doesn't bring any benefit to security, then we can proceed with this change.

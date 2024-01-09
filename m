@@ -1,27 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aadcg" <aadcg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pygitguardian: 1.11.0 -> 1.12.0, ggshield: 1.22.0 -> 1.23.0
-Date: Tue, 09 Jan 2024 09:59:08 +0000
-Message-ID: <279761.c1882756634@nixpkgs.nixlore.dev>
-In-Reply-To: <279761@nixpkgs.nixlore.dev>
-References: <279761@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_flatpak-builder_1.2.3_=E2=86=92_1.4.0?=
+Date: Tue, 09 Jan 2024 10:04:07 +0000
+Message-ID: <279784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279761#issuecomment-1882756634
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279784
+X-GitHub-Login: aadcg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279761` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: flatpak-builder
+- Latest released version: 1.4.0
 
-  2 packages failed to build:
+- Current version on the unstable channel: 1.2.3
+- Current version on the stable/release channel: 1.2.3
 
-- ggshield
-- ggshield.dist
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-  4 packages built:
+**Notify maintainers**
 
-- python310Packages.pygitguardian
-- python310Packages.pygitguardian.dist
-- python311Packages.pygitguardian
-- python311Packages.pygitguardian.dist
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279784

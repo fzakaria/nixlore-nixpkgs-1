@@ -1,51 +1,78 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mkosi: 19 -> 20.1
-Date: Tue, 09 Jan 2024 16:56:57 +0000
-Message-ID: <279866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mkosi: 19 -> 20
+Date: Tue, 09 Jan 2024 16:56:58 +0000
+Message-ID: <279866.patch.c8f2f8af992d@nixpkgs.nixlore.dev>
+In-Reply-To: <279866@nixpkgs.nixlore.dev>
+References: <279866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279866/commits/c8f2f8af992d1dd94d633426da51f368f15d5ac1
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-changelog:
-https://github.com/systemd/mkosi/releases/tag/v20
-https://github.com/systemd/mkosi/releases/tag/v20.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-2405.section.md |  5 +++--
+ pkgs/tools/virtualization/mkosi/default.nix       | 10 ++++++++--
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279866
-base-commit: 817c314ea6911512f61a21cc0cf8296e3b085145
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index aba4d3d72d1d..561ddbb8d99e 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -67,8 +67,9 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - The legacy and long deprecated systemd target `network-interfaces.target` has been removed. Use `network.target` instead.
+ 
+-- `mkosi` was updated to v19. Parts of the user interface have changed. Consult the
+-  [release notes](https://github.com/systemd/mkosi/releases/tag/v19) for a list of changes.
++- `mkosi` was updated to v20. Parts of the user interface have changed. Consult the
++  release notes of [v19](https://github.com/systemd/mkosi/releases/tag/v19) and
++  [v20](https://github.com/systemd/mkosi/releases/tag/v20) for a list of changes.
+ 
+ - `services.nginx` will no longer advertise HTTP/3 availability automatically. This must now be manually added, preferably to each location block.
+   Example:
+diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
+index bb823b516977..e792b25bf41e 100644
+--- a/pkgs/tools/virtualization/mkosi/default.nix
++++ b/pkgs/tools/virtualization/mkosi/default.nix
+@@ -10,6 +10,9 @@
+ , gnutar
+ , util-linux
+ , cpio
++, bash
++, coreutils
++, btrfs-progs
+ 
+   # Python packages
+ , setuptools
+@@ -55,7 +58,7 @@ let
+ in
+ buildPythonApplication rec {
+   pname = "mkosi";
+-  version = "19";
++  version = "20";
+   format = "pyproject";
+ 
+   outputs = [ "out" "man" ];
+@@ -64,7 +67,7 @@ buildPythonApplication rec {
+     owner = "systemd";
+     repo = "mkosi";
+     rev = "v${version}";
+-    hash = "sha256-KjJM+KZCgUnsaEN2ZorhH0AR5nmiV2h3i7Vb3KdGFtI=";
++    hash = "sha256-MXpjgU+Vt9EMCeZ55OcgMnkvuN+ln2EvbNxKbonzueU=";
+   };
+ 
+   # Fix ctypes finding library
+@@ -88,7 +91,10 @@ buildPythonApplication rec {
+   ];
+ 
+   propagatedBuildInputs = [
++    bash
++    btrfs-progs
+     bubblewrap
++    coreutils
+     cpio
+     gnutar
+     kmod

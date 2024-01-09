@@ -1,15 +1,19 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Systemd: cosmetic modifications
-Date: Tue, 09 Jan 2024 15:13:40 +0000
-Message-ID: <271085.c1883236559@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jan 2024 16:54:48 +0000
+Message-ID: <271085.c1883423425@nixpkgs.nixlore.dev>
 In-Reply-To: <271085@nixpkgs.nixlore.dev>
 References: <271085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271085#issuecomment-1883236559
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271085#issuecomment-1883423425
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only reason I'm kind of against this is that https://github.com/NixOS/nixpkgs/pull/265951 will change much of this again. For example, many of the `mesonBool` options will have to be converted to `mesonEnable`. It seems like a lot of churn to rebase the systemd-255 PR onto these changes. It's probably easier to first merge systemd 255 and then do this refactor.
+Well, you are certainly free to "deprecate" this PR by "cherry-picking" the modification.
+
+It is not so hard to convert the `-D<feature>=<value>` strings to `lib.mesonOption feature value` and friends.
+
+Indeed it makes the things way easier in the future: changing a `mesonBool` to `mesonEnable` is easier than changing a cryptic `=true` to `=enabled`.

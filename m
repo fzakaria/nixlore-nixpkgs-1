@@ -1,17 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "fleaz" <fleaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
-Date: Tue, 09 Jan 2024 16:44:58 +0000
-Message-ID: <278454.c1883406151@nixpkgs.nixlore.dev>
-In-Reply-To: <278454@nixpkgs.nixlore.dev>
-References: <278454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openswitcher: init at 0.9.1
+Date: Tue, 09 Jan 2024 17:44:59 +0000
+Message-ID: <278287.c1883511270@nixpkgs.nixlore.dev>
+In-Reply-To: <278287@nixpkgs.nixlore.dev>
+References: <278287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#issuecomment-1883406151
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278287#issuecomment-1883511270
+X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@litchipi does it fail hard? Or is it a soft fail surfaced in the UI but otherwise not bringing down the service? If the latter, I'd say it's fine to leave it as a TODO for a future PR.
+![PXL_20240109_170819680](https://github.com/NixOS/nixpkgs/assets/2489598/0acc828a-d8c5-4b49-9b84-5f6e8e1773dc)
 
-It might just be that this is a release candidate and not the proper 1.0
+Just tested this PR with a real Atem Mini. USB Access sadly doesn't work but that's a problem with the app itself and the latest firmware of the Atems.
+
+Network access and even autodiscovery works flawlessly as far as I have tested.

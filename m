@@ -1,21 +1,27 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djgpp: disable strip phase
-Date: Tue, 09 Jan 2024 21:10:45 +0000
-Message-ID: <279685.c1883797876@nixpkgs.nixlore.dev>
-In-Reply-To: <279685@nixpkgs.nixlore.dev>
-References: <279685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-cli: 0.41.0 -> 2.0.6
+Date: Tue, 09 Jan 2024 21:10:58 +0000
+Message-ID: <279832.rc1446616511@nixpkgs.nixlore.dev>
+In-Reply-To: <279832.patch.e9a0f9b484bd@nixpkgs.nixlore.dev>
+References: <279832@nixpkgs.nixlore.dev> <279832.patch.e9a0f9b484bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279685#issuecomment-1883797876
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279832#discussion_r1446616511
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please add a note in the file that indicates the reason for disabling stripping.
+> diff --git a/pkgs/tools/misc/immich-cli/default.nix b/pkgs/tools/misc/immich-cli/default.nix
+> @@ -1,27 +1,29 @@
+> [...]
+> -}:
+> -
+> +{ lib, buildNpmPackage, fetchFromGitHub }:
+>  buildNpmPackage rec {
+>    pname = "immich-cli";
+> -  version = "0.41.0";
+> +  # version of immich and immich cli differes
+> +  version = (builtins.fromJSON (builtins.readFile "${src}/cli/package.json")).version;
 
-done!
-
-> Also, if this is for 486quake, note that i586 is hardcoded in the upstream djgpp (which I sed into 686 in the alternate version of this package)
-
-this is known
+This is an *import from derivation* which is not allowed in nixpkgs.

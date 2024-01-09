@@ -1,36 +1,34 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.14 -> 1.34.15
-Date: Tue, 09 Jan 2024 09:49:37 +0000
-Message-ID: <279764.c1882740939@nixpkgs.nixlore.dev>
-In-Reply-To: <279764@nixpkgs.nixlore.dev>
-References: <279764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.environs: 10.0.0 -> 10.1.0
+Date: Tue, 09 Jan 2024 09:49:44 +0000
+Message-ID: <279763.c1882741150@nixpkgs.nixlore.dev>
+In-Reply-To: <279763@nixpkgs.nixlore.dev>
+References: <279763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279764#issuecomment-1882740939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279763#issuecomment-1882741150
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279764` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 279763` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  18 packages built:
+  16 packages built:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python310Packages.boto3-stubs
-- python310Packages.boto3-stubs.dist
-- python310Packages.botocore-stubs
-- python310Packages.botocore-stubs.dist
-- python310Packages.dsnap
-- python310Packages.dsnap.dist
-- python310Packages.types-aiobotocore
-- python310Packages.types-aiobotocore.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.dsnap
-- python311Packages.dsnap.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
+- ansible-doctor
+- ansible-doctor.dist
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- python310Packages.deezer-python
+- python310Packages.deezer-python.dist
+- python310Packages.environs
+- python310Packages.environs.dist
+- python310Packages.pymilvus
+- python310Packages.pymilvus.dist
+- python311Packages.deezer-python
+- python311Packages.deezer-python.dist
+- python311Packages.environs
+- python311Packages.environs.dist
+- python311Packages.pymilvus
+- python311Packages.pymilvus.dist

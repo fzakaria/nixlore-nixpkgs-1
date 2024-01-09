@@ -1,34 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.environs: 10.0.0 -> 10.1.0
-Date: Tue, 09 Jan 2024 09:52:43 +0000
-Message-ID: <279763.c1882745984@nixpkgs.nixlore.dev>
-In-Reply-To: <279763@nixpkgs.nixlore.dev>
-References: <279763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spfft,sirius: fix CUDA build
+Date: Tue, 09 Jan 2024 09:52:46 +0000
+Message-ID: <279660.merged.1704793966@nixpkgs.nixlore.dev>
+In-Reply-To: <279660@nixpkgs.nixlore.dev>
+References: <279660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279763#issuecomment-1882745984
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279660
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279763` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages built:
-
-- ansible-doctor
-- ansible-doctor.dist
-- chatgpt-retrieval-plugin
-- chatgpt-retrieval-plugin.dist
-- python310Packages.deezer-python
-- python310Packages.deezer-python.dist
-- python310Packages.environs
-- python310Packages.environs.dist
-- python310Packages.pymilvus
-- python310Packages.pymilvus.dist
-- python311Packages.deezer-python
-- python311Packages.deezer-python.dist
-- python311Packages.environs
-- python311Packages.environs.dist
-- python311Packages.pymilvus
-- python311Packages.pymilvus.dist
+Merged into master as 1e4909f24b8cb50442c769624ae3d3a4629635f2.

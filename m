@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] librenms-agent: init, nixos/librenms-agent: init
-Date: Tue, 09 Jan 2024 22:12:10 +0000
-Message-ID: <271427.rc1446675375@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jan 2024 22:14:00 +0000
+Message-ID: <271427.rc1446676649@nixpkgs.nixlore.dev>
 In-Reply-To: <271427.rc1442340679@nixpkgs.nixlore.dev>
 References: <271427@nixpkgs.nixlore.dev> <271427.rc1442340679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271427#discussion_r1446675375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271427#discussion_r1446676649
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        IPAddressAllow = cfg.ipAddressAllow;
 > +      };
 
-This is an _optional_ escape hatch, which must be explicitly configured by setting `ipAddressAllow = [];` since it has no default.
+Perhaps a comment in the `ipAddressAllow` option warning that a default value is explicitly omitted, is warranted.

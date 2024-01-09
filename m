@@ -1,32 +1,24 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bytecode-viewer: init at 2.12
-Date: Tue, 09 Jan 2024 12:21:24 +0000
-Message-ID: <278498.rc1446025313@nixpkgs.nixlore.dev>
-In-Reply-To: <278498.rc1445531475@nixpkgs.nixlore.dev>
-References: <278498@nixpkgs.nixlore.dev> <278498.rc1445531475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: add flake information to lib.trivial
+Date: Tue, 09 Jan 2024 12:43:40 +0000
+Message-ID: <278522.rc1446047811@nixpkgs.nixlore.dev>
+In-Reply-To: <278522.rc1445084697@nixpkgs.nixlore.dev>
+References: <278522@nixpkgs.nixlore.dev> <278522.rc1445084697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278498#discussion_r1446025313
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278522#discussion_r1446047811
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/by/bytecode-viewer/package.nix b/pkgs/by-name/by/bytecode-viewer/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +      comment = "A lightweight user-friendly Java/Android Bytecode Viewer, Decompiler & More.";
-> +      categories = [ "Security" ];
-> +      startupNotify = false;
-> +    })
-> +  ];
-> +
-> +  patches = [
-> +    ./make-deterministic.patch
+> diff --git a/lib/trivial.nix b/lib/trivial.nix
+> @@ -232,6 +232,23 @@ in {
+>  
+>    nixpkgsVersion = builtins.trace "`lib.nixpkgsVersion` is deprecated, use `lib.version` instead!" version;
+>  
+> +  /* The output path of a derivation to fetch this nixpkgs if available,
+> +     otherwise the store path to this nixpkgs. This can be used to incur a
+> +     dependency on this nixpkgs.
 
-Smth like
-```suggestion
-    # Make vendoring deterministic by pinning Maven plugin dependencies
-    ./make-deterministic.patch
-```
-?
+Oh, you're right, I didn't realize Nix doesn't store derivers for builtin fetchers, I thought it did for some reason.

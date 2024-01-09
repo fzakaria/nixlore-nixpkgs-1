@@ -1,38 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python311Packages.rlax: use pytest-xdist
-Date: Tue, 09 Jan 2024 20:56:08 +0000
-Message-ID: <279901.patch.c92778b9e5a5@nixpkgs.nixlore.dev>
-In-Reply-To: <279901@nixpkgs.nixlore.dev>
-References: <279901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: 0.13.0 -> 0.13.1
+Date: Tue, 09 Jan 2024 20:57:52 +0000
+Message-ID: <279625.c1883781284@nixpkgs.nixlore.dev>
+In-Reply-To: <279625@nixpkgs.nixlore.dev>
+References: <279625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279901/commits/c92778b9e5a5d23a1f5bab3b987fc9577eaff43d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279625#issuecomment-1883781284
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rlax/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/rlax/default.nix b/pkgs/development/python-modules/rlax/default.nix
-index 1bb7189d6957..ceb8e9758619 100644
---- a/pkgs/development/python-modules/rlax/default.nix
-+++ b/pkgs/development/python-modules/rlax/default.nix
-@@ -12,6 +12,7 @@
- , tensorflow-probability
- , dm-haiku
- , optax
-+, pytest-xdist
- , pytestCheckHook
- }:
- 
-@@ -49,6 +50,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     dm-haiku
-     optax
-+    pytest-xdist
-     pytestCheckHook
-   ];
- 
+tagging @NixOS/darwin-maintainers just in case they know a trick here (let me know if this is too much noise, I'm happy to not use that tag again for a problem, I just thought the fix might be obvious to someone in the darwin maintainers).

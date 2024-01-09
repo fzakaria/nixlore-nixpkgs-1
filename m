@@ -1,41 +1,35 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gjs: 1.78.1 -> 1.78.3
-Date: Tue, 09 Jan 2024 17:17:11 +0000
-Message-ID: <279871.patch.234a90427a27@nixpkgs.nixlore.dev>
-In-Reply-To: <279871@nixpkgs.nixlore.dev>
-References: <279871@nixpkgs.nixlore.dev>
+Subject: cudaPackages.setupCudaHook: <crt/host_defines.h> not visible to the host compiler
+Date: Tue, 09 Jan 2024 17:17:18 +0000
+Message-ID: <279872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279871/commits/234a90427a2707de5b73b4a28be51a2f8d3e5740
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279872
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://gitlab.gnome.org/GNOME/gjs/-/blob/1.78.2/NEWS
-- https://gitlab.gnome.org/GNOME/gjs/-/blob/1.78.3/NEWS
----
- pkgs/development/libraries/gjs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
-index b7f91afa3710..1c1c1d5ff407 100644
---- a/pkgs/development/libraries/gjs/default.nix
-+++ b/pkgs/development/libraries/gjs/default.nix
-@@ -32,13 +32,13 @@ let
-   ];
- in stdenv.mkDerivation (finalAttrs: {
-   pname = "gjs";
--  version = "1.78.1";
-+  version = "1.78.3";
- 
-   outputs = [ "out" "dev" "installedTests" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor finalAttrs.version}/gjs-${finalAttrs.version}.tar.xz";
--    hash = "sha256-fpBRHEKRJ8OerABoxKyaNT335vu8ZG9fGOiWKILBhkE=";
-+    hash = "sha256-QtUDZMql15LHZzT+W7zEudu0iBnaIKQGAGHouVJhNKQ=";
-   };
- 
-   patches = [
+Our `${cuda_nvcc}/bin/nvcc.profile` contains `INCLUDES        +=  "-I/nix/store/rzmh6kycxiimqpbbzwwwrd1gvwiq7qm7-cuda_nvcc-11.8.89-dev/include" $(_SPACE_)` which probably makes it visible when compiling a `.cu` file (useless?). With the host part however, I'm still observing
+
+```
+       > /nix/store/6xbwsr4z38idr6c0kv62rjy8fdjxjz4y-cuda_cudart-11.8.89/include/vector_types.h:65:10: fatal error: crt/host_defines.h: No such file or directory
+       >    65 | #include "crt/host_defines.h"
+```
+
+We should update the hook (I guess) to extend something like NIX_CFLAGS_COMPILE instead
+
+@NixOS/cuda-maintainers 
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279872

@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-cli: use `v${version}` for version (fixes bug in version checking)
-Date: Tue, 09 Jan 2024 16:12:17 +0000
-Message-ID: <275929.merged.1704816737@nixpkgs.nixlore.dev>
-In-Reply-To: <275929@nixpkgs.nixlore.dev>
-References: <275929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-12-20
+Date: Tue, 09 Jan 2024 19:42:30 +0000
+Message-ID: <275620.c1883671714@nixpkgs.nixlore.dev>
+In-Reply-To: <275620@nixpkgs.nixlore.dev>
+References: <275620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275929
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275620#issuecomment-1883671714
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3eb1c0f84355e457ef32e2d8c8c637531901e258.
+#279885

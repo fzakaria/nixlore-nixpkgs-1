@@ -1,33 +1,49 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "amalgame21" <amalgame21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] bcachefs: update comments, release-notes, only use IFS for bcachefs, update bcachefs-tools and module
-Date: Tue, 09 Jan 2024 15:30:16 +0000
-Message-ID: <279852.rc1446244107@nixpkgs.nixlore.dev>
-In-Reply-To: <279852.rc1446234489@nixpkgs.nixlore.dev>
-References: <279852@nixpkgs.nixlore.dev> <279852.rc1446234489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openai-whisper-cpp: 1.5.2 -> 1.5.4
+Date: Tue, 09 Jan 2024 15:31:30 +0000
+Message-ID: <279854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279852#discussion_r1446244107
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279854
+X-GitHub-Login: amalgame21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-> @@ -86,10 +86,15 @@ touch /etc/initrd-release
-> [...]
-> +    # Split device string using ':' as a delimiter, bcachefs uses
-> +    # this for multi-device filesystems, i.e. /dev/sda1:/dev/sda2:/dev/sda3
->      local IFS=':'
->  
-> +    # bcachefs is the only known use for this at the moment
-> +    # Preferrably, the 'UUID=' syntax should be enforced, but
-> +    # this is kept for compatibility reasons
-> +    if [ "$fsType" != bcachefs ]; then IFS=""; fi
+## Description of changes
+openai-whisper-cpp: 1.5.2 -> 1.5.4
+I would like to make a PR to add `cudaSupport` for 1.5.4 after this is merged.
 
-@Madouura Why set IFS for all file system types, then revert it when the file system isn't bcachefs?  Wouldn't it be simpler to just set it when needed?
+## Things done
 
-```sh
-local IFS
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-if [ "$fsType" = bcachefs ]; then IFS=":"; fi
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279854
+base-commit: 7bb62b90ef7f7e76603bcd52d7e10ddb6d589f15

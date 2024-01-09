@@ -1,15 +1,23 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ignite: remove
-Date: Tue, 09 Jan 2024 10:28:27 +0000
-Message-ID: <279397.merged.1704796107@nixpkgs.nixlore.dev>
-In-Reply-To: <279397@nixpkgs.nixlore.dev>
-References: <279397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: add libnotify; fix notifications
+Date: Tue, 09 Jan 2024 10:30:00 +0000
+Message-ID: <279306.r1810859035@nixpkgs.nixlore.dev>
+In-Reply-To: <279306@nixpkgs.nixlore.dev>
+References: <279306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279306#pullrequestreview-1810859035
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6aa2c8af5efe664ac58bee54384ac54e75639642.
+Changes requested.
+
+Please follow our commit conventions: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions.
+
+For example:
+
+```
+webcord: add libnotify to runtime dependencies
+```

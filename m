@@ -1,28 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] bcachefs: update comments, release-notes, only use IFS for bcachefs, update bcachefs-tools and module
-Date: Tue, 09 Jan 2024 16:00:20 +0000
-Message-ID: <279852.rc1446284776@nixpkgs.nixlore.dev>
-In-Reply-To: <279852.rc1446234489@nixpkgs.nixlore.dev>
-References: <279852@nixpkgs.nixlore.dev> <279852.rc1446234489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-whisper-cpp: 1.5.2 -> 1.5.4
+Date: Tue, 09 Jan 2024 16:16:01 +0000
+Message-ID: <279854.c1883353449@nixpkgs.nixlore.dev>
+In-Reply-To: <279854@nixpkgs.nixlore.dev>
+References: <279854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279852#discussion_r1446284776
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279854#issuecomment-1883353449
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-> @@ -86,10 +86,15 @@ touch /etc/initrd-release
-> [...]
-> +    # Split device string using ':' as a delimiter, bcachefs uses
-> +    # this for multi-device filesystems, i.e. /dev/sda1:/dev/sda2:/dev/sda3
->      local IFS=':'
->  
-> +    # bcachefs is the only known use for this at the moment
-> +    # Preferrably, the 'UUID=' syntax should be enforced, but
-> +    # this is kept for compatibility reasons
-> +    if [ "$fsType" != bcachefs ]; then IFS=""; fi
-
-Good point. Fixed in 3dc21a94a0bf039e8a005cccaf57d3ab5b3086d2.
-Reran ``bcachefsSimple`` and ``bcachefsMulti`` to make sure it still works.
+The `USAGE` section of their script makes reference to functionality that is broken by removing the `models_path` code, could you also patch that out?

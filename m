@@ -1,59 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pywemo: 1.3.1 -> 1.4.0
-Date: Tue, 09 Jan 2024 11:28:39 +0000
-Message-ID: <279805.patch.38e5c16823c3@nixpkgs.nixlore.dev>
-In-Reply-To: <279805@nixpkgs.nixlore.dev>
-References: <279805@nixpkgs.nixlore.dev>
+Subject: Re: amdgpu: cannot set modified EDID binaries. "Requesting EDID firmware ... failed (err=-2)"
+Date: Tue, 09 Jan 2024 11:28:49 +0000
+Message-ID: <279739.c1882899593@nixpkgs.nixlore.dev>
+In-Reply-To: <279739@nixpkgs.nixlore.dev>
+References: <279739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279805/commits/38e5c16823c3cba37be3942e7267785608c38a8f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279739#issuecomment-1882899593
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pywemo/pywemo/compare/refs/tags/1.3.1...1.4.0
+Applied https://github.com/NixOS/nixpkgs/commit/11e9e9bb70f8d09494ccbfbc7a6192bf733356ec.patch to my nixpkgs. It did not help. Also doing `compressFirmware = false;` together with it also did not help.
 
-Changelog: https://github.com/pywemo/pywemo/releases/tag/1.4.0
----
- pkgs/development/python-modules/pywemo/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+The `boot.initrd.systemd.contents` workaround also seems to not work, and does not even generate a new binary (likely because they are equivalent).
 
-diff --git a/pkgs/development/python-modules/pywemo/default.nix b/pkgs/development/python-modules/pywemo/default.nix
-index 69b8114a95e5..c0e69285d15a 100644
---- a/pkgs/development/python-modules/pywemo/default.nix
-+++ b/pkgs/development/python-modules/pywemo/default.nix
-@@ -14,16 +14,16 @@
- 
- buildPythonPackage rec {
-   pname = "pywemo";
--  version = "1.3.1";
--  format = "pyproject";
-+  version = "1.4.0";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
--    owner = pname;
--    repo = pname;
-+    owner = "pywemo";
-+    repo = "pywemo";
-     rev = "refs/tags/${version}";
--    hash = "sha256-RZeg6/xAGRumd4aM/mQQnIrIXB/rUrdeQQxk2c1mJNI=";
-+    hash = "sha256-XpCRrCJYHv1so5/aHoGrtkgp3RX1NUKPUawJqK/FaG0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -32,9 +32,9 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     ifaddr
-+    lxml
-     requests
-     urllib3
--    lxml
-   ];
- 
-   __darwinAllowLocalNetworking = true;
+Running `binwalk --verbose --term --rm` against the built `-initrd.efi` only shows amdgpu and GenuineIntel being added to the initrd. Amdgpu comes from a `linux-6.6.8-modules-shrunk` which I find curious.

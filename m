@@ -1,45 +1,31 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/filesystems: init sshfs
-Date: Tue, 09 Jan 2024 23:20:57 +0000
-Message-ID: <279923.patch.df5728a4f4f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/manual: update sshfs section
+Date: Tue, 09 Jan 2024 23:20:58 +0000
+Message-ID: <279923.patch.8967ac726c70@nixpkgs.nixlore.dev>
 In-Reply-To: <279923@nixpkgs.nixlore.dev>
 References: <279923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279923/commits/df5728a4f4f5a365be96075a698d2b7013ee725f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279923/commits/8967ac726c70f1f04f56866cbe646df4cbf18d33
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix             | 1 +
- nixos/modules/tasks/filesystems/sshfs.nix | 7 +++++++
- 2 files changed, 8 insertions(+)
- create mode 100644 nixos/modules/tasks/filesystems/sshfs.nix
+ nixos/doc/manual/configuration/sshfs-file-systems.section.md | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 36f34e50d595..33963115b23b 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1509,6 +1509,7 @@
-   ./tasks/filesystems/nfs.nix
-   ./tasks/filesystems/ntfs.nix
-   ./tasks/filesystems/reiserfs.nix
-+  ./tasks/filesystems/sshfs.nix
-   ./tasks/filesystems/squashfs.nix
-   ./tasks/filesystems/unionfs-fuse.nix
-   ./tasks/filesystems/vboxsf.nix
-diff --git a/nixos/modules/tasks/filesystems/sshfs.nix b/nixos/modules/tasks/filesystems/sshfs.nix
-new file mode 100644
-index 000000000000..cd71dda16d8b
---- /dev/null
-+++ b/nixos/modules/tasks/filesystems/sshfs.nix
-@@ -0,0 +1,7 @@
-+{ config, lib, pkgs, ... }:
-+
-+{
-+  config = lib.mkIf (lib.any (fs: fs == "sshfs" || fs == "fuse.sshfs") config.boot.supportedFilesystems) {
-+    system.fsPackages = [ pkgs.sshfs ];
-+  };
-+}
+diff --git a/nixos/doc/manual/configuration/sshfs-file-systems.section.md b/nixos/doc/manual/configuration/sshfs-file-systems.section.md
+index d8c9dea6c337..e2e37454b7ea 100644
+--- a/nixos/doc/manual/configuration/sshfs-file-systems.section.md
++++ b/nixos/doc/manual/configuration/sshfs-file-systems.section.md
+@@ -38,8 +38,6 @@ The file system can be configured in NixOS via the usual [fileSystems](#opt-file
+ Here's a typical setup:
+ ```nix
+ {
+-  system.fsPackages = [ pkgs.sshfs ];
+-
+   fileSystems."/mnt/my-dir" = {
+     device = "my-user@example.com:/my-dir/";
+     fsType = "sshfs";

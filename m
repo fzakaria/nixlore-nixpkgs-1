@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.gql: 3.4.1 -> 3.6.0b0
-Date: Tue, 09 Jan 2024 10:28:47 +0000
-Message-ID: <279783.c1882807477@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jan 2024 10:28:50 +0000
+Message-ID: <279783.c1882807552@nixpkgs.nixlore.dev>
 In-Reply-To: <279783@nixpkgs.nixlore.dev>
 References: <279783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279783#issuecomment-1882807477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279783#issuecomment-1882807552
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279783` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 279783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   36 packages built:
 

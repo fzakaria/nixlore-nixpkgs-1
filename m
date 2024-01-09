@@ -1,43 +1,49 @@
 From: "Krzysztof Nazarewski" <gpg@kdn.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] makeModulesClosure: include /lib/firmware/edid
-Date: Tue, 09 Jan 2024 10:15:24 +0000
-Message-ID: <279789.patch.4ede20cc6fd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] kernel: fix EDID firmware loading
+Date: Tue, 09 Jan 2024 10:15:25 +0000
+Message-ID: <279789.patch.7c3815ab71cf@nixpkgs.nixlore.dev>
 In-Reply-To: <279789@nixpkgs.nixlore.dev>
 References: <279789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789/commits/4ede20cc6fd9faae98c7d207525d1e3ba7e2bdcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789/commits/7c3815ab71cf6819c0aefb7eba4b4f2be2e85997
 X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-modules-closure.sh seems to consider everything under
- /lib/firmware to be a kernel module,
- this change adds a special handling of `edid` directory,
- which does not contain kernel modules
-
-fixes #279739
+for context:
+- https://github.com/NixOS/nixpkgs/pull/279789#discussion_r1624936659
+- https://github.com/NixOS/nixpkgs/pull/279789#issuecomment-2148560802
+- https://github.com/NixOS/nixpkgs/pull/279789#issuecomment-2150726766
 ---
- pkgs/build-support/kernel/modules-closure.sh | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
+ pkgs/os-specific/linux/kernel/generic.nix       | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
-index 06eb5b0d0de1..b581b6e7d403 100644
---- a/pkgs/build-support/kernel/modules-closure.sh
-+++ b/pkgs/build-support/kernel/modules-closure.sh
-@@ -89,6 +89,14 @@ for module in $(< ~-/closure); do
-     done || :
- done
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index e4d8706fb6a6..af4158fc5710 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -1147,6 +1147,8 @@ let
+       # For systemd-binfmt
+       BINFMT_MISC   = option yes;
  
-+if test -e lib/firmware/edid ; then
-+    echo "lib/firmware/edid found, copying."
-+    mkdir -p "$out/lib/firmware"
-+    cp -v --no-preserve=mode --recursive --dereference --no-target-directory lib/firmware/edid "$out/lib/firmware/edid"
-+else
-+    echo "lib/firmware/edid not found, skipping."
-+fi
-+
- # copy module ordering hints for depmod
- cp $kernel/lib/modules/"$version"/modules.order $out/lib/modules/"$version"/.
- cp $kernel/lib/modules/"$version"/modules.builtin $out/lib/modules/"$version"/.
++      # Required for EDID overriding
++      FW_LOADER = yes;
+       # Disable the firmware helper fallback, udev doesn't implement it any more
+       FW_LOADER_USER_HELPER_FALLBACK = option no;
+ 
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index 5981de673242..74e603623412 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -219,7 +219,7 @@ let
+ 
+     config = {
+       CONFIG_MODULES = "y";
+-      CONFIG_FW_LOADER = "m";
++      CONFIG_FW_LOADER = "y";
+       CONFIG_RUST = if withRust then "y" else "n";
+     };
+   });

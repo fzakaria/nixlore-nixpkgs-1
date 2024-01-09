@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_nixops=5Funstable_2023-10-26_=E2=86=92_2023?= =?utf-8?q?-12-17?=
-Date: Mon, 08 Jan 2024 23:11:09 +0000
-Message-ID: <278250.closed.1704755469@nixpkgs.nixlore.dev>
-In-Reply-To: <278250@nixpkgs.nixlore.dev>
-References: <278250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadershark: init at 0.1
+Date: Tue, 09 Jan 2024 00:04:08 +0000
+Message-ID: <278171.c1882010567@nixpkgs.nixlore.dev>
+In-Reply-To: <278171@nixpkgs.nixlore.dev>
+References: <278171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278250
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278171#issuecomment-1882010567
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I only renamed the commit

@@ -1,27 +1,29 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emacs.pkgs.color-theme-solarized: convert to melpaBuild
-Date: Tue, 09 Jan 2024 18:34:03 +0000
-Message-ID: <279472.rc1446462043@nixpkgs.nixlore.dev>
-In-Reply-To: <279472@nixpkgs.nixlore.dev>
-References: <279472@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jan 2024 18:36:09 +0000
+Message-ID: <279472.rc1446463843@nixpkgs.nixlore.dev>
+In-Reply-To: <279472.patch.510bff940270@nixpkgs.nixlore.dev>
+References: <279472@nixpkgs.nixlore.dev> <279472.patch.510bff940270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279472#discussion_r1446462043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279472#discussion_r1446463843
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -16346,12 +16346,6 @@
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/color-theme-solarized/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/color-theme-solarized/default.nix
+> @@ -1,26 +1,43 @@
 > [...]
->      }];
->    };
-> -  samuelrivas = {
-> -    email = "samuelrivas@gmail.com";
-> -    github = "samuelrivas";
-> -    githubId = 107703;
-> -    name = "Samuel Rivas";
-> -  };
+> -  meta = with lib; {
+> +  meta =  {
+>      homepage = "http://ethanschoonover.com/solarized";
+>      description = "Precision colors for machines and people; Emacs implementation";
+> -    license = licenses.mit;
+> -    maintainers = with maintainers; [ samuelrivas AndersonTorres ];
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ AndersonTorres ];
 
-I am not sure about this change.  I know some inactive maintainers are removed, however, I think this person is still [active](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+author%3Asamuelrivas+).
+Not sure about this removal too.
+
+This person has not touched this package since [2019](https://github.com/NixOS/nixpkgs/commit/0b504bc6ff5bbb076094ee39b4656dfe058eeabd).

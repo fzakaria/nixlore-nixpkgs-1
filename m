@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] centrifugo: 5.1.2 -> 5.2.0
-Date: Tue, 09 Jan 2024 13:18:24 +0000
-Message-ID: <277868.c1883043358@nixpkgs.nixlore.dev>
-In-Reply-To: <277868@nixpkgs.nixlore.dev>
-References: <277868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: fix virtio-gpu display issues
+Date: Tue, 09 Jan 2024 14:33:43 +0000
+Message-ID: <277796.r1811281050@nixpkgs.nixlore.dev>
+In-Reply-To: <277796@nixpkgs.nixlore.dev>
+References: <277796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277868#issuecomment-1883043358
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277796#pullrequestreview-1811281050
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`: couldn't find remote ref `release-23.11`.
-Please ensure that this Github repo has a branch named `release-23.11`.
+Approved.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

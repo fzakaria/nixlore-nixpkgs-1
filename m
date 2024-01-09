@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dkabot" <dkabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] curl: apply 8.5.0 security fixes
-Date: Tue, 09 Jan 2024 01:10:54 +0000
-Message-ID: <279453.c1882111055@nixpkgs.nixlore.dev>
-In-Reply-To: <279453@nixpkgs.nixlore.dev>
-References: <279453@nixpkgs.nixlore.dev>
+Subject: Re: gnomeExtensions.arcmenu: custom menu categories not working
+Date: Tue, 09 Jan 2024 01:22:50 +0000
+Message-ID: <279230.c1882120804@nixpkgs.nixlore.dev>
+In-Reply-To: <279230@nixpkgs.nixlore.dev>
+References: <279230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279453#issuecomment-1882111055
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279230#issuecomment-1882120804
+X-GitHub-Login: dkabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The idea was that whoever touches the patches can `git am` the series in the correct order. But yeah, mixed feelings about the idea.
+At an immediate glance, I'm not seeing anything that would be obvious as to an issue with this particular packaging of the extension.
+Granted, I am hardly going to claim to have be-all end-all knowledge.
 
-I think the way it is now, is simpler to manage for people backporting these changes (`git am`, `git format-patch`), but the patch names make less sense for the average Joe, who watches the build log.
+I see the linked upstream issue has the project owner saying they've had some success on their end.
+Just for sanity, if this is still something you'd say is an issue, does it occur in ArcMenu on a non-NixOS distribution?

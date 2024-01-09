@@ -1,16 +1,23 @@
-From: "amalgame21" <amalgame21@users.noreply.github.com>
+From: "osv" <osv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai-whisper-cpp: 1.5.2 -> 1.5.4
-Date: Tue, 09 Jan 2024 20:12:15 +0000
-Message-ID: <279854.c1883711891@nixpkgs.nixlore.dev>
-In-Reply-To: <279854@nixpkgs.nixlore.dev>
-References: <279854@nixpkgs.nixlore.dev>
+Subject: Re: mysqlBackup cannot backup database where the name contains a dot
+Date: Tue, 09 Jan 2024 20:12:40 +0000
+Message-ID: <279825.c1883712378@nixpkgs.nixlore.dev>
+In-Reply-To: <279825@nixpkgs.nixlore.dev>
+References: <279825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279854#issuecomment-1883711891
-X-GitHub-Login: amalgame21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279825#issuecomment-1883712378
+X-GitHub-Login: osv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your reminder!
-I am using github webpage only and I need some time to setup git to link to this account to squash those commits.
+@caplod 
+This is mysql feature, try to enclose db name "`":
+```
+ensureDatabases = [ "`test.de`" ];
+```
+Another example of db name + table:
+```sql
+select * from `test.de`.`table_www.example.com`
+```

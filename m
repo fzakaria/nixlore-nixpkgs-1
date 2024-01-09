@@ -1,15 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-12-20
-Date: Mon, 08 Jan 2024 21:49:04 +0000
-Message-ID: <275620.c1881875079@nixpkgs.nixlore.dev>
-In-Reply-To: <275620@nixpkgs.nixlore.dev>
-References: <275620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: 3.8.1 -> 3.8.2
+Date: Tue, 09 Jan 2024 08:49:05 +0000
+Message-ID: <275644.c1882636833@nixpkgs.nixlore.dev>
+In-Reply-To: <275644@nixpkgs.nixlore.dev>
+References: <275644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275620#issuecomment-1881875079
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275644#issuecomment-1882636833
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/279694
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/week-in-geospatial-team/37035/2

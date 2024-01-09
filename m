@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Insync: bugfix of 3.8.6.50504, and upgrade to 3.8.7.50516
-Date: Tue, 09 Jan 2024 14:55:32 +0000
-Message-ID: <279426.c1883201898@nixpkgs.nixlore.dev>
-In-Reply-To: <279426@nixpkgs.nixlore.dev>
-References: <279426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastjet-contrib: 1.052 -> 1.053
+Date: Tue, 09 Jan 2024 15:05:14 +0000
+Message-ID: <279506.merged.1704812714@nixpkgs.nixlore.dev>
+In-Reply-To: <279506@nixpkgs.nixlore.dev>
+References: <279506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279426#issuecomment-1883201898
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279506
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3241
+Merged into master as 4e92bad9a81a79d839a7189155dfca348d8ded51.

@@ -1,195 +1,228 @@
 From: "Krzysztof Nazarewski" <gpg@kdn.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] linuxhw-edid-fetcher: init at unstable-2023-05-08
-Date: Tue, 09 Jan 2024 10:15:26 +0000
-Message-ID: <279789.patch.eb6459a233c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] edido: init
+Date: Tue, 09 Jan 2024 10:15:27 +0000
+Message-ID: <279789.patch.8559b460b1ca@nixpkgs.nixlore.dev>
 In-Reply-To: <279789@nixpkgs.nixlore.dev>
 References: <279789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789/commits/eb6459a233c5a3217244f0e911edc708364559b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789/commits/8559b460b1caf1b619ef25ef9bb251cfa8282db9
 X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linuxhw-edid-fetch.sh                     | 96 +++++++++++++++++++
- .../li/linuxhw-edid-fetcher/package.nix       | 66 +++++++++++++
- 2 files changed, 162 insertions(+)
- create mode 100755 pkgs/by-name/li/linuxhw-edid-fetcher/linuxhw-edid-fetch.sh
- create mode 100644 pkgs/by-name/li/linuxhw-edid-fetcher/package.nix
+ pkgs/by-name/ed/edido/edido.sh    | 176 ++++++++++++++++++++++++++++++
+ pkgs/by-name/ed/edido/package.nix |  19 ++++
+ 2 files changed, 195 insertions(+)
+ create mode 100755 pkgs/by-name/ed/edido/edido.sh
+ create mode 100644 pkgs/by-name/ed/edido/package.nix
 
-diff --git a/pkgs/by-name/li/linuxhw-edid-fetcher/linuxhw-edid-fetch.sh b/pkgs/by-name/li/linuxhw-edid-fetcher/linuxhw-edid-fetch.sh
+diff --git a/pkgs/by-name/ed/edido/edido.sh b/pkgs/by-name/ed/edido/edido.sh
 new file mode 100755
-index 000000000000..fa9925e3b3c8
+index 000000000000..136205386ee1
 --- /dev/null
-+++ b/pkgs/by-name/li/linuxhw-edid-fetcher/linuxhw-edid-fetch.sh
-@@ -0,0 +1,96 @@
++++ b/pkgs/by-name/ed/edido/edido.sh
+@@ -0,0 +1,176 @@
 +#!/usr/bin/env bash
 +set -eEuo pipefail
 +test -z "${DEBUG:-}" || set -x
-+# based on instructions provided in https://github.com/linuxhw/EDID/blob/98bc7d6e2c0eaad61346a8bf877b562fee16efc3/README.md
++set -eEuo pipefail
 +
-+usage() {
-+    cat <<EOF >&2
-+Usage:
-+  ${BASH_SOURCE[0]} PG278Q 2014 >edid.bin
-+  repo=/path/to/linuxhw/EDID ${BASH_SOURCE[0]} PG278Q 2014 >edid.bin
++FIRMWARE_PATH="${EDID_PATH:-"/run/current-system/firmware"}"
++mapfile -t edid_paths <<<"${FIRMWARE_PATH//":"/$'\n'}"
 +
-+verify the generated file:
-+  edid-decode <edid.bin
-+  parse-edid <edid.bin
-+
-+load the generated file:
-+  cat edid.bin >/sys/kernel/debug/dri/0/DP-1/edid_override
-+EOF
++err() {
++  LOGGER="ERROR" log "$@"
++  return 1
 +}
 +
 +log() {
-+    # shellcheck disable=SC2059
-+    printf "${1}\n" "${@:2}" >&2
++  # shellcheck disable=SC2059
++  printf "[${LOGGER:-"INFO"}] $1\n" "${@:2}" >&2
 +}
 +
-+find_displays() {
-+    local script=("BEGIN { IGNORECASE=1 } /${1}/")
-+
-+    for pattern in "${@:2}"; do
-+        script+=('&&' "/${pattern}/")
-+    done
-+    cat "${repo}"/{Analog,Digital}Display.md | awk "${script[*]}"
++find_path() {
++  local filePath="$1"
++  mapfile -t candidates < <(
++    set -x
++    find -L "${@:2}" -path "*/${filePath}"
++  )
++  if test "${#candidates[@]}" -eq 0; then
++    log "'%s' path not found" "${filePath}"
++    return 1
++  fi
++  log "'%s' path found at %s" "${filePath}" "${candidates[0]}"
++  echo -n "${candidates[0]}"
 +}
 +
-+to_edid() {
-+    if ! test -e "$1"; then
-+        log "EDID specification file $1 does not exist,"
-+        log "it is most likely an error with https://github.com/linuxhw/EDID"
-+        return 1
-+    fi
-+
-+    log "Extracting $1..."
-+
-+    # https://github.com/linuxhw/EDID/blob/228fea5d89782402dd7f84a459df7f5248573b10/README.md#L42-L42
-+    grep -E '^([a-f0-9]{32}|[a-f0-9 ]{47})$' <"$1" | tr -d '[:space:]' | xxd -r -p
++wait_for_file() {
++  local filePath="$1"
++  until find_path "${filePath}" "${@:2}"; do
++    backoff "${filePath}"
++  done
 +}
 +
-+extract_link() {
-+    awk '{ gsub(/^.+]\(</, ""); gsub(/>).+/, ""); print }'
++backoff() {
++  local what="$1" sleepFor
++
++  backoff_start="${backoff_start:-"5"}"
++  backoff_current="${backoff_current:-"${backoff_start}"}"
++  backoff_jitter_multiplier="${backoff_jitter_multiplier:-"0.3"}"
++  backoff_multiplier="${backoff_multiplier:-1.5}"
++
++  sleepFor="$(bc <<<"${backoff_current} + ${RANDOM} % (${backoff_current} * ${backoff_jitter_multiplier})")"
++
++  log "still waiting for '%s', retry in %s sec..." "${what}" "${sleepFor}"
++  sleep "${sleepFor}"
++  backoff_current="$(bc <<<"scale=2; ${backoff_current} * ${backoff_multiplier}")"
++
 +}
 +
-+check_repo() {
-+    test -d "$1" && test -f "$1/AnalogDisplay.md" && test -f "$1/DigitalDisplay.md"
++force_mode() {
++  local connPath="$1" newMode="$2" currentMode
++  currentMode="$(cat "$connPath/force")"
++  if test "${currentMode}" == "${newMode}"; then
++    log "video mode is already '%s'" "${currentMode}"
++    return
++  fi
++  log "changing video mode from '%s' to '%s'" "${currentMode}" "${newMode}"
++  echo "${newMode}" >"$connPath/force"
++  CHANGED=1
++}
++
++force_edid() {
++  local connPath="$1" edidPath="$2"
++}
++
++apply_mode() {
++  local connPath="$1" mode="$2"
++  test -n "$mode" || return
++  log "setting up fb mode..."
++
++  # see https://github.com/torvalds/linux/blob/8cd26fd90c1ad7acdcfb9f69ca99d13aa7b24561/drivers/gpu/drm/drm_sysfs.c#L202-L207
++  # see https://docs.kernel.org/fb/modedb.html
++  case "${mode}" in
++  *d) force_mode "$connPath" off ;;
++  *e) force_mode "$connPath" on ;;
++  *D) force_mode "$connPath" on-digital ;;
++  esac
++}
++
++apply_edid() {
++  local connPath="$1" edidFilename="$2" edidPath
++  test -n "${edidFilename}" || return
++  log "loading EDID override..."
++  edidPath="$(find_path "${edidFilename}" "${edid_paths[@]/%/"/"}" -maxdepth 2)"
++
++  force_edid "${connPath}" "$edidPath"
++  cat "$edidPath" >"${connPath}/edid_override"
++
++  if cmp "${connPath}/edid_override" "${edidPath}" &>/dev/null; then
++    log "EDID is already up to date with '%s'" "${edidPath}"
++  else
++    log "applying EDID override from ${edidPath}"
++    cat "$edidPath" >"${connPath}/edid_override"
++    CHANGED=1
++  fi
++}
++
++load() {
++  local conn="$1" edidFilename="$2" mode="$3"
++  export LOGGER="$conn:${edidFilename}:$mode"
++  CHANGED="${CHANGED:-0}"
++
++  log "starting configuration"
++  local connPath
++  connPath="$(wait_for_file "$conn" /sys/kernel/debug/dri/ -maxdepth 2 -type d)"
++  apply_edid "${connPath}" "${edidFilename}"
++  apply_mode "${connPath}" "$mode"
++
++  if test "${CHANGED}" != 0; then
++    log "changes detected, triggering hotplug"
++    echo 1 >"${connPath}/trigger_hotplug"
++  else
++    log "no changes detected, skipping hotplug trigger"
++  fi
 +}
 +
 +main() {
-+    if [[ $# == 0 ]]; then
-+        usage
-+        exit 1
-+    fi
++  if [[ $EUID -ne 0 ]]; then
++    err "must be run as root"
++  fi
 +
-+    : "${repo:="$PWD"}"
++  if test "$#" == 0; then
++    log "loading kernel parameters from /proc/cmdline"
++    # replace script arguments with kernel parameters
++    mapfile -t args < <(xargs -n1 </proc/cmdline)
++  else
++    log "loading kernel parameters compatible arguments from commandline"
++    args=("$@")
++  fi
 +
-+    if ! check_repo "$repo"; then
-+        repo="${TMPDIR:-/tmp}/edid"
-+        log "Not running inside 'https://github.com/linuxhw/EDID', downloading content to ${repo}"
-+        if ! check_repo "$repo"; then
-+            curl -L https://github.com/linuxhw/EDID/tarball/HEAD | tar -zx -C "${repo}" --strip-components=1
-+        fi
-+    fi
++  local -A edids modes connectors
++  local -a entries
++  local key value
 +
-+    log "Using repository at ${repo}"
++  for arg in "${args[@]}"; do
++    key="${arg%%=*}"
++    value=""
++    test "${key}" == "${arg}" || value="${arg#*=}"
 +
-+    readarray -t lines < <(find_displays "${@}")
-+    case "${#lines[@]}" in
-+    0)
-+        log "No matches, try broader patterns?"
-+        exit 1
-+        ;;
-+    1)
-+        log "Matched entries:"
-+        log "> %s" "${lines[@]}"
-+        log "Found exactly one pattern, continuing..."
-+        ;;
-+    *)
-+        log "Matched entries:"
-+        log "> %s" "${lines[@]}"
-+        log "More than one match, make patterns more specific until there is only one left"
-+        exit 2
-+        ;;
++    case "${key}" in
++    video)
++      # one argument per connector:
++      #   video=DP-4:e video=DP-1:e
++      connector="${value%:*}"
++      mode="${value#*:}"
++      connectors["${connector}"]=""
++      modes["$connector"]="$mode"
++      ;;
++    drm.edid_firmware)
++      # single argument for all connectors:
++      #   drm.edid_firmware=DP-4:edid/one.bin,DP-1:edid/two.bin
++      mapfile -t entries <<<"${value//","/$'\n'}"
++      for entry in "${entries[@]}"; do
++        connector="${entry%:*}"
++        edidFilename="${entry#*:}"
++        connectors["${connector}"]=""
++        edids["${connector}"]="${edidFilename}"
++      done
++      ;;
 +    esac
++  done
 +
-+    to_edid "${repo}/$(extract_link <<<"${lines[0]}")"
++  for connector in "${!connectors[@]}"; do
++    # spawn in a subshell to easily adjust and runtime modify global variables
++    (load "${connector}" "${edids["${connector}"]:-""}" "${modes["${connector}"]:-""}") &
++  done
++  wait
 +}
 +
 +main "$@"
-diff --git a/pkgs/by-name/li/linuxhw-edid-fetcher/package.nix b/pkgs/by-name/li/linuxhw-edid-fetcher/package.nix
+diff --git a/pkgs/by-name/ed/edido/package.nix b/pkgs/by-name/ed/edido/package.nix
 new file mode 100644
-index 000000000000..8eb9a4d5b7ad
+index 000000000000..2d1f69e6a740
 --- /dev/null
-+++ b/pkgs/by-name/li/linuxhw-edid-fetcher/package.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/by-name/ed/edido/package.nix
+@@ -0,0 +1,19 @@
 +{ lib
-+, coreutils
-+, curl
-+, fetchFromGitHub
-+, gawk
-+, gnutar
-+, stdenv
-+, unixtools
 +, writeShellApplication
-+, nix-update-script
-+, displays ? { }
++, bc
++, diffutils
++, findutils
++, coreutils
++, firmwarePaths ? [
++    "/run/current-system/firmware"
++  ]
 +}:
-+
-+# Usage:
-+#   let
-+#     edids = linuxhw-edid-fetcher.override {
-+#       displays.PG278Q_2014 = [ "PG278Q" "2560x1440" "2014" ];
-+#     };
-+#   in
-+#     "${edids}/lib/firmware/edid/PG278Q_2014.bin";
-+stdenv.mkDerivation rec {
-+  pname = "linuxhw-edid-fetcher";
-+  version = "unstable-2023-05-08";
-+
-+  src = fetchFromGitHub {
-+    owner = "linuxhw";
-+    repo = "EDID";
-+    rev = "98bc7d6e2c0eaad61346a8bf877b562fee16efc3";
-+    hash = "sha256-+Vz5GU2gGv4QlKO4A6BlKSETxE5GAcehKZL7SEbglGE=";
-+  };
-+
-+  fetch = lib.getExe (writeShellApplication {
-+    name = "linuxhw-edid-fetch";
-+    runtimeInputs = [ gawk coreutils unixtools.xxd curl gnutar ];
-+    text = ''
-+      repo="''${repo:-"${src}"}"
-+      ${builtins.readFile ./linuxhw-edid-fetch.sh}
-+    '';
-+  });
-+
-+  configurePhase = lib.pipe displays [
-+    (lib.mapAttrsToList (name: patterns: ''
-+      "$fetch" ${lib.escapeShellArgs patterns} > "${name}.bin"
-+    ''))
-+    (builtins.concatStringsSep "\n")
-+  ];
-+
-+  installPhase = ''
-+    mkdir -p "$out/bin"
-+    ln -s "$fetch" "$out/bin/"
-+    ${lib.optionalString (displays != { }) ''
-+      install -D --mode=444 --target-directory="$out/lib/firmware/edid" *.bin
-+    ''}
++writeShellApplication {
++  name = "edido";
++  meta.description = "A tool to apply display configuration from `boot.kernelParams`.";
++  runtimeInputs = [ diffutils findutils coreutils bc ];
++  text = ''
++    FIRMWARE_PATH="''${FIRMWARE_PATH:-"${builtins.concatStringsSep ":" firmwarePaths}"}"
++    ${builtins.readFile ./edido.sh}
 +  '';
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=master" ]; };
-+
-+  meta = {
-+    description = "Fetcher for EDID binaries from Linux Hardware Project's EDID repository";
-+    homepage = "https://github.com/linuxhw/EDID";
-+    license = lib.licenses.cc-by-40;
-+    maintainers = with lib.maintainers; [ nazarewk ];
-+    platforms = lib.platforms.all;
-+    mainProgram = "linuxhw-edid-fetch";
-+  };
 +}

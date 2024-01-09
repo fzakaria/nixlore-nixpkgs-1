@@ -1,17 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] heimdal: 7.8.0 -> 7.8.0-unstable-2023-11-29, large cleanup
-Date: Tue, 09 Jan 2024 08:16:24 +0000
-Message-ID: <273807.c1882592391@nixpkgs.nixlore.dev>
-In-Reply-To: <273807@nixpkgs.nixlore.dev>
-References: <273807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdal: 2.5.6 -> 2.6.2
+Date: Tue, 09 Jan 2024 08:49:11 +0000
+Message-ID: <273948.c1882636964@nixpkgs.nixlore.dev>
+In-Reply-To: <273948@nixpkgs.nixlore.dev>
+References: <273948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273807#issuecomment-1882592391
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273948#issuecomment-1882636964
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, same test fails merging https://github.com/NixOS/nixpkgs/commit/c97390760ba69438203f7dc9ed9b093f3ad708b7 into master.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Sorry, forgot to export an envvar. Should be working now.
+https://discourse.nixos.org/t/week-in-geospatial-team/37035/2

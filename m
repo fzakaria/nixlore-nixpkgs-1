@@ -1,27 +1,32 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libewf-legacy: init at 20140814
-Date: Tue, 09 Jan 2024 11:42:50 +0000
-Message-ID: <278342.rc1445985247@nixpkgs.nixlore.dev>
-In-Reply-To: <278342.patch.ff55b5d7e194@nixpkgs.nixlore.dev>
-References: <278342@nixpkgs.nixlore.dev> <278342.patch.ff55b5d7e194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bytecode-viewer: init at 2.12
+Date: Tue, 09 Jan 2024 12:21:24 +0000
+Message-ID: <278498.rc1446025313@nixpkgs.nixlore.dev>
+In-Reply-To: <278498.rc1445531475@nixpkgs.nixlore.dev>
+References: <278498@nixpkgs.nixlore.dev> <278498.rc1445531475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278342#discussion_r1445985247
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278498#discussion_r1446025313
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libewf-legacy/default.nix b/pkgs/development/libraries/libewf-legacy/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/by-name/by/bytecode-viewer/package.nix b/pkgs/by-name/by/bytecode-viewer/package.nix
+> @@ -0,0 +1,80 @@
 > [...]
-> +  src = fetchurl {
-> +    url = "https://github.com/libyal/libewf-legacy/releases/download/${version}/libewf-${version}.tar.gz";
-> +    hash = "sha256-OM3QXwnaIDeo66UNjzmu6to53SxgCMn/rE9VTPlX5BQ=";
-> +  };
+> +      comment = "A lightweight user-friendly Java/Android Bytecode Viewer, Decompiler & More.";
+> +      categories = [ "Security" ];
+> +      startupNotify = false;
+> +    })
+> +  ];
 > +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ zlib openssl libuuid ]
-> +    ++ lib.optionals stdenv.isDarwin [ bzip2 ];
+> +  patches = [
+> +    ./make-deterministic.patch
 
-Why?
+Smth like
+```suggestion
+    # Make vendoring deterministic by pinning Maven plugin dependencies
+    ./make-deterministic.patch
+```
+?

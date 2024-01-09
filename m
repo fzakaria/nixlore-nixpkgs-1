@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.pygitguardian: 1.11.0 -> 1.12.0, ggshield: 1.22.0 -> 1.23.0
-Date: Tue, 09 Jan 2024 09:01:07 +0000
-Message-ID: <279761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.pygitguardian: 1.11.0 -> 1.12.0
+Date: Tue, 09 Jan 2024 09:01:08 +0000
+Message-ID: <279761.patch.15dfa0a68ba3@nixpkgs.nixlore.dev>
+In-Reply-To: <279761@nixpkgs.nixlore.dev>
+References: <279761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279761/commits/15dfa0a68ba3758a9e8596c4f06e523f6d42f68f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,47 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/GitGuardian/py-gitguardian/compare/refs/tags/v1.11.0...v1.12.0
 
 Changelog: https://github.com/GitGuardian/py-gitguardian/blob/1.12.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pygitguardian/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279761
-base-commit: f7a6fa2f64a2884f7d60637ecb1d855f8d27f694
+diff --git a/pkgs/development/python-modules/pygitguardian/default.nix b/pkgs/development/python-modules/pygitguardian/default.nix
+index 78dc32f7625b..3d3590a37104 100644
+--- a/pkgs/development/python-modules/pygitguardian/default.nix
++++ b/pkgs/development/python-modules/pygitguardian/default.nix
+@@ -14,8 +14,8 @@
+ 
+ buildPythonPackage rec {
+   pname = "pygitguardian";
+-  version = "1.11.0";
+-  format = "pyproject";
++  version = "1.12.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "GitGuardian";
+     repo = "py-gitguardian";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Vr0+y3Zi7DsXzm2COOlMqUVjlZMRJkaVxT8QpSePhuA=";
++    hash = "sha256-ybl6QOLb1xE6v0D1C2wKMsSU+r2gWzj24Q4pPIMBsCY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -49,6 +49,7 @@ buildPythonPackage rec {
+ 
+   disabledTests = [
+     # Tests require an API key
++    "test_bogus_rate_limit"
+     "test_compute_sca_files"
+     "test_content_scan_exceptions"
+     "test_content_scan"
+@@ -60,6 +61,7 @@ buildPythonPackage rec {
+     "test_multi_content_scan"
+     "test_multiscan_parameters"
+     "test_quota_overview"
++    "test_rate_limit"
+     "test_sca_client_scan_diff"
+     "test_sca_scan_directory_invalid_tar"
+     "test_sca_scan_directory"

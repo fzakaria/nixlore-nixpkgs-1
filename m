@@ -1,17 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-good: dlopen libsoup_3 with an absolute path
-Date: Tue, 09 Jan 2024 16:18:20 +0000
-Message-ID: <276408.c1883357585@nixpkgs.nixlore.dev>
-In-Reply-To: <276408@nixpkgs.nixlore.dev>
-References: <276408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayfirePlugins.windecor: init at 0.8.0
+Date: Tue, 09 Jan 2024 21:39:47 +0000
+Message-ID: <276334.rc1446643827@nixpkgs.nixlore.dev>
+In-Reply-To: <276334.patch.53d428795261@nixpkgs.nixlore.dev>
+References: <276334@nixpkgs.nixlore.dev> <276334.patch.53d428795261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276408#issuecomment-1883357585
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276334#discussion_r1446643827
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you for this! I'll try to give it a more proper review later, but I am gonna leave one comment for now
+> diff --git a/pkgs/applications/window-managers/wayfire/windecor.nix b/pkgs/applications/window-managers/wayfire/windecor.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    repo = "windecor";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-v0kGT+KrtfFJ/hp1Dr8izKVj6UHhuW6udHFjWt1y9TY=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace meson.build \
+> +      --replace "wayfire.get_variable( pkgconfig: 'metadatadir' )" "join_paths(get_option('prefix'), 'share/wayfire/metadata')"
 
-ping @lilyinstarlight
+Would be nice to upstream this

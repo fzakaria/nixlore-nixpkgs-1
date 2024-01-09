@@ -1,29 +1,20 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powersploit: init at 3.0.0-unstable-2020-08-22
-Date: Tue, 09 Jan 2024 21:52:08 +0000
-Message-ID: <279790.rc1446654284@nixpkgs.nixlore.dev>
-In-Reply-To: <279790.patch.d37cc3f3e6c9@nixpkgs.nixlore.dev>
-References: <279790@nixpkgs.nixlore.dev> <279790.patch.d37cc3f3e6c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: fix darwin build
+Date: Tue, 09 Jan 2024 21:55:19 +0000
+Message-ID: <279907.c1883859837@nixpkgs.nixlore.dev>
+In-Reply-To: <279907@nixpkgs.nixlore.dev>
+References: <279907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279790#discussion_r1446654284
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279907#issuecomment-1883859837
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/powersploit/package.nix b/pkgs/by-name/po/powersploit/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "powersploit";
-> +  version = "3.0.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "PowerShellMafia";
-> +    repo = "PowerSploit";
-> +    rev = finalAttrs.version;
+Result of `nixpkgs-review pr 279907` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    rev = "v${finalAttrs.version}";
-```
+  2 packages built:
+
+- alacritty
+- alacritty.terminfo

@@ -1,15 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] barrier: fix 'uint8_t' is not a member of 'std'
-Date: Tue, 09 Jan 2024 11:03:31 +0000
-Message-ID: <279694.merged.1704798211@nixpkgs.nixlore.dev>
-In-Reply-To: <279694@nixpkgs.nixlore.dev>
-References: <279694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nyxt: 3.10.0 -> 3.11.0
+Date: Tue, 09 Jan 2024 11:11:28 +0000
+Message-ID: <279792.rc1445955221@nixpkgs.nixlore.dev>
+In-Reply-To: <279792.patch.bd427105210d@nixpkgs.nixlore.dev>
+References: <279792@nixpkgs.nixlore.dev> <279792.patch.bd427105210d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279694
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279792#discussion_r1445955221
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as d8364a95c7048af5d4036f1bc1d03d448a8bb017.
+> diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
+> @@ -232,13 +232,13 @@ let
+> [...]
+>  
+>      src = pkgs.fetchFromGitHub {
+>        owner = "atlas-engineer";
+>        repo = "prompter";
+> -      rev = version;
+> -      sha256 = "sha256-A9gIUBj0oUDFGR5aqHz+tdNR6t03LPMrx0n9qM3ACwE=";
+> +      rev = "7890ed5d02e70aba01ceb964c6ee4f40776e7dc0";
+> +      sha256 = "sha256-rRKtpSKAqfzvnlC3NQ4840RrlbBUpI4V6uX6p5hRJWQ=";
+
+```suggestion
+      hash = "sha256-rRKtpSKAqfzvnlC3NQ4840RrlbBUpI4V6uX6p5hRJWQ=";
+```

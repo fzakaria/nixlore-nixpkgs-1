@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Eliot00" <Eliot00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gjs: remove dependency on gtk3 when tests are disabled; nixos/no-x-libs: add gjs
-Date: Mon, 08 Jan 2024 22:50:08 +0000
-Message-ID: <276773.rc1445443123@nixpkgs.nixlore.dev>
-In-Reply-To: <276773.rc1436151323@nixpkgs.nixlore.dev>
-References: <276773@nixpkgs.nixlore.dev> <276773.rc1436151323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 9.0.2116 -> 9.1.0004
+Date: Tue, 09 Jan 2024 03:12:40 +0000
+Message-ID: <276595.r1810341414@nixpkgs.nixlore.dev>
+In-Reply-To: <276595@nixpkgs.nixlore.dev>
+References: <276595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276773#discussion_r1445443123
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276595#pullrequestreview-1810341414
+X-GitHub-Login: Eliot00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
-> @@ -107,12 +107,12 @@ in stdenv.mkDerivation rec {
-> [...]
-> -    installedTestsSchemaDatadir="$installedTests/share/gsettings-schemas/${pname}-${version}"
-> +    installedTestsSchemaDatadir="$installedTests/share/gsettings-schemas/gjs-${finalAttrs.version}"
->      mkdir -p "$installedTestsSchemaDatadir"
->      mv "$installedTests/share/glib-2.0" "$installedTestsSchemaDatadir"
->    '';
->  
-> -  postFixup = ''
-> +  postFixup = lib.optionalString finalAttrs.finalPackage.doCheck ''
+Approved.
 
-I've added a new option to do that
+Reviewed-by: Eliot00 <Eliot00@users.noreply.github.com>

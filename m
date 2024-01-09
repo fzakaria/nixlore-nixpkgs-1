@@ -1,31 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-cli: 0.41.0 -> 2.0.6
-Date: Tue, 09 Jan 2024 21:06:45 +0000
-Message-ID: <279832.rc1446612835@nixpkgs.nixlore.dev>
-In-Reply-To: <279832.patch.e9a0f9b484bd@nixpkgs.nixlore.dev>
-References: <279832@nixpkgs.nixlore.dev> <279832.patch.e9a0f9b484bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ftputil: 5.0.4 -> 5.1.0
+Date: Tue, 09 Jan 2024 21:06:46 +0000
+Message-ID: <279704.c1883792468@nixpkgs.nixlore.dev>
+In-Reply-To: <279704@nixpkgs.nixlore.dev>
+References: <279704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279832#discussion_r1446612835
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279704#issuecomment-1883792468
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/immich-cli/default.nix b/pkgs/tools/misc/immich-cli/default.nix
-> @@ -1,27 +1,29 @@
-> -{ lib
-> -, buildNpmPackage
-> -, fetchFromGitHub
-> -}:
-> -
-> +{ lib, buildNpmPackage, fetchFromGitHub }:
+Result of `nixpkgs-review pr 279704` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Let's not make unnecessary changes.
-```suggestion
-{ lib
-, buildNpmPackage
-, fetchFromGitHub
-}:
+  4 packages built:
 
-```
+- python310Packages.ftputil
+- python310Packages.ftputil.dist
+- python311Packages.ftputil
+- python311Packages.ftputil.dist

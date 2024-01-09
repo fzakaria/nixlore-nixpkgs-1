@@ -1,27 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compressFirmwareXz: never compress lib/firmware/edid
-Date: Tue, 09 Jan 2024 20:32:40 +0000
-Message-ID: <279828.rc1446582414@nixpkgs.nixlore.dev>
-In-Reply-To: <279828.patch.ff00e600cb6f@nixpkgs.nixlore.dev>
-References: <279828@nixpkgs.nixlore.dev> <279828.patch.ff00e600cb6f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.zamg: 0.3.3 -> 0.3.4
+Date: Tue, 09 Jan 2024 20:34:29 +0000
+Message-ID: <279897.c1883752363@nixpkgs.nixlore.dev>
+In-Reply-To: <279897@nixpkgs.nixlore.dev>
+References: <279897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279828#discussion_r1446582414
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279897#issuecomment-1883752363
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/kernel/compress-firmware-xz.nix b/pkgs/build-support/kernel/compress-firmware-xz.nix
-> @@ -7,14 +7,18 @@ let
-> [...]
->  runCommand "${firmware.name}-xz" args ''
-> +  edids=(-path 'lib/firmware/edid/*')
->    mkdir -p $out/lib
->    (cd ${firmware} && find lib/firmware -type d -print0) |
-> -      (cd $out && xargs -0 mkdir -v --)
-> -  (cd ${firmware} && find lib/firmware -type f -print0) |
-> +      (cd $out && xargs -0 mkdir -pv --)
-> +  (cd ${firmware} && find lib/firmware -type f -not "''${edids[@]}" -print0) |
+Result of `nixpkgs-review pr 279897` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Why does this need to be a bash array thing?
+  5 packages built:
+
+- home-assistant-component-tests.zamg
+- python310Packages.zamg
+- python310Packages.zamg.dist
+- python311Packages.zamg
+- python311Packages.zamg.dist

@@ -1,186 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-resumable-media: 2.6.0 -> 2.7.0
-Date: Wed, 10 Jan 2024 12:38:01 +0000
-Message-ID: <274419.c1884774131@nixpkgs.nixlore.dev>
-In-Reply-To: <274419@nixpkgs.nixlore.dev>
-References: <274419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] tree-wide: cudaPackages attributes should not cause default eval to fail
+Date: Wed, 10 Jan 2024 16:08:44 +0000
+Message-ID: <274319.r1813587886@nixpkgs.nixlore.dev>
+In-Reply-To: <274319@nixpkgs.nixlore.dev>
+References: <274319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274419#issuecomment-1884774131
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274319#pullrequestreview-1813587886
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274419` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages marked as broken and skipped:
+I see ofborg is happy. The code changes look reasonable to me.
 
-- python310Packages.dbt-bigquery
-- python310Packages.dbt-bigquery.dist
-- python310Packages.google-cloud-bigquery
-- python310Packages.google-cloud-bigquery.dist
-- python311Packages.dbt-bigquery
-- python311Packages.dbt-bigquery.dist
-- python311Packages.google-cloud-bigquery
-- python311Packages.google-cloud-bigquery.dist
-
-  4 packages failed to build:
-
-- python310Packages.ibis-framework
-- python310Packages.ibis-framework.dist
-- python311Packages.ibis-framework
-- python311Packages.ibis-framework.dist
-
-  150 packages built:
-
-- barman
-- barman.dist
-- baserow
-- baserow.dist
-- browsr
-- browsr.dist
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- moonraker
-- mycli
-- mycli.dist
-- python310Packages.cloudpathlib
-- python310Packages.cloudpathlib.dist
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
-- python310Packages.django-storages
-- python310Packages.django-storages.dist
-- python310Packages.duckdb
-- python310Packages.duckdb-engine
-- python310Packages.duckdb-engine.dist
-- python310Packages.duckdb.dist
-- python310Packages.dvc-gs
-- python310Packages.dvc-gs.dist
-- python310Packages.fastai
-- python310Packages.fastai.dist
-- python310Packages.filedepot
-- python310Packages.filedepot.dist
-- python310Packages.fuzzytm
-- python310Packages.fuzzytm.dist
-- python310Packages.gcsfs
-- python310Packages.gcsfs.dist
-- python310Packages.gensim
-- python310Packages.gensim.dist
-- python310Packages.google-cloud-automl
-- python310Packages.google-cloud-automl.dist
-- python310Packages.google-cloud-storage
-- python310Packages.google-cloud-storage.dist
-- python310Packages.google-resumable-media
-- python310Packages.google-resumable-media.dist
-- python310Packages.k-diffusion
-- python310Packages.k-diffusion.dist
-- python310Packages.natasha
-- python310Packages.natasha.dist
-- python310Packages.navec
-- python310Packages.navec.dist
-- python310Packages.optuna
-- python310Packages.optuna.dist
-- python310Packages.pathy
-- python310Packages.pathy.dist
-- python310Packages.ray
-- python310Packages.ray.dist
-- python310Packages.skrl
-- python310Packages.skrl.dist
-- python310Packages.slovnet
-- python310Packages.slovnet.dist
-- python310Packages.smart-open
-- python310Packages.smart-open.dist
-- python310Packages.spacy
-- python310Packages.spacy-loggers
-- python310Packages.spacy-loggers.dist
-- python310Packages.spacy-lookups-data
-- python310Packages.spacy-lookups-data.dist
-- python310Packages.spacy-transformers
-- python310Packages.spacy-transformers.dist
-- python310Packages.spacy.dist
-- python310Packages.sqlglot
-- python310Packages.sqlglot.dist
-- python310Packages.streaming-form-data
-- python310Packages.streaming-form-data.dist
-- python310Packages.textacy
-- python310Packages.textacy.dist
-- python310Packages.textnets
-- python310Packages.textnets.dist
-- python310Packages.wandb
-- python310Packages.wandb.dist
-- python310Packages.weasel
-- python310Packages.weasel.dist
-- python311Packages.cloudpathlib
-- python311Packages.cloudpathlib.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.django-storages
-- python311Packages.django-storages.dist
-- python311Packages.duckdb
-- python311Packages.duckdb-engine
-- python311Packages.duckdb-engine.dist
-- python311Packages.duckdb.dist
-- python311Packages.dvc-gs
-- python311Packages.dvc-gs.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.filedepot
-- python311Packages.filedepot.dist
-- python311Packages.fuzzytm
-- python311Packages.fuzzytm.dist
-- python311Packages.gcsfs
-- python311Packages.gcsfs.dist
-- python311Packages.gensim
-- python311Packages.gensim.dist
-- python311Packages.google-cloud-automl
-- python311Packages.google-cloud-automl.dist
-- python311Packages.google-cloud-storage
-- python311Packages.google-cloud-storage.dist
-- python311Packages.google-resumable-media
-- python311Packages.google-resumable-media.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.natasha
-- python311Packages.natasha.dist
-- python311Packages.navec
-- python311Packages.navec.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
-- python311Packages.pathy
-- python311Packages.pathy.dist
-- python311Packages.ray
-- python311Packages.ray.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.slovnet
-- python311Packages.slovnet.dist
-- python311Packages.smart-open
-- python311Packages.smart-open.dist
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.sqlglot
-- python311Packages.sqlglot.dist
-- python311Packages.streaming-form-data
-- python311Packages.streaming-form-data.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- python311Packages.weasel
-- python311Packages.weasel.dist
-- snakemake
-- snakemake.dist
-- tandoor-recipes
-- tts
-- tts.dist
-- wal_e
-- wal_e.dist
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

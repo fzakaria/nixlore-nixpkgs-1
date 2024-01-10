@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clang6Stdenv, clang-tools_6, clang_6, lld_6, lldb_6, llvm_6: remove
-Date: Wed, 10 Jan 2024 22:11:42 +0000
-Message-ID: <279581.merged.1704924702@nixpkgs.nixlore.dev>
-In-Reply-To: <279581@nixpkgs.nixlore.dev>
-References: <279581@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_vector:_0.34.2_=E2=86=92_0.35.0?=
+Date: Wed, 10 Jan 2024 22:12:42 +0000
+Message-ID: <280027.c1885825137@nixpkgs.nixlore.dev>
+In-Reply-To: <280027@nixpkgs.nixlore.dev>
+References: <280027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279581
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280027#issuecomment-1885825137
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0373b68de5bc06489c9ea4694f72e5013b08e45e.
+hey, I've converted this to draft because I noticed a linux ofborg failure and wanted this to not be merged wrongfully.
+doing a brief check, this looks likes some jemalloc related error ?
+Are you interested in trying to understand and fix the issue ? (just wondering, no problem either way).

@@ -1,27 +1,18 @@
-From: "haslersn" <haslersn@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubevirt: 1.1.0 -> 1.1.1
-Date: Wed, 10 Jan 2024 13:28:35 +0000
-Message-ID: <279964.rc1447386238@nixpkgs.nixlore.dev>
-In-Reply-To: <279964.rc1446957684@nixpkgs.nixlore.dev>
-References: <279964@nixpkgs.nixlore.dev> <279964.rc1446957684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: fix database config when no passwordfile is defined
+Date: Wed, 10 Jan 2024 13:35:40 +0000
+Message-ID: <280009.c1884863926@nixpkgs.nixlore.dev>
+In-Reply-To: <280009@nixpkgs.nixlore.dev>
+References: <280009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279964#discussion_r1447386238
-X-GitHub-Login: haslersn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280009#issuecomment-1884863926
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/kubevirt/default.nix b/pkgs/tools/virtualization/kubevirt/default.nix
-> @@ -8,13 +8,13 @@
-> [...]
-> +  version = "1.1.1";
->  
->    src = fetchFromGitHub {
->      owner = "kubevirt";
->      repo = "kubevirt";
->      rev = "v${version}";
-> -    sha256 = "sha256-dW2rHW/37Jpk3vuu3O87nynK8Mp0IAqpkRvBDxT/++I=";
-> +    sha256 = "sha256-4r85RDfndLUjpAmipe3oLFcGzD4GRfPgf7wku2unoes=";
+Thanks for quickly spotting the mistake :heart:
+I should have noticed that in the first place :see_no_evil:
 
-It seems I don't have permission to apply this suggestion.
+Ideally, this should be covered by the NixOS test in the future but the test is taking so long to succeed already. :/

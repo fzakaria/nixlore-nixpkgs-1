@@ -1,16 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.amdgpu-pro: use `libffi_3_3`, not an override
-Date: Wed, 10 Jan 2024 09:40:27 +0000
-Message-ID: <280002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.amdgpu-pro: use `libffi_3_3`, not an override
+Date: Wed, 10 Jan 2024 09:40:28 +0000
+Message-ID: <280002.patch.b6063571b1ae@nixpkgs.nixlore.dev>
+In-Reply-To: <280002@nixpkgs.nixlore.dev>
+References: <280002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280002/commits/b6063571b1ae94e4bcf20b51d900378627310ee2
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `amdgpu-pro` tried to build `libffi-3.3` with patches for `libffi-3.4` and failed as:
+Without the change `amdgpu-pro` tried to build `libffi-3.3` with patches
+for `libffi-3.4` and failed as:
 
     patching file include/ffi_common.h
     Hunk #1 succeeded at 103 with fuzz 2 (offset -25 lines).
@@ -19,39 +22,51 @@ Without the change `amdgpu-pro` tried to build `libffi-3.3` with patches for `li
 THe change uses `libffi_3_3` instead.
 
 Closes: https://github.com/NixOS/nixpkgs/issues/279955
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/amdgpu-pro/default.nix |  4 ++--
+ pkgs/top-level/linux-kernels.nix              | 10 +---------
+ 2 files changed, 3 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280002
-base-commit: cf53751a16df6ae52eb3be7019aa9c34017e490b
+diff --git a/pkgs/os-specific/linux/amdgpu-pro/default.nix b/pkgs/os-specific/linux/amdgpu-pro/default.nix
+index 96339c1d164f..ade6da99810b 100644
+--- a/pkgs/os-specific/linux/amdgpu-pro/default.nix
++++ b/pkgs/os-specific/linux/amdgpu-pro/default.nix
+@@ -9,7 +9,7 @@
+ , perl
+ , zlib
+ , expat
+-, libffi
++, libffi_3_3
+ , libselinux
+ , libdrm
+ , udev
+@@ -119,7 +119,7 @@ in stdenv.mkDerivation rec {
+     libxshmfence
+     elfutils
+     expat
+-    libffi
++    libffi_3_3
+     libselinux
+     # libudev is not listed in any dependencies, but is loaded dynamically
+     udev
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 92e527c735a8..dc71b01f3c26 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -298,15 +298,7 @@ in {
+ 
+     akvcam = callPackage ../os-specific/linux/akvcam { };
+ 
+-    amdgpu-pro = callPackage ../os-specific/linux/amdgpu-pro {
+-      libffi = pkgs.libffi.overrideAttrs (orig: rec {
+-        version = "3.3";
+-        src = fetchurl {
+-          url = "https://github.com/libffi/libffi/releases/download/v${version}/${orig.pname}-${version}.tar.gz";
+-          sha256 = "0mi0cpf8aa40ljjmzxb7im6dbj45bb0kllcd09xgmp834y9agyvj";
+-        };
+-      });
+-    };
++    amdgpu-pro = callPackage ../os-specific/linux/amdgpu-pro { };
+ 
+     apfs = callPackage ../os-specific/linux/apfs { };
+ 

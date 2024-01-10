@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CarlosCraveiro" <CarlosCraveiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] otpclient: 3.2.1 -> 3.3.0
-Date: Wed, 10 Jan 2024 22:10:41 +0000
-Message-ID: <280129.patch.0b6565057c49@nixpkgs.nixlore.dev>
-In-Reply-To: <280129@nixpkgs.nixlore.dev>
-References: <280129@nixpkgs.nixlore.dev>
+Subject: Package request: Rickrack
+Date: Wed, 10 Jan 2024 22:13:19 +0000
+Message-ID: <280130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280129/commits/0b6565057c49806e5b5b6b4fac28ea0a49579481
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280130
+X-GitHub-Login: CarlosCraveiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/otpclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/misc/otpclient/default.nix b/pkgs/applications/misc/otpclient/default.nix
-index c01d141e7894..15e2154bdfc0 100644
---- a/pkgs/applications/misc/otpclient/default.nix
-+++ b/pkgs/applications/misc/otpclient/default.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "otpclient";
--  version = "3.2.1";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "paolostivanin";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-R4vxggZ9bUSPar/QLRc172RGgPXuf9jUwK19kBKpT2w=";
-+    hash = "sha256-ca0lGlpR9ynaGQPNLoe7/MegXcyRxLltF/65DJC3830=";
-   };
- 
-   nativeBuildInputs = [
+Rickrack is a free and open-source color palette generator. It provides various functionalities to generate a harmonious set of colors, offering you better color combination options. You can easily obtain the desired color combinations through color wheel selection, color picking from images, and more. You can apply these colors to your own creations or share them with others.
+
+**Metadata**
+
+* homepage URL: https://eigenmiao.github.io/rickrack/#page-top
+* source URL: https://github.com/eigenmiao/Rickrack/
+* license: gpl3+
+* platforms: linux, darwin
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/280130

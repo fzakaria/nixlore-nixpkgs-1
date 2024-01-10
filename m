@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sexpdata: 1.0.1 -> 1.0.2
-Date: Wed, 10 Jan 2024 11:22:45 +0000
-Message-ID: <280014.patch.c9de7306b037@nixpkgs.nixlore.dev>
-In-Reply-To: <280014@nixpkgs.nixlore.dev>
-References: <280014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dokuwiki: Remove old migration warnings
+Date: Wed, 10 Jan 2024 11:24:03 +0000
+Message-ID: <279887.r1812996843@nixpkgs.nixlore.dev>
+In-Reply-To: <279887@nixpkgs.nixlore.dev>
+References: <279887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280014/commits/c9de7306b0372d360ee4403a9864ae82e75752fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279887#pullrequestreview-1812996843
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sexpdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/sexpdata/default.nix b/pkgs/development/python-modules/sexpdata/default.nix
-index 0d2c0192c1c9..0349c7cd9479 100644
---- a/pkgs/development/python-modules/sexpdata/default.nix
-+++ b/pkgs/development/python-modules/sexpdata/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "sexpdata";
--  version = "1.0.1";
-+  version = "1.0.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-b2XxFSkYkMvOXNJpwTvfH4KkzSO8YbbhUKJ1Ee5qfV4=";
-+    hash = "sha256-krZ7A2H2dm+PnkS5UZzz+8+vp1Xbhbv4k8Phz03awQk=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: e1mo <e1mo@users.noreply.github.com>

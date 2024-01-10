@@ -1,31 +1,30 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] archivebox: 0.6.2 -> 0.7.2
-Date: Wed, 10 Jan 2024 08:39:36 +0000
-Message-ID: <277647.rc1447047840@nixpkgs.nixlore.dev>
-In-Reply-To: <277647.patch.db0c2f5db4ba@nixpkgs.nixlore.dev>
-References: <277647@nixpkgs.nixlore.dev> <277647.patch.db0c2f5db4ba@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jan 2024 08:41:47 +0000
+Message-ID: <277647.rc1447050249@nixpkgs.nixlore.dev>
+In-Reply-To: <277647.patch.aa3823435c05@nixpkgs.nixlore.dev>
+References: <277647@nixpkgs.nixlore.dev> <277647.patch.aa3823435c05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277647#discussion_r1447047840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277647#discussion_r1447050249
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/archivebox/default.nix b/pkgs/applications/misc/archivebox/default.nix
-> @@ -34,38 +42,57 @@ let
+> diff --git a/pkgs/by-name/po/postlight-parser/package.nix b/pkgs/by-name/po/postlight-parser/package.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +    requests
->      w3lib
-> -    ipython
-> +    yt-dlp
-> +  ];
+> +    yarnLock = "${src}/yarn.lock";
+> +    hash = "sha256-Vs8bfkhEbPv33ew//HBeDnpQcyWveByHi1gUsdl2CNI=";
+> +  };
 > +
-> +  makeWrapperArgs = [
-> +    "--prefix USE_NODE : True" # used through dependencies, not needed explicitly
+> +  meta = with lib; {
+> +    changelog = "https://github.com/postlight/parser/blob/${src.rev}/CHANGELOG.md";
+> +    description = "Extracts the bits that humans care about from any URL you give it";
+> +    license = licenses.mit;
 
-Not
 ```suggestion
-    "--set USE_NODE True" # used through dependencies, not needed explicitly
+    homepage = "https://github.com/postlight/parser";
+    license = licenses.mit;
 ```
-?

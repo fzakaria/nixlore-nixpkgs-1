@@ -1,38 +1,57 @@
 From: "Max Haland" <maximilian.haland@serco-na.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add mabster314
-Date: Wed, 10 Jan 2024 18:21:14 +0000
-Message-ID: <280084.patch.43dfca3054a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kplex: init at 1.4
+Date: Wed, 10 Jan 2024 18:21:15 +0000
+Message-ID: <280084.patch.55961341e39e@nixpkgs.nixlore.dev>
 In-Reply-To: <280084@nixpkgs.nixlore.dev>
 References: <280084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280084/commits/43dfca3054a273392b58681c1bd8ce222657e11b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280084/commits/55961341e39ec4e46b09eb2db491448f2c0105c3
 X-GitHub-Login: mabster314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/kp/kplex/package.nix | 32 +++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/kp/kplex/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 00a362698ed5..0e9d9f6f4143 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11133,6 +11133,15 @@
-     githubId = 42545625;
-     name = "Maas Lalani";
-   };
-+  mabster314 = {
-+    name = "Max Haland";
-+    email = "max@haland.org";
-+    github = "mabster314";
-+    githubId = 5741741;
-+    keys = [{
-+      fingerprint = "71EF 8F1F 0C24 8B4D 5CDC 1B47 74B3 D790 77EE 37A8";
-+    }];
+diff --git a/pkgs/by-name/kp/kplex/package.nix b/pkgs/by-name/kp/kplex/package.nix
+new file mode 100644
+index 000000000000..78eb35f1e193
+--- /dev/null
++++ b/pkgs/by-name/kp/kplex/package.nix
+@@ -0,0 +1,32 @@
++{
++  stdenv,
++  fetchFromGitHub,
++  lib,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "kplex";
++  version = "1.4";
++  src = fetchFromGitHub {
++    owner = "stripydog";
++    repo =  "kplex";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-sps9l238hGLJ673kewFH8fOJw0HphEkZbJ+VUIzxC+o=";
 +  };
-   macalinao = {
-     email = "me@ianm.com";
-     name = "Ian Macalinao";
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D -m 0555 kplex $out/bin/kplex
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A multiplexer for various nmea 0183 interfaces";
++    homepage = "https://www.stripydog.com/kplex/";
++    changelog = "https://www.stripydog.com/kplex/changes.html";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ mabster314 ];
++    mainProgram = "kplex";
++  };
++})

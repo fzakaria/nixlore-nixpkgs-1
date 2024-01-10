@@ -1,19 +1,27 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] tree-wide: cudaPackages attributes should not cause default eval to fail
-Date: Wed, 10 Jan 2024 16:08:44 +0000
-Message-ID: <274319.r1813587886@nixpkgs.nixlore.dev>
-In-Reply-To: <274319@nixpkgs.nixlore.dev>
-References: <274319@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jan 2024 16:09:15 +0000
+Message-ID: <274319.rc1447602583@nixpkgs.nixlore.dev>
+In-Reply-To: <274319.rc1446897058@nixpkgs.nixlore.dev>
+References: <274319@nixpkgs.nixlore.dev> <274319.rc1446897058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274319#pullrequestreview-1813587886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274319#discussion_r1447602583
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/cuda-modules/generic-builders/manifest.nix b/pkgs/development/cuda-modules/generic-builders/manifest.nix
+> @@ -284,17 +308,18 @@ backendStdenv.mkDerivation (
+> [...]
+> +        # Filter out unsupported systems
+> +        (builtins.filter (nixSystem: !(strings.hasPrefix "unsupported-" nixSystem)))
+> +      ];
+> +      badPlatforms =
+> +        let
+> +          isBadPlatform = lists.any trivial.id (attrsets.attrValues finalAttrs.badPlatformsConditions);
+> +        in
+> +        lists.optionals isBadPlatform finalAttrs.meta.platforms;
 
-I see ofborg is happy. The code changes look reasonable to me.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+I think it's fine, personally.

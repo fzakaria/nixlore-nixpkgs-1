@@ -1,17 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-for-go: init at `unstable-2023-09-06`
-Date: Wed, 10 Jan 2024 08:57:52 +0000
-Message-ID: <279800.r1812706832@nixpkgs.nixlore.dev>
-In-Reply-To: <279800@nixpkgs.nixlore.dev>
-References: <279800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxycards: init at unstable-2023-03-11
+Date: Wed, 10 Jan 2024 09:08:23 +0000
+Message-ID: <279663.rc1447079698@nixpkgs.nixlore.dev>
+In-Reply-To: <279663.rc1446425891@nixpkgs.nixlore.dev>
+References: <279663@nixpkgs.nixlore.dev> <279663.rc1446425891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279800#pullrequestreview-1812706832
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279663#discussion_r1447079698
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ox/oxycards/package.nix b/pkgs/by-name/ox/oxycards/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  cargoHash = "sha256-0mA5OAWL8pNP3riu2lBmmvMtYIBJH6eNX3Ibp5ikNj4=";
+> +
+> +  passthru.updateScript = unstableGitUpdater { };
+> +
+> +  meta = with lib; {
+> +    description = "Oxycards is a quiz card application built within the terminal";
+> +    homepage = "https://github.com/BrookJeynes/oxycards";
+> +    license = licenses.mit;
 
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+That is so weird lol. I guess this is fine then.

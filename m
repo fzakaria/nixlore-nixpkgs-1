@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsonpath: 0.8.4 -> 0.8.6
-Date: Wed, 10 Jan 2024 18:56:05 +0000
-Message-ID: <280089.patch.8928bbc4f667@nixpkgs.nixlore.dev>
-In-Reply-To: <280089@nixpkgs.nixlore.dev>
-References: <280089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add kplex v1.4
+Date: Wed, 10 Jan 2024 18:56:25 +0000
+Message-ID: <280084.rc1447802879@nixpkgs.nixlore.dev>
+In-Reply-To: <280084.r1813882316@nixpkgs.nixlore.dev>
+References: <280084@nixpkgs.nixlore.dev> <280084.r1813882316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280089/commits/8928bbc4f667720cb02e9bee2546ce48afa558fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280084#discussion_r1447802879
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/rsonpath/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/misc/kplex/default.nix b/pkgs/applications/misc/kplex/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A multiplexer for various nmea 0183 interfaces";
+> +    homepage = "https://www.stripydog.com/kplex/";
+> +    license = licenses.gpl3;
+> +    maintainers = with maintainers; [mabster314];
+> +    platforms = platforms.linux;
 
-diff --git a/pkgs/development/tools/misc/rsonpath/default.nix b/pkgs/development/tools/misc/rsonpath/default.nix
-index 76d6e4d4291c..26b25b1b5d94 100644
---- a/pkgs/development/tools/misc/rsonpath/default.nix
-+++ b/pkgs/development/tools/misc/rsonpath/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rsonpath";
--  version = "0.8.4";
-+  version = "0.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "v0ldek";
-     repo = "rsonpath";
-     rev = "v${version}";
--    hash = "sha256-V7Ir1FGKjKYu/J2KSBaDwLdH/MHTS+aChHWcrVTu4dY=";
-+    hash = "sha256-p1cbxEvnV5vR1fznNbglHfKa53DboIFJqEWAXBLoQ+s=";
-   };
- 
--  cargoHash = "sha256-eiYUlHA4vK/zhfULwekt3dRVx//u5mrQ6tRdQh0tmTc=";
-+  cargoHash = "sha256-rVJbrHsbSF8ZF44gmCUFxlGGhloC/kLBT5vSJjglxHE=";
- 
-   cargoBuildFlags = [ "-p=rsonpath" ];
-   cargoTestFlags = cargoBuildFlags;
+```suggestion
+```
+why are you limiting the platform? 
+the homepage says:
+> kplex is a multitransport software data multiplexer which runs on GNU/Linux, Mac OS X, FreeBSD, NetBSD and OpenWRT.
+
+and nix has support for more then linux.

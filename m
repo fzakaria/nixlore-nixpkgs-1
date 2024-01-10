@@ -1,84 +1,50 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden: 2023.12.1 -> 2024.1.0
-Date: Wed, 10 Jan 2024 17:15:59 +0000
-Message-ID: <280071.patch.27ef6e0fe9d2@nixpkgs.nixlore.dev>
-In-Reply-To: <280071@nixpkgs.nixlore.dev>
-References: <280071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.flake8: 6.1.0 -> 7.0.0
+Date: Wed, 10 Jan 2024 17:28:16 +0000
+Message-ID: <280072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280071/commits/27ef6e0fe9d23e3d293a7d931a41faa2e91c1fc5
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280072
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Electron 27 is now upstream. Wayland clipboard patch has conflicts so
-needed to update; pulling from upstream PR. Without legacy-peer-deps,
-failed with:
+## Description of changes
+Diff: https://github.com/PyCQA/flake8/compare/6.1.0...7.0.0
 
-```
-npm WARN ERESOLVE overriding peer dependency
-npm WARN While resolving: ws@7.5.9
-npm WARN Found: peerOptional utf-8-validate@"^5.0.2" from the root project
-npm WARN Could not resolve dependency:
-npm WARN peerOptional utf-8-validate@"^5.0.2" from the root project
-```
+Changelog: https://github.com/PyCQA/flake8/blob/7.0.0/docs/source/release-notes/7.0.0.rst
 
-Diff: https://github.com/bitwarden/clients/compare/desktop-v2023.12.1...desktop-v2024.1.0
+## Things done
 
-Changelog: https://github.com/bitwarden/clients/releases/tag/desktop-v2024.1.0
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/bitwarden/default.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
-index f5091a4b084c..56d0cf676330 100644
---- a/pkgs/tools/security/bitwarden/default.nix
-+++ b/pkgs/tools/security/bitwarden/default.nix
-@@ -30,30 +30,29 @@ let
-   electron = electron_27;
- in buildNpmPackage rec {
-   pname = "bitwarden";
--  version = "2023.12.1";
-+  version = "2024.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "bitwarden";
-     repo = "clients";
-     rev = "desktop-v${version}";
--    hash = "sha256-kmMEi9jYMPFHIdXyZAkeu8rh+34fEAkFw9uhwUt5k9o=";
-+    hash = "sha256-lDDy1b1yfw3nZrwEEkpvh6xYucgn20XHsGACc45eb2w=";
-   };
- 
-   patches = [
-     (fetchpatch2 {
--      # https://github.com/bitwarden/clients/issues/6812#issuecomment-1806830091
--      url = "https://github.com/solopasha/bitwarden_flatpak/raw/daec07b067b9cec5e260b44a53216fc65866ba1d/wayland-clipboard.patch";
--      hash = "sha256-hcaRa9Nl7MYaTNwmB5Qdm65Mtufv3z+IPwLDPiO3pcw=";
-+      # https://github.com/bitwarden/clients/pull/7508
-+      url = "https://github.com/amarshall/bitwarden-clients/commit/e85fa4ef610d9dd05bd22a9b93d54b0c7901776d.patch";
-+      hash = "sha256-P9MTsiNbAb2kKo/PasIm9kGm0lQjuVUxAJ3Fh1DfpzY=";
-     })
--    # Workaround Electron 25 EOL and 26 has https://github.com/bitwarden/clients/issues/6560
--    ./electron-27.patch
-   ];
- 
-   nodejs = nodejs_18;
- 
-   makeCacheWritable = true;
-+  npmFlags = [ "--legacy-peer-deps" ];
-   npmWorkspace = "apps/desktop";
--  npmDepsHash = "sha256-IDqyHiXdMezdPNlZDyRdNzwC3SO5G3gI3h5zoxzzz/g=";
-+  npmDepsHash = "sha256-RR8Ua41D9SXymiPuabOnIab3byu8DR63rOfdeTaQpy4=";
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     name = "${pname}-${version}";
-@@ -69,7 +68,7 @@ in buildNpmPackage rec {
-       patches;
-     patchFlags = [ "-p4" ];
-     sourceRoot = "${src.name}/${cargoRoot}";
--    hash = "sha256-8A33f2q9GoSM8Wh55iqnSfqWIpeRBz+EQT+rmsZsuXs=";
-+    hash = "sha256-EiJjIWiyu8MvX3Tj0Fkeh0T0El5kdCko2maiY6kkPPA=";
-   };
-   cargoRoot = "apps/desktop/desktop_native";
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280072
+base-commit: d6f51c03506799e1a885f92c129b82905a3bda36

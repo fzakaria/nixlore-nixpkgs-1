@@ -1,118 +1,128 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] electron_28: 28.1.1 -> 28.1.3
-Date: Wed, 10 Jan 2024 19:31:20 +0000
-Message-ID: <280097.patch.0354e108d464@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] electron_*: more generalized fix for patches not applying
+Date: Wed, 10 Jan 2024 19:31:21 +0000
+Message-ID: <280097.patch.f59e02a87a4f@nixpkgs.nixlore.dev>
 In-Reply-To: <280097@nixpkgs.nixlore.dev>
 References: <280097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280097/commits/0354e108d46475d0060164ac4744df11e093acd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280097/commits/f59e02a87a4fcdde467347787ad26710e3a155f8
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+we remove the web_tests directory in the chromium src FOD to reduce the output size, but many backported patches also affect this directory
 ---
- pkgs/development/tools/electron/info.json | 34 +++++++++++------------
- 1 file changed, 17 insertions(+), 17 deletions(-)
+ pkgs/development/tools/electron/common.nix    |  8 +-
+ .../electron-26-remove-web_tests-patch.patch  | 73 -------------------
+ 2 files changed, 2 insertions(+), 79 deletions(-)
+ delete mode 100644 pkgs/development/tools/electron/electron-26-remove-web_tests-patch.patch
 
-diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index bed814075b35..f0ec96250977 100644
---- a/pkgs/development/tools/electron/info.json
-+++ b/pkgs/development/tools/electron/info.json
-@@ -3,16 +3,16 @@
-         "deps": {
-             "src/electron": {
-                 "fetcher": "fetchFromGitHub",
--                "hash": "sha256-YUwftKxD+aEJ7jorrJ12q7brfhih8ukChdlVUmnRAEw=",
-+                "hash": "sha256-QY0JaQVI60WAzWNWDXZRejFODA+p0LMjYvk2CMF8czs=",
-                 "owner": "electron",
-                 "repo": "electron",
--                "rev": "v28.1.1"
-+                "rev": "v28.1.3"
-             },
-             "src": {
-                 "fetcher": "fetchFromGitiles",
--                "hash": "sha256-Nt5OpfWc2PoZMQVIaiKfv5uqGSua81zZmV3zOE2Y1Ek=",
-+                "hash": "sha256-7tGDiHumIfb5ST8tCNUCN7pjlcU+R13j68vYKTu0wiQ=",
-                 "url": "https://chromium.googlesource.com/chromium/src.git",
--                "rev": "120.0.6099.109",
-+                "rev": "120.0.6099.199",
-                 "postFetch": "rm -r $out/third_party/blink/web_tests; rm -r $out/third_party/hunspell/tests; rm -r $out/content/test/data; rm -r $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; "
-             },
-             "src/third_party/clang-format/script": {
-@@ -77,9 +77,9 @@
-             },
-             "src/third_party/angle": {
-                 "fetcher": "fetchFromGitiles",
--                "hash": "sha256-/SnBY/jmj7MSbzBnuq6VVccRNaLsjo6hWhnKiIdAq+w=",
-+                "hash": "sha256-aOV7kxrF8FeoHYodZjaUrDDUtpXg2gUiZg6Olv90puk=",
-                 "url": "https://chromium.googlesource.com/angle/angle.git",
--                "rev": "4ae5f681dfe60bed7b083296ac97827b751f9226"
-+                "rev": "6fff8ebc937f07e31473ac014a55f662248ab39a"
-             },
-             "src/third_party/angle/third_party/glmark2/src": {
-                 "fetcher": "fetchFromGitiles",
-@@ -119,9 +119,9 @@
-             },
-             "src/third_party/dawn": {
-                 "fetcher": "fetchFromGitiles",
--                "hash": "sha256-onIVQBs8fIAhIEnjbwW8nrwAF5KJ2JjEMSK9b0HAheM=",
-+                "hash": "sha256-5srmcwL9Zqv91LwoBf9xuyusq1ghDo30Aj27Xo96yPc=",
-                 "url": "https://dawn.googlesource.com/dawn.git",
--                "rev": "acee31423468efdb650be9dc9172b30cc2015a4e"
-+                "rev": "c7ed440d75861649d8a1ef4b775384f31211d902"
-             },
-             "src/third_party/dawn/third_party/glfw": {
-                 "fetcher": "fetchFromGitiles",
-@@ -659,9 +659,9 @@
-             },
-             "src/third_party/sqlite/src": {
-                 "fetcher": "fetchFromGitiles",
--                "hash": "sha256-A3GAYf2hVZqQtEQdbVqP0I0Wh29DPHPf+JhxNLnTQh8=",
-+                "hash": "sha256-wKsfwZpDRQzYQp6qls07uapgy9K3TWLOEUQlhIFpJtw=",
-                 "url": "https://chromium.googlesource.com/chromium/deps/sqlite.git",
--                "rev": "ca75d938c18c99dc33b769fbdac8fc4c71befa33"
-+                "rev": "cd9486849ba3c3ec753f556fd29c0aabee122a28"
-             },
-             "src/third_party/swiftshader": {
-                 "fetcher": "fetchFromGitiles",
-@@ -833,9 +833,9 @@
-             },
-             "src/v8": {
-                 "fetcher": "fetchFromGitiles",
--                "hash": "sha256-IeZ9oCM+toyqqSf8Ip6FqjymbvUiqTmMM2ir+Edzmjc=",
-+                "hash": "sha256-675U42bc/Sqg1A7c1cBjUCNB462wM5qrP6yIVbCSvLk=",
-                 "url": "https://chromium.googlesource.com/v8/v8.git",
--                "rev": "999a2ca2d915d01ff1d889a57f1e26907d6ea842"
-+                "rev": "c21e8fe0c5b245c6b9e3928836a89e1407d18f2a"
-             },
-             "src/third_party/nan": {
-                 "fetcher": "fetchFromGitHub",
-@@ -873,12 +873,12 @@
-                 "rev": "78d3966b3c331292ea29ec38661b25df0a245948"
-             }
-         },
--        "version": "28.1.1",
-+        "version": "28.1.3",
-         "modules": "119",
--        "chrome": "120.0.6099.109",
-+        "chrome": "120.0.6099.199",
-         "node": "18.18.2",
-         "chromium": {
--            "version": "120.0.6099.109",
-+            "version": "120.0.6099.199",
-             "deps": {
-                 "gn": {
-                     "version": "2023-10-23",
-@@ -888,8 +888,8 @@
-                 }
-             }
-         },
--        "chromium_npm_hash": "sha256-zexxXAAJDnhMmh7HfBO1V1z1Yds06C3gSpXacsbjUb4=",
--        "electron_yarn_hash": "0n64fi2s97ly7kl0f8922sgavdm6qh24ms3qwf21663a1igdd4jn"
-+        "electron_yarn_hash": "0n64fi2s97ly7kl0f8922sgavdm6qh24ms3qwf21663a1igdd4jn",
-+        "chromium_npm_hash": "sha256-zexxXAAJDnhMmh7HfBO1V1z1Yds06C3gSpXacsbjUb4="
-     },
-     "27": {
-         "deps": {
+diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
+index 749aafc44924..9e02460f2774 100644
+--- a/pkgs/development/tools/electron/common.nix
++++ b/pkgs/development/tools/electron/common.nix
+@@ -48,10 +48,6 @@ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+       src = ./version.patch;
+       inherit (info) version;
+     })
+-
+-  # we remove the web_tests directory in the chromium src FOD to reduce the output size, but this backported patch includes patches on web_tests
+-  ++ lib.optional (lib.versions.major info.version == "26")
+-    ./electron-26-remove-web_tests-patch.patch
+   ;
+ 
+   unpackPhase = ''
+@@ -122,10 +118,10 @@ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+       for key in $(jq -r "keys[]" $config)
+       do
+         value=$(jq -r ".\"$key\"" $config)
+-        echo patching $value
+         for patch in $(cat $key/.patches)
+         do
+-          git apply -p1 --directory=$value $key/$patch
++          echo applying in $value: $patch
++          git apply -p1 --directory=$value --exclude='src/third_party/blink/web_tests/*' $key/$patch
+         done
+       done
+     )
+diff --git a/pkgs/development/tools/electron/electron-26-remove-web_tests-patch.patch b/pkgs/development/tools/electron/electron-26-remove-web_tests-patch.patch
+deleted file mode 100644
+index f3dfce6f4144..000000000000
+--- a/pkgs/development/tools/electron/electron-26-remove-web_tests-patch.patch
++++ /dev/null
+@@ -1,73 +0,0 @@
+-diff --git a/electron/patches/chromium/cherry-pick-80106e31c7ea.patch b/electron/patches/chromium/cherry-pick-80106e31c7ea.patch
+-index 3f8ae7d1b2..af8859a1a5 100644
+---- a/electron/patches/chromium/cherry-pick-80106e31c7ea.patch
+-+++ b/electron/patches/chromium/cherry-pick-80106e31c7ea.patch
+-@@ -361,68 +361,3 @@ index 3d562fa22bd84dc438abfe9fa883eff6f5846b1b..c64c7fb1b15f7f523b37671abca2ab50
+-    auto* resolver = MakeGarbageCollected<ScriptPromiseResolver>(
+-        script_state, exception_state.GetContext());
+-    ScriptPromise promise = resolver->Promise();
+--diff --git a/third_party/blink/web_tests/external/wpt/webusb/usbDevice.https.any.js b/third_party/blink/web_tests/external/wpt/webusb/usbDevice.https.any.js
+--index b1b0c133ce160a314ea392514ac5b38e4cac136d..804af2afb9db3a0d5fafbeb26aed64f89badb1b3 100644
+----- a/third_party/blink/web_tests/external/wpt/webusb/usbDevice.https.any.js
+--+++ b/third_party/blink/web_tests/external/wpt/webusb/usbDevice.https.any.js
+--@@ -1247,3 +1247,60 @@ usb_test((t) => {
+--         .then(() => promise_rejects_dom(t, 'NotFoundError', device.reset()));
+--   });
+-- }, 'resetDevice rejects when called on a disconnected device');
+--+
+--+usb_test(async (t) => {
+--+  const PACKET_COUNT = 4;
+--+  const PACKET_LENGTH = 8;
+--+  const {device, fakeDevice} = await getFakeDevice();
+--+  await device.open();
+--+  await device.selectConfiguration(2);
+--+  await device.claimInterface(0);
+--+  await device.selectAlternateInterface(0, 1);
+--+  const buffer = new Uint8Array(PACKET_COUNT * PACKET_LENGTH);
+--+  const packetLengths = new Array(PACKET_COUNT).fill(PACKET_LENGTH);
+--+  packetLengths[0] = PACKET_LENGTH - 1;
+--+  await promise_rejects_dom(
+--+      t, 'DataError', device.isochronousTransferOut(1, buffer, packetLengths));
+--+}, 'isochronousTransferOut rejects when buffer size exceeds packet lengths');
+--+
+--+usb_test(async (t) => {
+--+  const PACKET_COUNT = 4;
+--+  const PACKET_LENGTH = 8;
+--+  const {device, fakeDevice} = await getFakeDevice();
+--+  await device.open();
+--+  await device.selectConfiguration(2);
+--+  await device.claimInterface(0);
+--+  await device.selectAlternateInterface(0, 1);
+--+  const buffer = new Uint8Array(PACKET_COUNT * PACKET_LENGTH);
+--+  const packetLengths = new Array(PACKET_COUNT).fill(PACKET_LENGTH);
+--+  packetLengths[0] = PACKET_LENGTH + 1;
+--+  await promise_rejects_dom(
+--+      t, 'DataError', device.isochronousTransferOut(1, buffer, packetLengths));
+--+}, 'isochronousTransferOut rejects when packet lengths exceed buffer size');
+--+
+--+usb_test(async (t) => {
+--+  const PACKET_COUNT = 2;
+--+  const PACKET_LENGTH = 8;
+--+  const {device, fakeDevice} = await getFakeDevice();
+--+  await device.open();
+--+  await device.selectConfiguration(2);
+--+  await device.claimInterface(0);
+--+  await device.selectAlternateInterface(0, 1);
+--+  const packetLengths = [0xffffffff, 1];
+--+  await promise_rejects_dom(
+--+      t, 'DataError', device.isochronousTransferIn(1, packetLengths));
+--+}, 'isochronousTransferIn rejects when packet lengths exceed maximum size');
+--+
+--+usb_test(async (t) => {
+--+  const PACKET_COUNT = 2;
+--+  const PACKET_LENGTH = 8;
+--+  const {device, fakeDevice} = await getFakeDevice();
+--+  await device.open();
+--+  await device.selectConfiguration(2);
+--+  await device.claimInterface(0);
+--+  await device.selectAlternateInterface(0, 1);
+--+  const buffer = new Uint8Array(PACKET_LENGTH * PACKET_COUNT);
+--+  const packetLengths = [0xffffffff, 1];
+--+  await promise_rejects_dom(
+--+      t, 'DataError', device.isochronousTransferOut(1, buffer, packetLengths));
+--+}, 'isochronousTransferOut rejects when packet lengths exceed maximum size');

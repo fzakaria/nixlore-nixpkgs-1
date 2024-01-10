@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "akgrant43" <akgrant43@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goflow2: 2.1.0 -> 2.1.1
-Date: Wed, 10 Jan 2024 16:17:56 +0000
-Message-ID: <279965.merged.1704903476@nixpkgs.nixlore.dev>
-In-Reply-To: <279965@nixpkgs.nixlore.dev>
-References: <279965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glamoroustoolkit: 1.0.10 -> 1.0.11
+Date: Wed, 10 Jan 2024 16:18:50 +0000
+Message-ID: <279975.c1885169704@nixpkgs.nixlore.dev>
+In-Reply-To: <279975@nixpkgs.nixlore.dev>
+References: <279975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279965
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279975#issuecomment-1885169704
+X-GitHub-Login: akgrant43
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35ec46c6b685e91818133e69b94ef0f8a322f2f8.
+Thanks, @NickCao !

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.trace:_0.3_=E2=86=92_0.5?=
-Date: Wed, 10 Jan 2024 20:31:15 +0000
-Message-ID: <279671.c1885674945@nixpkgs.nixlore.dev>
-In-Reply-To: <279671@nixpkgs.nixlore.dev>
-References: <279671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu: 1.6.0-rc1 -> 1.6.0
+Date: Wed, 10 Jan 2024 20:39:31 +0000
+Message-ID: <280049.merged.1704919171@nixpkgs.nixlore.dev>
+In-Reply-To: <280049@nixpkgs.nixlore.dev>
+References: <280049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279671#issuecomment-1885674945
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280049
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please force-push a 0.6 bump
+Merged into master as 401dfcf58e236aba1540c3cf996def88fa1a292e.

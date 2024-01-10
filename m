@@ -1,38 +1,44 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.jaxopt: use pytest-xdist to speed up tests
-Date: Wed, 10 Jan 2024 12:15:54 +0000
-Message-ID: <280019.patch.57adf0a7ca61@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.blackjax: 1.0.0 -> 1.1.0
+Date: Wed, 10 Jan 2024 12:15:55 +0000
+Message-ID: <280019.patch.73d94e4fd6e7@nixpkgs.nixlore.dev>
 In-Reply-To: <280019@nixpkgs.nixlore.dev>
 References: <280019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280019/commits/57adf0a7ca61d42b65f9c59da7502a49bc0f83af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280019/commits/73d94e4fd6e73a7b015590b086e5f6c06dfe28eb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/blackjax-devs/blackjax/releases/tag/1.1.0
 ---
- pkgs/development/python-modules/jaxopt/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/blackjax/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jaxopt/default.nix b/pkgs/development/python-modules/jaxopt/default.nix
-index 17e448bba338..0f0e396b906d 100644
---- a/pkgs/development/python-modules/jaxopt/default.nix
-+++ b/pkgs/development/python-modules/jaxopt/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
-+, pytest-xdist
- , pytestCheckHook
- , absl-py
- , cvxpy
-@@ -38,6 +39,7 @@ buildPythonPackage rec {
-   ];
+diff --git a/pkgs/development/python-modules/blackjax/default.nix b/pkgs/development/python-modules/blackjax/default.nix
+index 4e47e692657a..675f01991c3d 100644
+--- a/pkgs/development/python-modules/blackjax/default.nix
++++ b/pkgs/development/python-modules/blackjax/default.nix
+@@ -14,16 +14,16 @@
  
-   nativeCheckInputs = [
-+    pytest-xdist
-     pytestCheckHook
-     cvxpy
-     optax
+ buildPythonPackage rec {
+   pname = "blackjax";
+-  version = "1.0.0";
++  version = "1.1.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "blackjax-devs";
+-    repo = pname;
++    repo = "blackjax";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-hqOKSHyZ/BmOu6MJLeecD3H1BbLbZqywmlBzn3xjQRk=";
++    hash = "sha256-VAsCDI0rEqx0UJlD82wbZ8KuMi6LOjUlO6YzqnOfAGk=";
+   };
+ 
+   nativeBuildInputs = [ setuptools-scm ];

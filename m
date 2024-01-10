@@ -1,15 +1,21 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swayosd: unstable-2023-07-18 -> unstable-2023-09-26
-Date: Wed, 10 Jan 2024 18:39:31 +0000
-Message-ID: <263357.c1885414217@nixpkgs.nixlore.dev>
-In-Reply-To: <263357@nixpkgs.nixlore.dev>
-References: <263357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloudPackages: added e2e app
+Date: Wed, 10 Jan 2024 19:38:16 +0000
+Message-ID: <263332.rc1447867799@nixpkgs.nixlore.dev>
+In-Reply-To: <263332.patch.4045c52a334d@nixpkgs.nixlore.dev>
+References: <263332@nixpkgs.nixlore.dev> <263332.patch.4045c52a334d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263357#issuecomment-1885414217
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263332#discussion_r1447867799
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't changing the binary names in your config fix this?
+> diff --git a/pkgs/servers/nextcloud/packages/generate.sh b/pkgs/servers/nextcloud/packages/generate.sh
+> @@ -1,5 +1,5 @@
+>  #!/usr/bin/env nix-shell
+> -#! nix-shell -I nixpkgs=../../../.. -i bash -p nc4nix
+> +#! nix-shell -I nixpkgs=../../../.. -i bash -p nc4nix jq
+
+This should be a separate commit.

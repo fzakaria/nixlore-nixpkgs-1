@@ -1,42 +1,35 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/34] cuda-modules: add check for duplicate/misordered outputs
-Date: Wed, 10 Jan 2024 02:36:53 +0000
-Message-ID: <279952.patch.112d38bb8c21@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/34] cuda-modules: update note on use of lndir from path
+Date: Wed, 10 Jan 2024 02:36:54 +0000
+Message-ID: <279952.patch.49676c7cf885@nixpkgs.nixlore.dev>
 In-Reply-To: <279952@nixpkgs.nixlore.dev>
 References: <279952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952/commits/112d38bb8c21660f1aa7501319dec0789701021f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952/commits/49676c7cf88588a29e781432a8f2a136aa41a7db
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cuda-modules/generic-builders/manifest.nix      | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/development/cuda-modules/generic-builders/manifest.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/cuda-modules/generic-builders/manifest.nix b/pkgs/development/cuda-modules/generic-builders/manifest.nix
-index cb49f98d7759..d47b979b7029 100644
+index d47b979b7029..d0d023f565c6 100644
 --- a/pkgs/development/cuda-modules/generic-builders/manifest.nix
 +++ b/pkgs/development/cuda-modules/generic-builders/manifest.nix
-@@ -133,7 +133,18 @@ backendStdenv.mkDerivation (
-     # brokenConditions :: AttrSet Bool
-     # Sets `meta.broken = true` if any of the conditions are true.
-     # Example: Broken on a specific version of CUDA or when a dependency has a specific version.
--    brokenConditions = { };
-+    brokenConditions = {
-+      # Unclear how this is handled by Nix internals.
-+      "Duplicate entries in outputs" = finalAttrs.outputs != lists.unique finalAttrs.outputs;
-+      # Typically this results in the static output being empty, as all libraries are moved
-+      # back to the lib output.
-+      "lib output follows static output" =
-+        let
-+          libIndex = lists.findFirstIndex (x: x == "lib") null finalAttrs.outputs;
-+          staticIndex = lists.findFirstIndex (x: x == "static") null finalAttrs.outputs;
-+        in
-+        libIndex != null && staticIndex != null && libIndex > staticIndex;
-+    };
+@@ -314,9 +314,9 @@ backendStdenv.mkDerivation (
  
-     # badPlatformsConditions :: AttrSet Bool
-     # Sets `meta.badPlatforms = meta.platforms` if any of the conditions are true.
+     # For each output, create a symlink to it in the out output.
+     # NOTE: We must recreate the out output here, because the setup hook will have deleted it if it was empty.
+-    # TODO: Previously we used `meta.getExe lndir` to get the path to lndir, but that doesn't work under
+-    # cross-compilation -- whatever machinery Nixpkgs uses to get a version built for hostPlatform (so it can run
+-    # during the build) doesn't extend to `meta.getExe`.
++    # NOTE: Rely on nativeBuildInputs adding lndir to the path because meta.getExe has no concept of spliced
++    # attributes and will select the hostPlatform variant instead of the buildPlatform variant.
++    # TODO(@connorbaker): This should be removed when https://github.com/NixOS/nixpkgs/issues/271792 is resolved.
+     postPatchelf = ''
+       mkdir -p "$out"
+       for output in $(getAllOutputNames); do

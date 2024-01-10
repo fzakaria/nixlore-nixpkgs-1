@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glamoroustoolkit: 1.0.10 -> 1.0.11
-Date: Wed, 10 Jan 2024 16:15:20 +0000
-Message-ID: <279975.merged.1704903320@nixpkgs.nixlore.dev>
-In-Reply-To: <279975@nixpkgs.nixlore.dev>
-References: <279975@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.polars` version should be 0.20.0 but hash points to a different version
+Date: Wed, 10 Jan 2024 16:15:28 +0000
+Message-ID: <280031.c1885163814@nixpkgs.nixlore.dev>
+In-Reply-To: <280031@nixpkgs.nixlore.dev>
+References: <280031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279975
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280031#issuecomment-1885163814
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 022cdddeae9ab9581fe210ad06452b93d508bba6.
+PR https://github.com/NixOS/nixpkgs/pull/275150 only updated the version and not the hash.

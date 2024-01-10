@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.pdoc: 14.1.0 -> 14.2.0
-Date: Wed, 10 Jan 2024 12:34:32 +0000
-Message-ID: <274521.rc1447328154@nixpkgs.nixlore.dev>
-In-Reply-To: <274521.patch.628e3e2921e4@nixpkgs.nixlore.dev>
-References: <274521@nixpkgs.nixlore.dev> <274521.patch.628e3e2921e4@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jan 2024 20:11:46 +0000
+Message-ID: <274521.rc1447917830@nixpkgs.nixlore.dev>
+In-Reply-To: <274521.rc1447328154@nixpkgs.nixlore.dev>
+References: <274521@nixpkgs.nixlore.dev> <274521.rc1447328154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274521#discussion_r1447328154
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274521#discussion_r1447917830
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      maintainers = [ lib.maintainers.pbsds ];
 > +    broken = stdenv.isDarwin; # -liconv
 
-Instead add `libiconv` to `buildInputs` on Darwin.
+Huh, TIL about `darwin.libiconv`

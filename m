@@ -1,15 +1,36 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "emhamm" <emhamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-agent: 0.38.1 -> 0.39.0
-Date: Wed, 10 Jan 2024 10:14:14 +0000
-Message-ID: <279882.merged.1704881654@nixpkgs.nixlore.dev>
-In-Reply-To: <279882@nixpkgs.nixlore.dev>
-References: <279882@nixpkgs.nixlore.dev>
+Subject: Re: gitlab-db-config service fails, wrong database.yml layout
+Date: Wed, 10 Jan 2024 10:19:09 +0000
+Message-ID: <280004.c1884564402@nixpkgs.nixlore.dev>
+In-Reply-To: <280004@nixpkgs.nixlore.dev>
+References: <280004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279882
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280004#issuecomment-1884564402
+X-GitHub-Login: emhamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94b649180efc810874d7ab90ba620dfcbec228e7.
+You are right, `databasePasswordFile` is not used in this instance.
+
+it boils down to:
+
+```nix
+services.gitlab = {
+    enable = true;
+    initialRootPasswordFile = "path/to/file;
+    host = "FQND";
+    user = "user";
+    group = "user";
+    databaseUsername = "user";
+    databaseName = "name";
+
+     secrets = {
+      dbFile = "path/to/file";
+      secretFile = "path/to/file";
+      otpFile = "path/to/file";
+      jwsFile = "path/to/file";
+    };
+};
+```

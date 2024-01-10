@@ -1,15 +1,28 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libffi
-Date: Wed, 10 Jan 2024 17:56:17 +0000
-Message-ID: <279955.closed.1704909377@nixpkgs.nixlore.dev>
-In-Reply-To: <279955@nixpkgs.nixlore.dev>
-References: <279955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: Fix missing qtwayland
+Date: Wed, 10 Jan 2024 17:57:31 +0000
+Message-ID: <280037.rc1447738201@nixpkgs.nixlore.dev>
+In-Reply-To: <280037.patch.c9feed814b5c@nixpkgs.nixlore.dev>
+References: <280037@nixpkgs.nixlore.dev> <280037.patch.c9feed814b5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280037#discussion_r1447738201
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+> @@ -23,6 +23,7 @@
+>  , libxslt
+>  , nlohmann_json
+>  , pugixml
+> +, qt6
+>  , qtbase
+>  , qtmultimedia
+
+```suggestion
+, qtbase
+, qtmultimedia
+, qtwayland
+```

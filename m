@@ -1,16 +1,16 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csvlens: init at 0.5.1
-Date: Wed, 10 Jan 2024 14:50:30 +0000
-Message-ID: <279499.c1884995029@nixpkgs.nixlore.dev>
-In-Reply-To: <279499@nixpkgs.nixlore.dev>
-References: <279499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartmontools: add missing deps for update-smart-drivedb
+Date: Wed, 10 Jan 2024 15:04:30 +0000
+Message-ID: <279178.r1813438679@nixpkgs.nixlore.dev>
+In-Reply-To: <279178@nixpkgs.nixlore.dev>
+References: <279178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279499#issuecomment-1884995029
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279178#pullrequestreview-1813438679
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my experience, updateScript is not necessary in many cases.
-nix-update works, and r-ryantm also picks up updates.
+Related to #256144. The script is trying to write to the read-only nix store, which will never work.
+It either needs to be removed (the other PR) or patched if it is useful even when it is unable to write to that particular path.

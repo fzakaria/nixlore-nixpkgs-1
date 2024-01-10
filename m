@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tz: 0.6.3 -> 0.7.0
-Date: Wed, 10 Jan 2024 21:01:39 +0000
-Message-ID: <280115.patch.a6937af2a9a6@nixpkgs.nixlore.dev>
-In-Reply-To: <280115@nixpkgs.nixlore.dev>
-References: <280115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitnuro: update meta.homepage
+Date: Wed, 10 Jan 2024 21:01:40 +0000
+Message-ID: <280105.c1885724939@nixpkgs.nixlore.dev>
+In-Reply-To: <280105@nixpkgs.nixlore.dev>
+References: <280105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280115/commits/a6937af2a9a6725147fc4c6d7f96be8cffec4fdd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280105#issuecomment-1885724939
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/tz/default.nix b/pkgs/tools/misc/tz/default.nix
-index 58cf17384ee3..4059125353f7 100644
---- a/pkgs/tools/misc/tz/default.nix
-+++ b/pkgs/tools/misc/tz/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tz";
--  version = "0.6.3";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "oz";
-     repo = "tz";
-     rev = "v${version}";
--    sha256 = "sha256-yeCoBDorwwj3+tqKzoAjtMdYmjqscks/qU8EkmO/D5k=";
-+    sha256 = "sha256-Mnb0GdJ9dgaUanWBP5JOo6++6MfrUgncBRp4NIbhxf0=";
-   };
- 
-   vendorHash = "sha256-lcCra4LyebkmelvBs0Dd2mn6R64Q5MaUWc5AP8V9pec=";
+What about updating to 1.3.1? https://github.com/JetpackDuba/Gitnuro/compare/v1.1.1...v1.3.1

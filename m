@@ -1,21 +1,17 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsclient-commands: init at unstable-2023-09-22
-Date: Wed, 10 Jan 2024 03:01:44 +0000
-Message-ID: <276376.c1884115936@nixpkgs.nixlore.dev>
-In-Reply-To: <276376@nixpkgs.nixlore.dev>
-References: <276376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] haskellPackages.{repa,hip}: Apply build fixes
+Date: Wed, 10 Jan 2024 03:17:20 +0000
+Message-ID: <276275.c1884126512@nixpkgs.nixlore.dev>
+In-Reply-To: <276275@nixpkgs.nixlore.dev>
+References: <276275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276376#issuecomment-1884115936
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276275#issuecomment-1884126512
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> please squash the emacsclient-commands commits to `emacsclient-commands: init at unstable-2023-09-22` and the maintainers ones to `maintainers: add binarycat` we do this because nixpkgs tries to keep a atomic git commit history.
-> 
-> Btw welcome in the nix community :D
+> Can we maybe do this via the "inherit trick"
 
-I don't think i really know how do squash into two commits? and i'm also not sure the proper way to do a squash that doesn't involve making a new PR.
-
-@Janik-Haag
+Yes, good idea @maralorn. I have updated the patch.

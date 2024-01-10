@@ -1,17 +1,15 @@
-From: "liarokapisv" <liarokapisv@users.noreply.github.com>
+From: "nzbr" <nzbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stm32cubemx: Can't initiate JxBrowser engine
-Date: Tue, 09 Jan 2024 23:48:39 +0000
-Message-ID: <272342.c1883971624@nixpkgs.nixlore.dev>
-In-Reply-To: <272342@nixpkgs.nixlore.dev>
-References: <272342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xstow: 1.1.0 -> 1.1.1
+Date: Wed, 10 Jan 2024 09:58:46 +0000
+Message-ID: <272377.c1884531323@nixpkgs.nixlore.dev>
+In-Reply-To: <272377@nixpkgs.nixlore.dev>
+References: <272377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272342#issuecomment-1883971624
-X-GitHub-Login: liarokapisv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272377#issuecomment-1884531323
+X-GitHub-Login: nzbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea, that is possible. Thanks for the help!
-
-EDIT: It seems that the .7z bundle that JxBrowser provides is corrupted for linux arm.
+@SuperSandro2000 can you merge this? I don't have the necessary permissions myself (or just tag the appropriate person if someone else would be responsible for this)

@@ -1,42 +1,38 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "Kiara Grouwstra" <kiara@bij1.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bibata-cursors: 2.0.3 -> 2.0.5
-Date: Wed, 10 Jan 2024 13:21:28 +0000
-Message-ID: <280034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bibata-cursors: 2.0.5 -> 2.0.5
+Date: Wed, 10 Jan 2024 13:21:29 +0000
+Message-ID: <280034.patch.a81cd7f9d203@nixpkgs.nixlore.dev>
+In-Reply-To: <280034@nixpkgs.nixlore.dev>
+References: <280034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280034/commits/a81cd7f9d2030077ed9b99b86285253d273bc073
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/ful1e5/Bibata_Cursor/compare/v2.0.3...v2.0.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/280034
-base-commit: cb919df382f2b0dff6cabd27c3719fff0d4a7423
+ pkgs/data/icons/bibata-cursors/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/icons/bibata-cursors/default.nix b/pkgs/data/icons/bibata-cursors/default.nix
+index 06c8becd64e5..edd79b6a57b6 100644
+--- a/pkgs/data/icons/bibata-cursors/default.nix
++++ b/pkgs/data/icons/bibata-cursors/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "bibata-cursors";
+-  version = "2.0.3";
++  version = "2.0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "ful1e5";
+     repo = "Bibata_Cursor";
+     rev = "v${version}";
+-    sha256 = "zCk7qgPeae0BfzhxxU2Dk1SOWJQOxiWyJuzH/ri+Gq4=";
++    sha256 = "sha256-BjLvQ6cjvN0jVEBvKyP6HeFDYH9tdUSP+lgREPX9JIw=";
+   };
+ 
+   buildInputs = [ clickgen attrs ];

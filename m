@@ -1,49 +1,126 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] likwid: init at 5.3.0
-Date: Wed, 10 Jan 2024 11:57:31 +0000
-Message-ID: <280017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] likwid: init at 5.3.0
+Date: Wed, 10 Jan 2024 11:57:32 +0000
+Message-ID: <280017.patch.f07c5f825635@nixpkgs.nixlore.dev>
+In-Reply-To: <280017@nixpkgs.nixlore.dev>
+References: <280017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280017/commits/f07c5f825635d983ae58e4fae5f9506a75e3c919
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #246110.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/likwid/cat-grep-sort-wc.patch | 20 +++++++++
+ pkgs/by-name/li/likwid/nosetuid.patch         | 20 +++++++++
+ pkgs/by-name/li/likwid/package.nix            | 45 +++++++++++++++++++
+ 3 files changed, 85 insertions(+)
+ create mode 100644 pkgs/by-name/li/likwid/cat-grep-sort-wc.patch
+ create mode 100644 pkgs/by-name/li/likwid/nosetuid.patch
+ create mode 100644 pkgs/by-name/li/likwid/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280017
-base-commit: 90af01b76cb72c50a295388d412295c5143a4e79
+diff --git a/pkgs/by-name/li/likwid/cat-grep-sort-wc.patch b/pkgs/by-name/li/likwid/cat-grep-sort-wc.patch
+new file mode 100644
+index 000000000000..c94186577031
+--- /dev/null
++++ b/pkgs/by-name/li/likwid/cat-grep-sort-wc.patch
+@@ -0,0 +1,20 @@
++--- a/src/access-daemon/accessDaemon.c	2024-01-10 14:26:18.519538418 +0100
+++++ b/src/access-daemon/accessDaemon.c	2024-01-10 14:30:44.090278291 +0100
++@@ -201,7 +201,7 @@
++ static int getNumberOfCPUs()
++ {
++     FILE* fpipe = NULL;
++-    char cmd[1024] = "cat /proc/cpuinfo | grep \"processor\" | sort -u | wc -l";
+++    char cmd[1024] = "@coreutils@cat /proc/cpuinfo | @gnugrep@grep \"processor\" | @coreutils@sort -u | @coreutils@wc -l";
++     char buff[1024];
++     if ( !(fpipe = popen(cmd,"r")) )
++     {
++@@ -219,7 +219,7 @@
++ static int getNumberOfSockets()
++ {
++     FILE* fpipe = NULL;
++-    char cmd[1024] = "cat /proc/cpuinfo | grep \"physical id\" | sort -u | wc -l";
+++    char cmd[1024] = "@coreutils@cat /proc/cpuinfo | @gnugrep@grep \"physical id\" | @coreutils@sort -u | @coreutils@wc -l";
++     char buff[1024];
++     if ( !(fpipe = popen(cmd,"r")) )
++     {
+diff --git a/pkgs/by-name/li/likwid/nosetuid.patch b/pkgs/by-name/li/likwid/nosetuid.patch
+new file mode 100644
+index 000000000000..5b583b355a36
+--- /dev/null
++++ b/pkgs/by-name/li/likwid/nosetuid.patch
+@@ -0,0 +1,20 @@
++--- a/Makefile	2024-01-10 13:49:40.225104028 +0100
+++++ b/Makefile	2024-01-10 13:50:25.660033418 +0100
++@@ -393,7 +393,7 @@
++ install_daemon:
++ 	@echo "===> INSTALL access daemon to $(ACCESSDAEMON)"
++ 	@mkdir -p `dirname $(ACCESSDAEMON)`
++-	install -m 4755 $(INSTALL_CHOWN) $(DAEMON_TARGET) $(ACCESSDAEMON)
+++	install -m 755 $(DAEMON_TARGET) $(ACCESSDAEMON)
++ move_daemon:
++ 	@echo "===> MOVE access daemon from $(ACCESSDAEMON) to $(INSTALLED_ACCESSDAEMON)"
++ 	@mkdir -p `dirname $(INSTALLED_ACCESSDAEMON)`
++@@ -430,7 +430,7 @@
++ install_freq:
++ 	@echo "===> INSTALL setFrequencies tool to $(SBINPREFIX)/$(FREQ_TARGET)"
++ 	@mkdir -p $(SBINPREFIX)
++-	@install -m 4755 $(INSTALL_CHOWN) $(FREQ_TARGET) $(SBINPREFIX)/$(FREQ_TARGET)
+++	@install -m 755 $(FREQ_TARGET) $(SBINPREFIX)/$(FREQ_TARGET)
++ move_freq:
++ 	@echo "===> MOVE setFrequencies tool from $(SBINPREFIX)/$(FREQ_TARGET) to $(INSTALLED_SBINPREFIX)/$(FREQ_TARGET)"
++ 	@mkdir -p $(INSTALLED_SBINPREFIX)
+diff --git a/pkgs/by-name/li/likwid/package.nix b/pkgs/by-name/li/likwid/package.nix
+new file mode 100644
+index 000000000000..95fe029044fa
+--- /dev/null
++++ b/pkgs/by-name/li/likwid/package.nix
+@@ -0,0 +1,45 @@
++{ lib
++, stdenv
++, fetchurl
++, perl
++, substituteAll
++, coreutils
++, gnugrep
++}:
++
++stdenv.mkDerivation rec {
++  pname = "likwid";
++  version = "5.3.0";
++
++  src = fetchurl {
++    url = "https://ftp.fau.de/pub/likwid/likwid-${version}.tar.gz";
++    hash = "sha256-wpDlVMQlMSSsKriwVuFO5NI5ZrjJ+/oQuoH3WuVDzk4=";
++  };
++
++  nativeBuildInputs = [ perl ];
++
++  hardeningDisable = [ "format" ];
++
++  patches = [
++    ./nosetuid.patch
++    (substituteAll {
++      src = ./cat-grep-sort-wc.patch;
++      coreutils = "${coreutils}/bin/";
++      gnugrep = "${gnugrep}/bin/";
++    })
++  ];
++
++  postPatch = "patchShebangs bench/ perl/";
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = with lib; {
++    homepage = "https://hpc.fau.de/research/tools/likwid/";
++    description = "Performance monitoring and benchmarking suite";
++    license = licenses.gpl3Only;
++    # Might work on ARM by appropriately setting COMPILER in config.mk
++    platforms = intersectLists platforms.linux platforms.x86;
++    maintainers = [ maintainers.vbgl ];
++    mainProgram = "likwid-perfctr";
++  };
++}

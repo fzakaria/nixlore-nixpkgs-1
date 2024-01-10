@@ -1,19 +1,16 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathematica: 13.3.1 -> 14.0.0
-Date: Wed, 10 Jan 2024 17:00:25 +0000
-Message-ID: <280055.r1813693465@nixpkgs.nixlore.dev>
-In-Reply-To: <280055@nixpkgs.nixlore.dev>
-References: <280055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fortran tight-binding ecosystem: enable static/dynamic builds depending on hostPlatform
+Date: Wed, 10 Jan 2024 17:00:50 +0000
+Message-ID: <280045.r1813694239@nixpkgs.nixlore.dev>
+In-Reply-To: <280045@nixpkgs.nixlore.dev>
+References: <280045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280055#pullrequestreview-1813693465
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280045#pullrequestreview-1813694239
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built and ran, working fine.
-
-Reviewed-by: auroraanna <auroraanna@users.noreply.github.com>
+Maybe not fully on topic for this PR: you could also consider to convert the packages to split output. This would save some space in the run time closure (and make caching more efficient).
+e.g. add `outputs = [ "out" "dev" ];`

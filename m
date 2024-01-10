@@ -1,55 +1,80 @@
-From: "wfdewith" <wfdewith@users.noreply.github.com>
+From: "Wim de With" <wf@dewith.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] update-python-libraries: support applications outside python-modules
-Date: Wed, 10 Jan 2024 12:55:38 +0000
-Message-ID: <280025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] update-python-libraries: support applications outside python-modules
+Date: Wed, 10 Jan 2024 12:55:39 +0000
+Message-ID: <280025.patch.b19e068f5245@nixpkgs.nixlore.dev>
+In-Reply-To: <280025@nixpkgs.nixlore.dev>
+References: <280025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280025/commits/b19e068f5245eda128b2137f11404032616244bd
 X-GitHub-Login: wfdewith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Pinging @mweinelt based on the Git history of `update-python-libraries`.
-
-Some Python applications don't get updated by @r-ryantm, because they're built with `buildPythonApplication`, which uses `update-python-libraries` in `passthru.updateScript`. The `update-python-libraries` script assumes that packages are under the `python3Packages` namespace and will fail otherwise. Python applications are not part of `python3Packages`, so their `passthru.updateScript` will always fail. This PR aims to fix that by using the `UPDATE_NIX_ATTR_PATH`, which is only defined when `update-python-libraries` is called through `passthru.updateScript`. This environment variable was already used by the `_get_latest_version_github` function to search the `meta` attributes.
-
-# ⚠⚠⚠
-
-If this PR is merged, @r-ryantm might open a lot of new PRs for outdated Python applications. I have no estimate on what the impact would be. For context, I tested it on all `buildPythonApplication` packages in `pkgs/tools/security`, which resulted in 18 updates (though no guarantee that all of these updates actually build without further intervention).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../update-python-libraries.py                | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280025
-base-commit: 624664504279e5fd54883a3559daba4af7f87d1f
+diff --git a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+index d9b539926b83..9e46a11141a6 100755
+--- a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
++++ b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+@@ -210,7 +210,7 @@ def _determine_latest_version(current_version, target, versions):
+     return (max(sorted(versions))).raw_version
+ 
+ 
+-def _get_latest_version_pypi(package, extension, current_version, target):
++def _get_latest_version_pypi(attr_path, package, extension, current_version, target):
+     """Get latest version and hash from PyPI."""
+     url = "{}/{}/json".format(INDEX, package)
+     json = _fetch_page(url)
+@@ -234,7 +234,7 @@ def _get_latest_version_pypi(package, extension, current_version, target):
+     return version, sha256, None
+ 
+ 
+-def _get_latest_version_github(package, extension, current_version, target):
++def _get_latest_version_github(attr_path, package, extension, current_version, target):
+     def strip_prefix(tag):
+         return re.sub("^[^0-9]*", "", tag)
+ 
+@@ -242,9 +242,6 @@ def _get_latest_version_github(package, extension, current_version, target):
+         matches = re.findall(r"^([^0-9]*)", string)
+         return next(iter(matches), "")
+ 
+-    # when invoked as an updateScript, UPDATE_NIX_ATTR_PATH will be set
+-    # this allows us to work with packages which live outside of python-modules
+-    attr_path = os.environ.get("UPDATE_NIX_ATTR_PATH", f"python3Packages.{package}")
+     try:
+         homepage = subprocess.check_output(
+             [
+@@ -421,13 +418,17 @@ def _update_package(path, target):
+     # Attempt a fetch using each pname, e.g. backports-zoneinfo vs backports.zoneinfo
+     successful_fetch = False
+     for pname in pnames:
+-        if BULK_UPDATE and _skip_bulk_update(f"python3Packages.{pname}"):
++        # when invoked as an updateScript, UPDATE_NIX_ATTR_PATH will be set
++        # this allows us to work with packages which live outside of python-modules
++        attr_path = os.environ.get("UPDATE_NIX_ATTR_PATH", f"python3Packages.{pname}")
++
++        if BULK_UPDATE and _skip_bulk_update(attr_path):
+             raise ValueError(f"Bulk update skipped for {pname}")
+-        elif _get_attr_value(f"python3Packages.{pname}.cargoDeps") is not None:
++        elif _get_attr_value(f"{attr_path}.cargoDeps") is not None:
+             raise ValueError(f"Cargo dependencies are unsupported, skipping {pname}")
+         try:
+             new_version, new_sha256, prefix = FETCHERS[fetcher](
+-                pname, extension, version, target
++                attr_path, pname, extension, version, target
+             )
+             successful_fetch = True
+             break
+@@ -452,7 +453,7 @@ def _update_package(path, target):
+     sri_hash = _hash_to_sri("sha256", new_sha256)
+ 
+     # retrieve the old output hash for a more precise match
+-    if old_hash := _get_attr_value(f"python3Packages.{pname}.src.outputHash"):
++    if old_hash := _get_attr_value(f"{attr_path}.src.outputHash"):
+         # fetchers can specify a sha256, or a sri hash
+         try:
+             text = _replace_value("hash", sri_hash, text, old_hash)

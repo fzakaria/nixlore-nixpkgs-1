@@ -1,28 +1,19 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] watchdogd: init at 4.0; add module
-Date: Thu, 04 Jan 2024 01:24:25 +0000
-Message-ID: <264552.rc1441176811@nixpkgs.nixlore.dev>
-In-Reply-To: <264552.rc1441102809@nixpkgs.nixlore.dev>
-References: <264552@nixpkgs.nixlore.dev> <264552.rc1441102809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librist: 0.2.8 -> 0.2.10
+Date: Wed, 10 Jan 2024 20:36:40 +0000
+Message-ID: <264466.r1814127384@nixpkgs.nixlore.dev>
+In-Reply-To: <264466@nixpkgs.nixlore.dev>
+References: <264466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264552#discussion_r1441176811
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264466#pullrequestreview-1814127384
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/watchdogd.nix b/nixos/modules/services/monitoring/watchdogd.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +      description = ''
-> +        The high watermark level. Alert sent to log.
-> +      '';
-> +    } // optionalAttrs (defWarn != null) {
-> +      default = defWarn;
-> +    };
-> +    critical = mkOption {
-> +      type = types.ints.unsigned;
+Approved.
 
-Good call! I completely overlooked the numbers types.
-Thanks!
+I've built OBS against this version, and everything works as before.
+
+Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>

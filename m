@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dracula-theme: 4.0.0 -> unstable-2023-12-16
-Date: Wed, 10 Jan 2024 01:15:20 +0000
-Message-ID: <277486.c1884039222@nixpkgs.nixlore.dev>
-In-Reply-To: <277486@nixpkgs.nixlore.dev>
-References: <277486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: apply runpath setup hooks to non-executable ELF files
+Date: Wed, 10 Jan 2024 05:36:42 +0000
+Message-ID: <277213.c1884222432@nixpkgs.nixlore.dev>
+In-Reply-To: <277213@nixpkgs.nixlore.dev>
+References: <277213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277486#issuecomment-1884039222
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277213#issuecomment-1884222432
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #279940
+Sure. I posted the cosmetic comments semi-automatically, I only didn't merge right away because I was unsure about the # of reads, but I guess that's what ssds are for

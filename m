@@ -1,21 +1,17 @@
-From: "kquote03" <kquote03@users.noreply.github.com>
+From: "trzpiot" <trzpiot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: After update to 23.11 audio input exhibits weird behaviour
-Date: Wed, 10 Jan 2024 06:43:03 +0000
-Message-ID: <275431.c1884277851@nixpkgs.nixlore.dev>
-In-Reply-To: <275431@nixpkgs.nixlore.dev>
-References: <275431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Ollama-webui package and service for Mixtral
+Date: Wed, 10 Jan 2024 12:06:11 +0000
+Message-ID: <275448.c1884725522@nixpkgs.nixlore.dev>
+In-Reply-To: <275448@nixpkgs.nixlore.dev>
+References: <275448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275431#issuecomment-1884277851
-X-GitHub-Login: kquote03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275448#issuecomment-1884725522
+X-GitHub-Login: trzpiot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More logs in journalctl
-```
-Jan 10 10:39:38 knix pipewire[3278]: pw.core: 0x55681eb51d80: error -12 for resource 3: Cannot allocate memory
-Jan 10 10:39:38 knix pipewire[3278]: mod.client-node: 0x55681ed94b00: error seq:1744 -12 (Cannot allocate memory)
-Jan 10 10:39:38 knix pipewire[3278]: pw.core: 0x55681eb51d80: error -12 for resource 3: Cannot allocate memory
-Jan 10 10:39:38 knix pipewire[3278]: mod.client-node: 0x55681ed94b00: error seq:1770 -12 (Cannot allocate memory)
-```
+Hi @malteneuss, thanks for packaging Ollama Web UI. 💙 In the meantime, Ollama has been added as a service (but I haven't tested the service yet).[^1] What's missing for bringing the Ollama Web UI to Nixpkgs? 😊 
+
+[^1]: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/misc/ollama.nix

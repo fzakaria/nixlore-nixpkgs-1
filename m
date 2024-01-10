@@ -1,73 +1,17 @@
-From: "Greaka" <git@greaka.de>
+From: "viperML" <viperML@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factorio: 1.1.100 -> 1.1.101
-Date: Wed, 10 Jan 2024 20:09:43 +0000
-Message-ID: <280109.patch.402663dc19c3@nixpkgs.nixlore.dev>
-In-Reply-To: <280109@nixpkgs.nixlore.dev>
-References: <280109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nh: 3.4.12 -> 3.5.1; add passthru.updateScript and use makeBinaryWrapper
+Date: Wed, 10 Jan 2024 20:12:37 +0000
+Message-ID: <280108.c1885647018@nixpkgs.nixlore.dev>
+In-Reply-To: <280108@nixpkgs.nixlore.dev>
+References: <280108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280109/commits/402663dc19c3961bf52063bb720c58087b567675
-X-GitHub-Login: greaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280108#issuecomment-1885647018
+X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/factorio/versions.json | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+thanks for the swift PR
 
-diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
-index 583d3ae3cbed..9e5f6d3e6533 100644
---- a/pkgs/games/factorio/versions.json
-+++ b/pkgs/games/factorio/versions.json
-@@ -10,12 +10,12 @@
-         "version": "1.1.101"
-       },
-       "stable": {
--        "name": "factorio_alpha_x64-1.1.100.tar.xz",
-+        "name": "factorio_alpha_x64-1.1.101.tar.xz",
-         "needsAuth": true,
--        "sha256": "0ylr1x39x6x9d4zx5h0j4isgz5m56kznadf984bcvsl51plhh5wc",
-+        "sha256": "07f8hcyf4hmf9lpa2ljm6ygpaaj2yd28da4krwa5yzjvqs88b4fq",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.100/alpha/linux64",
--        "version": "1.1.100"
-+        "url": "https://factorio.com/get-download/1.1.101/alpha/linux64",
-+        "version": "1.1.101"
-       }
-     },
-     "demo": {
-@@ -28,12 +28,12 @@
-         "version": "1.1.101"
-       },
-       "stable": {
--        "name": "factorio_demo_x64-1.1.100.tar.xz",
-+        "name": "factorio_demo_x64-1.1.101.tar.xz",
-         "needsAuth": false,
--        "sha256": "08xrmik7z7p0pgrnscriqhssv2chrpp42gi2dw8fgjb4wf76wqc4",
-+        "sha256": "14cnz4y1iqjv8ks0w1k60qy1nqjn33wajwzdpnmxgcz01rzfqd8a",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.100/demo/linux64",
--        "version": "1.1.100"
-+        "url": "https://factorio.com/get-download/1.1.101/demo/linux64",
-+        "version": "1.1.101"
-       }
-     },
-     "headless": {
-@@ -46,12 +46,12 @@
-         "version": "1.1.101"
-       },
-       "stable": {
--        "name": "factorio_headless_x64-1.1.100.tar.xz",
-+        "name": "factorio_headless_x64-1.1.101.tar.xz",
-         "needsAuth": false,
--        "sha256": "0d6qphx6kpdmvyf40j45ih2s8q48i28nac86pal4vvlkdwadsl4q",
-+        "sha256": "14l3cg8swl3l7lzp44j4zk9wldzf4g23vda67wyzfyx82pvad206",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.100/headless/linux64",
--        "version": "1.1.100"
-+        "url": "https://factorio.com/get-download/1.1.101/headless/linux64",
-+        "version": "1.1.101"
-       }
-     }
-   }
+But we need 3.5.1, I had to fix something

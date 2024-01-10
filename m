@@ -1,33 +1,30 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/25] cubicle: use OCaml 4.14
-Date: Wed, 10 Jan 2024 07:15:37 +0000
-Message-ID: <279982.patch.cce74c3253d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/25] flow: use OCaml 4.14
+Date: Wed, 10 Jan 2024 07:15:38 +0000
+Message-ID: <279982.patch.421913355e3b@nixpkgs.nixlore.dev>
 In-Reply-To: <279982@nixpkgs.nixlore.dev>
 References: <279982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279982/commits/cce74c3253d253cb4204e01fe90533ad1f4ec2de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279982/commits/421913355e3b2bde951e61cd55fe0c398843bae2
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 83fa8a4345df..caec04a71328 100644
+index caec04a71328..0826d2bc320b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -39447,7 +39447,9 @@ with pkgs;
+@@ -19163,6 +19163,7 @@ with pkgs;
  
-   crypto-org-wallet = callPackage ../applications/blockchains/crypto-org-wallet { };
- 
--  cubicle = callPackage ../applications/science/logic/cubicle { };
-+  cubicle = callPackage ../applications/science/logic/cubicle {
+   flow = callPackage ../development/tools/analysis/flow {
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
 +    ocamlPackages = ocaml-ng.ocamlPackages_4_14;
-+  };
+   };
  
-   cvc3 = callPackage ../applications/science/logic/cvc3 {
-     gmp = lib.overrideDerivation gmp (_: { dontDisableStatic = true; });
+   fly = callPackage ../development/tools/continuous-integration/fly { };

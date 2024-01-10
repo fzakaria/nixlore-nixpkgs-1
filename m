@@ -1,39 +1,48 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] experienced-pixel-dungeon: 2.16 -> 2.16.2
-Date: Wed, 10 Jan 2024 15:27:02 +0000
-Message-ID: <280053.patch.3e970df4f841@nixpkgs.nixlore.dev>
-In-Reply-To: <280053@nixpkgs.nixlore.dev>
-References: <280053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systembus-notify: fix dbus connection failure
+Date: Wed, 10 Jan 2024 15:27:06 +0000
+Message-ID: <280054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280053/commits/3e970df4f8415cd89bbafc237d80726444002c80
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280054
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4f448aaa74837480c700ea32518b756337a5a68d)
----
- .../shattered-pixel-dungeon/experienced-pixel-dungeon.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/games/shattered-pixel-dungeon/experienced-pixel-dungeon.nix b/pkgs/games/shattered-pixel-dungeon/experienced-pixel-dungeon.nix
-index bf8ed2ea5b66..918bfb7684c9 100644
---- a/pkgs/games/shattered-pixel-dungeon/experienced-pixel-dungeon.nix
-+++ b/pkgs/games/shattered-pixel-dungeon/experienced-pixel-dungeon.nix
-@@ -4,13 +4,13 @@
- 
- callPackage ./generic.nix rec {
-   pname = "experienced-pixel-dungeon";
--  version = "2.16";
-+  version = "2.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "TrashboxBobylev";
-     repo = "Experienced-Pixel-Dungeon-Redone";
-     rev = "ExpPD-${version}";
--    hash = "sha256-EfSByMceefUcnNmLSTnFNJs/iz1Q45X0BHHfj89d7PI=";
-+    hash = "sha256-fTHAA3pCXAA9W32eeY29eaLnfcG5pLop/awQG5zKMt4=";
-   };
- 
-   postPatch = ''
+Fixes #260694
+
+The issue is caused by `ProtectHome` makes `/run/user`, which contains the session dbus socket, inaccessible. Not sure why it's working before. Probably because `ProtectHome` was ignored for user services but is enforced now.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280054
+base-commit: de22e6d0f6e8ee7c3c4361fdeb3dbd3e08aa487f

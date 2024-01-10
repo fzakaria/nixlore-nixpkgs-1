@@ -1,17 +1,26 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powersploit: init at 3.0.0-unstable-2020-08-22
-Date: Wed, 10 Jan 2024 21:20:48 +0000
-Message-ID: <279790.r1814200778@nixpkgs.nixlore.dev>
-In-Reply-To: <279790@nixpkgs.nixlore.dev>
-References: <279790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDartApplication: Allow reading pubspec.lock with IFD
+Date: Wed, 10 Jan 2024 21:29:03 +0000
+Message-ID: <280003.rc1447992389@nixpkgs.nixlore.dev>
+In-Reply-To: <280003.rc1447424744@nixpkgs.nixlore.dev>
+References: <280003@nixpkgs.nixlore.dev> <280003.rc1447424744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279790#pullrequestreview-1814200778
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280003#discussion_r1447992389
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/languages-frameworks/dart.section.md b/doc/languages-frameworks/dart.section.md
+> @@ -11,6 +11,18 @@ If you are packaging a Flutter desktop application, use [`buildFlutterApplicatio
+>  `pubspecLock` is the parsed pubspec.lock file. pub2nix uses this to download required packages.
+>  This can be converted to JSON from YAML with something like `yq . pubspec.lock`, and then read by Nix.
+>  
+> +Alternatively, `autoPubspecLock` can be used instead, and set to a path to a regular `pubspec.lock` file. This relies on import-from-derivation, and is not permitted in Nixpkgs, but can be useful at other times.
+> +
+> +::: {.warning}
+> +When using `autoPubspecLock` with a local source directory, make sure to use a
+> +concatenation operator (e.g. `autoPubspecLock = ${src} + "/pubspec.lock";`), and
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Good catch!

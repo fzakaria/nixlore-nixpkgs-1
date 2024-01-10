@@ -1,30 +1,43 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/34] cuda-modules/saxpy: remove CMAKE_VERBOSE_MAKEFILE
-Date: Wed, 10 Jan 2024 02:37:03 +0000
-Message-ID: <279952.patch.2b6a5a9107ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/34] cuda-modules/setup-hooks/setup-cuda-hook: factor out cc access
+Date: Wed, 10 Jan 2024 02:37:04 +0000
+Message-ID: <279952.patch.77ea14bb7e1e@nixpkgs.nixlore.dev>
 In-Reply-To: <279952@nixpkgs.nixlore.dev>
 References: <279952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952/commits/2b6a5a9107ba628715734cb2dda5a889090a986d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952/commits/77ea14bb7e1ef4bb2a001b3387a314d65498981a
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/cuda-modules/saxpy/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ .../cuda-modules/setup-hooks/setup-cuda-hook/default.nix  | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/saxpy/default.nix b/pkgs/development/cuda-modules/saxpy/default.nix
-index be31ced11be7..e8701f0fd2df 100644
---- a/pkgs/development/cuda-modules/saxpy/default.nix
-+++ b/pkgs/development/cuda-modules/saxpy/default.nix
-@@ -45,7 +45,6 @@ backendStdenv.mkDerivation {
-     ++ lib.optionals (cudaAtLeast "12.0") [cuda_cccl];
- 
-   cmakeFlags = [
--    (lib.cmakeBool "CMAKE_VERBOSE_MAKEFILE" true)
-     (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" (
-       with flags; lib.concatStringsSep ";" (lib.lists.map dropDot cudaCapabilities)
-     ))
+diff --git a/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook/default.nix b/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook/default.nix
+index 6c5f299d4418..f36e9339de5c 100644
+--- a/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook/default.nix
++++ b/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook/default.nix
+@@ -1,15 +1,17 @@
+ # Currently propagated by cuda_nvcc or cudatoolkit, rather than used directly
+ { backendStdenv, makeSetupHook }:
++let
++  inherit (backendStdenv) cc;
++in
+ makeSetupHook
+   {
+     name = "setup-cuda-hook";
+-
+     substitutions = {
+       # Required in addition to ccRoot as otherwise bin/gcc is looked up
+       # when building CMakeCUDACompilerId.cu
+-      ccFullPath = "${backendStdenv.cc}/bin/${backendStdenv.cc.targetPrefix}c++";
++      ccFullPath = "${cc}/bin/${cc.targetPrefix}c++";
+       # Point NVCC at a compatible compiler
+-      ccRoot = "${backendStdenv.cc}";
++      ccRoot = "${cc}";
+       setupCudaHook = placeholder "out";
+     };
+   }

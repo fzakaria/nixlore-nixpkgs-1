@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove me from keybase and sift packages
-Date: Wed, 10 Jan 2024 21:05:04 +0000
-Message-ID: <279932.merged.1704920704@nixpkgs.nixlore.dev>
-In-Reply-To: <279932@nixpkgs.nixlore.dev>
-References: <279932@nixpkgs.nixlore.dev>
+Subject: Re: nix: Multiline shebang not working
+Date: Wed, 10 Jan 2024 21:06:24 +0000
+Message-ID: <280033.closed.1704920784@nixpkgs.nixlore.dev>
+In-Reply-To: <280033@nixpkgs.nixlore.dev>
+References: <280033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279932
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280033
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 145ec47ae6113be50d2aeec39ce1bb442634e23a.
+Closed.

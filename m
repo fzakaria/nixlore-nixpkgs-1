@@ -1,53 +1,31 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/34] cuda-modules: fix deprecated uses of substituteInPlace replace flag
-Date: Wed, 10 Jan 2024 02:36:59 +0000
-Message-ID: <279952.patch.969ee2bf2124@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/34] cuda-modules/cuda/overrides: backendStdenv.cc is already part of nativeBuildInputs
+Date: Wed, 10 Jan 2024 02:37:00 +0000
+Message-ID: <279952.patch.3b629a2ad320@nixpkgs.nixlore.dev>
 In-Reply-To: <279952@nixpkgs.nixlore.dev>
 References: <279952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952/commits/969ee2bf21242e1eb4d7912081440bb52e83a3de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952/commits/3b629a2ad3200a2f1934f4fc0f554de8f8f69bc5
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cuda-modules/cuda-library-samples/generic.nix           | 2 +-
- pkgs/development/cuda-modules/cuda/overrides.nix            | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/cuda-modules/cuda/overrides.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/cuda-library-samples/generic.nix b/pkgs/development/cuda-modules/cuda-library-samples/generic.nix
-index d4182536654e..3c080c8a9c38 100644
---- a/pkgs/development/cuda-modules/cuda-library-samples/generic.nix
-+++ b/pkgs/development/cuda-modules/cuda-library-samples/generic.nix
-@@ -76,7 +76,7 @@ in
-       # CUTENSOR_ROOT is double escaped
-       postPatch = ''
-         substituteInPlace CMakeLists.txt \
--          --replace "\''${CUTENSOR_ROOT}/include" "${cutensor.dev}/include"
-+          --replace-fail "\''${CUTENSOR_ROOT}/include" "${cutensor.dev}/include"
-       '';
- 
-       CUTENSOR_ROOT = cutensor;
 diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
-index 963003944f33..5c041b9d8a07 100644
+index 5c041b9d8a07..917271f80e66 100644
 --- a/pkgs/development/cuda-modules/cuda/overrides.nix
 +++ b/pkgs/development/cuda-modules/cuda/overrides.nix
-@@ -212,13 +212,13 @@ filterAndCreateOverrides {
-         + ''
-           echo "Running the cuda_nvcc postPatch"
-           substituteInPlace bin/nvcc.profile \
--            --replace \
-+            --replace-fail \
-               '$(TOP)/lib' \
-               "''${!outputLib}/lib" \
--            --replace \
-+            --replace-fail \
-               '$(TOP)/$(_NVVM_BRANCH_)' \
-               "''${!outputBin}/nvvm" \
--            --replace \
-+            --replace-fail \
-               '$(TOP)/$(_TARGET_DIR_)/include' \
-               "''${!outputDev}/include"
+@@ -204,8 +204,6 @@ filterAndCreateOverrides {
+       # nvcc to use the fixed backend toolchain. Cf. comments in
+       # backend-stdenv.nix
  
+-      nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [ backendStdenv.cc ];
+-
+       # TODO(@connorbaker): We should specify the spliced version of backendStdenv and cuda_cudart to use here.
+       postPatch =
+         (prevAttrs.postPatch or "")

@@ -1,30 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emhamm" <emhamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iso-image: improved grub and media config
-Date: Wed, 10 Jan 2024 09:49:53 +0000
-Message-ID: <279994.rc1447132256@nixpkgs.nixlore.dev>
-In-Reply-To: <279994.patch.4dd3bc0003e8@nixpkgs.nixlore.dev>
-References: <279994@nixpkgs.nixlore.dev> <279994.patch.4dd3bc0003e8@nixpkgs.nixlore.dev>
+Subject: gitlab-db-config service fails, wrong database.yml layout
+Date: Wed, 10 Jan 2024 09:50:39 +0000
+Message-ID: <280004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279994#discussion_r1447132256
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280004
+X-GitHub-Login: emhamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -548,7 +574,20 @@ in
-> [...]
-> +      '';
-> +    };
-> +
-> +    isoImage.bootContents = mkOption {
-> +      example = literalExpression ''
-> +        [ { source = ./your-custom-efi-app.efi;
-> +            target = "EFI/boot/your-custom-efi-app.efi";
-> +          }
-
-```suggestion
-        } ]
+### Describe the bug
+after applying the latest update for gitlab from the 23.11-release channel gitlab can not be started. 
 ```
-Let's keep that compact
+gitlab-db-config[4076162]: ERROR: This installation of GitLab uses unsupported 'config/database.yml'. The `main:` database needs to be defined as a first configuration item instead of `ci`
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Have a running gitlab instance running on NixOS 23.11-release
+2. Apply commit 9f9b8ec1d996841ba442db6e5f324dad0f3a6c6c
+3. see gitlab-db-config error `ERROR: This installation of GitLab uses unsupported 'config/database.yml'`
+
+### Expected behavior
+gitlab succeeds to start
+
+### Screenshots
+None
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@yayayayaka 
+@tomsiewert 
+
+### Metadata
+working state
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.71, NixOS, 23.11 (Tapir)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(user): `"nixpkgs"`
+ - channels(root): `"nixos-20.09.4407.1c1f5649bb9"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/280004

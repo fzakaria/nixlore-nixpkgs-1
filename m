@@ -1,28 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/testing: set the nixos version suffix to a fixed value
-Date: Wed, 10 Jan 2024 16:06:59 +0000
-Message-ID: <280015.rc1447599631@nixpkgs.nixlore.dev>
-In-Reply-To: <280015.patch.84d1c5301d1e@nixpkgs.nixlore.dev>
-References: <280015@nixpkgs.nixlore.dev> <280015.patch.84d1c5301d1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htop: 3.2.2 -> 3.3.0
+Date: Wed, 10 Jan 2024 16:09:17 +0000
+Message-ID: <280010.r1813588975@nixpkgs.nixlore.dev>
+In-Reply-To: <280010@nixpkgs.nixlore.dev>
+References: <280010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280015#discussion_r1447599631
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280010#pullrequestreview-1813588975
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/nixos-test-base.nix b/nixos/lib/testing/nixos-test-base.nix
-> @@ -17,7 +17,10 @@ in
->        # for external modules that test with e.g. testers.nixosTest and rely on that
->        # version number.
->        config.system.nixos.revision = mkForce "constant-nixos-revision";
-> -    }
->  
-> +      # Avoid getting different hashes for test runs between classical nix and flake-enabled nix.
+Approved.
 
-```suggestion
-      # Avoid getting different hashes for test runs between the traditional entrypoints and flake entrypoints.
-```
+Tested on `x86_64-darwin` and `aarch64-darwin`.
 
-It's not a property of Nix. A flakes "enabled" Nix can evaluate expressions that use the traditional entrypoints, such as `eval-config.nix` or `nixos/lib`.
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

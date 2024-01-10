@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_nix_2.18.1_=E2=86=92_2.19.2?=
-Date: Wed, 10 Jan 2024 21:06:24 +0000
-Message-ID: <275380.closed.1704920784@nixpkgs.nixlore.dev>
-In-Reply-To: <275380@nixpkgs.nixlore.dev>
-References: <275380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [RFC 140 2a] `pkgs/by-name`: Enforce for new packages
+Date: Wed, 10 Jan 2024 22:29:23 +0000
+Message-ID: <275539.c1885844457@nixpkgs.nixlore.dev>
+In-Reply-To: <275539@nixpkgs.nixlore.dev>
+References: <275539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275380
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275539#issuecomment-1885844457
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/ci-will-soon-enforce-pkgs-by-name-for-new-packages/38098/1

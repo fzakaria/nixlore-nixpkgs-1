@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] termcap: init at 1.3.1
-Date: Wed, 10 Jan 2024 14:25:20 +0000
-Message-ID: <279956.merged.1704896720@nixpkgs.nixlore.dev>
-In-Reply-To: <279956@nixpkgs.nixlore.dev>
-References: <279956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.toml-adapt: 0.3.0 -> 0.3.2
+Date: Wed, 10 Jan 2024 14:25:41 +0000
+Message-ID: <280038.r1813350816@nixpkgs.nixlore.dev>
+In-Reply-To: <280038@nixpkgs.nixlore.dev>
+References: <280038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279956
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280038#pullrequestreview-1813350816
+X-GitHub-Login: firefly-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 383cdc87b6517f2ff290245fb173cec3ff0500a6.
+Approved.
+
+LGTM
+
+Reviewed-by: firefly-cpp <firefly-cpp@users.noreply.github.com>

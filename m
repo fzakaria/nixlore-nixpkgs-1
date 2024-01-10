@@ -1,56 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kane50613" <kane50613@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dvc-objects: 3.0.3 -> 3.0.6
-Date: Wed, 10 Jan 2024 08:40:00 +0000
-Message-ID: <279989.c1884408113@nixpkgs.nixlore.dev>
-In-Reply-To: <279989@nixpkgs.nixlore.dev>
-References: <279989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bun: 1.0.21 -> 1.0.22
+Date: Wed, 10 Jan 2024 08:42:58 +0000
+Message-ID: <279993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279989#issuecomment-1884408113
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279993
+X-GitHub-Login: kane50613
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279989` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  38 packages built:
+## Things done
 
-- dvc (python311Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python311Packages.dvc.dist)
-- python310Packages.dvc
-- python310Packages.dvc-azure
-- python310Packages.dvc-azure.dist
-- python310Packages.dvc-data
-- python310Packages.dvc-data.dist
-- python310Packages.dvc-gs
-- python310Packages.dvc-gs.dist
-- python310Packages.dvc-http
-- python310Packages.dvc-http.dist
-- python310Packages.dvc-objects
-- python310Packages.dvc-objects.dist
-- python310Packages.dvc-s3
-- python310Packages.dvc-s3.dist
-- python310Packages.dvc-ssh
-- python310Packages.dvc-ssh.dist
-- python310Packages.dvc.dist
-- python310Packages.dvclive
-- python310Packages.dvclive.dist
-- python311Packages.dvc-azure
-- python311Packages.dvc-azure.dist
-- python311Packages.dvc-data
-- python311Packages.dvc-data.dist
-- python311Packages.dvc-gs
-- python311Packages.dvc-gs.dist
-- python311Packages.dvc-http
-- python311Packages.dvc-http.dist
-- python311Packages.dvc-objects
-- python311Packages.dvc-objects.dist
-- python311Packages.dvc-s3
-- python311Packages.dvc-s3.dist
-- python311Packages.dvc-ssh
-- python311Packages.dvc-ssh.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279993
+base-commit: cf53751a16df6ae52eb3be7019aa9c34017e490b

@@ -1,15 +1,19 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nebula: 1.8.1 -> 1.8.2
-Date: Wed, 10 Jan 2024 02:03:53 +0000
-Message-ID: <279826.c1884074014@nixpkgs.nixlore.dev>
-In-Reply-To: <279826@nixpkgs.nixlore.dev>
-References: <279826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-whisper-cpp: 1.5.2 -> 1.5.4
+Date: Wed, 10 Jan 2024 02:05:16 +0000
+Message-ID: <279854.c1884074918@nixpkgs.nixlore.dev>
+In-Reply-To: <279854@nixpkgs.nixlore.dev>
+References: <279854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279826#issuecomment-1884074014
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279854#issuecomment-1884074918
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, added tag for backport.
+Result of `nixpkgs-review pr 279854` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- openai-whisper-cpp

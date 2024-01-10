@@ -1,20 +1,19 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] flutter: Add update script and fix version
-Date: Wed, 10 Jan 2024 22:09:24 +0000
-Message-ID: <276050.c1885820853@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jan 2024 23:02:03 +0000
+Message-ID: <276050.c1885883758@nixpkgs.nixlore.dev>
 In-Reply-To: <276050@nixpkgs.nixlore.dev>
 References: <276050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050#issuecomment-1885820853
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050#issuecomment-1885883758
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried building `flutter` from `nixpkgs-unstable` on my x86_64-darwin VM(without the binary cache, `--option substitute false`). And I got a compile error for flutter tools version 3.13.8.
+The issue does seem to be due to some other change then. Who can we ask about this? The longer we wait, the trickier it will be to find what broke this.
 
-The binary cache somehow has a successful build of flutter_tools on unstable.
-But when compiling it locally it doesn't work.. Or at least that's from my experience on a VM.
+I don't think it's related to the Nix version, as I've barely touched my macOS installation since I last used it to get hashes.
 
-I guess that means this PR wasn't the one that introduced this problem.. Maybe an issue in the sandboxing for darwin? Or am I missing something?
+It's probably worth making an issue on the Dart SDK tracker as well, as the compiler shouldn't really be crashing like that anyway...

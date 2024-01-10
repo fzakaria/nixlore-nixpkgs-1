@@ -1,21 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadershark: init at 0.1
-Date: Wed, 10 Jan 2024 14:51:55 +0000
-Message-ID: <278171.c1884997459@nixpkgs.nixlore.dev>
-In-Reply-To: <278171@nixpkgs.nixlore.dev>
-References: <278171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bytecode-viewer: init at 2.12
+Date: Wed, 10 Jan 2024 15:08:45 +0000
+Message-ID: <278498.r1813448056@nixpkgs.nixlore.dev>
+In-Reply-To: <278498@nixpkgs.nixlore.dev>
+References: <278498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278171#issuecomment-1884997459
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278498#pullrequestreview-1813448056
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why this happens?
-> 
-> `pkgs.epoxy` exists and ofborg is complaining about not existing, I removed the unused parameters here, local build cache hits because the eval generates the exact same derivations.
+Approved.
 
-You're using an alias: https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/aliases.nix#L250-L250.
+Result of `nixpkgs-review pr 278498` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We don't allow packages in `nixpkgs` to refer to their alias. Changing from `epoxy` to `libepoxy` should fix the issue.
+  1 package built:
+
+- bytecode-viewer
+
+Launches, LGTM!
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

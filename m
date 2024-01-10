@@ -1,17 +1,17 @@
-From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
+From: "crschnick" <crschnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sabnzbd: replace par2cmdline with par2cmdline-turbo
-Date: Wed, 10 Jan 2024 22:04:06 +0000
-Message-ID: <280112.c1885810985@nixpkgs.nixlore.dev>
-In-Reply-To: <280112@nixpkgs.nixlore.dev>
-References: <280112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpipe: 1.7.3 -> 1.7.13
+Date: Wed, 10 Jan 2024 22:06:28 +0000
+Message-ID: <280124.c1885814261@nixpkgs.nixlore.dev>
+In-Reply-To: <280124@nixpkgs.nixlore.dev>
+References: <280124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280112#issuecomment-1885810985
-X-GitHub-Login: Nanotwerp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280124#issuecomment-1885814261
+X-GitHub-Login: crschnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `path` variable still has `par2cmdline`; it must also be replaced with `par2cmdline-turbo`.
+So the x86-64 version version bump is correct. It seems like it does not pick up the arm64 checksum change however.
 
-Oh, shoot! Fixed.
+Since that arm version has always been the pain maintaining, especially with the CI, and no one is using it, I think of dropping it for now. Would it be okay to first approve this PR, ignoring the ARM version, or should I first open a new PR to update the package to remove ARM support?

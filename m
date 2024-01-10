@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.myfitnesspal: 2.0.1 -> 2.1.0
-Date: Wed, 10 Jan 2024 19:36:36 +0000
-Message-ID: <280098.c1885582788@nixpkgs.nixlore.dev>
-In-Reply-To: <280098@nixpkgs.nixlore.dev>
-References: <280098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastddsgen: 3.2.0 -> 3.2.1
+Date: Wed, 10 Jan 2024 19:36:58 +0000
+Message-ID: <280074.r1814002490@nixpkgs.nixlore.dev>
+In-Reply-To: <280074@nixpkgs.nixlore.dev>
+References: <280074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280098#issuecomment-1885582788
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280074#pullrequestreview-1814002490
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280098` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Works as expected. Changelog is [here](https://github.com/eProsima/Fast-DDS-Gen/releases/tag/v3.2.1).
 
-- myfitnesspal (python311Packages.myfitnesspal)
-- myfitnesspal.dist (python311Packages.myfitnesspal.dist)
-- python310Packages.myfitnesspal
-- python310Packages.myfitnesspal.dist
+Reviewed-by: wentasah <wentasah@users.noreply.github.com>

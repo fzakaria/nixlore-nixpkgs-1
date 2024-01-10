@@ -1,323 +1,47 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "lxsameer" <lxsameer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] freefilesync: migrate to by-name
-Date: Wed, 10 Jan 2024 21:46:15 +0000
-Message-ID: <280125.patch.1ca4318a42c8@nixpkgs.nixlore.dev>
-In-Reply-To: <280125@nixpkgs.nixlore.dev>
-References: <280125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm: Avoid cross compiling if the build platform can execute host binaries
+Date: Wed, 10 Jan 2024 21:53:45 +0000
+Message-ID: <280126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280125/commits/1ca4318a42c87fe95e9b7226d574b8af393a3f72
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280126
+X-GitHub-Login: lxsameer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/freefilesync/default.nix       | 138 ------------------
- pkgs/by-name/fr/freefilesync/package.nix      | 138 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 138 insertions(+), 140 deletions(-)
- delete mode 100644 pkgs/applications/networking/freefilesync/default.nix
- create mode 100644 pkgs/by-name/fr/freefilesync/package.nix
+## Description of changes
+We don't need to set `CMAKE_CROSSCOMPILING` to true if the build host can execute the host binaries, For example when we're targeting musl on a glibc based build host.
 
-diff --git a/pkgs/applications/networking/freefilesync/default.nix b/pkgs/applications/networking/freefilesync/default.nix
-deleted file mode 100644
-index 6458fc58dcdc..000000000000
---- a/pkgs/applications/networking/freefilesync/default.nix
-+++ /dev/null
-@@ -1,138 +0,0 @@
--{ lib
--, stdenv
--, fetchurl
--, fetchpatch
--, fetchDebianPatch
--, copyDesktopItems
--, pkg-config
--, wrapGAppsHook
--, unzip
--, curl
--, glib
--, gtk3
--, libssh2
--, openssl
--, wxGTK32
--, makeDesktopItem
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "freefilesync";
--  version = "13.3";
--
--  src = fetchurl {
--    url = "https://freefilesync.org/download/FreeFileSync_${finalAttrs.version}_Source.zip";
--    # The URL only redirects to the file on the second attempt
--    postFetch = ''
--      rm -f $out
--      tryDownload "$url"
--    '';
--    hash = "sha256-mpCCecG1teBjIJqCzB3pGAQKT6t8bMKbK8KihMXOn3g=";
--  };
--
--  sourceRoot = ".";
--
--  # Patches from Debian
--  patches = [
--    # Disable loading of the missing Animal.dat
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/f/freefilesync/13.3-1/debian/patches/ffs_devuan.patch";
--      excludes = [ "FreeFileSync/Source/ffs_paths.cpp" ];
--      hash = "sha256-cW0Y9+ByQWGzMU4NFRSkW46KkxQB4jRZotHlCFniv5o=";
--    })
--    # Fix build with GTK 3
--    (fetchDebianPatch {
--      pname = "freefilesync";
--      version = "13.3";
--      debianRevision = "1";
--      patch = "ffs_devuan_gtk3.patch";
--      hash = "sha256-0n58Np4JI3hYK/CRBytkPHl9Jp4xK+IRjgUvoYti/f4=";
--    })
--    # Fix build with vanilla wxWidgets
--    (fetchDebianPatch {
--      pname = "freefilesync";
--      version = "13.3";
--      debianRevision = "1";
--      patch = "Disable_wxWidgets_uncaught_exception_handling.patch";
--      hash = "sha256-Fem7eDDKSqPFU/t12Jco8OmYC8FM9JgB4/QVy/ouvbI=";
--    })
--  ];
--
--  nativeBuildInputs = [
--    copyDesktopItems
--    pkg-config
--    wrapGAppsHook
--    unzip
--  ];
--
--  buildInputs = [
--    curl
--    glib
--    gtk3
--    libssh2
--    openssl
--    wxGTK32
--  ];
--
--  env.NIX_CFLAGS_COMPILE = toString [
--    # Undef g_object_ref on GLib 2.56+
--    "-DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_54"
--    "-DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_54"
--    # Define libssh2 constants
--    "-DMAX_SFTP_READ_SIZE=30000"
--    "-DMAX_SFTP_OUTGOING_SIZE=30000"
--  ];
--
--  buildPhase = ''
--    runHook preBuild
--
--    chmod +w FreeFileSync/Build
--    cd FreeFileSync/Source
--    make -j$NIX_BUILD_CORES
--    cd RealTimeSync
--    make -j$NIX_BUILD_CORES
--    cd ../../..
--
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out
--    cp -R FreeFileSync/Build/* $out
--    mv $out/{Bin,bin}
--
--    mkdir -p $out/share/pixmaps
--    unzip -j $out/Resources/Icons.zip '*Sync.png' -d $out/share/pixmaps
--
--    runHook postInstall
--  '';
--
--  desktopItems = [
--    (makeDesktopItem rec {
--      name = "FreeFileSync";
--      desktopName = name;
--      genericName = "Folder Comparison and Synchronization";
--      icon = name;
--      exec = name;
--      categories = [ "Utility" "FileTools" ];
--    })
--    (makeDesktopItem rec {
--      name = "RealTimeSync";
--      desktopName = name;
--      genericName = "Automated Synchronization";
--      icon = name;
--      exec = name;
--      categories = [ "Utility" "FileTools" ];
--    })
--  ];
--
--  meta = with lib; {
--    description = "Open Source File Synchronization & Backup Software";
--    homepage = "https://freefilesync.org";
--    license = [ licenses.gpl3Only licenses.openssl licenses.curl licenses.libssh2 ];
--    maintainers = with maintainers; [ wegank ];
--    platforms = platforms.linux;
--  };
--})
-diff --git a/pkgs/by-name/fr/freefilesync/package.nix b/pkgs/by-name/fr/freefilesync/package.nix
-new file mode 100644
-index 000000000000..6458fc58dcdc
---- /dev/null
-+++ b/pkgs/by-name/fr/freefilesync/package.nix
-@@ -0,0 +1,138 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, fetchDebianPatch
-+, copyDesktopItems
-+, pkg-config
-+, wrapGAppsHook
-+, unzip
-+, curl
-+, glib
-+, gtk3
-+, libssh2
-+, openssl
-+, wxGTK32
-+, makeDesktopItem
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "freefilesync";
-+  version = "13.3";
-+
-+  src = fetchurl {
-+    url = "https://freefilesync.org/download/FreeFileSync_${finalAttrs.version}_Source.zip";
-+    # The URL only redirects to the file on the second attempt
-+    postFetch = ''
-+      rm -f $out
-+      tryDownload "$url"
-+    '';
-+    hash = "sha256-mpCCecG1teBjIJqCzB3pGAQKT6t8bMKbK8KihMXOn3g=";
-+  };
-+
-+  sourceRoot = ".";
-+
-+  # Patches from Debian
-+  patches = [
-+    # Disable loading of the missing Animal.dat
-+    (fetchpatch {
-+      url = "https://sources.debian.org/data/main/f/freefilesync/13.3-1/debian/patches/ffs_devuan.patch";
-+      excludes = [ "FreeFileSync/Source/ffs_paths.cpp" ];
-+      hash = "sha256-cW0Y9+ByQWGzMU4NFRSkW46KkxQB4jRZotHlCFniv5o=";
-+    })
-+    # Fix build with GTK 3
-+    (fetchDebianPatch {
-+      pname = "freefilesync";
-+      version = "13.3";
-+      debianRevision = "1";
-+      patch = "ffs_devuan_gtk3.patch";
-+      hash = "sha256-0n58Np4JI3hYK/CRBytkPHl9Jp4xK+IRjgUvoYti/f4=";
-+    })
-+    # Fix build with vanilla wxWidgets
-+    (fetchDebianPatch {
-+      pname = "freefilesync";
-+      version = "13.3";
-+      debianRevision = "1";
-+      patch = "Disable_wxWidgets_uncaught_exception_handling.patch";
-+      hash = "sha256-Fem7eDDKSqPFU/t12Jco8OmYC8FM9JgB4/QVy/ouvbI=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    pkg-config
-+    wrapGAppsHook
-+    unzip
-+  ];
-+
-+  buildInputs = [
-+    curl
-+    glib
-+    gtk3
-+    libssh2
-+    openssl
-+    wxGTK32
-+  ];
-+
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    # Undef g_object_ref on GLib 2.56+
-+    "-DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_54"
-+    "-DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_54"
-+    # Define libssh2 constants
-+    "-DMAX_SFTP_READ_SIZE=30000"
-+    "-DMAX_SFTP_OUTGOING_SIZE=30000"
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    chmod +w FreeFileSync/Build
-+    cd FreeFileSync/Source
-+    make -j$NIX_BUILD_CORES
-+    cd RealTimeSync
-+    make -j$NIX_BUILD_CORES
-+    cd ../../..
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cp -R FreeFileSync/Build/* $out
-+    mv $out/{Bin,bin}
-+
-+    mkdir -p $out/share/pixmaps
-+    unzip -j $out/Resources/Icons.zip '*Sync.png' -d $out/share/pixmaps
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem rec {
-+      name = "FreeFileSync";
-+      desktopName = name;
-+      genericName = "Folder Comparison and Synchronization";
-+      icon = name;
-+      exec = name;
-+      categories = [ "Utility" "FileTools" ];
-+    })
-+    (makeDesktopItem rec {
-+      name = "RealTimeSync";
-+      desktopName = name;
-+      genericName = "Automated Synchronization";
-+      icon = name;
-+      exec = name;
-+      categories = [ "Utility" "FileTools" ];
-+    })
-+  ];
-+
-+  meta = with lib; {
-+    description = "Open Source File Synchronization & Backup Software";
-+    homepage = "https://freefilesync.org";
-+    license = [ licenses.gpl3Only licenses.openssl licenses.curl licenses.libssh2 ];
-+    maintainers = with maintainers; [ wegank ];
-+    platforms = platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 20a9726b6882..2c9c2adc5f48 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31555,8 +31555,6 @@ with pkgs;
- 
-   freebayes = callPackage ../applications/science/biology/freebayes { };
- 
--  freefilesync = callPackage ../applications/networking/freefilesync { };
--
-   freewheeling = callPackage ../applications/audio/freewheeling { };
- 
-   fritzing = libsForQt5.callPackage ../applications/science/electronics/fritzing { };
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280126
+base-commit: 5bd22370b9a3d55103fe2656522fbef4440f8e02

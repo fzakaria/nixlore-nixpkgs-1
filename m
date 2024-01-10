@@ -1,139 +1,61 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/34] cuda-modules/cuda/overrides: cuda_nvcc should not include references to cuda_cudart
-Date: Wed, 10 Jan 2024 02:37:09 +0000
-Message-ID: <279952.patch.a026c059ffc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/34] cudaPackages.nccl: remove unneeded makeFlags, specify splicing, and enable structuredAttrs
+Date: Wed, 10 Jan 2024 02:37:10 +0000
+Message-ID: <279952.patch.b340c3ff8811@nixpkgs.nixlore.dev>
 In-Reply-To: <279952@nixpkgs.nixlore.dev>
 References: <279952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952/commits/a026c059ffc813cece0a81bcb91184878bbb2ce3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952/commits/b340c3ff8811e2a11f596a5343a3d30160196559
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cuda-modules/cuda/overrides.nix           | 69 +++++++++----------
- 1 file changed, 32 insertions(+), 37 deletions(-)
+ .../development/cuda-modules/nccl/default.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
-index d1f65fdd2a80..f0bcc8cbdd1e 100644
---- a/pkgs/development/cuda-modules/cuda/overrides.nix
-+++ b/pkgs/development/cuda-modules/cuda/overrides.nix
-@@ -88,8 +88,13 @@ filterAndCreateOverrides {
-         ++ lib.lists.optionals (cudaAtLeast "12.0") [ libnvjitlink.lib ];
+diff --git a/pkgs/development/cuda-modules/nccl/default.nix b/pkgs/development/cuda-modules/nccl/default.nix
+index e3d10b79386f..f7a3f78b9bd1 100644
+--- a/pkgs/development/cuda-modules/nccl/default.nix
++++ b/pkgs/development/cuda-modules/nccl/default.nix
+@@ -35,6 +35,7 @@ backendStdenv.mkDerivation (
      };
  
-+  # TODO(@connorbaker): cuda_cudart.dev depends on crt/host_config.h, which is from
-+  # cuda_nvcc.dev. It would be nice to be able to encode that.
-   cuda_cudart =
--    { buildPackages, lib }:
-+    { addDriverRunpath, lib }:
-+    let
-+      inherit (addDriverRunpath.__spliced.buildHost or addDriverRunpath) driverLink;
-+    in
-     prevAttrs: {
-       # Remove once cuda-find-redist-features has a special case for libcuda
-       outputs =
-@@ -105,7 +110,7 @@ filterAndCreateOverrides {
-           while IFS= read -r -d $'\0' path ; do
-             sed -i \
-               -e "s|^libdir\s*=.*/lib\$|libdir=''${!outputLib}/lib/stubs|" \
--              -e "s|^Libs\s*:\(.*\)\$|Libs: \1 -Wl,-rpath,${buildPackages.addDriverRunpath.driverLink}/lib|" \
-+              -e "s|^Libs\s*:\(.*\)\$|Libs: \1 -Wl,-rpath,${driverLink}/lib|" \
-               "$path"
-           done < <(find -iname 'cuda-*.pc' -print0)
-         ''
-@@ -165,6 +170,11 @@ filterAndCreateOverrides {
-       lib,
-       setupCudaHook,
-     }:
-+    let
-+      # CC must come from the host environment, not the target environment because it is
-+      # used at build time.
-+      inherit (backendStdenv.__spliced.buildHost or backendStdenv) cc;
-+    in
-     prevAttrs: {
-       # Patch the nvcc.profile.
-       # Syntax:
-@@ -180,16 +190,6 @@ filterAndCreateOverrides {
-       # backend-stdenv.nix
+     strictDeps = true;
++    __structuredAttrs = true;
  
-       postPatch =
--        let
--          # CC must come from the host environment, not the target environment because it is
--          # used at build time.
--          ccBin = lib.getBin (backendStdenv.__spliced.buildHost.cc or backendStdenv.cc);
--          # CUDA runtime libraries must come from the host/target environment because they
--          # are used at runtime, not build time (outside of linking).
--          cudartStatic = (cuda_cudart.__spliced.hostTarget or cuda_cudart).static;
--          cudartLib = lib.getLib (cuda_cudart.__spliced.hostTarget or cuda_cudart);
--          cudartDev = lib.getDev (cuda_cudart.__spliced.hostTarget or cuda_cudart);
--        in
-         (prevAttrs.postPatch or "")
-         + ''
-           echo "Running the cuda_nvcc postPatch"
-@@ -204,19 +204,23 @@ filterAndCreateOverrides {
-           cat << EOF >> bin/nvcc.profile
+     outputs = [
+       "out"
+@@ -66,22 +67,20 @@ backendStdenv.mkDerivation (
  
-           # Fix a compatible backend compiler
--          PATH += "${ccBin}/bin":
-+          PATH += "${cc}/bin":
+     preConfigure = ''
+       patchShebangs ./src/device/generate.py
+-      makeFlagsArray+=(
+-        "NVCC_GENCODE=${lib.concatStringsSep " " cudaFlags.gencode}"
+-      )
+     '';
  
-           # Expose the split-out nvvm
--          LIBRARIES =+ -L"''${!outputBin}/nvvm/lib"
--          INCLUDES =+ -I"''${!outputBin}/nvvm/include"
--
--          # Expose cudart and the libcuda stubs
--          LIBRARIES =+ -L"$static/lib" -L"${cudartStatic}/lib" -L"${cudartLib}/lib" -L"${cudartLib}/lib/stubs"
--          INCLUDES =+ -I"${cudartDev}/include"
-+          LIBRARIES =+ "-L''${!outputBin}/nvvm/lib"
-+          INCLUDES =+ "-I''${!outputBin}/nvvm/include"
-           EOF
-         '';
++    # NOTE(@connorbaker): When referencing packages, make sure to use the spliced version corresponding to
++    # buildPackages instead of pkgs (the default).
+     makeFlags =
+-      ["PREFIX=$(out)"]
++      [
++        "PREFIX=$(out)"
++        "NVCC_GENCODE=${lib.concatStringsSep " " cudaFlags.gencode}"
++      ]
+       ++ lib.optionals (lib.versionOlder cudaVersion "11.4") [
+-        "CUDA_HOME=${cudatoolkit}"
+-        "CUDA_LIB=${lib.getLib cudatoolkit}/lib"
+-        "CUDA_INC=${lib.getDev cudatoolkit}/include"
++        "CUDA_HOME=${cudatoolkit.__spliced.buildHost or cudatoolkit}"
+       ]
+       ++ lib.optionals (lib.versionAtLeast cudaVersion "11.4") [
+-        "CUDA_HOME=${cuda_nvcc}"
+-        "CUDA_LIB=${lib.getLib cuda_cudart}/lib"
+-        "CUDA_INC=${lib.getDev cuda_cudart}/include"
++        "CUDA_HOME=${cuda_nvcc.__spliced.buildHost or cuda_nvcc}"
+       ];
  
--      propagatedNativeBuildInputs = (prevAttrs.propagatedNativeBuildInputs or [ ]) ++ [ setupCudaHook ];
-+      propagatedNativeBuildInputs = (prevAttrs.propagatedNativeBuildInputs or [ ]) ++ [ cc ];
-+
-+      # NOTE(@connorbaker):
-+      # Though it might seem odd or counter-intuitive to add the setup hook to `propagatedBuildInputs` instead of
-+      # `propagatedNativeBuildInputs`, it is necessary! If you move the setup hook from `propagatedBuildInputs` to
-+      # `propagatedNativeBuildInputs`, it stops being propagated to downstream packages during their build because
-+      # setup hooks in `propagatedNativeBuildInputs` are not designed to affect the runtime or build environment of
-+      # dependencies; they are only meant to affect the build environment of the package that directly includes them.
-+      propagatedBuildInputs = (prevAttrs.propagatedBuildInputs or [ ]) ++ [ setupCudaHook ];
- 
-       postInstall =
-         (prevAttrs.postInstall or "")
-@@ -261,23 +265,14 @@ filterAndCreateOverrides {
-       qt5 ? null,
-       qt6 ? null,
-     }:
--    prevAttrs: {
--      nativeBuildInputs =
--        prevAttrs.nativeBuildInputs
--        ++ (
--          if (lib.strings.versionOlder prevAttrs.version "2022.2.0") then
--            [ qt5.wrapQtAppsHook ]
--          else
--            [ qt6.wrapQtAppsHook ]
--        );
--      buildInputs =
--        prevAttrs.buildInputs
--        ++ (
--          if (lib.strings.versionOlder prevAttrs.version "2022.2.0") then
--            [ qt5.qtwebview ]
--          else
--            [ qt6.qtwebview ]
--        );
-+    prevAttrs:
-+    let
-+      qt = if lib.strings.versionOlder prevAttrs.version "2022.2.0" then qt5 else qt6;
-+      inherit (qt) wrapQtAppsHook qtwebview;
-+    in
-+    {
-+      nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [ wrapQtAppsHook ];
-+      buildInputs = prevAttrs.buildInputs ++ [ qtwebview ];
-     };
- 
-   nsight_systems =
+     enableParallelBuilding = true;

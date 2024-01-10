@@ -1,56 +1,31 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] tests.checkpoint-build: Fix evaluation with allowAliases false
-Date: Wed, 10 Jan 2024 02:55:57 +0000
-Message-ID: <279953.patch.03cc589f5ed0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] checkpointBuildTools.mkCheckpointedBuild: update deprecation warning
+Date: Wed, 10 Jan 2024 02:55:58 +0000
+Message-ID: <279953.patch.a3b90e768b8d@nixpkgs.nixlore.dev>
 In-Reply-To: <279953@nixpkgs.nixlore.dev>
 References: <279953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279953/commits/03cc589f5ed010d33906248dcca3edfbe2b75e34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279953/commits/a3b90e768b8d43e0efb9cc227153d55609c65999
 X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was broken since introduced, but not caught due to
-https://github.com/NixOS/nixpkgs/pull/271123#discussion_r1442134594
-
-(cherry picked from commit 69460711750d4bb4718516fdb155145e922ff610)
+Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
 ---
- pkgs/test/checkpointBuild/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/build-support/checkpoint-build.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/test/checkpointBuild/default.nix b/pkgs/test/checkpointBuild/default.nix
-index 923726264099..0843dcd3d6eb 100644
---- a/pkgs/test/checkpointBuild/default.nix
-+++ b/pkgs/test/checkpointBuild/default.nix
-@@ -1,9 +1,9 @@
--{ hello, checkpointBuildTools, runCommandNoCC, texinfo, stdenv, rsync }:
-+{ hello, checkpointBuildTools, runCommand, texinfo, stdenv, rsync }:
- let
-   baseHelloArtifacts = checkpointBuildTools.prepareCheckpointBuild hello;
-   patchedHello = hello.overrideAttrs (old: {
-     buildInputs = [ texinfo ];
--    src = runCommandNoCC "patch-hello-src" { } ''
-+    src = runCommand "patch-hello-src" { } ''
-       mkdir -p $out
-       cd $out
-       tar xf ${hello.src} --strip-components=1
-@@ -24,7 +24,7 @@ let
-     patches = [ ./hello-additionalFile.patch ];
-   }));
+diff --git a/pkgs/build-support/checkpoint-build.nix b/pkgs/build-support/checkpoint-build.nix
+index c9bee45005a1..cc70eddd7ba3 100644
+--- a/pkgs/build-support/checkpoint-build.nix
++++ b/pkgs/build-support/checkpoint-build.nix
+@@ -85,6 +85,6 @@ rec {
+   });
  
--  preparedHelloRemoveFileSrc = runCommandNoCC "patch-hello-src" { } ''
-+  preparedHelloRemoveFileSrc = runCommand "patch-hello-src" { } ''
-     mkdir -p $out
-     cd $out
-     tar xf ${hello.src} --strip-components=1
-@@ -33,7 +33,7 @@ let
- 
-   patchedHelloRemoveFile = hello.overrideAttrs (old: {
-     buildInputs = [ texinfo ];
--    src = runCommandNoCC "patch-hello-src" { } ''
-+    src = runCommand "patch-hello-src" { } ''
-       mkdir -p $out
-       cd $out
-       ${rsync}/bin/rsync -cutU --chown=$USER:$USER --chmod=+w -r ${preparedHelloRemoveFileSrc}/* .
+   mkCheckpointedBuild = lib.warn
+-    "`mkCheckpointedBuild` is deprecated, use `mkCheckpointBuild` instead!"
++    "`mkCheckpointedBuild` is deprecated; use `mkCheckpointBuild` instead."
+     mkCheckpointBuild;
+ }

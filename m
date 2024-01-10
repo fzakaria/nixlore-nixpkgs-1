@@ -1,12 +1,12 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/25] flow: use OCaml 4.14
-Date: Wed, 10 Jan 2024 07:15:38 +0000
-Message-ID: <279982.patch.421913355e3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/25] fstar: use OCaml 4.14
+Date: Wed, 10 Jan 2024 07:15:39 +0000
+Message-ID: <279982.patch.e1a40ffe6dc2@nixpkgs.nixlore.dev>
 In-Reply-To: <279982@nixpkgs.nixlore.dev>
 References: <279982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279982/commits/421913355e3b2bde951e61cd55fe0c398843bae2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279982/commits/e1a40ffe6dc248bfbe0097995515e4a72ef57ec0
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,14 +17,14 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index caec04a71328..0826d2bc320b 100644
+index 0826d2bc320b..b8b163759dc1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19163,6 +19163,7 @@ with pkgs;
+@@ -16329,6 +16329,7 @@ with pkgs;
+   fsharp = callPackage ../development/compilers/fsharp { };
  
-   flow = callPackage ../development/tools/analysis/flow {
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   fstar = callPackage ../development/compilers/fstar {
 +    ocamlPackages = ocaml-ng.ocamlPackages_4_14;
+     z3 = z3_4_8_5;
    };
  
-   fly = callPackage ../development/tools/continuous-integration/fly { };

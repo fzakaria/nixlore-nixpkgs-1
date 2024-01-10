@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "voidzero" <voidzero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrdp: fix clipboard sync by patching chansrv
-Date: Wed, 10 Jan 2024 10:08:21 +0000
-Message-ID: <278541.c1884547102@nixpkgs.nixlore.dev>
-In-Reply-To: <278541@nixpkgs.nixlore.dev>
-References: <278541@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: PHP 8.3 with php-acpu
+Date: Wed, 10 Jan 2024 10:10:22 +0000
+Message-ID: <278243.c1884550275@nixpkgs.nixlore.dev>
+In-Reply-To: <278243@nixpkgs.nixlore.dev>
+References: <278243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278541#issuecomment-1884547102
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278243#issuecomment-1884550275
+X-GitHub-Login: voidzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3250
+Thanks for the link - haven't seen that before. Can I view on hydra when there is a channel update?

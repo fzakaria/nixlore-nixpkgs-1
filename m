@@ -1,15 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblasCompat: 0.3.25 -> 0.3.26
-Date: Wed, 10 Jan 2024 19:38:10 +0000
-Message-ID: <279968.c1885585072@nixpkgs.nixlore.dev>
-In-Reply-To: <279968@nixpkgs.nixlore.dev>
-References: <279968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tree-wide: build with openexr 3
+Date: Wed, 10 Jan 2024 19:40:59 +0000
+Message-ID: <279949.c1885588959@nixpkgs.nixlore.dev>
+In-Reply-To: <279949@nixpkgs.nixlore.dev>
+References: <279949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279968#issuecomment-1885585072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279949#issuecomment-1885588959
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #278429
+At what point is it just time to switch `openexr` to `openexr_3` (keeping `openexr_2`)?

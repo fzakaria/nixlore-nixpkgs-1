@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lisp-modules: Prepend Lisp name before package name for lisp pkgs
-Date: Wed, 10 Jan 2024 16:45:08 +0000
-Message-ID: <279937.merged.1704905108@nixpkgs.nixlore.dev>
-In-Reply-To: <279937@nixpkgs.nixlore.dev>
-References: <279937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: 13.3.1 -> 14.0.0
+Date: Wed, 10 Jan 2024 17:00:25 +0000
+Message-ID: <280055.r1813693465@nixpkgs.nixlore.dev>
+In-Reply-To: <280055@nixpkgs.nixlore.dev>
+References: <280055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279937
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280055#pullrequestreview-1813693465
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5304c2bd0cb4c44fd370434527dd6571ab0c997.
+Approved.
+
+Built and ran, working fine.
+
+Reviewed-by: auroraanna <auroraanna@users.noreply.github.com>

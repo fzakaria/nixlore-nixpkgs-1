@@ -1,38 +1,15 @@
-From: "Tom Siewert" <tom@siewert.io>
+From: "sinuscosinustan" <sinuscosinustan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitlab: fix database config when no passwordfile is defined
-Date: Wed, 10 Jan 2024 10:41:01 +0000
-Message-ID: <280009.patch.de1ecbb67e39@nixpkgs.nixlore.dev>
-In-Reply-To: <280009@nixpkgs.nixlore.dev>
-References: <280009@nixpkgs.nixlore.dev>
+Subject: Re: gitlab-db-config service fails, wrong database.yml layout
+Date: Wed, 10 Jan 2024 10:42:11 +0000
+Message-ID: <280004.c1884601293@nixpkgs.nixlore.dev>
+In-Reply-To: <280004@nixpkgs.nixlore.dev>
+References: <280004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280009/commits/de1ecbb67e39fa531a4fd728529506c4bcdd8806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280004#issuecomment-1884601293
 X-GitHub-Login: sinuscosinustan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In commit 41ca9c1, the database config got an additional config entry
-for a separate CI database connection [1]. Unfortunately, the main connection
-must always be the first entry. The fix for this was only applied when
-databasePasswordFile has been set.
-
-This commit fixes the order of the config for deployments without a databasePasswordFile.
-
-[1] https://docs.gitlab.com/ee/update/deprecations.html#single-database-connection-is-deprecated
----
- nixos/modules/services/misc/gitlab.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index ca6910b795d8..d8e4aab4feea 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -1359,6 +1359,7 @@ in {
-               ''
-               else ''
-                 jq <${pkgs.writeText "database.yml" (builtins.toJSON databaseConfig)} \
-+                   '${if lib.versionAtLeast (lib.getVersion cfg.packages.gitlab) "15.9" then ".production.main as $main | del(.production.main) | .production |= {main: $main} + ." else ""}' \
-                    >'${cfg.statePath}/config/database.yml'
-               ''
-             }
+@emhamm I have pushed a fix to github:tomsiewert/nixpkgs branch `ts-fix-gitlab-wo-passwordfile`. Could you please test it if it works for you now? I don't have a working test env rn to check it properly 🙈

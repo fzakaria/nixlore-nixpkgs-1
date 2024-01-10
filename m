@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.jaxopt: 0.8.2 -> 0.8.3, python311Packages.blackjax: 1.0.0 -> 1.1.0
-Date: Wed, 10 Jan 2024 15:11:02 +0000
-Message-ID: <280019.merged.1704899462@nixpkgs.nixlore.dev>
-In-Reply-To: <280019@nixpkgs.nixlore.dev>
-References: <280019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protontricks: 1.10.1 -> 1.11.0
+Date: Wed, 10 Jan 2024 15:11:06 +0000
+Message-ID: <279749.c1885032472@nixpkgs.nixlore.dev>
+In-Reply-To: <279749@nixpkgs.nixlore.dev>
+References: <279749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280019
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279749#issuecomment-1885032472
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ace6ccca40a141b4ac115cc60729e97b6c0b97c.
+Been running it on my Deck for a few things with no issues, but more testing would be nice.

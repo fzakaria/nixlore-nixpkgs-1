@@ -1,17 +1,22 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/samba: add system-samba.slice
-Date: Wed, 10 Jan 2024 21:04:01 +0000
-Message-ID: <279917.c1885729669@nixpkgs.nixlore.dev>
-In-Reply-To: <279917@nixpkgs.nixlore.dev>
-References: <279917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmg: init at 0.5.4
+Date: Wed, 10 Jan 2024 21:04:33 +0000
+Message-ID: <279958.r1814171992@nixpkgs.nixlore.dev>
+In-Reply-To: <279958@nixpkgs.nixlore.dev>
+References: <279958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279917#issuecomment-1885729669
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279958#pullrequestreview-1814171992
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I see where you're coming from. It would be nice to have this sort of overarching unit that you could start, stop and manage, and it would "contain" all the workers inside.
+Changes requested.
 
-However, AFAIK slices aren't like that (or at least they're not supposed to be). Starting a slice would only activate the cgroup that are going to contain the services, not the services themselves. Making the slice depend on the dependencies seems to imply that they should be started before the slice, which doesn't make sense. I think that even if we were able to force it to work that way, it might result in some unexpected bugs and weird behavior down the road.
+@slam-bert Thanks for the contribution. Two remarks from my side:
+
+Could you sqash your two commits into one and also use `
+rmg: init at 0.5.4` as the commit message.
+
+Also just adding a `default.nix` for the package to where you added it doesn't make it available in nixpkgs. You either have to make an entry in `all-packages.nix`. Or even better move it to the [`by-name`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name) hirarchy. This is quite new and there is is enough to just add it as you did. Check the [README](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md) for where exactly to put it.

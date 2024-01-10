@@ -1,49 +1,91 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] readline: add MinGW support
-Date: Wed, 10 Jan 2024 16:54:47 +0000
-Message-ID: <280066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] readline: add MinGW support
+Date: Wed, 10 Jan 2024 16:54:48 +0000
+Message-ID: <280066.patch.b2745c3c1fe7@nixpkgs.nixlore.dev>
+In-Reply-To: <280066@nixpkgs.nixlore.dev>
+References: <280066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280066/commits/b2745c3c1fe74c69828fc91bc3d53b7d22536f11
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The MinGW port of readline propagates `termcap` instead of `ncurses`, see [here](https://github.com/msys2/MINGW-packages/blob/master/mingw-w64-readline/PKGBUILD#L13-L16).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/readline/8.2.nix | 44 +++++++++++++++++----
+ 1 file changed, 36 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280066
-base-commit: b313472dc75e3a946a18a677274db54a9fb7a309
+diff --git a/pkgs/development/libraries/readline/8.2.nix b/pkgs/development/libraries/readline/8.2.nix
+index 1c53da3cdfa4..d73cf13b3120 100644
+--- a/pkgs/development/libraries/readline/8.2.nix
++++ b/pkgs/development/libraries/readline/8.2.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, lib, ncurses
++{ fetchpatch, fetchurl, stdenv, lib, ncurses, termcap
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" "man" "doc" "info" ];
+ 
+   strictDeps = true;
+-  propagatedBuildInputs = [ ncurses ];
++  propagatedBuildInputs = lib.optionals (!stdenv.hostPlatform.isMinGW) [ ncurses ]
++    ++ lib.optionals stdenv.hostPlatform.isMinGW [ termcap ];
+ 
+   patchFlags = [ "-p0" ];
+ 
+@@ -27,11 +28,38 @@ stdenv.mkDerivation rec {
+      in
+        import ./readline-8.2-patches.nix patch);
+ 
+-  patches =
+-    [ ./link-against-ncurses.patch
+-      ./no-arch_only-8.2.patch
+-    ]
+-    ++ upstreamPatches;
++  patches = lib.optionals (!stdenv.hostPlatform.isMinGW) [
++    ./link-against-ncurses.patch
++  ] ++ [
++    ./no-arch_only-8.2.patch
++  ]
++  ++ upstreamPatches
++  ++ lib.optionals stdenv.hostPlatform.isMinGW [
++    (fetchpatch {
++      name = "0001-sigwinch.patch";
++      url = "https://github.com/msys2/MINGW-packages/raw/90e7536e3b9c3af55c336d929cfcc32468b2f135/mingw-w64-readline/0001-sigwinch.patch";
++      stripLen = 1;
++      hash = "sha256-sFK6EJrSNl0KLWqFv5zBXaQRuiQoYIZVoZfa8BZqfKA=";
++    })
++    (fetchpatch {
++      name = "0002-event-hook.patch";
++      url = "https://github.com/msys2/MINGW-packages/raw/3476319d2751a676b911f3de9e1ec675081c03b8/mingw-w64-readline/0002-event-hook.patch";
++      stripLen = 1;
++      hash = "sha256-F8ytYuIjBtH83ZCJdf622qjwSw+wZEVyu53E/mPsoAo=";
++    })
++    (fetchpatch {
++      name = "0003-fd_set.patch";
++      url = "https://github.com/msys2/MINGW-packages/raw/35830ab27e5ed35c2a8d486961ab607109f5af50/mingw-w64-readline/0003-fd_set.patch";
++      stripLen = 1;
++      hash = "sha256-UiaXZRPjKecpSaflBMCphI2kqOlcz1JkymlCrtpMng4=";
++    })
++    (fetchpatch {
++      name = "0004-locale.patch";
++      url = "https://github.com/msys2/MINGW-packages/raw/f768c4b74708bb397a77e3374cc1e9e6ef647f20/mingw-w64-readline/0004-locale.patch";
++      stripLen = 1;
++      hash = "sha256-dk4343KP4EWXdRRCs8GRQlBgJFgu1rd79RfjwFD/nJc=";
++    })
++  ];
+ 
+   meta = with lib; {
+     description = "Library for interactive line editing";
+@@ -57,7 +85,7 @@ stdenv.mkDerivation rec {
+ 
+     maintainers = with maintainers; [ dtzWill ];
+ 
+-    platforms = platforms.unix;
++    platforms = platforms.unix ++ platforms.windows;
+     branch = "8.2";
+   };
+ }

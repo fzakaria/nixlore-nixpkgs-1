@@ -1,46 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 9.13.0 -> 9.14.0
-Date: Wed, 10 Jan 2024 08:16:36 +0000
-Message-ID: <279991.patch.90db6d84210a@nixpkgs.nixlore.dev>
-In-Reply-To: <279991@nixpkgs.nixlore.dev>
-References: <279991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlantis: 0.22.3 -> 0.27.0
+Date: Wed, 10 Jan 2024 08:16:59 +0000
+Message-ID: <279776.rc1447024816@nixpkgs.nixlore.dev>
+In-Reply-To: <279776.rc1446351827@nixpkgs.nixlore.dev>
+References: <279776@nixpkgs.nixlore.dev> <279776.rc1446351827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279991/commits/90db6d84210a74b25f264708f1d0bf6715a29436
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279776#discussion_r1447024816
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mondoohq/cnspec/compare/refs/tags/v9.13.0...v9.14.0
+> diff --git a/pkgs/applications/networking/cluster/atlantis/default.nix b/pkgs/applications/networking/cluster/atlantis/default.nix
+> @@ -2,16 +2,20 @@
+> [...]
+> -    sha256 = "sha256-A/FT9t5Z+Iw1mVwS3d5Cc86A9e6jVbEtmEWroVUhhtw=";
+> +    hash = "sha256-a+xrmEHkSh5kicxIIxnoXgF9ep2ay5kCXwMR2sAVJIA=";
+>    };
+>  
+> -  vendorHash = "sha256-KUkh5yx+v5g0N4yIpgpt3i+uCtOtR0Jvf2PFQcGWtm8=";
+> +  patchPhase = ''
+> +    substituteInPlace main.go --replace dev ${version}
+> +  '';
 
-Changelog: https://github.com/mondoohq/cnspec/releases/tag/v9.14.0
----
- pkgs/tools/security/cnspec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Adding date will make this impure.
 
-diff --git a/pkgs/tools/security/cnspec/default.nix b/pkgs/tools/security/cnspec/default.nix
-index d4d0c91f8770..2eee5568fea4 100644
---- a/pkgs/tools/security/cnspec/default.nix
-+++ b/pkgs/tools/security/cnspec/default.nix
-@@ -5,17 +5,17 @@
- 
- buildGoModule rec {
-   pname = "cnspec";
--  version = "9.13.0";
-+  version = "9.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-hGiMdL+SXJ5psrmfM5pvKD01yaD1q3tOOhfGzbcjvuE=";
-+    hash = "sha256-9MIIxWfETi2DX1DYPALL+JoC4r3yKJpeSFIx+hrGKiM=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-pRFRPUL/Ck4m7JH5ykei3PSXbCFKRii8YyjBLQ5kb9M=";
-+  vendorHash = "sha256-Yii2sDfYqIzQAUaMotT87Wa5g3skxWllq6yGlkPDbLg=";
- 
-   subPackages = [
-     "apps/cnspec"
+This is why I suggested to use the Unix Epoch: https://en.wikipedia.org/wiki/Unix_time, not the actual build time.
+
+> Also, fetchFromGithub doesn't give you any information about the commit ID. Hardcoding the commit ID or switching to fetchgit just to add this output to the version subcommand is excessive.
+
+This is fair enough.

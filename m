@@ -1,15 +1,15 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: tmux-fingers
-Date: Wed, 10 Jan 2024 22:04:34 +0000
-Message-ID: <279999.closed.1704924274@nixpkgs.nixlore.dev>
-In-Reply-To: <279999@nixpkgs.nixlore.dev>
-References: <279999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tauri: Add darwin SystemConfiguration
+Date: Wed, 10 Jan 2024 22:05:18 +0000
+Message-ID: <279771.merged.1704924318@nixpkgs.nixlore.dev>
+In-Reply-To: <279771@nixpkgs.nixlore.dev>
+References: <279771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279999
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279771
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as beeb299ce16ac2799588c159b5b7396d8c1df61e.

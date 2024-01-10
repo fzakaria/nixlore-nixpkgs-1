@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrdp: 0.9.23.1 -> 0.9.24
-Date: Wed, 10 Jan 2024 10:08:20 +0000
-Message-ID: <277757.c1884547072@nixpkgs.nixlore.dev>
-In-Reply-To: <277757@nixpkgs.nixlore.dev>
-References: <277757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] archivebox: 0.6.2 -> 0.7.2
+Date: Wed, 10 Jan 2024 12:27:40 +0000
+Message-ID: <277647.merged.1704889660@nixpkgs.nixlore.dev>
+In-Reply-To: <277647@nixpkgs.nixlore.dev>
+References: <277647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277757#issuecomment-1884547072
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277647
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3250
+Merged into master as a962df01db9bff000df83733bf6d7ef60a855057.

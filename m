@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages.bintools.bintools:_expose_`targetP?= =?utf-8?q?refix`_attribute_to_ma=E2=80=A6?=
-Date: Wed, 10 Jan 2024 18:50:51 +0000
-Message-ID: <279404.merged.1704912651@nixpkgs.nixlore.dev>
-In-Reply-To: <279404@nixpkgs.nixlore.dev>
-References: <279404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] apptainer: unbreak --nv
+Date: Wed, 10 Jan 2024 18:51:55 +0000
+Message-ID: <279235.rc1447795730@nixpkgs.nixlore.dev>
+In-Reply-To: <279235.rc1445114775@nixpkgs.nixlore.dev>
+References: <279235@nixpkgs.nixlore.dev> <279235.rc1445114775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279404
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279235#discussion_r1447795730
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4994d382bb72caf1d84938daa00fdc872ef00fd3.
+> diff --git a/pkgs/applications/virtualization/libnvidia-container/default.nix b/pkgs/applications/virtualization/libnvidia-container/default.nix
+
+Actually, this PR didn't introduce the breakage. It turns out I didn't notice `docker run --gpus all` failing on me on nixos-unstable already.
+
+Nonetheless, I removed the updates and opened https://github.com/NixOS/nixpkgs/pull/280087

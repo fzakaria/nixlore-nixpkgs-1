@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] terraform-providers: update 2024-01-09
-Date: Wed, 10 Jan 2024 05:10:28 +0000
-Message-ID: <279909.merged.1704863428@nixpkgs.nixlore.dev>
-In-Reply-To: <279909@nixpkgs.nixlore.dev>
-References: <279909@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gdb_13.2_=E2=86=92_14.1?=
+Date: Wed, 10 Jan 2024 05:17:07 +0000
+Message-ID: <279912.c1884206107@nixpkgs.nixlore.dev>
+In-Reply-To: <279912@nixpkgs.nixlore.dev>
+References: <279912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279909
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279912#issuecomment-1884206107
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30af725fe60a308c67d66e5eacbbd3e7e5f7945c.
+https://github.com/NixOS/nixpkgs/pull/271940

@@ -1,49 +1,37 @@
-From: "Onur Cakmak" <occ@occ.me>
+From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix #131353 - Don't wrap `byobu-launch` script and set BYOBU_PREFIX explicitly
-Date: Wed, 10 Jan 2024 02:17:06 +0000
-Message-ID: <279950.patch.1ab4670f4d90@nixpkgs.nixlore.dev>
-In-Reply-To: <279950@nixpkgs.nixlore.dev>
-References: <279950@nixpkgs.nixlore.dev>
+Subject: Option request: system.autoUpgrade.fixedRandomDelay
+Date: Wed, 10 Jan 2024 02:21:52 +0000
+Message-ID: <279951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279950/commits/1ab4670f4d90f3e37782feb736c0edf3e5c283fb
-X-GitHub-Login: occ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279951
+X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/by/byobu/package.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Right now, `autoUpgrade` only supports passing a schedule of dates with or without a `randomizedDelaySec`.  This means that either:
 
-diff --git a/pkgs/by-name/by/byobu/package.nix b/pkgs/by-name/by/byobu/package.nix
-index df1b769f2b7d..8c98a9f74c66 100644
---- a/pkgs/by-name/by/byobu/package.nix
-+++ b/pkgs/by-name/by/byobu/package.nix
-@@ -65,6 +65,12 @@ stdenv.mkDerivation (finalAttrs: {
-     cp --remove-destination $out/bin/byobu $out/bin/byobu-tmux
- 
-     for file in $out/bin/byobu*; do
-+      # Don't wrap byobu-launch and byobu-launcher -- See: https://github.com/NixOS/nixpkgs/issues/131353
-+      if [ "$(basename $file)" == "byobu-launch" ] || [ "$(basename $file)" == "byobu-launcher" ]
-+      then
-+        continue
-+      fi
-+
-       # We don't use the usual "-wrapped" suffix because arg0 within the shebang
-       # scripts points to the filename and byobu matches against this to know
-       # which backend to start with
-@@ -73,12 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
-       makeWrapper "$out/bin/.$bname" "$out/bin/$bname" \
-         --argv0 $bname \
-         --prefix PATH ":" "$out/bin" \
--        --set BYOBU_PATH ${
--          lib.makeBinPath [
--            vim
--            bc
--          ]
--        } \
-+        --set BYOBU_PREFIX "$out" \
-         --set BYOBU_PYTHON "${pythonEnv}/bin/python"
-     done
-   '';
+1. Every machine that uses the same module will update simultaneously (`dates="04:40"; randomizedDelaySec="0";`)
+2. You need to override the `dates` on every machine to something different (machine a is `dates="03:26"`, machine b is `dates="02:55"`, ...), which is manual effort
+3. You can build jitter into it with a value of `randomizedDelaySec` greater than zero, but since every run re-rolls the randomness, updates can now be extremely non-uniform - for example, a system set to update daily with up to 23 hours of randomness may update twice within two hours, and then not for 46 hours.
+
+Of course, all of (1)-(3) are adequate enough for most general circumstances.  However, systemd 247 introduced `FixedRandomDelay=true` which generates a stable random offset (up to `randomizedDelaySec`) which is different for each machine ID.  This allows for the consistent periodicity of (2) automatically instead of manually.
+
+Please consider whether `system.autoUpgrade.fixedRandomDelay` (default `false`) would be an appropriate new option to add.
+
+Until then, I'll be setting it myself through `systemd.timers.nixos-upgrade.timerConfig.FixedRandomDelay = true;`.
+
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.6.10, NixOS, 24.05 (Uakari), 24.05.20240108.0ed96ee`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nixPath`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279951

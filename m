@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] evolution{,-data-server}: 3.50.2 -> 3.50.3
-Date: Wed, 10 Jan 2024 19:11:50 +0000
-Message-ID: <278939.c1885481506@nixpkgs.nixlore.dev>
-In-Reply-To: <278939@nixpkgs.nixlore.dev>
-References: <278939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome: don't include gnome-themes-extra by default
+Date: Wed, 10 Jan 2024 20:07:07 +0000
+Message-ID: <278941.merged.1704917227@nixpkgs.nixlore.dev>
+In-Reply-To: <278941@nixpkgs.nixlore.dev>
+References: <278941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278939#issuecomment-1885481506
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278941
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #280094
+Merged into master as 3534a235f11c376779a900694008b9d1fa0be14d.

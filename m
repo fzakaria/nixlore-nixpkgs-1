@@ -1,15 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.6.10-zen1 -> 6.7-zen1
-Date: Wed, 10 Jan 2024 07:51:07 +0000
-Message-ID: <279946.merged.1704873067@nixpkgs.nixlore.dev>
-In-Reply-To: <279946@nixpkgs.nixlore.dev>
-References: <279946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pygitguardian: 1.11.0 -> 1.12.0, ggshield: 1.22.0 -> 1.23.0
+Date: Wed, 10 Jan 2024 07:53:02 +0000
+Message-ID: <279761.c1884348543@nixpkgs.nixlore.dev>
+In-Reply-To: <279761@nixpkgs.nixlore.dev>
+References: <279761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279946
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279761#issuecomment-1884348543
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ab4cdef73d6812c6aa62592d06352b19ea42010.
+Result of `nixpkgs-review pr 279761` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- ggshield
+- ggshield.dist
+- python310Packages.pygitguardian
+- python310Packages.pygitguardian.dist
+- python311Packages.pygitguardian
+- python311Packages.pygitguardian.dist

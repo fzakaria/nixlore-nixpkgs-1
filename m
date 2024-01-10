@@ -1,15 +1,15 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libetebase: init at 0.5.6
-Date: Tue, 09 Jan 2024 17:08:55 +0000
-Message-ID: <261255.r1811580825@nixpkgs.nixlore.dev>
-In-Reply-To: <261255@nixpkgs.nixlore.dev>
-References: <261255@nixpkgs.nixlore.dev>
+Subject: Re: lens Lens Error EACCES permission denied
+Date: Wed, 10 Jan 2024 11:31:51 +0000
+Message-ID: <261358.c1884674549@nixpkgs.nixlore.dev>
+In-Reply-To: <261358@nixpkgs.nixlore.dev>
+References: <261358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261255#pullrequestreview-1811580825
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261358#issuecomment-1884674549
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's see if the darwin build can be fixed easily. Otherwise `broken = stdenv.isDarwin`.
+Fixed in https://github.com/NixOS/nixpkgs/pull/242911 which is now available on the 23.11 release channel

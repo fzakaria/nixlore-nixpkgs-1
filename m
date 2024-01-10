@@ -1,34 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.pdoc: 14.1.0 -> 14.2.0
-Date: Tue, 09 Jan 2024 23:10:56 +0000
-Message-ID: <274521.c1883941863@nixpkgs.nixlore.dev>
-In-Reply-To: <274521@nixpkgs.nixlore.dev>
-References: <274521@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jan 2024 12:34:32 +0000
+Message-ID: <274521.rc1447328154@nixpkgs.nixlore.dev>
+In-Reply-To: <274521.patch.628e3e2921e4@nixpkgs.nixlore.dev>
+References: <274521@nixpkgs.nixlore.dev> <274521.patch.628e3e2921e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274521#issuecomment-1883941863
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274521#discussion_r1447328154
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/pdoc-pyo3-sample-library/default.nix b/pkgs/development/python-modules/pdoc-pyo3-sample-library/default.nix
+> @@ -39,5 +40,6 @@ buildPythonPackage rec {
+>      homepage = "https://github.com/mitmproxy/pdoc-pyo3-sample-library";
+>      license = lib.licenses.mit;
+>      maintainers = [ lib.maintainers.pbsds ];
+> +    broken = stdenv.isDarwin; # -liconv
 
-  16 packages built:
-
-- python310Packages.bx-py-utils
-- python310Packages.bx-py-utils.dist
-- python310Packages.jaraco-abode
-- python310Packages.jaraco-abode.dist
-- python310Packages.pdoc
-- python310Packages.pdoc-pyo3-sample-library
-- python310Packages.pdoc-pyo3-sample-library.dist
-- python310Packages.pdoc.dist
-- python311Packages.bx-py-utils
-- python311Packages.bx-py-utils.dist
-- python311Packages.jaraco-abode
-- python311Packages.jaraco-abode.dist
-- python311Packages.pdoc
-- python311Packages.pdoc-pyo3-sample-library
-- python311Packages.pdoc-pyo3-sample-library.dist
-- python311Packages.pdoc.dist
+Instead add `libiconv` to `buildInputs` on Darwin.

@@ -1,71 +1,47 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.flake8: 6.1.0 -> 7.0.0
-Date: Wed, 10 Jan 2024 17:28:18 +0000
-Message-ID: <280072.patch.fa797ad1b9e2@nixpkgs.nixlore.dev>
-In-Reply-To: <280072@nixpkgs.nixlore.dev>
-References: <280072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudaPackages: move .pc to hook-defined location
+Date: Wed, 10 Jan 2024 17:32:02 +0000
+Message-ID: <280073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280072/commits/fa797ad1b9e25a615d3981660ed878c426bf3074
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280073
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PyCQA/flake8/compare/6.1.0...7.0.0
+## Description of changes
 
-Changelog: https://github.com/PyCQA/flake8/blob/7.0.0/docs/source/release-notes/7.0.0.rst
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../development/python-modules/flake8/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flake8/default.nix b/pkgs/development/python-modules/flake8/default.nix
-index 7a3bd82a5145..9efb1fab948c 100644
---- a/pkgs/development/python-modules/flake8/default.nix
-+++ b/pkgs/development/python-modules/flake8/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
-+, setuptools
- , mccabe
- , pycodestyle
- , pyflakes
-@@ -10,19 +11,23 @@
- 
- buildPythonPackage rec {
-   pname = "flake8";
--  version = "6.1.0";
-+  version = "7.0.0";
- 
-   disabled = pythonOlder "3.8";
- 
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PyCQA";
-     repo = "flake8";
-     rev = version;
--    hash = "sha256-N8bufkn1CUREHusVc2mQ1YlNr7lrESEZGmlN68bhgbE=";
-+    hash = "sha256-2oVvchDhH3cX90RTIquYLyr+rzHxzQgYA4k4ReTxpH8=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     mccabe
-     pycodestyle
-@@ -34,8 +39,8 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    description = "Flake8 is a wrapper around pyflakes, pycodestyle and mccabe.";
--    homepage = "https://github.com/pycqa/flake8";
-+    description = "The modular source code checker: pep8, pyflakes and co";
-+    homepage = "https://github.com/PyCQA/flake8";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda ];
-     mainProgram = "flake8";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280073
+base-commit: eac41319b4bfb130f6143e138fc3af40b01cdffe

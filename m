@@ -1,117 +1,115 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/34] cuda-modules/generic-builders/manifest: cleanup
-Date: Wed, 10 Jan 2024 02:37:11 +0000
-Message-ID: <279952.patch.0fa534c40570@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/34] cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook: rewrite
+Date: Wed, 10 Jan 2024 02:37:12 +0000
+Message-ID: <279952.patch.1f077ac1323b@nixpkgs.nixlore.dev>
 In-Reply-To: <279952@nixpkgs.nixlore.dev>
 References: <279952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952/commits/0fa534c40570fb28c0408833f14c5a82626b748c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952/commits/1f077ac1323bad24214aca56ecf1ec72a27aaad6
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../generic-builders/manifest.nix             | 62 +++++++------------
- 1 file changed, 22 insertions(+), 40 deletions(-)
+ .../mark-for-cudatoolkit-root-hook.sh         | 72 +++++++++++--------
+ 1 file changed, 44 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/generic-builders/manifest.nix b/pkgs/development/cuda-modules/generic-builders/manifest.nix
-index 591acfcc4c05..64850841d995 100644
---- a/pkgs/development/cuda-modules/generic-builders/manifest.nix
-+++ b/pkgs/development/cuda-modules/generic-builders/manifest.nix
-@@ -38,7 +38,7 @@ let
-     sourceTypes
-     ;
+diff --git a/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook/mark-for-cudatoolkit-root-hook.sh b/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook/mark-for-cudatoolkit-root-hook.sh
+index 475e19fb1db8..67c4f5ecf51b 100644
+--- a/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook/mark-for-cudatoolkit-root-hook.sh
++++ b/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook/mark-for-cudatoolkit-root-hook.sh
+@@ -1,48 +1,64 @@
+ # shellcheck shell=bash
  
--  inherit (backendStdenv) buildPlatform hostPlatform targetPlatform;
-+  inherit (backendStdenv) hostPlatform;
+-guard=Sourcing
+-reason=
++# Guard helper function
++# Returns 0 (success) if the hook should be run, 1 (failure) otherwise.
++# This allows us to use short-circuit evaluation to avoid running the hook when it shouldn't be.
++markForCUDAToolkit_ROOTGuard() {
++    local -i hostOffset=${hostOffset:?}
++    local -i targetOffset=${targetOffset:?}
++    local fnName="mark-for-cudatoolkit-root-hook::markForCUDAToolkit_ROOTGuard hostOffset=$hostOffset targetOffset=$targetOffset"
++    local guard=Skipping
++    local reason
  
-   # Get the redist architectures for which package provides distributables.
-   # These are used by meta.platforms.
-@@ -157,39 +157,21 @@ backendStdenv.mkDerivation (
+-# export NIX_DEBUG=1
++    # This hook is meant only to add a stub file to the nix-support directory of the package including it in its
++    # nativeBuildInputs, so that the setup hook propagated by cuda_nvcc, setup-cuda-hook, can detect it and add the
++    # package to the CUDA toolkit root. Therefore, since it only modifies the package being built and will not be
++    # propagated, it should only ever be included in nativeBuildInputs.
++    if (( hostOffset == -1 && targetOffset == 0)); then
++        guard=Sourcing
++        reason="because the hook is in nativeBuildInputs relative to the package being built"
++    fi
++
++    echo "$fnName: $guard $reason" >&2
  
-     # src :: Optional Derivation
-     src =
--      # TODO(@connorbaker): Remove debugging lib.warn and inline this.
--      let
--        src =
--          trivial.mapNullable
--            (
--              { relative_path, sha256, ... }:
--              fetchurl {
--                url = "https://developer.download.nvidia.com/compute/${redistName}/redist/${relative_path}";
--                inherit sha256;
--              }
--            )
--            (redistribRelease.${hostPlatformRedistArch} or null);
--      in
--      lib.warn
--      ''
--        Info:
--        - redistName: ${redistName}
--        - hostPlatformRedistArch: ${hostPlatformRedistArch}
--        - pname: ${finalAttrs.pname}
--        - version: ${finalAttrs.version}
--        - outputs: ${builtins.toJSON finalAttrs.outputs}
--        - brokenConditions: ${builtins.toJSON finalAttrs.brokenConditions}
--        - badPlatformsConditions: ${builtins.toJSON finalAttrs.badPlatformsConditions}
--        - buildPlatform: ${buildPlatform.system}
--        - hostPlatform: ${hostPlatform.system}
--        - targetPlatform: ${targetPlatform.system}
--      ''
--      src;
-+      trivial.mapNullable
-+        (
-+          { relative_path, sha256, ... }:
-+          fetchurl {
-+            url = "https://developer.download.nvidia.com/compute/${redistName}/redist/${relative_path}";
-+            inherit sha256;
-+          }
-+        )
-+        (redistribRelease.${hostPlatformRedistArch} or null);
+-# Only run the hook from nativeBuildInputs.
+-# See the table under https://nixos.org/manual/nixpkgs/unstable/#dependency-propagation for information
+-# about the different target combinations and their offsets.
++    # Recall that test commands return 0 for success and 1 for failure.
++    [[ "$guard" == Sourcing ]]
++    return $?
++}
  
-     # Handle the pkg-config files:
-     # 1. No FHS
-     # 2. Location expected by the pkg-config wrapper
-     # 3. Generate unversioned names too
-+    # TODO(@connorbaker): Not all packages have a lib or dev output, so we should check for their existence.
-     postPatch = ''
-       for path in pkg-config pkgconfig ; do
-         [[ -d "$path" ]] || continue
-@@ -236,17 +218,6 @@ backendStdenv.mkDerivation (
-         # Mark the CUDA toolkit root directory for the CUDA compatibility libraries
-         markForCudatoolkitRootHook
-         # (markForCudatoolkitRootHook.__spliced.buildHost or markForCudatoolkitRootHook)
--      ]
--      # autoAddCudaCompatRunpath depends on cuda_compat and would cause
--      # infinite recursion if applied to `cuda_compat` itself (beside the fact
--      # that it doesn't make sense in the first place)
--      ++ lib.optionals (pname != "cuda_compat" && flags.isJetsonBuild) [
--        # autoAddCudaCompatRunpath must appear AFTER autoAddDriverRunpath.
--        # See its documentation in ./setup-hooks/auto-add-cuda-compat-runpath-hook/default.nix.
--        # NOTE(@connorbaker): Because autoAddCudaCompatRunpath is in nativeBuildInputs, it tries to use cuda_compat
--        # from buildPackages, but we need to use the one from targetPackages.
--        # We can either use autoAddCudaCompatRunpath.__spliced.hostTarget or move it to buildInputs.
--        (autoAddCudaCompatRunpath.__spliced.hostTarget or autoAddCudaCompatRunpath)
-       ];
+-# Skip setup hook if we're neither a build-time dep, nor, temporarily, doing a
+-# native compile.
+-if [[ -v ${strictDeps-} ]]; then
+-    guard=Skipping
+-    reason=" because strictDeps is set"
+-elif (( "${hostOffset:?}" < 0 )); then
+-    guard=Skipping
+-    reason=" because the hook is not in buildInputs"
+-fi
++# Guard against calling the hook at the wrong time.
++markForCUDAToolkit_ROOTGuard || return 0
  
-     buildInputs =
-@@ -256,6 +227,17 @@ backendStdenv.mkDerivation (
-         # nvcc forces us to use an older gcc
-         # NB: We don't actually know if this is the right thing to do
-         stdenv.cc.cc.lib
-+      ]
-+      # autoAddCudaCompatRunpath depends on cuda_compat and would cause
-+      # infinite recursion if applied to `cuda_compat` itself (beside the fact
-+      # that it doesn't make sense in the first place)
-+      ++ lib.optionals (pname != "cuda_compat" && flags.isJetsonBuild) [
-+        # autoAddCudaCompatRunpath must appear AFTER autoAddDriverRunpath.
-+        # See its documentation in ./setup-hooks/auto-add-cuda-compat-runpath-hook/default.nix.
-+        # NOTE(@connorbaker): If autoAddCudaCompatRunpath is in nativeBuildInputs, it tries to use cuda_compat
-+        # from buildPackages, but we need to use the one from pkgs (pkgsHostTarget).
-+        # We can either use autoAddCudaCompatRunpath.__spliced.hostTarget or move it to buildInputs.
-+        autoAddCudaCompatRunpath
-       ];
+-if (( "${NIX_DEBUG:-0}" >= 1 )); then
+-    echo "$guard hostOffset=$hostOffset targetOffset=${targetOffset:?} mark-for-cudatoolkit-root-hook$reason" >&2
+-else
+-    echo "$guard mark-for-cudatoolkit-root-hook$reason" >&2
+-fi
++# Make a copy of the current offsets, so that we can use them in information messages; this is necessary because the
++# offsets are not consistently available in the environment during various phases of the build.
++declare -g snapshotHostOffset="${hostOffset:?}"
++declare -g snapshotTargetOffset="${targetOffset:?}"
  
-     # Picked up by autoPatchelf
+-[[ "$guard" = Sourcing ]] || return 0
++markForCUDAToolkit_ROOTGetFnName() {
++    local fnName="mark-for-cudatoolkit-root-hook::${1:?}"
++    local hostOffset="${hostOffset:-$snapshotHostOffset}"
++    local targetOffset="${targetOffset:-$snapshotTargetOffset}"
++    echo "$fnName hostOffset=$hostOffset targetOffset=$targetOffset"
++}
+ 
+ markForCUDAToolkit_ROOT() {
+-    local fnName=mark-for-cudatoolkit-root-hook::markForCUDAToolkit_ROOT
+-    echo "$fnName: Running" >&2
++    # Name function never needs to have return value checked.
++    # shellcheck disable=SC2155
++    local fnName="$(markForCUDAToolkit_ROOTGetFnName markForCUDAToolkit_ROOT)"
++    echo "$fnName: Running on ${prefix:?}" >&2
+ 
+-    mkdir -p "${prefix:?}/nix-support"
+     local markerPath="$prefix/nix-support/include-in-cudatoolkit-root"
++    mkdir -p "$(dirname "$markerPath")"
+     if [[ -f "$markerPath" ]]; then
+-        (( "${NIX_DEBUG:-0}" >= 1 )) && echo "$fnName: $markerPath exists, skipping" >&2
+-        return
++        (( ${NIX_DEBUG:-0} >= 1 )) && echo "$fnName: $markerPath exists, skipping" >&2
++        return 0
+     fi
+ 
+     # Always create the file, even if it's empty, since setup-cuda-hook relies on its existence.
+     # However, only populate it if strictDeps is not set.
+     touch "$markerPath"
+-    if [[ -z ${strictDeps-} ]]; then
+-        (( "${NIX_DEBUG:-0}" >= 1 )) || echo "$fnName: populating $markerPath" >&2
++    if [[ -z "${strictDeps-}" ]]; then
++        (( ${NIX_DEBUG:-0} >= 1 )) || echo "$fnName: populating $markerPath" >&2
+         echo "${pname:?}-${output:?}" > "$markerPath"
+     fi
+ }

@@ -1,17 +1,22 @@
-From: "akgrant43" <akgrant43@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glamoroustoolkit: 1.0.10 -> 1.0.11
-Date: Wed, 10 Jan 2024 07:33:43 +0000
-Message-ID: <279975.r1812577538@nixpkgs.nixlore.dev>
-In-Reply-To: <279975@nixpkgs.nixlore.dev>
-References: <279975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.epion: 0.0.1 -> 0.0.2
+Date: Wed, 10 Jan 2024 07:35:40 +0000
+Message-ID: <279759.c1884329761@nixpkgs.nixlore.dev>
+In-Reply-To: <279759@nixpkgs.nixlore.dev>
+References: <279759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279975#pullrequestreview-1812577538
-X-GitHub-Login: akgrant43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279759#issuecomment-1884329761
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 279759` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: akgrant43 <akgrant43@users.noreply.github.com>
+  4 packages built:
+
+- python310Packages.epion
+- python310Packages.epion.dist
+- python311Packages.epion
+- python311Packages.epion.dist

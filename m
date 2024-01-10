@@ -1,59 +1,50 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] updater-emacs: use nixpkgs packages instead of pinned ones
-Date: Wed, 10 Jan 2024 15:40:29 +0000
-Message-ID: <280059.patch.662bf47ef25b@nixpkgs.nixlore.dev>
-In-Reply-To: <280059@nixpkgs.nixlore.dev>
-References: <280059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] newcomputermodern: init at 5.1
+Date: Wed, 10 Jan 2024 15:42:05 +0000
+Message-ID: <280060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280059/commits/662bf47ef25b55141003015efbd19444776d605c
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280060
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those packages are years old and very stable; no need to pin them.
----
- .../emacs/elisp-packages/updater-emacs.nix    | 29 ++-----------------
- 1 file changed, 2 insertions(+), 27 deletions(-)
+Lately, I've been discussing with Antonis, the author of New Computer Modern fonts.
+From now on and since version 5.02, a git repository is available. There's no need to rely on CTAN URLs anymore to download the fonts, it's now built from the sources! \o/
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/updater-emacs.nix b/pkgs/applications/editors/emacs/elisp-packages/updater-emacs.nix
-index 0f69da2384d5..5b6d65a2d887 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/updater-emacs.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/updater-emacs.nix
-@@ -1,33 +1,8 @@
- let
-   pkgs = import ../../../../.. {};
- 
--  emacsEnv = pkgs.emacs.pkgs.withPackages (epkgs: let
--
--    promise = epkgs.trivialBuild {
--      pname = "promise";
--      version = "1";
--      src = pkgs.fetchFromGitHub {
--        owner = "bendlas";
--        repo = "emacs-promise";
--        rev = "4da97087c5babbd8429b5ce62a8323b9b03c6022";
--        sha256 = "0yin7kj69g4zxs30pvk47cnfygxlaw7jc7chr3b36lz51yqczjsy";
--      };
--    };
--
--    semaphore = epkgs.trivialBuild {
--      pname = "semaphore";
--      version = "1";
--      packageRequires = [ promise ];
--      src = pkgs.fetchFromGitHub {
--        owner = "webnf";
--        repo = "semaphore.el";
--        rev = "93802cb093073bc6a6ccd797328dafffcef248e0";
--        sha256 = "09pfyp27m35sv340xarhld7xx2vv5fs5xj4418709iw6l6hpk853";
--      };
--    };
--
--  in [ promise semaphore ]);
--
-+  emacsEnv = pkgs.emacs.pkgs.withPackages(epkgs: with epkgs; [
-+    promise semaphore ]);
- in pkgs.mkShell {
-   packages = [
-     pkgs.git
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280060
+base-commit: 3d1fe1445ce13dd6e5397d75b590e90e5830081f

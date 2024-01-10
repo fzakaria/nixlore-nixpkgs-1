@@ -1,15 +1,19 @@
-From: "haskelious" <haskelious@users.noreply.github.com>
+From: "dpausp" <dpausp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quartus-prime-lite: 20.1.1.720 -> 22.1std.2.922
-Date: Wed, 10 Jan 2024 16:55:08 +0000
-Message-ID: <277610.c1885233659@nixpkgs.nixlore.dev>
-In-Reply-To: <277610@nixpkgs.nixlore.dev>
-References: <277610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-meet-prosody: 1.0.7658 -> 1.0.7712
+Date: Wed, 10 Jan 2024 21:22:45 +0000
+Message-ID: <278029.r1814203342@nixpkgs.nixlore.dev>
+In-Reply-To: <278029@nixpkgs.nixlore.dev>
+References: <278029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277610#issuecomment-1885233659
-X-GitHub-Login: haskelious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278029#pullrequestreview-1814203342
+X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built also a 23.1 version locally. I can try to submit a PR for that also.
+Approved.
+
+Looks good, tested basic conferencing functionality together with other Jitsi component updates:  #278028 #278030 #278031
+
+Reviewed-by: dpausp <dpausp@users.noreply.github.com>

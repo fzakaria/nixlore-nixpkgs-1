@@ -1,47 +1,75 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just: 1.22.0 -> 1.22.1
-Date: Wed, 10 Jan 2024 02:58:00 +0000
-Message-ID: <279954.patch.1402eef721ef@nixpkgs.nixlore.dev>
-In-Reply-To: <279954@nixpkgs.nixlore.dev>
-References: <279954@nixpkgs.nixlore.dev>
+Subject: Build failure: libffi
+Date: Wed, 10 Jan 2024 03:01:04 +0000
+Message-ID: <279955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279954/commits/1402eef721efbf9620525cb899ef82825cc09a5d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279955
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/casey/just/compare/refs/tags/1.22.0...1.22.1
-Changelog: https://github.com/casey/just/blob/1.22.1/CHANGELOG.md
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-(cherry picked from commit b710ec0812d013839e4e2fcfc3b254cbc74fc5c5)
----
- pkgs/development/tools/just/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
-index c9849e27d6f9..01dd6651b7f6 100644
---- a/pkgs/development/tools/just/default.nix
-+++ b/pkgs/development/tools/just/default.nix
-@@ -11,17 +11,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "just";
--  version = "1.22.0";
-+  version = "1.22.1";
-   outputs = [ "out" "man" "doc" ];
- 
-   src = fetchFromGitHub {
-     owner = "casey";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-f7JZ19BPYNB/2Jy3m4ro1sOHbLgCd53td2DyxqvUnRo=";
-+    hash = "sha256-AUK42SGRVLG8ZBauaLXpq9qlJHeS4sDNSiukZ8TMDu0=";
-   };
- 
--  cargoHash = "sha256-5QMKcvpAubJ55i9UjuuI/An4z0aOvrtvSiLhj+prepU=";
-+  cargoHash = "sha256-hZLiYJrXR7MWu09lw5/pwYzxKUPy7S97qKGqEnHMYW0=";
- 
-   nativeBuildInputs = [ installShellFiles mdbook ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+Steps to reproduce the behavior:
+1. build *libffi-3.3*
+
+### Build log
+
+```
+trying https://drivers.amd.com/drivers/linux/amdgpu-pro-21.30-1290604-ubuntu-20.04.tar.xz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+Running phase: unpackPhase
+unpacking source archive /nix/store/xf097h6i4i3dpg4dk45zzpkbfz6kw6cf-libffi-3.3.tar.gz
+source root is libffi-3.3
+setting SOURCE_DATE_EPOCH to timestamp 1574525816 of file libffi-3.3/doc/libffi.pdf
+Running phase: patchPhase
+applying patch /nix/store/bhg3i6gf8wq0x4v735ry3932cwyf7pih-fix-implicit-fun-decl.patch
+patching file include/ffi_common.h
+Hunk #1 succeeded at 103 with fuzz 2 (offset -25 lines).
+can't find file to patch at input line 36
+Perhaps you used the wrong -p or --strip option?
+The text leading up to this was:
+--------------------------
+|diff --git a/src/tramp.c b/src/tramp.c
+|index 7e005b054..5f19b557f 100644
+|--- a/src/tramp.c
+|+++ b/src/tramp.c
+--------------------------
+File to patch: 
+Skip this patch? [y] 
+Skipping patch.
+1 out of 1 hunk ignored
+
+...
+
+error: builder for '/nix/store/zkfl27m3pvq3jgxhp3xwimfhdjn99yvr-libffi-3.3.drv' failed with exit code 1
+```
+
+### Additional context
+
+Fails as a dependency of amdgpu-pro
+
+### Notify maintainers
+
+@tjni @trofi @armeenm 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.69, NixOS, 24.05 (Uakari), 24.05pre562833.5f64a12a7289`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/279955

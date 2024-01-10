@@ -1,53 +1,34 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] apptainer: unbreak --nv (userns+nvliblist.conf variant)
-Date: Wed, 10 Jan 2024 17:45:38 +0000
-Message-ID: <280076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cudaPackages.saxpy: 1/3 the runtime closure
+Date: Wed, 10 Jan 2024 17:45:39 +0000
+Message-ID: <280076.patch.f4474ec730cf@nixpkgs.nixlore.dev>
+In-Reply-To: <280076@nixpkgs.nixlore.dev>
+References: <280076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280076/commits/f4474ec730cfc8d84aa3cb55bcbe357b912c1b6c
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes (the apptainer part of) https://github.com/NixOS/nixpkgs/pull/279235 whose scope grew out of control
-
-CC @misumisumi @ShamrockLee I'm going to merge as soon as Ofborg is green, unless there are any objections
-
-Closes https://github.com/NixOS/nixpkgs/issues/230851
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 3e003a17bafb8ad2c9026843c241412e2d61a541)
 ---
+ pkgs/development/cuda-modules/saxpy/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280076
-base-commit: 90d6329919117cdd7c113d0fd9b93819b2a61fd9
+diff --git a/pkgs/development/cuda-modules/saxpy/default.nix b/pkgs/development/cuda-modules/saxpy/default.nix
+index 73e17b28757b..9c6692cb0b31 100644
+--- a/pkgs/development/cuda-modules/saxpy/default.nix
++++ b/pkgs/development/cuda-modules/saxpy/default.nix
+@@ -36,7 +36,9 @@ backendStdenv.mkDerivation {
+   buildInputs =
+     lib.optionals (lib.versionOlder cudaVersion "11.4") [cudatoolkit]
+     ++ lib.optionals (lib.versionAtLeast cudaVersion "11.4") [
+-      libcublas
++      libcublas.dev
++      libcublas.lib
++      libcublas.static
+       cuda_cudart
+     ]
+     ++ lib.optionals (lib.versionAtLeast cudaVersion "12.0") [cuda_cccl];

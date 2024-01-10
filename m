@@ -1,48 +1,49 @@
-From: "teidesu" <teidesu@users.noreply.github.com>
+From: "teidesu" <alina@tei.su>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coredns: fixed plugin installation and added vendor hash assertion
-Date: Wed, 10 Jan 2024 05:07:47 +0000
-Message-ID: <279967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coredns: fixed plugin installation and added vendor hash assertion
+Date: Wed, 10 Jan 2024 05:07:48 +0000
+Message-ID: <279967.patch.7bcb9ccbe890@nixpkgs.nixlore.dev>
+In-Reply-To: <279967@nixpkgs.nixlore.dev>
+References: <279967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279967/commits/7bcb9ccbe890c5bf546bd3141eece5358ecfb768
 X-GitHub-Login: teidesu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-some plugins (e.g. https://github.com/kevinjqiu/coredns-dockerdiscovery) refuse to build without an additional `go get` pass.
-
-additionally, added an assertion on vendor hashes to avoid unexpected caching of vendor modules
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/dns/coredns/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279967
-base-commit: 78a70bef2fb1039ef64fe011a2816f6400b23739
+diff --git a/pkgs/servers/dns/coredns/default.nix b/pkgs/servers/dns/coredns/default.nix
+index c5e3a9445557..8f3c47226b20 100644
+--- a/pkgs/servers/dns/coredns/default.nix
++++ b/pkgs/servers/dns/coredns/default.nix
+@@ -1,12 +1,17 @@
++let
++  defaultVendorHash = "sha256-tp22jj6DNnYFQhtAFW2uLo10ty//dyNqIDH2egDgbOw=";
++in
+ { lib
+ , stdenv
+ , buildGoModule
+ , fetchFromGitHub
+ , installShellFiles
+ , externalPlugins ? []
+-, vendorHash ? "sha256-tp22jj6DNnYFQhtAFW2uLo10ty//dyNqIDH2egDgbOw="
++, vendorHash ? defaultVendorHash
+ }:
+ 
++assert lib.assertMsg (builtins.length externalPlugins > 0 -> vendorHash != defaultVendorHash) "Vendor hash must be changed when using external plugins";
++
+ let
+   attrsToPlugins = attrs:
+     builtins.map ({name, repo, version}: "${name}:${repo}") attrs;
+@@ -34,6 +39,7 @@ in buildGoModule rec {
+     for plugin in ${builtins.toString (attrsToPlugins externalPlugins)}; do echo $plugin >> plugin.cfg; done
+     for src in ${builtins.toString (attrsToSources externalPlugins)}; do go get $src; done
+     GOOS= GOARCH= go generate
++    go get
+     go mod vendor
+   '';
+ 

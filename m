@@ -1,49 +1,42 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] tree-wide: build with openexr 3
-Date: Wed, 10 Jan 2024 02:08:35 +0000
-Message-ID: <279949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] prusa-slicer: openvdb overrideAttrs -> override
+Date: Wed, 10 Jan 2024 02:08:36 +0000
+Message-ID: <279949.patch.3ada7657a50b@nixpkgs.nixlore.dev>
+In-Reply-To: <279949@nixpkgs.nixlore.dev>
+References: <279949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279949/commits/3ada7657a50b04c8a1205300fdb3ae3ea82c803d
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This migrates not everything, but some specific dependency cones that are not mass rebuilds and have interactions with each other.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/prusa-slicer/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279949
-base-commit: 110f464d081a7f3cda85c5068f959814dd358958
+diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
+index dc5b2c68c632..ab13a68d60e5 100644
+--- a/pkgs/applications/misc/prusa-slicer/default.nix
++++ b/pkgs/applications/misc/prusa-slicer/default.nix
+@@ -1,8 +1,5 @@
+ { stdenv
+ , lib
+-, openexr
+-, jemalloc
+-, c-blosc
+ , binutils
+ , fetchFromGitHub
+ , cmake
+@@ -63,9 +60,7 @@ let
+       hash = "sha256-WNdAYu66ggpSYJ8Kt57yEA4mSTv+Rvzj9Rm1q765HpY=";
+     };
+   });
+-  openvdb_tbb_2021_8 = openvdb.overrideAttrs (old: rec {
+-    buildInputs = [ openexr boost tbb_2021_8 jemalloc c-blosc ilmbase ];
+-  });
++  openvdb_tbb_2021_8 = openvdb.override { tbb = tbb_2021_8; };
+   wxGTK-override' = if wxGTK-override == null then wxGTK-prusa else wxGTK-override;
+ in
+ stdenv.mkDerivation (finalAttrs: {

@@ -1,49 +1,102 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] freefilesync: 13.2 -> 13.3, migrate to by-name
-Date: Wed, 10 Jan 2024 21:46:13 +0000
-Message-ID: <280125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] freefilesync: 13.2 -> 13.3
+Date: Wed, 10 Jan 2024 21:46:14 +0000
+Message-ID: <280125.patch.352212ba1eb0@nixpkgs.nixlore.dev>
+In-Reply-To: <280125@nixpkgs.nixlore.dev>
+References: <280125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280125/commits/352212ba1eb0c9b252f5cc792d440bfecf99fe5b
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://freefilesync.org/download.php
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/freefilesync/default.nix       | 38 +++++++++----------
+ 1 file changed, 19 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280125
-base-commit: 925cd27a4350d322d8a5026a078d6596ed35edf7
+diff --git a/pkgs/applications/networking/freefilesync/default.nix b/pkgs/applications/networking/freefilesync/default.nix
+index b705b55723a5..6458fc58dcdc 100644
+--- a/pkgs/applications/networking/freefilesync/default.nix
++++ b/pkgs/applications/networking/freefilesync/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchurl
+ , fetchpatch
++, fetchDebianPatch
+ , copyDesktopItems
+ , pkg-config
+ , wrapGAppsHook
+@@ -15,16 +16,9 @@
+ , makeDesktopItem
+ }:
+ 
+-let
+-  wxGTK32' = wxGTK32.overrideAttrs (old: {
+-    configureFlags = old.configureFlags ++ [
+-      "--disable-exceptions"
+-    ];
+-  });
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "freefilesync";
+-  version = "13.2";
++  version = "13.3";
+ 
+   src = fetchurl {
+     url = "https://freefilesync.org/download/FreeFileSync_${finalAttrs.version}_Source.zip";
+@@ -33,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+       rm -f $out
+       tryDownload "$url"
+     '';
+-    hash = "sha256-Hb3DkHdINtg5vNs6IcCHKxgSiN5u/2kY8V8Fnq5yFCM=";
++    hash = "sha256-mpCCecG1teBjIJqCzB3pGAQKT6t8bMKbK8KihMXOn3g=";
+   };
+ 
+   sourceRoot = ".";
+@@ -42,20 +36,26 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # Disable loading of the missing Animal.dat
+     (fetchpatch {
+-      url = "https://sources.debian.org/data/main/f/freefilesync/12.0-2/debian/patches/ffs_devuan.patch";
+-      postFetch = ''
+-        substituteInPlace $out \
+-          --replace "-std=c++2b" "-std=c++23" \
+-          --replace "imageWidth," "wxsizeToScreen(imageWidth),"
+-      '';
++      url = "https://sources.debian.org/data/main/f/freefilesync/13.3-1/debian/patches/ffs_devuan.patch";
+       excludes = [ "FreeFileSync/Source/ffs_paths.cpp" ];
+-      hash = "sha256-LH549fJWGpJ0p6/0YNda1zZHGs/QRl1CYLC/vYKdkO4=";
++      hash = "sha256-cW0Y9+ByQWGzMU4NFRSkW46KkxQB4jRZotHlCFniv5o=";
+     })
+     # Fix build with GTK 3
+-    (fetchpatch {
+-      url = "https://sources.debian.org/data/main/f/freefilesync/12.0-2/debian/patches/ffs_devuan_gtk3.patch";
++    (fetchDebianPatch {
++      pname = "freefilesync";
++      version = "13.3";
++      debianRevision = "1";
++      patch = "ffs_devuan_gtk3.patch";
+       hash = "sha256-0n58Np4JI3hYK/CRBytkPHl9Jp4xK+IRjgUvoYti/f4=";
+     })
++    # Fix build with vanilla wxWidgets
++    (fetchDebianPatch {
++      pname = "freefilesync";
++      version = "13.3";
++      debianRevision = "1";
++      patch = "Disable_wxWidgets_uncaught_exception_handling.patch";
++      hash = "sha256-Fem7eDDKSqPFU/t12Jco8OmYC8FM9JgB4/QVy/ouvbI=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
+@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gtk3
+     libssh2
+     openssl
+-    wxGTK32'
++    wxGTK32
+   ];
+ 
+   env.NIX_CFLAGS_COMPILE = toString [

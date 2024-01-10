@@ -1,27 +1,17 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] archivebox: 0.6.2 -> 0.7.2
-Date: Wed, 10 Jan 2024 09:34:09 +0000
-Message-ID: <277647.rc1447113210@nixpkgs.nixlore.dev>
-In-Reply-To: <277647.rc1447058413@nixpkgs.nixlore.dev>
-References: <277647@nixpkgs.nixlore.dev> <277647.rc1447058413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrdp: 0.9.23.1 -> 0.9.24
+Date: Wed, 10 Jan 2024 10:08:20 +0000
+Message-ID: <277757.c1884547072@nixpkgs.nixlore.dev>
+In-Reply-To: <277757@nixpkgs.nixlore.dev>
+References: <277757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277647#discussion_r1447113210
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277757#issuecomment-1884547072
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/readability-extractor/package.nix b/pkgs/by-name/re/readability-extractor/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +buildNpmPackage rec {
-> +  pname = "readability-extractor";
-> +  version = "0.0.10";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ArchiveBox";
-> +    repo = pname;
-> +    rev = "be5c3222990d4f0459b21e74802565309bdd1d52";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/ArchiveBox/readability-extractor/issues/8
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3250

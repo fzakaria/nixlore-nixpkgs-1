@@ -1,15 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aiogram: fix build failure, add passthru.updateScript
-Date: Wed, 10 Jan 2024 14:14:47 +0000
-Message-ID: <277655.merged.1704896087@nixpkgs.nixlore.dev>
-In-Reply-To: <277655@nixpkgs.nixlore.dev>
-References: <277655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.16.10.668 -> 5.17.1.1840
+Date: Wed, 10 Jan 2024 16:18:32 +0000
+Message-ID: <277831.r1813607982@nixpkgs.nixlore.dev>
+In-Reply-To: <277831@nixpkgs.nixlore.dev>
+References: <277831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277655
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277831#pullrequestreview-1813607982
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 896fbb623f95124561a3bd28ef7c919712a73d02.
+Approved.
+
+Built and tested on `x86_64-darwin`
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

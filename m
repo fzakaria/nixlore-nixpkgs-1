@@ -1,31 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smcipmitool: init at 2.27.2
-Date: Wed, 10 Jan 2024 12:44:47 +0000
-Message-ID: <279957.rc1447338408@nixpkgs.nixlore.dev>
-In-Reply-To: <279957.patch.d3c1e29cfc49@nixpkgs.nixlore.dev>
-References: <279957@nixpkgs.nixlore.dev> <279957.patch.d3c1e29cfc49@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci: Check if all nix files are parseable
+Date: Wed, 10 Jan 2024 12:45:17 +0000
+Message-ID: <279892.rc1447338940@nixpkgs.nixlore.dev>
+In-Reply-To: <279892.rc1447038856@nixpkgs.nixlore.dev>
+References: <279892@nixpkgs.nixlore.dev> <279892.rc1447038856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279957#discussion_r1447338408
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279892#discussion_r1447338940
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/smcipmitool/default.nix b/pkgs/applications/misc/smcipmitool/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/.github/workflows/nix-parse.yml b/.github/workflows/nix-parse.yml
+> @@ -0,0 +1,35 @@
 > [...]
-> +, patchelf
-> +, fontconfig
-> +, freetype
-> +, gcc
-> +, gcc-unwrapped
-> +, iputils
-> +, psmisc
-> +, xorg }:
+> +      env:
+> +        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+> +      run: |
+> +        gh api \
+> +          repos/NixOS/nixpkgs/pulls/${{github.event.number}}/files --paginate \
+> +          | jq '.[] | select(.status != "removed") | .filename' \
+> +          > "$HOME/changed_files"
+> +    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
 
-```suggestion
-}:
-```
-
-Call the xorg sub-packages directly.
+You can make steps skip based on the output variables set in previous steps.

@@ -1,17 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lua-pam: init at unstable-2015-07-03
-Date: Wed, 10 Jan 2024 16:18:55 +0000
-Message-ID: <277393.r1813608794@nixpkgs.nixlore.dev>
-In-Reply-To: <277393@nixpkgs.nixlore.dev>
-References: <277393@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_imgp:_2.8_=E2=86=92_2.9?=
+Date: Wed, 10 Jan 2024 19:50:52 +0000
+Message-ID: <277412.c1885608878@nixpkgs.nixlore.dev>
+In-Reply-To: <277412@nixpkgs.nixlore.dev>
+References: <277412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277393#pullrequestreview-1813608794
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277412#issuecomment-1885608878
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 277412` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+  2 packages built:
+
+- imgp
+- imgp.dist

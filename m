@@ -1,15 +1,17 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: Avoid cross compiling if the build platform can execute host binaries
-Date: Wed, 10 Jan 2024 22:00:36 +0000
-Message-ID: <280126.c1885807152@nixpkgs.nixlore.dev>
-In-Reply-To: <280126@nixpkgs.nixlore.dev>
-References: <280126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sabnzbd: replace par2cmdline with par2cmdline-turbo
+Date: Wed, 10 Jan 2024 22:04:06 +0000
+Message-ID: <280112.c1885810985@nixpkgs.nixlore.dev>
+In-Reply-To: <280112@nixpkgs.nixlore.dev>
+References: <280112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280126#issuecomment-1885807152
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280112#issuecomment-1885810985
+X-GitHub-Login: Nanotwerp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change seems reasonable to me. For the history, `CMAKE_CROSSCOMPILING` was introduced in e84bd8db9f6ebacd46e21009e40c0a402930dc5b.
+> The `path` variable still has `par2cmdline`; it must also be replaced with `par2cmdline-turbo`.
+
+Oh, shoot! Fixed.

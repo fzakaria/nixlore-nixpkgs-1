@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubo: increase maximum UDP send buffer size
-Date: Wed, 10 Jan 2024 01:10:18 +0000
-Message-ID: <277912.c1884035235@nixpkgs.nixlore.dev>
-In-Reply-To: <277912@nixpkgs.nixlore.dev>
-References: <277912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] archivebox: 0.6.2 -> 0.7.2
+Date: Wed, 10 Jan 2024 05:56:06 +0000
+Message-ID: <277647.c1884237415@nixpkgs.nixlore.dev>
+In-Reply-To: <277647@nixpkgs.nixlore.dev>
+References: <277647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277912#issuecomment-1884035235
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277647#issuecomment-1884237415
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #279939
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3249

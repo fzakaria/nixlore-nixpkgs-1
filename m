@@ -1,15 +1,21 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bclement-ocp" <bclement-ocp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mirage-crypto-rng: remove spurious mtime dependency
-Date: Wed, 10 Jan 2024 20:31:17 +0000
-Message-ID: <280077.r1814117165@nixpkgs.nixlore.dev>
-In-Reply-To: <280077@nixpkgs.nixlore.dev>
-References: <280077@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jan 2024 20:37:03 +0000
+Message-ID: <280077.rc1447940532@nixpkgs.nixlore.dev>
+In-Reply-To: <280077.rc1447934608@nixpkgs.nixlore.dev>
+References: <280077@nixpkgs.nixlore.dev> <280077.rc1447934608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280077#pullrequestreview-1814117165
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280077#discussion_r1447940532
+X-GitHub-Login: bclement-ocp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While you are at it, can you please remove the unused `ocaml_lwt` parameter and the redundant `duneVersion` attribute? Thanks.
+> diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng.nix
+> @@ -1,5 +1,5 @@
+>  { buildDunePackage, mirage-crypto, ounit2, randomconv, dune-configurator
+> -, cstruct, duration, logs, mtime, ocaml_lwt }:
+> +, cstruct, duration, logs, ocaml_lwt }:
+
+Done!

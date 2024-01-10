@@ -1,21 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pycollada: 0.7.2 -> 0.8
-Date: Wed, 10 Jan 2024 08:08:33 +0000
-Message-ID: <279962.r1812625268@nixpkgs.nixlore.dev>
-In-Reply-To: <279962@nixpkgs.nixlore.dev>
-References: <279962@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libffi
+Date: Wed, 10 Jan 2024 08:11:08 +0000
+Message-ID: <279955.c1884370042@nixpkgs.nixlore.dev>
+In-Reply-To: <279955@nixpkgs.nixlore.dev>
+References: <279955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279962#pullrequestreview-1812625268
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279955#issuecomment-1884370042
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-https://pycollada.readthedocs.io/en/latest/changelog.html
-
-(The only breaking thing is removing python-3.8 support.)
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Both `libffi` and `libffi_3_3` build fine for me. `linuxPackages_latest.amdgpu-pro` does fail.

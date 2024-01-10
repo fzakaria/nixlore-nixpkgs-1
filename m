@@ -1,45 +1,33 @@
-From: "Carl Sverre" <82591+carlsverre@users.noreply.github.com>
+From: "RobbieBuxton" <RobbieBuxton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Remove me from keybase and sift packages
-Date: Wed, 10 Jan 2024 00:09:28 +0000
-Message-ID: <279932.patch.73417c937c3e@nixpkgs.nixlore.dev>
-In-Reply-To: <279932@nixpkgs.nixlore.dev>
-References: <279932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dlib: use cuda and blas properly
+Date: Wed, 10 Jan 2024 00:11:35 +0000
+Message-ID: <279927.c1883990733@nixpkgs.nixlore.dev>
+In-Reply-To: <279927@nixpkgs.nixlore.dev>
+References: <279927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279932/commits/73417c937c3e0887aab5c38f3c3e35d4b73a9a73
-X-GitHub-Login: carlsverre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279927#issuecomment-1883990733
+X-GitHub-Login: RobbieBuxton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/keybase/default.nix | 2 +-
- pkgs/tools/text/sift/default.nix        | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 279927` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index d29f17679c85..3d990468109b 100644
---- a/pkgs/tools/security/keybase/default.nix
-+++ b/pkgs/tools/security/keybase/default.nix
-@@ -36,7 +36,7 @@ buildGoModule rec {
-     homepage = "https://www.keybase.io/";
-     description = "The Keybase official command-line utility and service";
-     platforms = platforms.linux ++ platforms.darwin;
--    maintainers = with maintainers; [ avaq carlsverre np rvolosatovs Br1ght0ne shofius ];
-+    maintainers = with maintainers; [ avaq np rvolosatovs Br1ght0ne shofius ];
-     license = licenses.bsd3;
-   };
- }
-diff --git a/pkgs/tools/text/sift/default.nix b/pkgs/tools/text/sift/default.nix
-index 1e79570622c0..25dd61a3e4a0 100644
---- a/pkgs/tools/text/sift/default.nix
-+++ b/pkgs/tools/text/sift/default.nix
-@@ -32,7 +32,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "A fast and powerful alternative to grep";
-     homepage = "https://sift-tool.org";
--    maintainers = with maintainers; [ carlsverre viraptor ];
-+    maintainers = with maintainers; [ viraptor ];
-     license = licenses.gpl3;
-   };
- }
+  15 packages built:
+
+- dlib
+- openturns
+- php81Extensions.pdlib
+- php82Extensions.pdlib
+- php83Extensions.pdlib
+- python310Packages.dlib
+- python310Packages.dlib.dist
+- python310Packages.face-recognition
+- python310Packages.face-recognition.dist
+- python310Packages.openturns
+- python311Packages.dlib
+- python311Packages.dlib.dist
+- python311Packages.face-recognition
+- python311Packages.face-recognition.dist
+- python311Packages.openturns

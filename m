@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librenms-agent: init, nixos/librenms-agent: init
-Date: Tue, 09 Jan 2024 22:14:00 +0000
-Message-ID: <271427.rc1446676649@nixpkgs.nixlore.dev>
-In-Reply-To: <271427.rc1442340679@nixpkgs.nixlore.dev>
-References: <271427@nixpkgs.nixlore.dev> <271427.rc1442340679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seclists: 2023.3 -> 2023.4
+Date: Wed, 10 Jan 2024 16:09:12 +0000
+Message-ID: <271414.c1885152677@nixpkgs.nixlore.dev>
+In-Reply-To: <271414@nixpkgs.nixlore.dev>
+References: <271414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271427#discussion_r1446676649
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271414#issuecomment-1885152677
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/librenms-agent.nix b/nixos/modules/services/monitoring/librenms-agent.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +      after = [ "network.target" "librenms-agent.socket" ];
-> +      requires = [ "librenms-agent.socket" ];
-> +      serviceConfig = {
-> +        ExecStart = lib.getExe cfg.package;
-> +        StandardOutput = "socket";
-> +        IPAddressDeny = "any";
-> +        IPAddressAllow = cfg.ipAddressAllow;
-> +      };
-
-Perhaps a comment in the `ipAddressAllow` option warning that a default value is explicitly omitted, is warranted.
+@fabaff imho it is better that the folder directory should replace `wordlists` by `payloads` because "wordlists" belong to small category of the resources offered by seclists. In general payloads could cover seclists resources in a broader manner.

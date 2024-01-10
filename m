@@ -1,42 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_01/12]_cambalache:_0.12.1_=E2=86=92_0.16.0?=
-Date: Wed, 10 Jan 2024 19:12:30 +0000
-Message-ID: <280095.patch.ec2351d6643b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_02/12]_epiphany:_45.1_=E2=86=92_45.2?=
+Date: Wed, 10 Jan 2024 19:12:31 +0000
+Message-ID: <280095.patch.af92ae3690a9@nixpkgs.nixlore.dev>
 In-Reply-To: <280095@nixpkgs.nixlore.dev>
 References: <280095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280095/commits/ec2351d6643b45aa53c9e65410857b874e7e09d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280095/commits/af92ae3690a92811572e31f3547311234515957d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/jpu/cambalache/-/compare/0.12.1...0.16.0
-(cherry picked from commit e0612199110bdaddb93d4c10e9568c3834f56c8b)
+https://gitlab.gnome.org/GNOME/epiphany/-/compare/45.1...45.2
+(cherry picked from commit 32eaad55ff6e56be06768461beebd40c4e9f85af)
 ---
- pkgs/development/tools/cambalache/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/epiphany/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/cambalache/default.nix b/pkgs/development/tools/cambalache/default.nix
-index d8a851cb5913..a6918b0476e4 100644
---- a/pkgs/development/tools/cambalache/default.nix
-+++ b/pkgs/development/tools/cambalache/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/desktops/gnome/core/epiphany/default.nix b/pkgs/desktops/gnome/core/epiphany/default.nix
+index 900b02bc3df6..871ee8dcaf08 100644
+--- a/pkgs/desktops/gnome/core/epiphany/default.nix
++++ b/pkgs/desktops/gnome/core/epiphany/default.nix
+@@ -36,11 +36,11 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "cambalache";
--  version = "0.12.1";
-+  version = "0.16.0";
+ stdenv.mkDerivation rec {
+   pname = "epiphany";
+-  version = "45.1";
++  version = "45.2";
  
-   format = "other";
- 
-@@ -32,7 +32,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "jpu";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-kGCpccWIhaeWrzLlrDI7Vzd0KuAIKxvLrDuSqWtpSLU=";
-+    sha256 = "sha256-Ha94Ca5a7EUBYuSJvMrLc5895Q2/01/tbKpwlHLmTDc=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "fJlO807NYOkV3jMe4SPAiTj5YjzvrabVC5njycWtgTU=";
++    sha256 = "eccUYL/+/M715nvj+1/KZXhT6CFstiY5nSuVDOAyDdw=";
    };
  
    nativeBuildInputs = [

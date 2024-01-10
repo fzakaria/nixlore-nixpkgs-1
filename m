@@ -1,49 +1,43 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vesktop: add withSystemVencord
-Date: Wed, 10 Jan 2024 07:37:40 +0000
-Message-ID: <279983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vesktop: add withSystemVencord
+Date: Wed, 10 Jan 2024 07:37:41 +0000
+Message-ID: <279983.patch.f0cd0a8158b1@nixpkgs.nixlore.dev>
+In-Reply-To: <279983@nixpkgs.nixlore.dev>
+References: <279983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279983/commits/f0cd0a8158b1a6d54301dbbcd6c7c83a0cc4f501
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds a new override allowing users to easily disable the use of our own version of vencord, as some may prefer to trade the reproducibility and shared installation between vesktop and the standard client for faster updates that are closer to upstream
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ve/vesktop/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279983
-base-commit: 9bf6c987c2163a4eb8768c2c20b8d5e1610b75d9
+diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+index 3882a23a5a15..e29007a1876c 100644
+--- a/pkgs/by-name/ve/vesktop/package.nix
++++ b/pkgs/by-name/ve/vesktop/package.nix
+@@ -19,6 +19,9 @@
+ , nodePackages
+ , speechd
+ , withTTS ? true
++  # Enables the use of vencord from nixpkgs instead of
++  # letting vesktop manage it's own version
++, withSystemVencord ? true
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vesktop";
+@@ -86,9 +89,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   patches = [
+-    (substituteAll { inherit vencord; src = ./use_system_vencord.patch; })
+     ./disable_update_checking.patch
+-  ];
++  ] ++ lib.optional withSystemVencord (substituteAll { inherit vencord; src = ./use_system_vencord.patch; });
+ 
+   ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+ 

@@ -1,39 +1,19 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] linux/hardened/patches/6.6: 6.6.8-hardened1 -> 6.6.10-hardened1
-Date: Wed, 10 Jan 2024 18:06:40 +0000
-Message-ID: <280082.patch.73990f438cbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Linux kernels 2024-01-10
+Date: Wed, 10 Jan 2024 18:07:50 +0000
+Message-ID: <280082.r1813817819@nixpkgs.nixlore.dev>
 In-Reply-To: <280082@nixpkgs.nixlore.dev>
 References: <280082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280082/commits/73990f438cbfbc62ee2b147ca27743acfc40f8c0
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280082#pullrequestreview-1813817819
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 6e0b4d4bcff4..743bb571fed9 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -62,11 +62,11 @@
-     "6.6": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.6.8-hardened1.patch",
--            "sha256": "0mjrp3bxvb1pprc5v2grxk1r3ifldch35lqsxyky1nvlzhphhgb9",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.6.8-hardened1/linux-hardened-6.6.8-hardened1.patch"
-+            "name": "linux-hardened-6.6.10-hardened1.patch",
-+            "sha256": "07nx6s7n932jhv1bsjykfrd2m41ich9mfi3dffa4z0cjcgr0ky4q",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.6.10-hardened1/linux-hardened-6.6.10-hardened1.patch"
-         },
--        "sha256": "05i4ayj9wyjkd1s8ixx7bxwcyagqyx8rhj1zvbc3cjqyw4sc8djh",
--        "version": "6.6.8"
-+        "sha256": "0v2l0l90w7scv7bxkxxjgqnay0fjh678k9gdlgycgbh9q7j2grly",
-+        "version": "6.6.10"
-     }
- }
+Diff LGTM, did not test
+
+Reviewed-by: K900 <K900@users.noreply.github.com>

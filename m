@@ -1,39 +1,33 @@
-From: "Nadir Ishiguro" <nadir-yttrium@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nom: 2.1.0 -> 2.1.1
-Date: Wed, 10 Jan 2024 12:36:39 +0000
-Message-ID: <280022.patch.6164e312e3ec@nixpkgs.nixlore.dev>
-In-Reply-To: <280022@nixpkgs.nixlore.dev>
-References: <280022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] likwid: init at 5.3.0
+Date: Wed, 10 Jan 2024 12:37:33 +0000
+Message-ID: <280017.rc1447331157@nixpkgs.nixlore.dev>
+In-Reply-To: <280017.patch.f07c5f825635@nixpkgs.nixlore.dev>
+References: <280017@nixpkgs.nixlore.dev> <280017.patch.f07c5f825635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280022/commits/6164e312e3ec89ad68132069f3f789198f17f4c8
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280017#discussion_r1447331157
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/guyfedwards/nom/releases/tag/v2.1.1
----
- pkgs/by-name/no/nom/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/likwid/package.nix b/pkgs/by-name/li/likwid/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +        '${coreutils}/bin/cat /proc/cpuinfo | ${gnugrep}/bin/grep \"physical id\" | ${coreutils}/bin/sort -u | ${coreutils}/bin/wc -l'
+> +  '';
+> +
+> +  makeFlags = [ "PREFIX=$(out)" ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://hpc.fau.de/research/tools/likwid/";
+> +    description = "LIKWID Performance Tools";
 
-diff --git a/pkgs/by-name/no/nom/package.nix b/pkgs/by-name/no/nom/package.nix
-index eed31c03f759..4913eb9c7ef7 100644
---- a/pkgs/by-name/no/nom/package.nix
-+++ b/pkgs/by-name/no/nom/package.nix
-@@ -4,13 +4,13 @@
- }:
- buildGoModule rec {
-   pname = "nom";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "guyfedwards";
-     repo = "nom";
-     rev = "v${version}";
--    hash = "sha256-RKuaMgPYBD2G9WOKvfb+hj01aBVsCP0eOXULE+JpLR8=";
-+    hash = "sha256-yemEq61oUzoOrBZ7e6djNxbw/QqR5Fuhi1Y12n/AdrU=";
-   };
- 
-   vendorHash = "sha256-fP6yxfIQoVaBC9hYcrCyo3YP3ntEVDbDTwKMO9TdyDI=";
+From https://github.com/RRZE-HPC/likwid
+
+```suggestion
+    description = "Performance monitoring and benchmarking suite ";
+```
+
+No self-reference on short description.

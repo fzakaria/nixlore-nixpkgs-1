@@ -1,8 +1,8 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport staging-23.11] readline: 8.2p1 -> 8.2p7
-Date: Wed, 10 Jan 2024 19:05:41 +0000
-Message-ID: <280090.closed.1704913541@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jan 2024 19:05:47 +0000
+Message-ID: <280090.reopened.1704913547@nixpkgs.nixlore.dev>
 In-Reply-To: <280090@nixpkgs.nixlore.dev>
 References: <280090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

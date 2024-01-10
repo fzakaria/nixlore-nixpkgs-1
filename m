@@ -1,15 +1,37 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] chromium: 120.0.6099.199 -> 120.0.6099.216
-Date: Wed, 10 Jan 2024 11:03:02 +0000
-Message-ID: <279980.merged.1704884582@nixpkgs.nixlore.dev>
-In-Reply-To: <279980@nixpkgs.nixlore.dev>
-References: <279980@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_limesurvey_6.1.2+230606_=E2=86=92_6.4.1+240108?=
+Date: Wed, 10 Jan 2024 11:04:14 +0000
+Message-ID: <280012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279980
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280012
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as a1fc22b2efdeba72b0519ac1548ec3c26e7f7b13.
+- Package name: limesurvey
+- Latest released version: 6.4.1+240108
+- Current version on the unstable channel: 6.1.2+230606
+- Current version on the stable/release channel: 6.1.2+230606
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@offlinehacker
+
+https://download.limesurvey.org/latest-master/limesurvey6.4.1+240108.zip
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/280012

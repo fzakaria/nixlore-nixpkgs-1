@@ -1,21 +1,17 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] swift: force-unwrap file handles in `swift-tools-support-core`
-Date: Tue, 09 Jan 2024 18:30:56 +0000
-Message-ID: <269015.r1811760371@nixpkgs.nixlore.dev>
-In-Reply-To: <269015@nixpkgs.nixlore.dev>
-References: <269015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rrdtool: 1.7.2 -> 1.8.0
+Date: Wed, 10 Jan 2024 05:36:26 +0000
+Message-ID: <268573.c1884221959@nixpkgs.nixlore.dev>
+In-Reply-To: <268573@nixpkgs.nixlore.dev>
+References: <268573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269015#pullrequestreview-1811760371
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268573#issuecomment-1884221959
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Sorry for the delay. Maybe the Swift toolchain needs some more maintainers, in light of this.
-
-The change looks good, though.
-
-Reviewed-by: stephank <stephank@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3248

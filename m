@@ -1,107 +1,54 @@
-From: "nyanotech" <nyanotechnology@gmail.com>
+From: "slam-bert" <slam-bert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smcipmitool: init at 2.27.2
-Date: Wed, 10 Jan 2024 03:40:31 +0000
-Message-ID: <279957.patch.d3c1e29cfc49@nixpkgs.nixlore.dev>
-In-Reply-To: <279957@nixpkgs.nixlore.dev>
-References: <279957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rmg: init at 0.5.4
+Date: Wed, 10 Jan 2024 03:49:52 +0000
+Message-ID: <279958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279957/commits/d3c1e29cfc49f319bc8042ae276d683ed29ef068
-X-GitHub-Login: nyanotech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279958
+X-GitHub-Login: slam-bert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/misc/smcipmitool/default.nix | 68 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/applications/misc/smcipmitool/default.nix
+## Description of changes
 
-diff --git a/pkgs/applications/misc/smcipmitool/default.nix b/pkgs/applications/misc/smcipmitool/default.nix
-new file mode 100644
-index 000000000000..832dee3ea58a
---- /dev/null
-+++ b/pkgs/applications/misc/smcipmitool/default.nix
-@@ -0,0 +1,68 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, makeWrapper
-+, patchelf
-+, fontconfig
-+, freetype
-+, gcc
-+, gcc-unwrapped
-+, iputils
-+, psmisc
-+, xorg }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "SMCIPMItool";
-+  version = "2.27.2_build.230221";
-+
-+  src = fetchurl {
-+    url = "https://www.supermicro.com/wdl/utility/SMCIPMItool/Linux/SMCIPMITool_${version}_bundleJRE_Linux_x64.tar.gz";
-+    hash = "sha256-DL39p3sm72DtxDKPV7aDwfP66Yj1nJ7rafvK/Oj3t8I=";
-+  };
-+
-+  nativeBuildInputs = [ patchelf makeWrapper ];
-+  buildPhase = with xorg;
-+    let
-+      stunnelBinary = if stdenv.hostPlatform.system == "x86_64-linux" then "linux/stunnel64"
-+      else if stdenv.hostPlatform.system == "i686-linux" then "linux/stunnel32"
-+      else throw "IPMIView is not supported on host ${stdenv.hostPlatform.system}";
-+    in
-+  ''
-+    runHook preBuild
-+
-+    patchelf --set-rpath "${lib.makeLibraryPath [ libX11 libXext libXrender libXtst libXi ]}" ./jre/lib/libawt_xawt.so
-+    patchelf --set-rpath "${lib.makeLibraryPath [ freetype ]}" ./jre/lib/libfontmanager.so
-+    patchelf --set-rpath "${gcc.cc}/lib:$out/jre/lib/jli" --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" ./jre/bin/java
-+    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" ./BMCSecurity/${stunnelBinary}
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    cp -R . $out/
-+
-+    # LD_LIBRARY_PATH: fontconfig is used from java code
-+    # PATH: iputils is used for ping, and psmisc is for killall
-+    # WORK_DIR: unfortunately the ikvm related binaries are loaded from
-+    #           and user configuration is written to files in the CWD
-+    makeWrapper $out/jre/bin/java $out/bin/SMCIPMItool \
-+      --set LD_LIBRARY_PATH "${lib.makeLibraryPath [ fontconfig gcc-unwrapped.lib ]}" \
-+      --prefix PATH : "$out/jre/bin:${iputils}/bin:${psmisc}/bin" \
-+      --add-flags "-jar $out/SMCIPMITool.jar"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    sourceProvenance = with sourceTypes; [
-+      binaryBytecode
-+      binaryNativeCode
-+    ];
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ nyanotech ];
-+    platforms = [ "x86_64-linux" "i686-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 552f4a990986..a6df9dd5de4a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13282,6 +13282,8 @@ with pkgs;
- 
-   smug = callPackage ../tools/misc/smug { };
- 
-+  smcipmitool = callPackage ../applications/misc/smcipmitool { };
-+
-   smpq = callPackage ../applications/misc/smpq { };
- 
-   sn0int = callPackage ../tools/security/sn0int { };
+Adds [Rosalie's Mupen GUI](https://github.com/Rosalie241/RMG) to nixpkgs
+
+NOTE: This project ships it's own mupen64plus-core instead of using the one that's already been packaged. It also comes
+with plugins (such as GLideN64) that are compiled during the build phase.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I've tested the program by changing plugins and playing through small chunks of some games.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279958
+base-commit: 9c0581d47f7a8118d252a2f42e739faf6d541dba

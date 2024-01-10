@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-{,bin-}unwrapped: 121.0 -> 121.0.1
-Date: Wed, 10 Jan 2024 18:09:33 +0000
-Message-ID: <280044.c1885368388@nixpkgs.nixlore.dev>
-In-Reply-To: <280044@nixpkgs.nixlore.dev>
-References: <280044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] Linux kernels 2024-01-09
+Date: Wed, 10 Jan 2024 18:14:59 +0000
+Message-ID: <280021.merged.1704910499@nixpkgs.nixlore.dev>
+In-Reply-To: <280021@nixpkgs.nixlore.dev>
+References: <280021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280044#issuecomment-1885368388
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280021
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #280083
+Merged into release-23.11 as f8f40cae42c67b815b72b7b46b05e5b5074b51a0.

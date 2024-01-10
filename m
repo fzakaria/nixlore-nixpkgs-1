@@ -1,17 +1,17 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
-Date: Wed, 10 Jan 2024 09:30:23 +0000
-Message-ID: <278454.c1884484649@nixpkgs.nixlore.dev>
-In-Reply-To: <278454@nixpkgs.nixlore.dev>
-References: <278454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrdp: fix clipboard sync by patching chansrv
+Date: Wed, 10 Jan 2024 10:08:21 +0000
+Message-ID: <278541.c1884547102@nixpkgs.nixlore.dev>
+In-Reply-To: <278541@nixpkgs.nixlore.dev>
+References: <278541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#issuecomment-1884484649
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278541#issuecomment-1884547102
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ambroisie Yeah what happens is that in the web page, you don't have any result, and in the journal you get a Python stacktrace.
-And it's only the NLP detection of ingredients quantities, so pretty niche.
-I'll withdraw my attempts to fix it for now, leave a TODO, and I may work on it later on !
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3250

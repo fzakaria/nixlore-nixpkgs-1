@@ -1,33 +1,31 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/25] virt-top: use OCaml 4.14
-Date: Wed, 10 Jan 2024 07:15:55 +0000
-Message-ID: <279982.patch.785123f63372@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/25] ocaml: default to version 5.1
+Date: Wed, 10 Jan 2024 07:15:56 +0000
+Message-ID: <279982.patch.e773f9a0875c@nixpkgs.nixlore.dev>
 In-Reply-To: <279982@nixpkgs.nixlore.dev>
 References: <279982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279982/commits/785123f63372d04739cc862fa576c92178916cdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279982/commits/e773f9a0875ce9d1721382a68c90308c7a1953a1
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/ocaml-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d855ac7c0bb8..d6381f4709fa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36157,7 +36157,9 @@ with pkgs;
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index ee00fe5cc494..bf31b2067de0 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1981,7 +1981,7 @@ in let inherit (pkgs) callPackage; in rec
  
-   virt-viewer = callPackage ../applications/virtualization/virt-viewer { };
+   ocamlPackages_latest = ocamlPackages_5_1;
  
--  virt-top = callPackage ../applications/virtualization/virt-top { };
-+  virt-top = callPackage ../applications/virtualization/virt-top {
-+    ocamlPackages = ocaml-ng.ocamlPackages_4_14;
-+  };
+-  ocamlPackages = ocamlPackages_4_14;
++  ocamlPackages = ocamlPackages_5_1;
  
-   virt-what = callPackage ../applications/virtualization/virt-what { };
- 
+   # This is a nasty way to replace toplevel janestreet attributes in the scope,
+   # so that modules outside of ocamlPackages that depend on JS OCaml libraries

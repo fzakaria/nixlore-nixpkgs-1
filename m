@@ -1,15 +1,20 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 1.22.0 -> 1.22.1
-Date: Wed, 10 Jan 2024 02:56:37 +0000
-Message-ID: <279738.merged.1704855397@nixpkgs.nixlore.dev>
-In-Reply-To: <279738@nixpkgs.nixlore.dev>
-References: <279738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] just: 1.22.0 -> 1.22.1
+Date: Wed, 10 Jan 2024 02:57:59 +0000
+Message-ID: <279954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279738
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279954
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 584a67d2f2229f60e5156fa8177f61852be10b7c.
+Bot-based backport to `release-23.11`, triggered by a label in #279738.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/279954
+base-commit: 41cc007ec08faecf4156bf73271b218249984088

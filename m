@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hcwf" <hcwf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis: enable tests
-Date: Tue, 09 Jan 2024 08:49:17 +0000
-Message-ID: <267919.c1882637116@nixpkgs.nixlore.dev>
-In-Reply-To: <267919@nixpkgs.nixlore.dev>
-References: <267919@nixpkgs.nixlore.dev>
+Subject: Re: OpenRGB crashes
+Date: Wed, 10 Jan 2024 19:17:57 +0000
+Message-ID: <267915.c1885530203@nixpkgs.nixlore.dev>
+In-Reply-To: <267915@nixpkgs.nixlore.dev>
+References: <267915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267919#issuecomment-1882637116
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267915#issuecomment-1885530203
+X-GitHub-Login: hcwf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/week-in-geospatial-team/37035/2
+I'm facing the same problem. I first got it to run without any problems, but after upgrading my setup with some new fans OpenRGB has been failing on my NixOS machine. Now I get the same error as shown by @suhr.

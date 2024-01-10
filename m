@@ -1,15 +1,15 @@
-From: "holymonson" <holymonson@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env upgrade fails on darwin
-Date: Wed, 10 Jan 2024 10:38:37 +0000
-Message-ID: <276413.closed.1704883117@nixpkgs.nixlore.dev>
-In-Reply-To: <276413@nixpkgs.nixlore.dev>
-References: <276413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] haskellPackages.{repa,hip}: Apply build fixes
+Date: Wed, 10 Jan 2024 14:38:02 +0000
+Message-ID: <276275.c1884971560@nixpkgs.nixlore.dev>
+In-Reply-To: <276275@nixpkgs.nixlore.dev>
+References: <276275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276413
-X-GitHub-Login: holymonson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276275#issuecomment-1884971560
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+ping

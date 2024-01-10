@@ -1,27 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost184: init at 1.84.0
-Date: Wed, 10 Jan 2024 19:35:35 +0000
-Message-ID: <274393.rc1447865418@nixpkgs.nixlore.dev>
-In-Reply-To: <274393.rc1447790870@nixpkgs.nixlore.dev>
-References: <274393@nixpkgs.nixlore.dev> <274393.rc1447790870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] wamr: 1.2.3 -> 1.3.0
+Date: Wed, 10 Jan 2024 21:32:44 +0000
+Message-ID: <274072.r1814222266@nixpkgs.nixlore.dev>
+In-Reply-To: <274072@nixpkgs.nixlore.dev>
+References: <274072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274393#discussion_r1447865418
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274072#pullrequestreview-1814222266
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boost/1.84.nix b/pkgs/development/libraries/boost/1.84.nix
-> @@ -0,0 +1,14 @@
-> [...]
-> +
-> +  src = fetchurl {
-> +    urls = [
-> +      "mirror://sourceforge/boost/boost_${builtins.replaceStrings ["."] ["_"] version}.tar.bz2"
-> +      "https://boostorg.jfrog.io/artifactory/main/release/${version}/source/boost_${builtins.replaceStrings ["."] ["_"] version}.tar.bz2"
-> +    ];
-> +    # SHA256 from http://www.boost.org/users/history/version_1_84_0.html
-> +    sha256 = "6478edfe2f3305127cffe8caf73ea0176c53769f4bf1585be237eb30798c3b8e";
+Approved.
 
-Yikes, thanks for catching that, @pbsds 🙏 This PR is now updated with the correct sha256 hash.
+Should be fine. Outside of security fix there is a bunch of bugfixes we should probably have anyway.
+
+I ran `iwasm` with some modules I usually run with `wasmtime`, everything looks good.
+
+Result of `nixpkgs-review pr 274072` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- wamr
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

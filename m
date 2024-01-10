@@ -1,18 +1,15 @@
-From: "augustebaum" <augustebaum@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: swayosd: New version isn't backwards compatible and doesn't work out of the box
-Date: Wed, 10 Jan 2024 14:24:12 +0000
-Message-ID: <280041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] termcap: init at 1.3.1
+Date: Wed, 10 Jan 2024 14:25:20 +0000
+Message-ID: <279956.merged.1704896720@nixpkgs.nixlore.dev>
+In-Reply-To: <279956@nixpkgs.nixlore.dev>
+References: <279956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280041
-X-GitHub-Login: augustebaum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279956
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, this update broke my setup (presumably because of the change to `swayosd-{server,client}`). Does any of you have a working setup going that I could use to fix mine? I'm not sure where to ask this so please let me know if some other place would be better suited.
-
-_Originally posted by @augustebaum in https://github.com/NixOS/nixpkgs/issues/263357#issuecomment-1880566785_
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/280041
+Merged into release-23.11 as 383cdc87b6517f2ff290245fb173cec3ff0500a6.

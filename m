@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bcachefs: RFC: implement bcachefs-askpass
-Date: Wed, 10 Jan 2024 14:09:25 +0000
-Message-ID: <269396.c1884920701@nixpkgs.nixlore.dev>
-In-Reply-To: <269396@nixpkgs.nixlore.dev>
-References: <269396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readline: 8.2p1 -> 8.2p7
+Date: Wed, 10 Jan 2024 19:05:12 +0000
+Message-ID: <269128.c1885458730@nixpkgs.nixlore.dev>
+In-Reply-To: <269128@nixpkgs.nixlore.dev>
+References: <269128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269396#issuecomment-1884920701
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269128#issuecomment-1885458730
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so is bcachefs already supported for remote unlocking? if not is there any open PR or issue for it?
+We need this for MinGW support, and Nix build with MinGW needs readline.

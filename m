@@ -1,27 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] netexec: fix packaging
-Date: Wed, 10 Jan 2024 08:03:28 +0000
-Message-ID: <279879.rc1447011741@nixpkgs.nixlore.dev>
-In-Reply-To: <279879.rc1446833205@nixpkgs.nixlore.dev>
-References: <279879@nixpkgs.nixlore.dev> <279879.rc1446833205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.epion: 0.0.1 -> 0.0.2
+Date: Wed, 10 Jan 2024 08:06:42 +0000
+Message-ID: <279759.merged.1704874002@nixpkgs.nixlore.dev>
+In-Reply-To: <279759@nixpkgs.nixlore.dev>
+References: <279759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279879#discussion_r1447011741
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279759
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dploot/default.nix b/pkgs/development/python-modules/dploot/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +  pythonImportsCheck = [ "dploot" ];
-> +
-> +  # No tests
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    homepage = "https://github.com/zblurx/dploot";
-
-Done.
+Merged into master as 3c9953c8c241948a88778fa9acb34f7cc8e1d12c.

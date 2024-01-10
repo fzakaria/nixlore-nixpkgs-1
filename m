@@ -1,47 +1,171 @@
-From: "lxsameer" <lxsameer@users.noreply.github.com>
+From: "Sameer Rahmani" <lxsameer@gnu.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm: Avoid cross compiling if the build platform can execute host binaries
-Date: Wed, 10 Jan 2024 21:53:45 +0000
-Message-ID: <280126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm: Avoid cross compiling if the build platform can execute host binaries
+Date: Wed, 10 Jan 2024 21:53:46 +0000
+Message-ID: <280126.patch.a0b4b85bfaf0@nixpkgs.nixlore.dev>
+In-Reply-To: <280126@nixpkgs.nixlore.dev>
+References: <280126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280126/commits/a0b4b85bfaf02e20837f23d2f9bc294101344583
 X-GitHub-Login: lxsameer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-We don't need to set `CMAKE_CROSSCOMPILING` to true if the build host can execute the host binaries, For example when we're targeting musl on a glibc based build host.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ pkgs/development/compilers/llvm/10/llvm/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/11/llvm/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/12/llvm/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/13/llvm/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/14/llvm/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/15/llvm/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/16/llvm/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/17/llvm/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/8/llvm/default.nix   | 2 +-
+ pkgs/development/compilers/llvm/9/llvm/default.nix   | 2 +-
+ pkgs/development/compilers/llvm/git/llvm/default.nix | 2 +-
+ 11 files changed, 11 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280126
-base-commit: 5bd22370b9a3d55103fe2656522fbef4440f8e02
+diff --git a/pkgs/development/compilers/llvm/10/llvm/default.nix b/pkgs/development/compilers/llvm/10/llvm/default.nix
+index c09ec676e9ea..534d38e86663 100644
+--- a/pkgs/development/compilers/llvm/10/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/10/llvm/default.nix
+@@ -248,7 +248,7 @@ in stdenv.mkDerivation (rec {
+   ] ++ optionals isDarwin [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DCAN_TARGET_i386=false"
+-  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++  ] ++ optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
+     "-DCMAKE_CROSSCOMPILING=True"
+     "-DLLVM_TABLEGEN=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+     (
+diff --git a/pkgs/development/compilers/llvm/11/llvm/default.nix b/pkgs/development/compilers/llvm/11/llvm/default.nix
+index 01e6483ad640..423b08396666 100644
+--- a/pkgs/development/compilers/llvm/11/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/11/llvm/default.nix
+@@ -256,7 +256,7 @@ in stdenv.mkDerivation (rec {
+   ] ++ optionals isDarwin [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DCAN_TARGET_i386=false"
+-  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++  ] ++ optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
+     "-DCMAKE_CROSSCOMPILING=True"
+     "-DLLVM_TABLEGEN=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+     (
+diff --git a/pkgs/development/compilers/llvm/12/llvm/default.nix b/pkgs/development/compilers/llvm/12/llvm/default.nix
+index 97d8f27672e3..3263c4ddaf35 100644
+--- a/pkgs/development/compilers/llvm/12/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/12/llvm/default.nix
+@@ -244,7 +244,7 @@ in stdenv.mkDerivation (rec {
+   ] ++ optionals isDarwin [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DCAN_TARGET_i386=false"
+-  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++  ] ++ optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
+     "-DCMAKE_CROSSCOMPILING=True"
+     "-DLLVM_TABLEGEN=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+     (
+diff --git a/pkgs/development/compilers/llvm/13/llvm/default.nix b/pkgs/development/compilers/llvm/13/llvm/default.nix
+index 2a7c1c1867cb..1e71cdd89c6c 100644
+--- a/pkgs/development/compilers/llvm/13/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/13/llvm/default.nix
+@@ -206,7 +206,7 @@ in stdenv.mkDerivation (rec {
+   ] ++ optionals isDarwin [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DCAN_TARGET_i386=false"
+-  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++  ] ++ optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
+     "-DCMAKE_CROSSCOMPILING=True"
+     "-DLLVM_TABLEGEN=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+     (
+diff --git a/pkgs/development/compilers/llvm/14/llvm/default.nix b/pkgs/development/compilers/llvm/14/llvm/default.nix
+index 6eec4c563f9c..eab49d326ad4 100644
+--- a/pkgs/development/compilers/llvm/14/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/14/llvm/default.nix
+@@ -205,7 +205,7 @@ in stdenv.mkDerivation (rec {
+   ] ++ optionals isDarwin [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DCAN_TARGET_i386=false"
+-  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++  ] ++ optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
+     "-DCMAKE_CROSSCOMPILING=True"
+     "-DLLVM_TABLEGEN=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+     (
+diff --git a/pkgs/development/compilers/llvm/15/llvm/default.nix b/pkgs/development/compilers/llvm/15/llvm/default.nix
+index 0b9e83259b2c..4f17678ba14f 100644
+--- a/pkgs/development/compilers/llvm/15/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/15/llvm/default.nix
+@@ -343,7 +343,7 @@ in stdenv.mkDerivation (rec {
+   ] ++ optionals isDarwin [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DCAN_TARGET_i386=false"
+-  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++  ] ++ optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
+     "-DCMAKE_CROSSCOMPILING=True"
+     "-DLLVM_TABLEGEN=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+     (
+diff --git a/pkgs/development/compilers/llvm/16/llvm/default.nix b/pkgs/development/compilers/llvm/16/llvm/default.nix
+index a6faf9fd635d..73fb6a785413 100644
+--- a/pkgs/development/compilers/llvm/16/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/16/llvm/default.nix
+@@ -331,7 +331,7 @@ in
+   ] ++ optionals isDarwin [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DCAN_TARGET_i386=false"
+-  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++  ] ++ optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
+     "-DCMAKE_CROSSCOMPILING=True"
+     "-DLLVM_TABLEGEN=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+     (
+diff --git a/pkgs/development/compilers/llvm/17/llvm/default.nix b/pkgs/development/compilers/llvm/17/llvm/default.nix
+index b38fef333135..627679ce812f 100644
+--- a/pkgs/development/compilers/llvm/17/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/17/llvm/default.nix
+@@ -330,7 +330,7 @@ stdenv.mkDerivation (rec {
+   ] ++ optionals isDarwin [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DCAN_TARGET_i386=false"
+-  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++  ] ++ optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
+     "-DCMAKE_CROSSCOMPILING=True"
+     "-DLLVM_TABLEGEN=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+     (
+diff --git a/pkgs/development/compilers/llvm/8/llvm/default.nix b/pkgs/development/compilers/llvm/8/llvm/default.nix
+index 7cef04347429..c2f924331098 100644
+--- a/pkgs/development/compilers/llvm/8/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/8/llvm/default.nix
+@@ -222,7 +222,7 @@ in stdenv.mkDerivation (rec {
+   ] ++ optionals (isDarwin) [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DCAN_TARGET_i386=false"
+-  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++  ] ++ optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
+     "-DCMAKE_CROSSCOMPILING=True"
+     "-DLLVM_TABLEGEN=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+     (
+diff --git a/pkgs/development/compilers/llvm/9/llvm/default.nix b/pkgs/development/compilers/llvm/9/llvm/default.nix
+index 75c786855973..c0ef7801c348 100644
+--- a/pkgs/development/compilers/llvm/9/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/9/llvm/default.nix
+@@ -237,7 +237,7 @@ in stdenv.mkDerivation (rec {
+   ] ++ optionals (isDarwin) [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DCAN_TARGET_i386=false"
+-  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++  ] ++ optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
+     "-DCMAKE_CROSSCOMPILING=True"
+     "-DLLVM_TABLEGEN=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+     (
+diff --git a/pkgs/development/compilers/llvm/git/llvm/default.nix b/pkgs/development/compilers/llvm/git/llvm/default.nix
+index 36edfee8a091..a6e9f9289d03 100644
+--- a/pkgs/development/compilers/llvm/git/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/git/llvm/default.nix
+@@ -329,7 +329,7 @@ stdenv.mkDerivation (rec {
+   ] ++ optionals isDarwin [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DCAN_TARGET_i386=false"
+-  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++  ] ++ optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
+     "-DCMAKE_CROSSCOMPILING=True"
+     "-DLLVM_TABLEGEN=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+     (

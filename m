@@ -1,16 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] fortran tight-binding ecosystem: enable static/dynamic builds depending on hostPlatform
-Date: Wed, 10 Jan 2024 17:00:50 +0000
-Message-ID: <280045.r1813694239@nixpkgs.nixlore.dev>
-In-Reply-To: <280045@nixpkgs.nixlore.dev>
-References: <280045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscenegraph: build with openexr 3
+Date: Wed, 10 Jan 2024 17:01:05 +0000
+Message-ID: <279921.merged.1704906065@nixpkgs.nixlore.dev>
+In-Reply-To: <279921@nixpkgs.nixlore.dev>
+References: <279921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280045#pullrequestreview-1813694239
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279921
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe not fully on topic for this PR: you could also consider to convert the packages to split output. This would save some space in the run time closure (and make caching more efficient).
-e.g. add `outputs = [ "out" "dev" ];`
+Merged into master as eac41319b4bfb130f6143e138fc3af40b01cdffe.

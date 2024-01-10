@@ -1,15 +1,27 @@
-From: "maglore9900" <maglore9900@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fix version in package `ollama`
-Date: Wed, 10 Jan 2024 13:17:46 +0000
-Message-ID: <275422.c1884835028@nixpkgs.nixlore.dev>
-In-Reply-To: <275422@nixpkgs.nixlore.dev>
-References: <275422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [RFC 140 2a] `pkgs/by-name`: Enforce for new packages
+Date: Wed, 10 Jan 2024 18:30:10 +0000
+Message-ID: <275539.rc1447773976@nixpkgs.nixlore.dev>
+In-Reply-To: <275539.rc1446686252@nixpkgs.nixlore.dev>
+References: <275539@nixpkgs.nixlore.dev> <275539.rc1446686252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275422#issuecomment-1884835028
-X-GitHub-Login: maglore9900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275539#discussion_r1447773976
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elohmeier can you explain the fix? I just installed ollama from unstable packages, and have the same issue, version is 0.0.0 and that causes a ton of issues
+> diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.nix b/pkgs/test/nixpkgs-check-by-name/src/eval.nix
+> @@ -79,15 +79,34 @@ let
+> [...]
+> +          else
+> +            { EvalFailure = null; };
+> +      }
+> +    ]
+> +  ) (builtins.attrNames (builtins.removeAttrs pkgs attrs));
+>  in
+> -attrInfos
+> +byNameAttrs ++ nonByNameAttrs
+
+Doesn't matter much, but it makes the resulting error ordering a bit nicer, I adjusted it now to always sort it in https://github.com/NixOS/nixpkgs/pull/275539/commits/cbff02834f3c0a1daa3502566fcf19433f9ca214 :)

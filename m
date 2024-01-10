@@ -1,77 +1,15 @@
-From: "Reed" <mrnitsuj1@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adwsteamgtk: init at 0.6.9
-Date: Wed, 10 Jan 2024 19:48:24 +0000
-Message-ID: <280103.patch.4e949b80155c@nixpkgs.nixlore.dev>
-In-Reply-To: <280103@nixpkgs.nixlore.dev>
-References: <280103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] lbry: 0.53.8 -> 0.53.9
+Date: Wed, 10 Jan 2024 19:50:55 +0000
+Message-ID: <280056.merged.1704916255@nixpkgs.nixlore.dev>
+In-Reply-To: <280056@nixpkgs.nixlore.dev>
+References: <280056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280103/commits/4e949b80155c45de77ea8e0b4fb34fced07ced75
-X-GitHub-Login: reedrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280056
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/adwsteamgtk/package.nix | 52 +++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/ad/adwsteamgtk/package.nix
-
-diff --git a/pkgs/by-name/ad/adwsteamgtk/package.nix b/pkgs/by-name/ad/adwsteamgtk/package.nix
-new file mode 100644
-index 000000000000..f40843624fa8
---- /dev/null
-+++ b/pkgs/by-name/ad/adwsteamgtk/package.nix
-@@ -0,0 +1,52 @@
-+{ blueprint-compiler
-+, desktop-file-utils
-+, fetchFromGitHub
-+, lib
-+, libadwaita
-+, libportal-gtk4
-+, meson
-+, ninja
-+, python3Packages
-+, wrapGAppsHook4
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "adwsteamgtk";
-+  version = "0.6.9";
-+  # built with meson, not a python format
-+  format = "other";
-+
-+  src = fetchFromGitHub {
-+    owner = "Foldex";
-+    repo = "AdwSteamGtk";
-+    rev = "v${version}";
-+    hash = "sha256-aHJxgSb7oZTRrfFVYdLimwhSGzdRjGf7dGTRA+ANQiM=";
-+  };
-+
-+  buildInputs = [
-+    libadwaita
-+    libportal-gtk4
-+  ];
-+
-+  nativeBuildInputs = [
-+    blueprint-compiler
-+    desktop-file-utils
-+    meson
-+    ninja
-+    wrapGAppsHook4
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    packaging
-+    pygobject3
-+  ];
-+
-+  meta = {
-+    description = "A simple Gtk wrapper for Adwaita-for-Steam";
-+    homepage = "https://github.com/Foldex/AdwSteamGtk";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.reedrw ];
-+    mainProgram = "adwaita-steam-gtk";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+Merged into release-23.11 as 81a7f8b2fbe84a08fd3739c5f2f6a5b41d519104.

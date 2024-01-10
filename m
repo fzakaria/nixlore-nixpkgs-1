@@ -1,65 +1,116 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/34] cudaPackages: enable cross-compilation (take two)
-Date: Wed, 10 Jan 2024 02:36:41 +0000
-Message-ID: <279952@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/34] gcc: link $lib/lib -> $lib/$targetConfig correctly and consistently
+Date: Wed, 10 Jan 2024 02:36:42 +0000
+Message-ID: <279952.patch.cbcc890193b8@nixpkgs.nixlore.dev>
+In-Reply-To: <279952@nixpkgs.nixlore.dev>
+References: <279952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952/commits/cbcc890193b86fcd2b417cc83987b261e4d26beb
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [!Important]
->
-> This PR includes changes which have not yet been merged into `master`. It should not be merged prior to them:
->
-> - #296219
->   - NOTE: This PR targeted `staging` and must be merged into `master` before merging.
-> - #281371
+When native-compiling, gcc will install libraries into:
 
-## Description of changes
+  /nix/store/...-$targetConfig-gcc-$version-lib/lib
 
-#275560 brings in a bunch of additional work that I thought needed to be coupled with support for cross-compilation, but over the break I decided to revisit this. Maybe it doesn't need to be coupled -- this is a second attempt at enabled cross-compilation for cudaPackages.
+When cross-compiling, gcc will install libraries into:
 
-Of note, both `cuda-modules/setup-hooks/extension.nix` and `cuda-modules/cuda/overrides.nix` have been refactored. They are now attribute sets of functions which are invoked with `callPackage` to create setup hooks and package overrides, respectively. The move to using `final.callPackage` rather than retrieving required packages directly from `final` allows us to use the `__spliced` attribute on derivations when cross-compiling to ensure we're selecting the correct version of a package.
+  /nix/store/...-$targetConfig-gcc-$version-lib/$targetConfig
 
-When adding packages to `nativeBuildInputs` or `buildInputs`, splicing (largely) happens automatically. That is, there is no need to manually specify which splice a package should be drawn from. Additionally, the default package set the `callPackage` arguments are drawn from, `pkgs` (aka `pkgsHostTarget`), helps minimize breakage. However, there are places where we *do* need to specify the splice to use:
+When cross-compiling, we intended to create a link from $lib/lib to
+$lib/$targetConfig, so that downstream users can always safely
+assume that "${lib.getLib stdenv.cc.cc}/lib" is where the gcc
+libraries are, regardless of whether `stdenv.cc.cc` is a cross
+compiler or a native compiler.
 
-- Using specific package outputs: splices must be manually inserted prior to using a particular output of a package, as otherwise the output will be drawn from the splice corresponding to `pkgs` (which is to say `pkgsHostTarget`).
-- Phases: any usage of a package supplied by `nativeBuildInputs` in `pre/post` phases should be spliced so the correct package is made available.
-- Flags: any usage of a package supplied by `nativeBuildInputs` in a `*Flags`-style argument should be spliced, again to ensure the correct package is made available and that the default (`pkgs`) splice isn't used instead.
+Unfortunately, there were two problems with how we were trying to
+create these links:
 
-## Things done
+1. The link would be created only when `enableLibGccOutput==true`
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+2. The link was being created from the incorrect source
+   `$lib/lib/lib` instead of `$lib/lib`.
 
+Both of these mistakes are my fault.  This commit corrects them by
+creating the link using `ln -Ts` (which is more predictable) and by
+creating the link from `gcc/common/builder.nix` rather than from
+`gcc/common/libgcc.nix`.
 ---
+ pkgs/development/compilers/gcc/common/builder.nix | 8 ++++++++
+ pkgs/development/compilers/gcc/common/libgcc.nix  | 4 ----
+ pkgs/development/compilers/gcc/default.nix        | 4 +++-
+ 3 files changed, 11 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/279952
-base-commit: d729632b6fce2883fbe8ef839caf5a7ce63ef3fe
+diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
+index 98525b5e237e..25c564633865 100644
+--- a/pkgs/development/compilers/gcc/common/builder.nix
++++ b/pkgs/development/compilers/gcc/common/builder.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , enableMultilib
++, targetConfig
+ }:
+ 
+ let
+@@ -196,6 +197,13 @@ originalAttrs: (stdenv.mkDerivation (finalAttrs: originalAttrs // {
+     mkdir -p "$out/''${targetConfig}/lib"
+     mkdir -p "''${!outputLib}/''${targetConfig}/lib"
+   '' +
++  # if cross-compiling, link from $lib/lib to $lib/${targetConfig}.
++  # since native-compiles have $lib/lib as a directory (not a
++  # symlink), this ensures that in every case we can assume that
++  # $lib/lib contains the .so files
++  lib.optionalString (with stdenv; targetPlatform.config != hostPlatform.config) ''
++    ln -Ts "''${!outputLib}/''${targetConfig}/lib" $lib/lib
++  '' +
+   # Make `lib64` symlinks to `lib`.
+   lib.optionalString (!enableMultilib && stdenv.hostPlatform.is64bit && !stdenv.hostPlatform.isMips64n32) ''
+     ln -s lib "$out/''${targetConfig}/lib64"
+diff --git a/pkgs/development/compilers/gcc/common/libgcc.nix b/pkgs/development/compilers/gcc/common/libgcc.nix
+index c8342ae90054..a7de840adc8d 100644
+--- a/pkgs/development/compilers/gcc/common/libgcc.nix
++++ b/pkgs/development/compilers/gcc/common/libgcc.nix
+@@ -83,10 +83,6 @@ in
+     lib.optionalString (!langC) ''
+       rm -f $out/lib/libgcc_s.so*
+     ''
+-    + lib.optionalString (hostPlatform != targetPlatform) ''
+-      mkdir -p $lib/lib/
+-      ln -s ${targetPlatformSlash}lib $lib/lib
+-    ''
+ 
+     # TODO(amjoseph): remove the `libgcc_s.so` symlinks below and replace them
+     # with a `-L${gccForLibs.libgcc}/lib` in cc-wrapper's
+diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
+index cc3546bed22c..0144ab4cfff9 100644
+--- a/pkgs/development/compilers/gcc/default.nix
++++ b/pkgs/development/compilers/gcc/default.nix
+@@ -103,6 +103,7 @@ let inherit version;
+     disableBootstrap = atLeast11 && !stdenv.hostPlatform.isDarwin && (atLeast12 -> !profiledCompiler);
+ 
+     inherit (stdenv) buildPlatform hostPlatform targetPlatform;
++    targetConfig = if targetPlatform != hostPlatform then targetPlatform.config else null;
+ 
+     patches = callFile ./patches {};
+ 
+@@ -124,6 +125,7 @@ let inherit version;
+         buildPlatform
+         hostPlatform
+         targetPlatform
++        targetConfig
+         patches
+         crossMingw
+         stageNameAddon
+@@ -329,7 +331,7 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
+     ++ optional (is7 && targetPlatform.isAarch64) "--enable-fix-cortex-a53-843419"
+     ++ optional (is7 && targetPlatform.isNetBSD) "--disable-libcilkrts";
+ 
+-  targetConfig = if targetPlatform != hostPlatform then targetPlatform.config else null;
++  inherit targetConfig;
+ 
+   buildFlags =
+     # we do not yet have Nix-driven profiling

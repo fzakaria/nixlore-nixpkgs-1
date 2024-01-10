@@ -1,19 +1,15 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: 0.30.8 -> 0.31.1
-Date: Wed, 10 Jan 2024 13:36:42 +0000
-Message-ID: <279757.r1813243348@nixpkgs.nixlore.dev>
-In-Reply-To: <279757@nixpkgs.nixlore.dev>
-References: <279757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.dm-haiku: 0.10.0 -> 0.11.0
+Date: Wed, 10 Jan 2024 13:41:05 +0000
+Message-ID: <279901.c1884872437@nixpkgs.nixlore.dev>
+In-Reply-To: <279901@nixpkgs.nixlore.dev>
+References: <279901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279757#pullrequestreview-1813243348
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279901#issuecomment-1884872437
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM, thanks :smile:
-
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+Really nice fix and update, LGTM

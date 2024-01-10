@@ -1,146 +1,53 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.jinja2: refactor
-Date: Wed, 10 Jan 2024 23:50:03 +0000
-Message-ID: <280144.patch.0c56aff1f27d@nixpkgs.nixlore.dev>
-In-Reply-To: <280144@nixpkgs.nixlore.dev>
-References: <280144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-23.11] readline: Temporarily use older version of the patch
+Date: Wed, 10 Jan 2024 23:56:18 +0000
+Message-ID: <280145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280144/commits/0c56aff1f27dd769f38866ebdcb7b7e0ee002eb3
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280145
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use pep517 builder
-- Expose babel as i18n extra
-- Update meta
----
- .../python-modules/jinja2/default.nix         | 78 ++++++++++---------
- 1 file changed, 41 insertions(+), 37 deletions(-)
+d6162d7857e76cf07fa5313451e7e8936f894594 did the "proper" work of fixing the MinGW readline build, but won't work without 9cc3559a406209a55b4a78ae473214b378a8a029 which adds upstream-provided patches but is only `staging-23.11`.
 
-diff --git a/pkgs/development/python-modules/jinja2/default.nix b/pkgs/development/python-modules/jinja2/default.nix
-index 836583136daa..1c260e37c7b0 100644
---- a/pkgs/development/python-modules/jinja2/default.nix
-+++ b/pkgs/development/python-modules/jinja2/default.nix
-@@ -9,79 +9,83 @@
- , pytestCheckHook
- , sphinxHook
- , pallets-sphinx-themes
-+, setuptools
- , sphinxcontrib-log-cabinet
- , sphinx-issues
- }:
- 
- buildPythonPackage rec {
--  pname = "Jinja2";
-+  pname = "jinja2";
-   version = "3.1.3";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "Jinja2";
-+    inherit version;
-     hash = "sha256-rIvWVE1Lssl5K/OhWegLuo/afwfoG8Ou1WVDLVklupA=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
--    babel
-     markupsafe
-   ];
- 
-+  passthru.optional-dependencies = {
-+    i18n = [
-+      babel
-+    ];
-+  };
-+
-   # Multiple tests run out of stack space on 32bit systems with python2.
-   # See https://github.com/pallets/jinja/issues/1158
-   doCheck = !stdenv.is32bit;
- 
-   nativeCheckInputs = [
-     pytestCheckHook
--  ];
--
--  pytestFlagsArray = [
--    # Avoid failure due to deprecation warning
--    # Fixed in https://github.com/python/cpython/pull/28153
--    # Remove after cpython 3.9.8
--    "-p no:warnings"
--  ];
-+  ] ++ passthru.optional-dependencies.i18n;
- 
--  passthru = {
--    doc = stdenv.mkDerivation {
--      # Forge look and feel of multi-output derivation as best as we can.
--      #
--      # Using 'outputs = [ "doc" ];' breaks a lot of assumptions.
--      name = "${pname}-${version}-doc";
--      inherit src pname version;
-+  passthru.doc = stdenv.mkDerivation {
-+    # Forge look and feel of multi-output derivation as best as we can.
-+    #
-+    # Using 'outputs = [ "doc" ];' breaks a lot of assumptions.
-+    name = "${pname}-${version}-doc";
-+    inherit src pname version;
- 
--      patches = [
--        # Fix import of "sphinxcontrib-log-cabinet"
--        ./patches/import-order.patch
--      ];
-+    patches = [
-+      # Fix import of "sphinxcontrib-log-cabinet"
-+      ./patches/import-order.patch
-+    ];
- 
--      postInstallSphinx = ''
--        mv $out/share/doc/* $out/share/doc/python$pythonVersion-$pname-$version
--      '';
-+    postInstallSphinx = ''
-+      mv $out/share/doc/* $out/share/doc/python$pythonVersion-$pname-$version
-+    '';
- 
--      nativeBuildInputs = [
--        sphinxHook
--        sphinxcontrib-log-cabinet
--        pallets-sphinx-themes
--        sphinx-issues
--      ];
-+    nativeBuildInputs = [
-+      sphinxHook
-+      sphinxcontrib-log-cabinet
-+      pallets-sphinx-themes
-+      sphinx-issues
-+    ];
- 
--      inherit (python) pythonVersion;
--      inherit meta;
--    };
-+    inherit (python) pythonVersion;
-+    inherit meta;
-   };
- 
-   meta = with lib; {
--    homepage = "https://jinja.palletsprojects.com/";
--    description = "Stand-alone template engine";
-+    changelog = "https://github.com/pallets/jinja/blob/${version}/CHANGES.rst";
-+    description = "Very fast and expressive template engine";
-+    downloadPage = "https://github.com/pallets/jinja";
-+    homepage = "https://jinja.palletsprojects.com";
-     license = licenses.bsd3;
-     longDescription = ''
-       Jinja is a fast, expressive, extensible templating engine. Special
-       placeholders in the template allow writing code similar to Python
-       syntax. Then the template is passed data to render the final document.
--      an optional sandboxed environment.
-     '';
-     maintainers = with maintainers; [ pierron ];
-   };
+The older version of this patch however doesn't rely on p2-p7 so it will work for now. `staging-23.11` will revert this because it does have those patches.
+
+The urgency is because this blocks Nix Windows development.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280145
+base-commit: 2aaf35bc85b2a6f9957fe9df17bcf5f94fbd0e85

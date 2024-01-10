@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pymodbus: 3.5.4 -> 3.6.3
-Date: Wed, 10 Jan 2024 06:46:57 +0000
-Message-ID: <279979.patch.c6fea8090dc1@nixpkgs.nixlore.dev>
-In-Reply-To: <279979@nixpkgs.nixlore.dev>
-References: <279979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 120.0.6099.199 -> 120.0.6099.216
+Date: Wed, 10 Jan 2024 06:51:21 +0000
+Message-ID: <279941.c1884285163@nixpkgs.nixlore.dev>
+In-Reply-To: <279941@nixpkgs.nixlore.dev>
+References: <279941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279979/commits/c6fea8090dc10be6e8ac73e13f336ad702ac8383
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279941#issuecomment-1884285163
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymodbus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 279941` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pymodbus/default.nix b/pkgs/development/python-modules/pymodbus/default.nix
-index 4c6676ae97a0..76477e91158e 100644
---- a/pkgs/development/python-modules/pymodbus/default.nix
-+++ b/pkgs/development/python-modules/pymodbus/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "pymodbus";
--  version = "3.5.4";
-+  version = "3.6.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "pymodbus-dev";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-IgGDYNIRS39t8vHkJSGnDGCTKxpeIYZyedLzyS5pOI0=";
-+    hash = "sha256-1noXyfBiA4lHPJCulOHLnzxWtp2dtZRc0Gl8lLpv6dI=";
-   };
- 
-   nativeBuildInputs = [
+  2 packages failed to build:
+
+- sharedown
+- sitespeed-io
+
+  16 packages built:
+
+- chromium
+- chromium.sandbox
+- fast-cli
+- google-chrome
+- mermaid-cli
+- mermaid-filter
+- netflix
+- percollate
+- playwright-test
+- puppeteer-cli
+- python310Packages.pytest-playwright
+- python310Packages.pytest-playwright.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- vhs
+- wayback
+
+---
+```bash
+# git describe --abbrev=40
+24.05-pre-16957-g2c2cd28d8f3f4e12b38b54507feee565c9f41e2c
+
+# nix-build -A stable nixos/tests/chromium.nix
+/nix/store/879yd1620fz7gf0zdb5gkj8krlr6d422-vm-test-run-chromium-stable
+```

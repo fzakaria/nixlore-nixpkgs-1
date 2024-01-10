@@ -1,69 +1,71 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.pyflakes: 3.1.0 -> 3.2.0
-Date: Wed, 10 Jan 2024 17:28:17 +0000
-Message-ID: <280072.patch.9572f3b4547d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.flake8: 6.1.0 -> 7.0.0
+Date: Wed, 10 Jan 2024 17:28:18 +0000
+Message-ID: <280072.patch.fa797ad1b9e2@nixpkgs.nixlore.dev>
 In-Reply-To: <280072@nixpkgs.nixlore.dev>
 References: <280072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280072/commits/9572f3b4547da5b23a7ee51cf071d0ef8fa1fe43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280072/commits/fa797ad1b9e25a615d3981660ed878c426bf3074
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/PyCQA/pyflakes/blob/3.2.0/NEWS.rst
----
- .../python-modules/pyflakes/default.nix       | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+Diff: https://github.com/PyCQA/flake8/compare/6.1.0...7.0.0
 
-diff --git a/pkgs/development/python-modules/pyflakes/default.nix b/pkgs/development/python-modules/pyflakes/default.nix
-index 2da0f2698685..c0ef2f45f2b7 100644
---- a/pkgs/development/python-modules/pyflakes/default.nix
-+++ b/pkgs/development/python-modules/pyflakes/default.nix
-@@ -1,23 +1,30 @@
- { lib
+Changelog: https://github.com/PyCQA/flake8/blob/7.0.0/docs/source/release-notes/7.0.0.rst
+---
+ .../development/python-modules/flake8/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flake8/default.nix b/pkgs/development/python-modules/flake8/default.nix
+index 7a3bd82a5145..9efb1fab948c 100644
+--- a/pkgs/development/python-modules/flake8/default.nix
++++ b/pkgs/development/python-modules/flake8/default.nix
+@@ -2,6 +2,7 @@
  , buildPythonPackage
  , pythonOlder
--, fetchPypi
-+, fetchFromGitHub
+ , fetchFromGitHub
 +, setuptools
- , pytestCheckHook
- }:
+ , mccabe
+ , pycodestyle
+ , pyflakes
+@@ -10,19 +11,23 @@
  
  buildPythonPackage rec {
-   pname = "pyflakes";
--  version = "3.1.0";
-+  version = "3.2.0";
+   pname = "flake8";
+-  version = "6.1.0";
++  version = "7.0.0";
  
    disabled = pythonOlder "3.8";
  
 -  format = "setuptools";
 +  pyproject = true;
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-oKrgNMRE2wBxqgd5crpHaNQMgw2VOf1Fv0zT+PaZLvw=";
-+  src = fetchFromGitHub {
-+    owner = "PyCQA";
-+    repo = "pyflakes";
-+    rev = version;
-+    hash = "sha256-ouCkkm9OrYob00uLTilqgWsTWfHhzaiZp7sa2C5liqk=";
+   src = fetchFromGitHub {
+     owner = "PyCQA";
+     repo = "flake8";
+     rev = version;
+-    hash = "sha256-N8bufkn1CUREHusVc2mQ1YlNr7lrESEZGmlN68bhgbE=";
++    hash = "sha256-2oVvchDhH3cX90RTIquYLyr+rzHxzQgYA4k4ReTxpH8=";
    };
  
 +  nativeBuildInputs = [
 +    setuptools
 +  ];
 +
-   nativeCheckInputs = [
-     pytestCheckHook
+   propagatedBuildInputs = [
+     mccabe
+     pycodestyle
+@@ -34,8 +39,8 @@ buildPythonPackage rec {
    ];
-@@ -26,7 +33,7 @@ buildPythonPackage rec {
  
    meta = with lib; {
-     homepage = "https://github.com/PyCQA/pyflakes";
--    changelog = "https://github.com/PyCQA/pyflakes/blob/${version}/NEWS.rst";
-+    changelog = "https://github.com/PyCQA/pyflakes/blob/${src.rev}/NEWS.rst";
-     description = "A simple program which checks Python source files for errors";
+-    description = "Flake8 is a wrapper around pyflakes, pycodestyle and mccabe.";
+-    homepage = "https://github.com/pycqa/flake8";
++    description = "The modular source code checker: pep8, pyflakes and co";
++    homepage = "https://github.com/PyCQA/flake8";
      license = licenses.mit;
      maintainers = with maintainers; [ dotlambda ];
+     mainProgram = "flake8";

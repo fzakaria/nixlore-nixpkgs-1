@@ -1,15 +1,15 @@
-From: "haskelious" <haskelious@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quartus-prime-lite: 20.1.1.720 -> 22.1std.2.922
-Date: Wed, 10 Jan 2024 21:28:17 +0000
-Message-ID: <277610.c1885762127@nixpkgs.nixlore.dev>
-In-Reply-To: <277610@nixpkgs.nixlore.dev>
-References: <277610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-meet-prosody: 1.0.7658 -> 1.0.7712
+Date: Wed, 10 Jan 2024 21:37:41 +0000
+Message-ID: <278029.merged.1704922661@nixpkgs.nixlore.dev>
+In-Reply-To: <278029@nixpkgs.nixlore.dev>
+References: <278029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277610#issuecomment-1885762127
-X-GitHub-Login: haskelious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278029
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Herschenglime see https://github.com/NixOS/nixpkgs/pull/280121 if you'd like to test
+Merged into master as 15796e3fdb1de7dfd261c0f9c77b683f7823c9ee.

@@ -1,42 +1,70 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] apptainer: allow --nvccli with read-only images
-Date: Wed, 10 Jan 2024 17:45:40 +0000
-Message-ID: <280076.patch.c76883f955eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] apptainer: add a cuda test
+Date: Wed, 10 Jan 2024 17:45:41 +0000
+Message-ID: <280076.patch.231aca2b973e@nixpkgs.nixlore.dev>
 In-Reply-To: <280076@nixpkgs.nixlore.dev>
 References: <280076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280076/commits/c76883f955ebf8b6a6a8194febfbcc2f453ac819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280076/commits/231aca2b973e4f82703303fb3d4dce692d0aa4ee
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 07305dff4f2de16df1532e846d1365b3660146ac)
+(cherry picked from commit 0c4fe1f45241fee18ce1a33d2a8a3dfdba611cbb)
 ---
- pkgs/applications/virtualization/singularity/generic.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../virtualization/singularity/generic.nix    | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
 diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
-index 9f17dc8eb03d..ab789de0221d 100644
+index ab789de0221d..6fd2905d9d4e 100644
 --- a/pkgs/applications/virtualization/singularity/generic.nix
 +++ b/pkgs/applications/virtualization/singularity/generic.nix
-@@ -175,11 +175,18 @@ in
-     if [[ ! -e .git || ! -e VERSION ]]; then
-       echo "${version}" > VERSION
-     fi
-+
-     # Patch shebangs for script run during build
-     patchShebangs --build "$configureScript" makeit e2e scripts mlocal/scripts
-+
-     # Patching the hard-coded defaultPath by prefixing the packages in defaultPathInputs
-     substituteInPlace cmd/internal/cli/actions.go \
-       --replace "defaultPath = \"${defaultPathOriginal}\"" "defaultPath = \"''${defaultPathInputs// /\/bin:}''${defaultPathInputs:+/bin:}${defaultPathOriginal}\""
-+
-+    substituteInPlace internal/pkg/util/gpu/nvidia.go \
-+      --replace \
-+        'return fmt.Errorf("/usr/bin not writable in the container")' \
-+        ""
-   '';
- 
-   postConfigure = ''
+@@ -33,6 +33,7 @@ in
+ , which
+   # Build inputs
+ , bash
++, callPackage
+ , conmon
+ , coreutils
+ , cryptsetup
+@@ -271,5 +272,38 @@ in
+         singularity = finalAttrs.finalPackage;
+       };
+     };
++    gpuChecks = lib.optionalAttrs (projectName == "apptainer") {
++      # Should be in tests, but Ofborg would skip image-hello-cowsay because
++      # saxpy is unfree.
++      image-saxpy = callPackage
++        ({ singularity-tools, cudaPackages }:
++          singularity-tools.buildImage {
++            name = "saxpy";
++            contents = [ cudaPackages.saxpy ];
++            memSize = 2048;
++            diskSize = 2048;
++            singularity = finalAttrs.finalPackage;
++          })
++        { };
++      saxpy =
++        callPackage
++          ({ runCommand, writeShellScriptBin }:
++            let
++              unwrapped = writeShellScriptBin "apptainer-cuda-saxpy"
++                ''
++                  ${lib.getExe finalAttrs.finalPackage} exec --nv $@ ${finalAttrs.passthru.gpuChecks.image-saxpy} saxpy
++                '';
++            in
++            runCommand "run-apptainer-cuda-saxpy"
++              {
++                requiredSystemFeatures = [ "cuda" ];
++                nativeBuildInputs = [ unwrapped ];
++                passthru = { inherit unwrapped; };
++              }
++              ''
++                apptainer-cuda-saxpy
++              '')
++          { };
++    };
+   };
+ })

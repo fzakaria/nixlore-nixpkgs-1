@@ -1,15 +1,15 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: crowdsec-firewall-bouncer-iptables
-Date: Wed, 10 Jan 2024 22:09:15 +0000
-Message-ID: <279874.c1885820096@nixpkgs.nixlore.dev>
-In-Reply-To: <279874@nixpkgs.nixlore.dev>
-References: <279874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clang6Stdenv, clang-tools_6, clang_6, lld_6, lldb_6, llvm_6: remove
+Date: Wed, 10 Jan 2024 22:11:42 +0000
+Message-ID: <279581.merged.1704924702@nixpkgs.nixlore.dev>
+In-Reply-To: <279581@nixpkgs.nixlore.dev>
+References: <279581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279874#issuecomment-1885820096
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279581
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*[Related self-promotion here] I made a fail2ban rewrite that aims at being much saner to configure and faster. See [nixpkgs PR](https://github.com/NixOS/nixpkgs/pull/272264) / [blog article](https://blog.ppom.me/en-reaction/) / [repo](https://framagit.org/ppom/reaction) [/end]*
+Merged into master as 0373b68de5bc06489c9ea4694f72e5013b08e45e.

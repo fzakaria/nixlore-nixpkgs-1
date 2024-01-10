@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlantis: 0.22.3 -> 0.27.0
-Date: Wed, 10 Jan 2024 14:44:28 +0000
-Message-ID: <279776.merged.1704897868@nixpkgs.nixlore.dev>
-In-Reply-To: <279776@nixpkgs.nixlore.dev>
-References: <279776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-23.11] checkpointBuildTools: init
+Date: Wed, 10 Jan 2024 14:45:45 +0000
+Message-ID: <279953.c1884985214@nixpkgs.nixlore.dev>
+In-Reply-To: <279953@nixpkgs.nixlore.dev>
+References: <279953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279776
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279953#issuecomment-1884985214
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94cc01284c60427994e1eaf7b66f72079ce9f8cf.
+@ofborg build tests.checkpointBuildTools

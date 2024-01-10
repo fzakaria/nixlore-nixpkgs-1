@@ -1,19 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] zed-sans: init at 1.2.0, zed-mono: init at 1.2.0
-Date: Wed, 10 Jan 2024 12:42:33 +0000
-Message-ID: <279930.c1884780698@nixpkgs.nixlore.dev>
-In-Reply-To: <279930@nixpkgs.nixlore.dev>
-References: <279930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildHomeAssistantComponent: fix readme syntax
+Date: Wed, 10 Jan 2024 12:43:59 +0000
+Message-ID: <280024.merged.1704890639@nixpkgs.nixlore.dev>
+In-Reply-To: <280024@nixpkgs.nixlore.dev>
+References: <280024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279930#issuecomment-1884780698
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280024
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Too huge diff file. You did something very wrong.
-
-Please restart.
-
-P.S.: are you in the Brazilian/Portuguese Nixpkgs group on Matrix/Telegram?
+Merged into master as 624664504279e5fd54883a3559daba4af7f87d1f.

@@ -1,73 +1,47 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newcomputermodern: init at 5.1
-Date: Wed, 10 Jan 2024 15:42:06 +0000
-Message-ID: <280060.patch.dc28dea4a10e@nixpkgs.nixlore.dev>
-In-Reply-To: <280060@nixpkgs.nixlore.dev>
-References: <280060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] soundtracker: 1.0.3 -> 1.0.4, use fetchzip
+Date: Wed, 10 Jan 2024 15:45:11 +0000
+Message-ID: <280061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280060/commits/dc28dea4a10e39115c770949ceb1d164a6aa68c7
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280061
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/newcomputermodern/package.nix | 48 +++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/ne/newcomputermodern/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ne/newcomputermodern/package.nix b/pkgs/by-name/ne/newcomputermodern/package.nix
-new file mode 100644
-index 000000000000..6f20905a3089
---- /dev/null
-+++ b/pkgs/by-name/ne/newcomputermodern/package.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, stdenvNoCC
-+, fetchgit
-+, fontforge
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "newcomputermodern";
-+  version = "5.1";
-+
-+  src = fetchgit {
-+    url = "https://git.gnu.org.ua/newcm.git";
-+    rev = finalAttrs.version;
-+    hash = "sha256-a6paSdF754jCp4DePbx2in9316H9EjyrAKOQpyc3hEo=";
-+  };
-+
-+  nativeBuildInputs = [ fontforge ];
-+
-+  dontConfigure = true;
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    for i in sfd/*.sfd; do
-+      fontforge -lang=ff -c \
-+        'Open($1);
-+        Generate($1:r + ".otf");
-+        ' $i;
-+    done
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -m444 -Dt $out/share/fonts/opentype/public sfd/*.otf
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Computer Modern fonts including matching non-latin alphabets";
-+    homepage = "https://ctan.org/pkg/newcomputermodern";
-+    # "The GUST Font License (GFL), which is a free license, legally
-+    # equivalent to the LaTeX Project Public License (LPPL), version 1.3c or
-+    # later." - GUST website
-+    license = lib.licenses.lppl13c;
-+    maintainers = [ lib.maintainers.drupol ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280061
+base-commit: cd8d49773ef6f0eeddd0a58cca68c67ddaa31d5b

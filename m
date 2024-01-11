@@ -1,46 +1,51 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] readline: Temporarily use older version of the patch
-Date: Thu, 11 Jan 2024 00:10:31 +0000
-Message-ID: <280150.patch.6fd65ff4fab6@nixpkgs.nixlore.dev>
-In-Reply-To: <280150@nixpkgs.nixlore.dev>
-References: <280150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uemacs: init at 4.0-unstable-2018-07-19
+Date: Thu, 11 Jan 2024 00:11:01 +0000
+Message-ID: <280151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280150/commits/6fd65ff4fab699179e42bfa76382e0d18e65233d
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280151
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-d6162d7857e76cf07fa5313451e7e8936f894594 did the "proper" work of fixing
-the MinGW readline build, but won't work without
-9cc3559a406209a55b4a78ae473214b378a8a029 which adds upstream-provided
-patches but is only `staging-23.11`.
+## Description of changes
 
-The older version of this patch however doesn't rely on p2-p7 so it will
-work for now. `staging-23.11` will revert this because it does have
-those patches.
+Added the `uemacs` package for a more Torvalds complete distro /j
 
-The urgency is because this blocks Nix Windows development.
+![image](https://github.com/NixOS/nixpkgs/assets/42888162/312b2a17-4914-4a41-a539-30bb896410a3)
 
-(cherry picked from commit cd76713d42c93b125e4b935e9e3a133754056d90)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/readline/8.2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/readline/8.2.nix b/pkgs/development/libraries/readline/8.2.nix
-index 72e3370576e7..274938145ccd 100644
---- a/pkgs/development/libraries/readline/8.2.nix
-+++ b/pkgs/development/libraries/readline/8.2.nix
-@@ -54,9 +54,9 @@ stdenv.mkDerivation rec {
-     })
-     (fetchpatch {
-       name = "0003-fd_set.patch";
--      url = "https://github.com/msys2/MINGW-packages/raw/35830ab27e5ed35c2a8d486961ab607109f5af50/mingw-w64-readline/0003-fd_set.patch";
-+      url = "https://github.com/msys2/MINGW-packages/raw/90e7536e3b9c3af55c336d929cfcc32468b2f135/mingw-w64-readline/0003-fd_set.patch";
-       stripLen = 1;
--      hash = "sha256-UiaXZRPjKecpSaflBMCphI2kqOlcz1JkymlCrtpMng4=";
-+      hash = "sha256-MlsX5JYp1PHD25uuVnDKJWEquegUN3dkj9fhjQX51/M=";
-     })
-     (fetchpatch {
-       name = "0004-locale.patch";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280151
+base-commit: b4ee3c3cc4b63315702e09858f6b517bdd249b3f

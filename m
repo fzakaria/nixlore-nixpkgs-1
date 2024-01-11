@@ -1,29 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scout: init at 0.15.1
+Subject: Re: [PATCH 0/2] Revert "nixVersions.stable: 2.18.1 -> 2.19.2"
 Date: Thu, 11 Jan 2024 23:30:19 +0000
-Message-ID: <280224.rc1449529261@nixpkgs.nixlore.dev>
-In-Reply-To: <280224@nixpkgs.nixlore.dev>
-References: <280224@nixpkgs.nixlore.dev>
+Message-ID: <280324.c1888131254@nixpkgs.nixlore.dev>
+In-Reply-To: <280324@nixpkgs.nixlore.dev>
+References: <280324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280224#discussion_r1449529261
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280324#issuecomment-1888131254
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/scout/default.nix b/pkgs/tools/networking/scout/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-9SimePyBUXXfT4+ZtciQMaoyXpyKi9D3LTwud8QMJ6w=";
-> +  };
-> +
-> +  vendorHash = "sha256-reoE3WNgulREwxoeGFEN1QONZ2q1LHmQF7+iGx0SGTY=";
-> +
-> +  meta = with lib; {
-> +    description = "Lightweight URL fuzzer and spider: Discover a web server's undisclosed files, directories and VHOSTs ";
+> Is it [hydra.nixos.org/build/246116030/nixlog/6](https://hydra.nixos.org/build/246116030/nixlog/6) ? For which there exists an issue [NixOS/nix#9624](https://github.com/NixOS/nix/issues/9624)
+> 
+> Given that there is no wait out of the issue, it definitely warrants a revert.
 
-```suggestion
-    description = "Lightweight URL fuzzer and spider: Discover a web server's undisclosed files, directories and VHOSTs";
-```
+Correct!

@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.gardena-bluetooth: init at 1.4.1
-Date: Thu, 11 Jan 2024 20:18:00 +0000
-Message-ID: <275476.c1887900232@nixpkgs.nixlore.dev>
-In-Reply-To: <275476@nixpkgs.nixlore.dev>
-References: <275476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: install shell completion
+Date: Thu, 11 Jan 2024 21:23:25 +0000
+Message-ID: <275400.r1816731160@nixpkgs.nixlore.dev>
+In-Reply-To: <275400@nixpkgs.nixlore.dev>
+References: <275400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275476#issuecomment-1887900232
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275400#pullrequestreview-1816731160
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275476` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+shell completion for zsh and bash tested with x86_64-linux
 
-- python310Packages.gardena-bluetooth
-- python310Packages.gardena-bluetooth.dist
-- python311Packages.gardena-bluetooth
-- python311Packages.gardena-bluetooth.dist
+Reviewed-by: hax404 <hax404@users.noreply.github.com>

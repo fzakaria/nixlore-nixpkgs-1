@@ -1,33 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update content on dockerTools.buildImage and follow doc conventions
-Date: Thu, 11 Jan 2024 15:46:18 +0000
-Message-ID: <278956.rc1449054332@nixpkgs.nixlore.dev>
-In-Reply-To: <278956.patch.2c9e2b6569d9@nixpkgs.nixlore.dev>
-References: <278956@nixpkgs.nixlore.dev> <278956.patch.2c9e2b6569d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xdg-desktop-portal-hyprland: 1.2.6 -> 1.3.1
+Date: Thu, 11 Jan 2024 15:48:34 +0000
+Message-ID: <278784.r1815911197@nixpkgs.nixlore.dev>
+In-Reply-To: <278784@nixpkgs.nixlore.dev>
+References: <278784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278956#discussion_r1449054332
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278784#pullrequestreview-1815911197
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
-> @@ -36,84 +48,216 @@ buildImage {
-> [...]
-> +
-> +    _Default value:_ `false`.
-> +
-> +`runAsRoot` _optional_
-> +
-> +: A bash script that will run as root inside a VM that contains the existing layers of the base image and the new generated layer (including the files from `copyToRoot`).
-> +  This can be seen as an equivalent of `RUN ...` in a `Dockerfile`.
-> +  A value of `null` means that this step in the image generation process will be skipped.
+Approved.
 
-```suggestion
-  A value of `null` means that this step in the image generation process will be skipped.
-  
-  As an example, to create the file `/foo`, use `runAsRoot = "touch /foo"`.
-```
-
-Or even a fully working example.
+Reviewed-by: uku3lig <uku3lig@users.noreply.github.com>

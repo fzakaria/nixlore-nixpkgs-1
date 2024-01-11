@@ -1,51 +1,93 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport 23.05]: Readline support for Windows
-Date: Thu, 11 Jan 2024 00:10:28 +0000
-Message-ID: <280150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] termcap: init at 1.3.1
+Date: Thu, 11 Jan 2024 00:10:29 +0000
+Message-ID: <280150.patch.a3d9e5205974@nixpkgs.nixlore.dev>
+In-Reply-To: <280150@nixpkgs.nixlore.dev>
+References: <280150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280150/commits/a3d9e5205974081f6c6e83147ff89472984cd399
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backports of #279491, #280099, and #280145 to allow buiding readline for Window without a mass rebuild. (No mass rebuilds is important because another staging merge for 23.05 is not planned.)
-
-This is needed for porting Nix to Windows. It would be very nice to just bump Nix to 23.11, but other issues are currently blocking that.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 77b22b043cc7a2787e2683bd594020f8a1356972)
 ---
+ pkgs/by-name/te/termcap/package.nix | 67 +++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/te/termcap/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280150
-base-commit: 70bdadeb94ffc8806c0570eb5c2695ad29f0e421
+diff --git a/pkgs/by-name/te/termcap/package.nix b/pkgs/by-name/te/termcap/package.nix
+new file mode 100644
+index 000000000000..6382ade90ea7
+--- /dev/null
++++ b/pkgs/by-name/te/termcap/package.nix
+@@ -0,0 +1,67 @@
++{ lib
++, stdenv
++, fetchurl
++, fetchpatch
++, autoreconfHook
++, enableStatic ? stdenv.hostPlatform.isStatic
++, enableShared ? !stdenv.hostPlatform.isStatic
++}:
++
++stdenv.mkDerivation rec {
++  pname = "termcap";
++  version = "1.3.1";
++
++  src = fetchurl {
++    url = "mirror://gnu/termcap/termcap-${version}.tar.gz";
++    hash = "sha256-kaDiLlOHykRntbyxjt8cUbkwJi/UZtX9o5bdnSZxkQA=";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "0001-tparam-replace-write-with-fprintf.patch";
++      url = "https://github.com/msys2/MINGW-packages/raw/c6691ad1bd9d4c6823a18068ca0683c3e32ea005/mingw-w64-termcap/0001-tparam-replace-write-with-fprintf.patch";
++      hash = "sha256-R9XaLfa8fzQBt+M+uA1AFTvKYCeOWLUD/7GViazXwto=";
++    })
++  ];
++
++  outputs = [ "out" "dev" ];
++
++  enableParallelBuilding = true;
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ autoreconfHook ];
++
++  makeFlags = [
++    "AR=${stdenv.cc.targetPrefix}ar"
++  ];
++
++  env.NIX_CFLAGS_COMPILE = toString ([
++    "-DSTDC_HEADERS"
++  ] ++ lib.optionals stdenv.cc.isClang [
++    "-Wno-implicit-function-declaration"
++  ]);
++
++  # Library only statically links by default
++  postInstall = lib.optionalString (!enableStatic) ''
++    rm $out/lib/libtermcap.a
++  '' + lib.optionalString enableShared (let
++    libName = "lib${pname}${stdenv.hostPlatform.extensions.sharedLibrary}";
++    impLibName = "lib${pname}.dll.a";
++    winImpLib = lib.optionalString stdenv.hostPlatform.isWindows
++      "-Wl,--out-implib,${impLibName}";
++  in ''
++    ${stdenv.cc.targetPrefix}cc -shared -o ${libName} termcap.o tparam.o version.o ${winImpLib}
++    install -Dm644 ${libName} $out/lib
++  '' + lib.optionalString stdenv.hostPlatform.isWindows ''
++    install -Dm644 ${impLibName} $out/lib
++  '');
++
++  meta = {
++    description = "Terminal feature database";
++    homepage = "https://www.gnu.org/software/termutils/";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ wegank ];
++    platforms = lib.platforms.all;
++  };
++}

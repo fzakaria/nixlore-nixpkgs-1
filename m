@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jmglov" <jmglov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netproxrc: init at 1.1.0
-Date: Wed, 10 Jan 2024 23:05:25 +0000
-Message-ID: <267413.c1885887026@nixpkgs.nixlore.dev>
-In-Reply-To: <267413@nixpkgs.nixlore.dev>
-References: <267413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] protonvpn-gui: 1.12.0 -> 4.1.0-unstable-2023-10-25, protonvpn-gui_legacy: init at 1.12.0
+Date: Thu, 11 Jan 2024 07:29:11 +0000
+Message-ID: <267259.c1886449424@nixpkgs.nixlore.dev>
+In-Reply-To: <267259@nixpkgs.nixlore.dev>
+References: <267259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267413#issuecomment-1885887026
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267259#issuecomment-1886449424
+X-GitHub-Login: jmglov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Unfortunately, neither of those suggestions worked. Adding the extra config for gnome-keyring didn't resolve the "Secret Service daemon not running" issue, and adding `programs.protonvpn-gui' resulted in the following:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3252
+```
+       error: The option `programs.protonvpn-gui' does not exist. Definition values:
+       - In `/etc/nixos/configuration.nix':                                                                                                                               
+           {                                                                         
+             enable = true;                                                                                                                                               
+           }                                                                                                                                                              
+```

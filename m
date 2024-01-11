@@ -1,50 +1,59 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mupdf-headless: init at 1.23.6
-Date: Thu, 11 Jan 2024 14:18:20 +0000
-Message-ID: <280285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mupdf-headless: init at 1.23.6
+Date: Thu, 11 Jan 2024 14:18:21 +0000
+Message-ID: <280285.patch.98237a67c733@nixpkgs.nixlore.dev>
+In-Reply-To: <280285@nixpkgs.nixlore.dev>
+References: <280285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280285/commits/98237a67c733e5ed513d891907dd38b7e23c031f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-See https://github.com/NixOS/nixpkgs/pull/279687
-
-cc @toonn who added `desktopToDarwinBundle` in https://github.com/NixOS/nixpkgs/commit/5c4f57cc5720ca7c4a500d6dc672208fe191564a
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/mupdf/default.nix | 5 +++--
+ pkgs/top-level/all-packages.nix          | 4 ++++
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280285
-base-commit: 6bc8054a446ba069d9dfb7dce2817fac1b16e858
+diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+index 7e172f279d44..b2c2335db0b2 100644
+--- a/pkgs/applications/misc/mupdf/default.nix
++++ b/pkgs/applications/misc/mupdf/default.nix
+@@ -98,9 +98,10 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkg-config ]
+     ++ lib.optional (enableGL || enableX11) copyDesktopItems
++    ++ lib.optional (stdenv.isDarwin && (enableGL || enableX11)) desktopToDarwinBundle
+     ++ lib.optionals (enableCxx || enablePython) [ python3 python3.pkgs.setuptools python3.pkgs.libclang ]
+     ++ lib.optionals (enablePython) [ which swig ]
+-    ++ lib.optionals stdenv.isDarwin [ desktopToDarwinBundle fixDarwinDylibNames xcbuild ];
++    ++ lib.optionals stdenv.isDarwin [ fixDarwinDylibNames xcbuild ];
+ 
+   buildInputs = [ freetype harfbuzz openjpeg jbig2dec libjpeg gumbo ]
+     ++ lib.optionals enableX11 [ libX11 libXext libXi libXrandr ]
+@@ -126,7 +127,7 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
+-  desktopItems = [
++  desktopItems = lib.optionals (enableGL || enableX11) [
+     (makeDesktopItem {
+       name = pname;
+       desktopName = pname;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8774ebe1cb6e..6fffc03c5e46 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34236,6 +34236,10 @@ with pkgs;
+   };
+ 
+   mupdf = callPackage ../applications/misc/mupdf { };
++  mupdf-headless = mupdf.override {
++    enableX11 = false;
++    enableGL = false;
++  };
+   mupdf_1_17 = callPackage ../applications/misc/mupdf/1.17 { };
+ 
+   muso = callPackage ../applications/audio/muso {

@@ -1,55 +1,47 @@
-From: "aarontrom" <aarontrom@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Friendica
-Date: Thu, 11 Jan 2024 23:00:42 +0000
-Message-ID: <280374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deno: 1.39.1 -> 1.39.2
+Date: Thu, 11 Jan 2024 23:01:29 +0000
+Message-ID: <280375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280374
-X-GitHub-Login: aarontrom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280375
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-A Decentralized Social Network
+## Things done
 
-**Decentralization**
-
-- Decentralized architecture with no central authority or ownership.
-- Relationships can be made across any compatible system, creating a network of Internet scale made up of smaller sites.
-- Seamless wall-to-wall posts and remote comments, even across different network nodes.
-
-**Privacy**
-
-- Access lists for every item.
-- Private conversation groups — on these pages all communications are restricted to group members.
-- One-to-one private messaging on supported protocols.
-- Optionally "expire" old content after a certain period of time.
-- Download your personal data. It all belongs to you.
-
-
-**Interoperability**
-
-- Built-in support for ActivityPub (e.g. Funkwhale, Hubzilla, Mastodon, Pleroma, Pixelfed), OStatus (e.g. StatusNet, GNU social, Quitter) and diaspora* protocols.
-- Support for email contacts and communications (two-way) via IMAP4rev1/ESMTP.
-- Import arbitrary websites and blogs into your social stream via RSS/Atom feeds.
-- Support for other services via plugins.
-
-**Metadata**
-
-* homepage URL: https://friendi.ca/
-* source URL: https://github.com/friendica/friendica
-* license:  AGPL-3.0 license 
-* platforms: linux,
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-I will try to work on that too, but so far I don't have the skills and time yet to create a Nix package for Friendica.
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/280374
+GitHub: https://github.com/NixOS/nixpkgs/pull/280375
+base-commit: 51f399ec47c082d678261883095bb8ad552e6500

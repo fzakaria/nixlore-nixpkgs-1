@@ -1,34 +1,33 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tomcat9: 9.0.83 -> 9.0.85
-Date: Thu, 11 Jan 2024 11:55:20 +0000
-Message-ID: <280264.patch.216ee31f71ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tomcat10: 10.1.16 -> 10.1.18
+Date: Thu, 11 Jan 2024 11:55:21 +0000
+Message-ID: <280264.patch.728d3cbffbf8@nixpkgs.nixlore.dev>
 In-Reply-To: <280264@nixpkgs.nixlore.dev>
 References: <280264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280264/commits/216ee31f71ad477cf4ccc44287659bfa1319b299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280264/commits/728d3cbffbf89009a61ec93b48b4ecf432fb0d62
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://tomcat.apache.org/tomcat-9.0-doc/changelog.html#Tomcat_9.0.85_(remm)
+https://tomcat.apache.org/tomcat-10.1-doc/changelog.html#Tomcat_10.1.18_(schultz)
 ---
  pkgs/servers/http/tomcat/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 3ff672692e7b..d56cd37fb984 100644
+index d56cd37fb984..fdbafa313dc7 100644
 --- a/pkgs/servers/http/tomcat/default.nix
 +++ b/pkgs/servers/http/tomcat/default.nix
-@@ -39,8 +39,8 @@ let
- 
- in {
-   tomcat9 = common {
--    version = "9.0.83";
--    hash = "sha256-dgktroncHzrm3RFATWSFJ2GkAfGM03PJO1/37yzk+Qo=";
-+    version = "9.0.85";
-+    hash = "sha256-oYdNXi5yADqBJ25alSAASsoRPxNfyEEzQim2j20luh4=";
+@@ -44,7 +44,7 @@ in {
    };
  
    tomcat10 = common {
+-    version = "10.1.16";
+-    hash = "sha256-QysLmKN3RQ8TuaR7gup9947QvPLuS3WRgrTH/cH+WEE=";
++    version = "10.1.18";
++    hash = "sha256-baC0y9MUDmSocZot4ZwgvzkC0mShQqgWrFUq4hat4xE=";
+   };
+ }

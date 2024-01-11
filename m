@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] julia_110: init at 1.10.0
-Date: Thu, 11 Jan 2024 16:35:07 +0000
-Message-ID: <280153.c1887539837@nixpkgs.nixlore.dev>
-In-Reply-To: <280153@nixpkgs.nixlore.dev>
-References: <280153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.17.0 -> 0.17.1
+Date: Thu, 11 Jan 2024 16:35:27 +0000
+Message-ID: <280300.r1816011434@nixpkgs.nixlore.dev>
+In-Reply-To: <280300@nixpkgs.nixlore.dev>
+References: <280300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280153#issuecomment-1887539837
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280300#pullrequestreview-1816011434
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Technically 1.9 is also EOL, but we can keep it for a little longer in case there are issues with 1.10.
+Approved.
+
+LGTM! Tested basic functionality
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

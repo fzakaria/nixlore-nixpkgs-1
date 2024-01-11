@@ -1,15 +1,15 @@
-From: "crabdancing" <crabdancing@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS with systemd-boot results in "security hole" warnings
-Date: Thu, 11 Jan 2024 18:39:02 +0000
-Message-ID: <279362.c1887748085@nixpkgs.nixlore.dev>
-In-Reply-To: <279362@nixpkgs.nixlore.dev>
-References: <279362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] martyr: remove
+Date: Thu, 11 Jan 2024 19:35:35 +0000
+Message-ID: <279424.merged.1705001735@nixpkgs.nixlore.dev>
+In-Reply-To: <279424@nixpkgs.nixlore.dev>
+References: <279424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279362#issuecomment-1887748085
-X-GitHub-Login: crabdancing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279424
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really don't recall. It's just the fix that was in my system flake module for orchestrating boot processes. If `umask` is equivalent to `fmask`/`dmask`, then it makes sense to use that -- although I do tend to prefer to be explicit about user/group ownership wherever possible.
+Merged into master as bfc38653369649ad316825bc21005c5105599ec2.

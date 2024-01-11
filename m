@@ -1,15 +1,109 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rbspy: 0.18.0 -> 0.18.1
-Date: Thu, 11 Jan 2024 21:01:54 +0000
-Message-ID: <280325.merged.1705006914@nixpkgs.nixlore.dev>
-In-Reply-To: <280325@nixpkgs.nixlore.dev>
-References: <280325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dotnet-sdk_6: 6.0.417 -> 6.0.418, dotnet-sdk_7: 7.0.404 -> 7.0.405, dotnet-sdk_8: 8.0.100 -> 8.0.101
+Date: Thu, 11 Jan 2024 21:02:41 +0000
+Message-ID: <280314.c1887955714@nixpkgs.nixlore.dev>
+In-Reply-To: <280314@nixpkgs.nixlore.dev>
+References: <280314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280325
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280314#issuecomment-1887955714
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c3db949233274749826bf30e84326dcd78bb2b8.
+Result of `nixpkgs-review pr 280314` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  91 packages built:
+
+- ArchiSteamFarm
+- BeatSaberModManager
+- alttpr-opentracker
+- audiobookshelf
+- avalonia-ilspy
+- azure-functions-core-tools
+- bililiverecorder
+- boogie
+- btcpayserver
+- btcpayserver-altcoins
+- certdump
+- csharp-ls
+- dafny
+- denaro
+- depotdownloader
+- discordchatexporter-cli
+- dotnet-aspnetcore
+- dotnet-aspnetcore_7
+- dotnet-aspnetcore_8
+- dotnet-runtime
+- dotnet-runtime_7
+- dotnet-runtime_8
+- dotnet-sdk
+- dotnet-sdk_7
+- dotnet-sdk_8
+- eventstore
+- fable
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- git-credential-manager
+- github-runner
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- ilspycmd
+- inklecate
+- jackett
+- jellyfin
+- jetbrains.rider
+- kavita
+- libation
+- lidarr
+- marksman
+- mqttmultimeter
+- msbuild
+- naps2
+- nbxplorer
+- netcoredbg
+- networkminer
+- nuget-to-nix
+- omnisharp-roslyn
+- openra
+- opentabletdriver
+- openutau
+- osu-lazer
+- pbm
+- pinta
+- pocket-updater-utility
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- ps3-disc-dumper
+- python310Packages.clr-loader
+- python310Packages.clr-loader.dist
+- python310Packages.pythonnet
+- python310Packages.pythonnet.dist
+- python311Packages.clr-loader
+- python311Packages.clr-loader.dist
+- python311Packages.pythonnet
+- python311Packages.pythonnet.dist
+- radarr
+- readarr
+- roslyn
+- ryujinx
+- scarab
+- slskd
+- space-station-14-launcher
+- tone
+- torrentstream
+- vintagestory
+- wasabibackend
+- xivlauncher

@@ -1,25 +1,15 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix: Multiline shebang not working
-Date: Thu, 11 Jan 2024 09:52:03 +0000
-Message-ID: <280033.c1886746463@nixpkgs.nixlore.dev>
-In-Reply-To: <280033@nixpkgs.nixlore.dev>
-References: <280033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fortran tight-binding ecosystem: enable static/dynamic builds depending on hostPlatform
+Date: Thu, 11 Jan 2024 09:52:31 +0000
+Message-ID: <280045.c1886747273@nixpkgs.nixlore.dev>
+In-Reply-To: <280045@nixpkgs.nixlore.dev>
+References: <280045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280033#issuecomment-1886746463
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280045#issuecomment-1886747273
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok thanks, I tried to run the latest nix version via nix shell, but it was of course only in the current shell, while I guess `nix-env nix` would use the system nix. But I have 2 questions:
-
-1. would it be possible to mention the `-S` syntax in the doc that works for any version of nix?
-2. is the construction
-```
-//! ```cargo
-//! [dependencies]
-//! time = "0.1.25"
-//! ```
-```
-documented somewhere?
+Alright, split output has been added to all packages :)

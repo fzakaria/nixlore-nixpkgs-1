@@ -1,19 +1,15 @@
-From: "hax404" <hax404@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] du-dust: 0.8.6 -> 0.9.0
-Date: Thu, 11 Jan 2024 20:59:08 +0000
-Message-ID: <279942.r1816663215@nixpkgs.nixlore.dev>
-In-Reply-To: <279942@nixpkgs.nixlore.dev>
-References: <279942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghorg: add shell completion
+Date: Thu, 11 Jan 2024 21:10:42 +0000
+Message-ID: <279914.merged.1705007442@nixpkgs.nixlore.dev>
+In-Reply-To: <279914@nixpkgs.nixlore.dev>
+References: <279914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279942#pullrequestreview-1816663215
-X-GitHub-Login: hax404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279914
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-works on x86_64-linux
-
-Reviewed-by: hax404 <hax404@users.noreply.github.com>
+Merged into master as 3ea9d4e0a4840fd40abbe98dde0205639c3e1918.

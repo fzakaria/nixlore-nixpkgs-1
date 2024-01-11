@@ -1,15 +1,19 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kyverno: 1.10.5 -> 1.11.3
-Date: Thu, 11 Jan 2024 09:10:24 +0000
-Message-ID: <274644.c1886679760@nixpkgs.nixlore.dev>
-In-Reply-To: <274644@nixpkgs.nixlore.dev>
-References: <274644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitwig-studio: 5.0.11 -> 5.1.2
+Date: Thu, 11 Jan 2024 11:41:19 +0000
+Message-ID: <275012.r1815340891@nixpkgs.nixlore.dev>
+In-Reply-To: <275012@nixpkgs.nixlore.dev>
+References: <275012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274644#issuecomment-1886679760
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275012#pullrequestreview-1815340891
+X-GitHub-Login: Nanotwerp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/280222 should supersede this.
+Approved.
+
+LGTM!
+
+Reviewed-by: Nanotwerp <Nanotwerp@users.noreply.github.com>

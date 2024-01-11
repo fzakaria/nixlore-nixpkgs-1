@@ -1,24 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] julia_110: init at 1.10.0
-Date: Thu, 11 Jan 2024 20:14:00 +0000
-Message-ID: <280153.c1887893667@nixpkgs.nixlore.dev>
-In-Reply-To: <280153@nixpkgs.nixlore.dev>
-References: <280153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mupdf-headless: init at 1.23.6
+Date: Thu, 11 Jan 2024 20:16:33 +0000
+Message-ID: <280285.r1816553603@nixpkgs.nixlore.dev>
+In-Reply-To: <280285@nixpkgs.nixlore.dev>
+References: <280285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280153#issuecomment-1887893667
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280285#pullrequestreview-1816553603
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280153` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  6 packages built:
+Why remove `desktopToDarwinBundle`? Does the package come with an app bundle for macOS nowadays? The build input might not seem used but it brings in a setup-hook.
 
-- cantor
-- julia
-- julia-bin
-- julia_19
-- julia_19-bin
-- labplot
+Making `desktopToDarwinBundle` depend on whether or not it's being built "headless" should be sufficient, no?

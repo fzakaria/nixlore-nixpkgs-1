@@ -1,15 +1,41 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "alsvartr" <alsvartr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-clipboard-rs: init at 0.8.0-unstable-2023-11-27
-Date: Thu, 11 Jan 2024 13:43:37 +0000
-Message-ID: <280271.c1887190717@nixpkgs.nixlore.dev>
-In-Reply-To: <280271@nixpkgs.nixlore.dev>
-References: <280271@nixpkgs.nixlore.dev>
+Subject: sudo-rs: sudo must be owned by uid 0 and have the setuid bit set
+Date: Thu, 11 Jan 2024 13:44:31 +0000
+Message-ID: <280281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280271#issuecomment-1887190717
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280281
+X-GitHub-Login: alsvartr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added `withNativeLibs` allowing you to build it with the `wayland-client` libraries. The native Rust libraries are still the default.
+### Describe the bug
+Hi! I’m trying to switch to new sudo-rs, but unfortunately have this error:
+`sudo-rs: sudo must be owned by uid 0 and have the setuid bit set`
+
+### Steps To Reproduce
+```
+  security.sudo-rs = {
+    enable = true;
+    execWheelOnly = false;
+  };
+```
+
+### Additional context
+```
+which sudo
+/run/wrappers/bin/sudo
+
+ll /run/wrappers/bin/sudo                                                                                                                                                                      
+-r-s--x--x 1 root root 63432 Dec 31 13:16 /run/wrappers/bin/sudo
+
+echo $PATH
+/run/wrappers/bin:/home/alsvartr/.nix-profile/bin:/nix/profile/bin:/home/alsvartr/.local/state/nix/profile/bin:/etc/profiles/per-user/alsvartr/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
+```
+
+
+@nbraud @kirillrdy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/280281

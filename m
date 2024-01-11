@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add shard7
-Date: Thu, 11 Jan 2024 10:17:42 +0000
-Message-ID: <277993.c1886790089@nixpkgs.nixlore.dev>
-In-Reply-To: <277993@nixpkgs.nixlore.dev>
-References: <277993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: remove liff from maintainers
+Date: Thu, 11 Jan 2024 14:02:46 +0000
+Message-ID: <277881.merged.1704981766@nixpkgs.nixlore.dev>
+In-Reply-To: <277881@nixpkgs.nixlore.dev>
+References: <277881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277993#issuecomment-1886790089
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277881
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #280239
+Merged into master as a0430d5fa95360733d1d8b80199ba3d70e86af6d.

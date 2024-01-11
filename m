@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ociTools: Fix invalid cgroup mount option
-Date: Wed, 10 Jan 2024 22:06:54 +0000
-Message-ID: <277154.merged.1704924414@nixpkgs.nixlore.dev>
-In-Reply-To: <277154@nixpkgs.nixlore.dev>
-References: <277154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lua-pam: init at unstable-2015-07-03
+Date: Thu, 11 Jan 2024 04:29:38 +0000
+Message-ID: <277393.merged.1704947378@nixpkgs.nixlore.dev>
+In-Reply-To: <277393@nixpkgs.nixlore.dev>
+References: <277393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277154
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277393
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f709ab9d6a8fe4b3933e3fc3bec9e1646fa857a4.
+Merged into master as cee24249538f7c3d30763bb93575ae680c3d3691.

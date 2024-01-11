@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quartus-prime-lite: add a test
-Date: Thu, 11 Jan 2024 07:31:24 +0000
-Message-ID: <277774.merged.1704958284@nixpkgs.nixlore.dev>
-In-Reply-To: <277774@nixpkgs.nixlore.dev>
-References: <277774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.16.10.668 -> 5.17.1.1840
+Date: Thu, 11 Jan 2024 09:57:15 +0000
+Message-ID: <277831.r1815136429@nixpkgs.nixlore.dev>
+In-Reply-To: <277831@nixpkgs.nixlore.dev>
+References: <277831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277774
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277831#pullrequestreview-1815136429
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f954b9b27a974c0746bcc1faa02559347a00e4d.
+Approved.
+
+Built and tested on `x86_64-linux`
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

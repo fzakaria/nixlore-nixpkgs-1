@@ -1,27 +1,34 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] apptainer: unbreak --nv (userns+nvliblist.conf variant)
-Date: Thu, 11 Jan 2024 00:55:05 +0000
-Message-ID: <280076.rc1448159212@nixpkgs.nixlore.dev>
-In-Reply-To: <280076.patch.562dd639328c@nixpkgs.nixlore.dev>
-References: <280076@nixpkgs.nixlore.dev> <280076.patch.562dd639328c@nixpkgs.nixlore.dev>
+Subject: Package request: Python package labjack-ljm
+Date: Thu, 11 Jan 2024 00:56:28 +0000
+Message-ID: <280157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280076#discussion_r1448159212
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280157
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/singularity/apptainer/0001-ldCache-patch-for-driverLink.patch b/pkgs/applications/virtualization/singularity/apptainer/0001-ldCache-patch-for-driverLink.patch
-> @@ -0,0 +1,84 @@
-> [...]
-> + 	"strings"
-> +@@ -154,14 +155,49 @@ func Resolve(fileList []string) ([]string, []string, error) {
-> + // lists three variants of libEGL.so.1 that are in different locations, we only
-> + // report the first, highest priority, variant.
-> + func ldCache() (map[string]string, error) {
-> ++    driverDirs := strings.Split("@driverLink@/lib", ":")
-> ++    if machine, err := elfMachine(); err == nil && machine == elf.EM_386 {
-> ++        driverDirs = strings.Split("@driverLink@-32/lib", ":")
+**Project description**
 
-Afterthought: this is probably wrong in `pkgsi686Linux` (going to end up with `...-32-32`)
+Cross-platform Python wrapper and examples for the [LJM library](https://labjack.com/pages/support?doc=/software-driver/ljm-users-guide/).
+
+Related: #280155 #280156
+
+**Metadata**
+
+* homepage URL: https://labjack.com/pages/support?doc=/software-driver/example-codewrappers/python-for-ljm-windows-mac-linux/
+* source URL: https://github.com/labjack/labjack-ljm-python
+* license: MIT
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/280157

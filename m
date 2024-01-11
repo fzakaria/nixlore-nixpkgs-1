@@ -1,15 +1,28 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emilua: 0.5.1 -> 0.6.0
-Date: Thu, 11 Jan 2024 10:56:53 +0000
-Message-ID: <279889.merged.1704970613@nixpkgs.nixlore.dev>
-In-Reply-To: <279889@nixpkgs.nixlore.dev>
-References: <279889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pymodbus: 3.5.4 -> 3.6.3
+Date: Thu, 11 Jan 2024 11:03:33 +0000
+Message-ID: <279979.c1886882588@nixpkgs.nixlore.dev>
+In-Reply-To: <279979@nixpkgs.nixlore.dev>
+References: <279979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279889
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279979#issuecomment-1886882588
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bbf7ba40498334df876bc8750c28d32460caed2.
+Result of `nixpkgs-review pr 279979` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant-component-tests.modbus
+
+  6 packages built:
+
+- expliot
+- expliot.dist
+- python310Packages.pymodbus
+- python310Packages.pymodbus.dist
+- python311Packages.pymodbus
+- python311Packages.pymodbus.dist

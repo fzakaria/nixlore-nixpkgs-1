@@ -1,21 +1,21 @@
-From: "slam-bert" <slam-bert@users.noreply.github.com>
+From: "WilliamHsieh" <WilliamHsieh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmg: init at 0.5.4
-Date: Thu, 11 Jan 2024 00:58:39 +0000
-Message-ID: <279958.c1886016316@nixpkgs.nixlore.dev>
-In-Reply-To: <279958@nixpkgs.nixlore.dev>
-References: <279958@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tmux-fingers
+Date: Thu, 11 Jan 2024 02:39:36 +0000
+Message-ID: <279999.c1886114766@nixpkgs.nixlore.dev>
+In-Reply-To: <279999@nixpkgs.nixlore.dev>
+References: <279999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279958#issuecomment-1886016316
-X-GitHub-Login: slam-bert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279999#issuecomment-1886114766
+X-GitHub-Login: WilliamHsieh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @bachp!
+> You can also take a look at tmuxPlugins.tmux-thumbs which seems like a faster rewrite.
 
-I wasn't able to squash the commits (much to my frustration), so I instead decided to rollback my fork to before the commits and create a new commit. I made sure to move the `default.nix` file to `by-name`, as you recommended.
+As mentioned in the additional information, `tmux-thumbs` has some known issues and is therefore unusable for me.
 
-EDIT: I've also updated the `default.nix` file to include `mainProgram` and updated `platform` to `platforms.linux`.
+> It's already packaged and available at tmuxPlugins.fingers.
 
-If any other changes are needed, please let me know!
+There's a 2.0 version rewrite with crystal for fingers and not yet updated, is PR acceptable for this kind of update?

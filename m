@@ -1,17 +1,15 @@
-From: "twz123" <twz123@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k0sctl: 0.16.0 -> 0.17.3
-Date: Thu, 11 Jan 2024 08:45:52 +0000
-Message-ID: <279635.r1814990302@nixpkgs.nixlore.dev>
-In-Reply-To: <279635@nixpkgs.nixlore.dev>
-References: <279635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmg: init at 0.5.4
+Date: Thu, 11 Jan 2024 08:49:12 +0000
+Message-ID: <279958.c1886644467@nixpkgs.nixlore.dev>
+In-Reply-To: <279958@nixpkgs.nixlore.dev>
+References: <279958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279635#pullrequestreview-1814990302
-X-GitHub-Login: twz123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279958#issuecomment-1886644467
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: twz123 <twz123@users.noreply.github.com>
+@slam-bert I forgot that in the by-name tree the file needs to be named `package.nix` instead of `default.nix`. That's why the CI is failing.

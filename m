@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nuclei: 3.1.4 -> 3.1.5
-Date: Thu, 11 Jan 2024 09:40:14 +0000
-Message-ID: <280170.c1886725940@nixpkgs.nixlore.dev>
-In-Reply-To: <280170@nixpkgs.nixlore.dev>
-References: <280170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sccache: 0.7.4 -> 0.7.5
+Date: Thu, 11 Jan 2024 09:40:26 +0000
+Message-ID: <280211.c1886726281@nixpkgs.nixlore.dev>
+In-Reply-To: <280211@nixpkgs.nixlore.dev>
+References: <280211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280170#issuecomment-1886725940
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280211#issuecomment-1886726281
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280170` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- nuclei
+Trying to fix darwin build, marking as draft while waiting for CI.

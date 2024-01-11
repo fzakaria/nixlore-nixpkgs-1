@@ -1,29 +1,27 @@
-From: "augustebaum" <augustebaum@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: swayosd: New version isn't backwards compatible and doesn't work out of the box
-Date: Thu, 11 Jan 2024 14:44:41 +0000
-Message-ID: <280041.c1887335600@nixpkgs.nixlore.dev>
-In-Reply-To: <280041@nixpkgs.nixlore.dev>
-References: <280041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-23.11] checkpointBuildTools: init
+Date: Thu, 11 Jan 2024 14:55:24 +0000
+Message-ID: <279953.rc1448984195@nixpkgs.nixlore.dev>
+In-Reply-To: <279953.rc1448875366@nixpkgs.nixlore.dev>
+References: <279953@nixpkgs.nixlore.dev> <279953.rc1448875366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280041#issuecomment-1887335600
-X-GitHub-Login: augustebaum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279953#discussion_r1448984195
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick response; this is what I get when I try this out:
+> diff --git a/pkgs/build-support/checkpoint-build.nix b/pkgs/build-support/checkpoint-build.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +        -r ${checkpointArtifacts}/outputs/ .
+> +      patch -p 1 -i "$sourceDifferencePatchFile"
+> +      rm "$sourceDifferencePatchFile"
+> +    '';
+> +  });
+> +
+> +  mkCheckpointedBuild = lib.warn
+> +    "`mkCheckpointedBuild` is deprecated, use `mkCheckpointBuild` instead!"
 
-```console
-~
-❯ swayosd-server
-SwayOSD LibInput Backend isn't available, waiting...
-```
-so I tried this:
-```console
-~
-❯ swayosd-libinput-backend
-Error: org.freedesktop.DBus.Error.AccessDenied: Connection ":1.2415" is not allowed to own the service "org.erikreider.swayosd" due to security policies in the configuration file
-```
-
-What am I missing?
+Whoops, indeed! I will try to "forward-port" the grammar fix to master next time, perhaps bundled with some other improvements of `checkpointBuildTools`.

@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: put tests into passthru
-Date: Thu, 11 Jan 2024 14:23:28 +0000
-Message-ID: <277579.c1887290531@nixpkgs.nixlore.dev>
-In-Reply-To: <277579@nixpkgs.nixlore.dev>
-References: <277579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] remote-desktop-manager: init at 2023.3.1.4
+Date: Thu, 11 Jan 2024 17:42:10 +0000
+Message-ID: <277724.c1887661680@nixpkgs.nixlore.dev>
+In-Reply-To: <277724@nixpkgs.nixlore.dev>
+References: <277724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277579#issuecomment-1887290531
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277724#issuecomment-1887661680
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hm. why does this fail on aarch64-linux?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3257

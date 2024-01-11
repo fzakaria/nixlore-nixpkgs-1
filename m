@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-calculator: add itself to wrapper path
-Date: Thu, 11 Jan 2024 00:22:31 +0000
-Message-ID: <269258.closed.1704932551@nixpkgs.nixlore.dev>
-In-Reply-To: <269258@nixpkgs.nixlore.dev>
-References: <269258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bcachefs: RFC: implement bcachefs-askpass
+Date: Thu, 11 Jan 2024 07:45:11 +0000
+Message-ID: <269396.c1886518470@nixpkgs.nixlore.dev>
+In-Reply-To: <269396@nixpkgs.nixlore.dev>
+References: <269396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269258
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269396#issuecomment-1886518470
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I am not aware of any.

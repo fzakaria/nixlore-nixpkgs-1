@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-25 -> 7.1.1-26
-Date: Thu, 11 Jan 2024 07:55:04 +0000
-Message-ID: <279687.c1886550909@nixpkgs.nixlore.dev>
-In-Reply-To: <279687@nixpkgs.nixlore.dev>
-References: <279687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDartApplication: Allow reading pubspec.lock with IFD
+Date: Thu, 11 Jan 2024 08:21:49 +0000
+Message-ID: <280003.r1814941793@nixpkgs.nixlore.dev>
+In-Reply-To: <280003@nixpkgs.nixlore.dev>
+References: <280003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279687#issuecomment-1886550909
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280003#pullrequestreview-1814941793
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Staging?
+Approved.
 
-Let's rather reduce the number of reverse Darwin dependencies. But I don't care about that platform and the Linux number doesn't warrant staging.
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>

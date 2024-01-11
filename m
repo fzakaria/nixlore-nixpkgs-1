@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcad: 3.28.2.2 -> 3.29.0.0
-Date: Thu, 11 Jan 2024 07:24:59 +0000
-Message-ID: <280207.patch.e3b510d01e28@nixpkgs.nixlore.dev>
-In-Reply-To: <280207@nixpkgs.nixlore.dev>
-References: <280207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] cmake-language-server, skypeforlinux: add mainProgram
+Date: Thu, 11 Jan 2024 07:26:10 +0000
+Message-ID: <280128.merged.1704957970@nixpkgs.nixlore.dev>
+In-Reply-To: <280128@nixpkgs.nixlore.dev>
+References: <280128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280207/commits/e3b510d01e28e6a0a8142f00abfbd70b84b3d1fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280128
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/qcad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/qcad/default.nix b/pkgs/applications/misc/qcad/default.nix
-index c7cfbbbb65d3..fc599f20c6db 100644
---- a/pkgs/applications/misc/qcad/default.nix
-+++ b/pkgs/applications/misc/qcad/default.nix
-@@ -18,14 +18,14 @@
- 
- mkDerivation rec {
-   pname = "qcad";
--  version = "3.28.2.2";
-+  version = "3.29.0.0";
- 
-   src = fetchFromGitHub {
-     name = "qcad-${version}-src";
-     owner = "qcad";
-     repo = "qcad";
-     rev = "v${version}";
--    sha256 = "sha256-0iH+fuh7jurk7FmEdTig+Tfm7ts3b2Azqv6T5kUNpg4=";
-+    sha256 = "sha256-Nx16TJrtxUUdeSobTYdgoDUzm1IcTGbaKnW/9YXozgo=";
-   };
- 
-   patches = [
+Merged into release-23.11 as 2e09003f67b5c8a3e798bf5065a35a262aa5fae7.

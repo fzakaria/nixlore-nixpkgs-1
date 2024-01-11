@@ -1,19 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.xsdata: 23.8 -> 24.1
-Date: Thu, 11 Jan 2024 21:52:01 +0000
-Message-ID: <280298.c1888027293@nixpkgs.nixlore.dev>
-In-Reply-To: <280298@nixpkgs.nixlore.dev>
-References: <280298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proj-data: init at 1.16.0
+Date: Thu, 11 Jan 2024 21:52:10 +0000
+Message-ID: <280062.rc1449439742@nixpkgs.nixlore.dev>
+In-Reply-To: <280062.patch.0b896418c3bb@nixpkgs.nixlore.dev>
+References: <280062@nixpkgs.nixlore.dev> <280062.patch.0b896418c3bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280298#issuecomment-1888027293
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280062#discussion_r1449439742
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 Your comment pointed me to a problem with this change:
-https://github.com/tefra/xsdata/pull/892/files#diff-50c86b7ed8ac2cf95bd48334961bf0530cdc77b5a56f852c5c61b89d735fd711R51
-Technically ruff is only an optional dependency installed with `xsdata[cli]`  Thus I should have added it to `passthru.optional-dependencies.cli`. It is however called using `subprocess.run()` rather than imported.
-Ruff also does not have a public API: https://github.com/astral-sh/ruff/issues/659
-So now the xsdata package is broken (because of a missing dependency) in case anyone uses its optional cli dependencies and the closure size is increased for no reason.
+> diff --git a/pkgs/by-name/pr/proj-data/package.nix b/pkgs/by-name/pr/proj-data/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    shopt -s extglob
+> +
+> +    mkdir -p $out
+> +    cp README.DATA $out/README-PROJ-DATA.md
+> +
+> +    for grid in ${builtins.toString gridPackages}; do
+> +      if [ ! -d $grid ]; then
+> +        echo "ERROR: Grid ($grid) does not exist."
+
+This should probably go to stderr:
+
+```suggestion
+        echo "ERROR: Grid ($grid) does not exist." >&2
+```

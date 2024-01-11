@@ -1,32 +1,17 @@
-From: "DUOLabs333" <DUOLabs333@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `vkcube` does not exist on MacOS
-Date: Thu, 11 Jan 2024 04:48:38 +0000
-Message-ID: <280180@nixpkgs.nixlore.dev>
+Subject: Re: `vkcube` does not exist on MacOS
+Date: Thu, 11 Jan 2024 04:58:43 +0000
+Message-ID: <280180.c1886245394@nixpkgs.nixlore.dev>
+In-Reply-To: <280180@nixpkgs.nixlore.dev>
+References: <280180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280180
-X-GitHub-Login: DUOLabs333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280180#issuecomment-1886245394
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Exactly what it says in the title --- `vkcube` and `vkcubepp` both do not exist on MacOS
+This seems to be intentional, as there is no open-source equivalent of `ibtool`. See also #45634.
 
-
-### Steps to reproduce
-
-
-
-## Technical details
-```
-- system: `"aarch64-darwin"`
- - host os: `Darwin 20.4.0, macOS 11.3.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/store/g16z4fs1mrbkxc4x6wm8xbrh13nc7aw4-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/280180
+https://github.com/NixOS/nixpkgs/blob/65f2493611298b2349c51221e597f507b456f0d6/pkgs/tools/graphics/vulkan-tools/default.nix#L87-L91

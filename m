@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc 2.37 removed support for `lib/tls` overrides
-Date: Thu, 11 Jan 2024 21:56:32 +0000
-Message-ID: <278485.c1888032241@nixpkgs.nixlore.dev>
-In-Reply-To: <278485@nixpkgs.nixlore.dev>
-References: <278485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbox_3_6: 3.6.6 -> 3.6.9
+Date: Thu, 11 Jan 2024 22:00:33 +0000
+Message-ID: <278340.merged.1705010433@nixpkgs.nixlore.dev>
+In-Reply-To: <278340@nixpkgs.nixlore.dev>
+References: <278340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278485#issuecomment-1888032241
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278340
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be more an issue with the specific applications rather than glibc, though.
+Merged into master as b4c932003de9697131f9cc587c695342329710cf.

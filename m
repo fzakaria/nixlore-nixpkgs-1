@@ -1,37 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpg123: 1.32.3 -> 1.32.4
-Date: Thu, 11 Jan 2024 12:45:38 +0000
-Message-ID: <280273.patch.556394dec069@nixpkgs.nixlore.dev>
-In-Reply-To: <280273@nixpkgs.nixlore.dev>
-References: <280273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-clipboard-rs: init at 0.8.0-unstable-2023-11-27
+Date: Thu, 11 Jan 2024 12:46:31 +0000
+Message-ID: <280271.rc1448812858@nixpkgs.nixlore.dev>
+In-Reply-To: <280271.rc1448784448@nixpkgs.nixlore.dev>
+References: <280271@nixpkgs.nixlore.dev> <280271.rc1448784448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280273/commits/556394dec06937cae8d2440fd4b4188e8fcac021
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280271#discussion_r1448812858
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://mpg123.org/#2024-01-10
----
- pkgs/applications/audio/mpg123/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/wl/wl-clipboard-rs/package.nix b/pkgs/by-name/wl/wl-clipboard-rs/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +, rustPlatform
+> +, fetchFromGitHub
+> +, wayland
+> +}:
+> +
+> +rustPlatform.buildRustPackage {
+> +  pname = "wl-clipboard-rs";
+> +  version = "unstable-2023-11-27";
 
-diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
-index 94ee6ad53e69..e1d2e8d35d52 100644
---- a/pkgs/applications/audio/mpg123/default.nix
-+++ b/pkgs/applications/audio/mpg123/default.nix
-@@ -21,11 +21,11 @@ assert withConplay -> !libOnly;
- 
- stdenv.mkDerivation rec {
-   pname = "${lib.optionalString libOnly "lib"}mpg123";
--  version = "1.32.3";
-+  version = "1.32.4";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/mpg123/mpg123-${version}.tar.bz2";
--    hash = "sha256-LZkTpX1O6PSXoYLG6CWCYCQJeCpPtIHpif7r9ENYZ7Q=";
-+    hash = "sha256-WplmQzj7L3UbZi9A7iWATQydtrV13LXOdBxtxkIkoIo=";
-   };
- 
-   outputs = [ "out" "dev" "man" ] ++ lib.optional withConplay "conplay";
+Done.

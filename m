@@ -1,15 +1,25 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/avahi-daemon:_let_nssmdns{4,6}_options_af?= =?utf-8?q?fect_also_non-minimal_=E2=80=A6?=
-Date: Thu, 11 Jan 2024 11:21:25 +0000
-Message-ID: <279433.merged.1704972085@nixpkgs.nixlore.dev>
-In-Reply-To: <279433@nixpkgs.nixlore.dev>
-References: <279433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccid: 1.5.4 -> 1.5.5
+Date: Thu, 11 Jan 2024 11:44:11 +0000
+Message-ID: <279150.r1815345368@nixpkgs.nixlore.dev>
+In-Reply-To: <279150@nixpkgs.nixlore.dev>
+References: <279150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279433
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279150#pullrequestreview-1815345368
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d1fe1445ce13dd6e5397d75b590e90e5830081f.
+Approved.
+
+Diff: https://salsa.debian.org/rousseau/CCID/-/compare/1.5.4...1.5.5
+
+Result of `nixpkgs-review pr 279150` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- ccid
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>

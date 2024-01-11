@@ -1,15 +1,16 @@
-From: "lcscosta" <lcscosta@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] en-croissant: init at 0.9.2
-Date: Thu, 11 Jan 2024 15:11:10 +0000
-Message-ID: <271493.c1887385189@nixpkgs.nixlore.dev>
-In-Reply-To: <271493@nixpkgs.nixlore.dev>
-References: <271493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] surrealist: init at 1.11.5
+Date: Thu, 11 Jan 2024 18:40:33 +0000
+Message-ID: <271496.c1887750151@nixpkgs.nixlore.dev>
+In-Reply-To: <271496@nixpkgs.nixlore.dev>
+References: <271496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271493#issuecomment-1887385189
-X-GitHub-Login: lcscosta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271496#issuecomment-1887750151
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CI is being extremely cruel to me, perhaps the reviewers can help me in this battle.
+Any updates  on this :3 (also surrealist 1.11.2 came out)
+Also ``makeBinaryWrapper`` is preferred over ``makeWrapper``

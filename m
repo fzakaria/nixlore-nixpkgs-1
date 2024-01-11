@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.trace:_0.3_=E2=86=92_0.5?=
-Date: Thu, 11 Jan 2024 19:01:00 +0000
-Message-ID: <279671.merged.1704999660@nixpkgs.nixlore.dev>
-In-Reply-To: <279671@nixpkgs.nixlore.dev>
-References: <279671@nixpkgs.nixlore.dev>
+Subject: Re: Package request: marimo
+Date: Thu, 11 Jan 2024 19:34:56 +0000
+Message-ID: <279873.c1887838442@nixpkgs.nixlore.dev>
+In-Reply-To: <279873@nixpkgs.nixlore.dev>
+References: <279873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279671
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279873#issuecomment-1887838442
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cd98a7a7575e7ff7923b1c84259da0b43ba827e.
+Seems like a great package, but it sadly uses PNPM for its frontend.
+Nixpkgs AFAIK doesn't currently have an official way of packaging apps using PNPM.
+A possible solution would be to have an update-script, which always generates a `package-lock.json`, so that the usual `buildNpmPackage` builder can be used.

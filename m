@@ -1,23 +1,27 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker_25: init at 25.0.3
-Date: Thu, 11 Jan 2024 04:32:52 +0000
-Message-ID: <278607.rc1448280765@nixpkgs.nixlore.dev>
-In-Reply-To: <278607.rc1446645990@nixpkgs.nixlore.dev>
-References: <278607@nixpkgs.nixlore.dev> <278607.rc1446645990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackage_10_0.cudatoolkit: fix build
+Date: Thu, 11 Jan 2024 04:34:07 +0000
+Message-ID: <278828.rc1448281365@nixpkgs.nixlore.dev>
+In-Reply-To: <278828.rc1447682350@nixpkgs.nixlore.dev>
+References: <278828@nixpkgs.nixlore.dev> <278828.rc1447682350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278607#discussion_r1448280765
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278828#discussion_r1448281365
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -31125,7 +31125,7 @@ with pkgs;
->    dnglab = callPackage ../tools/graphics/dnglab { };
+> diff --git a/pkgs/development/cuda-modules/cudatoolkit/default.nix b/pkgs/development/cuda-modules/cudatoolkit/default.nix
+> @@ -180,10 +180,17 @@ backendStdenv.mkDerivation rec {
+> [...]
+> +    "libavcodec.so.53"
+> +    "libavformat.so.54"
+> +    "libavformat.so.53"
+>    ];
 >  
->    inherit (callPackage ../applications/virtualization/docker {})
-> -    docker_20_10 docker_24;
-> +    docker_20_10 docker_24 docker_25_rc1;
+>    preFixup =
+> -    if lib.versionOlder version "11" then
+> +    if (lib.versionAtLeast version "10.1" && lib.versionOlder version "11") then
 
-makes sense! Thanks :)
+Time ticks, will figure it out at some point later

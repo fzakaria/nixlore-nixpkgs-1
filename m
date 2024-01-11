@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.lifelines: 0.27.8 -> 0.28.0
-Date: Thu, 11 Jan 2024 15:32:19 +0000
-Message-ID: <279733.merged.1704987139@nixpkgs.nixlore.dev>
-In-Reply-To: <279733@nixpkgs.nixlore.dev>
-References: <279733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k0sctl: 0.16.0 -> 0.17.3
+Date: Thu, 11 Jan 2024 15:39:36 +0000
+Message-ID: <279635.merged.1704987576@nixpkgs.nixlore.dev>
+In-Reply-To: <279635@nixpkgs.nixlore.dev>
+References: <279635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279635
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ac2ed4ffdaa3e9e7f4ba9a37db24a46fb706780.
+Merged into master as 4048ac27bd22f7b1180e9b549e26f8dbc93d5894.

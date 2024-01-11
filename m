@@ -1,15 +1,15 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir_1_16: init at 1.16.0
-Date: Thu, 11 Jan 2024 07:54:50 +0000
-Message-ID: <276085.c1886550368@nixpkgs.nixlore.dev>
-In-Reply-To: <276085@nixpkgs.nixlore.dev>
-References: <276085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] haskellPackages.{repa,hip}: Apply build fixes
+Date: Thu, 11 Jan 2024 15:18:39 +0000
+Message-ID: <276275.c1887398440@nixpkgs.nixlore.dev>
+In-Reply-To: <276275@nixpkgs.nixlore.dev>
+References: <276275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276085#issuecomment-1886550368
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276275#issuecomment-1887398440
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be part of NixOS 23.11?
+Cherry-picked onto haskell-updates with some minor changes.

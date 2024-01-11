@@ -1,15 +1,29 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-decoder:_0.3.3_=E2=86=92_0.4.1?=
-Date: Thu, 11 Jan 2024 23:55:15 +0000
-Message-ID: <280354.merged.1705017315@nixpkgs.nixlore.dev>
-In-Reply-To: <280354@nixpkgs.nixlore.dev>
-References: <280354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-together: init at 0.1.0-alpha.26
+Date: Thu, 11 Jan 2024 23:55:38 +0000
+Message-ID: <280382.rc1449552718@nixpkgs.nixlore.dev>
+In-Reply-To: <280382@nixpkgs.nixlore.dev>
+References: <280382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280354
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280382#discussion_r1449552718
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d72a80eb090bb0d9b5c44478532bf18d7963ccdd.
+> diff --git a/pkgs/applications/version-management/git-together/default.nix b/pkgs/applications/version-management/git-together/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    export OPENSSL_LIB_DIR="${openssl.out}/lib"
+> +  '';
+> +
+> +  cargoHash = "sha256-mIkhXVuSgcsQf4be7NT0R8rkN9tdgim41gqjbq3ndPA=";
+> +
+> +  meta = with lib; {
+> +    description =
+> +      "Better commit attribution while pairing without messing with your git workflow.";
+
+```suggestion
+    description = "Better commit attribution while pairing without messing with your git workflow";
+```

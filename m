@@ -1,15 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-rust-crate: Allow missing `hostPlatform.extensions.sharedLibrary`
-Date: Thu, 11 Jan 2024 02:50:54 +0000
-Message-ID: <278679.merged.1704941454@nixpkgs.nixlore.dev>
-In-Reply-To: <278679@nixpkgs.nixlore.dev>
-References: <278679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_25: init at 25.0.3
+Date: Thu, 11 Jan 2024 04:32:52 +0000
+Message-ID: <278607.rc1448280765@nixpkgs.nixlore.dev>
+In-Reply-To: <278607.rc1446645990@nixpkgs.nixlore.dev>
+References: <278607@nixpkgs.nixlore.dev> <278607.rc1446645990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278679
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278607#discussion_r1448280765
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3eb8277236b885536c6fb0e584c0c1e209046622.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -31125,7 +31125,7 @@ with pkgs;
+>    dnglab = callPackage ../tools/graphics/dnglab { };
+>  
+>    inherit (callPackage ../applications/virtualization/docker {})
+> -    docker_20_10 docker_24;
+> +    docker_20_10 docker_24 docker_25_rc1;
+
+makes sense! Thanks :)

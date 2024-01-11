@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] ungoogled-chromium: 120.0.6099.199-1 -> 120.0.6099.216-1
-Date: Thu, 11 Jan 2024 09:39:35 +0000
-Message-ID: <280186.merged.1704965975@nixpkgs.nixlore.dev>
-In-Reply-To: <280186@nixpkgs.nixlore.dev>
-References: <280186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nuclei: 3.1.4 -> 3.1.5
+Date: Thu, 11 Jan 2024 09:40:14 +0000
+Message-ID: <280170.c1886725940@nixpkgs.nixlore.dev>
+In-Reply-To: <280170@nixpkgs.nixlore.dev>
+References: <280170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280186
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280170#issuecomment-1886725940
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 2c43c227f4cf15c267e30268cf89efd1aafeb64d.
+Result of `nixpkgs-review pr 280170` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nuclei

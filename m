@@ -1,133 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.habluetooth: 2.0.2 -> 2.1.0, python311Packages.home-assistant-bluetooth: 1.11.0 -> 1.12.0, python311Packages.bluetooth-auto-recovery: 1.2.3 -> 1.3.0, python311Packages.bluetooth-adapters: 0.16.2 -> 0.17.0
-Date: Thu, 11 Jan 2024 21:34:54 +0000
-Message-ID: <280357.c1888004178@nixpkgs.nixlore.dev>
-In-Reply-To: <280357@nixpkgs.nixlore.dev>
-References: <280357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iina: 1.3.3 -> 1.3.4
+Date: Thu, 11 Jan 2024 21:35:43 +0000
+Message-ID: <280297.c1888005314@nixpkgs.nixlore.dev>
+In-Reply-To: <280297@nixpkgs.nixlore.dev>
+References: <280297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280357#issuecomment-1888004178
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280297#issuecomment-1888005314
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280357` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 280297` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  115 packages built:
+  1 package built:
 
-- home-assistant-custom-components.govee-lan
-- python310Packages.aiohomekit
-- python310Packages.aiohomekit.dist
-- python310Packages.airthings-ble
-- python310Packages.airthings-ble.dist
-- python310Packages.bleak-esphome
-- python310Packages.bleak-esphome.dist
-- python310Packages.bleak-retry-connector
-- python310Packages.bleak-retry-connector.dist
-- python310Packages.bluetooth-adapters
-- python310Packages.bluetooth-adapters.dist
-- python310Packages.bluetooth-adapters.doc
-- python310Packages.bluetooth-auto-recovery
-- python310Packages.bluetooth-auto-recovery.dist
-- python310Packages.cometblue-lite
-- python310Packages.cometblue-lite.dist
-- python310Packages.eufylife-ble-client
-- python310Packages.eufylife-ble-client.dist
-- python310Packages.govee-led-wez
-- python310Packages.govee-led-wez.dist
-- python310Packages.habluetooth
-- python310Packages.habluetooth.dist
-- python310Packages.ld2410-ble
-- python310Packages.ld2410-ble.dist
-- python310Packages.led-ble
-- python310Packages.led-ble.dist
-- python310Packages.py-dormakaba-dkey
-- python310Packages.py-dormakaba-dkey.dist
-- python310Packages.pymicrobot
-- python310Packages.pymicrobot.dist
-- python310Packages.pyswitchbot
-- python310Packages.pyswitchbot.dist
-- python310Packages.yalexs-ble
-- python310Packages.yalexs-ble.dist
-- python311Packages.aiohomekit
-- python311Packages.aiohomekit.dist
-- python311Packages.airthings-ble
-- python311Packages.airthings-ble.dist
-- python311Packages.atc-ble
-- python311Packages.atc-ble.dist
-- python311Packages.bleak-esphome
-- python311Packages.bleak-esphome.dist
-- python311Packages.bleak-retry-connector
-- python311Packages.bleak-retry-connector.dist
-- python311Packages.bluemaestro-ble
-- python311Packages.bluemaestro-ble.dist
-- python311Packages.bluetooth-adapters
-- python311Packages.bluetooth-adapters.dist
-- python311Packages.bluetooth-adapters.doc
-- python311Packages.bluetooth-auto-recovery
-- python311Packages.bluetooth-auto-recovery.dist
-- python311Packages.bluetooth-sensor-state-data
-- python311Packages.bluetooth-sensor-state-data.dist
-- python311Packages.bthome-ble
-- python311Packages.bthome-ble.dist
-- python311Packages.cometblue-lite
-- python311Packages.cometblue-lite.dist
-- python311Packages.eufylife-ble-client
-- python311Packages.eufylife-ble-client.dist
-- python311Packages.govee-ble
-- python311Packages.govee-ble.dist
-- python311Packages.govee-led-wez
-- python311Packages.govee-led-wez.dist
-- python311Packages.habluetooth
-- python311Packages.habluetooth.dist
-- python311Packages.home-assistant-bluetooth
-- python311Packages.home-assistant-bluetooth.dist
-- python311Packages.ibeacon-ble
-- python311Packages.ibeacon-ble.dist
-- python311Packages.inkbird-ble
-- python311Packages.inkbird-ble.dist
-- python311Packages.kegtron-ble
-- python311Packages.kegtron-ble.dist
-- python311Packages.ld2410-ble
-- python311Packages.ld2410-ble.dist
-- python311Packages.led-ble
-- python311Packages.led-ble.dist
-- python311Packages.moat-ble
-- python311Packages.moat-ble.dist
-- python311Packages.mopeka-iot-ble
-- python311Packages.mopeka-iot-ble.dist
-- python311Packages.ninebot-ble
-- python311Packages.ninebot-ble.dist
-- python311Packages.oralb-ble
-- python311Packages.oralb-ble.dist
-- python311Packages.py-dormakaba-dkey
-- python311Packages.py-dormakaba-dkey.dist
-- python311Packages.pymicrobot
-- python311Packages.pymicrobot.dist
-- python311Packages.pysnooz
-- python311Packages.pysnooz.dist
-- python311Packages.pyswitchbot
-- python311Packages.pyswitchbot.dist
-- python311Packages.qingping-ble
-- python311Packages.qingping-ble.dist
-- python311Packages.rapt-ble
-- python311Packages.rapt-ble.dist
-- python311Packages.ruuvitag-ble
-- python311Packages.ruuvitag-ble.dist
-- python311Packages.sensirion-ble
-- python311Packages.sensirion-ble.dist
-- python311Packages.sensorpro-ble
-- python311Packages.sensorpro-ble.dist
-- python311Packages.sensorpush-ble
-- python311Packages.sensorpush-ble.dist
-- python311Packages.thermobeacon-ble
-- python311Packages.thermobeacon-ble.dist
-- python311Packages.thermopro-ble
-- python311Packages.thermopro-ble.dist
-- python311Packages.tilt-ble
-- python311Packages.tilt-ble.dist
-- python311Packages.xiaomi-ble
-- python311Packages.xiaomi-ble.dist
-- python311Packages.yalexs-ble
-- python311Packages.yalexs-ble.dist
+- iina

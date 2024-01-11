@@ -1,32 +1,31 @@
-From: "Terje Larsen" <terlar@gmail.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] opentofu: fix version output
-Date: Thu, 11 Jan 2024 15:38:10 +0000
-Message-ID: <280302.patch.f771e1dbc609@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] opentofu: add maintainer
+Date: Thu, 11 Jan 2024 15:38:11 +0000
+Message-ID: <280302.patch.03ea5be151b9@nixpkgs.nixlore.dev>
 In-Reply-To: <280302@nixpkgs.nixlore.dev>
 References: <280302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280302/commits/f771e1dbc60919bb87e043e9a525335c877aba7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280302/commits/03ea5be151b97bab536a6009c7ce8639eef70131
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dd46a9b4d5e4aa4e0f126ab8bb5bf03cc57460a6)
+(cherry picked from commit 3f7f9dbcc5d9b923aca3dda806fbb649ed2ae8e9)
 ---
- pkgs/applications/networking/cluster/opentofu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/cluster/opentofu/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/networking/cluster/opentofu/default.nix b/pkgs/applications/networking/cluster/opentofu/default.nix
-index c3f4a9b108fe..ff0bbbb1e10d 100644
+index ff0bbbb1e10d..5b46efc92522 100644
 --- a/pkgs/applications/networking/cluster/opentofu/default.nix
 +++ b/pkgs/applications/networking/cluster/opentofu/default.nix
-@@ -23,7 +23,7 @@ let
-       hash = "sha256-zUMRjUcFIgLgNcUp+I48dDyncI4cjup4+HMXxxJdXU4=";
+@@ -59,6 +59,7 @@ let
+       maintainers = with maintainers; [
+         gmemstr
+         nickcao
++        zowoq
+       ];
+       mainProgram = "tofu";
      };
-     vendorHash = "sha256-kSm5RZqQRgbmPaKt5IWmuMhHwAu+oJKTX1q1lbE7hWk=";
--    ldflags = [ "-s" "-w" ];
-+    ldflags = [ "-s" "-w" "-X" "github.com/opentofu/opentofu/version.dev=no" ];
- 
-     postConfigure = ''
-       # speakeasy hardcodes /bin/stty https://github.com/bgentry/speakeasy/issues/22

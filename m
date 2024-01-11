@@ -1,29 +1,23 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mountpoint-s3: init at 1.3.2
-Date: Thu, 11 Jan 2024 20:19:43 +0000
-Message-ID: <280289.rc1449354397@nixpkgs.nixlore.dev>
-In-Reply-To: <280289.patch.2c3349ccfa07@nixpkgs.nixlore.dev>
-References: <280289@nixpkgs.nixlore.dev> <280289.patch.2c3349ccfa07@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.nibe: 2.6.0 -> 2.7.0
+Date: Thu, 11 Jan 2024 20:22:01 +0000
+Message-ID: <280195.c1887905218@nixpkgs.nixlore.dev>
+In-Reply-To: <280195@nixpkgs.nixlore.dev>
+References: <280195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280289#discussion_r1449354397
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280195#issuecomment-1887905218
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mountpoint-s3/package.nix b/pkgs/by-name/mo/mountpoint-s3/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  pname = "mountpoint-s3";
-> +  version = "1.3.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "awslabs";
-> +    repo = "mountpoint-s3";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-FEkBzO2zQaHp7HiRHcbZD8W/TjpwgluXdks+3WXqksw=";
+Result of `nixpkgs-review pr 280195` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    hash = "sha256-FEkBzO2zQaHp7HiRHcbZD8W/TjpwgluXdks+3WXqksw=";
-```
+  5 packages built:
+
+- home-assistant-component-tests.nibe_heatpump
+- python310Packages.nibe
+- python310Packages.nibe.dist
+- python311Packages.nibe
+- python311Packages.nibe.dist

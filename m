@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "tri-ler" <tri-ler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.polars` version should be 0.20.0 but hash points to a different version
-Date: Thu, 11 Jan 2024 00:12:28 +0000
-Message-ID: <280031.c1885964313@nixpkgs.nixlore.dev>
-In-Reply-To: <280031@nixpkgs.nixlore.dev>
-References: <280031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Octoprint plugins remove un-needed dependencies and update versions
+Date: Thu, 11 Jan 2024 00:15:25 +0000
+Message-ID: <279977.c1885967346@nixpkgs.nixlore.dev>
+In-Reply-To: <279977@nixpkgs.nixlore.dev>
+References: <279977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280031#issuecomment-1885964313
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279977#issuecomment-1885967346
+X-GitHub-Login: tri-ler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-might be worth setting the version back to `0.19.12` in the meantime so the package will build on a cache miss.
+@bachp Thanks for the feedback, I will close this PR and create two new ones.

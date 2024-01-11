@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terrapin-scanner: 1.1.0 -> 1.1.2
-Date: Thu, 11 Jan 2024 09:43:47 +0000
-Message-ID: <280106.merged.1704966227@nixpkgs.nixlore.dev>
-In-Reply-To: <280106@nixpkgs.nixlore.dev>
-References: <280106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/netdata: add missing dependency for syslog alarms
+Date: Thu, 11 Jan 2024 09:44:25 +0000
+Message-ID: <280209.r1815108877@nixpkgs.nixlore.dev>
+In-Reply-To: <280209@nixpkgs.nixlore.dev>
+References: <280209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280106
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280209#pullrequestreview-1815108877
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e834eb83f9d801475bc51e2366639bac3cf0f47.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

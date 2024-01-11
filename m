@@ -1,15 +1,19 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env upgrade fails on darwin
-Date: Thu, 11 Jan 2024 01:43:10 +0000
-Message-ID: <276413.c1886061916@nixpkgs.nixlore.dev>
-In-Reply-To: <276413@nixpkgs.nixlore.dev>
-References: <276413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayfirePlugins.windecor: init at 0.8.0
+Date: Thu, 11 Jan 2024 06:43:57 +0000
+Message-ID: <276334.c1886390991@nixpkgs.nixlore.dev>
+In-Reply-To: <276334@nixpkgs.nixlore.dev>
+References: <276334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276413#issuecomment-1886061916
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276334#issuecomment-1886390991
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bdesham unfortunately, not really beyond waiting for OfBorg to finish evaluating on all platforms. Although if you ideas, let me know, I just can’t think of any.
+Result of `nixpkgs-review pr 276334` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- wayfirePlugins.windecor

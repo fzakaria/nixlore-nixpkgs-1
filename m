@@ -1,19 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xdg-desktop-portal: fix build when doCheck = false
-Date: Thu, 11 Jan 2024 06:58:11 +0000
-Message-ID: <275867.c1886412355@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jan 2024 07:30:37 +0000
+Message-ID: <275867.c1886453968@nixpkgs.nixlore.dev>
 In-Reply-To: <275867@nixpkgs.nixlore.dev>
 References: <275867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275867#issuecomment-1886412355
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275867#issuecomment-1886453968
+X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, this should work but I am still not sure why we would want this.
+> Right, this should work but I am still not sure why we would want this.
 
-Disabling tests is outside of regular use case IMO, and if a person is already overriding `doCheck`, they can just as well pass the appropriate flags, so I do not see the point of increasing the complexity of the expression.
+There are at least two good reasons:
 
-Sorry, I should have been clearer about considering this something that should be done by the consumer.
+1. `xdg-desktop-portal`'s tests are unreliable (search for "timeout" inside the `tests/` directory and you will find dozens of matches).
+ 
+Any test with a timeout is *guaranteed* to fail if the build machine's load is high enough (which is what happened in my case) or if the machine is slow enough (e.g. when running under an emulator for a different architecture).
+
+Such test failures have nothing to do with the code that is being tested, the problem is in the tests themselves.
+
+2. Cross-compilation disables `doCheck`.

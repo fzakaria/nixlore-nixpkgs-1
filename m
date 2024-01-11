@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waylock: 0.6.3 -> 0.6.4
-Date: Thu, 11 Jan 2024 22:02:09 +0000
-Message-ID: <280367.patch.5ba54aefff4c@nixpkgs.nixlore.dev>
-In-Reply-To: <280367@nixpkgs.nixlore.dev>
-References: <280367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proj-data: init at 1.16.0
+Date: Thu, 11 Jan 2024 22:04:22 +0000
+Message-ID: <280062.rc1449449636@nixpkgs.nixlore.dev>
+In-Reply-To: <280062.patch.0b896418c3bb@nixpkgs.nixlore.dev>
+References: <280062@nixpkgs.nixlore.dev> <280062.patch.0b896418c3bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280367/commits/5ba54aefff4c0e48d8779e44a033baed7d14909e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280062#discussion_r1449449636
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/waylock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pr/proj-data/package.nix b/pkgs/by-name/pr/proj-data/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.tests =
+> +    let
+> +      # build custom package containing `nz_linz` grids
+> +      projDataWithGrid = finalAttrs.finalPackage.overrideAttrs (_: {
+> +        postInstall = "cp nz_linz/* $out/";
 
-diff --git a/pkgs/applications/misc/waylock/default.nix b/pkgs/applications/misc/waylock/default.nix
-index 26c0f4bca05a..e0f8db403a58 100644
---- a/pkgs/applications/misc/waylock/default.nix
-+++ b/pkgs/applications/misc/waylock/default.nix
-@@ -12,14 +12,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "waylock";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "ifreund";
-     repo = "waylock";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-Q1FlahawsnJ77gP6QVs9AR058rhMU92iueRPudPf+sE=";
-+    hash = "sha256-RSAUSlsBB9IphvdSiFqJIvyhhJoAKKb+KyGhdoTa3vs=";
-   };
- 
-   nativeBuildInputs = [
+Shouldn't this override `gridPackages` instead?

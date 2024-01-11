@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "derekcollison" <derekcollison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ofono: 2.2 -> 2.3
-Date: Thu, 11 Jan 2024 05:19:33 +0000
-Message-ID: <280189.patch.ff96e70d47ef@nixpkgs.nixlore.dev>
-In-Reply-To: <280189@nixpkgs.nixlore.dev>
-References: <280189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats-server: 2.10.7 -> 2.10.8
+Date: Thu, 11 Jan 2024 05:30:20 +0000
+Message-ID: <280188.c1886272090@nixpkgs.nixlore.dev>
+In-Reply-To: <280188@nixpkgs.nixlore.dev>
+References: <280188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280189/commits/ff96e70d47ef7a16c252b9b28280b2f2f0b4caa8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280188#issuecomment-1886272090
+X-GitHub-Login: derekcollison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ofono/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/ofono/default.nix b/pkgs/tools/networking/ofono/default.nix
-index b52912d5e9a0..dff06e2022b8 100644
---- a/pkgs/tools/networking/ofono/default.nix
-+++ b/pkgs/tools/networking/ofono/default.nix
-@@ -12,14 +12,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ofono";
--  version = "2.2";
-+  version = "2.3";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/network/ofono/ofono.git";
-     rev = version;
--    sha256 = "sha256-mnh0qzmgPDfimN/M33HntYj90Xcgc/uF8tKbzeQV1Yg=";
-+    sha256 = "sha256-rX3ngXoW7YISyytpRPLX/lGmQa5LPtFxeA2XdtU1gV0=";
-   };
- 
-   patches = [
+We had to do a 2.10.9 emergency release to fix a bug we found post 2.10.8. Want to wait for that one? Will hit in about 10 mins.

@@ -1,38 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.home-assistant-bluetooth: 1.11.0 -> 1.12.0
-Date: Thu, 11 Jan 2024 21:25:30 +0000
-Message-ID: <280357.patch.a62c71489b5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.bluetooth-auto-recovery: 1.2.3 -> 1.3.0
+Date: Thu, 11 Jan 2024 21:25:31 +0000
+Message-ID: <280357.patch.ac4e938ab337@nixpkgs.nixlore.dev>
 In-Reply-To: <280357@nixpkgs.nixlore.dev>
 References: <280357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280357/commits/a62c71489b5b20227ebe3bc139d54c450a0a3d76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280357/commits/ac4e938ab33792cc57796bf5835b0c71ca509c0e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/home-assistant-bluetooth/compare/refs/tags/v1.11.0...v1.12.0
+Diff: https://github.com/Bluetooth-Devices/bluetooth-auto-recovery/compare/refs/tags/v1.2.3...v1.3.0
 
-Changelog: https://github.com/home-assistant-libs/home-assistant-bluetooth/blob/v1.12.0/CHANGELOG.md
+Changelog: https://github.com/Bluetooth-Devices/bluetooth-auto-recovery/blob/v1.3.0/CHANGELOG.md
 ---
- .../python-modules/home-assistant-bluetooth/default.nix       | 4 ++--
+ .../python-modules/bluetooth-auto-recovery/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
-index eb43493f25e7..8d58ea765509 100644
---- a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
-+++ b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
-@@ -18,10 +18,10 @@
+diff --git a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
+index b9cd8bec9f08..2a39c28d0fdb 100644
+--- a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
++++ b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "home-assistant-bluetooth";
--  version = "1.11.0";
-+  version = "1.12.0";
-   pyproject = true;
+   pname = "bluetooth-auto-recovery";
+-  version = "1.2.3";
++  version = "1.3.0";
+   format = "pyproject";
  
--  disabled = pythonOlder "3.10";
-+  disabled = pythonOlder "3.11";
+   disabled = pythonOlder "3.9";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-1ytiTIAV00Wk2zqZKRAsstVLuyzPEGBISz0g0ssC5Eo=";
++    hash = "sha256-4DFi7UrEQgU7dckUuGxj/sWyystx8NYb6xK4hyurKKo=";
+   };
  
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
+   nativeBuildInputs = [

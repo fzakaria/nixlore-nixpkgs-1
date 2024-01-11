@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "trzpiot" <trzpiot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.types-pyopenssl: 23.3.0.0 -> 23.3.0.20240106
-Date: Thu, 11 Jan 2024 21:18:49 +0000
-Message-ID: <280046.merged.1705007929@nixpkgs.nixlore.dev>
-In-Reply-To: <280046@nixpkgs.nixlore.dev>
-References: <280046@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_ollama_0.1.17_=E2=86=92_0.1.20?=
+Date: Thu, 11 Jan 2024 21:49:01 +0000
+Message-ID: <280030.c1888023544@nixpkgs.nixlore.dev>
+In-Reply-To: <280030@nixpkgs.nixlore.dev>
+References: <280030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280046
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280030#issuecomment-1888023544
+X-GitHub-Login: trzpiot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6836b414b7b231774ce5678859c30d282dfe51ae.
+0.1.20 was released.[^1] :tada: Had a quick look into the source changes. Seems that patching is required because of the integration of ROCm.
+
+[^1]: https://github.com/jmorganca/ollama/releases/tag/v0.1.20

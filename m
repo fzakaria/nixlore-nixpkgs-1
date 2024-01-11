@@ -1,42 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rbspy: 0.18.0 -> 0.18.1
-Date: Thu, 11 Jan 2024 18:21:05 +0000
-Message-ID: <280325.patch.dd5ca8a66dd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rbspy: refactor
+Date: Thu, 11 Jan 2024 18:21:06 +0000
+Message-ID: <280325.patch.564aa3d529b5@nixpkgs.nixlore.dev>
 In-Reply-To: <280325@nixpkgs.nixlore.dev>
 References: <280325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280325/commits/dd5ca8a66dd47e1832ed3502ae1dd63fa99f0c3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280325/commits/564aa3d529b5f88ecd840df601854fbf142969f9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rbspy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/rbspy/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/tools/rbspy/default.nix b/pkgs/development/tools/rbspy/default.nix
-index bc86461caf6a..eb23c8c62f04 100644
+index eb23c8c62f04..ef2a32003b1b 100644
 --- a/pkgs/development/tools/rbspy/default.nix
 +++ b/pkgs/development/tools/rbspy/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rbspy";
--  version = "0.18.0";
-+  version = "0.18.1";
+@@ -12,9 +12,9 @@ rustPlatform.buildRustPackage rec {
+   version = "0.18.1";
  
    src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-lVZLUQDDEQcysQI1oRbBCV/1PGvDO4ipH1ngTL6fuY8=";
-+    hash = "sha256-MfXXqty5ZE7wFbc/qJB/FnMxM+Hzfa4GEGgGKwurXp8=";
+-    owner = pname;
+-    repo = pname;
+-    rev = "v${version}";
++    owner = "rbspy";
++    repo = "rbspy";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-MfXXqty5ZE7wFbc/qJB/FnMxM+Hzfa4GEGgGKwurXp8=";
    };
  
--  cargoHash = "sha256-PgYeJcCg/WvQR8XEwVqlb/OXueSsMILT7zIvJkSaRSo=";
-+  cargoHash = "sha256-gs9m3hUH75T8kGfKRpPLc1CR1n2Jc+uZKE1SZi25VFA=";
+@@ -44,16 +44,17 @@ rustPlatform.buildRustPackage rec {
+     "--skip=test_sample_subprocesses"
+   ];
  
-   # error: linker `aarch64-linux-gnu-gcc` not found
-   postPatch = ''
+-  nativeBuildInputs = [ ruby which ]
+-    ++ lib.optional stdenv.isDarwin rustPlatform.bindgenHook;
++  nativeBuildInputs = [
++    ruby
++    which
++  ] ++ lib.optional stdenv.isDarwin rustPlatform.bindgenHook;
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = with lib; {
+     homepage = "https://rbspy.github.io/";
+-    description = ''
+-      A Sampling CPU Profiler for Ruby.
+-    '';
++    description = "A Sampling CPU Profiler for Ruby";
++    changelog = "https://github.com/rbspy/rbspy/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ viraptor ];
+     platforms = platforms.linux ++ platforms.darwin;

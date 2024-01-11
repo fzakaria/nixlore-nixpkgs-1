@@ -1,134 +1,49 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdal: add java bindings
-Date: Thu, 11 Jan 2024 19:25:45 +0000
-Message-ID: <280279.c1887818136@nixpkgs.nixlore.dev>
-In-Reply-To: <280279@nixpkgs.nixlore.dev>
-References: <280279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maildir-rank-addr: init at 1.3.0
+Date: Thu, 11 Jan 2024 19:27:15 +0000
+Message-ID: <280334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280279#issuecomment-1887818136
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280334
+X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  7 packages marked as broken and skipped:
+https://github.com/ferdinandyb/maildir-rank-addr/
 
-- python310Packages.worldengine
-- python310Packages.worldengine.dist
-- python311Packages.worldengine
-- python311Packages.worldengine.dist
-- t-rex
-- worldengine-cli
-- worldengine-cli.dist
+## Things done
 
-  24 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
-- python310Packages.bsuite
-- python310Packages.bsuite.dist
-- python310Packages.cartopy
-- python310Packages.cartopy.dist
-- python310Packages.django-bootstrap4
-- python310Packages.django-bootstrap4.dist
-- python310Packages.fiona
-- python310Packages.fiona.dist
-- python310Packages.folium
-- python310Packages.folium.dist
-- python310Packages.gdal
-- python310Packages.geopandas
-- python310Packages.geopandas.dist
-- python310Packages.osmnx
-- python310Packages.osmnx.dist
-- python310Packages.plotnine
-- python310Packages.plotnine.dist
-- python310Packages.rasterio
-- python310Packages.rasterio.dist
-- python310Packages.wktutils
-- python310Packages.wktutils.dist
-- pytrainer
-- pytrainer.dist
+---
 
-  79 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- cloudcompare
-- entwine
-- gdal (python311Packages.gdal)
-- gdalMinimal
-- gmt
-- gplates
-- grass
-- haskellPackages.hgdal
-- haskellPackages.hgdal.doc
-- mapcache
-- mapnik
-- mapproxy
-- mapproxy.dist
-- mapserver
-- merkaartor
-- mysql-workbench
-- octavePackages.mapping
-- openorienteering-mapper
-- paraview
-- pdal
-- perl536Packages.Tirex
-- perl536Packages.Tirex.devdoc
-- perl538Packages.Tirex
-- perl538Packages.Tirex.devdoc
-- postgresql12JitPackages.postgis
-- postgresql12JitPackages.postgis.doc
-- postgresql12Packages.postgis
-- postgresql12Packages.postgis.doc
-- postgresql13JitPackages.postgis
-- postgresql13JitPackages.postgis.doc
-- postgresql13Packages.postgis
-- postgresql13Packages.postgis.doc
-- postgresql14JitPackages.postgis
-- postgresql14JitPackages.postgis.doc
-- postgresql14Packages.postgis
-- postgresql14Packages.postgis.doc
-- postgresqlJitPackages.postgis (postgresql15JitPackages.postgis)
-- postgresqlJitPackages.postgis.doc (postgresql15JitPackages.postgis.doc)
-- postgresqlPackages.postgis (postgresql15Packages.postgis)
-- postgresqlPackages.postgis.doc (postgresql15Packages.postgis.doc)
-- postgresql16JitPackages.postgis
-- postgresql16JitPackages.postgis.doc
-- postgresql16Packages.postgis
-- postgresql16Packages.postgis.doc
-- python310Packages.pygmt
-- python310Packages.pygmt.dist
-- python310Packages.python-mapnik
-- python310Packages.python-mapnik.dist
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.cartopy
-- python311Packages.cartopy.dist
-- python311Packages.django-bootstrap4
-- python311Packages.django-bootstrap4.dist
-- python311Packages.fiona
-- python311Packages.fiona.dist
-- python311Packages.folium
-- python311Packages.folium.dist
-- python311Packages.geopandas
-- python311Packages.geopandas.dist
-- python311Packages.osmnx
-- python311Packages.osmnx.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python311Packages.pygmt
-- python311Packages.pygmt.dist
-- python311Packages.python-mapnik
-- python311Packages.python-mapnik.dist
-- python311Packages.rasterio
-- python311Packages.rasterio.dist
-- python311Packages.wktutils
-- python311Packages.wktutils.dist
-- qgis
-- qgis-ltr
-- qmapshack
-- saga
-- sumo
-- udig
-- vpv
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280334
+base-commit: bfc38653369649ad316825bc21005c5105599ec2

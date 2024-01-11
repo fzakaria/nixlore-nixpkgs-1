@@ -1,15 +1,15 @@
 From: "aaronmondal" <aaronmondal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nvidia-docker: unbreak the runc symlink
-Date: Thu, 11 Jan 2024 16:56:24 +0000
-Message-ID: <280087.c1887576407@nixpkgs.nixlore.dev>
-In-Reply-To: <280087@nixpkgs.nixlore.dev>
-References: <280087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (WIP) nvidia-container-toolkit: 1.9.0 -> 1.15.0
+Date: Thu, 11 Jan 2024 16:58:46 +0000
+Message-ID: <280184.c1887580394@nixpkgs.nixlore.dev>
+In-Reply-To: <280184@nixpkgs.nixlore.dev>
+References: <280184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280087#issuecomment-1887576407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280184#issuecomment-1887580394
 X-GitHub-Login: aaronmondal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI @jmbaur @SomeoneSerge I'm also trying to get this to work. Adjacent to #280184 I sent #278969 which still works with the `docker --gpus` approach and can generate CDIs but couldn't use the CDIs. I ran into some runc issues so maybe this patch fixes those issues. I'll try rebasing and seeing how things go.
+@jmbaur FYI There is also #278969

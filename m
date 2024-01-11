@@ -1,32 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.scmrepo: 2.0.2 -> 2.0.3
-Date: Thu, 11 Jan 2024 20:51:51 +0000
-Message-ID: <280343.c1887942473@nixpkgs.nixlore.dev>
-In-Reply-To: <280343@nixpkgs.nixlore.dev>
-References: <280343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grimblast: unstable-2023-10-03 -> unstable-2024-01-11
+Date: Thu, 11 Jan 2024 20:52:31 +0000
+Message-ID: <280286.r1816646284@nixpkgs.nixlore.dev>
+In-Reply-To: <280286@nixpkgs.nixlore.dev>
+References: <280286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280343#issuecomment-1887942473
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280286#pullrequestreview-1816646284
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280343` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  14 packages built:
+Diff: https://github.com/hyprwm/contrib/compare/2e3f8ac2a3f1334fd2e211b07ed76b4215bb0542...89c56351e48785070b60e224ea1717ac50c3befb
 
-- dvc (python311Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python311Packages.dvc.dist)
-- python310Packages.dvc
-- python310Packages.dvc.dist
-- python310Packages.dvclive
-- python310Packages.dvclive.dist
-- python310Packages.scmrepo
-- python310Packages.scmrepo.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.scmrepo
-- python311Packages.scmrepo.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

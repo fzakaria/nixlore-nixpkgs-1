@@ -1,17 +1,17 @@
-From: "ppenguin" <ppenguin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: add freecad-wayland to fix native wayland
-Date: Wed, 10 Jan 2024 22:06:27 +0000
-Message-ID: <270176.c1885814239@nixpkgs.nixlore.dev>
-In-Reply-To: <270176@nixpkgs.nixlore.dev>
-References: <270176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fanficfare: 4.25.0 -> 4.29.0
+Date: Thu, 11 Jan 2024 10:48:58 +0000
+Message-ID: <270422.c1886846508@nixpkgs.nixlore.dev>
+In-Reply-To: <270422@nixpkgs.nixlore.dev>
+References: <270422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270176#issuecomment-1885814239
-X-GitHub-Login: ppenguin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270422#issuecomment-1886846508
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Squash the commits.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-done
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1376

@@ -1,22 +1,22 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] optparse-bash: drop
-Date: Thu, 11 Jan 2024 22:34:05 +0000
-Message-ID: <279997.rc1449476675@nixpkgs.nixlore.dev>
-In-Reply-To: <279997.rc1447142743@nixpkgs.nixlore.dev>
-References: <279997@nixpkgs.nixlore.dev> <279997.rc1447142743@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jan 2024 22:34:23 +0000
+Message-ID: <279997.rc1449476909@nixpkgs.nixlore.dev>
+In-Reply-To: <279997.rc1447140055@nixpkgs.nixlore.dev>
+References: <279997@nixpkgs.nixlore.dev> <279997.rc1447140055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279997#discussion_r1449476675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279997#discussion_r1449476909
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -24443,8 +24443,6 @@ with pkgs;
->      buildPythonPackage buildPythonApplication setuptools pycsdr pydigiham;
->    };
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -61,6 +61,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  - `mkosi` was updated to v19. Parts of the user interface have changed. Consult the
+>    [release notes](https://github.com/systemd/mkosi/releases/tag/v19) for a list of changes.
 >  
-> -  optparse-bash = callPackage ../development/libraries/optparse-bash { };
+> +- The package `optparse-bash` is now dropped due to upstream inactivity. [Alternatives](https://github.com/shadawck/awesome-cli-frameworks#bashshell) available in Nixpkgs include [`argc`](https://github.com/sigoden/argc), [`argbash`](https://github.com/matejak/argbash), [`bashly`](https://github.com/DannyBen/bashly) and [`gum`](https://github.com/charmbracelet/gum), to name a few.
 
 Addressed.

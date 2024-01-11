@@ -1,21 +1,15 @@
-From: "flandweber" <flandweber@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloudPackages: added e2e app
-Date: Thu, 11 Jan 2024 11:29:55 +0000
-Message-ID: <263332.rc1448707643@nixpkgs.nixlore.dev>
-In-Reply-To: <263332.rc1447867799@nixpkgs.nixlore.dev>
-References: <263332@nixpkgs.nixlore.dev> <263332.rc1447867799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] dart: Use Nix instead of Pub
+Date: Thu, 11 Jan 2024 16:11:07 +0000
+Message-ID: <263345.c1887496124@nixpkgs.nixlore.dev>
+In-Reply-To: <263345@nixpkgs.nixlore.dev>
+References: <263345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263332#discussion_r1448707643
-X-GitHub-Login: flandweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263345#issuecomment-1887496124
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/generate.sh b/pkgs/servers/nextcloud/packages/generate.sh
-> @@ -1,5 +1,5 @@
->  #!/usr/bin/env nix-shell
-> -#! nix-shell -I nixpkgs=../../../.. -i bash -p nc4nix
-> +#! nix-shell -I nixpkgs=../../../.. -i bash -p nc4nix jq
-
-It used to be, together with yet another commit that updated all packages, but rebasing became too annoying which is why I squashed it.
+This PR seems to break dart compile on Darwin. https://github.com/NixOS/nixpkgs/issues/279772

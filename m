@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: update content on dockerTools.buildImage and follow doc conventions
-Date: Thu, 11 Jan 2024 15:51:49 +0000
-Message-ID: <278956.rc1449061893@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jan 2024 15:57:01 +0000
+Message-ID: <278956.rc1449068857@nixpkgs.nixlore.dev>
 In-Reply-To: <278956.patch.2c9e2b6569d9@nixpkgs.nixlore.dev>
 References: <278956@nixpkgs.nixlore.dev> <278956.patch.2c9e2b6569d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278956#discussion_r1449061893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278956#discussion_r1449068857
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,16 +18,12 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    _Default value:_ `null`.
 > +
-> +`extraCommands` _optional_
+> +`architecture` _optional_
 > +
-> +: A bash script that will run before the layer created by `buildImage` is finalised.
-> +  This is similar to `runAsRoot`, but the script specified in `extraCommands` is **not** run as root, and does not involve creating a VM.
-> +  It is simply run as part of building the derivation that outputs the layer created by `buildImage`.
+> +: Used to specify the image architecture.
+> +  This is useful for multi-architecture builds that don't need cross compiling.
+> +  If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties), which should still be compatible with Docker.
 
-```suggestion
-  It is simply run as part of building the derivation that outputs the layer created by `buildImage`.
-  
-  As an example, to create the file `/foo`, use `extraCommands = "touch foo"`.
-```
+Let's also link to where all the values are listed: https://go.dev/doc/install/source#environment
 
-Or improve the clarity regarding this difference to `runAsRoot`.
+Ideally also list the common ones right inline.

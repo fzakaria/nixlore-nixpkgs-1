@@ -1,48 +1,54 @@
-From: "Luka Blaskovic" <lblasc@tvbeat.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openresty: 1.21.4.3 -> 1.25.3.1
-Date: Thu, 11 Jan 2024 09:13:48 +0000
-Message-ID: <280223.patch.d4ebb89ef026@nixpkgs.nixlore.dev>
-In-Reply-To: <280223@nixpkgs.nixlore.dev>
-References: <280223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scout: init at 0.15.1
+Date: Thu, 11 Jan 2024 09:18:31 +0000
+Message-ID: <280224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280223/commits/d4ebb89ef02670f5b34f5d27f7b09982197971ec
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280224
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/openresty/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/http/openresty/default.nix b/pkgs/servers/http/openresty/default.nix
-index 87cd8e4c53e3..cd28667331de 100644
---- a/pkgs/servers/http/openresty/default.nix
-+++ b/pkgs/servers/http/openresty/default.nix
-@@ -10,12 +10,12 @@
- 
- callPackage ../nginx/generic.nix args rec {
-   pname = "openresty";
--  nginxVersion = "1.21.4";
--  version = "${nginxVersion}.3";
-+  nginxVersion = "1.25.3";
-+  version = "${nginxVersion}.1";
- 
-   src = fetchurl {
-     url = "https://openresty.org/download/openresty-${version}.tar.gz";
--    sha256 = "sha256-M6hMY8/Z5GsOXGLrLdx7gGi9ouFoYxQ0O4n8P/0kzdM=";
-+    sha256 = "sha256-MuwaJTpaEyUDVaB1/mW31j7EXFYLviEzUPCZKlfNed8=";
-   };
- 
-   # generic.nix applies fixPatch on top of every patch defined there.
-@@ -40,7 +40,8 @@ callPackage ../nginx/generic.nix args rec {
-   configureFlags = [ "--with-http_postgres_module" ];
- 
-   postInstall = ''
--    ln -s $out/luajit/bin/luajit-2.1.0-beta3 $out/bin/luajit-openresty
-+    ln -s $out/luajit/bin/luajit-2.1.ROLLING $out/bin/luajit-openresty
-+    ln -sf $out/nginx/bin/nginx $out/bin/openresty
-     ln -s $out/nginx/bin/nginx $out/bin/nginx
-     ln -s $out/nginx/conf $out/conf
-     ln -s $out/nginx/html $out/html
+- Adds a new package `scout` at latest version 0.15.1
+
+`scout` is a URL fuzzer and spider for discovering undisclosed VHOSTS, files and directories on a web server.
+It is quite lightweight and although it has not seen a lot of changes in the past two years, it seems to be maintained and works fine.
+
+Source code and documentation can be found in the [GitHub repo](https://github.com/liamg/scout).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280224
+base-commit: c6b7be9ad761d5e74bf3132971e155d41c91925d

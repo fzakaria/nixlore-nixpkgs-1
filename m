@@ -1,19 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.trace:_0.3_=E2=86=92_0.5?=
-Date: Thu, 11 Jan 2024 12:12:09 +0000
-Message-ID: <279671.r1815404508@nixpkgs.nixlore.dev>
-In-Reply-To: <279671@nixpkgs.nixlore.dev>
-References: <279671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-25 -> 7.1.1-26
+Date: Thu, 11 Jan 2024 12:42:12 +0000
+Message-ID: <279687.c1887082627@nixpkgs.nixlore.dev>
+In-Reply-To: <279687@nixpkgs.nixlore.dev>
+References: <279687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279671#pullrequestreview-1815404508
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279687#issuecomment-1887082627
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me
-
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+The high number of dependencies seems to stem from `desktopToDarwinBundle` which is used by `mupdf` -> `python3Packages.pikepdf` -> `python3Packages.cairocffi`.

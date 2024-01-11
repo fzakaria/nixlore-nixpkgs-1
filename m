@@ -1,74 +1,51 @@
-From: "SebastianStork" <SebastianStork@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: networking.wireless.environmentFile doesn't accept complicated paths
-Date: Thu, 11 Jan 2024 21:41:43 +0000
-Message-ID: <280360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.edk2-pytool-library: 0.19.8 -> 0.19.9
+Date: Thu, 11 Jan 2024 21:44:23 +0000
+Message-ID: <280361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280360
-X-GitHub-Login: SebastianStork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280361
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The [option](https://search.nixos.org/options?channel=23.11&show=networking.wireless.environmentFile&from=0&size=50&sort=relevance&type=packages&query=wireless.envir) "networking.wireless.environmentFile" doesn't accept paths with more than one "/". 
+Diff: https://github.com/tianocore/edk2-pytool-library/compare/refs/tags/v0.19.8...v0.19.9
 
-### Steps To Reproduce
-Assign `./wireless.env` or `../wireless.env` to environmentFile (with the files in the correct locations ofc) and rebuild nixos. The rebuild is successful and the environment variables work correctly.
-Assign `./secrets/wireless.env` or `../../wireless.env` to the attribute (from my config: `environmentFile = ../secrets/wireless.env;`) and rebuild . The rebuild causes a bunch of errors, among them `wpa_supplicant.service: Failed to load environment files: No such file or directory`.
+Changelog: https://github.com/tianocore/edk2-pytool-library/releases/tag/v0.19.9
 
-### Expected behavior
-The attribute should accept any kind of value with the data type path.
+## Description of changes
 
-### Error Message
-```console
-restarting the following units: wpa_supplicant.service
-Job for wpa_supplicant.service failed because of unavailable resources or another system error.
-See "systemctl status wpa_supplicant.service" and "journalctl -xeu wpa_supplicant.service" for details.
-warning: the following units failed: wpa_supplicant.service
+## Things done
 
-× wpa_supplicant.service - WPA Supplicant instance
-     Loaded: loaded (/etc/systemd/system/wpa_supplicant.service; enabled; preset: enabled)
-     Active: failed (Result: resources) since Thu 2024-01-11 22:07:29 CET; 257ms ago
-   Duration: 6min 19.172s
-         IP: 0B in, 0B out
-        CPU: 0
-
-Jan 11 22:07:29 dell-laptop systemd[1]: wpa_supplicant.service: Deactivated successfully.
-Jan 11 22:07:29 dell-laptop systemd[1]: Stopped WPA Supplicant instance.
-Jan 11 22:07:29 dell-laptop systemd[1]: wpa_supplicant.service: Failed to load environment files: No such file or directory
-Jan 11 22:07:29 dell-laptop systemd[1]: wpa_supplicant.service: Failed to run 'start' task: No such file or directory
-Jan 11 22:07:29 dell-laptop systemd[1]: wpa_supplicant.service: Failed with result 'resources'.
-Jan 11 22:07:29 dell-laptop systemd[1]: Failed to start WPA Supplicant instance.
-Jan 11 22:07:29 dell-laptop systemd[1]: wpa_supplicant.service: Failed to load environment files: No such file or directory
-Jan 11 22:07:29 dell-laptop systemd[1]: wpa_supplicant.service: Failed to run 'start' task: No such file or directory
-Jan 11 22:07:29 dell-laptop systemd[1]: wpa_supplicant.service: Failed with result 'resources'.
-Jan 11 22:07:29 dell-laptop systemd[1]: Failed to start WPA Supplicant instance.
-warning: error(s) occurred while switching to the new configuration
-```
-
-### Side Note
-I also noticed, that the [documentation](https://search.nixos.org/options?channel=23.11&show=networking.wireless.environmentFile&from=0&size=50&sort=relevance&type=packages&query=wireless.envir) falsely says the path should be in quotes: `networking.wireless.environmentFile = "/run/secrets/wireless.env";`. At least I'm not doing that.
-
-### Notify maintainers
-@rnhmjoj 
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.71, NixOS, 23.11 (Tapir), 23.11.20240110.3dc440f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/280360
+GitHub: https://github.com/NixOS/nixpkgs/pull/280361
+base-commit: a5e8d84cb965388392f3506b8f42a1e04eedd400

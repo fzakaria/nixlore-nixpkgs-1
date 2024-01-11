@@ -1,48 +1,111 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.xsdata: 23.8 -> 24.1
-Date: Thu, 11 Jan 2024 15:14:32 +0000
-Message-ID: <280298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.xsdata: 23.8 -> 24.1
+Date: Thu, 11 Jan 2024 15:14:33 +0000
+Message-ID: <280298.patch.05d63de612ae@nixpkgs.nixlore.dev>
+In-Reply-To: <280298@nixpkgs.nixlore.dev>
+References: <280298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280298/commits/05d63de612ae2753704c2454fdbb4a224de63699
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Changelog: https://github.com/tefra/xsdata/blob/v24.1/CHANGES.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/xsdata/default.nix         | 29 ++++++++++++-------
+ .../python-modules/xsdata/paths.patch         | 13 +++++++++
+ 2 files changed, 32 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/development/python-modules/xsdata/paths.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280298
-base-commit: 74d8d90c350de8ffe0141a61b5890b74f3b4447d
+diff --git a/pkgs/development/python-modules/xsdata/default.nix b/pkgs/development/python-modules/xsdata/default.nix
+index d44bd2d8d7da..78bec78444c5 100644
+--- a/pkgs/development/python-modules/xsdata/default.nix
++++ b/pkgs/development/python-modules/xsdata/default.nix
+@@ -1,7 +1,9 @@
+ { lib
+ , buildPythonPackage
+ , pythonOlder
+-, fetchPypi
++, fetchFromGitHub
++, substituteAll
++, ruff
+ , click
+ , click-default-group
+ , docformatter
+@@ -12,21 +14,29 @@
+ , requests
+ , pytestCheckHook
+ , setuptools
+-, wheel
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "xsdata";
+-  version = "23.8";
+-  format = "pyproject";
++  version = "24.1";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-VfA9TIgjbwRyZq/+VQug3RlHat/OagHz4K76x8gHjlY=";
++  src = fetchFromGitHub {
++    owner = "tefra";
++    repo = "xsdata";
++    rev = "v${version}";
++    hash = "sha256-vdcCTJqvaRehGWfTd9GR/DypF9ftY4ite7SDMPc2Ups=";
+   };
+ 
++  patches = [
++    (substituteAll {
++      src = ./paths.patch;
++      ruff = lib.getExe ruff;
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace "--benchmark-skip" ""
+@@ -34,7 +44,6 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [
+     setuptools
+-    wheel
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -83,9 +92,9 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = {
+-    description = "Python XML Binding";
++    description = "Naive XML & JSON bindings for Python";
+     homepage = "https://github.com/tefra/xsdata";
+-    changelog = "https://github.com/tefra/xsdata/blob/v${version}/CHANGES.rst";
++    changelog = "https://github.com/tefra/xsdata/blob/${src.rev}/CHANGES.rst";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+diff --git a/pkgs/development/python-modules/xsdata/paths.patch b/pkgs/development/python-modules/xsdata/paths.patch
+new file mode 100644
+index 000000000000..aad522371322
+--- /dev/null
++++ b/pkgs/development/python-modules/xsdata/paths.patch
+@@ -0,0 +1,13 @@
++diff --git a/xsdata/codegen/writer.py b/xsdata/codegen/writer.py
++index 0301631f..3185c526 100644
++--- a/xsdata/codegen/writer.py
+++++ b/xsdata/codegen/writer.py
++@@ -73,7 +73,7 @@ class CodeWriter:
++         """Run ruff format on the src code."""
++         commands = [
++             [
++-                "ruff",
+++                "@ruff@",
++                 "format",
++                 "--stdin-filename",
++                 str(file_path),

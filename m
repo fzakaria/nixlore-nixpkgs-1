@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "netthier" <netthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quartus-prime-lite: 22.1std.2.922 -> 23.1std.0.991
-Date: Thu, 11 Jan 2024 17:35:52 +0000
-Message-ID: <280121.merged.1704994552@nixpkgs.nixlore.dev>
-In-Reply-To: <280121@nixpkgs.nixlore.dev>
-References: <280121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kluctl: 2.22.1 -> 2.25.0
+Date: Thu, 11 Jan 2024 17:38:35 +0000
+Message-ID: <280260.c1887655303@nixpkgs.nixlore.dev>
+In-Reply-To: <280260@nixpkgs.nixlore.dev>
+References: <280260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280121
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280260#issuecomment-1887655303
+X-GitHub-Login: netthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56b9e68d8e95bf6a6d63fb64cf9a699b2480c5bb.
+Did some further testing locally and I'm getting issues involving an unpatched python3 executable, do not merge this.
+
+EDIT: It seems like the embedded Python binaries are now dynamically linked and reference `/lib64/ld-linux-x86-64.so.2`. Currently talking with the maintainer about how to fix this.

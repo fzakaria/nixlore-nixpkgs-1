@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.yubico: 1.3.2 -> 1.3.3
-Date: Thu, 11 Jan 2024 20:54:37 +0000
-Message-ID: <280278.merged.1705006477@nixpkgs.nixlore.dev>
-In-Reply-To: <280278@nixpkgs.nixlore.dev>
-References: <280278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyunifiprotect: 4.22.5 -> 4.23.2
+Date: Thu, 11 Jan 2024 20:59:10 +0000
+Message-ID: <280255.r1816663297@nixpkgs.nixlore.dev>
+In-Reply-To: <280255@nixpkgs.nixlore.dev>
+References: <280255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280255#pullrequestreview-1816663297
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bc21f5cbb7fb8ad22e3fb3e89c42802c7750176.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

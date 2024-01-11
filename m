@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.image-nvim: correct magick dependency
-Date: Thu, 11 Jan 2024 14:35:34 +0000
-Message-ID: <279564.c1887318995@nixpkgs.nixlore.dev>
-In-Reply-To: <279564@nixpkgs.nixlore.dev>
-References: <279564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aio-geojson-client: 0.18 -> 0.19
+Date: Thu, 11 Jan 2024 14:37:50 +0000
+Message-ID: <279990.merged.1704983870@nixpkgs.nixlore.dev>
+In-Reply-To: <279990@nixpkgs.nixlore.dev>
+References: <279990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279564#issuecomment-1887318995
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279990
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems useful however I'm not sure why the plugin "works on my machine" without this change
+Merged into master as d98962e84cebd162771a7758a947df0d98a3a910.

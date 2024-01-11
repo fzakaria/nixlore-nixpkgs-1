@@ -1,27 +1,15 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-23.11] checkpointBuildTools: init
-Date: Thu, 11 Jan 2024 14:55:24 +0000
-Message-ID: <279953.rc1448984195@nixpkgs.nixlore.dev>
-In-Reply-To: <279953.rc1448875366@nixpkgs.nixlore.dev>
-References: <279953@nixpkgs.nixlore.dev> <279953.rc1448875366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.lifelines: 0.27.8 -> 0.28.0
+Date: Thu, 11 Jan 2024 15:32:19 +0000
+Message-ID: <279733.merged.1704987139@nixpkgs.nixlore.dev>
+In-Reply-To: <279733@nixpkgs.nixlore.dev>
+References: <279733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279953#discussion_r1448984195
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279733
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/checkpoint-build.nix b/pkgs/build-support/checkpoint-build.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +        -r ${checkpointArtifacts}/outputs/ .
-> +      patch -p 1 -i "$sourceDifferencePatchFile"
-> +      rm "$sourceDifferencePatchFile"
-> +    '';
-> +  });
-> +
-> +  mkCheckpointedBuild = lib.warn
-> +    "`mkCheckpointedBuild` is deprecated, use `mkCheckpointBuild` instead!"
-
-Whoops, indeed! I will try to "forward-port" the grammar fix to master next time, perhaps bundled with some other improvements of `checkpointBuildTools`.
+Merged into master as 3ac2ed4ffdaa3e9e7f4ba9a37db24a46fb706780.

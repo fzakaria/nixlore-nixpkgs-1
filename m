@@ -1,355 +1,404 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] julia_1{9,10}: deduplicate common code
-Date: Thu, 11 Jan 2024 00:26:17 +0000
-Message-ID: <280153.patch.e2ada3ce79e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] julia_1{9,10}-bin: deduplicate common code
+Date: Thu, 11 Jan 2024 00:26:18 +0000
+Message-ID: <280153.patch.849371a0a56f@nixpkgs.nixlore.dev>
 In-Reply-To: <280153@nixpkgs.nixlore.dev>
 References: <280153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280153/commits/e2ada3ce79e7e3a180d6943236184c10a66e573a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280153/commits/849371a0a56f4295f74953ac5a89da61f2bad636
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/julia/1.10.nix    | 88 -------------------
- pkgs/development/compilers/julia/1.9.nix     | 85 ------------------
- pkgs/development/compilers/julia/default.nix | 31 +++++--
- pkgs/development/compilers/julia/generic.nix | 91 ++++++++++++++++++++
- 4 files changed, 115 insertions(+), 180 deletions(-)
- delete mode 100644 pkgs/development/compilers/julia/1.10.nix
- delete mode 100644 pkgs/development/compilers/julia/1.9.nix
- create mode 100644 pkgs/development/compilers/julia/generic.nix
+ pkgs/development/compilers/julia/1.10-bin.nix | 104 ----------------
+ pkgs/development/compilers/julia/1.9-bin.nix  | 104 ----------------
+ pkgs/development/compilers/julia/default.nix  |  28 ++++-
+ .../compilers/julia/generic-bin.nix           | 115 ++++++++++++++++++
+ 4 files changed, 141 insertions(+), 210 deletions(-)
+ delete mode 100644 pkgs/development/compilers/julia/1.10-bin.nix
+ delete mode 100644 pkgs/development/compilers/julia/1.9-bin.nix
+ create mode 100644 pkgs/development/compilers/julia/generic-bin.nix
 
-diff --git a/pkgs/development/compilers/julia/1.10.nix b/pkgs/development/compilers/julia/1.10.nix
+diff --git a/pkgs/development/compilers/julia/1.10-bin.nix b/pkgs/development/compilers/julia/1.10-bin.nix
 deleted file mode 100644
-index 620f235e4ee9..000000000000
---- a/pkgs/development/compilers/julia/1.10.nix
+index 0575469cfe2d..000000000000
+--- a/pkgs/development/compilers/julia/1.10-bin.nix
 +++ /dev/null
-@@ -1,88 +0,0 @@
--{ lib
--, stdenv
--, fetchurl
--, which
--, python3
--, gfortran
--, cmake
--, perl
--, gnum4
--, openssl
--, libxml2
--}:
+@@ -1,104 +0,0 @@
+-{ autoPatchelfHook, fetchurl, lib, stdenv }:
 -
+-let
+-  skip_tests = [
+-    # Test flaky on ofborg
+-    "channels"
+-
+-    # Test flaky because of our RPATH patching
+-    # https://github.com/NixOS/nixpkgs/pull/230965#issuecomment-1545336489
+-    "compiler/codegen"
+-
+-    # Test flaky
+-    # https://github.com/JuliaLang/julia/issues/52739
+-    "REPL"
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    # Test flaky on ofborg
+-    "FileWatching"
+-    # Test requires pbcopy
+-    "InteractiveUtils"
+-    # Test requires network access
+-    "Sockets"
+-  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
+-    # Test Failed at $out/share/julia/stdlib/v1.8/LinearAlgebra/test/blas.jl:702
+-    "LinearAlgebra/blas"
+-    # Test Failed at $out/share/julia/test/misc.jl:724
+-    "misc"
+-  ];
+-in
 -stdenv.mkDerivation rec {
--  pname = "julia";
+-  pname = "julia-bin";
 -  version = "1.10.0";
 -
--  src = fetchurl {
--    url = "https://github.com/JuliaLang/julia/releases/download/v${version}/julia-${version}-full.tar.gz";
--    hash = "sha256-pfjAzgjPEyvdkZygtbOytmyJ4OX35/sqgf+n8iXj20w=";
--  };
--
--  patches = [
--    ./patches/1.10/0001-skip-building-docs-as-it-requires-network-access.patch
--    ./patches/1.10/0002-skip-failing-and-flaky-tests.patch
--  ];
--
--  strictDeps = true;
--
--  nativeBuildInputs = [
--    which
--    python3
--    gfortran
--    cmake
--    perl
--    gnum4
--    openssl
--  ];
--
--  buildInputs = [
--    libxml2
--  ];
--
--  dontUseCmakeConfigure = true;
+-  src = {
+-    x86_64-linux = fetchurl {
+-      url = "https://julialang-s3.julialang.org/bin/linux/x64/${lib.versions.majorMinor version}/julia-${version}-linux-x86_64.tar.gz";
+-      sha256 = "a7298207f72f2b27b2ab1ce392a6ea37afbd1fbee0f1f8d190b054dcaba878fe";
+-    };
+-    aarch64-linux = fetchurl {
+-      url = "https://julialang-s3.julialang.org/bin/linux/aarch64/${lib.versions.majorMinor version}/julia-${version}-linux-aarch64.tar.gz";
+-      sha256 = "048d96b4398efd524e94be3f49e8829cf6b30c8f3f4b46c75751a4679635e45b";
+-    };
+-    x86_64-darwin = fetchurl {
+-      url = "https://julialang-s3.julialang.org/bin/mac/x64/${lib.versions.majorMinor version}/julia-${version}-mac64.tar.gz";
+-      sha256 = "eb1cdf2d373ee40412e8f5ee6b4681916f1ead6d794883903619c7bf147d4f46";
+-    };
+-    aarch64-darwin = fetchurl {
+-      url = "https://julialang-s3.julialang.org/bin/mac/aarch64/${lib.versions.majorMinor version}/julia-${version}-macaarch64.tar.gz";
+-      sha256 = "dc4ca01b1294c02d47b33ef26d489dc288ac68655a03774870c6872b82a9a7d6";
+-    };
+-  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 -
 -  postPatch = ''
--    patchShebangs .
+-    # Julia fails to pick up our Certification Authority root certificates, but
+-    # it provides its own so we can simply disable the test. Patching in the
+-    # dynamic path to ours require us to rebuild the Julia system image.
+-    substituteInPlace share/julia/stdlib/v${lib.versions.majorMinor version}/NetworkOptions/test/runtests.jl \
+-      --replace '@test ca_roots_path() != bundled_ca_roots()' \
+-        '@test_skip ca_roots_path() != bundled_ca_roots()'
 -  '';
 -
--  makeFlags = [
--    "prefix=$(out)"
--    "USE_BINARYBUILDER=0"
--  ] ++ lib.optionals stdenv.isx86_64 [
--    # https://github.com/JuliaCI/julia-buildbot/blob/master/master/inventory.py
--    "JULIA_CPU_TARGET=generic;sandybridge,-xsaveopt,clone_all;haswell,-rdrnd,base(1)"
--  ] ++ lib.optionals stdenv.isAarch64 [
--    "JULIA_CPU_TARGET=generic;cortex-a57;thunderx2t99;armv8.2-a,crypto,fullfp16,lse,rdm"
+-  nativeBuildInputs = lib.optionals stdenv.isLinux [
+-    autoPatchelfHook
+-    # https://github.com/JuliaLang/julia/blob/v1.9.0/NEWS.md#external-dependencies
+-    stdenv.cc.cc
 -  ];
 -
--  # remove forbidden reference to $TMPDIR
--  preFixup = ''
--    for file in libcurl.so libgmpxx.so libmpfr.so; do
--      patchelf --shrink-rpath --allowed-rpath-prefixes ${builtins.storeDir} "$out/lib/julia/$file"
--    done
+-  installPhase = ''
+-    runHook preInstall
+-    cp -r . $out
+-    runHook postInstall
 -  '';
 -
--  doInstallCheck = true;
--  installCheckTarget = "testall";
+-  # Breaks backtraces, etc.
+-  dontStrip = true;
 -
+-  doInstallCheck = true;
 -  preInstallCheck = ''
--    export JULIA_TEST_USE_MULTIPLE_WORKERS="true"
+-    export JULIA_TEST_USE_MULTIPLE_WORKERS=true
 -    # Some tests require read/write access to $HOME.
 -    # And $HOME cannot be equal to $TMPDIR as it causes test failures
 -    export HOME=$(mktemp -d)
 -  '';
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-    # Command lifted from `test/Makefile`.
+-    $out/bin/julia \
+-      --check-bounds=yes \
+-      --startup-file=no \
+-      --depwarn=error \
+-      $out/share/julia/test/runtests.jl \
+-      --skip internet_required ${toString skip_tests}
+-    runHook postInstallCheck
+-  '';
 -
--  dontStrip = true;
--
--  enableParallelBuilding = true;
--
--  meta = with lib; {
--    description = "High-level performance-oriented dynamical language for technical computing";
--    homepage = "https://julialang.org/";
--    license = licenses.mit;
--    maintainers = with maintainers; [ nickcao joshniemela thomasjm ];
--    platforms = [ "x86_64-linux" "aarch64-linux" ];
+-  meta = {
+-    description = "High-level, high-performance, dynamic language for technical computing";
+-    homepage = "https://julialang.org";
+-    # Bundled and linked with various GPL code, although Julia itself is MIT.
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ raskin nickcao wegank thomasjm ];
+-    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+-    mainProgram = "julia";
 -  };
 -}
-diff --git a/pkgs/development/compilers/julia/1.9.nix b/pkgs/development/compilers/julia/1.9.nix
+diff --git a/pkgs/development/compilers/julia/1.9-bin.nix b/pkgs/development/compilers/julia/1.9-bin.nix
 deleted file mode 100644
-index 34da443c2689..000000000000
---- a/pkgs/development/compilers/julia/1.9.nix
+index a52e62139abe..000000000000
+--- a/pkgs/development/compilers/julia/1.9-bin.nix
 +++ /dev/null
-@@ -1,85 +0,0 @@
--{ lib
--, stdenv
--, fetchurl
--, which
--, python3
--, gfortran
--, cmake
--, perl
--, gnum4
--, openssl
--, libxml2
--}:
+@@ -1,104 +0,0 @@
+-{ autoPatchelfHook, fetchurl, lib, stdenv }:
 -
+-let
+-  skip_tests = [
+-    # Test flaky on ofborg
+-    "channels"
+-
+-    # Test flaky because of our RPATH patching
+-    # https://github.com/NixOS/nixpkgs/pull/230965#issuecomment-1545336489
+-    "compiler/codegen"
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    # Test flaky on ofborg
+-    "FileWatching"
+-    # Test requires pbcopy
+-    "InteractiveUtils"
+-    # Test requires network access
+-    "Sockets"
+-  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
+-    # Test Failed at $out/share/julia/stdlib/v1.8/LinearAlgebra/test/blas.jl:702
+-    "LinearAlgebra/blas"
+-    # Test Failed at $out/share/julia/test/misc.jl:724
+-    "misc"
+-  ];
+-in
 -stdenv.mkDerivation rec {
--  pname = "julia";
+-  pname = "julia-bin";
 -  version = "1.9.4";
 -
--  src = fetchurl {
--    url = "https://github.com/JuliaLang/julia/releases/download/v${version}/julia-${version}-full.tar.gz";
--    hash = "sha256-YYQ7lkf9BtOymU8yd6ZN4ctaWlKX2TC4yOO8DpN0ACQ=";
--  };
+-  src = {
+-    x86_64-linux = fetchurl {
+-      url = "https://julialang-s3.julialang.org/bin/linux/x64/${lib.versions.majorMinor version}/julia-${version}-linux-x86_64.tar.gz";
+-      sha256 = "07d20c4c2518833e2265ca0acee15b355463361aa4efdab858dad826cf94325c";
+-    };
+-    aarch64-linux = fetchurl {
+-      url = "https://julialang-s3.julialang.org/bin/linux/aarch64/${lib.versions.majorMinor version}/julia-${version}-linux-aarch64.tar.gz";
+-      sha256 = "541d0c5a9378f8d2fc384bb8595fc6ffe20d61054629a6e314fb2f8dfe2f2ade";
+-    };
+-    x86_64-darwin = fetchurl {
+-      url = "https://julialang-s3.julialang.org/bin/mac/x64/${lib.versions.majorMinor version}/julia-${version}-mac64.tar.gz";
+-      sha256 = "67eec264f6afc9e9bf72c0f62c84d91c2ebdfaed6a0aa11606e3c983d278b441";
+-    };
+-    aarch64-darwin = fetchurl {
+-      url = "https://julialang-s3.julialang.org/bin/mac/aarch64/${lib.versions.majorMinor version}/julia-${version}-macaarch64.tar.gz";
+-      sha256 = "67542975e86102eec95bc4bb7c30c5d8c7ea9f9a0b388f0e10f546945363b01a";
+-    };
+-  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 -
 -  patches = [
--    ./patches/1.9/0002-skip-failing-and-flaky-tests.patch
+-    # https://github.com/JuliaLang/julia/commit/f5eeba35d9bf20de251bb9160cc935c71e8b19ba
+-    ./patches/1.9-bin/0001-allow-skipping-internet-required-tests.patch
 -  ];
--
--  strictDeps = true;
--
--  nativeBuildInputs = [
--    which
--    python3
--    gfortran
--    cmake
--    perl
--    gnum4
--    openssl
--  ];
--
--  buildInputs = [
--    libxml2
--  ];
--
--  dontUseCmakeConfigure = true;
 -
 -  postPatch = ''
--    patchShebangs .
+-    # Julia fails to pick up our Certification Authority root certificates, but
+-    # it provides its own so we can simply disable the test. Patching in the
+-    # dynamic path to ours require us to rebuild the Julia system image.
+-    substituteInPlace share/julia/stdlib/v${lib.versions.majorMinor version}/NetworkOptions/test/runtests.jl \
+-      --replace '@test ca_roots_path() != bundled_ca_roots()' \
+-        '@test_skip ca_roots_path() != bundled_ca_roots()'
 -  '';
 -
--  makeFlags = [
--    "prefix=$(out)"
--    "USE_BINARYBUILDER=0"
--  ] ++ lib.optionals stdenv.isx86_64 [
--    # https://github.com/JuliaCI/julia-buildbot/blob/master/master/inventory.py
--    "JULIA_CPU_TARGET=generic;sandybridge,-xsaveopt,clone_all;haswell,-rdrnd,base(1)"
--  ] ++ lib.optionals stdenv.isAarch64 [
--    "JULIA_CPU_TARGET=generic;cortex-a57;thunderx2t99;armv8.2-a,crypto,fullfp16,lse,rdm"
+-  nativeBuildInputs = lib.optionals stdenv.isLinux [
+-    autoPatchelfHook
+-    # https://github.com/JuliaLang/julia/blob/v1.9.0/NEWS.md#external-dependencies
+-    stdenv.cc.cc
 -  ];
 -
--  # remove forbidden reference to $TMPDIR
--  preFixup = ''
--    for file in libcurl.so libgmpxx.so libmpfr.so; do
--      patchelf --shrink-rpath --allowed-rpath-prefixes ${builtins.storeDir} "$out/lib/julia/$file"
--    done
+-  installPhase = ''
+-    runHook preInstall
+-    cp -r . $out
+-    runHook postInstall
 -  '';
 -
--  doInstallCheck = !stdenv.hostPlatform.isAarch64; # tests are flaky for aarch64-linux on hydra
--  installCheckTarget = "testall";
--
--  preInstallCheck = ''
--    export HOME="$TMPDIR"
--    export JULIA_TEST_USE_MULTIPLE_WORKERS="true"
--  '';
--
+-  # Breaks backtraces, etc.
 -  dontStrip = true;
 -
--  enableParallelBuilding = true;
+-  doInstallCheck = true;
+-  preInstallCheck = ''
+-    export JULIA_TEST_USE_MULTIPLE_WORKERS=true
+-    # Some tests require read/write access to $HOME.
+-    export HOME="$TMPDIR"
+-  '';
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-    # Command lifted from `test/Makefile`.
+-    $out/bin/julia \
+-      --check-bounds=yes \
+-      --startup-file=no \
+-      --depwarn=error \
+-      $out/share/julia/test/runtests.jl \
+-      --skip internet_required ${toString skip_tests}
+-    runHook postInstallCheck
+-  '';
 -
--  meta = with lib; {
--    description = "High-level performance-oriented dynamical language for technical computing";
--    homepage = "https://julialang.org/";
--    license = licenses.mit;
--    maintainers = with maintainers; [ nickcao joshniemela thomasjm ];
--    platforms = [ "x86_64-linux" "aarch64-linux" ];
+-  meta = {
+-    description = "High-level, high-performance, dynamic language for technical computing";
+-    homepage = "https://julialang.org";
+-    # Bundled and linked with various GPL code, although Julia itself is MIT.
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ raskin nickcao wegank thomasjm ];
+-    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+-    mainProgram = "julia";
 -  };
 -}
 diff --git a/pkgs/development/compilers/julia/default.nix b/pkgs/development/compilers/julia/default.nix
-index 60ca5a9b9633..e59efcc61382 100644
+index e59efcc61382..b094759387fd 100644
 --- a/pkgs/development/compilers/julia/default.nix
 +++ b/pkgs/development/compilers/julia/default.nix
-@@ -1,10 +1,10 @@
- { callPackage }:
- 
- let
--  juliaWithPackages = callPackage ../../julia-modules {};
-+  juliaWithPackages = callPackage ../../julia-modules { };
- 
-   wrapJulia = julia: julia.overrideAttrs (oldAttrs: {
--    passthru = (oldAttrs.passthru or {}) // {
-+    passthru = (oldAttrs.passthru or { }) // {
-       withPackages = juliaWithPackages.override { inherit julia; };
-     };
-   });
-@@ -12,9 +12,26 @@ let
- in
+@@ -13,8 +13,32 @@ in
  
  {
--  julia_16-bin = wrapJulia (callPackage ./1.6-bin.nix {});
--  julia_19-bin = wrapJulia (callPackage ./1.9-bin.nix {});
--  julia_110-bin = wrapJulia (callPackage ./1.10-bin.nix {});
--  julia_19 = wrapJulia (callPackage ./1.9.nix {});
--  julia_110 = wrapJulia (callPackage ./1.10.nix {});
-+  julia_16-bin = wrapJulia (callPackage ./1.6-bin.nix { });
-+  julia_19-bin = wrapJulia (callPackage ./1.9-bin.nix { });
-+  julia_110-bin = wrapJulia (callPackage ./1.10-bin.nix { });
-+  julia_19 = wrapJulia (callPackage
-+    (import ./generic.nix {
+   julia_16-bin = wrapJulia (callPackage ./1.6-bin.nix { });
+-  julia_19-bin = wrapJulia (callPackage ./1.9-bin.nix { });
+-  julia_110-bin = wrapJulia (callPackage ./1.10-bin.nix { });
++  julia_19-bin = wrapJulia (callPackage
++    (import ./generic-bin.nix {
 +      version = "1.9.4";
-+      hash = "sha256-YYQ7lkf9BtOymU8yd6ZN4ctaWlKX2TC4yOO8DpN0ACQ=";
++      sha256 = {
++        x86_64-linux = "07d20c4c2518833e2265ca0acee15b355463361aa4efdab858dad826cf94325c";
++        aarch64-linux = "541d0c5a9378f8d2fc384bb8595fc6ffe20d61054629a6e314fb2f8dfe2f2ade";
++        x86_64-darwin = "67eec264f6afc9e9bf72c0f62c84d91c2ebdfaed6a0aa11606e3c983d278b441";
++        aarch64-darwin = "67542975e86102eec95bc4bb7c30c5d8c7ea9f9a0b388f0e10f546945363b01a";
++      };
 +      patches = [
-+        ./patches/1.9/0002-skip-failing-and-flaky-tests.patch
++        # https://github.com/JuliaLang/julia/commit/f5eeba35d9bf20de251bb9160cc935c71e8b19ba
++        ./patches/1.9-bin/0001-allow-skipping-internet-required-tests.patch
 +      ];
 +    })
 +    { });
-+  julia_110 = wrapJulia (callPackage
-+    (import ./generic.nix {
++  julia_110-bin = wrapJulia (callPackage
++    (import ./generic-bin.nix {
 +      version = "1.10.0";
-+      hash = "sha256-pfjAzgjPEyvdkZygtbOytmyJ4OX35/sqgf+n8iXj20w=";
-+      patches = [
-+        ./patches/1.10/0001-skip-building-docs-as-it-requires-network-access.patch
-+        ./patches/1.10/0002-skip-failing-and-flaky-tests.patch
-+      ];
++      sha256 = {
++        x86_64-linux = "a7298207f72f2b27b2ab1ce392a6ea37afbd1fbee0f1f8d190b054dcaba878fe";
++        aarch64-linux = "048d96b4398efd524e94be3f49e8829cf6b30c8f3f4b46c75751a4679635e45b";
++        x86_64-darwin = "eb1cdf2d373ee40412e8f5ee6b4681916f1ead6d794883903619c7bf147d4f46";
++        aarch64-darwin = "dc4ca01b1294c02d47b33ef26d489dc288ac68655a03774870c6872b82a9a7d6";
++      };
 +    })
 +    { });
- }
-diff --git a/pkgs/development/compilers/julia/generic.nix b/pkgs/development/compilers/julia/generic.nix
+   julia_19 = wrapJulia (callPackage
+     (import ./generic.nix {
+       version = "1.9.4";
+diff --git a/pkgs/development/compilers/julia/generic-bin.nix b/pkgs/development/compilers/julia/generic-bin.nix
 new file mode 100644
-index 000000000000..4ab317618a41
+index 000000000000..e19a0e020a4a
 --- /dev/null
-+++ b/pkgs/development/compilers/julia/generic.nix
-@@ -0,0 +1,91 @@
++++ b/pkgs/development/compilers/julia/generic-bin.nix
+@@ -0,0 +1,115 @@
 +{ version
-+, hash
-+, patches
++, sha256
++, patches ? [ ]
 +}:
 +
-+{ lib
-+, stdenv
++{ autoPatchelfHook
 +, fetchurl
-+, which
-+, python3
-+, gfortran
-+, cmake
-+, perl
-+, gnum4
-+, openssl
-+, libxml2
++, lib
++, stdenv
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "julia";
++let
++  skip_tests = [
++    # Test flaky on ofborg
++    "channels"
++    # Test flaky because of our RPATH patching
++    # https://github.com/NixOS/nixpkgs/pull/230965#issuecomment-1545336489
++    "compiler/codegen"
++  ] ++ lib.optionals (lib.versionAtLeast version "1.10") [
++    # Test flaky
++    # https://github.com/JuliaLang/julia/issues/52739
++    "REPL"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # Test flaky on ofborg
++    "FileWatching"
++    # Test requires pbcopy
++    "InteractiveUtils"
++    # Test requires network access
++    "Sockets"
++  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
++    # Test Failed at $out/share/julia/stdlib/v1.8/LinearAlgebra/test/blas.jl:702
++    "LinearAlgebra/blas"
++    # Test Failed at $out/share/julia/test/misc.jl:724
++    "misc"
++  ];
++in
++stdenv.mkDerivation {
++  pname = "julia-bin";
 +
 +  inherit version patches;
 +
-+  src = fetchurl {
-+    url = "https://github.com/JuliaLang/julia/releases/download/v${version}/julia-${version}-full.tar.gz";
-+    inherit hash;
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    which
-+    python3
-+    gfortran
-+    cmake
-+    perl
-+    gnum4
-+    openssl
-+  ];
-+
-+  buildInputs = [
-+    libxml2
-+  ];
-+
-+  dontUseCmakeConfigure = true;
++  src = {
++    x86_64-linux = fetchurl {
++      url = "https://julialang-s3.julialang.org/bin/linux/x64/${lib.versions.majorMinor version}/julia-${version}-linux-x86_64.tar.gz";
++      sha256 = sha256.x86_64-linux;
++    };
++    aarch64-linux = fetchurl {
++      url = "https://julialang-s3.julialang.org/bin/linux/aarch64/${lib.versions.majorMinor version}/julia-${version}-linux-aarch64.tar.gz";
++      sha256 = sha256.aarch64-linux;
++    };
++    x86_64-darwin = fetchurl {
++      url = "https://julialang-s3.julialang.org/bin/mac/x64/${lib.versions.majorMinor version}/julia-${version}-mac64.tar.gz";
++      sha256 = sha256.x86_64-darwin;
++    };
++    aarch64-darwin = fetchurl {
++      url = "https://julialang-s3.julialang.org/bin/mac/aarch64/${lib.versions.majorMinor version}/julia-${version}-macaarch64.tar.gz";
++      sha256 = sha256.aarch64-darwin;
++    };
++  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 +
 +  postPatch = ''
-+    patchShebangs .
++    # Julia fails to pick up our Certification Authority root certificates, but
++    # it provides its own so we can simply disable the test. Patching in the
++    # dynamic path to ours require us to rebuild the Julia system image.
++    substituteInPlace share/julia/stdlib/v${lib.versions.majorMinor version}/NetworkOptions/test/runtests.jl \
++      --replace '@test ca_roots_path() != bundled_ca_roots()' \
++        '@test_skip ca_roots_path() != bundled_ca_roots()'
 +  '';
 +
-+  makeFlags = [
-+    "prefix=$(out)"
-+    "USE_BINARYBUILDER=0"
-+  ] ++ lib.optionals stdenv.isx86_64 [
-+    # https://github.com/JuliaCI/julia-buildbot/blob/master/master/inventory.py
-+    "JULIA_CPU_TARGET=generic;sandybridge,-xsaveopt,clone_all;haswell,-rdrnd,base(1)"
-+  ] ++ lib.optionals stdenv.isAarch64 [
-+    "JULIA_CPU_TARGET=generic;cortex-a57;thunderx2t99;armv8.2-a,crypto,fullfp16,lse,rdm"
++  nativeBuildInputs = lib.optionals stdenv.isLinux [
++    autoPatchelfHook
++    # https://github.com/JuliaLang/julia/blob/v1.9.0/NEWS.md#external-dependencies
++    stdenv.cc.cc
 +  ];
 +
-+  # remove forbidden reference to $TMPDIR
-+  preFixup = ''
-+    for file in libcurl.so libgmpxx.so libmpfr.so; do
-+      patchelf --shrink-rpath --allowed-rpath-prefixes ${builtins.storeDir} "$out/lib/julia/$file"
-+    done
++  installPhase = ''
++    runHook preInstall
++    cp -r . $out
++    runHook postInstall
 +  '';
 +
-+  # tests are flaky for aarch64-linux on hydra
-+  doInstallCheck = if (lib.versionOlder version "1.10") then !stdenv.hostPlatform.isAarch64 else true;
++  # Breaks backtraces, etc.
++  dontStrip = true;
 +
-+  installCheckTarget = "testall";
++  doInstallCheck = true;
 +
 +  preInstallCheck = ''
-+    export JULIA_TEST_USE_MULTIPLE_WORKERS="true"
++    export JULIA_TEST_USE_MULTIPLE_WORKERS=true
 +    # Some tests require read/write access to $HOME.
 +    # And $HOME cannot be equal to $TMPDIR as it causes test failures
 +    export HOME=$(mktemp -d)
 +  '';
 +
-+  dontStrip = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    # Command lifted from `test/Makefile`.
++    $out/bin/julia \
++      --check-bounds=yes \
++      --startup-file=no \
++      --depwarn=error \
++      $out/share/julia/test/runtests.jl \
++      --skip internet_required ${toString skip_tests}
++    runHook postInstallCheck
++  '';
 +
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    description = "High-level performance-oriented dynamical language for technical computing";
-+    homepage = "https://julialang.org/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ nickcao joshniemela thomasjm ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
++  meta = {
++    description = "High-level, high-performance, dynamic language for technical computing";
++    homepage = "https://julialang.org";
++    # Bundled and linked with various GPL code, although Julia itself is MIT.
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ raskin nickcao wegank thomasjm ];
++    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
++    mainProgram = "julia";
 +  };
 +}

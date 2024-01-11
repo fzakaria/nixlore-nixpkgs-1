@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gvm-libs: 22.7.3 -> 22.8.0
-Date: Thu, 11 Jan 2024 19:33:31 +0000
-Message-ID: <280335.patch.f938ef533e3f@nixpkgs.nixlore.dev>
-In-Reply-To: <280335@nixpkgs.nixlore.dev>
-References: <280335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maildir-rank-addr: init at 1.3.0
+Date: Thu, 11 Jan 2024 19:37:19 +0000
+Message-ID: <280334.r1816444032@nixpkgs.nixlore.dev>
+In-Reply-To: <280334@nixpkgs.nixlore.dev>
+References: <280334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280335/commits/f938ef533e3fb7eed98f960de2b8870d89538452
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280334#pullrequestreview-1816444032
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gvm-libs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/gvm-libs/default.nix b/pkgs/development/libraries/gvm-libs/default.nix
-index 96a6f99925de..651dc26ca1ae 100644
---- a/pkgs/development/libraries/gvm-libs/default.nix
-+++ b/pkgs/development/libraries/gvm-libs/default.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gvm-libs";
--  version = "22.7.3";
-+  version = "22.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Vo+lFUGLeGPKq3aUCiiBcBYu6BZ4KQI5vCtnQyRUUiU=";
-+    hash = "sha256-nFqYpt9OWEPgSbaNsHLhs9mg7ChQcmfcgHh7nFfQh18=";
-   };
- 
-   nativeBuildInputs = [
+Use `pkgs/by-name`.

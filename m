@@ -1,29 +1,36 @@
 From: "Yisrael Dov Lebow" <lebow@lebowtech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] update solarus to 1.6.5
-Date: Thu, 11 Jan 2024 09:04:26 +0000
-Message-ID: <280220.patch.93b90a3b8808@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] update solarus-quest-editor to 1.6.5 and fix segfault
+Date: Thu, 11 Jan 2024 09:04:27 +0000
+Message-ID: <280220.patch.5f42dfadfdb1@nixpkgs.nixlore.dev>
 In-Reply-To: <280220@nixpkgs.nixlore.dev>
 References: <280220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280220/commits/93b90a3b88086acc5b434c897e37ef7455b932e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280220/commits/5f42dfadfdb1ba65f4c595caefc8895e6b7bb0a7
 X-GitHub-Login: yisraeldov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/solarus/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ .../tools/solarus-quest-editor/default.nix    | 57 ++++++++++++++-----
+ 1 file changed, 44 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/games/solarus/default.nix b/pkgs/games/solarus/default.nix
-index 0e95a77a7cd4..5800de79187a 100644
---- a/pkgs/games/solarus/default.nix
-+++ b/pkgs/games/solarus/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/tools/solarus-quest-editor/default.nix b/pkgs/development/tools/solarus-quest-editor/default.nix
+index 3dc60021b757..0c26eac18da3 100644
+--- a/pkgs/development/tools/solarus-quest-editor/default.nix
++++ b/pkgs/development/tools/solarus-quest-editor/default.nix
+@@ -1,30 +1,61 @@
+ { lib, mkDerivation, fetchFromGitLab, cmake, luajit
+-, SDL2, SDL2_image, SDL2_ttf, physfs, fetchpatch
+-, openal, libmodplug, libvorbis, solarus
+-, qtbase, qttools, glm }:
++, SDL2, SDL2_image, SDL2_ttf, physfs
++, openal, libmodplug, libvorbis, libtiff, solarus, libxcb
++, qt5, glm , gdb, fetchpatch}:
  
  mkDerivation rec {
-   pname = "solarus";
+   pname = "solarus-quest-editor";
 -  version = "1.6.4";
 +  version = "1.6.5";
  
@@ -31,19 +38,60 @@ index 0e95a77a7cd4..5800de79187a 100644
      owner = "solarus-games";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sbdlf+R9OskDQ5U5rqUX2gF8l/fj0sDJv6BL7H1I1Ng=";
-+    sha256 = "sha256-LaJKpvwKiN/k2bZuZCNG7v5sYRBGOJfToGJLePFryVs=";
+-    sha256 = "1qbc2j9kalk7xqk9j27s7wnm5zawiyjs47xqkqphw683idmzmjzn";
++    sha256 = "sha256-oOZ48JKz5s+97xZFy+FXi0KQOC0FBj61LjF25Uh7ct8=";
    };
  
-   outputs = [ "out" "lib" "dev" ];
-@@ -22,10 +22,6 @@ mkDerivation rec {
-     openal libmodplug libvorbis
-     qtbase glm ];
+-  patches = [
+-    (fetchpatch {
+-      url = "https://gitlab.com/solarus-games/solarus-quest-editor/-/commit/81d5c7f1602cf355684d70a5e3449fefccfc44b8.patch";
+-      sha256 = "tVUxkkDp2PcOHGy4dGvUcYj9gF7k4LN21VuxohCw9NE=";
+-    })
++  patches = [(fetchpatch {
++    url = "https://gitlab.com/solarus-games/solarus-quest-editor/-/commit/88bc50d260ab93c4e36d4a32ded333c5e7b2226b.patch";
++    sha256 = "sha256-rKPcWzBn7E+E7WgPgjlVQ5ipQPI2LIvoJKi7zE8YM20=";
++  })];
++
++  nativeBuildInputs = [ cmake qt5.qttools qt5.full];
++  cmakeFlags = [
++    "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
++  ];
++
++  # preInstall = ''
++  #   cp -vr ../assets ./bin/assets
++  # '';
++
++  # Custom post-install phase
++  postInstall = ''
++    # Copy the assets directory to the bin directory in the output path
++    mkdir -p $out/bin
++    cp -rv ../assets $out/bin/assets
++    cp -rv ../assets $out/bin/assets/assets
++  '';
++
++  buildInputs = [
++    SDL2
++    SDL2_image
++    SDL2_ttf
++    glm
++    libmodplug
++    libvorbis
++    qt5.full
++    libxcb
++    libtiff
++    openal
++    physfs
++    qt5.qtbase
++    qt5.qttools
++    solarus
++    luajit
++    gdb
+   ];
  
--  preFixup = ''
--    mkdir $lib/
--    mv $out/lib $lib
--  '';
+-  nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ luajit SDL2 SDL2_image SDL2_ttf physfs openal
+-    libmodplug libvorbis solarus qtbase qttools glm ];
  
    meta = with lib; {
-     description = "A Zelda-like ARPG game engine";
+     description = "The editor for the Zelda-like ARPG game engine, Solarus";

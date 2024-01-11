@@ -1,29 +1,30 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "leroycep" <leroycep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.editableInstallHook: init
-Date: Wed, 10 Jan 2024 23:07:29 +0000
-Message-ID: <265375.rc1448088942@nixpkgs.nixlore.dev>
-In-Reply-To: <265375.rc1398305040@nixpkgs.nixlore.dev>
-References: <265375@nixpkgs.nixlore.dev> <265375.rc1398305040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glauth: init at 2.3.0
+Date: Thu, 11 Jan 2024 04:26:30 +0000
+Message-ID: <265471.c1886222096@nixpkgs.nixlore.dev>
+In-Reply-To: <265471@nixpkgs.nixlore.dev>
+References: <265471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265375#discussion_r1448088942
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265471#issuecomment-1886222096
+X-GitHub-Login: leroycep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/editable-install-hook.sh b/pkgs/development/interpreters/python/hooks/editable-install-hook.sh
-> @@ -0,0 +1,30 @@
-> [...]
-> +    # We make a temporary directory to hold the editable install. We don't
-> +    # really have a way to clean it up as it must exist past the shell lifetime
-> +    # for tools like direnv to work properly. However, the total contents are
-> +    # only a few kilobytes (independent of the size of the edited package) and
-> +    # the operating system will clean it up e.g. on reboot.
-> +    tmp_path=$(mktemp -d)
-> +    export PATH="$tmp_path/bin:$PATH"
-> +    export PYTHONPATH="$tmp_path/@pythonSitePackages@:$PYTHONPATH"
+I took another stab at packaging the glauth-sqlite plugin, and I got it working! Kind of.
 
-`PYTHONPATH` is already set up by default in a shell with all the dependencies. Is adding one entry really a big problem?
+Code is here:
+- https://github.com/leroycep/glauth
+- https://github.com/leroycep/glauth-sqlite
 
-I don't understand how the workflow of `buildEnv`/`withPackages` circumvents the issue or is a compatible workflow.
+Changes:
+- I used `gomod2nix` to build the packages: https://github.com/nix-community/gomod2nix
+- I targeted master/main instead of v2.3.0
+- I made sure `glauth-sqlite` depended on the same versions for all of the packages by manually editing it's `gomod2nix.toml` to match the one for `glauth`
+- [I set buildFlags to include `-buildmode=plugin`](https://github.com/leroycep/glauth-sqlite/blob/43fc8b29722916a418e96527d7afbdfcf708a705/default.nix#L12) and ignored the subsequent deprecation warnings
+- [I set `glauth-sqlite` to build the subpackage `sqlite.go`](https://github.com/leroycep/glauth-sqlite/blob/43fc8b29722916a418e96527d7afbdfcf708a705/default.nix#L14)
+
+The plugin actually loads in without an error about version mismatches!
+
+Now it's only "kind of" working because I haven't got it to answer requests with data from the sqlite database. That might be from misconfiguration; it will take more testing to figure it out.

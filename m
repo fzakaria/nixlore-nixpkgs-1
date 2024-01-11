@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: update content on dockerTools.buildImage and follow doc conventions
-Date: Thu, 11 Jan 2024 16:10:35 +0000
-Message-ID: <278956.c1887495196@nixpkgs.nixlore.dev>
-In-Reply-To: <278956@nixpkgs.nixlore.dev>
-References: <278956@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jan 2024 16:51:16 +0000
+Message-ID: <278956.rc1449139096@nixpkgs.nixlore.dev>
+In-Reply-To: <278956.patch.2c9e2b6569d9@nixpkgs.nixlore.dev>
+References: <278956@nixpkgs.nixlore.dev> <278956.patch.2c9e2b6569d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278956#issuecomment-1887495196
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278956#discussion_r1449139096
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
+> @@ -36,84 +48,216 @@ buildImage {
+> [...]
+>  
+> -```ShellSession
+> -$ docker images
+> -REPOSITORY   TAG      IMAGE ID       CREATED              SIZE
+> -hello        latest   de2bf4786de6   About a minute ago   25.2MB
+> -```
+> +  If a derivation is used in this attribute, its output path will be used instead.
+> +  Because of this, it's a common usage to see `pkgs.buildEnv` used in this attribute.
 
-https://discourse.nixos.org/t/2024-01-11-documentation-team-meeting-notes-103/38124/1
+> Because
+
+This reverses cause and effect.

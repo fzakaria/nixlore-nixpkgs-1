@@ -1,15 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pipenv-poetry-migrate: 0.5.1 -> 0.5.2
-Date: Thu, 11 Jan 2024 09:55:03 +0000
-Message-ID: <278208.closed.1704966903@nixpkgs.nixlore.dev>
-In-Reply-To: <278208@nixpkgs.nixlore.dev>
-References: <278208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbox_3_6: 3.6.6 -> 3.6.9
+Date: Thu, 11 Jan 2024 14:34:54 +0000
+Message-ID: <278340.c1887317809@nixpkgs.nixlore.dev>
+In-Reply-To: <278340@nixpkgs.nixlore.dev>
+References: <278340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278208
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278340#issuecomment-1887317809
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+gentle ping @RaitoBezarius

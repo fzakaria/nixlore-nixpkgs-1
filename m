@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-credential-helpers: 0.8.0 -> 0.8.1
-Date: Thu, 11 Jan 2024 19:06:21 +0000
-Message-ID: <280333.patch.fc9ded6c400b@nixpkgs.nixlore.dev>
-In-Reply-To: <280333@nixpkgs.nixlore.dev>
-References: <280333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-23.11] Linux kernels 2024-01-10
+Date: Thu, 11 Jan 2024 19:06:28 +0000
+Message-ID: <280233.merged.1704999988@nixpkgs.nixlore.dev>
+In-Reply-To: <280233@nixpkgs.nixlore.dev>
+References: <280233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280333/commits/fc9ded6c400b560b7eb5dc8a801afcd1c30f2f1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280233
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/docker-credential-helpers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/admin/docker-credential-helpers/default.nix b/pkgs/tools/admin/docker-credential-helpers/default.nix
-index 151da67fe91f..ba5aa38860ef 100644
---- a/pkgs/tools/admin/docker-credential-helpers/default.nix
-+++ b/pkgs/tools/admin/docker-credential-helpers/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "docker-credential-helpers";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-3zWlYW+2LA/JK/lv/OTzMlF2HlQPID0WYks0dQrP3GY=";
-+    sha256 = "sha256-Q1SdDfTT0W+eG/F5HX+pk4B06IG5ZoeZxe36l71gMc8=";
-   };
- 
-   vendorHash = null;
+Merged into release-23.11 as c9e912e9a7913358394a35456c532cd63141e2d9.

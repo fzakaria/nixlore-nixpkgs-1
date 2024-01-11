@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namespace-cli: 0.0.322 -> 0.0.328
-Date: Thu, 11 Jan 2024 07:27:50 +0000
-Message-ID: <278642.merged.1704958070@nixpkgs.nixlore.dev>
-In-Reply-To: <278642@nixpkgs.nixlore.dev>
-References: <278642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xeus-zmq: 1.1.1 -> 1.2.0
+Date: Thu, 11 Jan 2024 08:46:23 +0000
+Message-ID: <278882.c1886636484@nixpkgs.nixlore.dev>
+In-Reply-To: <278882@nixpkgs.nixlore.dev>
+References: <278882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278642
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278882#issuecomment-1886636484
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61ad7230561a2f281eaf9e76a28f9fc195cac2b0.
+@ofborg eval

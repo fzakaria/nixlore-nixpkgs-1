@@ -1,67 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python311Packages.habluetooth: 2.0.2 -> 2.1.0
-Date: Thu, 11 Jan 2024 21:25:29 +0000
-Message-ID: <280357.patch.a960614184c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python311Packages.home-assistant-bluetooth: 1.11.0 -> 1.12.0
+Date: Thu, 11 Jan 2024 21:25:30 +0000
+Message-ID: <280357.patch.a62c71489b5b@nixpkgs.nixlore.dev>
 In-Reply-To: <280357@nixpkgs.nixlore.dev>
 References: <280357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280357/commits/a960614184c22f8fa539fc89d9344961452cc2a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280357/commits/a62c71489b5b20227ebe3bc139d54c450a0a3d76
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/habluetooth/compare/refs/tags/v2.0.2...v2.1.0
+Diff: https://github.com/home-assistant-libs/home-assistant-bluetooth/compare/refs/tags/v1.11.0...v1.12.0
 
-Changelog: https://github.com/Bluetooth-Devices/habluetooth/blob/v2.1.0/CHANGELOG.md
+Changelog: https://github.com/home-assistant-libs/home-assistant-bluetooth/blob/v1.12.0/CHANGELOG.md
 ---
- .../python-modules/habluetooth/default.nix    | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ .../python-modules/home-assistant-bluetooth/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/habluetooth/default.nix b/pkgs/development/python-modules/habluetooth/default.nix
-index 759bd04b6ab5..9e347d9a1553 100644
---- a/pkgs/development/python-modules/habluetooth/default.nix
-+++ b/pkgs/development/python-modules/habluetooth/default.nix
-@@ -1,31 +1,31 @@
- { lib
--, buildPythonPackage
--, fetchFromGitHub
--, cython
--, poetry-core
--, setuptools
--, wheel
- , bleak
--, pytestCheckHook
- , bleak-retry-connector
- , bluetooth-adapters
- , bluetooth-auto-recovery
- , bluetooth-data-tools
-+, buildPythonPackage
-+, cython
-+, fetchFromGitHub
-+, poetry-core
-+, pytestCheckHook
- , pythonOlder
-+, setuptools
-+, wheel
- }:
+diff --git a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
+index eb43493f25e7..8d58ea765509 100644
+--- a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
++++ b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
+@@ -18,10 +18,10 @@
  
  buildPythonPackage rec {
-   pname = "habluetooth";
--  version = "2.0.2";
-+  version = "2.1.0";
+   pname = "home-assistant-bluetooth";
+-  version = "1.11.0";
++  version = "1.12.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.9";
-+  disabled = pythonOlder "3.10";
+-  disabled = pythonOlder "3.10";
++  disabled = pythonOlder "3.11";
  
    src = fetchFromGitHub {
-     owner = "Bluetooth-Devices";
-     repo = "habluetooth";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-3HyFKg+JR48MQrWmOjOQV2qhVHRHLnJHvtvBajXPDMg=";
-+    hash = "sha256-oPdKmaj2wKgOQw7QYwOQc8efcNtQiGryZgNJ+bbB6L8=";
-   };
- 
-   postPatch = ''
+     owner = "home-assistant-libs";

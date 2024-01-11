@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrpn: 2016-08-27 -> 07.35, refactor
-Date: Thu, 11 Jan 2024 21:05:00 +0000
-Message-ID: <279244.merged.1705007100@nixpkgs.nixlore.dev>
-In-Reply-To: <279244@nixpkgs.nixlore.dev>
-References: <279244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonup-qt: 2.8.2 -> 2.9.1
+Date: Thu, 11 Jan 2024 21:06:32 +0000
+Message-ID: <279515.c1887961613@nixpkgs.nixlore.dev>
+In-Reply-To: <279515@nixpkgs.nixlore.dev>
+References: <279515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279244
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279515#issuecomment-1887961613
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ef34cf436e0c9ef8dde657a4e6ae8c22a111004.
+Works as expected

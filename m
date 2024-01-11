@@ -1,22 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bthome-ble: 3.3.1 -> 3.4.1
-Date: Thu, 11 Jan 2024 11:29:23 +0000
-Message-ID: <280243.c1886941719@nixpkgs.nixlore.dev>
-In-Reply-To: <280243@nixpkgs.nixlore.dev>
-References: <280243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sonos-websocket: 0.1.2 -> 0.1.3
+Date: Thu, 11 Jan 2024 11:29:28 +0000
+Message-ID: <280242.c1886941828@nixpkgs.nixlore.dev>
+In-Reply-To: <280242@nixpkgs.nixlore.dev>
+References: <280242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280243#issuecomment-1886941719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280242#issuecomment-1886941828
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280243` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 280242` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   4 packages built:
 
-- python310Packages.bthome-ble
-- python310Packages.bthome-ble.dist
-- python311Packages.bthome-ble
-- python311Packages.bthome-ble.dist
+- python310Packages.sonos-websocket
+- python310Packages.sonos-websocket.dist
+- python311Packages.sonos-websocket
+- python311Packages.sonos-websocket.dist

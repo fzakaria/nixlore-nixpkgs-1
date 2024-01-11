@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] harfbuzz: add mingw32 support
-Date: Thu, 11 Jan 2024 05:24:39 +0000
-Message-ID: <273663.c1886265175@nixpkgs.nixlore.dev>
-In-Reply-To: <273663@nixpkgs.nixlore.dev>
-References: <273663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentelemetry-collector: 0.90.1 -> 0.92.0, opentelemetry-collector-contrib: 0.87.0 -> 0.92.0
+Date: Thu, 11 Jan 2024 08:55:02 +0000
+Message-ID: <273739.c1886653675@nixpkgs.nixlore.dev>
+In-Reply-To: <273739@nixpkgs.nixlore.dev>
+References: <273739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273663#issuecomment-1886265175
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273739#issuecomment-1886653675
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait, `pkgsCross.mingw{32,W64}.harfbuzz` build well on master with #280197 and `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1` passed. Are most of the changes really needed?
+> Tests are failing:
+> 
+> ```
+>        >                         Error:          Received unexpected error:
+>        >                                     listen tcp 127.0.0.1:8081: bind: address already in use
+>        >                        Test:           TestDefaultReceivers/collectd/lifecycle
+> ```
+
+@uri-canva I really don't know why this test is failing, I can't reproduce it locally :disappointed:.

@@ -1,41 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python311Packages.claripy: 9.2.83 -> 9.2.84
-Date: Thu, 11 Jan 2024 09:46:33 +0000
-Message-ID: <280231.patch.8858fbf1fd21@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python311Packages.angr: 9.2.83 -> 9.2.84
+Date: Thu, 11 Jan 2024 09:46:34 +0000
+Message-ID: <280231.patch.a3c9d6e9abbd@nixpkgs.nixlore.dev>
 In-Reply-To: <280231@nixpkgs.nixlore.dev>
 References: <280231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280231/commits/8858fbf1fd21c39009596fd14199299901d5d1e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280231/commits/a3c9d6e9abbd8b4d4990eae6de540c409aebf154
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/claripy/compare/refs/tags/v9.2.83...v9.2.84
+Diff: https://github.com/angr/angr/compare/refs/tags/v9.2.83...v9.2.84
 ---
- pkgs/development/python-modules/claripy/default.nix | 4 ++--
+ pkgs/development/python-modules/angr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
-index 91dc925abc03..b5c0dcd06150 100644
---- a/pkgs/development/python-modules/claripy/default.nix
-+++ b/pkgs/development/python-modules/claripy/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index f20e0cc7a79d..3fee462c620b 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -32,7 +32,7 @@
  
  buildPythonPackage rec {
-   pname = "claripy";
+   pname = "angr";
 -  version = "9.2.83";
 +  version = "9.2.84";
    pyproject = true;
  
    disabled = pythonOlder "3.11";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
      owner = "angr";
-     repo = "claripy";
+     repo = "angr";
      rev = "refs/tags/v${version}";
--    hash = "sha256-hy1JYQ89m5gq6oQTl04yZC8Q0Ob1sdEZ0dMmPp1P9Kc=";
-+    hash = "sha256-wgCWMngda0gB+AEDFpRxQ2ots5YXE4bkBSxMtYJqLEo=";
+-    hash = "sha256-yj3ULPhuJENxsNkpNUxe3KOBUlqCOWYm38saWr7HZfk=";
++    hash = "sha256-qav9SUvQtcEad9lvgyrMhOcFhPAhzU/9s7ekTfohqRc=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [

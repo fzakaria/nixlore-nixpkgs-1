@@ -1,15 +1,22 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decker: 1.32 -> 1.37
-Date: Thu, 11 Jan 2024 09:11:49 +0000
-Message-ID: <268907.c1886681964@nixpkgs.nixlore.dev>
-In-Reply-To: <268907@nixpkgs.nixlore.dev>
-References: <268907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] swift: force-unwrap file handles in `swift-tools-support-core`
+Date: Thu, 11 Jan 2024 19:07:48 +0000
+Message-ID: <269015.rc1449284428@nixpkgs.nixlore.dev>
+In-Reply-To: <269015.patch.56aa31d0b48e@nixpkgs.nixlore.dev>
+References: <269015@nixpkgs.nixlore.dev> <269015.patch.56aa31d0b48e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268907#issuecomment-1886681964
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269015#discussion_r1449284428
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated it to 1.37 and rebased it on top of 7370e0226d98bf82e3a9f6d992d5388fdcad7d7c.
+> diff --git a/pkgs/development/compilers/swift/swiftpm/default.nix b/pkgs/development/compilers/swift/swiftpm/default.nix
+> @@ -385,6 +389,7 @@ in stdenv.mkDerivation (commonAttrs // {
+>      swiftpmMakeMutable swift-tools-support-core
+>      substituteInPlace .build/checkouts/swift-tools-support-core/Sources/TSCTestSupport/XCTestCasePerf.swift \
+>        --replace 'canImport(Darwin)' 'false'
+> +    patch -p1 -d .build/checkouts/swift-tools-support-core -i ${./patches/force-unwrap-file-handles.patch}
+
+Can it be converted to `patchFlags` (https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/stdenv.chapter.md#patchflags-var-stdenv-patchflags)?

@@ -1,51 +1,51 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNOME Xorg visually freezing in VMware VM
-Date: Thu, 11 Jan 2024 01:20:24 +0000
-Message-ID: <280159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update Hyprpicker- default.nix
+Date: Thu, 11 Jan 2024 01:28:01 +0000
+Message-ID: <280160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280159
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280160
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Installing NixOS with a NON-GNOME environment inside a VMware VM (in Windows 11 as host), and then using nix channel or flake to migrate to GNOME, when you reboot and you login to GNOME Xorg, the system does not allow to click on menus (it is like “visually” freezing), then if I press a Win key button in my keyboard it updates the screen view, then freezes again until I press again the Win key to invoke the App Menu.
+fixed: Segmentation fault (core dumped)
 
-It occurs in a VM environment only in GNOME Xorg. GNOME Wayland works well. It occurs only when you install NixOS with a NON-GNOME environment and then you use your configuration.nix or flake to swap to GNOME.
+## Description of changes
+replaced default.nix with updated file from upstream: https://github.com/hyprwm/hyprpicker/blob/main/nix/default.nix
+to fix "Segmentation fault (core dumped)" when running hyprpicker
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create a VM by VMware Workstation (I assigned 4 GB RAM, 2 CPU cores, enabled 3D Acceleration)
-2. Install NixOS with any desktop environment EXCEPT GNOME
-3. After installation, use `configuration.nix` file or flakes to install GNOME and reboot
-4. Login by selecting GNOME Xorg
-5. Try to click on the top-right power menu icon and you should experience a visual freeze. If you press Win keyboard button, it should unfreeze for some seconds and then freeze again if you click on power button again or other desktop items.
+## Things done
 
-### Expected behavior
-It should not freeze.
+- Built on platform(s)
+  - [-] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-@bobby285271 @hedning @jtojnar @dasj19 @amaxine
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.71, NixOS, 23.11 (Tapir), 23.11.2728.6723fa4e4f1a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/280159
+GitHub: https://github.com/NixOS/nixpkgs/pull/280160
+base-commit: 70c5084aeac16e009b767af01dea842ddd78a9b5

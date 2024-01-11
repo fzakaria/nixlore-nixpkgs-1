@@ -1,17 +1,19 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yor: 0.1.187 -> 0.1.188
-Date: Thu, 11 Jan 2024 06:57:47 +0000
-Message-ID: <280148.r1814795504@nixpkgs.nixlore.dev>
-In-Reply-To: <280148@nixpkgs.nixlore.dev>
-References: <280148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nuclei: 3.1.4 -> 3.1.5
+Date: Thu, 11 Jan 2024 06:59:39 +0000
+Message-ID: <280170.c1886415434@nixpkgs.nixlore.dev>
+In-Reply-To: <280170@nixpkgs.nixlore.dev>
+References: <280170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280148#pullrequestreview-1814795504
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280170#issuecomment-1886415434
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 280170` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>
+  1 package built:
+
+- nuclei

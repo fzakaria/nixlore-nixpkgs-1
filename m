@@ -1,51 +1,110 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ktfmt: make deterministic
-Date: Thu, 11 Jan 2024 13:58:59 +0000
-Message-ID: <280283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ktfmt: make deterministic
+Date: Thu, 11 Jan 2024 13:59:00 +0000
+Message-ID: <280283.patch.9808effe7407@nixpkgs.nixlore.dev>
+In-Reply-To: <280283@nixpkgs.nixlore.dev>
+References: <280283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280283/commits/9808effe7407068e2c8da473012594b2154f837d
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tracking issue: https://github.com/NixOS/nixpkgs/issues/278518
-
-This PR adds a patch that pins the default maven plugin versions and sets the `outputTimestamp` property. This should achieve determinism.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/kt/ktfmt/package.nix             |  7 ++-
+ .../pin-default-maven-plugin-versions.patch   | 60 +++++++++++++++++++
+ 2 files changed, 65 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/kt/ktfmt/pin-default-maven-plugin-versions.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280283
-base-commit: 19081514c247fbe95d0cd9094e530cafd43dbe7f
+diff --git a/pkgs/by-name/kt/ktfmt/package.nix b/pkgs/by-name/kt/ktfmt/package.nix
+index 49546fd41101..99d5b03f9a53 100644
+--- a/pkgs/by-name/kt/ktfmt/package.nix
++++ b/pkgs/by-name/kt/ktfmt/package.nix
+@@ -11,14 +11,17 @@ maven.buildMavenPackage rec {
+     hash = "sha256-vdvKHTTD84OAQacv/VE/5BxYdW4n3bxPUHF2MdH+sQQ=";
+   };
+ 
+-  mvnHash = "sha256-Cl7P2i4VFJ/yk7700u62YPcacfKkhBztFvcDkYBfZEA=";
++  patches = [ ./pin-default-maven-plugin-versions.patch ];
++
++  mvnHash = "sha256-iw28HS0WMFC9BKQKr0v33D77rMQeIMKjXduqPcYU1XA=";
++
++  mvnParameters = "-Dproject.build.outputTimestamp=1980-01-01T00:00:02Z";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/bin
+     install -Dm644 core/target/ktfmt-*-jar-with-dependencies.jar $out/share/ktfmt/ktfmt.jar
+ 
+     makeWrapper ${jre_headless}/bin/java $out/bin/ktfmt \
+diff --git a/pkgs/by-name/kt/ktfmt/pin-default-maven-plugin-versions.patch b/pkgs/by-name/kt/ktfmt/pin-default-maven-plugin-versions.patch
+new file mode 100644
+index 000000000000..d3425669da0f
+--- /dev/null
++++ b/pkgs/by-name/kt/ktfmt/pin-default-maven-plugin-versions.patch
+@@ -0,0 +1,60 @@
++diff --git a/core/pom.xml b/core/pom.xml
++index 267689e..6b6e04d 100644
++--- a/core/pom.xml
+++++ b/core/pom.xml
++@@ -34,6 +34,55 @@
++         <sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
++         <testSourceDirectory>${project.basedir}/src/test/java</testSourceDirectory>
++         <plugins>
+++            <plugin>
+++                <groupId>org.apache.maven.plugins</groupId>
+++                <artifactId>maven-enforcer-plugin</artifactId>
+++                <version>3.4.1</version>
+++                <executions>
+++                    <execution>
+++                        <id>require-all-plugin-versions-to-be-set</id>
+++                        <phase>validate</phase>
+++                        <goals>
+++                            <goal>enforce</goal>
+++                        </goals>
+++                        <configuration>
+++                            <rules>
+++                                <requirePluginVersions />
+++                            </rules>
+++                        </configuration>
+++                    </execution>
+++                </executions>
+++            </plugin>
+++            <plugin>
+++                <groupId>org.apache.maven.plugins</groupId>
+++                <artifactId>maven-surefire-plugin</artifactId>
+++                <version>3.2.5</version>
+++            </plugin>
+++            <plugin>
+++                <groupId>org.apache.maven.plugins</groupId>
+++                <artifactId>maven-clean-plugin</artifactId>
+++                <version>3.3.2</version>
+++            </plugin>
+++            <plugin>
+++                <groupId>org.apache.maven.plugins</groupId>
+++                <artifactId>maven-install-plugin</artifactId>
+++                <version>3.1.1</version>
+++            </plugin>
+++            <plugin>
+++                <groupId>org.apache.maven.plugins</groupId>
+++                <artifactId>maven-site-plugin</artifactId>
+++                <version>4.0.0-M13</version>
+++            </plugin>
+++            <plugin>
+++                <groupId>org.apache.maven.plugins</groupId>
+++                <artifactId>maven-resources-plugin</artifactId>
+++                <version>3.3.1</version>
+++            </plugin>
+++            <plugin>
+++                <groupId>org.apache.maven.plugins</groupId>
+++                <artifactId>maven-deploy-plugin</artifactId>
+++                <version>3.1.1</version>
+++            </plugin>
++             <plugin>
++                 <groupId>org.jetbrains.kotlin</groupId>
++                 <artifactId>kotlin-maven-plugin</artifactId>

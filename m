@@ -1,30 +1,37 @@
 From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] iina: set meta.mainProgram
-Date: Thu, 11 Jan 2024 15:13:25 +0000
-Message-ID: <280297.patch.60f54bfb1e35@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] iina: 1.3.3 -> 1.3.4
+Date: Thu, 11 Jan 2024 15:13:26 +0000
+Message-ID: <280297.patch.6ea201f75e5f@nixpkgs.nixlore.dev>
 In-Reply-To: <280297@nixpkgs.nixlore.dev>
 References: <280297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280297/commits/60f54bfb1e357c71620fda17c5f2f2e6c21aeb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280297/commits/6ea201f75e5fc3b9e7a41188f2b3ffe6aeb20ebe
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/iina/iina/releases/tag/v1.3.4
 ---
- pkgs/by-name/ii/iina/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/ii/iina/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ii/iina/package.nix b/pkgs/by-name/ii/iina/package.nix
-index 59e10dccc750..c0adcd71822b 100644
+index c0adcd71822b..2288a688cf0d 100644
 --- a/pkgs/by-name/ii/iina/package.nix
 +++ b/pkgs/by-name/ii/iina/package.nix
-@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
-     platforms = platforms.darwin;
-     license = licenses.gpl3;
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    mainProgram = "iina";
-     maintainers = with maintainers; [ arkivm stepbrobd ];
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "iina";
+-  version = "1.3.3";
++  version = "1.3.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/iina/iina/releases/download/v${version}/IINA.v${version}.dmg";
+-    hash = "sha256-Sz9sS+07t32+KcEr9tXQlZKEr7Ace1mjX9caOicIiZE=";
++    hash = "sha256-feUPWtSi/Vsnv1mjGyBgB0wFMxx6r6UzrUratlAo14w=";
    };
- }
+ 
+   nativeBuildInputs = [ undmg ];

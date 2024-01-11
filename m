@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sickgear: 3.30.6 -> 3.30.7
-Date: Thu, 11 Jan 2024 00:31:22 +0000
-Message-ID: <280154.patch.f34ca09a6d8e@nixpkgs.nixlore.dev>
-In-Reply-To: <280154@nixpkgs.nixlore.dev>
-References: <280154@nixpkgs.nixlore.dev>
+Subject: Package request: exodriver
+Date: Thu, 11 Jan 2024 00:46:43 +0000
+Message-ID: <280155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280154/commits/f34ca09a6d8eb177832e784178e03bd8c8d70f2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280155
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sickbeard/sickgear.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/servers/sickbeard/sickgear.nix b/pkgs/servers/sickbeard/sickgear.nix
-index e18e4e526125..68e427d61ab0 100644
---- a/pkgs/servers/sickbeard/sickgear.nix
-+++ b/pkgs/servers/sickbeard/sickgear.nix
-@@ -4,13 +4,13 @@ let
-   pythonEnv = python3.withPackages(ps: with ps; [ cheetah3 lxml ]);
- in stdenv.mkDerivation rec {
-   pname = "sickgear";
--  version = "3.30.6";
-+  version = "3.30.7";
- 
-   src = fetchFromGitHub {
-     owner = "SickGear";
-     repo = "SickGear";
-     rev = "release_${version}";
--    hash = "sha256-WYaplV7tNyGXOokKqYAvjMRHX7MmANqUKX5J0fVF4Ms=";
-+    hash = "sha256-J0nruwx2Tt2QmloDTQoUQiEjR7UD/B5kY8A5SrUob1I=";
-   };
- 
-   patches = [
+This package contains the liblabjackusb 2.07 USB library for low-level U3, U6, UE9, Digit, T4, and T7 USB communications and C examples for select LabJack devices.
+
+**Metadata**
+
+* homepage URL: https://labjack.com
+* source URL: https://github.com/labjack/exodriver
+* license: MIT
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/280155

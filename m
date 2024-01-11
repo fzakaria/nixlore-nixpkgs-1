@@ -1,37 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.zephyr-python-api: 0.0.3 -> 0.0.4
-Date: Thu, 11 Jan 2024 14:27:46 +0000
-Message-ID: <280287.patch.e0792883aa16@nixpkgs.nixlore.dev>
-In-Reply-To: <280287@nixpkgs.nixlore.dev>
-References: <280287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiomysensors: 0.3.10 -> 0.3.11
+Date: Thu, 11 Jan 2024 14:28:46 +0000
+Message-ID: <280236.c1887306649@nixpkgs.nixlore.dev>
+In-Reply-To: <280236@nixpkgs.nixlore.dev>
+References: <280236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280287/commits/e0792883aa16ad8d153fa69cdb1413cc9faefabc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280236#issuecomment-1887306649
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zephyr-python-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 280236` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/zephyr-python-api/default.nix b/pkgs/development/python-modules/zephyr-python-api/default.nix
-index 07cc6a2b7a19..8ff111b605fa 100644
---- a/pkgs/development/python-modules/zephyr-python-api/default.nix
-+++ b/pkgs/development/python-modules/zephyr-python-api/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "zephyr-python-api";
--  version = "0.0.3";
-+  version = "0.0.4";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-M9Kf0RtoSeDFAAgAuks+Ek+Wg5OM8qmd3eDoaAgAa3A=";
-+    hash = "sha256-GIXxpItbRH31PJ7dX48w92LrYY0axbZQoAFXrRGeLas=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+  4 packages built:
+
+- python310Packages.aiomysensors
+- python310Packages.aiomysensors.dist
+- python311Packages.aiomysensors
+- python311Packages.aiomysensors.dist

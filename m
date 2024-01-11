@@ -1,27 +1,27 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "WilliamHsieh" <WilliamHsieh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] julia_110: init at 1.10.0
-Date: Thu, 11 Jan 2024 08:40:18 +0000
-Message-ID: <280153.rc1448491305@nixpkgs.nixlore.dev>
-In-Reply-To: <280153.patch.849371a0a56f@nixpkgs.nixlore.dev>
-References: <280153@nixpkgs.nixlore.dev> <280153.patch.849371a0a56f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tmux-fingers: 1.0.1 -> 2.1.1
+Date: Thu, 11 Jan 2024 08:42:04 +0000
+Message-ID: <280173.rc1448493537@nixpkgs.nixlore.dev>
+In-Reply-To: <280173.rc1448437864@nixpkgs.nixlore.dev>
+References: <280173@nixpkgs.nixlore.dev> <280173.rc1448437864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280153#discussion_r1448491305
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280173#discussion_r1448493537
+X-GitHub-Login: WilliamHsieh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/1.10-bin.nix b/pkgs/development/compilers/julia/1.10-bin.nix
-> @@ -0,0 +1,104 @@
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+> @@ -244,23 +244,25 @@ in rec {
 > [...]
-> +    # Test flaky on ofborg
-> +    "FileWatching"
-> +    # Test requires pbcopy
-> +    "InteractiveUtils"
-> +    # Test requires network access
-> +    "Sockets"
-> +  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
-> +    # Test Failed at $out/share/julia/stdlib/v1.8/LinearAlgebra/test/blas.jl:702
+> +      sha256 = "sha256-1YMh6m8M6FKf8RPXsOfWCVC5CXSr/MynguwkG7O+oEY=";
+>      };
+> -    nativeBuildInputs = [ pkgs.makeWrapper ];
+> +    nativeBuildInputs = [ pkgs.makeWrapper pkgs.crystal pkgs.shards ];
+>      postInstall = ''
+> -      for f in config.sh tmux-fingers.sh setup-fingers-mode-bindings.sh; do
+> -      wrapProgram $target/scripts/$f \
+> +      shards build --production
 
-This comment looks out of date as it references `v1.8`, does the test still fail?
+done

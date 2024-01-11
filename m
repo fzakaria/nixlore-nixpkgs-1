@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] graphite2, glib, harfbuzz: add mingw support
-Date: Thu, 11 Jan 2024 21:50:20 +0000
-Message-ID: <280363.c1888025206@nixpkgs.nixlore.dev>
-In-Reply-To: <280363@nixpkgs.nixlore.dev>
-References: <280363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proj-data: init at 1.16.0
+Date: Thu, 11 Jan 2024 21:50:43 +0000
+Message-ID: <280062.rc1449437714@nixpkgs.nixlore.dev>
+In-Reply-To: <280062.patch.0b896418c3bb@nixpkgs.nixlore.dev>
+References: <280062@nixpkgs.nixlore.dev> <280062.patch.0b896418c3bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280363#issuecomment-1888025206
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280062#discussion_r1449437714
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.mingwW64.harfbuzz
+> diff --git a/pkgs/by-name/pr/proj-data/package.nix b/pkgs/by-name/pr/proj-data/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    hash = "sha256-/EgDeWy2+KdcI4DLsRfWi5OWcGwO3AieEJQ5Zh+wdYE=";
+> +  };
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    shopt -s extglob
+> +
+> +    mkdir -p $out
+
+```suggestion
+    mkdir -p "$out"
+```

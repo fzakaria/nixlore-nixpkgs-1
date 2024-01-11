@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pymodbus: 3.5.4 -> 3.6.3
-Date: Thu, 11 Jan 2024 11:03:33 +0000
-Message-ID: <279979.c1886882588@nixpkgs.nixlore.dev>
-In-Reply-To: <279979@nixpkgs.nixlore.dev>
-References: <279979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjxl: build with openexr 3
+Date: Thu, 11 Jan 2024 11:33:49 +0000
+Message-ID: <279947.merged.1704972829@nixpkgs.nixlore.dev>
+In-Reply-To: <279947@nixpkgs.nixlore.dev>
+References: <279947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279979#issuecomment-1886882588
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279947
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279979` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- home-assistant-component-tests.modbus
-
-  6 packages built:
-
-- expliot
-- expliot.dist
-- python310Packages.pymodbus
-- python310Packages.pymodbus.dist
-- python311Packages.pymodbus
-- python311Packages.pymodbus.dist
+Merged into staging as 1e8bba4d5dadc087a8d53f131af2bb2505e663d8.

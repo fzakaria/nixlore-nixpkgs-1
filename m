@@ -1,15 +1,17 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima-bin: 0.19.0 -> 0.19.1
-Date: Thu, 11 Jan 2024 21:13:06 +0000
-Message-ID: <279326.c1887970923@nixpkgs.nixlore.dev>
-In-Reply-To: <279326@nixpkgs.nixlore.dev>
-References: <279326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scikit-image: 0.21.0 -> 0.22.0
+Date: Thu, 11 Jan 2024 21:47:40 +0000
+Message-ID: <279415.r1816801898@nixpkgs.nixlore.dev>
+In-Reply-To: <279415@nixpkgs.nixlore.dev>
+References: <279415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279326#issuecomment-1887970923
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279415#pullrequestreview-1816801898
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mhumeSF Lima-bin was indeed introduced for the missing vz support. See https://github.com/NixOS/nixpkgs/pull/209171 for more details.
+Approved.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

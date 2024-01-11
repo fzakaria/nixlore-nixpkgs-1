@@ -1,15 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: 7.2.3 -> 7.2.4
-Date: Thu, 11 Jan 2024 22:57:17 +0000
-Message-ID: <280117.merged.1705013837@nixpkgs.nixlore.dev>
-In-Reply-To: <280117@nixpkgs.nixlore.dev>
-References: <280117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.11] redis: 7.2.3 -> 7.2.4
+Date: Thu, 11 Jan 2024 22:57:45 +0000
+Message-ID: <280372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280117
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280372
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as be45dc8dfb3aaf1161093e84a6b3464e942847c7.
+Bot-based backport to `staging-23.11`, triggered by a label in #280117.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280372
+base-commit: d66d5de93da437d14a2e2e4231c615c01f456164

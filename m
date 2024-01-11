@@ -1,15 +1,19 @@
-From: "RyanGibb" <RyanGibb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maildir-rank-addr: init at 1.3.0
-Date: Thu, 11 Jan 2024 19:50:58 +0000
-Message-ID: <280334.c1887861967@nixpkgs.nixlore.dev>
-In-Reply-To: <280334@nixpkgs.nixlore.dev>
-References: <280334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nuclei: 3.1.4 -> 3.1.5
+Date: Thu, 11 Jan 2024 19:55:18 +0000
+Message-ID: <280170.r1816494104@nixpkgs.nixlore.dev>
+In-Reply-To: <280170@nixpkgs.nixlore.dev>
+References: <280170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280334#issuecomment-1887861967
-X-GitHub-Login: RyanGibb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280170#pullrequestreview-1816494104
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda done!
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

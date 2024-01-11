@@ -1,52 +1,118 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Martino Fontana" <tinozzo123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vvvvvv: 2.3.6 -> 2.4
-Date: Thu, 11 Jan 2024 10:22:02 +0000
-Message-ID: <280240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vvvvvv: 2.3.6 -> 2.4
+Date: Thu, 11 Jan 2024 10:22:03 +0000
+Message-ID: <280240.patch.8d51652b7db0@nixpkgs.nixlore.dev>
+In-Reply-To: <280240@nixpkgs.nixlore.dev>
+References: <280240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280240/commits/8d51652b7db0f90f1c293a2b54a6effe1e3fa365
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Diff: https://github.com/TerryCavanagh/VVVVVV/compare/2.3.6...2.4
-https://vsix.dev/wiki/Version_2.4
-
-Needs to be tested on Darwin.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/vvvvvv/default.nix   | 26 +++++++++++---------------
+ pkgs/games/vvvvvv/utf8cpp.patch | 13 -------------
+ 2 files changed, 11 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/games/vvvvvv/utf8cpp.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280240
-base-commit: 211f1033b7933b0dc56a66e194073882f6850ccc
+diff --git a/pkgs/games/vvvvvv/default.nix b/pkgs/games/vvvvvv/default.nix
+index 909bfa430d70..07f98d94f3e1 100644
+--- a/pkgs/games/vvvvvv/default.nix
++++ b/pkgs/games/vvvvvv/default.nix
+@@ -6,11 +6,10 @@
+ , makeWrapper
+ , copyDesktopItems
+ , makeDesktopItem
++, faudio
+ , physfs
+ , SDL2
+-, SDL2_mixer
+ , tinyxml-2
+-, utf8cpp
+ , Foundation
+ , IOKit
+ , makeAndPlay ? false
+@@ -18,19 +17,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vvvvvv";
+-  version = "2.3.6";
++  version = "2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "TerryCavanagh";
+     repo = "VVVVVV";
+     rev = version;
+-    sha256 = "sha256-sLNO4vkmlirsqJmCV9YWpyNnIiigU1KMls7rOgWgSmQ=";
++    sha256 = "sha256-AecaEWjWELRnCzTdMz+rDXVKnpPF+LNmxiKqMwQMm4k=";
++    fetchSubmodules = true;
+   };
+ 
+-  patches = [
+-    ./utf8cpp.patch
+-  ];
+-
+   dataZip = fetchurl {
+     url = "https://thelettervsixtim.es/makeandplay/data.zip";
+     name = "data.zip";
+@@ -45,21 +41,16 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
++    faudio
+     physfs
+     SDL2
+-    SDL2_mixer
+     tinyxml-2
+-    utf8cpp
+   ] ++ lib.optionals stdenv.isDarwin [ Foundation IOKit ];
+ 
+-  # Help CMake find SDL_mixer.h
+-  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev SDL2_mixer}/include/SDL2";
+-
+   cmakeDir = "../desktop_version";
+ 
+   cmakeFlags = [
+     "-DBUNDLE_DEPENDENCIES=OFF"
+-    "-DCMAKE_CXX_FLAGS='-I${lib.getDev utf8cpp}/include/utf8cpp'"
+   ] ++ lib.optional makeAndPlay "-DMAKEANDPLAY=ON";
+ 
+   desktopItems = [
+@@ -80,8 +71,13 @@ stdenv.mkDerivation rec {
+ 
+     install -Dm755 VVVVVV $out/bin/${pname}
+     install -Dm644 "$src/desktop_version/icon.ico" "$out/share/pixmaps/VVVVVV.png"
++    cp -r "$src/desktop_version/fonts/" "$out/share/"
++    cp -r "$src/desktop_version/lang/" "$out/share/"
+ 
+-    wrapProgram $out/bin/${pname} --add-flags "-assets ${dataZip}"
++    wrapProgram $out/bin/${pname} \
++      --add-flags "-assets ${dataZip}" \
++      --add-flags "-langdir $out/share/lang" \
++      --add-flags "-fontsdir $out/share/fonts"
+ 
+     runHook postInstall
+   '';
+diff --git a/pkgs/games/vvvvvv/utf8cpp.patch b/pkgs/games/vvvvvv/utf8cpp.patch
+deleted file mode 100644
+index fc279564e759..000000000000
+--- a/pkgs/games/vvvvvv/utf8cpp.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/desktop_version/CMakeLists.txt b/desktop_version/CMakeLists.txt
+-index 7405c122..68ba40e3 100644
+---- a/desktop_version/CMakeLists.txt
+-+++ b/desktop_version/CMakeLists.txt
+-@@ -296,7 +296,7 @@ if(BUNDLE_DEPENDENCIES)
+- else()
+- 	find_package(utf8cpp CONFIG)
+- 
+--	target_link_libraries(VVVVVV physfs tinyxml2 utf8cpp lodepng-static)
+-+	target_link_libraries(VVVVVV physfs tinyxml2 utf8cpp::utf8cpp lodepng-static)
+- endif()
+- 
+- # SDL2 Dependency (Detection pulled from FAudio)

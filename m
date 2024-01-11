@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] [Backport release-23.11] checkpointBuildTools: init
-Date: Thu, 11 Jan 2024 13:34:55 +0000
-Message-ID: <279953.rc1448875366@nixpkgs.nixlore.dev>
-In-Reply-To: <279953.patch.a3b90e768b8d@nixpkgs.nixlore.dev>
-References: <279953@nixpkgs.nixlore.dev> <279953.patch.a3b90e768b8d@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jan 2024 13:36:45 +0000
+Message-ID: <279953.rc1448877458@nixpkgs.nixlore.dev>
+In-Reply-To: <279953.rc1448875366@nixpkgs.nixlore.dev>
+References: <279953@nixpkgs.nixlore.dev> <279953.rc1448875366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279953#discussion_r1448875366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279953#discussion_r1448877458
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  mkCheckpointedBuild = lib.warn
 > +    "`mkCheckpointedBuild` is deprecated, use `mkCheckpointBuild` instead!"
 
-```suggestion
-    "`mkCheckpointedBuild` is deprecated; use `mkCheckpointBuild` instead."
-```
-
-"," doesn't join sentences; only clauses. However, ";" can and "." does.
+I actually expected a change to this line, reading about alias warnings, but apparently we're allowed to warn in this attribute. Not sure why, or whether this means we could warn in the aliases file, but great!

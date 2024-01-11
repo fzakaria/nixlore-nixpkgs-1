@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oelint-adv: 3.26.6 -> 3.26.12
-Date: Thu, 11 Jan 2024 13:09:48 +0000
-Message-ID: <279470.c1887133516@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jan 2024 13:10:10 +0000
+Message-ID: <279470.c1887134100@nixpkgs.nixlore.dev>
 In-Reply-To: <279470@nixpkgs.nixlore.dev>
 References: <279470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279470#issuecomment-1887133516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279470#issuecomment-1887134100
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

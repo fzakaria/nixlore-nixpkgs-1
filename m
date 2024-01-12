@@ -1,19 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add myself to maintainers-list and as maintainer of iortcw
-Date: Fri, 12 Jan 2024 10:22:39 +0000
-Message-ID: <280429.c1888825263@nixpkgs.nixlore.dev>
-In-Reply-To: <280429@nixpkgs.nixlore.dev>
-References: <280429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.nibe: 2.6.0 -> 2.7.0
+Date: Fri, 12 Jan 2024 10:25:54 +0000
+Message-ID: <280195.r1817874826@nixpkgs.nixlore.dev>
+In-Reply-To: <280195@nixpkgs.nixlore.dev>
+References: <280195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280429#issuecomment-1888825263
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280195#pullrequestreview-1817874826
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rjpcasalino greetings !
+Approved.
 
-as per https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+Change looks good to me.
 
-can you please update commit messages. Feel free to ask follow up questions.
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

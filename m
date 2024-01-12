@@ -1,15 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/gitlab: fix database config when no passwordfile is defined"
-Date: Fri, 12 Jan 2024 01:00:50 +0000
-Message-ID: <280392.merged.1705021250@nixpkgs.nixlore.dev>
-In-Reply-To: <280392@nixpkgs.nixlore.dev>
-References: <280392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pict-rs: 0.4.7 -> 0.5.0
+Date: Fri, 12 Jan 2024 01:00:54 +0000
+Message-ID: <280221.c1888224602@nixpkgs.nixlore.dev>
+In-Reply-To: <280221@nixpkgs.nixlore.dev>
+References: <280221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280392
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280221#issuecomment-1888224602
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29bc446b5c6942d4f613ab78aa8166e389d148cd.
+Result of `nixpkgs-review pr 280221` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pict-rs

@@ -1,32 +1,50 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] man-pages: Install in parallel
-Date: Fri, 12 Jan 2024 23:10:59 +0000
-Message-ID: <280608.patch.11316c125ed8@nixpkgs.nixlore.dev>
-In-Reply-To: <280608@nixpkgs.nixlore.dev>
-References: <280608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.vacuum-map-parser-base: set version
+Date: Fri, 12 Jan 2024 23:13:58 +0000
+Message-ID: <280609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280608/commits/11316c125ed8fe6b5acb4485704a1dd2e726c2ec
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280609
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my machine, reduces drv build time ~16s → ~10s.
----
- pkgs/data/documentation/man-pages/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Description of changes
+```bash
+       > Checking runtime dependencies for vacuum_map_parser_roborock-0.0.0-py3-none-any.whl
+       >   - vacuum-map-parser-base==0.1.2 not satisfied by version 0.0.0
+```
+## Things done
 
-diff --git a/pkgs/data/documentation/man-pages/default.nix b/pkgs/data/documentation/man-pages/default.nix
-index 4613ea3f4dc5..7befda407d48 100644
---- a/pkgs/data/documentation/man-pages/default.nix
-+++ b/pkgs/data/documentation/man-pages/default.nix
-@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
-   '';
-   outputDocdev = "out";
- 
-+  enableParallelInstalling = true;
-+
-   meta = with lib; {
-     description = "Linux development manual pages";
-     homepage = "https://www.kernel.org/doc/man-pages/";
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280609
+base-commit: fb63809f3aec8d9924cc48f7f974e0879c89b30d

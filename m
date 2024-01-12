@@ -1,17 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] signal-desktop: 6.43.1 -> 6.44.0
-Date: Fri, 12 Jan 2024 00:35:40 +0000
-Message-ID: <280388.r1817068590@nixpkgs.nixlore.dev>
-In-Reply-To: <280388@nixpkgs.nixlore.dev>
-References: <280388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.jinja2: 3.1.2 -> 3.1.3
+Date: Fri, 12 Jan 2024 00:44:49 +0000
+Message-ID: <280144.c1888211049@nixpkgs.nixlore.dev>
+In-Reply-To: <280144@nixpkgs.nixlore.dev>
+References: <280144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280388#pullrequestreview-1817068590
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280144#issuecomment-1888211049
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Cherry-picked to staging-next, successfully built `flask`, `jinja2-time`, `datasette`, `jinja2-pluralize`, `staticjinja`, `starlette`, `sphinx-jinja`, `jinja2-git`, `ansible`, `django-jinja`, `j2cli`, `aiohttp-jinja2`, `jinja2-ansible-filters`, `pyramid-jinja2`, nixos x86_64.
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Will turn that into a `passthru.tests` sometime.

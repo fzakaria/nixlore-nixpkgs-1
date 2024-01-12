@@ -1,66 +1,61 @@
-From: "Philipp Kosel" <pkosel@fastmail.com>
+From: "shogo" <s196643z@st.go.tuat.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/73] morewaita-icon-theme: init at 42.3
-Date: Fri, 12 Jan 2024 16:52:18 +0000
-Message-ID: <280538.patch.7f3eac3ea3cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/73] immich-cli: 0.41.0 -> 2.0.6
+Date: Fri, 12 Jan 2024 16:52:19 +0000
+Message-ID: <280538.patch.e9a0f9b484bd@nixpkgs.nixlore.dev>
 In-Reply-To: <280538@nixpkgs.nixlore.dev>
 References: <280538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/7f3eac3ea3cd0b2434b45ab0fb82471e2a7e2bcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/e9a0f9b484bd1bd7830cbdd55d230394b0cceec2
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mo/morewaita-icon-theme/package.nix       | 41 +++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/mo/morewaita-icon-theme/package.nix
+ pkgs/tools/misc/immich-cli/default.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/mo/morewaita-icon-theme/package.nix b/pkgs/by-name/mo/morewaita-icon-theme/package.nix
-new file mode 100644
-index 000000000000..0225fab88b45
---- /dev/null
-+++ b/pkgs/by-name/mo/morewaita-icon-theme/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  gtk3,
-+  xdg-utils,
-+}:
-+stdenvNoCC.mkDerivation rec {
-+  pname = "morewaita-icon-theme";
-+  version = "43.2";
+diff --git a/pkgs/tools/misc/immich-cli/default.nix b/pkgs/tools/misc/immich-cli/default.nix
+index ec1483ccc0c9..82d8e96ec798 100644
+--- a/pkgs/tools/misc/immich-cli/default.nix
++++ b/pkgs/tools/misc/immich-cli/default.nix
+@@ -3,25 +3,29 @@
+ , fetchFromGitHub
+ }:
+ 
+-buildNpmPackage rec {
++buildNpmPackage {
+   pname = "immich-cli";
+-  version = "0.41.0";
++  version = "2.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "immich-app";
+-    repo = "CLI";
+-    rev = "v${version}";
+-    hash = "sha256-BpJNssNTJZASH5VTgTNJ0ILj0XucWvyn3Y7hQdfCEGQ=";
++    repo = "immich";
++    # Using a fixed commit until upstream has release tags for cli.
++    rev = "014adf175ad50a61f92804666940e267ab329064";
++    hash = "sha256-MK3Watq5/Zp+rymCIfWxAXSgBPDE13g23uDnW7A5x9g=";
+   };
+ 
+-  npmDepsHash = "sha256-GOYWPRAzV59iaX32I42dOOEv1niLiDIPagzQ/QBBbKc=";
++  npmDepsHash = "sha256-ssxOXKE1t/bSb972w/cBeK61IrqPLmx9ODMn6D+2Ezw=";
 +
-+  src = fetchFromGitHub {
-+    owner = "somepaulo";
-+    repo = "MoreWaita";
-+    rev = "v${version}";
-+    hash = "sha256-efeZEysuWdE1+ws3njFlhWjAjavRlMuIuSL2VT25lUk=";
-+  };
-+
-+  nativeBuildInputs = [
-+    gtk3
-+    xdg-utils
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -d $out/share/icons/MoreWaita
-+    cp -r . $out/share/icons/MoreWaita
-+    gtk-update-icon-cache -f -t $out/share/icons/MoreWaita && xdg-desktop-menu forceupdate
-+
-+    runHook postInstall
++  postPatch = ''
++    cd cli
 +  '';
-+
-+  meta = with lib; {
-+    description = "An Adwaita style extra icons theme for Gnome Shell";
-+    homepage = "https://github.com/somepaulo/MoreWaita";
-+    license = with licenses; [ gpl3Only ];
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ pkosel ];
-+  };
-+}
+ 
+   meta = {
+-    changelog = "https://github.com/immich-app/CLI/releases/tag/${src.rev}";
+     description = "CLI utilities for Immich to help upload images and videos";
+-    homepage = "https://github.com/immich-app/CLI";
++    homepage = "https://github.com/immich-app/immich";
+     license = lib.licenses.mit;
+     mainProgram = "immich";
+-    maintainers = with lib.maintainers; [ felschr ];
++    maintainers = with lib.maintainers; [ felschr pineapplehunter ];
+   };
+ }

@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ausweisapp: 2.0.1 -> 2.0.2
-Date: Fri, 12 Jan 2024 20:17:56 +0000
-Message-ID: <280571.patch.cbe1e1f97f2b@nixpkgs.nixlore.dev>
-In-Reply-To: <280571@nixpkgs.nixlore.dev>
-References: <280571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.elastic-apm: 6.19.0 -> 6.20.0
+Date: Fri, 12 Jan 2024 20:18:23 +0000
+Message-ID: <280570.c1889898418@nixpkgs.nixlore.dev>
+In-Reply-To: <280570@nixpkgs.nixlore.dev>
+References: <280570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280571/commits/cbe1e1f97f2b3e79daad13962a4770f896973036
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280570#issuecomment-1889898418
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ausweisapp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 280570` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/ausweisapp/default.nix b/pkgs/applications/misc/ausweisapp/default.nix
-index ab7089e5199f..d6f863576a27 100644
---- a/pkgs/applications/misc/ausweisapp/default.nix
-+++ b/pkgs/applications/misc/ausweisapp/default.nix
-@@ -15,13 +15,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ausweisapp";
--  version = "2.0.1";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "Governikus";
-     repo = "AusweisApp2";
-     rev = finalAttrs.version;
--    hash = "sha256-RUjc4KqyKZXBW+CMaRhKsbwVzmWw6/QHNK+RpBd7Gxw=";
-+    hash = "sha256-m+GZkaJyuqErsvkUXi+uAsrMXHyQg9Vd77ZkfGxMqg4=";
-   };
- 
-   nativeBuildInputs = [
+  2 packages built:
+
+- python311Packages.elastic-apm
+- python311Packages.elastic-apm.dist

@@ -1,27 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Fri, 12 Jan 2024 06:53:24 +0000
-Message-ID: <275195.rc1449924522@nixpkgs.nixlore.dev>
-In-Reply-To: <275195.rc1449171019@nixpkgs.nixlore.dev>
-References: <275195@nixpkgs.nixlore.dev> <275195.rc1449171019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Ollama-webui package and service for Mixtral
+Date: Fri, 12 Jan 2024 10:53:15 +0000
+Message-ID: <275448.c1888874749@nixpkgs.nixlore.dev>
+In-Reply-To: <275448@nixpkgs.nixlore.dev>
+References: <275448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1449924522
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275448#issuecomment-1888874749
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-> @@ -0,0 +1,159 @@
-> [...]
-> +  '';
-> +
-> +  pythonImportsCheck = [
-> +    "torchrl"
-> +    "torchrl._torchrl"
-> +  ];
-> +
-> +  # We have to delete the source because otherwise it is used intead the installed package.
-
-Nice catch !
+As-is this does not build, but I have been running this PR with a few changes to get it to build locally for a few days and it's been working well. I have not looked at what would be required to land it in nixpkgs.
+https://github.com/mschwaig/nixpkgs/tree/ollama-mixtral-services

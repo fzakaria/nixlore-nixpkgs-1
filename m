@@ -1,27 +1,40 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cudaPackages: mark source-based releases as broken if cudaSupport is false
-Date: Fri, 12 Jan 2024 06:01:28 +0000
-Message-ID: <280431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tests.cuda: inherit the ready cudaPackages_XX.cuda-samples
+Date: Fri, 12 Jan 2024 06:02:28 +0000
+Message-ID: <280386.c1888484533@nixpkgs.nixlore.dev>
+In-Reply-To: <280386@nixpkgs.nixlore.dev>
+References: <280386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280386#issuecomment-1888484533
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For source-available packages like CUDA samples, NCCL, NCCL-Tests, and Saxpy, we should mark them as broken if `cudaSupport` is false. My reasoning is this: when source-based packages generate code for GPUs, we should make certain `cudaSupport` is enabled. 
+A few things from the build summary above:
 
-However, binary-based packages should not be marked as broken if `cudaSupport` is false (not explicitly anyway -- it's fine if they're broken due to a dependency on a package marked as broken) because they do not *generate* (or perhaps even contain!) GPU device code. As an example, `cuobjdump` doesn't require a GPU to run and should be usable even if `cudaSupport` is false (assuming `allowUnfree` is true).
+- Darwin skips them, which is good
+- Jetson on `aarch64-linux` failure likely caused by output being unavailable on the Jetson devices -- need to confirm
+- Unrelated to this PR other than the build errors for Saxpy when cudaSupport is false made me think to create the issue #280431
 
-@NixOS/cuda-maintainers @SomeoneSerge @samuela thoughts?
+@SomeoneSerge the only thing concerning to me is the eval error for `aarch64-linux` targeting Jetson. Once that's fixed I'm fine with merging this as a hot fix for tests eval. Thoughts?
 
----
+EDIT:
 
-Add a :+1: [reaction] to [issues you find important].
+I'm actually not sure what's causing the evaluation failure with `nixpkgs-review` for Jetson on `aarch64-linux`. I was able to build all of `dev` output of all supported versions of `libcublas` without issue with this config
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+```nix
+{
+      allowUnfree = true;
+      allowBroken = false;
+      cudaSupport = true;
+      cudaCapabilities = [ "7.5" ];
+}
+```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/280431
+using
+
+```console
+nom build --impure .#cudaPackages_{11_{4..8},12_{0..3}}.libcublas.dev --no-link
+```

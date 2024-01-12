@@ -1,26 +1,27 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] unstableGitUpdater: Use stableVersion, update to new format, offer hardcoded 0 version
-Date: Fri, 12 Jan 2024 20:14:09 +0000
-Message-ID: <280501.rc1450887040@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jan 2024 20:19:11 +0000
+Message-ID: <280501.rc1450890720@nixpkgs.nixlore.dev>
 In-Reply-To: <280501.r1818966581@nixpkgs.nixlore.dev>
 References: <280501@nixpkgs.nixlore.dev> <280501.r1818966581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280501#discussion_r1450887040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280501#discussion_r1450890720
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/chirp/default.nix b/pkgs/applications/radio/chirp/default.nix
-> @@ -38,6 +38,7 @@ python3.pkgs.buildPythonApplication rec {
->  
->    passthru.updateScript = unstableGitUpdater {
->      branch = "py3";
-> +    hardcodeZeroVersion = true; # tags are "release_x_y_z" which requires more logic in unstableGitUpdater to convert, last release was 0.4.0 in 2014
+> diff --git a/pkgs/by-name/ni/nix-search-cli/package.nix b/pkgs/by-name/ni/nix-search-cli/package.nix
+> @@ -17,7 +17,11 @@ buildGoModule {
+> 
+>    vendorHash = "sha256-JDOu7YdX9ztMZt0EFAMz++gD7n+Mn1VOe5g6XwrgS5M=";
+> 
+> -  passthru.updateScript = unstableGitUpdater { };
+> +  passthru.updateScript = unstableGitUpdater {
+> +    # Almost every commit is tagged as "release-<unix-time>-<commit>", software doesn't keep track of its version
+> +    # Using 0 feels closer to what the tagging is trying to express
 
-This *could* be an argument for some logic in `unstableGitUpdater` itself to convert the tag based on a requested *thing* (pattern, code, whatever) into a regular `major[.minor[.patch]][whatever]`, but that is likely overkill (or at least, way more than what my energy levels permit me to do).
+Similar to `treesheets`, but IMO different because it more or less just expresses the same thing as `unstable-YYYY-MM-DD`. `treesheets` actually uses its weird number internally and presents it to the user in the About dialogue, `nix-search-cli` doesn't seem to use this data.
 
-Maybe something like what `goperf` does where it first runs `unstableGitUpdater`, followed by some more code to update further things? The regular updater could write `x_y_z-unstable-YYY-MM-DD`, and the extra code could fix it up into `x.y.z-unstable-YYYY-MM-DD`?
-
-Also, the `py3` branch seems to have been deleted so this still doesn't work, but I'm not sure what it should point at.
+No strong opinion on this though, I'd leave that up to the maintainer / maybe upstream themselves to decide.

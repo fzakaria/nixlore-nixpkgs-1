@@ -1,51 +1,38 @@
-From: "ysangkok" <ysangkok@users.noreply.github.com>
+From: "Janus Troelsen" <ysangkok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Don't jailbreak servant on GHC 9.4
-Date: Fri, 12 Jan 2024 19:35:04 +0000
-Message-ID: <280565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Don't jailbreak servant on GHC 9.4
+Date: Fri, 12 Jan 2024 19:35:05 +0000
+Message-ID: <280565.patch.5f87c36db002@nixpkgs.nixlore.dev>
+In-Reply-To: <280565@nixpkgs.nixlore.dev>
+References: <280565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280565/commits/5f87c36db002b0ad8d38e12e2ce72cf8596e6b8b
 X-GitHub-Login: ysangkok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Now that the common configuration uses a newer version, no need for these jailbreaks.
-
-## Description of changes
-
-No changes, this change is just removing no-op code.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-ghc-9.4.x.nix           | 8 --------
+ 1 file changed, 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280565
-base-commit: 245035ea35346b58d481b25c3647231d4b965691
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+index d62712f46811..bb778eba8e76 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+@@ -94,14 +94,6 @@ in {
+   # https://github.com/mokus0/th-extras/issues/18
+   th-extras = doJailbreak super.th-extras;
+ 
+-  # requires newer versions to work with GHC 9.4
+-  servant = doJailbreak super.servant;
+-  servant-server = doJailbreak super.servant-server;
+-  servant-auth = doJailbreak super.servant-auth;
+-  servant-auth-swagger = doJailbreak super.servant-auth-swagger;
+-  servant-swagger = doJailbreak super.servant-swagger;
+-  servant-client-core = doJailbreak super.servant-client-core;
+-  servant-client = doJailbreak super.servant-client;
+   # https://github.com/kowainik/relude/issues/436
+   relude = dontCheck super.relude;
+ 

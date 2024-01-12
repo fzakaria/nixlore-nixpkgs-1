@@ -1,19 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.peaqevcore: 19.6.3 -> 19.6.5
-Date: Fri, 12 Jan 2024 10:20:35 +0000
-Message-ID: <280418.r1817865566@nixpkgs.nixlore.dev>
-In-Reply-To: <280418@nixpkgs.nixlore.dev>
-References: <280418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arti: 1.1.11 -> 1.1.12
+Date: Fri, 12 Jan 2024 10:20:37 +0000
+Message-ID: <280433.rc1450194579@nixpkgs.nixlore.dev>
+In-Reply-To: <280433.patch.f356b95c5f85@nixpkgs.nixlore.dev>
+References: <280433@nixpkgs.nixlore.dev> <280433.patch.f356b95c5f85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280418#pullrequestreview-1817865566
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280433#discussion_r1450194579
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/arti/default.nix b/pkgs/tools/security/arti/default.nix
+> @@ -10,18 +10,18 @@
+> [...]
+>    src = fetchFromGitLab {
+>      domain = "gitlab.torproject.org";
+>      group = "tpo";
+>      owner = "core";
+>      repo = "arti";
+>      rev = "arti-v${version}";
+> -    sha256 = "sha256-4/qlO+/GY5/U+jEMCuinqAZPyqtBiyaJ4TGkz8JV5AI=";
+> +    sha256 = "sha256-cGqeuck/N1IoI400AkuUIkJpAJneJ7T47rfwC/GP62M=";
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+```suggestion
+    hash = "sha256-cGqeuck/N1IoI400AkuUIkJpAJneJ7T47rfwC/GP62M=";
+```

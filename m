@@ -1,43 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] python311Packages.xiaomi-ble: relax pycryptodomex constraint
-Date: Fri, 12 Jan 2024 21:29:41 +0000
-Message-ID: <280587.patch.bdcc187afa74@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] python311Packages.meteofrance-api: relax urllib3 constraint
+Date: Fri, 12 Jan 2024 21:29:42 +0000
+Message-ID: <280587.patch.3c98d7436371@nixpkgs.nixlore.dev>
 In-Reply-To: <280587@nixpkgs.nixlore.dev>
 References: <280587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280587/commits/bdcc187afa745557c860478f1590e230506fcf0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280587/commits/3c98d74363717419729c98bb58366923bf963ccf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checking runtime dependencies for xiaomi_ble-0.21.2-py3-none-any.whl
-  - pycryptodomex>=3.19.1 not satisfied by version 3.19.0
+Checking runtime dependencies for meteofrance_api-1.3.0-py3-none-any.whl
+  - urllib3<2.0.0,>=1.26.18 not satisfied by version 2.1.0
 ---
- pkgs/development/python-modules/xiaomi-ble/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/meteofrance-api/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/xiaomi-ble/default.nix b/pkgs/development/python-modules/xiaomi-ble/default.nix
-index 985acfef6758..c79e41d82545 100644
---- a/pkgs/development/python-modules/xiaomi-ble/default.nix
-+++ b/pkgs/development/python-modules/xiaomi-ble/default.nix
-@@ -11,6 +11,7 @@
- , pycryptodomex
+diff --git a/pkgs/development/python-modules/meteofrance-api/default.nix b/pkgs/development/python-modules/meteofrance-api/default.nix
+index 4aee704e605a..1a1e14d8ee41 100644
+--- a/pkgs/development/python-modules/meteofrance-api/default.nix
++++ b/pkgs/development/python-modules/meteofrance-api/default.nix
+@@ -4,6 +4,7 @@
+ , poetry-core
  , pytestCheckHook
  , pythonOlder
 +, pythonRelaxDepsHook
- , sensor-state-data
- }:
- 
-@@ -30,12 +31,16 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace " --cov=xiaomi_ble --cov-report=term-missing:skip-covered" "" \
--      --replace 'pycryptodomex = ">=3.18.0"' 'pycryptodomex = ">=3.17.0"'
-+      --replace " --cov=xiaomi_ble --cov-report=term-missing:skip-covered" ""
-   '';
+ , pytz
+ , requests
+ , requests-mock
+@@ -27,6 +28,11 @@ buildPythonPackage rec {
  
    nativeBuildInputs = [
      poetry-core
@@ -45,7 +38,7 @@ index 985acfef6758..c79e41d82545 100644
 +  ];
 +
 +  pythonRelaxDeps = [
-+    "pycryptodomex"
++    "urllib3"
    ];
  
    propagatedBuildInputs = [

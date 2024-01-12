@@ -1,15 +1,42 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refurb: 1.13.0 -> 1.27.0
+Subject: [PATCH 18/73] moar: 1.21.0 -> 1.22.2
 Date: Fri, 12 Jan 2024 16:52:04 +0000
-Message-ID: <280400.merged.1705078324@nixpkgs.nixlore.dev>
-In-Reply-To: <280400@nixpkgs.nixlore.dev>
-References: <280400@nixpkgs.nixlore.dev>
+Message-ID: <280538.patch.0b59fdc7c4aa@nixpkgs.nixlore.dev>
+In-Reply-To: <280538@nixpkgs.nixlore.dev>
+References: <280538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280400
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/0b59fdc7c4aa3a36045462ef66637f72d47a999a
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77d6c3891f3d35fc0285f91a9954d7bc998279d6.
+---
+ pkgs/tools/misc/moar/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/moar/default.nix b/pkgs/tools/misc/moar/default.nix
+index 8a11fa6c4617..77b85245beba 100644
+--- a/pkgs/tools/misc/moar/default.nix
++++ b/pkgs/tools/misc/moar/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "moar";
+-  version = "1.21.0";
++  version = "1.22.2";
+ 
+   src = fetchFromGitHub {
+     owner = "walles";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-7Wgt1LE+YmUlV4d79/sXoBmeH4KUhSNUVW5wjYUjg9Y=";
++    hash = "sha256-fS+HmLnqs3haQ/cv768zSY62CcqONCkTF/GpUsPNX0c=";
+   };
+ 
+-  vendorHash = "sha256-RJdjaq2meZ9E3g5E2B1PdRvVCVLwK0WMwM5uYOn3B34=";
++  vendorHash = "sha256-1u/2OlMX2FuZaxWnpU4n5r/4xKe+rK++GoCJiSq/BdE=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

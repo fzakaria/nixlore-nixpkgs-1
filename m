@@ -1,27 +1,28 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "ntninja" <ntninja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] heimdal: 7.8.0 -> 7.8.0-unstable-2023-11-29, large cleanup
-Date: Fri, 12 Jan 2024 00:37:50 +0000
-Message-ID: <273807.rc1449591742@nixpkgs.nixlore.dev>
-In-Reply-To: <273807.patch.fe2a639aa74b@nixpkgs.nixlore.dev>
-References: <273807@nixpkgs.nixlore.dev> <273807.patch.fe2a639aa74b@nixpkgs.nixlore.dev>
+Subject: Re: nixos.matrix-appservice-irc: systemd hardening breaks ExecStartPre script
+Date: Fri, 12 Jan 2024 02:30:25 +0000
+Message-ID: <273929.c1888336426@nixpkgs.nixlore.dev>
+In-Reply-To: <273929@nixpkgs.nixlore.dev>
+References: <273929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273807#discussion_r1449591742
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273929#issuecomment-1888336426
+X-GitHub-Login: ntninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
-> @@ -1,63 +1,141 @@
-> [...]
-> +  # (check-ldap) the bdb backend got deprecated in favour of mdb in openldap 2.5.0,
-> +  #              but the heimdal tests still seem to expect bdb as the openldap backend.
-> +  #              This might be fixed upstream in a future update.
-> +  patchPhase = ''
-> +    runHook prePatch
-> +
-> +    sed -i '/^DEFAULT_INCLUDES/ s,$, -I..,' cf/Makefile.am.common
-> +    sed -i -e 's/date/date --date="@$SOURCE_DATE_EPOCH"/' configure.ac
+@mweinelt: On an affected system, I don’t see `chown`/`fchown` in the list returned by the command you posted unless I remove `~@privileged` from the `SystemCallFilter` setting in the service file. Correspondingly `systemd-analyze syscall-filter` lists `@chown` as being part of the `@privileged` set (which kinda makes sense if you think about it).
 
-I think this line should get investigated. It seems to have been added in https://github.com/NixOS/nixpkgs/commit/cb1e30f84bc1814c693a2e224022a5b528192cae, but upstream seems to have implemented support for reproducible builds a year earlier (https://github.com/heimdal/heimdal/pull/336, https://github.com/heimdal/heimdal/commit/6d27e0048963955b547584f004109bbbad6e9baf, https://github.com/heimdal/heimdal/commit/469366ddb8b38c57c1b443002612078d2760b946). Maybe this line can be dropped?
+System configuration:
+  * Linux 5.10.120-xen (provided by hosting company)
+  * NixOS 23.11
+  * systemd 254.6
+ 
+This service configuration works though:
+
+```
+SystemCallFilter=@system-service @pkey
+SystemCallFilter=~@privileged @resources
+SystemCallFilter=@chown
+```

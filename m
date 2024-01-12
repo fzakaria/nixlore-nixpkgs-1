@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilioziniades" <emilioziniades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eventstat: 0.05.01 -> 0.06.00
-Date: Fri, 12 Jan 2024 21:26:21 +0000
-Message-ID: <280585.patch.1f6a25868467@nixpkgs.nixlore.dev>
-In-Reply-To: <280585@nixpkgs.nixlore.dev>
-References: <280585@nixpkgs.nixlore.dev>
+Subject: Package request: cookcli
+Date: Fri, 12 Jan 2024 21:27:19 +0000
+Message-ID: <280586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280585/commits/1f6a258684679fff38f9c3006f66cd5923da73c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280586
+X-GitHub-Login: emilioziniades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/eventstat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/os-specific/linux/eventstat/default.nix b/pkgs/os-specific/linux/eventstat/default.nix
-index 2c139cd3c865..0de1ded83543 100644
---- a/pkgs/os-specific/linux/eventstat/default.nix
-+++ b/pkgs/os-specific/linux/eventstat/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "eventstat";
--  version = "0.05.01";
-+  version = "0.06.00";
- 
-   src = fetchFromGitHub {
-     owner = "ColinIanKing";
-     repo = pname;
-     rev = "V${version}";
--    hash = "sha256-raODDA1EKtZThFg0NV6EfrWj5mSQNaiekywfOfAvYXI=";
-+    hash = "sha256-lCtXILpZn1/laRnsfE5DlQQQKKvfHxOJu87SkpWKeTE=";
-   };
- 
-   buildInputs = [ ncurses ];
+Command line program which provides a suite of tools to create shopping lists and maintain recipes. 
+
+**Metadata**
+
+* homepage URL: https://cooklang.org/
+* source URL: https://github.com/CookLang/CookCLI
+* license: mit
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/280586

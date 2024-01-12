@@ -1,45 +1,40 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ruff: 0.1.11 -> 0.1.13
-Date: Fri, 12 Jan 2024 06:44:10 +0000
-Message-ID: <280440.patch.f8d3003c1a50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.python-lsp-ruff: 2.0.1 -> 2.0.2
+Date: Fri, 12 Jan 2024 06:44:11 +0000
+Message-ID: <280440.patch.0b7ff3b06e29@nixpkgs.nixlore.dev>
 In-Reply-To: <280440@nixpkgs.nixlore.dev>
 References: <280440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280440/commits/f8d3003c1a503b3a035ddcf60a410059aeea0034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280440/commits/0b7ff3b06e29f9203e44b9f92e055cd7b3c7ba5b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/ruff/compare/refs/tags/v0.1.11...v0.1.13
-
-Changelog: https://github.com/astral-sh/ruff/releases/tag/v0.1.13
+Changelog: https://github.com/python-lsp/python-lsp-ruff/releases/tag/v2.0.2
 ---
- pkgs/development/tools/ruff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/python-lsp-ruff/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-index de35b0a7f71f..dadfba7cc67b 100644
---- a/pkgs/development/tools/ruff/default.nix
-+++ b/pkgs/development/tools/ruff/default.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/development/python-modules/python-lsp-ruff/default.nix b/pkgs/development/python-modules/python-lsp-ruff/default.nix
+index e7c344c8fdbb..d104a79996d3 100644
+--- a/pkgs/development/python-modules/python-lsp-ruff/default.nix
++++ b/pkgs/development/python-modules/python-lsp-ruff/default.nix
+@@ -12,14 +12,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.1.11";
-+  version = "0.1.13";
+ buildPythonPackage rec {
+   pname = "python-lsp-ruff";
+-  version = "2.0.1";
++  version = "2.0.2";
+   pyproject = true;
+   disabled = pythonOlder "3.8";
  
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ruff";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-yKb74GADeALai4qZ/+dR6u/QzKQF5404+YJKSYU/oFU=";
-+    hash = "sha256-cH/Vw04QQ3U7E1ZCwozjhPcn0KVljP976/p3okrBpEU=";
+   src = fetchPypi {
+     inherit version;
+     pname = "python-lsp-ruff";
+-    sha256 = "sha256-sgS0wwFuAaaen9b/vpJrpAsUvE2lehfHVaOB/hSol9k=";
++    hash = "sha256-tKYhkRnXPZF1/9iK6ssNtoWa5y9gYVj9zFUOEFlXyOA=";
    };
  
--  cargoHash = "sha256-lvgLQH/WaLTO0k/L7n9ujylOhbbFAn3R4MY5JsOTcwI=";
-+  cargoHash = "sha256-tmoFnghHQEsyv0vO9fnWyTsxiIhmovhi/zHXOCi5u10=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+   postPatch = ''

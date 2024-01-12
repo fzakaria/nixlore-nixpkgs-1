@@ -1,31 +1,17 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cosmic-session: init at 0-unstable-2024-01-17
-Date: Fri, 12 Jan 2024 22:43:47 +0000
-Message-ID: <266339.rc1450990221@nixpkgs.nixlore.dev>
-In-Reply-To: <266339.patch.7d758e356c08@nixpkgs.nixlore.dev>
-References: <266339@nixpkgs.nixlore.dev> <266339.patch.7d758e356c08@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jan 2024 22:49:29 +0000
+Message-ID: <266339.r1819223868@nixpkgs.nixlore.dev>
+In-Reply-To: <266339@nixpkgs.nixlore.dev>
+References: <266339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266339#discussion_r1450990221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266339#pullrequestreview-1819223868
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-session/package.nix b/pkgs/by-name/co/cosmic-session/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +  justFlags = [
-> +    "--set"
-> +    "prefix"
-> +    (placeholder "out")
-> +    "--set"
-> +    "xdp_cosmic"
-> +    "${xdg-desktop-portal-cosmic}"
+Looks pretty much good, thank you for your work on this!
 
-```suggestion
-    xdg-desktop-portal-cosmic
-```
-
-No need to make Nix do more work here with string antiquotation
+I've left a few nits that could make it a bit clearer/follow convention better, but otherwise this looks fabulous

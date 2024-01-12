@@ -1,43 +1,47 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/73] postgresqlPackages.timescaledb: 2.13.0 -> 2.13.1
-Date: Fri, 12 Jan 2024 16:52:15 +0000
-Message-ID: <280538.patch.a517062e6589@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/73] arti: 1.1.11 -> 1.1.12
+Date: Fri, 12 Jan 2024 16:52:16 +0000
+Message-ID: <280538.patch.f356b95c5f85@nixpkgs.nixlore.dev>
 In-Reply-To: <280538@nixpkgs.nixlore.dev>
 References: <280538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/a517062e6589e03bba06cb3167cffa27aab03423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/f356b95c5f857b658479b1ebca59a2a315b0a91b
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/timescale/timescaledb/compare/2.13.0...2.13.1
+Diff: https://gitlab.torproject.org/tpo/core/arti/-/compare/arti-v1.1.11...arti-v1.1.12
 
-Changelog: https://github.com/timescale/timescaledb/blob/2.13.1/CHANGELOG.md
+Changelog: https://gitlab.torproject.org/tpo/core/arti/-/raw/arti-v1.1.12/CHANGELOG.md
 ---
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/arti/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index dac2e77c0cf2..912bca925d80 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/tools/security/arti/default.nix b/pkgs/tools/security/arti/default.nix
+index 47e5ded8581f..35e4dea0f9f6 100644
+--- a/pkgs/tools/security/arti/default.nix
++++ b/pkgs/tools/security/arti/default.nix
+@@ -10,7 +10,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "timescaledb${lib.optionalString (!enableUnfree) "-apache"}";
--  version = "2.13.0";
-+  version = "2.13.1";
+ rustPlatform.buildRustPackage rec {
+   pname = "arti";
+-  version = "1.1.11";
++  version = "1.1.12";
  
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ postgresql openssl libkrb5 ];
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     owner = "timescale";
-     repo = "timescaledb";
-     rev = version;
--    hash = "sha256-ZF3VNiTfuxCMVMRv9fqBssXuikxKbwza6ib7IuXYjgA=";
-+    hash = "sha256-7OMeH818f/wu55jQS/6pP+hl7ph2Ul5LiLrSDA47SeM=";
+   src = fetchFromGitLab {
+     domain = "gitlab.torproject.org";
+@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage rec {
+     owner = "core";
+     repo = "arti";
+     rev = "arti-v${version}";
+-    sha256 = "sha256-4/qlO+/GY5/U+jEMCuinqAZPyqtBiyaJ4TGkz8JV5AI=";
++    hash = "sha256-cGqeuck/N1IoI400AkuUIkJpAJneJ7T47rfwC/GP62M=";
    };
  
-   cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" "-DTAP_CHECKS=OFF" ]
+-  cargoHash = "sha256-NNf2iQyqZvBo6yVJo1Co67ivnILqfynjy5HCQxRJNKM=";
++  cargoHash = "sha256-aC5Us0wk2IORZDT+op2iAXYDqd9Qc2UI+GncbSZRMxI=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
+ 

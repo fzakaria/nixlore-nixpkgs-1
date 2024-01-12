@@ -1,27 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add MLIR package to llvm 17
-Date: Fri, 12 Jan 2024 23:24:15 +0000
-Message-ID: <280572.rc1451024114@nixpkgs.nixlore.dev>
-In-Reply-To: <280572.rc1450945528@nixpkgs.nixlore.dev>
-References: <280572@nixpkgs.nixlore.dev> <280572.rc1450945528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-hello: init at 0.1.6
+Date: Fri, 12 Jan 2024 23:39:20 +0000
+Message-ID: <280599.rc1451030262@nixpkgs.nixlore.dev>
+In-Reply-To: <280599.rc1450980736@nixpkgs.nixlore.dev>
+References: <280599@nixpkgs.nixlore.dev> <280599.rc1450980736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280572#discussion_r1451024114
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280599#discussion_r1451030262
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/17/mlir/default.nix b/pkgs/development/compilers/llvm/17/mlir/default.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/pkgs/by-name/nw/nwg-hello/package.nix b/pkgs/by-name/nw/nwg-hello/package.nix
+> @@ -0,0 +1,86 @@
 > [...]
-> +  ];
 > +
-> +  nativeBuildInputs = [ cmake ninja ];
-> +  buildInputs = [ libllvm libxml2 ];
-> +
-> +  ninjaFlags = [ "-v " ];
-> +  cmakeFlags = [
-> +    "-DLLVM_BUILD_TOOLS=ON"
+> +  postInstall = ''
+> +    install -D -m 644 -t $out/etc/nwg-hello/ nwg-hello-default.json
+> +    install -D -m 644 -t $out/etc/nwg-hello/ nwg-hello-default.css
+> +    install -D -m 644 -t $out/etc/nwg-hello/ hyprland.conf
+> +    install -D -m 644 -t $out/etc/nwg-hello/ sway-config
+> +    install -D -m 644 -t $out/etc/nwg-hello/ README
+> +    install -D -m 644 -t $out/usr/share/nwg-hello/ nwg.jpg
 
-I think they mean `(lib.cmakeBool "LLVM_BUILD_TOOLS" true)` instead of `"-DLLVM_BUILD_TOOLS=ON"`.
+just $out/share instead?

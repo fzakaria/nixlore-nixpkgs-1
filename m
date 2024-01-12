@@ -1,47 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/73] gitlab-runner: 16.6.1 -> 16.7.0
-Date: Fri, 12 Jan 2024 16:51:47 +0000
-Message-ID: <280538.patch.f77a7e5921a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/73] pkgsMusl.perl536Packages.POSIXstrftimeCompiler: mark broken for Musl
+Date: Fri, 12 Jan 2024 16:51:48 +0000
+Message-ID: <280538.patch.55faddd65c53@nixpkgs.nixlore.dev>
 In-Reply-To: <280538@nixpkgs.nixlore.dev>
 References: <280538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/f77a7e5921a16018f8edeaf37cc4d57d8dde5600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/55faddd65c539c6b9a70aa4b3f62740227fd5034
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Reports:
+* Nixpkgs: https://github.com/NixOS/nixpkgs/issues/210749
+* Upstream: https://github.com/kazeburo/POSIX-strftime-Compiler/issues/8
 ---
- .../tools/continuous-integration/gitlab-runner/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index ac8e06cf8570..21b2a5a6afde 100644
---- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitLab, fetchurl, bash }:
- 
- let
--  version = "16.6.1";
-+  version = "16.7.0";
- in
- buildGoModule rec {
-   inherit version;
-@@ -17,13 +17,13 @@ buildGoModule rec {
-   # For patchShebangs
-   buildInputs = [ bash ];
- 
--  vendorHash = "sha256-m0+iAJITX0JfBd5ZboqlcG6eNbPJ35gHa4LV21jX5d8=";
-+  vendorHash = "sha256-SHtxkB4qJMfhjo3UVjqBzD647AWIXIk10VtH/CMIB1I=";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     rev = "v${version}";
--    sha256 = "sha256-z/W4mqC6524ocBR0c2UpMrlo5njXoewgBOulPoe2UBY=";
-+    sha256 = "sha256-pVD3DCrujsrDJPt/DXelMYSK+u25aV2YUMDW+22QHwI=";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 7669bf2db61e..d9bd5e4406ef 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -21778,6 +21778,9 @@ with self; {
+       description = "GNU C library compatible strftime for loggers and servers";
+       homepage = "https://github.com/kazeburo/POSIX-strftime-Compiler";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
++      broken = stdenv.hostPlatform.isMusl; # Broken for Musl at 2023-01-14, reports:
++               # Nixpkgs: https://github.com/NixOS/nixpkgs/issues/210749
++               # Upstream: https://github.com/kazeburo/POSIX-strftime-Compiler/issues/8
+     };
    };
  
-   patches = [

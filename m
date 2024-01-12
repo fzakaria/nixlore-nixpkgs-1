@@ -1,35 +1,27 @@
-From: "Yuxuan Shui" <yshuiv7@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_zen, linux_lqx: add missing top-level attributes.
-Date: Fri, 12 Jan 2024 15:42:08 +0000
-Message-ID: <280527.patch.e826a8b867ea@nixpkgs.nixlore.dev>
-In-Reply-To: <280527@nixpkgs.nixlore.dev>
-References: <280527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry: fix up dependencies
+Date: Fri, 12 Jan 2024 15:43:25 +0000
+Message-ID: <280522.rc1450622107@nixpkgs.nixlore.dev>
+In-Reply-To: <280522.rc1450583197@nixpkgs.nixlore.dev>
+References: <280522@nixpkgs.nixlore.dev> <280522.rc1450583197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280527/commits/e826a8b867ea1316b8922733468cd433ef3912cc
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280522#discussion_r1450622107
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other kernels have their kernel at top level, but zen's are missing.
+> diff --git a/pkgs/tools/package-management/poetry/unwrapped.nix b/pkgs/tools/package-management/poetry/unwrapped.nix
+> @@ -59,8 +59,8 @@ buildPythonPackage rec {
+>    ];
+>  
+>    pythonRelaxDeps = [
+> -    # only pinned to avoid dependency on Rust
+> -    "jsonschema"
+> +    # platformdirs 4.x is backwards compatible; https://github.com/python-poetry/poetry/commit/eb80d10846f7336b0b2a66ce2964e72dffee9a1c
 
-(cherry picked from commit 07f2cd9ac2e5a5596c6ada00b9eabcc915f414bb)
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> To clarify, you want me to fetch a patch, so that it fails to apply on the next bump, so we remember to remove it again?
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 67c9e9c70905..0ce4f8e3e486 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28227,7 +28227,9 @@ with pkgs;
- 
-   # zen-kernel
-   linuxPackages_zen = linuxKernel.packages.linux_zen;
-+  linux_zen = linuxPackages_zen.kernel;
-   linuxPackages_lqx = linuxKernel.packages.linux_lqx;
-+  linux_lqx = linuxPackages_lqx.kernel;
- 
-   # XanMod kernel
-   linuxPackages_xanmod = linuxKernel.packages.linux_xanmod;
+We don't update poetry in the batch upgrades, so we won't forget to remove the patch.
+Anyway, if you prefer `pythonRelaxDeps` that's fine with me though I can't guarantee I won't forget to remove it.

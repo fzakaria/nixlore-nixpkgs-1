@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.base2048: init at 0.1.3, python311Packages.frelatage: init at 0.1.0
-Date: Fri, 12 Jan 2024 08:26:17 +0000
-Message-ID: <273301.merged.1705047977@nixpkgs.nixlore.dev>
-In-Reply-To: <273301@nixpkgs.nixlore.dev>
-References: <273301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: devendor bundled git
+Date: Fri, 12 Jan 2024 08:49:38 +0000
+Message-ID: <273098.c1888676269@nixpkgs.nixlore.dev>
+In-Reply-To: <273098@nixpkgs.nixlore.dev>
+References: <273098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273301
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273098#issuecomment-1888676269
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36c7a89bdb9dcf944ddafcd2d6f9d8df5d849267.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3260

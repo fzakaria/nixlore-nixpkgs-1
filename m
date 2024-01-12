@@ -1,38 +1,110 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forkstat: 0.03.01 -> 0.03.02
-Date: Fri, 12 Jan 2024 22:11:17 +0000
-Message-ID: <280598.patch.82f5f01ab814@nixpkgs.nixlore.dev>
-In-Reply-To: <280598@nixpkgs.nixlore.dev>
-References: <280598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pgadmin: 8.1 -> 8.2, python3Packages.webauthn 1.11.1 -> 2.0.0, python3Packages.flask-security-too: fix pydantic issue
+Date: Fri, 12 Jan 2024 22:13:12 +0000
+Message-ID: <280556.c1890051366@nixpkgs.nixlore.dev>
+In-Reply-To: <280556@nixpkgs.nixlore.dev>
+References: <280556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280598/commits/82f5f01ab8141bad40200c703b0cdfbcda8f26d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280556#issuecomment-1890051366
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/forkstat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/os-specific/linux/forkstat/default.nix b/pkgs/os-specific/linux/forkstat/default.nix
-index c8a3276f5d81..c87c69c07708 100644
---- a/pkgs/os-specific/linux/forkstat/default.nix
-+++ b/pkgs/os-specific/linux/forkstat/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "forkstat";
--  version = "0.03.01";
-+  version = "0.03.02";
- 
-   src = fetchFromGitHub {
-     owner = "ColinIanKing";
-     repo = pname;
-     rev = "V${version}";
--    hash = "sha256-T7O+PIWmFC4wi4nnmNsAH8H0SazixBoCx5ZdBV2wL+E=";
-+    hash = "sha256-lwJIs5knNzkwgIkSdMSVVtrzqnxGy6uOTKsBDkS3xy4=";
-   };
- 
-   installFlags = [
+Result of `nixpkgs-review pr 280556` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package blacklisted:
+
+- nixos-install-tools
+
+  4 packages failed to build and are new build failures:
+
+- irrd: log was empty
+- irrd.dist: log was empty
+- python312Packages.webauthn: log was empty
+- python312Packages.webauthn.dist: log was empty
+
+8 packages built:
+
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- python311Packages.flask-security-too
+- python311Packages.flask-security-too.dist
+- python311Packages.webauthn
+- python311Packages.webauthn.dist
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+python311Packages.webauthn.dist:
+
+Package is missing maintainers.
+If the package is using runCommand please make sure to inherit or list one or more maintainers.
+
+got build log for '/nix/store/mvxadj9c2zyspkn2rl3dhx8js5lghcv0-python3.11-webauthn-1.11.1-dist' from 'daemon'
+When evaluating attribute ‘python311Packages.webauthn.dist’:
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/webauthn/default.nix:53:5:
+```
+   |
+53 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+
+python311Packages.webauthn:
+
+Package is missing maintainers.
+If the package is using runCommand please make sure to inherit or list one or more maintainers.
+
+got build log for '/nix/store/2lvwkf61pb6v7ds42imds2g0js8b2fpd-python3.11-webauthn-1.11.1' from 'daemon'
+When evaluating attribute ‘python311Packages.webauthn’:
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/webauthn/default.nix:53:5:
+```
+   |
+53 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+
+python312Packages.webauthn.dist:
+
+Package is missing maintainers.
+If the package is using runCommand please make sure to inherit or list one or more maintainers.
+
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/webauthn/default.nix:53:5:
+```
+   |
+53 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+
+python312Packages.webauthn:
+
+Package is missing maintainers.
+If the package is using runCommand please make sure to inherit or list one or more maintainers.
+
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/webauthn/default.nix:53:5:
+```
+   |
+53 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md

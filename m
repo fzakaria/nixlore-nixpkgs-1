@@ -1,31 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snakemake: 8.0.1 -> 8.2.1
-Date: Fri, 12 Jan 2024 23:04:46 +0000
-Message-ID: <280332.c1890110109@nixpkgs.nixlore.dev>
-In-Reply-To: <280332@nixpkgs.nixlore.dev>
-References: <280332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.11] redis: 7.2.3 -> 7.2.4
+Date: Fri, 12 Jan 2024 23:10:44 +0000
+Message-ID: <280372.r1819290927@nixpkgs.nixlore.dev>
+In-Reply-To: <280372@nixpkgs.nixlore.dev>
+References: <280372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280332#issuecomment-1890110109
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280372#pullrequestreview-1819290927
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm
-> 
-> ```
-> error: hash mismatch in fixed-output derivation '/nix/store/wpg1nxpqgvn8risk1rlxc03s2di62lsl-source.drv':
->          specified: sha256-iP7CIpBCbXBzycYJ4nh5qXfKUt37U5HoeaEoZXSHWc8=
->             got:    sha256-NhSLCZTd7+8OBb2YXbQ4rAUK/mYD/XTXEbgv45/plkE=
-> ```
-> 
-> Have they updated the tag?
+Approved.
 
-i get same 
+Cherry-picked to release-23.11 for testing, built on macos 12 x86_64, nixos x86_64. Built `pkgsStatic`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux` variants successfully. Built `passthru.tests`.
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/wpg1nxpqgvn8risk1rlxc03s2di62lsl-source.drv':
-         specified: sha256-iP7CIpBCbXBzycYJ4nh5qXfKUt37U5HoeaEoZXSHWc8=
-            got:    sha256-NhSLCZTd7+8OBb2YXbQ4rAUK/mYD/XTXEbgv45/plkE=
-```
+Reviewed-by: risicle <risicle@users.noreply.github.com>

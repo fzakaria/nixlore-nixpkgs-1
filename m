@@ -1,15 +1,27 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nmd, nmt: init at 0.5.0
-Date: Fri, 12 Jan 2024 10:52:27 +0000
-Message-ID: <280467.c1888873611@nixpkgs.nixlore.dev>
-In-Reply-To: <280467@nixpkgs.nixlore.dev>
-References: <280467@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jan 2024 10:52:32 +0000
+Message-ID: <280467.rc1450236720@nixpkgs.nixlore.dev>
+In-Reply-To: <280467.rc1450184680@nixpkgs.nixlore.dev>
+References: <280467@nixpkgs.nixlore.dev> <280467.rc1450184680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280467#issuecomment-1888873611
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280467#discussion_r1450236720
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for having a look @kirillrdy 🙂
+> diff --git a/pkgs/by-name/ni/nix-lib-nmt/package.nix b/pkgs/by-name/ni/nix-lib-nmt/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir -pv "$out"
+> +    cp -rv * "$out"
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://git.sr.ht/~rycee/nmt";
+> +    description =
+
+fair enough, i use `nixpkgs-fmt` I personally don't mind, just haven't seen line split before

@@ -1,12 +1,12 @@
 From: "bzm3r" <bzm3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] doc: improve documentation for trivial text writing functions
-Date: Fri, 12 Jan 2024 21:58:20 +0000
-Message-ID: <277534.rc1450961979@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jan 2024 21:58:34 +0000
+Message-ID: <277534.rc1450962117@nixpkgs.nixlore.dev>
 In-Reply-To: <277534.patch.b22ec91243c1@nixpkgs.nixlore.dev>
 References: <277534@nixpkgs.nixlore.dev> <277534.patch.b22ec91243c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277534#discussion_r1450961979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277534#discussion_r1450962117
 X-GitHub-Login: bzm3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ Content-Transfer-Encoding: 8bit
 >    ''
 > -  Contents of File
 > +  echo "hi"
-> +  '';
+>    '';
 > +```
 > +:::
 > +

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sidplayfp: 2.6.0 -> 2.6.2
-Date: Fri, 12 Jan 2024 11:36:00 +0000
-Message-ID: <280480.patch.330cf66034eb@nixpkgs.nixlore.dev>
-In-Reply-To: <280480@nixpkgs.nixlore.dev>
-References: <280480@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_citations:_0.5.2_=E2=86=92_0.6.2?=
+Date: Fri, 12 Jan 2024 11:38:49 +0000
+Message-ID: <280350.c1888939492@nixpkgs.nixlore.dev>
+In-Reply-To: <280350@nixpkgs.nixlore.dev>
+References: <280350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280480/commits/330cf66034eb53b790da6f757a9b28ef67ea163f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280350#issuecomment-1888939492
+X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/sidplayfp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/sidplayfp/default.nix b/pkgs/applications/audio/sidplayfp/default.nix
-index f61d4ba3769d..1fa19adc573b 100644
---- a/pkgs/applications/audio/sidplayfp/default.nix
-+++ b/pkgs/applications/audio/sidplayfp/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sidplayfp";
--  version = "2.6.0";
-+  version = "2.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "libsidplayfp";
-     repo = "sidplayfp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-4SiIfJ/5l/Vf/trt6+XNJbnPvUypZ2yPBCagTcBXrvk=";
-+    hash = "sha256-bAd4fq5tlBYfYuIG/02MCbEwjjVBZFJbZJNT13voInw=";
-   };
- 
-   strictDeps = true;
+@amaxine It seams like you are using → instead of -> in your prs.

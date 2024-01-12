@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_citations:_0.5.2_=E2=86=92_0.6.2?=
-Date: Fri, 12 Jan 2024 12:14:12 +0000
-Message-ID: <280350.c1889023403@nixpkgs.nixlore.dev>
-In-Reply-To: <280350@nixpkgs.nixlore.dev>
-References: <280350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 2.13.0 -> 2.13.1
+Date: Fri, 12 Jan 2024 12:15:24 +0000
+Message-ID: <280428.merged.1705061724@nixpkgs.nixlore.dev>
+In-Reply-To: <280428@nixpkgs.nixlore.dev>
+References: <280428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280350#issuecomment-1889023403
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280428
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BenediktBroich thank you for checking existing PRs
-
-@amaxine thank you for your time as well
+Merged into master as d60d0f9fdac0b760be8187925df8d13fd961dba7.

@@ -1,27 +1,28 @@
-From: "hartwork" <hartwork@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttyplot: 1.5.2 -> 1.6.1
-Date: Fri, 12 Jan 2024 22:44:28 +0000
-Message-ID: <280602.rc1450990556@nixpkgs.nixlore.dev>
-In-Reply-To: <280602.rc1450989908@nixpkgs.nixlore.dev>
-References: <280602@nixpkgs.nixlore.dev> <280602.rc1450989908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fritz-exporter: init at 2.3.1
+Date: Fri, 12 Jan 2024 22:51:42 +0000
+Message-ID: <280595.rc1450993852@nixpkgs.nixlore.dev>
+In-Reply-To: <280595.rc1450962418@nixpkgs.nixlore.dev>
+References: <280595@nixpkgs.nixlore.dev> <280595.rc1450962418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280602#discussion_r1450990556
-X-GitHub-Login: hartwork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280595#discussion_r1450993852
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ttyplot/default.nix b/pkgs/tools/misc/ttyplot/default.nix
-> @@ -1,21 +1,20 @@
+> diff --git a/pkgs/by-name/fr/fritz-exporter/package.nix b/pkgs/by-name/fr/fritz-exporter/package.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> -
-> -  buildPhase = ''
-> -   ${stdenv.cc}/bin/cc ./ttyplot.c -lncurses -o ttyplot
-> -  '';
-> +  buildInputs = [
-> +    pkg-config
-> +    ncurses
-> +  ];
+> +
+> +  meta = {
+> +    changelog = "https://github.com/pdreker/fritz_exporter/blob/${src.rev}/CHANGELOG.md";
+> +    description = "Prometheus exporter for Fritz!Box home routers";
+> +    homepage = "https://github.com/pdreker/fritz_exporter";
+> +    license = lib.licenses.asl20;
+> +    mainProgram = "fritzexporter";
+> +    maintainers = with lib.maintainers; [ ];
 
-@Lassulus PS: `licenses.unlicense;` does not look like Apache 2. Is that intentional?
+yes, please add me as a maintainer, my maintainer name is `marie`
+i'll try to test this package tomorrow

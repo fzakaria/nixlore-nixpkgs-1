@@ -1,20 +1,27 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hedgedoc hardening regresses Sqlite backend
-Date: Fri, 12 Jan 2024 21:31:30 +0000
-Message-ID: <280588.c1889974970@nixpkgs.nixlore.dev>
-In-Reply-To: <280588@nixpkgs.nixlore.dev>
-References: <280588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add MLIR package to llvm 17
+Date: Fri, 12 Jan 2024 21:34:37 +0000
+Message-ID: <280572.rc1450944659@nixpkgs.nixlore.dev>
+In-Reply-To: <280572.patch.da2ccc5719c7@nixpkgs.nixlore.dev>
+References: <280572@nixpkgs.nixlore.dev> <280572.patch.da2ccc5719c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280588#issuecomment-1889974970
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280572#discussion_r1450944659
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the record, the ownership of the backend database appears to be sensible:
-```
-# ls -ld /var/lib/codimd/db.codimd.sqlite
--rw-r--r-- 1 hedgedoc hedgedoc 10043392 Jan 12 21:15 /var/lib/codimd/db.codimd.sqlite
+> diff --git a/pkgs/development/compilers/llvm/17/mlir/default.nix b/pkgs/development/compilers/llvm/17/mlir/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  patches = [
+> +    ./gnu-install-dirs.patch
+> +  ];
+> +
+> +  nativeBuildInputs = [ cmake ninja ];
+> +  buildInputs = [ libllvm libxml2 ];
+> +
+> +  ninjaFlags = [ "-v " ];
 
-```
+Why?

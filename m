@@ -1,58 +1,49 @@
-From: "Chuang Zhu" <git@chuang.cz>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.iio-utils: init
-Date: Fri, 12 Jan 2024 15:16:23 +0000
-Message-ID: <280523.patch.2b0aab5850b0@nixpkgs.nixlore.dev>
-In-Reply-To: <280523@nixpkgs.nixlore.dev>
-References: <280523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skrooge: 1.28.0 -> 1.31.0
+Date: Fri, 12 Jan 2024 15:19:02 +0000
+Message-ID: <280524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280523/commits/2b0aab5850b053dcab403f70e00dfc922ca8d569
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280524
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/iio-utils/default.nix | 19 +++++++++++++++++++
- pkgs/top-level/linux-kernels.nix             |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/os-specific/linux/iio-utils/default.nix
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/iio-utils/default.nix b/pkgs/os-specific/linux/iio-utils/default.nix
-new file mode 100644
-index 000000000000..dae12f64a3dc
---- /dev/null
-+++ b/pkgs/os-specific/linux/iio-utils/default.nix
-@@ -0,0 +1,19 @@
-+{ lib, stdenv, kernel }:
-+
-+stdenv.mkDerivation {
-+  pname = "iio-utils";
-+  inherit (kernel) src version;
-+
-+  makeFlags = [ "bindir=${placeholder "out"}/bin" ];
-+
-+  postPatch = ''
-+    cd tools/iio
-+  '';
-+
-+  meta = with lib; {
-+    description = "Userspace tool for interacting with Linux IIO";
-+    homepage = "https://www.kernel.org/";
-+    license = licenses.gpl2Only;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 92e527c735a8..f2a2efa1677f 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -357,6 +357,8 @@ in {
- 
-     e1000e = if lib.versionOlder kernel.version "4.10" then  callPackage ../os-specific/linux/e1000e {} else null;
- 
-+    iio-utils = if lib.versionAtLeast kernel.version "4.1" then callPackage ../os-specific/linux/iio-utils { } else null;
-+
-     intel-speed-select = if lib.versionAtLeast kernel.version "5.3" then callPackage ../os-specific/linux/intel-speed-select { } else null;
- 
-     ipu6-drivers = callPackage ../os-specific/linux/ipu6-drivers {};
+Closes: https://github.com/NixOS/nixpkgs/issues/280507
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280524
+base-commit: 9d32b3ac31ed636faed42947453fd73ef356eed3

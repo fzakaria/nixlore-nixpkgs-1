@@ -1,36 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyopencl: fix build
-Date: Fri, 12 Jan 2024 08:42:33 +0000
-Message-ID: <280303.c1888665332@nixpkgs.nixlore.dev>
-In-Reply-To: <280303@nixpkgs.nixlore.dev>
-References: <280303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jupyter related packages updates 2024-01-11
+Date: Fri, 12 Jan 2024 08:44:53 +0000
+Message-ID: <280276.c1888669311@nixpkgs.nixlore.dev>
+In-Reply-To: <280276@nixpkgs.nixlore.dev>
+References: <280276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280303#issuecomment-1888665332
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280276#issuecomment-1888669311
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280303` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  18 packages built:
-
-- python310Packages.loopy
-- python310Packages.loopy.dist
-- python310Packages.pyopencl
-- python310Packages.pyopencl.dist
-- python310Packages.reikna
-- python310Packages.reikna.dist
-- python310Packages.sasmodels
-- python310Packages.sasmodels.dist
-- python311Packages.loopy
-- python311Packages.loopy.dist
-- python311Packages.pyopencl
-- python311Packages.pyopencl.dist
-- python311Packages.reikna
-- python311Packages.reikna.dist
-- python311Packages.sasmodels
-- python311Packages.sasmodels.dist
-- sasview
-- sasview.dist
+I don't think a separate PR would change the situation.
+Unfortunately, we don't have enough time to check the UI and all the other regressions for every single commit.

@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synfig: pull upstream patch for `autoconf-2.72` support
-Date: Fri, 12 Jan 2024 05:37:20 +0000
-Message-ID: <276758.merged.1705037840@nixpkgs.nixlore.dev>
-In-Reply-To: <276758@nixpkgs.nixlore.dev>
-References: <276758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melpa2nix: update to work with Emacs HEAD
+Date: Fri, 12 Jan 2024 08:37:27 +0000
+Message-ID: <276943.c1888658451@nixpkgs.nixlore.dev>
+In-Reply-To: <276943@nixpkgs.nixlore.dev>
+References: <276943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276758
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276943#issuecomment-1888658451
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d1e7548dc44db55cab310a0a5ad79667e92d5c0.
+The commit where this was re-applied in `staging-next` is 895cd4b126fc, btw. Hoping it lands soon... I couldn't find any way to judge progress or timelines.

@@ -1,31 +1,19 @@
-From: "Aleksana" <alexander.huang.y@gmail.com>
+From: "jsimonrichard" <jsimonrichard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mcaselector: correctly escape bash variable
-Date: Fri, 12 Jan 2024 16:41:46 +0000
-Message-ID: <280536.patch.0cf87e49b4a2@nixpkgs.nixlore.dev>
-In-Reply-To: <280536@nixpkgs.nixlore.dev>
-References: <280536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.16.10 -> 5.17.{1,2}
+Date: Fri, 12 Jan 2024 16:42:06 +0000
+Message-ID: <280513.c1889625075@nixpkgs.nixlore.dev>
+In-Reply-To: <280513@nixpkgs.nixlore.dev>
+References: <280513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280536/commits/0cf87e49b4a2b0af644b9e958c746383d4b041a3
-X-GitHub-Login: Leixb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280513#issuecomment-1889625075
+X-GitHub-Login: jsimonrichard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/games/minecraft/mcaselector/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> So this would supersede #277831?
 
-diff --git a/pkgs/tools/games/minecraft/mcaselector/default.nix b/pkgs/tools/games/minecraft/mcaselector/default.nix
-index 9b1376332469..8a23763e3acb 100644
---- a/pkgs/tools/games/minecraft/mcaselector/default.nix
-+++ b/pkgs/tools/games/minecraft/mcaselector/default.nix
-@@ -29,7 +29,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     cp $src $out/lib/mcaselector/mcaselector.jar
-     makeWrapper ${jre}/bin/java $out/bin/mcaselector \
-       --add-flags "-jar $out/lib/mcaselector/mcaselector.jar" \
--      ${gappsWrapperArgs[@]}
-+      ''${gappsWrapperArgs[@]}
- 
-     runHook postInstall
-   '';
+Whoops. I checked the issues but forgot to check the pull requests.
+
+#277831 should also fix the aforementioned issue with SSO.

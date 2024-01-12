@@ -1,15 +1,15 @@
-From: "RealHarshThakur" <RealHarshThakur@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: 1.21.5 -> 1.21.6
-Date: Fri, 12 Jan 2024 11:59:34 +0000
-Message-ID: <279903.c1888989839@nixpkgs.nixlore.dev>
-In-Reply-To: <279903@nixpkgs.nixlore.dev>
-References: <279903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moar: 1.21.0 -> 1.22.2
+Date: Fri, 12 Jan 2024 12:05:12 +0000
+Message-ID: <280007.merged.1705061112@nixpkgs.nixlore.dev>
+In-Reply-To: <280007@nixpkgs.nixlore.dev>
+References: <280007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279903#issuecomment-1888989839
-X-GitHub-Login: RealHarshThakur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280007
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is there anything else required from me? @mfrw  @LeSuisse
+Merged into master as 31fefef1fb49fcae3814a357c7cd2e814e67e8d0.

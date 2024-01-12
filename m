@@ -1,48 +1,99 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fritz-exporter: init at 2.3.1
-Date: Fri, 12 Jan 2024 21:57:56 +0000
-Message-ID: <280595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fritz-exporter: init at 2.3.1
+Date: Fri, 12 Jan 2024 21:57:57 +0000
+Message-ID: <280595.patch.9a56e7c084da@nixpkgs.nixlore.dev>
+In-Reply-To: <280595@nixpkgs.nixlore.dev>
+References: <280595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280595/commits/9a56e7c084daefa591bca5b681f65e4992cee441
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-fixes https://github.com/NixOS/nixpkgs/issues/277828
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../fr/fritz-exporter/console-script.patch    | 14 +++++
+ pkgs/by-name/fr/fritz-exporter/package.nix    | 52 +++++++++++++++++++
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/fr/fritz-exporter/console-script.patch
+ create mode 100644 pkgs/by-name/fr/fritz-exporter/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280595
-base-commit: ca83fd1ecd581a85b917924c893f4a32d3bcbe74
+diff --git a/pkgs/by-name/fr/fritz-exporter/console-script.patch b/pkgs/by-name/fr/fritz-exporter/console-script.patch
+new file mode 100644
+index 000000000000..e13e78f2d184
+--- /dev/null
++++ b/pkgs/by-name/fr/fritz-exporter/console-script.patch
+@@ -0,0 +1,14 @@
++diff --git a/pyproject.toml b/pyproject.toml
++index ffad1a4..e7551da 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -44,6 +44,9 @@ coverage = ">=6.4.4,<8.0.0"
++ pytest-cov = ">=3,<5"
++ ruff = "^0.1.7"
++ 
+++[tool.poetry.scripts]
+++fritzexporter = "fritzexporter.__main__:main"
+++
++ [build-system]
++ requires = ["poetry-core"]
++ build-backend = "poetry.core.masonry.api"
+diff --git a/pkgs/by-name/fr/fritz-exporter/package.nix b/pkgs/by-name/fr/fritz-exporter/package.nix
+new file mode 100644
+index 000000000000..3306802b840f
+--- /dev/null
++++ b/pkgs/by-name/fr/fritz-exporter/package.nix
+@@ -0,0 +1,52 @@
++{ lib
++, python3
++, fetchFromGitHub
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "fritz-exporter";
++  version = "2.3.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "pdreker";
++    repo = "fritz_exporter";
++    rev = "fritzexporter-v${version}";
++    hash = "sha256-Dv/2Og1OJV7canZ8Y5Pai5gPRUvcRDYmSGoD2pnAkSs=";
++  };
++
++  patches = [
++    # https://github.com/pdreker/fritz_exporter/pull/282
++    ./console-script.patch
++  ];
++
++  postPatch = ''
++    # don't test coverage
++    sed -i "/^addopts/d" pyproject.toml
++  '';
++
++  nativeBuildInputs = with python3.pkgs; [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    attrs
++    fritzconnection
++    prometheus-client
++    pyyaml
++    requests
++  ];
++
++  nativeCheckInputs = with python3.pkgs; [
++    pytestCheckHook
++  ];
++
++  meta = {
++    changelog = "https://github.com/pdreker/fritz_exporter/blob/${src.rev}/CHANGELOG.md";
++    description = "Prometheus exporter for Fritz!Box home routers";
++    homepage = "https://github.com/pdreker/fritz_exporter";
++    license = lib.licenses.asl20;
++    mainProgram = "fritzexporter";
++    maintainers = with lib.maintainers; [ marie ];
++  };
++}

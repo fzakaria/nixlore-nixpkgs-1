@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.39.1 -> 1.39.2
-Date: Fri, 12 Jan 2024 02:05:19 +0000
-Message-ID: <279196.merged.1705025119@nixpkgs.nixlore.dev>
-In-Reply-To: <279196@nixpkgs.nixlore.dev>
-References: <279196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-slim: 1.40.7 -> 1.40.8
+Date: Fri, 12 Jan 2024 05:17:40 +0000
+Message-ID: <279528.merged.1705036660@nixpkgs.nixlore.dev>
+In-Reply-To: <279528@nixpkgs.nixlore.dev>
+References: <279528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279196
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279528
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc8a34cf0f162018bf5cba4d5ea92df46cba970a.
+Merged into master as 745e9de2ce0e03cb66228e3f807b9d0b106d2521.

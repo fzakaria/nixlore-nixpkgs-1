@@ -1,16 +1,22 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sudo-rs: sudo must be owned by uid 0 and have the setuid bit set
-Date: Fri, 12 Jan 2024 08:38:00 +0000
-Message-ID: <280281.c1888659143@nixpkgs.nixlore.dev>
-In-Reply-To: <280281@nixpkgs.nixlore.dev>
-References: <280281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.vulcan-api: 2.3.1 -> 2.3.2
+Date: Fri, 12 Jan 2024 08:38:12 +0000
+Message-ID: <280461.c1888659408@nixpkgs.nixlore.dev>
+In-Reply-To: <280461@nixpkgs.nixlore.dev>
+References: <280461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280281#issuecomment-1888659143
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280461#issuecomment-1888659408
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you using `sudo nixos-rebuild switch` ? 
-If so try using `sudo nixos-rebuild boot`.
+Result of `nixpkgs-review pr 280461` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.vulcan-api
+- python310Packages.vulcan-api.dist
+- python311Packages.vulcan-api
+- python311Packages.vulcan-api.dist

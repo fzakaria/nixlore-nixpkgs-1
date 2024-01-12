@@ -1,21 +1,31 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Make services.resolved.dnssec accept booleans
-Date: Fri, 12 Jan 2024 18:05:05 +0000
-Message-ID: <280550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waylock: 0.6.3 -> 0.6.4
+Date: Fri, 12 Jan 2024 18:10:11 +0000
+Message-ID: <280367.r1818793158@nixpkgs.nixlore.dev>
+In-Reply-To: <280367@nixpkgs.nixlore.dev>
+References: <280367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280550
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280367#pullrequestreview-1818793158
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to request the change from accepting ["true" "false" "allow-downgrade"] to bool or "allow-downgrade". This would make it like other options, and possibly avoid errors in configs (it is expected that true and false are bools, not strings).
+Approved.
 
-Add a :+1: [reaction] to [issues you find important].
+Result of `nixpkgs-review pr 280367` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+  1 package built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/280550
+- waylock
+
+-----
+
+Result of `nixpkgs-review pr 280367` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- waylock
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

@@ -1,22 +1,22 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamescope: 3.12.5 -> 3.13.19, refactor
-Date: Fri, 12 Jan 2024 10:26:09 +0000
-Message-ID: <280465.c1888830479@nixpkgs.nixlore.dev>
-In-Reply-To: <280465@nixpkgs.nixlore.dev>
-References: <280465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mupdf-headless: init at 1.23.6
+Date: Fri, 12 Jan 2024 10:27:47 +0000
+Message-ID: <280285.c1888832905@nixpkgs.nixlore.dev>
+In-Reply-To: <280285@nixpkgs.nixlore.dev>
+References: <280285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280465#issuecomment-1888830479
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280285#issuecomment-1888832905
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280465` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I wasn't quite sure whether to call it `mupdf-headless` or `mupdf_headless`. Any opinions? 
 
-  4 packages built:
+``-`` is prefered especially in python land.
 
-- bottles
-- bottles-unwrapped
-- gamescope
-- gamescope-wsi
+> Also, should I change the `pname` of the headless version?
+
+Sure, if you want to. Anything that breaks because of this was using pname not correct anyway.
+We would need to replace it in src.url and probably in the desktop item to be less confusing.

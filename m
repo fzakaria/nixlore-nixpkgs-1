@@ -1,17 +1,18 @@
-From: "anthr76" <anthr76@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libplacebo: 5.264.1 -> 6.338.1
-Date: Thu, 11 Jan 2024 15:43:09 +0000
-Message-ID: <269415.r1815899901@nixpkgs.nixlore.dev>
-In-Reply-To: <269415@nixpkgs.nixlore.dev>
-References: <269415@nixpkgs.nixlore.dev>
+Subject: Re: libcxx-{15,16,etc} segfault when multiple libcxx loaded
+Date: Fri, 12 Jan 2024 20:51:55 +0000
+Message-ID: <269548.c1889934529@nixpkgs.nixlore.dev>
+In-Reply-To: <269548@nixpkgs.nixlore.dev>
+References: <269548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269415#pullrequestreview-1815899901
-X-GitHub-Login: anthr76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269548#issuecomment-1889934529
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: anthr76 <anthr76@users.noreply.github.com>
+Fixed: likely going to take some time to make it from staging to master
+https://nixpk.gs/pr-tracker.html?pr=278945
+and release-23.11
+https://nixpk.gs/pr-tracker.html?pr=280518

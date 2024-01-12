@@ -1,15 +1,15 @@
-From: "bzm3r" <bzm3r@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update conventions with repl examples and function (in|out)puts
-Date: Fri, 12 Jan 2024 23:31:36 +0000
-Message-ID: <280520.r1819335732@nixpkgs.nixlore.dev>
-In-Reply-To: <280520@nixpkgs.nixlore.dev>
-References: <280520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pglast: 5.7 -> 5.8
+Date: Fri, 12 Jan 2024 23:41:52 +0000
+Message-ID: <280425.merged.1705102912@nixpkgs.nixlore.dev>
+In-Reply-To: <280425@nixpkgs.nixlore.dev>
+References: <280425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280520#pullrequestreview-1819335732
-X-GitHub-Login: bzm3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280425
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as ca83fd1ecd581a85b917924c893f4a32d3bcbe74.

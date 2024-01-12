@@ -1,22 +1,30 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.polars: revert version to 0.19.12
-Date: Fri, 12 Jan 2024 01:47:18 +0000
-Message-ID: <280370.c1888285199@nixpkgs.nixlore.dev>
-In-Reply-To: <280370@nixpkgs.nixlore.dev>
-References: <280370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-together: init at 0.1.0-alpha.26
+Date: Fri, 12 Jan 2024 01:47:54 +0000
+Message-ID: <280382.rc1449680859@nixpkgs.nixlore.dev>
+In-Reply-To: <280382.patch.7b7cebb5650e@nixpkgs.nixlore.dev>
+References: <280382@nixpkgs.nixlore.dev> <280382.patch.7b7cebb5650e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280370#issuecomment-1888285199
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280382#discussion_r1449680859
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280370` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/gi/git-together/package.nix b/pkgs/by-name/gi/git-together/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  OPENSSL_NO_VENDOR = true;
+> +
+> +  cargoHash = "sha256-mIkhXVuSgcsQf4be7NT0R8rkN9tdgim41gqjbq3ndPA=";
+> +
+> +  meta = with lib; {
+> +    description = "Better commit attribution while pairing without messing with your git workflow";
+> +    homepage = "https://github.com/kejadlen/git-together";
+> +    license = with licenses; [ mit ];
 
-  4 packages built:
-
-- python310Packages.polars
-- python310Packages.polars.dist
-- python311Packages.polars
-- python311Packages.polars.dist
+```suggestion
+    license = licenses.mit;
+```
+Sorry, forgot to mention this! As it is just one license this seems better.

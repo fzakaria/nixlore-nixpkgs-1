@@ -1,10 +1,12 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] subfinder: 2.6.3 -> 2.6.4
-Date: Fri, 12 Jan 2024 04:08:11 +0000
-Message-ID: <280411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] subfinder: 2.6.3 -> 2.6.4
+Date: Fri, 12 Jan 2024 04:08:12 +0000
+Message-ID: <280411.patch.dc0d203bed04@nixpkgs.nixlore.dev>
+In-Reply-To: <280411@nixpkgs.nixlore.dev>
+References: <280411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280411/commits/dc0d203bed04836b9b60cdf67af6e1b12c597b69
 X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,31 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/projectdiscovery/subfinder/compare/v2.6.3...v2.6.4
 
 Changelog: https://github.com/projectdiscovery/subfinder/releases/tag/v2.6.4
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/subfinder/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280411
-base-commit: dc8a34cf0f162018bf5cba4d5ea92df46cba970a
+diff --git a/pkgs/tools/networking/subfinder/default.nix b/pkgs/tools/networking/subfinder/default.nix
+index 6cd2ee26959f..eca5ee264631 100644
+--- a/pkgs/tools/networking/subfinder/default.nix
++++ b/pkgs/tools/networking/subfinder/default.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "subfinder";
+-  version = "2.6.3";
++  version = "2.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "projectdiscovery";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-X1Ow11ECwu2a/VzimrKGRJKCnZWL8KJ5Gii+pjP5b9E=";
++    hash = "sha256-pCfTaxGScGg2pcQERfWYOwBI3dnfOuXcFZ9msncpPwE=";
+   };
+ 
+-  vendorHash = "sha256-T1xrJ44xB95+ZhQPCYlcbH1gIQm7ETtTnQLl/+TRxVA=";
++  vendorHash = "sha256-3JlCXW5TfZT6zJ93V45XMDtfpuc31tHCLiJOscizG9M=";
+ 
+   modRoot = "./v2";
+ 

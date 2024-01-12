@@ -1,37 +1,39 @@
-From: "kilianar" <mail@kilianar.de>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/73] calibre: 7.2.0 -> 7.3.0
-Date: Fri, 12 Jan 2024 16:51:51 +0000
-Message-ID: <280538.patch.6d502d2f2a17@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_06/73]_gnome.gnome-shell:_45.2_=E2=86=92_45.3?=
+Date: Fri, 12 Jan 2024 16:51:52 +0000
+Message-ID: <280538.patch.40a254f716bb@nixpkgs.nixlore.dev>
 In-Reply-To: <280538@nixpkgs.nixlore.dev>
 References: <280538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/6d502d2f2a172dc1b0f22f98f6e1b5efd86e06d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/40a254f716bbc3ee1073c6178de7d32d9c6e3cc9
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kovidgoyal/calibre/releases/tag/v7.3.0
+https://gitlab.gnome.org/GNOME/gnome-shell/-/compare/45.2...45.3
 ---
- pkgs/applications/misc/calibre/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/gnome-shell/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index e1c0b5045ab0..a77eed039afb 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -32,11 +32,11 @@
- 
+diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+index 85f5b5d42cb0..f3d4317f461a 100644
+--- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+@@ -67,13 +67,13 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "calibre";
--  version = "7.2.0";
-+  version = "7.3.0";
+   pname = "gnome-shell";
+-  version = "45.2";
++  version = "45.3";
+ 
+   outputs = [ "out" "devdoc" ];
  
    src = fetchurl {
-     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
--    hash = "sha256-1OZPSXF5cQlmwbD2bHVWtYHLUgCo8LaR1WPpuSUWoR8=";
-+    hash = "sha256-fBdLXSRJMBVfQOfuqOqHzgHS8fXYq2x5J181pKZhASo=";
+     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major finalAttrs.version}/gnome-shell-${finalAttrs.version}.tar.xz";
+-    sha256 = "igz7+HKxp2JpbIbhPe/p82dekteVFOup0AC1thHCaiM=";
++    sha256 = "OhlyRyDYJ03GvO1o4N1fx2aKBM15l4y7uCI0dMzdqas=";
    };
  
    patches = [

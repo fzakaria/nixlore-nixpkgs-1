@@ -1,27 +1,27 @@
 From: "matt-snider" <matt-snider@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jdt-language-server: 1.26.0 -> 1.31.0, use upstream wrapper
-Date: Fri, 12 Jan 2024 17:15:10 +0000
-Message-ID: <279285.rc1450723932@nixpkgs.nixlore.dev>
-In-Reply-To: <279285.patch.302dc9deb2f5@nixpkgs.nixlore.dev>
-References: <279285@nixpkgs.nixlore.dev> <279285.patch.302dc9deb2f5@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jan 2024 17:28:30 +0000
+Message-ID: <279285.c1889691095@nixpkgs.nixlore.dev>
+In-Reply-To: <279285@nixpkgs.nixlore.dev>
+References: <279285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279285#discussion_r1450723932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279285#issuecomment-1889691095
 X-GitHub-Login: matt-snider
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/jdt-language-server/default.nix b/pkgs/development/tools/language-servers/jdt-language-server/default.nix
-> @@ -1,102 +1,56 @@
-> [...]
-> -  version = "1.26.0";
-> -  timestamp = "202307271613";
-> +  version = "1.30.1";
->  
-> -  src = fetchurl {
-> -    url = "https://download.eclipse.org/jdtls/milestones/${version}/jdt-language-server-${version}-${timestamp}.tar.gz";
-> -    sha256 = "sha256-ul/l7jsqg5UofiSu8gzm4Xg0z46HcRfmyqysamiKbFM=";
-> +  src = fetchzip {
+@huantianad Thanks for providing this change! I think it's a good idea to the built-in script to reduce the maintenance cost and make the Nix package more similar to other distros.
 
-Could you just explain the switch from `fetchurl` to `fetchzip`? I am just not familiar with the distinction or why we should prefer this one
+> Does this warrant a release note entry?
+
+I definitely thing we need a release note since this is a breaking change. You should describe what users will need to do to from using the current package to the updated one.
+
+> The application now searches for java in PATH instead of using jdk from the derivation.
+>
+> [...]
+>
+> Regarding the error, this is because the new wrapper now expects java to be in your PATH or JAVA_PATH. This does differ from the old behavior which pulls in jdk into the derivation. Do you think it would be good to replicate that old behavior?
+
+This might be right for other distros but in my opinion it is really not the Nix way. A Nix package should declare all of its dependencies. The previous version relied on `jdk` so we should keep that behaviour. The caller can always override the package with `pkgs.jdt-language-server.override { jdk = myJdk; }`

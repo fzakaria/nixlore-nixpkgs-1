@@ -1,13 +1,13 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ttyplot: 1.5.2 -> 1.6.1
-Date: Fri, 12 Jan 2024 22:31:47 +0000
-Message-ID: <280602.rc1450983696@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jan 2024 22:32:33 +0000
+Message-ID: <280602.rc1450984151@nixpkgs.nixlore.dev>
 In-Reply-To: <280602.rc1450983139@nixpkgs.nixlore.dev>
 References: <280602@nixpkgs.nixlore.dev> <280602.rc1450983139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280602#discussion_r1450983696
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280602#discussion_r1450984151
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "sha256-BYMdGNDl8HUin1Hu4Fqgx305a/tTt1fztqlT2vDeTh8=";
 > +    sha256 = "sha256-SQ5keCcwzQsSxfSevQwRa1eNf+8JXsrh1vljehI4tPc=";
 
-lightning fast review :D
+haha, just lucky timing

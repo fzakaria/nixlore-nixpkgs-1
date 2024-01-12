@@ -1,42 +1,36 @@
-From: "V" <150687949+vigress8@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/73] renpy: 8.1.1 -> 8.1.3
-Date: Fri, 12 Jan 2024 16:52:05 +0000
-Message-ID: <280538.patch.2b77a4482e12@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/73] julia-stable{,-bin}: default to julia_110{,-bin}
+Date: Fri, 12 Jan 2024 16:52:06 +0000
+Message-ID: <280538.patch.2b3c8a1158d5@nixpkgs.nixlore.dev>
 In-Reply-To: <280538@nixpkgs.nixlore.dev>
 References: <280538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/2b77a4482e1222a25768d051183414c63e6e9cda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/2b3c8a1158d5d971cd5e50adeba4558b731c2182
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/renpy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/renpy/default.nix b/pkgs/development/interpreters/renpy/default.nix
-index 344a83964233..d094018bad46 100644
---- a/pkgs/development/interpreters/renpy/default.nix
-+++ b/pkgs/development/interpreters/renpy/default.nix
-@@ -8,8 +8,8 @@ let
-   # base_version is of the form major.minor.patch
-   # vc_version is of the form YYMMDDCC
-   # version corresponds to the tag on GitHub
--  base_version = "8.1.1";
--  vc_version = "23060707";
-+  base_version = "8.1.3";
-+  vc_version = "23091805";
- in stdenv.mkDerivation rec {
-   pname = "renpy";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4f09ca66ddab..d836ff8437a2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16506,11 +16506,11 @@ with pkgs;
+     julia_110;
  
-@@ -19,7 +19,7 @@ in stdenv.mkDerivation rec {
-     owner = "renpy";
-     repo = "renpy";
-     rev = version;
--    sha256 = "sha256-aJ/MobZ6SNBYRC/EpUxAMLJ3pwK6PC92DV0YL/LF5Ew=";
-+    sha256 = "sha256-bYqnKSWY8EEGr1+12cWeT9/ZSv5OrKLsRqCnnIruDQw=";
-   };
+   julia-lts = julia_16-bin;
+-  julia-stable = julia_19;
++  julia-stable = julia_110;
+   julia = julia-stable;
  
-   nativeBuildInputs = [
+   julia-lts-bin = julia_16-bin;
+-  julia-stable-bin = julia_19-bin;
++  julia-stable-bin = julia_110-bin;
+   julia-bin = julia-stable-bin;
+ 
+   jwasm =  callPackage ../development/compilers/jwasm { };

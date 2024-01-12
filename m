@@ -1,61 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.arris-tg2492lg: refactor
-Date: Fri, 12 Jan 2024 19:50:07 +0000
-Message-ID: <280568.patch.1c177d54f3eb@nixpkgs.nixlore.dev>
-In-Reply-To: <280568@nixpkgs.nixlore.dev>
-References: <280568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt6Packages.qwlroots: init at 0.1.0
+Date: Fri, 12 Jan 2024 19:51:09 +0000
+Message-ID: <280569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280568/commits/1c177d54f3ebf767804bc9840c7c8c32bdf011c2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280569
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/arris-tg2492lg/default.nix        | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/arris-tg2492lg/default.nix b/pkgs/development/python-modules/arris-tg2492lg/default.nix
-index e0c938b1755e..e44aec28aed7 100644
---- a/pkgs/development/python-modules/arris-tg2492lg/default.nix
-+++ b/pkgs/development/python-modules/arris-tg2492lg/default.nix
-@@ -5,22 +5,27 @@
- , pytest-aiohttp
- , pytestCheckHook
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "arris-tg2492lg";
-   version = "2.2.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "vanbalken";
--    repo = pname;
--    rev = version;
-+    repo = "arris-tg2492lg";
-+    rev = "refs/tags/${version}";
-     hash = "sha256-MQq9jMUoJgqaY0f9YIbhME2kO+ektPqBnT9REg3qDpg=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     aiohttp
-   ];
-@@ -37,6 +42,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library to connect to an Arris TG2492LG";
-     homepage = "https://github.com/vanbalken/arris-tg2492lg";
-+    changelog = "https://github.com/vanbalken/arris-tg2492lg/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+https://github.com/vioken/qwlroots
+
+`qwlroots` is a binding of  `wlroots`, which provides a Qt style development interface.
+
+`qwlroots ` support Qt5/Qt6 and wlroots 0.16/0.17,  qt6 and wlroots 0.17 are most commonly used
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280569
+base-commit: 82e553a4af845a3e83226c1d822b559a4cdc0c7b

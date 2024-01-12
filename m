@@ -1,15 +1,27 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "matt-snider" <matt-snider@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zarf: 0.32.0 -> 0.32.1
-Date: Fri, 12 Jan 2024 16:55:36 +0000
-Message-ID: <279096.merged.1705078536@nixpkgs.nixlore.dev>
-In-Reply-To: <279096@nixpkgs.nixlore.dev>
-References: <279096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdt-language-server: 1.26.0 -> 1.31.0, use upstream wrapper
+Date: Fri, 12 Jan 2024 17:15:10 +0000
+Message-ID: <279285.rc1450723932@nixpkgs.nixlore.dev>
+In-Reply-To: <279285.patch.302dc9deb2f5@nixpkgs.nixlore.dev>
+References: <279285@nixpkgs.nixlore.dev> <279285.patch.302dc9deb2f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279096
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279285#discussion_r1450723932
+X-GitHub-Login: matt-snider
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b26a4ee7a14b7caad6c256a35440715e7429226a.
+> diff --git a/pkgs/development/tools/language-servers/jdt-language-server/default.nix b/pkgs/development/tools/language-servers/jdt-language-server/default.nix
+> @@ -1,102 +1,56 @@
+> [...]
+> -  version = "1.26.0";
+> -  timestamp = "202307271613";
+> +  version = "1.30.1";
+>  
+> -  src = fetchurl {
+> -    url = "https://download.eclipse.org/jdtls/milestones/${version}/jdt-language-server-${version}-${timestamp}.tar.gz";
+> -    sha256 = "sha256-ul/l7jsqg5UofiSu8gzm4Xg0z46HcRfmyqysamiKbFM=";
+> +  src = fetchzip {
+
+Could you just explain the switch from `fetchurl` to `fetchzip`? I am just not familiar with the distinction or why we should prefer this one

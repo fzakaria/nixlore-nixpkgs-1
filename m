@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flatpak-builder: 1.2.3 -> 1.4.2
-Date: Fri, 12 Jan 2024 15:05:07 +0000
-Message-ID: <280152.c1889454771@nixpkgs.nixlore.dev>
-In-Reply-To: <280152@nixpkgs.nixlore.dev>
-References: <280152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arti: 1.1.11 -> 1.1.12
+Date: Fri, 12 Jan 2024 15:05:26 +0000
+Message-ID: <280433.merged.1705071926@nixpkgs.nixlore.dev>
+In-Reply-To: <280433@nixpkgs.nixlore.dev>
+References: <280433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280152#issuecomment-1889454771
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280433
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3265
+Merged into master as 9d32b3ac31ed636faed42947453fd73ef356eed3.

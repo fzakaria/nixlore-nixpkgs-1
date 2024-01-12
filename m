@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "sentientmonkey" <sentientmonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_curtail:_1.3.1_=E2=86=92_1.8.0?=
-Date: Fri, 12 Jan 2024 00:10:23 +0000
-Message-ID: <280348.merged.1705018223@nixpkgs.nixlore.dev>
-In-Reply-To: <280348@nixpkgs.nixlore.dev>
-References: <280348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-together: init at 0.1.0-alpha.26
+Date: Fri, 12 Jan 2024 00:10:37 +0000
+Message-ID: <280382.c1888177530@nixpkgs.nixlore.dev>
+In-Reply-To: <280382@nixpkgs.nixlore.dev>
+References: <280382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280348
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280382#issuecomment-1888177530
+X-GitHub-Login: sentientmonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0b9b428b153ea8763d41edd2eeb8af1abfa6520.
+> Please use the [by-name category](https://github.com/NixOS/nixpkgs/tree/master/pkgs#category-hierarchy) and follow the [commit conventions](https://github.com/NixOS/nixpkgs/tree/master/pkgs#commit-conventions). Also use the corrected commit message as the name of the PR.
+
+Updated MR & will rebase to fix commit message

@@ -1,96 +1,111 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] python311Packages.pysnmpcrypto: init at 0.0.4
-Date: Fri, 12 Jan 2024 21:29:37 +0000
-Message-ID: <280587.patch.b86c5299ccae@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] python311Packages.pysnmp-lextudio: init at 5.0.33
+Date: Fri, 12 Jan 2024 21:29:38 +0000
+Message-ID: <280587.patch.45a67b4d930e@nixpkgs.nixlore.dev>
 In-Reply-To: <280587@nixpkgs.nixlore.dev>
 References: <280587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280587/commits/b86c5299ccae478e5ad6aaf2a1c3d20b20db745a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280587/commits/45a67b4d930e8849bd990f268cfb7065f835e84e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strong cryptography support for PySNMP
+A pure-Python, open source and free implementation of v1/v2c/v3 SNMP
+engine.
 ---
- .../python-modules/pysnmpcrypto/default.nix   | 57 +++++++++++++++++++
+ .../pysnmp-lextudio/default.nix               | 71 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysnmpcrypto/default.nix
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysnmp-lextudio/default.nix
 
-diff --git a/pkgs/development/python-modules/pysnmpcrypto/default.nix b/pkgs/development/python-modules/pysnmpcrypto/default.nix
+diff --git a/pkgs/development/python-modules/pysnmp-lextudio/default.nix b/pkgs/development/python-modules/pysnmp-lextudio/default.nix
 new file mode 100644
-index 000000000000..ffeb9dddfbd8
+index 000000000000..4e7d123d49cb
 --- /dev/null
-+++ b/pkgs/development/python-modules/pysnmpcrypto/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/pysnmp-lextudio/default.nix
+@@ -0,0 +1,71 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +
 +# build-system
-+, setuptools
++, poetry-core
 +
 +# dependencies
-+, cryptography
-+, pycryptodomex
++, pyasn1
++, pyasyncore
++, pysmi-lextudio
++, pysnmpcrypto
 +
 +# tests
 +, pytestCheckHook
++, pytest-asyncio
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pysnmpcrypto";
-+  version = "0.0.4";
++  pname = "pysnmp-lextudio";
++  version = "5.0.33";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-tjX7Ox7GY3uaADP1BQYhThbrhFdLHSWrAnu95MqlUSk=";
++  src = fetchFromGitHub {
++    owner = "lextudio";
++    repo = "pysnmp";
++    rev = "v${version}";
++    hash = "sha256-IXYpR7JnuHmcjtdCs1C+rPHS9IZ93MN/Zuw4Pu1l/4A=";
 +  };
 +
-+  postPatch = ''
-+    # ValueError: invalid literal for int() with base 10: 'post0' in File "<string>", line 104, in <listcomp>
-+    substituteInPlace setup.py --replace \
-+      "observed_version = [int(x) for x in setuptools.__version__.split('.')]" \
-+      "observed_version = [36, 2, 0]"
-+  '';
-+
 +  nativeBuildInputs = [
-+    setuptools
++    poetry-core
 +  ];
 +
 +  propagatedBuildInputs = [
-+    cryptography
-+    pycryptodomex
++    pyasn1
++    pyasyncore
++    pysmi-lextudio
++    pysnmpcrypto
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    pytest-asyncio
++  ];
++
++  disabledTests = [
++    # Temporary failure in name resolutionc
++    "test_custom_asn1_mib_search_path"
++    "test_send_notification"
++    "test_send_trap"
++    "test_send_v3_inform_notification"
++    "test_usm_sha_aes128"
++    "test_v1_get"
++    "test_v1_next"
++    "test_v1_set"
++    "test_v2c_bulk"
 +  ];
 +
 +  pythonImportsCheck = [
-+    "pysnmpcrypto"
++    "pysnmp"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Strong crypto support for Python SNMP library";
-+    homepage = "https://github.com/etingof/pysnmpcrypto";
-+    changelog = "https://github.com/etingof/pysnmpcrypto/blob/${version}/CHANGES.txt";
++    description = "Python SNMP library";
++    homepage = "https://github.com/lextudio/pysnmp";
++    changelog = "https://github.com/lextudio/pysnmp/blob/${src.rev}/CHANGES.txt";
 +    license = licenses.bsd2;
-+    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7dc0a098bacd..f08df279398c 100644
+index f08df279398c..78d5c0902414 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11291,6 +11291,8 @@ self: super: with self; {
+@@ -11293,6 +11293,8 @@ self: super: with self; {
  
-   pysnmp = callPackage ../development/python-modules/pysnmp { };
+   pysnmpcrypto = callPackage ../development/python-modules/pysnmpcrypto { };
  
-+  pysnmpcrypto = callPackage ../development/python-modules/pysnmpcrypto { };
++  pysnmp-lextudio = callPackage ../development/python-modules/pysnmp-lextudio { };
 +
    pysnmp-pyasn1 = callPackage ../development/python-modules/pysnmp-pyasn1 { };
  

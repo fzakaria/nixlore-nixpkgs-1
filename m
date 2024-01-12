@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-cli: 0.41.0 -> 2.0.6
-Date: Fri, 12 Jan 2024 13:45:56 +0000
-Message-ID: <279832.merged.1705067156@nixpkgs.nixlore.dev>
-In-Reply-To: <279832@nixpkgs.nixlore.dev>
-References: <279832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: 1.21.5 -> 1.21.6
+Date: Fri, 12 Jan 2024 14:20:29 +0000
+Message-ID: <279903.c1889335243@nixpkgs.nixlore.dev>
+In-Reply-To: <279903@nixpkgs.nixlore.dev>
+References: <279903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279832
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279903#issuecomment-1889335243
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d4636da396951ca613df085dfe33a3b8ccd494a.
+> is there anything else required from me? @mfrw  @LeSuisse 
+
+Nothing apparently, but we would have to wait for a commiter to merge this PR.

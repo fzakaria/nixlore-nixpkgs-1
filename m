@@ -1,50 +1,66 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "Nicolas Goudry" <goudry.nicolas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ory: init at 0.3.1
-Date: Fri, 12 Jan 2024 08:50:45 +0000
-Message-ID: <280463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ory: init at 0.3.1
+Date: Fri, 12 Jan 2024 08:50:46 +0000
+Message-ID: <280463.patch.e8b1befd13f5@nixpkgs.nixlore.dev>
+In-Reply-To: <280463@nixpkgs.nixlore.dev>
+References: <280463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280463/commits/e8b1befd13f5b37e2c085728af7c551014cd87b1
 X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[GitHub repository](https://github.com/ory/cli)
-[Homepage](https://ory.sh)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/ory/default.nix | 29 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/admin/ory/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280463
-base-commit: 0e2fe90b67468d733694ac558c87139e3512960c
+diff --git a/pkgs/tools/admin/ory/default.nix b/pkgs/tools/admin/ory/default.nix
+new file mode 100644
+index 000000000000..e65e1eb3ce6f
+--- /dev/null
++++ b/pkgs/tools/admin/ory/default.nix
+@@ -0,0 +1,29 @@
++{ buildGoModule, fetchFromGitHub, lib }:
++
++buildGoModule rec {
++  pname = "ory";
++  version = "0.3.1";
++  vendorHash = "sha256-H1dM/r7gJvjnexQwlA4uhJ7rUH15yg4AMRW/f0k1Ixw=";
++
++  src = fetchFromGitHub {
++    owner = "ory";
++    repo = "cli";
++    rev = "v${version}";
++    hash = "sha256-dO595NzdkVug955dqji/ttAPb+sMGLxJftXHzHA37Lo=";
++  };
++
++  doCheck = false;
++
++  postInstall = ''
++    mv $out/bin/cli $out/bin/ory
++    rm $out/bin/{clidoc,e2e}
++  '';
++
++  meta = with lib; {
++    description = "CLI tool to manage and configure Ory Network projects";
++    homepage = "https://github.com/ory/cli";
++    license = licenses.asl20;
++    mainProgram = "ory";
++    maintainers = with maintainers; [ nicolas-goudry ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ad4db1497a82..a351acdbeb9c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -42039,4 +42039,6 @@ with pkgs;
+   insulator2 = callPackage ../applications/misc/insulator2 {};
+ 
+   animdl = python3Packages.callPackage ../applications/video/animdl { };
++
++  ory = callPackage ../tools/admin/ory { };
+ }

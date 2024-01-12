@@ -1,15 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README.md: Clarify versioning on projects lacking proper releases
-Date: Fri, 12 Jan 2024 09:38:36 +0000
-Message-ID: <280312.merged.1705052316@nixpkgs.nixlore.dev>
-In-Reply-To: <280312@nixpkgs.nixlore.dev>
-References: <280312@nixpkgs.nixlore.dev>
+Subject: Re: Package request: astrojs-language-server
+Date: Fri, 12 Jan 2024 09:40:47 +0000
+Message-ID: <280404.c1888755082@nixpkgs.nixlore.dev>
+In-Reply-To: <280404@nixpkgs.nixlore.dev>
+References: <280404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280312
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280404#issuecomment-1888755082
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a5aaba114d6d533b86054b9a88757adad4e3029.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/270992 https://github.com/NixOS/nixpkgs/issues/255184 https://github.com/NixOS/nixpkgs/issues/221330
+
+Upstream issue: https://github.com/NixOS/nixos-search/issues/293

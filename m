@@ -1,45 +1,104 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/73] wasm-tools: 1.0.54 -> 1.0.55
-Date: Fri, 12 Jan 2024 16:51:57 +0000
-Message-ID: <280538.patch.4a9ccd1b451c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/73] kubevela: init 1.9.8
+Date: Fri, 12 Jan 2024 16:51:58 +0000
+Message-ID: <280538.patch.98d566454654@nixpkgs.nixlore.dev>
 In-Reply-To: <280538@nixpkgs.nixlore.dev>
 References: <280538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/4a9ccd1b451cd74335ab497a613b226fb21e2992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/98d5664546543a5d66bf74b4d6ed016e522781a5
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release: https://github.com/kubevela/kubevela/releases/tag/v1.9.8
 ---
- pkgs/tools/misc/wasm-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/kubevela/default.nix   | 64 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/kubevela/default.nix
 
-diff --git a/pkgs/tools/misc/wasm-tools/default.nix b/pkgs/tools/misc/wasm-tools/default.nix
-index 443cfa85f808..e192b4a229de 100644
---- a/pkgs/tools/misc/wasm-tools/default.nix
-+++ b/pkgs/tools/misc/wasm-tools/default.nix
-@@ -5,19 +5,19 @@
+diff --git a/pkgs/applications/networking/cluster/kubevela/default.nix b/pkgs/applications/networking/cluster/kubevela/default.nix
+new file mode 100644
+index 000000000000..265c39ae3867
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/kubevela/default.nix
+@@ -0,0 +1,64 @@
++{ buildGoModule
++, fetchFromGitHub
++, installShellFiles
++, lib
++, stdenv
++, testers
++, kubevela
++, nix-update-script
++}:
++
++buildGoModule rec {
++  pname = "kubevela";
++  version = "1.9.8";
++
++  src = fetchFromGitHub {
++    owner = "kubevela";
++    repo = "kubevela";
++    rev = "v${version}";
++    hash = "sha256-Bf9OS8IlsahE40JsYTALC3oW6HliyqycA2CTJFRRTag=";
++  };
++
++  vendorHash = "sha256-obvlie4P3mhp2VMyUYHNZIlgfICM4PDhu4YKeDsVMxw=";
++
++  ldflags = [
++    "-s" "-w"
++    "-X github.com/oam-dev/kubevela/version.VelaVersion=${version}"
++  ];
++
++  subPackages = [ "references/cmd/cli" ];
++
++  CGO_ENABLED = 0;
++
++  # Workaround for permission issue in shell completion
++  HOME = "$TMPDIR";
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 "$GOPATH/bin/cli" -T $out/bin/vela
++    runHook postInstall
++  '';
++
++  nativeBuildInputs = [ installShellFiles ];
++  postInstall = lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
++    installShellCompletion --cmd vela \
++      --bash <($out/bin/vela completion bash) \
++      --zsh <($out/bin/vela completion zsh)
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = kubevela;
++    command = "HOME=$TMPDIR vela version";
++  };
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "An application delivery platform to deploy and operate applications in hybrid, multi-cloud environments";
++    downloadPage = "https://github.com/kubevela/kubevela";
++    homepage = "https://kubevela.io/";
++    license = lib.licenses.asl20;
++    maintainers = [ ];
++    mainProgram = "vela";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 310c5e7d8af9..06f35f41a93a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33141,6 +33141,8 @@ with pkgs;
  
- rustPlatform.buildRustPackage rec {
-   pname = "wasm-tools";
--  version = "1.0.54";
-+  version = "1.0.55";
+   kubeval-schema = callPackage ../applications/networking/cluster/kubeval/schema.nix { };
  
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = pname;
-     rev = "${pname}-${version}";
--    hash = "sha256-ZiOuD7aiBI1virfcXzxHnX5/uPZRc+Nntg24K2b9Mbo=";
-+    hash = "sha256-9HcHM5ao0lSGctvjYQZNb5wlNsYPTD3NtPDZA/kHJdY=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
--  cargoHash = "sha256-OPNxs5WSQEatIJQ48GYjCzwM4twvQd38W/xsFgU9dB0=";
-+  cargoHash = "sha256-fU9tpN+tVlwbTNWinylcRACSLhDD/uPPGW6GNWm/tvo=";
-   cargoBuildFlags = [ "--package" "wasm-tools" ];
-   cargoTestFlags = [ "--all" ];
- 
++  kubevela = callPackage ../applications/networking/cluster/kubevela { };
++
+   kubernetes = callPackage ../applications/networking/cluster/kubernetes { };
+   kubectl = callPackage ../applications/networking/cluster/kubernetes/kubectl.nix { };
+   kubectl-convert = kubectl.convert;

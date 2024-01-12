@@ -1,54 +1,47 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] unstableGitUpdater: Move copy-pasted git describe call into reusable function
-Date: Fri, 12 Jan 2024 13:37:55 +0000
-Message-ID: <280501.patch.c4019f81b741@nixpkgs.nixlore.dev>
-In-Reply-To: <280501@nixpkgs.nixlore.dev>
-References: <280501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wamr: 1.3.0 -> 1.3.1
+Date: Fri, 12 Jan 2024 13:45:08 +0000
+Message-ID: <280502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280501/commits/c4019f81b741e8429fa02ed0c145f620048853d9
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280502
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/common-updater/unstable-updater.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/common-updater/unstable-updater.nix b/pkgs/common-updater/unstable-updater.nix
-index 1a417ebad3f5..d982fc6110ba 100644
---- a/pkgs/common-updater/unstable-updater.nix
-+++ b/pkgs/common-updater/unstable-updater.nix
-@@ -95,6 +95,9 @@ let
-       fi
- 
-       git clone "''${cloneArgs[@]}" "$url" "$tmpdir"
-+      getLatestVersion() {
-+          git describe --tags --abbrev=0 --match "''${tag_format}" 2> /dev/null || true
-+      }
- 
-       pushd "$tmpdir"
-       commit_date="$(git show -s --pretty='format:%cs')"
-@@ -104,7 +107,7 @@ let
-           if [[ "$shallow_clone" == "1" ]]; then
-               depth=100
-               while (( depth < 10000 )); do
--                  last_tag="$(git describe --tags --abbrev=0 --match "''${tag_format}" 2> /dev/null || true)"
-+                  last_tag="$(getLatestVersion)"
-                   if [[ -n "$last_tag" ]]; then
-                       break
-                   fi
-@@ -115,10 +118,10 @@ let
-               if [[ -z "$last_tag" ]]; then
-                   # To be extra sure, check if full history helps with finding a tag
-                   git fetch --tags
--                  last_tag="$(git describe --tags --abbrev=0 --match "''${tag_format}" 2> /dev/null || true)"
-+                  last_tag="$(getLatestVersion)"
-               fi
-           else
--              last_tag="$(git describe --tags --abbrev=0 --match "''${tag_format}" 2> /dev/null || true)"
-+              last_tag="$(getLatestVersion)"
-           fi
-           if [[ -z "$last_tag" ]]; then
-               last_tag="0"
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280502
+base-commit: 221ad6d7ff2ee75bd062b8425c3c42e8353e4712

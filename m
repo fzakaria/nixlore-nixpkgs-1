@@ -1,27 +1,15 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdal: add java bindings
-Date: Fri, 12 Jan 2024 09:45:42 +0000
-Message-ID: <280279.rc1450147120@nixpkgs.nixlore.dev>
-In-Reply-To: <280279.patch.370afc7cced5@nixpkgs.nixlore.dev>
-References: <280279@nixpkgs.nixlore.dev> <280279.patch.370afc7cced5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: 3.12.5 -> 3.13.19, refactor
+Date: Fri, 12 Jan 2024 09:46:43 +0000
+Message-ID: <280465.c1888764936@nixpkgs.nixlore.dev>
+In-Reply-To: <280465@nixpkgs.nixlore.dev>
+References: <280465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280279#discussion_r1450147120
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280465#issuecomment-1888764936
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gdal/tests.nix b/pkgs/development/libraries/gdal/tests.nix
-> @@ -13,6 +13,16 @@ runCommand "${pname}-tests" { meta.timeout = 60; }
-> [...]
-> +    import org.gdal.gdal.gdal;
-> +    class Main {
-> +      public static void main(String[] args) {
-> +      gdal.AllRegister();
-> +      }
-> +    }
-> +    EOF
-> +    ${jdk}/bin/java -Djava.library.path=${gdal}/lib/ -cp ${gdal}/share/java/gdal-${version}.jar main.java
-
-This example is based on https://gdal.org/api/java/index.html#how-to-use-the-bindings.
+It'll also pick up shaders from ~/.reshade or something like that, that's just the default set.

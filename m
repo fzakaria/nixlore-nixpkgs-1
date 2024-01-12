@@ -1,49 +1,38 @@
-From: "Liassica" <Liassica@users.noreply.github.com>
+From: "Liassica" <git-commit.jingle869@aleeas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pio: init at 0.4.0
-Date: Fri, 12 Jan 2024 21:38:55 +0000
-Message-ID: <280590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add liassica
+Date: Fri, 12 Jan 2024 21:38:56 +0000
+Message-ID: <280590.patch.c704d7bba339@nixpkgs.nixlore.dev>
+In-Reply-To: <280590@nixpkgs.nixlore.dev>
+References: <280590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280590/commits/c704d7bba3395460bfca33511a4a984a1cd2b4ca
 X-GitHub-Login: Liassica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Pio](https://github.com/siiptuo/pio) is a command line tool for optimizing PNG, WebP, and JPEG images.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280590
-base-commit: d435c2d39f3c3cb5cce804b11a70dd7b00df8f99
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 31320d5eb44e..b0fe36740b43 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10509,6 +10509,15 @@
+     githubId = 1769386;
+     name = "Liam Diprose";
+   };
++  liassica = {
++    email = "git-commit.jingle869@aleeas.com";
++    github = "Liassica";
++    githubId = 115422798;
++    name = "Liassica";
++    keys = [{
++      fingerprint = "83BE 3033 6164 B971 FA82  7036 0D34 0E59 4980 7BDD";
++    }];
++  };
+   liberatys = {
+     email = "liberatys@hey.com";
+     name = "Nick Anthony Flueckiger";

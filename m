@@ -1,45 +1,32 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] man-pages: 5.13 -> 6.05.01
-Date: Fri, 12 Jan 2024 23:10:58 +0000
-Message-ID: <280608.patch.d606ee0eee8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] man-pages: Install in parallel
+Date: Fri, 12 Jan 2024 23:10:59 +0000
+Message-ID: <280608.patch.11316c125ed8@nixpkgs.nixlore.dev>
 In-Reply-To: <280608@nixpkgs.nixlore.dev>
 References: <280608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280608/commits/d606ee0eee8ade5345df8569ef51c74005cacffd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280608/commits/11316c125ed8fe6b5acb4485704a1dd2e726c2ec
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Neither Arch nor Fedora packaging run `make`, `make all`, or `make
-build`, and it seems to be unnecessary to just get the manpages (it
-builds HTML docs etc.), so skipping it.
+On my machine, reduces drv build time ~16s → ~10s.
 ---
- pkgs/data/documentation/man-pages/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/data/documentation/man-pages/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/data/documentation/man-pages/default.nix b/pkgs/data/documentation/man-pages/default.nix
-index 5b33714fc258..4613ea3f4dc5 100644
+index 4613ea3f4dc5..7befda407d48 100644
 --- a/pkgs/data/documentation/man-pages/default.nix
 +++ b/pkgs/data/documentation/man-pages/default.nix
-@@ -2,14 +2,17 @@
+@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
+   '';
+   outputDocdev = "out";
  
- stdenv.mkDerivation rec {
-   pname = "man-pages";
--  version = "5.13";
-+  version = "6.05.01";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/docs/man-pages/${pname}-${version}.tar.xz";
--    sha256 = "sha256-YU2uPv59/UgJhnY6KiqBeSFQMqWkUmwL5eiZol8Ja4s=";
-+    sha256 = "sha256-uWq2tEpojJHRtXLlL+zlGeHP0rtMM/5wFPw/0e8/nK4=";
-   };
- 
-   makeFlags = [ "prefix=$(out)" ];
++  enableParallelInstalling = true;
 +
-+  dontBuild = true;
-+
-   postInstall = ''
-     # conflict with shadow-utils
-     rm $out/share/man/man5/passwd.5 \
+   meta = with lib; {
+     description = "Linux development manual pages";
+     homepage = "https://www.kernel.org/doc/man-pages/";

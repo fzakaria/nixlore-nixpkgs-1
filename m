@@ -1,29 +1,20 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mountpoint-s3: init at 1.3.2
-Date: Fri, 12 Jan 2024 07:44:28 +0000
-Message-ID: <280289.rc1449984152@nixpkgs.nixlore.dev>
-In-Reply-To: <280289.patch.2c3349ccfa07@nixpkgs.nixlore.dev>
-References: <280289@nixpkgs.nixlore.dev> <280289.patch.2c3349ccfa07@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.11] libzip: backport patch for pkgconfig file
+Date: Fri, 12 Jan 2024 07:46:36 +0000
+Message-ID: <280451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280289#discussion_r1449984152
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280451
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mountpoint-s3/package.nix b/pkgs/by-name/mo/mountpoint-s3/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ cmake pkg-config rustPlatform.bindgenHook ];
-> +  buildInputs = [ fuse3 ];
-> +
-> +  checkFlags = [
-> +    #thread 's3_crt_client::tests::test_expected_bucket_owner' panicked at mountpoint-s3-client/src/s3_crt_client.rs:1123:47:
-> +    #Create test client: ProviderFailure(Error(1173, "aws-c-io: AWS_IO_TLS_ERROR_DEFAULT_TRUST_STORE_NOT_FOUND, Default TLS trust store not found on this system. Trusted CA certificates must be installed, or \"override default trust store\" must be used while creating the TLS context."))
-> +    #
+Bot-based backport to `staging-23.11`, triggered by a label in #280308.
 
-I've tried to resolve this with setting up `SSL_CERT_FILE`, but it didn't help, ideas are welcome.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Like in: https://github.com/NixOS/nixpkgs/blob/376f7bc0f4b22f054dbeb6cf4ea5ba2a25e7cd3d/pkgs/applications/networking/cluster/habitat/default.nix#L51-L55
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280451
+base-commit: d3a44fb3a0ab471053aae45f5579a70e26929025

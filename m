@@ -1,43 +1,31 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] triton: 7.16.0 -> 7.17.0
-Date: Fri, 12 Jan 2024 17:46:34 +0000
-Message-ID: <280547.patch.0f103a3ccccd@nixpkgs.nixlore.dev>
-In-Reply-To: <280547@nixpkgs.nixlore.dev>
-References: <280547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.11] llvmPackages_{15,16,17,git}.libcxx: use LIBCXX_CXX_ABI=libcxxabi link flags on darwin
+Date: Fri, 12 Jan 2024 17:47:21 +0000
+Message-ID: <280518.c1889715247@nixpkgs.nixlore.dev>
+In-Reply-To: <280518@nixpkgs.nixlore.dev>
+References: <280518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280547/commits/0f103a3ccccdca7d85eb662a66c5c8133a730132
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280518#issuecomment-1889715247
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/TritonDataCenter/node-triton/compare/7.16.0...7.17.0
----
- pkgs/tools/admin/triton/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Will be good to get this backport through. Without it, the nix in 23.11 is segfaulting on older macOS systems when it tries to print missing packages (see also https://github.com/NixOS/nix/issues/9640):
 
-diff --git a/pkgs/tools/admin/triton/default.nix b/pkgs/tools/admin/triton/default.nix
-index fa08d4e4bfd6..3605bd9089f5 100644
---- a/pkgs/tools/admin/triton/default.nix
-+++ b/pkgs/tools/admin/triton/default.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "triton";
--  version = "7.16.0";
-+  version = "7.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "TritonDataCenter";
-     repo = "node-triton";
-     rev = version;
--    hash = "sha256-JjQAf1pbNraatWvrfys3ydqk3FPOoJ5XWJH/4qgfINk=";
-+    hash = "sha256-udS5CnaaeaY+owOrbC3R2jrNBpuTBKOkHrIS2AlHWAE=";
-   };
- 
--  npmDepsHash = "sha256-E5yJwLSNLkK3OfwJrm59C4qfrd2y3nw/45B68MVBqV8=";
-+  npmDepsHash = "sha256-w33awTkj+YxBoPlmP0JBlZlrMmaWhMC03/5a+LB0RZ8=";
- 
-   dontBuild = true;
- 
+```
+$ nix-shell -p ponysay --dry-run
+Segmentation fault: 11
+```
+
+After applying the patch used here, I can build a Nix that doesn't segfault:
+```
+$ nix build .#nix --max-jobs 1
+Thu Jan 11 2024 22:16:11 --> 
+Fri Jan 12 2024 05:47:56 (7h31m)
+
+$ result/bin/nix-shell -p ponysay --dry-run
+this path will be fetched (0.80 MiB download, 10.77 MiB unpacked):
+  /nix/store/mw0vgxkffr88239a6mv4idwzawsyw6h3-ponysay-unstable-2021-03-27
+```

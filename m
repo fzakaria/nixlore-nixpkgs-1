@@ -1,31 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.zcbor: add changelog to meta
-Date: Fri, 12 Jan 2024 08:41:08 +0000
-Message-ID: <280462.patch.ef2c7c5caddc@nixpkgs.nixlore.dev>
-In-Reply-To: <280462@nixpkgs.nixlore.dev>
-References: <280462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyopencl: fix build
+Date: Fri, 12 Jan 2024 08:42:33 +0000
+Message-ID: <280303.c1888665332@nixpkgs.nixlore.dev>
+In-Reply-To: <280303@nixpkgs.nixlore.dev>
+References: <280303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280462/commits/ef2c7c5caddc8d1da358cd0eba73707ee84e6458
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280303#issuecomment-1888665332
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2995ed074f2e4138e62bf464b1c3529a9ee05115)
----
- pkgs/development/python-modules/zcbor/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 280303` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/zcbor/default.nix b/pkgs/development/python-modules/zcbor/default.nix
-index dfacdb646075..1525a7610c73 100644
---- a/pkgs/development/python-modules/zcbor/default.nix
-+++ b/pkgs/development/python-modules/zcbor/default.nix
-@@ -36,6 +36,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "A low footprint CBOR library in the C language (C++ compatible), tailored for use in microcontrollers";
-     homepage = "https://pypi.org/project/zcbor/";
-+    changelog = "https://github.com/NordicSemiconductor/zcbor/releases/tag/${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ otavio ];
-   };
+  18 packages built:
+
+- python310Packages.loopy
+- python310Packages.loopy.dist
+- python310Packages.pyopencl
+- python310Packages.pyopencl.dist
+- python310Packages.reikna
+- python310Packages.reikna.dist
+- python310Packages.sasmodels
+- python310Packages.sasmodels.dist
+- python311Packages.loopy
+- python311Packages.loopy.dist
+- python311Packages.pyopencl
+- python311Packages.pyopencl.dist
+- python311Packages.reikna
+- python311Packages.reikna.dist
+- python311Packages.sasmodels
+- python311Packages.sasmodels.dist
+- sasview
+- sasview.dist

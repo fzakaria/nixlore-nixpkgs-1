@@ -1,134 +1,184 @@
 From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] writeShellApplication: Document arguments
-Date: Fri, 12 Jan 2024 21:48:06 +0000
-Message-ID: <280592.patch.63f7c9b415fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] writeShellApplication: Expand test suite
+Date: Fri, 12 Jan 2024 21:48:07 +0000
+Message-ID: <280592.patch.88ce0b00191f@nixpkgs.nixlore.dev>
 In-Reply-To: <280592@nixpkgs.nixlore.dev>
 References: <280592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280592/commits/63f7c9b415fa09a4d7ae5b01f3ecdd420c30cbed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280592/commits/88ce0b00191ff1d7093709696538e403c990285a
 X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../trivial-builders/default.nix              | 104 ++++++++++++------
- 1 file changed, 68 insertions(+), 36 deletions(-)
+ .../test/writeShellApplication.nix            | 152 +++++++++++++++---
+ 1 file changed, 132 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 3e63e12febd2..a38231bdcaa3 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -240,43 +240,75 @@ rec {
-       meta.mainProgram = name;
-     };
+diff --git a/pkgs/build-support/trivial-builders/test/writeShellApplication.nix b/pkgs/build-support/trivial-builders/test/writeShellApplication.nix
+index 6ce6f0720fcf..c50f5a4d283f 100644
+--- a/pkgs/build-support/trivial-builders/test/writeShellApplication.nix
++++ b/pkgs/build-support/trivial-builders/test/writeShellApplication.nix
+@@ -1,29 +1,141 @@
+-/*
+-  Run with:
++# Run with:
++# nix-build -A tests.trivial-builders.writeShellApplication
++{ writeShellApplication
++, writeTextFile
++, runCommand
++, lib
++, linkFarm
++, diffutils
++, hello
++}:
++let
++  checkShellApplication = args@{name, expected, ...}:
++    let
++      writeShellApplicationArgs = builtins.removeAttrs args ["expected"];
++      script = writeShellApplication writeShellApplicationArgs;
++      executable = lib.getExe script;
++      expected' = writeTextFile {
++        name = "${name}-expected";
++        text = expected;
++      };
++      actual = "${name}-actual";
++    in
++    runCommand name { } ''
++      echo "Running test executable ${name}"
++      ${executable} > ${actual}
++      echo "Got output from test executable:"
++      cat ${actual}
++      echo "Checking test output against expected output:"
++      ${diffutils}/bin/diff --color --unified ${expected'} ${actual}
++      touch $out
++    '';
++in
++linkFarm "writeShellApplication-tests" {
++  test-meta =
++    let
++      script = writeShellApplication {
++        name = "test-meta";
++        text = "";
++        meta.description = "A test for the `writeShellApplication` `meta` argument.";
++      };
++    in
++    assert script.meta.mainProgram == "test-meta";
++    assert script.meta.description == "A test for the `writeShellApplication` `meta` argument.";
++    script;
  
--  /*
--    Similar to writeShellScriptBin and writeScriptBin.
--    Writes an executable Shell script to /nix/store/<store path>/bin/<name> and
--    checks its syntax with shellcheck and the shell's -n option.
--    Individual checks can be foregone by putting them in the excludeShellChecks
--    list, e.g. [ "SC2016" ].
--    Automatically includes sane set of shellopts (errexit, nounset, pipefail)
--    and handles creation of PATH based on runtimeInputs
+-      cd nixpkgs
+-      nix-build -A tests.trivial-builders.writeShellApplication
+-*/
++  test-runtime-inputs =
++    checkShellApplication {
++      name = "test-runtime-inputs";
++      text = ''
++        hello
++      '';
++      runtimeInputs = [ hello ];
++      expected = "Hello, world!\n";
++    };
+ 
+-{ lib, writeShellApplication, runCommand }:
+-let
+-  pkg = writeShellApplication {
+-    name = "test-script";
++  test-runtime-env =
++    checkShellApplication {
++      name = "test-runtime-env";
++      runtimeEnv = {
++        MY_COOL_ENV_VAR = "my-cool-env-value";
++        MY_OTHER_COOL_ENV_VAR = "my-other-cool-env-value";
++        # Check that we can serialize a bunch of different types:
++        BOOL = true;
++        INT = 1;
++        LIST = [1 2 3];
++        MAP = {
++          a = "a";
++          b = "b";
++        };
++      };
++      text = ''
++        echo "$MY_COOL_ENV_VAR"
++        echo "$MY_OTHER_COOL_ENV_VAR"
++      '';
++      expected = ''
++        my-cool-env-value
++        my-other-cool-env-value
++      '';
++    };
++
++  test-check-phase =
++    checkShellApplication {
++      name = "test-check-phase";
++      text = "";
++      checkPhase = ''
++        echo "echo -n hello" > $target
++      '';
++      expected = "hello";
++    };
++
++  test-argument-forwarding =
++    checkShellApplication {
++      name = "test-argument-forwarding";
++      text = "";
++      derivationArgs.MY_BUILD_TIME_VARIABLE = "puppy";
++      derivationArgs.postCheck = ''
++        if [[ "$MY_BUILD_TIME_VARIABLE" != puppy ]]; then
++          echo "\$MY_BUILD_TIME_VARIABLE is not set to 'puppy'!"
++          exit 1
++        fi
++      '';
++      meta.description = "A test checking that `writeShellApplication` forwards extra arguments to `stdenv.mkDerivation`.";
++      expected = "";
++    };
++
++  test-exclude-shell-checks = writeShellApplication {
++    name = "test-exclude-shell-checks";
+     excludeShellChecks = [ "SC2016" ];
+     text = ''
+-      echo -e '#!/usr/bin/env bash\n' \
+-       'echo "$SHELL"' > /tmp/something.sh  # this line would normally
+-                                            # ...cause shellcheck error
++      # Triggers SC2016: Expressions don't expand in single quotes, use double
++      # quotes for that.
++      echo '$SHELL'
+     '';
+   };
+-in
+-  assert pkg.meta.mainProgram == "test-script";
+-  runCommand "test-writeShellApplication" { } ''
+ 
+-    echo Testing if writeShellApplication builds without shellcheck error...
 -
--    Note that the checkPhase uses stdenv.shell for the test run of the script,
--    while the generated shebang uses runtimeShell. If, for whatever reason,
--    those were to mismatch you might lose fidelity in the default checks.
--
--    Example:
--
--    Writes my-file to /nix/store/<store path>/bin/my-file and makes executable.
--
--
--    writeShellApplication {
--      name = "my-file";
--      runtimeInputs = [ curl w3m ];
--      text = ''
--        curl -s 'https://nixos.org' | w3m -dump -T text/html
--       '';
--    }
--
--  */
-+  # See doc/build-helpers/trivial-build-helpers.chapter.md
-+  # or https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-text-writing
-   writeShellApplication =
--    { name
--    , text
--    , runtimeInputs ? [ ]
--    , runtimeEnv ? null
--    , meta ? { }
--    , checkPhase ? null
--    , excludeShellChecks ? [ ]
--    , bashOptions ? [ "errexit" "nounset" "pipefail" ]
--    , derivationArgs ? { } # Extra arguments to pass to `stdenv.mkDerivation`
-+    {
-+      /*
-+         The name of the script to write.
-+
-+         Type: String
-+       */
-+      name,
-+      /*
-+         The shell script's text, not including a shebang.
-+
-+         Type: String
-+       */
-+      text,
-+      /*
-+         Inputs to add to the shell script's `$PATH` at runtime.
-+
-+         Type: [String|Derivation]
-+       */
-+      runtimeInputs ? [ ],
-+      /*
-+         Extra environment variables to set at runtime.
-+
-+         Type: AttrSet
-+       */
-+      runtimeEnv ? null,
-+      /*
-+         `stdenv.mkDerivation`'s `meta` argument.
-+
-+         Type: AttrSet
-+       */
-+      meta ? { },
-+      /*
-+         The `checkPhase` to run. Defaults to `shellcheck` on supported
-+         platforms and `bash -n`.
-+
-+         The script path will be given as `$target` in the `checkPhase`.
-+
-+         Type: String
-+       */
-+      checkPhase ? null,
-+      /*
-+         Checks to exclude when running `shellcheck`, e.g. `[ "SC2016" ]`.
-+
-+         See <https://www.shellcheck.net/wiki/> for a list of checks.
-+
-+         Type: [String]
-+       */
-+      excludeShellChecks ? [ ],
-+      /*
-+         Bash options to activate with `set -o` at the start of the script.
-+
-+         Defaults to `[ "errexit" "nounset" "pipefail" ]`.
-+
-+         Type: [String]
-+       */
-+      bashOptions ? [ "errexit" "nounset" "pipefail" ],
-+      /* Extra arguments to pass to `stdenv.mkDerivation`.
-+
-+         :::{.caution}
-+         Certain derivation attributes are used internally,
-+         overriding those could cause problems.
-+         :::
-+
-+         Type: AttrSet
-+       */
-+      derivationArgs ? { },
-     }:
-     writeTextFile {
-       inherit name meta derivationArgs;
+-    target=${lib.getExe pkg}
++  test-bash-options-pipefail = checkShellApplication {
++    name = "test-bash-options-pipefail";
++    text = ''
++      touch my-test-file
++      echo puppy | grep doggy | sed 's/doggy/puppy/g'
++      #            ^^^^^^^^^^ This will fail.
++      true
++    '';
++    # Don't use `pipefail`:
++    bashOptions = ["errexit" "nounset"];
++    expected = "";
++  };
+ 
+-    touch $out
+-  ''
++  test-bash-options-nounset = checkShellApplication {
++    name = "test-bash-options-nounset";
++    text = ''
++      echo -n "$someUndefinedVariable"
++    '';
++    # Don't use `nounset`:
++    bashOptions = [];
++    # Don't warn about the undefined variable at build time:
++    excludeShellChecks = [ "SC2154" ];
++    expected = "";
++  };
+ 
++}

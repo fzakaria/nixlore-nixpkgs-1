@@ -1,41 +1,75 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] python311Packages.homeassistant-stubs: 2024.1.2 -> 2024.1.3
-Date: Fri, 12 Jan 2024 21:29:35 +0000
-Message-ID: <280587.patch.69181403dc5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] python311Packages.pyasyncore: init at 1.0.2
+Date: Fri, 12 Jan 2024 21:29:36 +0000
+Message-ID: <280587.patch.c143177e25c0@nixpkgs.nixlore.dev>
 In-Reply-To: <280587@nixpkgs.nixlore.dev>
 References: <280587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280587/commits/69181403dc5f7ec622ea6c9af125117c93fd371b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280587/commits/c143177e25c0574ed3e28954f4f7677c7b803700
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2024.1.3
+Make asyncore available for Python 3.12 onwards
 ---
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pyasyncore/default.nix     | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyasyncore/default.nix
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index 5c7df2c404b4..bd3c4154f067 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/pyasyncore/default.nix b/pkgs/development/python-modules/pyasyncore/default.nix
+new file mode 100644
+index 000000000000..716076e4e34f
+--- /dev/null
++++ b/pkgs/development/python-modules/pyasyncore/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "pyasyncore";
++  version = "1.0.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "simonrob";
++    repo = "pyasyncore";
++    rev = "v${version}";
++    hash = "sha256-8U46q1QIjBkFh04NkAHZ0XRutlzpJHZWAqDZJj3tdEk=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  pythonImportsCheck = [
++    "asyncore"
++  ];
++
++  doCheck = false; # no tests
++
++  meta = with lib; {
++    description = "Make asyncore available for Python 3.12 onwards";
++    homepage = "https://github.com/simonrob/pyasyncore";
++    license = licenses.unfree; # FIXME: nix-init did not found a license
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 98b63bc08c6d..7dc0a098bacd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10066,6 +10066,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2024.1.2";
-+  version = "2024.1.3";
-   format = "pyproject";
+   pyasuswrt = callPackage ../development/python-modules/pyasuswrt { };
  
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-yUchqjstie+LETY5QnOPc2XpL4MAbXVDHVDYL9v6vFo=";
-+    hash = "sha256-Bvjn4wqy0kxkL7rnfPwf2v2+Q3tGiTo8YuBv3WmQUc8=";
-   };
++  pyasyncore = callPackage ../development/python-modules/pyasyncore { };
++
+   pyathena = callPackage ../development/python-modules/pyathena { };
  
-   nativeBuildInputs = [
+   pyatmo = callPackage ../development/python-modules/pyatmo { };

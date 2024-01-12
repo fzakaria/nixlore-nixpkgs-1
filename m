@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sentientmonkey" <sentientmonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spicetify-cli: 2.29.1 -> 2.30.0
-Date: Fri, 12 Jan 2024 00:20:23 +0000
-Message-ID: <280389.patch.46a87b2641e2@nixpkgs.nixlore.dev>
-In-Reply-To: <280389@nixpkgs.nixlore.dev>
-References: <280389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-together: init at 0.1.0-alpha.26
+Date: Fri, 12 Jan 2024 00:27:03 +0000
+Message-ID: <280382.rc1449583274@nixpkgs.nixlore.dev>
+In-Reply-To: <280382.rc1449568581@nixpkgs.nixlore.dev>
+References: <280382@nixpkgs.nixlore.dev> <280382.rc1449568581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280389/commits/46a87b2641e29eede6e853dbccc40a9dd33a42fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280382#discussion_r1449583274
+X-GitHub-Login: sentientmonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spicetify-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/version-management/git-together/default.nix b/pkgs/applications/version-management/git-together/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  buildInputs = lib.optional stdenv.isDarwin Security;
+> +
+> +  preBuild = ''
+> +    export OPENSSL_NO_VENDOR=1
+> +    export OPENSSL_DIR="${openssl.dev}"
+> +    export OPENSSL_LIB_DIR="${openssl.out}/lib"
+> +  '';
 
-diff --git a/pkgs/by-name/sp/spicetify-cli/package.nix b/pkgs/by-name/sp/spicetify-cli/package.nix
-index 8d074163672c..711b697afd08 100644
---- a/pkgs/by-name/sp/spicetify-cli/package.nix
-+++ b/pkgs/by-name/sp/spicetify-cli/package.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "spicetify-cli";
--  version = "2.29.1";
-+  version = "2.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "spicetify";
-     repo = "spicetify-cli";
-     rev = "v${version}";
--    hash = "sha256-fgecZn0/CWQFH4Tnm5kqOOvWlE1jzGvG6LxVN7KryPg=";
-+    hash = "sha256-kQcAn5/NzzH+i24Ss6GaQEycazraE03R4tqMhxKROcY=";
-   };
- 
--  vendorHash = "sha256-alNUJ+ejwZPvefCTHt0/NWSAIt4MFzbPmkMinMrpe2M=";
-+  vendorHash = "sha256-T7aUjzb69ZAnpLCpHv5C6ZyUktfC8Zt94rIju8QplWI=";
- 
-   ldflags = [
-     "-s -w"
+That did the trick! The `OPENSSL_LIB_DIR` line didn't work, but it build ok without out on mac & linux. I added the `OPENSSL_NO_VENDOR` late in my attempts at getting libgit to look in the right place.

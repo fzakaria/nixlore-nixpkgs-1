@@ -1,52 +1,52 @@
-From: "jsimonrichard" <jsimonrichard@users.noreply.github.com>
+From: "J. Simon Richard" <jsimonrichard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoom-us: 5.16.10 -> 5.17.{1,2}
-Date: Fri, 12 Jan 2024 14:40:41 +0000
-Message-ID: <280513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update zoom-us: 5.16.10 -> 5.17.{1,2}
+Date: Fri, 12 Jan 2024 14:40:42 +0000
+Message-ID: <280513.patch.c2465ae04612@nixpkgs.nixlore.dev>
+In-Reply-To: <280513@nixpkgs.nixlore.dev>
+References: <280513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280513/commits/c2465ae046120bb4902f460fdeb9590fb4c2c7d4
 X-GitHub-Login: jsimonrichard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update zoom so that SSO works again (the minimum required version for this feature is now 5.17.1).
-
-**Zoom Release Notes:** https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0068973
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-  - :warning: I'm not sure I'm running this test correctly; the terminal emulators (vscode and kitty) that I used to run this command crashed when the command was ran. :warning:
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/zoom-us/default.nix           | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280513
-base-commit: 391d29cb04fe2ca9a4744c10d6b8a7783f6b0f6d
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index 8eae0b8a0d25..5556cfffd4c9 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -48,23 +48,23 @@ let
+   # and often with different versions.  We write them on three lines
+   # like this (rather than using {}) so that the updater script can
+   # find where to edit them.
+-  versions.aarch64-darwin = "5.16.10.25689";
+-  versions.x86_64-darwin = "5.16.10.25689";
+-  versions.x86_64-linux = "5.16.10.668";
++  versions.aarch64-darwin = "5.17.2.28415";
++  versions.x86_64-darwin = "5.17.2.28415";
++  versions.x86_64-linux = "5.17.1.1840";
+ 
+   srcs = {
+     aarch64-darwin = fetchurl {
+       url = "https://zoom.us/client/${versions.aarch64-darwin}/zoomusInstallerFull.pkg?archType=arm64";
+       name = "zoomusInstallerFull.pkg";
+-      hash = "sha256-FIvUDbK1dwOdF8Y70Y3PHTxM/Kl5BMkmvNwcqbV+pog=";
++      hash = "sha256-cXbkUhELA3KM7yOOYPEeuwZpAiE+CdU+FqkgMxOSvMU=";
+     };
+     x86_64-darwin = fetchurl {
+       url = "https://zoom.us/client/${versions.x86_64-darwin}/zoomusInstallerFull.pkg";
+-      hash = "sha256-z8nDNaJtSUtb/KeoxiSgU3HU/VY7JxGp9Ug5roD0y3U=";
++      hash = "sha256-22afzMhyNHbBZykJhe3php65S5sDTtNnE3T5JelbX34=";
+     };
+     x86_64-linux = fetchurl {
+       url = "https://zoom.us/client/${versions.x86_64-linux}/zoom_x86_64.pkg.tar.xz";
+-      hash = "sha256-dZQHbpvU8uNafmHtGoPhj6WsDhO20Dma/XwY6oa3Xes=";
++      hash = "sha256-nuYyTAZ3J6i6gpoRJxhskWfBCf/SWmU0lfEvPSSWXR4=";
+     };
+   };
+ 

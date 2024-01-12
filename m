@@ -1,15 +1,15 @@
-From: "digtail" <digtail@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfy-sh: clean up DynamicUser workarounds
-Date: Fri, 12 Jan 2024 16:49:33 +0000
-Message-ID: <280005.c1889635331@nixpkgs.nixlore.dev>
-In-Reply-To: <280005@nixpkgs.nixlore.dev>
-References: <280005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: 1.21.5 -> 1.21.6
+Date: Fri, 12 Jan 2024 16:53:50 +0000
+Message-ID: <279903.merged.1705078430@nixpkgs.nixlore.dev>
+In-Reply-To: <279903@nixpkgs.nixlore.dev>
+References: <279903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280005#issuecomment-1889635331
-X-GitHub-Login: digtail
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279903
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope to get JulienMalka's opinion on this too, so your proposal sounds good to me happysalada.
+Merged into staging as 7a28ddd3bb12ca657a28a17ae9547c87b79cbeb9.

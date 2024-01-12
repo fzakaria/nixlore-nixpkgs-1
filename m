@@ -1,40 +1,43 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.awkward-cpp: 27 -> 28
-Date: Fri, 12 Jan 2024 20:55:55 +0000
-Message-ID: <280580.patch.8ae1709f2e25@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.dask-awkward: 2024.1.0 -> 2024.1.1
+Date: Fri, 12 Jan 2024 20:55:56 +0000
+Message-ID: <280580.patch.e1c931dea37c@nixpkgs.nixlore.dev>
 In-Reply-To: <280580@nixpkgs.nixlore.dev>
 References: <280580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280580/commits/8ae1709f2e253bcfbbcdf2e38dd85b9d2b0199fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280580/commits/e1c931dea37c1cbda4040aa77865ff069caed1c1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.5.2
+Diff: https://github.com/dask-contrib/dask-awkward/compare/refs/tags/2024.1.0...2024.1.1
+
+Changelog: https://github.com/dask-contrib/dask-awkward/releases/tag/2024.1.1
 ---
- pkgs/development/python-modules/awkward-cpp/default.nix | 4 ++--
+ pkgs/development/python-modules/dask-awkward/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awkward-cpp/default.nix b/pkgs/development/python-modules/awkward-cpp/default.nix
-index 476888d1b1a0..3ccfc393a988 100644
---- a/pkgs/development/python-modules/awkward-cpp/default.nix
-+++ b/pkgs/development/python-modules/awkward-cpp/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/dask-awkward/default.nix b/pkgs/development/python-modules/dask-awkward/default.nix
+index 8b7b772fa903..a7b80faf973e 100644
+--- a/pkgs/development/python-modules/dask-awkward/default.nix
++++ b/pkgs/development/python-modules/dask-awkward/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "awkward-cpp";
--  version = "27";
-+  version = "28";
+   pname = "dask-awkward";
+-  version = "2024.1.0";
++  version = "2024.1.1";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-PBllGL/M5wl2bWOHgEExekkUti+Ag+Gj4DtP1upvPI0=";
-+    hash = "sha256-ME67+QDFdzaP08SRpN3+aleQvex2orBr3MRygXYmRZI=";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "dask-contrib";
+     repo = "dask-awkward";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-LxkiEQDHuVCRUoYgRwvMgBff22mzOvPmDoqczRweWB8=";
++    hash = "sha256-8nha0h1f/pLl7YmUc5HzlqwNRE/gRpRV2PudkddMHqg=";
    };
  
-   nativeBuildInputs = [
+   pythonRelaxDeps = [

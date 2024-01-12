@@ -1,35 +1,30 @@
 From: "rjpc" <ryan@rjpc.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add rjpcasalino.
-Date: Fri, 12 Jan 2024 13:22:46 +0000
-Message-ID: <280498.patch.68bfb1d2e596@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] iortcw: add rjpcasalino as maintainer
+Date: Fri, 12 Jan 2024 13:22:47 +0000
+Message-ID: <280498.patch.8b5217b6deab@nixpkgs.nixlore.dev>
 In-Reply-To: <280498@nixpkgs.nixlore.dev>
 References: <280498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280498/commits/68bfb1d2e5965df8f355bf6fbbe238b8925827d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280498/commits/8b5217b6deabc37b0114552cfce8c445e7567cc5
 X-GitHub-Login: rjpcasalino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/games/iortcw/sp.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3dde1be956dd..7edbd845bb0b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15806,6 +15806,12 @@
-     githubId = 7221768;
-     name = "Andika Demas Riyandi";
+diff --git a/pkgs/games/iortcw/sp.nix b/pkgs/games/iortcw/sp.nix
+index 66944c49ddd4..a61cb05c3319 100644
+--- a/pkgs/games/iortcw/sp.nix
++++ b/pkgs/games/iortcw/sp.nix
+@@ -47,6 +47,6 @@ stdenv.mkDerivation rec {
+     homepage = src.meta.homepage;
+     license = licenses.gpl3;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ rjpcasalino ];
    };
-+  rjpcasalino = {
-+    email = "ryan@rjpc.net";
-+    github = "rjpcasalino";
-+    githubId = 12821230;
-+    name = "Ryan J.P. Casalino";
-+  };
-   rkitover = {
-     email = "rkitover@gmail.com";
-     github = "rkitover";
+ }

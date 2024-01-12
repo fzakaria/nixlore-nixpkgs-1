@@ -1,73 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] python311Packages.miauth: 0.9.1 -> 0.9.7
-Date: Fri, 12 Jan 2024 21:29:40 +0000
-Message-ID: <280587.patch.f770415172ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] python311Packages.xiaomi-ble: relax pycryptodomex constraint
+Date: Fri, 12 Jan 2024 21:29:41 +0000
+Message-ID: <280587.patch.bdcc187afa74@nixpkgs.nixlore.dev>
 In-Reply-To: <280587@nixpkgs.nixlore.dev>
 References: <280587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280587/commits/f770415172caff1f0a00630d0414237d8dd0c5e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280587/commits/bdcc187afa745557c860478f1590e230506fcf0a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Checking runtime dependencies for xiaomi_ble-0.21.2-py3-none-any.whl
+  - pycryptodomex>=3.19.1 not satisfied by version 3.19.0
 ---
- .../python-modules/miauth/default.nix         | 22 +++++++++----------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/xiaomi-ble/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/miauth/default.nix b/pkgs/development/python-modules/miauth/default.nix
-index a48690ab0b07..486878140e04 100644
---- a/pkgs/development/python-modules/miauth/default.nix
-+++ b/pkgs/development/python-modules/miauth/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
--, fetchFromGitHub
-+, fetchPypi
- , pythonOlder
- , pythonRelaxDepsHook
- 
-@@ -15,20 +15,16 @@
+diff --git a/pkgs/development/python-modules/xiaomi-ble/default.nix b/pkgs/development/python-modules/xiaomi-ble/default.nix
+index 985acfef6758..c79e41d82545 100644
+--- a/pkgs/development/python-modules/xiaomi-ble/default.nix
++++ b/pkgs/development/python-modules/xiaomi-ble/default.nix
+@@ -11,6 +11,7 @@
+ , pycryptodomex
  , pytestCheckHook
+ , pythonOlder
++, pythonRelaxDepsHook
+ , sensor-state-data
  }:
  
--buildPythonPackage {
-+buildPythonPackage rec {
-   pname = "miauth";
--  version = "0.9.1";
-+  version = "0.9.7";
-   pyproject = true;
+@@ -30,12 +31,16 @@ buildPythonPackage rec {
  
-   disabled = pythonOlder "3.10";
- 
--  src = fetchFromGitHub {
--    owner = "dnandha";
--    repo = "miauth";
--    # Release is not tagged properly, https://github.com/dnandha/miauth/issues/15
--    # rev = "refs/tags/${version}";
--    rev = "refs/tags/release";
--    hash = "sha256-+aoY0Eyd9y7xQTA3uSC6YIZisViilsHlFaOXmhPMcBY=";
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-2/4nFInpdY8fb/b+sXhgT6ZPtEgBV+KHMyLnxIp6y/U=";
-   };
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace " --cov=xiaomi_ble --cov-report=term-missing:skip-covered" "" \
+-      --replace 'pycryptodomex = ">=3.18.0"' 'pycryptodomex = ">=3.17.0"'
++      --replace " --cov=xiaomi_ble --cov-report=term-missing:skip-covered" ""
+   '';
  
    nativeBuildInputs = [
-@@ -45,12 +41,14 @@ buildPythonPackage {
-     cryptography
-   ];
- 
-+  nativeCheckInputs = [
-+    pytestCheckHook
+     poetry-core
++    pythonRelaxDepsHook
 +  ];
 +
-   pythonImportsCheck = [
-     "miauth"
++  pythonRelaxDeps = [
++    "pycryptodomex"
    ];
  
--  doCheck = false; # no tests
--
-   meta = with lib; {
-     description = "Authenticate and interact with Xiaomi devices over BLE";
-     homepage = "https://github.com/dnandha/miauth";
+   propagatedBuildInputs = [

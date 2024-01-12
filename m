@@ -1,49 +1,70 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.{uucd,uucp}:_15.0.0_=E2=86=92_15.1.0?=
-Date: Fri, 12 Jan 2024 07:27:25 +0000
-Message-ID: <280449@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.uucd:_15.0.0_=E2=86=92_15.1.0?=
+Date: Fri, 12 Jan 2024 07:27:26 +0000
+Message-ID: <280449.patch.cde2c09219d0@nixpkgs.nixlore.dev>
+In-Reply-To: <280449@nixpkgs.nixlore.dev>
+References: <280449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280449/commits/cde2c09219d0c6d22a35efac7d1ff23baf0ddd01
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Support for Unicode 15.1.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+ocamlPackages.uucp: 15.0.0 → 15.1.0
 ---
+ pkgs/development/ocaml-modules/uucd/default.nix |  4 ++--
+ pkgs/development/ocaml-modules/uucp/default.nix | 10 +++++-----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280449
-base-commit: 376f7bc0f4b22f054dbeb6cf4ea5ba2a25e7cd3d
+diff --git a/pkgs/development/ocaml-modules/uucd/default.nix b/pkgs/development/ocaml-modules/uucd/default.nix
+index c89a40a50b28..3bad3a84945a 100644
+--- a/pkgs/development/ocaml-modules/uucd/default.nix
++++ b/pkgs/development/ocaml-modules/uucd/default.nix
+@@ -6,11 +6,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "ocaml-${pname}-${version}";
+-  version = "15.0.0";
++  version = "15.1.0";
+ 
+   src = fetchurl {
+     url = "${webpage}/releases/${pname}-${version}.tbz";
+-    sha256 = "sha256-DksDi6Dfe/fNGBmeubwxv9dScTHPJRuaPrlX7M8QRrw=";
++    hash = "sha256-HIANZ5SDJcytlpw/W9Ae2eFTutrutJj2PgJCfByobfI=";
+   };
+ 
+   nativeBuildInputs = [ ocaml findlib ocamlbuild topkg ];
+diff --git a/pkgs/development/ocaml-modules/uucp/default.nix b/pkgs/development/ocaml-modules/uucp/default.nix
+index 476a4529f3fe..7ef10660fbb2 100644
+--- a/pkgs/development/ocaml-modules/uucp/default.nix
++++ b/pkgs/development/ocaml-modules/uucp/default.nix
+@@ -2,14 +2,14 @@
+ 
+ let
+   pname = "uucp";
+-  version = "15.0.0";
++  version = "15.1.0";
+   webpage = "https://erratique.ch/software/${pname}";
+-  minimumOCamlVersion = "4.03";
++  minimalOCamlVersion = "4.03";
+   doCheck = true;
+ in
+ 
+-if lib.versionOlder ocaml.version minimumOCamlVersion
+-then builtins.throw "${pname} needs at least OCaml ${minimumOCamlVersion}"
++if lib.versionOlder ocaml.version minimalOCamlVersion
++then builtins.throw "${pname} needs at least OCaml ${minimalOCamlVersion}"
+ else
+ 
+ stdenv.mkDerivation {
+@@ -18,7 +18,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "${webpage}/releases/${pname}-${version}.tbz";
+-    sha256 = "sha256-rEeU9AWpCzuAtAOe7hJHBmJjP97BZsQsPFQQ8uZLUzA=";
++    hash = "sha256-qR5LiAZHt4oD3ak0x17GqbYXNaJmJxFk/WGoxT+yWYc=";
+   };
+ 
+   nativeBuildInputs = [ ocaml findlib ocamlbuild topkg ];

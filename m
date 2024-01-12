@@ -1,17 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.jinja2: 3.1.2 -> 3.1.3
-Date: Fri, 12 Jan 2024 00:44:49 +0000
-Message-ID: <280144.c1888211049@nixpkgs.nixlore.dev>
-In-Reply-To: <280144@nixpkgs.nixlore.dev>
-References: <280144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.polars: 0.19.12 -> 0.20.7
+Date: Fri, 12 Jan 2024 00:53:59 +0000
+Message-ID: <280132.c1888219323@nixpkgs.nixlore.dev>
+In-Reply-To: <280132@nixpkgs.nixlore.dev>
+References: <280132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280144#issuecomment-1888211049
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280132#issuecomment-1888219323
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked to staging-next, successfully built `flask`, `jinja2-time`, `datasette`, `jinja2-pluralize`, `staticjinja`, `starlette`, `sphinx-jinja`, `jinja2-git`, `ansible`, `django-jinja`, `j2cli`, `aiohttp-jinja2`, `jinja2-ansible-filters`, `pyramid-jinja2`, nixos x86_64.
-
-Will turn that into a `passthru.tests` sometime.
+digging a bit deeper, it seems to be a problem with upstream.
+https://github.com/pola-rs/polars/issues/13653
+I've posted an issue, but I could be wrong.

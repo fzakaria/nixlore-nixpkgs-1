@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.peaqevcore: 19.6.3 -> 19.6.5
-Date: Fri, 12 Jan 2024 10:20:44 +0000
-Message-ID: <280418.merged.1705054844@nixpkgs.nixlore.dev>
-In-Reply-To: <280418@nixpkgs.nixlore.dev>
-References: <280418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: 3.12.5 -> 3.13.19, refactor
+Date: Fri, 12 Jan 2024 10:21:55 +0000
+Message-ID: <280465.c1888824214@nixpkgs.nixlore.dev>
+In-Reply-To: <280465@nixpkgs.nixlore.dev>
+References: <280465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280418
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280465#issuecomment-1888824214
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ac513d26a277e9fcea9ae6c3f771ccf89e20078.
+vkroots still changes pretty often, and gamescope is the only real consumer of it, so I don't really see the point.

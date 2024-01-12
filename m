@@ -1,45 +1,31 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pkgs/release: don't interpolate store paths unnecessarily
-Date: Fri, 12 Jan 2024 07:29:36 +0000
-Message-ID: <280450.patch.8ef54ae956f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] release-checks: remove unnecessary escape
+Date: Fri, 12 Jan 2024 07:29:37 +0000
+Message-ID: <280450.patch.cc2a3d3904b5@nixpkgs.nixlore.dev>
 In-Reply-To: <280450@nixpkgs.nixlore.dev>
 References: <280450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280450/commits/8ef54ae956f2d82475700c362583531ed4014d4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280450/commits/cc2a3d3904b56eda92c3e500b59010d5c5ec749a
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoids Nix 2.19 screaming about a path named ".version", also avoids creating
-store paths of random subsets of nixpkgs.
 ---
- pkgs/test/release/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/top-level/nixpkgs-basic-release-checks.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/test/release/default.nix b/pkgs/test/release/default.nix
-index f112ee6b9212..2ab730b5c482 100644
---- a/pkgs/test/release/default.nix
-+++ b/pkgs/test/release/default.nix
-@@ -31,13 +31,13 @@ pkgs.runCommand "all-attrs-eval-under-tryEval" {
+diff --git a/pkgs/top-level/nixpkgs-basic-release-checks.nix b/pkgs/top-level/nixpkgs-basic-release-checks.nix
+index 0b4af4114ef8..4acdab996787 100644
+--- a/pkgs/top-level/nixpkgs-basic-release-checks.nix
++++ b/pkgs/top-level/nixpkgs-basic-release-checks.nix
+@@ -18,7 +18,7 @@ pkgs.runCommand "nixpkgs-release-checks"
+     echo 'abort "Illegal use of <nixpkgs> in Nixpkgs."' > $TMPDIR/barf.nix
  
-   nix-store --init
- 
--  cp -r ${pkgs-path + "/lib"} lib
--  cp -r ${pkgs-path + "/pkgs"} pkgs
--  cp -r ${pkgs-path + "/default.nix"} default.nix
--  cp -r ${pkgs-path + "/nixos"} nixos
--  cp -r ${pkgs-path + "/maintainers"} maintainers
--  cp -r ${pkgs-path + "/.version"} .version
--  cp -r ${pkgs-path + "/doc"} doc
-+  cp -r ${pkgs-path}/lib lib
-+  cp -r ${pkgs-path}/pkgs pkgs
-+  cp -r ${pkgs-path}/default.nix default.nix
-+  cp -r ${pkgs-path}/nixos nixos
-+  cp -r ${pkgs-path}/maintainers maintainers
-+  cp -r ${pkgs-path}/.version .version
-+  cp -r ${pkgs-path}/doc doc
-   echo "Running pkgs/top-level/release-attrpaths-superset.nix"
-   nix-instantiate --eval --strict --json pkgs/top-level/release-attrpaths-superset.nix -A names > /dev/null
- 
+     # Make sure that Nixpkgs does not use <nixpkgs>.
+-    badFiles=$(find $src/pkgs -type f -name '*.nix' -print | xargs grep -l '^[^#]*<nixpkgs\/' || true)
++    badFiles=$(find $src/pkgs -type f -name '*.nix' -print | xargs grep -l '^[^#]*<nixpkgs/' || true)
+     if [[ -n $badFiles ]]; then
+         echo "Nixpkgs is not allowed to use <nixpkgs> to refer to itself."
+         echo "The offending files: $badFiles"

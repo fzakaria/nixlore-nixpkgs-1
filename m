@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/jellyfin: add directory options
-Date: Fri, 12 Jan 2024 14:29:02 +0000
-Message-ID: <277220.c1889358872@nixpkgs.nixlore.dev>
-In-Reply-To: <277220@nixpkgs.nixlore.dev>
-References: <277220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.dbus_cplusplus: mark broken for Musl
+Date: Fri, 12 Jan 2024 14:53:14 +0000
+Message-ID: <277299.r1818442314@nixpkgs.nixlore.dev>
+In-Reply-To: <277299@nixpkgs.nixlore.dev>
+References: <277299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277220#issuecomment-1889358872
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277299#pullrequestreview-1818442314
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3264
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

@@ -1,15 +1,20 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update Alper-Celik
-Date: Fri, 12 Jan 2024 11:03:42 +0000
-Message-ID: <280318.merged.1705057422@nixpkgs.nixlore.dev>
-In-Reply-To: <280318@nixpkgs.nixlore.dev>
-References: <280318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] probe-rs: 0.21.1 -> 0.22.0
+Date: Fri, 12 Jan 2024 11:04:47 +0000
+Message-ID: <280475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280318
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280475
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd4bb03da543ba3c884bf4f2f90e73a1ff719260.
+Bot-based backport to `release-23.11`, triggered by a label in #278614.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280475
+base-commit: a2fe8d21f66713c3c18617b166805c834f1a4016

@@ -1,46 +1,17 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mercurial: 6.6.1 -> 6.6.2
-Date: Fri, 12 Jan 2024 17:26:53 +0000
-Message-ID: <280544.patch.6362ce27a81b@nixpkgs.nixlore.dev>
-In-Reply-To: <280544@nixpkgs.nixlore.dev>
-References: <280544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.astroid: 3.0.1 -> 3.0.2
+Date: Fri, 12 Jan 2024 17:27:15 +0000
+Message-ID: <280519.c1889689581@nixpkgs.nixlore.dev>
+In-Reply-To: <280519@nixpkgs.nixlore.dev>
+References: <280519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280544/commits/6362ce27a81b9845c748ee8305979d8c50769e7e
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280519#issuecomment-1889689581
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://wiki.mercurial-scm.org/Release6.6
----
- pkgs/applications/version-management/mercurial/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> What issue does the hyothesis change fix? I just built hypothesis on staging, and it didn't even issue a single warning. Note that touching that package means a rebuild of the whole python world, so I'd like to be sure we need it.
 
-diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index 1051dc6da886..07cc4e7b8f58 100644
---- a/pkgs/applications/version-management/mercurial/default.nix
-+++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -23,11 +23,11 @@ let
- 
-   self = python3Packages.buildPythonApplication rec {
-     pname = "mercurial${lib.optionalString fullBuild "-full"}";
--    version = "6.6.1";
-+    version = "6.6.2";
- 
-     src = fetchurl {
-       url = "https://mercurial-scm.org/release/mercurial-${version}.tar.gz";
--      sha256 = "sha256-opRlo/5Ao+jUm6g0MTSsKrooa2g//rg42gz25FIflpU=";
-+      sha256 = "sha256-y0lNe+fdwvydMXHIiDCvnAKyHHU+PlET3vrJwDc7S2A=";
-     };
- 
-     format = "other";
-@@ -37,7 +37,7 @@ let
-     cargoDeps = if rustSupport then rustPlatform.fetchCargoTarball {
-       inherit src;
-       name = "mercurial-${version}";
--      sha256 = "sha256-wLV0qdCfMgGpZRxnZik/lRwZHm/66p0sJn/mYVRvRkQ=";
-+      sha256 = "sha256-yOysqMrTWDx/ENcJng8Rm338NI9vpuBGH6Yq8B7+MFg=";
-       sourceRoot = "mercurial-${version}/rust";
-     } else null;
-     cargoRoot = if rustSupport then "rust" else null;
+For me it was building fine on `x86_64-linux` but failing on `aarch64-linux`

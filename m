@@ -1,12 +1,12 @@
 From: "Aaron Honeycutt" <aaron@system76.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] cosmic-edit: unstable-2023-12-26 -> unstable-2024-01-12
-Date: Fri, 12 Jan 2024 17:54:04 +0000
-Message-ID: <280548.patch.34b0664b881f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] cosmic-edit: unstable-2023-12-26 -> 0-unstable-2024-01-12
+Date: Fri, 12 Jan 2024 17:54:05 +0000
+Message-ID: <280548.patch.b915af606b84@nixpkgs.nixlore.dev>
 In-Reply-To: <280548@nixpkgs.nixlore.dev>
 References: <280548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280548/commits/34b0664b881f240d7c348f20d85f43dacce4707c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280548/commits/b915af606b84e78e44170e954f8fb2c47b45d2e0
 X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -2160,7 +2160,7 @@ index 1135432d4ceb..a4e7dfc3bab0 100644
  
  [[package]]
 diff --git a/pkgs/by-name/co/cosmic-term/package.nix b/pkgs/by-name/co/cosmic-term/package.nix
-index a60c00543bc1..251ac4903c4d 100644
+index a60c00543bc1..31c31d817e06 100644
 --- a/pkgs/by-name/co/cosmic-term/package.nix
 +++ b/pkgs/by-name/co/cosmic-term/package.nix
 @@ -2,9 +2,7 @@
@@ -2178,7 +2178,7 @@ index a60c00543bc1..251ac4903c4d 100644
  rustPlatform.buildRustPackage rec {
    pname = "cosmic-term";
 -  version = "unstable-2023-12-26";
-+  version = "unstable-2024-01-12";
++  version = "0-unstable-2024-01-12";
  
    src = fetchFromGitHub {
      owner = "pop-os";
@@ -2234,7 +2234,7 @@ index a60c00543bc1..251ac4903c4d 100644
      description = "Terminal for the COSMIC Desktop Environment";
      license = licenses.gpl3Only;
 -    maintainers = with maintainers; [ ahoneybun ];
-+    maintainers = with maintainers; [ ahoneybun nyabinary ];
++    maintainers = with maintainers; [ ahoneybun nyanbinary ];
      platforms = platforms.linux;
    };
  }

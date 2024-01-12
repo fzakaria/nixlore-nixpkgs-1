@@ -1,45 +1,32 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [jupyter-notebook] regression: command mode keyboard shortcuts broke with jupyterlab-4.0.7
-Date: Fri, 12 Jan 2024 16:59:18 +0000
-Message-ID: <280539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fbset: init at 2.1
+Date: Fri, 12 Jan 2024 16:59:55 +0000
+Message-ID: <280194.rc1450708646@nixpkgs.nixlore.dev>
+In-Reply-To: <280194.rc1449245501@nixpkgs.nixlore.dev>
+References: <280194@nixpkgs.nixlore.dev> <280194.rc1449245501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280539
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280194#discussion_r1450708646
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/by-name/fb/fbset/package.nix b/pkgs/by-name/fb/fbset/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "fbset";
+> +  version = "2.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "sudipm-mukherjee";
+> +    repo = "fbset";
+> +    rev = "debian/${finalAttrs.version}-33";
 
-When in command mode, usually you can do things like move up and down cells with up/down arrow keys and j/k; you can create new cells with 'a' for 'above' and 'b' for 'below'.
+This package is a bit weird. The upstream repository is no longer online, I'm using the debian maintainer mirror of it.
 
-With the latest version of jupyter notebook these shortcuts are broken.
+The debian version scheme goes like `[upstream version]-[debian version for this specific upstream version]`.
+Here this is the upstream version `2.1` and it's the 33rd revision of the package. I don't think the debian revision matters much to us, which is why I excluded it from the derivation's version.
 
-This bisects to `39bd27fd2e71dbcf87efdb675500496fa3cd2633`, and further it bisects within jupyterlab to the commit which tagged 4.0.7 (the prior commit to that works).
-
-Unfortunately with the way jupyter notebook and its dependency jupyterlab is built, I've been unable to further bisect. I've been able to build each of these in developer mode and reproduce the issue but not jupyter notebook such that its jupyterlab is picking up my copy of a checkout of jupyterlab for bisectoin.
-
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. Run jupyter notebook
-2. Ensure you're in command mode,
-3. Press 'b' to add a cell below.
-4. Press j and k to or the arrow keys to move up and down cells
-
-### Expected behavior
-
-A cell should be created, and it should be possible to move between cells in command mode.
-
-### Notify maintainers
-
-@NixOS/jupyter @GaetanLepage @natsukium @thomasjm 
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/280539
+(and I don't really expect this package to ever move, the feature set is pretty narrow, and author's website is down).

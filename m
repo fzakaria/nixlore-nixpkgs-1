@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: 20231103 -> 20231221
-Date: Fri, 12 Jan 2024 19:03:38 +0000
-Message-ID: <276706.merged.1705086218@nixpkgs.nixlore.dev>
-In-Reply-To: <276706@nixpkgs.nixlore.dev>
-References: <276706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 9.0.2116 -> 9.1.0004
+Date: Fri, 12 Jan 2024 19:27:00 +0000
+Message-ID: <276595.merged.1705087620@nixpkgs.nixlore.dev>
+In-Reply-To: <276595@nixpkgs.nixlore.dev>
+References: <276595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276706
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276595
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb1f1bcdd1ed7cb8e00aef72499cd16d39a47bb0.
+Merged into staging as f1c4794baf431288cc065adfee3dde047d3a005f.

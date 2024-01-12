@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retext: 8.0.0 -> 8.0.1
-Date: Fri, 12 Jan 2024 02:44:59 +0000
-Message-ID: <280401.patch.a850790a260d@nixpkgs.nixlore.dev>
-In-Reply-To: <280401@nixpkgs.nixlore.dev>
-References: <280401@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_authenticator:_4.3.0_=E2=86=92_4.4.0?=
+Date: Fri, 12 Jan 2024 02:49:01 +0000
+Message-ID: <280351.c1888349636@nixpkgs.nixlore.dev>
+In-Reply-To: <280351@nixpkgs.nixlore.dev>
+References: <280351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280401/commits/a850790a260ddffb9c37fdfac2a2daae88ad0118
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280351#issuecomment-1888349636
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/retext/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 280351` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/retext/default.nix b/pkgs/applications/editors/retext/default.nix
-index feb42d9a99a9..db85170f5be1 100644
---- a/pkgs/applications/editors/retext/default.nix
-+++ b/pkgs/applications/editors/retext/default.nix
-@@ -15,14 +15,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "retext";
--  version = "8.0.0";
-+  version = "8.0.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "retext-project";
-     repo = pname;
--    rev = version;
--    hash = "sha256-22yqNwIehgTfeElqhN5Jzye7LbcAiseTeoMgenpmsL0=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-7zNEmFf0FZCzaNq9EMfGCje66/v5T/QvI5DTftLhi7g=";
-   };
- 
-   toolbarIcons = fetchzip {
+  1 package built:
+
+- authenticator

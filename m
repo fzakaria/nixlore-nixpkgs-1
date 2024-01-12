@@ -1,51 +1,93 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tftui: init at 0.12.4
-Date: Fri, 12 Jan 2024 05:53:46 +0000
-Message-ID: <280430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tftui: init at 0.12.4
+Date: Fri, 12 Jan 2024 05:53:47 +0000
+Message-ID: <280430.patch.795f3e1cbaae@nixpkgs.nixlore.dev>
+In-Reply-To: <280430@nixpkgs.nixlore.dev>
+References: <280430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280430/commits/795f3e1cbaae5d2aa2b27af316e3b06154838e08
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[`tftui`](https://github.com/idoavrah/terraform-tui) is a TUI tool for viewing Terraform state files:
-
-https://github.com/idoavrah/terraform-tui/blob/main/demo/tftui.gif
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/tftui/default.nix      | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/tftui/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280430
-base-commit: 6a776dcc6a9ca855ed2dc634562e27a31d8ec962
+diff --git a/pkgs/applications/networking/cluster/tftui/default.nix b/pkgs/applications/networking/cluster/tftui/default.nix
+new file mode 100644
+index 000000000000..3a9d657dbdd2
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/tftui/default.nix
+@@ -0,0 +1,54 @@
++{ lib
++, buildPythonApplication
++, fetchPypi
++, makeWrapper
++, poetry-core
++, posthog
++, pyperclip
++, requests
++, rich
++, textual
++, enableUsageTracking ? false
++}:
++
++buildPythonApplication rec {
++  pname = "tftui";
++  version = "0.12.4";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-E4Y0qA7SooMlHh+oSFUl1hfblpirr/Jdb1C2fqU43t0=";
++  };
++
++  propagatedBuildInputs = [
++    posthog
++    pyperclip
++    requests
++    rich
++    textual
++  ];
++
++  nativeBuildInputs = [
++    makeWrapper
++    poetry-core
++  ];
++
++  pythonImportsCheck = [
++    "tftui"
++  ];
++
++  postInstall = lib.optionalString (!enableUsageTracking) ''
++    wrapProgram $out/bin/tftui \
++      --add-flags "--disable-usage-tracking"
++  '';
++
++  meta = with lib; {
++    description = "Textual UI to view and interact with Terraform state";
++    homepage = "https://github.com/idoavrah/terraform-tui";
++    changelog = "https://github.com/idoavrah/terraform-tui/releases";
++    license = licenses.asl20;
++    maintainers = with maintainers; teams.bitnomial.members;
++    mainProgram = "tftui";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 50d4dae0f7a4..fae3aca6659e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41093,6 +41093,8 @@ with pkgs;
+ 
+   tfswitch = callPackage ../applications/networking/cluster/tfswitch { };
+ 
++  tftui = python3Packages.callPackage ../applications/networking/cluster/tftui { };
++
+   tfupdate = callPackage ../applications/networking/cluster/tfupdate { };
+ 
+   tgswitch = callPackage ../applications/networking/cluster/tgswitch { };

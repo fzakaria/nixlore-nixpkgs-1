@@ -1,27 +1,31 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] cudaPackages.backendStdenv.cc: gccForLibs
-Date: Fri, 12 Jan 2024 08:56:02 +0000
-Message-ID: <275947.rc1450079595@nixpkgs.nixlore.dev>
-In-Reply-To: <275947.patch.8eda4c36a50d@nixpkgs.nixlore.dev>
-References: <275947@nixpkgs.nixlore.dev> <275947.patch.8eda4c36a50d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alvr: init at 20.6.1
+Date: Fri, 12 Jan 2024 08:57:00 +0000
+Message-ID: <275926.rc1450081017@nixpkgs.nixlore.dev>
+In-Reply-To: <275926@nixpkgs.nixlore.dev>
+References: <275926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275947#discussion_r1450079595
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275926#discussion_r1450081017
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -436,6 +458,13 @@ stdenv.mkDerivation {
+> diff --git a/nixos/modules/programs/alvr.nix b/nixos/modules/programs/alvr.nix
+> @@ -0,0 +1,33 @@
 > [...]
->      ''
-> +    # The above "fix" may be incorrect; gcc.cc.lib doesn't contain a
-> +    # `target-triple` dir but the correct fix may be to just remove the above?
-> +    #
-> +    # For clang it's not necessary (see `--gcc-toolchain` below) and for other
-> +    # situations adding in the above will bring in lots of other gcc libraries
-> +    # (i.e. sanitizer libraries, `libatomic`, `libquadmath`) besides just
-> +    # `libstdc++`; this may actually break clang.
+> +
+> +      package = mkPackageOption pkgs "alvr" { };
+> +
+> +      openFirewall = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = lib.mdDoc ''
+> +          Open the default ports in the firewall for the ALVR server.
 
-Which above fix is this referring to? The other edit you made in the file is almost 200 lines earlier. If it's referring to that, can we move the comment there? This block seems out of place.
+nit:
+
+```suggestion
+          Whether to open the default ports in the firewall for the ALVR server.
+```

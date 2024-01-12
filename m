@@ -1,15 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/gitlab: Add CI database connection for >=15.9"
-Date: Fri, 12 Jan 2024 01:03:23 +0000
-Message-ID: <280395.merged.1705021403@nixpkgs.nixlore.dev>
-In-Reply-To: <280395@nixpkgs.nixlore.dev>
-References: <280395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-together: init at 0.1.0-alpha.26
+Date: Fri, 12 Jan 2024 01:03:32 +0000
+Message-ID: <280382.rc1449614054@nixpkgs.nixlore.dev>
+In-Reply-To: <280382.rc1449568581@nixpkgs.nixlore.dev>
+References: <280382@nixpkgs.nixlore.dev> <280382.rc1449568581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280395
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280382#discussion_r1449614054
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a1c53c271b385705d7d98fbff37f820565a7f32.
+> diff --git a/pkgs/applications/version-management/git-together/default.nix b/pkgs/applications/version-management/git-together/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  buildInputs = lib.optional stdenv.isDarwin Security;
+> +
+> +  preBuild = ''
+> +    export OPENSSL_NO_VENDOR=1
+> +    export OPENSSL_DIR="${openssl.dev}"
+> +    export OPENSSL_LIB_DIR="${openssl.out}/lib"
+> +  '';
+
+Oh, nice!

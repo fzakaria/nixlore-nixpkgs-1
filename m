@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skytemple: 1.6.0 -> 1.6.3
-Date: Fri, 12 Jan 2024 16:09:19 +0000
-Message-ID: <280485.merged.1705075759@nixpkgs.nixlore.dev>
-In-Reply-To: <280485@nixpkgs.nixlore.dev>
-References: <280485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] wasm-tools: 1.0.54 -> 1.0.55
+Date: Fri, 12 Jan 2024 16:09:53 +0000
+Message-ID: <280483.merged.1705075793@nixpkgs.nixlore.dev>
+In-Reply-To: <280483@nixpkgs.nixlore.dev>
+References: <280483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280483
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee709900da5428a16a8e5feb39d59c2ab8aeb50a.
+Merged into release-23.11 as 86ec27de567d3e566816696ea9b1793e5d013afc.

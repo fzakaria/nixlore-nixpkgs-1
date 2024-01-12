@@ -1,17 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-storage-azcopy: 10.22.1 -> 10.22.2
-Date: Fri, 12 Jan 2024 02:50:43 +0000
-Message-ID: <280378.r1817281298@nixpkgs.nixlore.dev>
-In-Reply-To: <280378@nixpkgs.nixlore.dev>
-References: <280378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] julia_110: init at 1.10.0
+Date: Fri, 12 Jan 2024 02:51:28 +0000
+Message-ID: <280153.c1888352256@nixpkgs.nixlore.dev>
+In-Reply-To: <280153@nixpkgs.nixlore.dev>
+References: <280153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280378#pullrequestreview-1817281298
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280153#issuecomment-1888352256
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Done. I'd like to leave `1.6-bin.nix` as is, we would get rid of it as soon as the next LTS is announced.

@@ -1,31 +1,43 @@
-From: "V" <150687949+vigress8@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/73] pygame-sdl2: update URL
-Date: Fri, 12 Jan 2024 16:52:09 +0000
-Message-ID: <280538.patch.41ffc4c73a0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/73] python311Packages.aiosomecomfort: 0.0.24 -> 0.0.25
+Date: Fri, 12 Jan 2024 16:52:10 +0000
+Message-ID: <280538.patch.8122293b5e0c@nixpkgs.nixlore.dev>
 In-Reply-To: <280538@nixpkgs.nixlore.dev>
 References: <280538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/41ffc4c73a0ca67149fd4b4e40a9f8b9725f742d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/8122293b5e0c5858f17e19887a0b297299690c57
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygame-sdl2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/mkmer/AIOSomecomfort/compare/refs/tags/0.0.24...0.0.25
 
-diff --git a/pkgs/development/python-modules/pygame-sdl2/default.nix b/pkgs/development/python-modules/pygame-sdl2/default.nix
-index 3150104e74ad..b572c4cffeac 100644
---- a/pkgs/development/python-modules/pygame-sdl2/default.nix
-+++ b/pkgs/development/python-modules/pygame-sdl2/default.nix
-@@ -9,7 +9,7 @@ buildPythonPackage rec {
-   name = "${pname}-${version}-${renpy_version}";
+Changelog: https://github.com/mkmer/AIOSomecomfort/releases/tag/0.0.25
+---
+ pkgs/development/python-modules/aiosomecomfort/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiosomecomfort/default.nix b/pkgs/development/python-modules/aiosomecomfort/default.nix
+index 4e5c512a9e24..59698d94a314 100644
+--- a/pkgs/development/python-modules/aiosomecomfort/default.nix
++++ b/pkgs/development/python-modules/aiosomecomfort/default.nix
+@@ -9,7 +9,7 @@
  
-   src = fetchurl {
--    url = "https://www.renpy.org/dl/${renpy_version}/pygame_sdl2-${version}-for-renpy-${renpy_version}.tar.gz";
-+    url = "https://www.renpy.org/dl/${renpy_version}/pygame_sdl2-${version}+renpy${renpy_version}.tar.gz";
-     hash = "sha256-u9DIFKd+uyphH3ETMJWYqt7YFyeIgBWoXUO3rC+RWjc=";
+ buildPythonPackage rec {
+   pname = "aiosomecomfort";
+-  version = "0.0.24";
++  version = "0.0.25";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "mkmer";
+     repo = "AIOSomecomfort";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-+kAObq8tbTO6Qlb+/93mF6K+gEHd33TofHug5f+zl+4=";
++    hash = "sha256-EmglZW9gzgswxoEtDT+evjn8N+3aPooYFudwAXP8XEE=";
    };
  
+   nativeBuildInputs = [

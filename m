@@ -1,19 +1,16 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] julia_110: init at 1.10.0
-Date: Fri, 12 Jan 2024 08:35:21 +0000
-Message-ID: <280153.r1817658094@nixpkgs.nixlore.dev>
-In-Reply-To: <280153@nixpkgs.nixlore.dev>
-References: <280153@nixpkgs.nixlore.dev>
+Subject: Re: sudo-rs: sudo must be owned by uid 0 and have the setuid bit set
+Date: Fri, 12 Jan 2024 08:38:00 +0000
+Message-ID: <280281.c1888659143@nixpkgs.nixlore.dev>
+In-Reply-To: <280281@nixpkgs.nixlore.dev>
+References: <280281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280153#pullrequestreview-1817658094
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280281#issuecomment-1888659143
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Are you using `sudo nixos-rebuild switch` ? 
+If so try using `sudo nixos-rebuild boot`.

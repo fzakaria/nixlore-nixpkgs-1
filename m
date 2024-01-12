@@ -1,15 +1,28 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bear: fix
-Date: Fri, 12 Jan 2024 13:57:54 +0000
-Message-ID: <279035.c1889278078@nixpkgs.nixlore.dev>
-In-Reply-To: <279035@nixpkgs.nixlore.dev>
-References: <279035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gancio: init at 1.19.0
+Date: Fri, 12 Jan 2024 21:39:23 +0000
+Message-ID: <279011.rc1450947770@nixpkgs.nixlore.dev>
+In-Reply-To: <279011.r1819094236@nixpkgs.nixlore.dev>
+References: <279011@nixpkgs.nixlore.dev> <279011.r1819094236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279035#issuecomment-1889278078
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279011#discussion_r1450947770
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm that doesn't seem to have worked. Does anyone know how to disable those tests? If not, I'll revert the docheck change and let's merge it?
+> diff --git a/pkgs/servers/web-apps/gancio/default.nix b/pkgs/servers/web-apps/gancio/default.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +  fetchYarnDeps,
+> +  python3,
+> +  pkg-config,
+> +  nodePackages,
+> +  vips,
+> +  lib,
+> +  nixosTests,
+> +  ...
+
+```suggestion
+```

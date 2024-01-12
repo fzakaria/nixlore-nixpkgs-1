@@ -1,21 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tests.cuda: inherit the ready cudaPackages_XX.cuda-samples
-Date: Fri, 12 Jan 2024 17:31:02 +0000
-Message-ID: <280386.c1889694448@nixpkgs.nixlore.dev>
-In-Reply-To: <280386@nixpkgs.nixlore.dev>
-References: <280386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.33.0 -> 1.34.2
+Date: Fri, 12 Jan 2024 17:32:42 +0000
+Message-ID: <280506.c1889696634@nixpkgs.nixlore.dev>
+In-Reply-To: <280506@nixpkgs.nixlore.dev>
+References: <280506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280386#issuecomment-1889694448
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280506#issuecomment-1889696634
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ConnorBaker leftover `throw`s:
-
-```
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: autoAddCudaCompatRunpathHook: No cuda_compat for CUDA 11.4
-```
+Pure-protobuf got updated in #271586, which just landed on master but not nixos-unstable yet: https://nixpk.gs/pr-tracker.html?pr=271586. Nixpkgs-review rebases your commits onto master, which explains why it does failed. It seems to me pure-protobuf got updated using some sort of automation script without checking whether it builds and without being aware of the build tool change. As the maintainer I didn't even get notified /sigh

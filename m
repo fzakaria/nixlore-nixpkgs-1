@@ -1,17 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.astroid: 3.0.1 -> 3.0.2
-Date: Fri, 12 Jan 2024 17:27:15 +0000
-Message-ID: <280519.c1889689581@nixpkgs.nixlore.dev>
-In-Reply-To: <280519@nixpkgs.nixlore.dev>
-References: <280519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tests.cuda: inherit the ready cudaPackages_XX.cuda-samples
+Date: Fri, 12 Jan 2024 17:31:02 +0000
+Message-ID: <280386.c1889694448@nixpkgs.nixlore.dev>
+In-Reply-To: <280386@nixpkgs.nixlore.dev>
+References: <280386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280519#issuecomment-1889689581
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280386#issuecomment-1889694448
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What issue does the hyothesis change fix? I just built hypothesis on staging, and it didn't even issue a single warning. Note that touching that package means a rebuild of the whole python world, so I'd like to be sure we need it.
+@ConnorBaker leftover `throw`s:
 
-For me it was building fine on `x86_64-linux` but failing on `aarch64-linux`
+```
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: autoAddCudaCompatRunpathHook: No cuda_compat for CUDA 11.4
+```

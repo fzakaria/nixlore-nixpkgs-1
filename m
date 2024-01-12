@@ -1,20 +1,20 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_ollama_0.1.17_=E2=86=92_0.1.20?=
-Date: Fri, 12 Jan 2024 09:38:45 +0000
-Message-ID: <280030.c1888752293@nixpkgs.nixlore.dev>
-In-Reply-To: <280030@nixpkgs.nixlore.dev>
-References: <280030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fortran tight-binding ecosystem: enable static/dynamic builds depending on hostPlatform
+Date: Fri, 12 Jan 2024 09:42:58 +0000
+Message-ID: <280045.c1888758229@nixpkgs.nixlore.dev>
+In-Reply-To: <280045@nixpkgs.nixlore.dev>
+References: <280045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280030#issuecomment-1888752293
-X-GitHub-Login: peperunas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280045#issuecomment-1888758229
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 0.1.20 was released.[1](#user-content-fn-1-d035281a00920823637da99f333c5a87) 🎉 Had a quick look into the source changes. Seems that patching is required because of the integration of ROCm.
-> ## Footnotes
-> 
->     1. https://github.com/jmorganca/ollama/releases/tag/v0.1.20 [↩](#user-content-fnref-1-d035281a00920823637da99f333c5a87)
-
-I modified the title :-)
+Unfortunately not:
+```
+Broken paths found in a .pc file! /nix/store/7x4n3mawqzv9jrc41dql4mf9ax7l2bsq-tblite-0.3.0-dev/lib/pkgconfig/tblite.pc
+The following lines have issues (specifically '//' in paths).
+2:libdir=${prefix}//nix/store/328ws9xcli0hyn76074h699yfchz26gq-tblite-0.3.0/lib
+```

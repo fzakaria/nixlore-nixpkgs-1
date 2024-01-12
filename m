@@ -1,15 +1,15 @@
-From: "andar1an" <andar1an@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] update etcher version - will update to electron v25
-Date: Fri, 12 Jan 2024 17:28:45 +0000
-Message-ID: <274476.closed.1705080525@nixpkgs.nixlore.dev>
-In-Reply-To: <274476@nixpkgs.nixlore.dev>
-References: <274476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: Add mingw32 support
+Date: Fri, 12 Jan 2024 19:37:08 +0000
+Message-ID: <274540.c1889848152@nixpkgs.nixlore.dev>
+In-Reply-To: <274540@nixpkgs.nixlore.dev>
+References: <274540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274476
-X-GitHub-Login: andar1an
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274540#issuecomment-1889848152
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+No, this isn't in staging.

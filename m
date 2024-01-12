@@ -1,17 +1,24 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 16.7.0 -> 16.7.2
-Date: Fri, 12 Jan 2024 10:35:32 +0000
-Message-ID: <280369.c1888844163@nixpkgs.nixlore.dev>
-In-Reply-To: <280369@nixpkgs.nixlore.dev>
-References: <280369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdal: add java bindings
+Date: Fri, 12 Jan 2024 10:37:53 +0000
+Message-ID: <280279.rc1450215608@nixpkgs.nixlore.dev>
+In-Reply-To: <280279.patch.e130791ad6e1@nixpkgs.nixlore.dev>
+References: <280279@nixpkgs.nixlore.dev> <280279.patch.e130791ad6e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280369#issuecomment-1888844163
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280279#discussion_r1450215608
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why is this a draft?
+> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+> @@ -144,7 +155,8 @@ stdenv.mkDerivation (finalAttrs: {
+>          openexr
+>          xercesc
+>        ] ++ arrowDeps);
+> -    in [
+> +    in
+> +    [
 
-Was marked as draft because I hadn't done any testing (didn't finish before I turned off my computer for the day), when I opened this.
+Sorry, this gets auto-intended all the time here.

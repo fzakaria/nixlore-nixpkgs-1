@@ -1,40 +1,40 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "jhollowe" <jhollowe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: slurm: doesn't build libpmi.so
-Date: Fri, 12 Jan 2024 03:12:05 +0000
-Message-ID: <280406@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_tqsl_2.6.5_=E2=86=92_2.7.2?=
+Date: Fri, 12 Jan 2024 03:14:50 +0000
+Message-ID: <280407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280406
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280407
+X-GitHub-Login: jhollowe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+- Package name: tqsl
+- Latest released version: 2.7.2
 
-Mpich mentions that their `--with-pm=slurm` requires a certain `libpmi.so` from `slurm` and recommends using it over `libpmi.so` from `pmix`:
-- https://github.com/pmodels/mpich/blob/5d478d9a76d970ad198ea3f2126c5b13e36f57e1/doc/wiki/faq/Frequently_Asked_Questions.md?plain=1#L563-L565
-- https://github.com/pmodels/mpich/blob/5d478d9a76d970ad198ea3f2126c5b13e36f57e1/configure.ac#L1665-L1667
-- https://github.com/pmodels/mpich/blob/5d478d9a76d970ad198ea3f2126c5b13e36f57e1/doc/wiki/source_code/Cray.md?plain=1#L24
+- Current version on the unstable channel: 2.6.5
+- Current version on the stable/release channel: 2.6.5
 
-The slurm repo does mention the library:
-- https://github.com/SchedMD/slurm/blob/54d6f36e433fd16bf635bd366a32e8621fd5330d/slurm.spec#L312-L319
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-Our `slurm` doesn't build one, including if one omits `pmix` from build inputs
+I belive this could also be changed to pull from the SourceForge git repo for TQSL rather than pulling the compressed tarball from the ARRL site. This should then allow automatic updates based on the "vX.Y.Z" semver tags in the repo.
+https://sourceforge.net/p/trustedqsl/tqsl/ci/master/tree/
 
-### Steps to reproduce
+**Notify maintainers**
 
-```
-❯ nix build .#slurm --print-out-paths
-/nix/store/qbrs5n8848r1a5b61v31fbj3wpraz5c8-slurm-23.11.1.1
-❯ fd .so'$' result -x readelf -d | rg libpmi
-```
+@dpflug
 
+-----
 
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/280406
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/280407

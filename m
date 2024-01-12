@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.adafruit-platformdetect: 3.57.0 -> 3.58.0
-Date: Fri, 12 Jan 2024 08:46:04 +0000
-Message-ID: <280460.c1888670799@nixpkgs.nixlore.dev>
-In-Reply-To: <280460@nixpkgs.nixlore.dev>
-References: <280460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jupyter related packages updates 2024-01-11
+Date: Fri, 12 Jan 2024 08:48:11 +0000
+Message-ID: <280276.c1888673987@nixpkgs.nixlore.dev>
+In-Reply-To: <280276@nixpkgs.nixlore.dev>
+References: <280276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280460#issuecomment-1888670799
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280276#issuecomment-1888673987
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280460` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.adafruit-platformdetect
-- python310Packages.adafruit-platformdetect.dist
-- python311Packages.adafruit-platformdetect
-- python311Packages.adafruit-platformdetect.dist
+There is no regression associated with this PR, so I will merge it.

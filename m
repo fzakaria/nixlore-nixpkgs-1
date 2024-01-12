@@ -1,15 +1,17 @@
-From: "kolloch" <kolloch@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-watcher: 0.23.1 -> 0.24.0
-Date: Fri, 12 Jan 2024 12:29:09 +0000
-Message-ID: <279898.c1889056431@nixpkgs.nixlore.dev>
-In-Reply-To: <279898@nixpkgs.nixlore.dev>
-References: <279898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factor: Fix withLibs wrapper
+Date: Fri, 12 Jan 2024 12:36:42 +0000
+Message-ID: <279996.c1889074404@nixpkgs.nixlore.dev>
+In-Reply-To: <279996@nixpkgs.nixlore.dev>
+References: <279996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279898#issuecomment-1889056431
-X-GitHub-Login: kolloch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279996#issuecomment-1889074404
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/253706
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3262

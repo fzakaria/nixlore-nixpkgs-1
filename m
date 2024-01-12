@@ -1,49 +1,54 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "Jean-Baptiste Giraudeau" <jean-baptiste.giraudeau@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simplex-chat-desktop: 5.4.2 -> 5.4.4
-Date: Fri, 12 Jan 2024 13:05:03 +0000
-Message-ID: <280495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simplex-chat-desktop: 5.4.2 -> 5.4.4
+Date: Fri, 12 Jan 2024 13:05:04 +0000
+Message-ID: <280495.patch.dbd66e11cc09@nixpkgs.nixlore.dev>
+In-Reply-To: <280495@nixpkgs.nixlore.dev>
+References: <280495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280495/commits/dbd66e11cc09cc17d188ca6f62a8412f66d00907
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also add `updateScript` (but only works with #280492 that need to be merged first)
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+also add updateScript (depends on #280492)
 ---
+ pkgs/by-name/si/simplex-chat-desktop/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280495
-base-commit: b18fb3ac366ce18c18434391eec8b76a2b409ce8
+diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
+index 510762572c25..2fb556080961 100644
+--- a/pkgs/by-name/si/simplex-chat-desktop/package.nix
++++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
+@@ -1,15 +1,16 @@
+ { lib
+ , appimageTools
+ , fetchurl
++, gitUpdater
+ }:
+ 
+ let
+   pname = "simplex-chat-desktop";
+-  version = "5.4.2";
++  version = "5.4.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
+-    hash = "sha256-t9wFOKGmy/mGFtETv1EkturAM4Swq1q/zoegpQ7dcrc=";
++    hash = "sha256-f4P31e099bKBKsavP5f+xBGsqQfM6CYgUtUIOLe+cAE=";
+   };
+ 
+   appimageContents = appimageTools.extract {
+@@ -43,4 +44,11 @@ in appimageTools.wrapType2 {
+     maintainers = with maintainers; [ yuu ];
+     platforms = [ "x86_64-linux" ];
+   };
++
++  passthru.updateScript = gitUpdater {
++    url = "https://github.com/simplex-chat/simplex-chat";
++    rev-prefix = "v";
++    # skip tags that does not correspond to official releases, like vX.Y.Z-(beta,fdroid,armv7a).
++    ignoredVersions = "-";
++  };
+ }

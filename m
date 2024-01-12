@@ -1,65 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/7]_folks:_0.15.6_=E2=86=92_0.15.7?=
-Date: Fri, 12 Jan 2024 12:46:19 +0000
-Message-ID: <280491.patch.859777118ba9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/7]_mm-common:_1.0.5_=E2=86=92_1.0.6?=
+Date: Fri, 12 Jan 2024 12:46:20 +0000
+Message-ID: <280491.patch.05e4854beee3@nixpkgs.nixlore.dev>
 In-Reply-To: <280491@nixpkgs.nixlore.dev>
 References: <280491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280491/commits/859777118ba9e8e688508cff6f78e138e1cce040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280491/commits/05e4854beee3120cc3cf1c786176a01943837e04
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/folks/-/compare/0.15.6...0.15.7
-
-Also re-enable doCheck on Linux, and workaround Clang 16 build issue.
-
-(cherry picked from commit 10dad205777ae16ca27c336142e649295ec14978)
+https://gitlab.gnome.org/GNOME/mm-common/-/compare/1.0.5...1.0.6
+(cherry picked from commit 28c149e7ef21a59f36aaa9a77307a30fb600e410)
 ---
- pkgs/development/libraries/folks/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/mm-common/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/folks/default.nix b/pkgs/development/libraries/folks/default.nix
-index b3c6f0a59156..582a05d2ea85 100644
---- a/pkgs/development/libraries/folks/default.nix
-+++ b/pkgs/development/libraries/folks/default.nix
-@@ -27,13 +27,13 @@
+diff --git a/pkgs/development/libraries/mm-common/default.nix b/pkgs/development/libraries/mm-common/default.nix
+index a8afd6e038f8..cbc0f86e31b1 100644
+--- a/pkgs/development/libraries/mm-common/default.nix
++++ b/pkgs/development/libraries/mm-common/default.nix
+@@ -10,11 +10,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "folks";
--  version = "0.15.6";
-+  version = "0.15.7";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   pname = "mm-common";
+-  version = "1.0.5";
++  version = "1.0.6";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "yGZjDFU/Kc6b4cemAmfLQICmvM9LjVUdxMfmI02EAkg=";
-+    sha256 = "Eg8hnvYyEsqpWuf2rrZOKZKLCxqLlFIFQwSgDQ80eHE=";
+-    sha256 = "cFxtKfQRaim95ONs/BsEbJK274xtrk6uyFAYdH5tpao=";
++    sha256 = "tVxGA3282rxc7js4nqEcw5EK22jr6IPpR3hHqmYIYuc=";
    };
  
-   nativeBuildInputs = [
-@@ -78,14 +78,15 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     "-Ddocs=true"
-     "-Dtelepathy_backend=${lib.boolToString telepathySupport}"
--    # For some reason, the tests are getting stuck on 31/32,
--    # even though the one missing test finishes just fine on next run,
--    # when tests are permuted differently. And another test that
--    # previously passed will be stuck instead.
--    "-Dtests=false"
-+    "-Dtests=${lib.boolToString stdenv.isLinux}"
-   ];
- 
--  doCheck = false;
-+  # backends/eds/lib/libfolks-eds.so.26.0.0.p/edsf-persona-store.c:10697:4:
-+  # error: call to undeclared function 'folks_persona_store_set_is_user_set_default';
-+  # ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration";
-+
-+  doCheck = stdenv.isLinux;
- 
-   # Prevents e-d-s add-contacts-stress-test from timing out
-   checkPhase = ''
+   strictDeps = true;

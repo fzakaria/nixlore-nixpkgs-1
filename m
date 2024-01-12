@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/73] sidplayfp: 2.6.0 -> 2.6.2
-Date: Fri, 12 Jan 2024 16:52:21 +0000
-Message-ID: <280538.patch.330cf66034eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/73] remnote: 1.13.0 -> 1.13.34
+Date: Fri, 12 Jan 2024 16:52:22 +0000
+Message-ID: <280538.patch.182eac4c1948@nixpkgs.nixlore.dev>
 In-Reply-To: <280538@nixpkgs.nixlore.dev>
 References: <280538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/330cf66034eb53b790da6f757a9b28ef67ea163f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/182eac4c19488a830f87327b536b480bde0ddd09
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/sidplayfp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/remnote/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/audio/sidplayfp/default.nix b/pkgs/applications/audio/sidplayfp/default.nix
-index f61d4ba3769d..1fa19adc573b 100644
---- a/pkgs/applications/audio/sidplayfp/default.nix
-+++ b/pkgs/applications/audio/sidplayfp/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
+index c564e42ec425..db8a19e11b62 100644
+--- a/pkgs/applications/misc/remnote/default.nix
++++ b/pkgs/applications/misc/remnote/default.nix
+@@ -6,11 +6,11 @@ stdenv.mkDerivation (finalAttrs: let
+ in
+ {
+   pname = "remnote";
+-  version = "1.13.0";
++  version = "1.13.34";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sidplayfp";
--  version = "2.6.0";
-+  version = "2.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "libsidplayfp";
-     repo = "sidplayfp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-4SiIfJ/5l/Vf/trt6+XNJbnPvUypZ2yPBCagTcBXrvk=";
-+    hash = "sha256-bAd4fq5tlBYfYuIG/02MCbEwjjVBZFJbZJNT13voInw=";
+   src = fetchurl {
+     url = "https://download.remnote.io/remnote-desktop/RemNote-${version}.AppImage";
+-    hash = "sha256-ovM7MnRqzy/mgz+h87hqIuvquODIfmxjdJG1NZYobbk=";
++    hash = "sha256-QOfU1pZWQfShq8bQPh9ZiGKxzIV6LH8S/sQk3MQVKD0=";
    };
+   appexec = appimageTools.wrapType2 {
+     inherit pname version src;
+@@ -36,8 +36,8 @@ in
+     runHook preInstall
  
-   strictDeps = true;
+     install -D ${appexec}/bin/remnote-${version} $out/bin/remnote
+-    install -D "${desktopItem}/share/applications/"* -t $out/share/applications/
+-    install -D ${icon} $out/share/pixmaps/remnote.png
++    install -m 444 -D "${desktopItem}/share/applications/"* -t $out/share/applications/
++    install -m 444 -D ${icon} $out/share/pixmaps/remnote.png
+ 
+     runHook postInstall
+   '';

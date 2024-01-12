@@ -1,17 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruff: 0.1.11 -> 0.1.13, python311Packages.python-lsp-ruff: 2.0.1 -> 2.0.2
-Date: Fri, 12 Jan 2024 11:41:18 +0000
-Message-ID: <280440.r1818004136@nixpkgs.nixlore.dev>
-In-Reply-To: <280440@nixpkgs.nixlore.dev>
-References: <280440@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_citations:_0.5.2_=E2=86=92_0.6.2?=
+Date: Fri, 12 Jan 2024 11:42:28 +0000
+Message-ID: <280350.c1888945233@nixpkgs.nixlore.dev>
+In-Reply-To: <280350@nixpkgs.nixlore.dev>
+References: <280350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280440#pullrequestreview-1818004136
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280350#issuecomment-1888945233
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: linsui <linsui@users.noreply.github.com>
+Yes, I know. Intentional.

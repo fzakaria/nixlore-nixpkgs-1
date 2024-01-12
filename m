@@ -1,56 +1,40 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] keepalived: add myself as a maintainer
-Date: Fri, 12 Jan 2024 03:06:10 +0000
-Message-ID: <280405.patch.08c956299503@nixpkgs.nixlore.dev>
-In-Reply-To: <280405@nixpkgs.nixlore.dev>
-References: <280405@nixpkgs.nixlore.dev>
+Subject: slurm: doesn't build libpmi.so
+Date: Fri, 12 Jan 2024 03:12:05 +0000
+Message-ID: <280406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280405/commits/08c95629950342c4d2185b82a59aec2226f38b96
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280406
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will use this for a while, so… let's keep it tidy.
----
- nixos/modules/services/networking/keepalived/default.nix | 1 +
- nixos/tests/keepalived.nix                               | 3 ++-
- pkgs/tools/networking/keepalived/default.nix             | 1 +
- 3 files changed, 4 insertions(+), 1 deletion(-)
+## Issue description
 
-diff --git a/nixos/modules/services/networking/keepalived/default.nix b/nixos/modules/services/networking/keepalived/default.nix
-index bf5e96f001a8..599dfd52e271 100644
---- a/nixos/modules/services/networking/keepalived/default.nix
-+++ b/nixos/modules/services/networking/keepalived/default.nix
-@@ -140,6 +140,7 @@ let
- 
- in
- {
-+  meta.maintainers = [ lib.maintainers.raitobezarius ];
- 
-   options = {
-     services.keepalived = {
-diff --git a/nixos/tests/keepalived.nix b/nixos/tests/keepalived.nix
-index d0bf9d465200..ce291514591f 100644
---- a/nixos/tests/keepalived.nix
-+++ b/nixos/tests/keepalived.nix
-@@ -1,5 +1,6 @@
--import ./make-test-python.nix ({ pkgs, ... }: {
-+import ./make-test-python.nix ({ pkgs, lib, ... }: {
-   name = "keepalived";
-+  maintainers = [ lib.maintainers.raitobezarius ];
- 
-   nodes = {
-     node1 = { pkgs, ... }: {
-diff --git a/pkgs/tools/networking/keepalived/default.nix b/pkgs/tools/networking/keepalived/default.nix
-index 0b2371192d38..02424d92de57 100644
---- a/pkgs/tools/networking/keepalived/default.nix
-+++ b/pkgs/tools/networking/keepalived/default.nix
-@@ -39,5 +39,6 @@ stdenv.mkDerivation rec {
-     description = "Routing software written in C";
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-+    maintainers = [ maintainers.raitobezarius ];
-   };
- }
+Mpich mentions that their `--with-pm=slurm` requires a certain `libpmi.so` from `slurm` and recommends using it over `libpmi.so` from `pmix`:
+- https://github.com/pmodels/mpich/blob/5d478d9a76d970ad198ea3f2126c5b13e36f57e1/doc/wiki/faq/Frequently_Asked_Questions.md?plain=1#L563-L565
+- https://github.com/pmodels/mpich/blob/5d478d9a76d970ad198ea3f2126c5b13e36f57e1/configure.ac#L1665-L1667
+- https://github.com/pmodels/mpich/blob/5d478d9a76d970ad198ea3f2126c5b13e36f57e1/doc/wiki/source_code/Cray.md?plain=1#L24
+
+The slurm repo does mention the library:
+- https://github.com/SchedMD/slurm/blob/54d6f36e433fd16bf635bd366a32e8621fd5330d/slurm.spec#L312-L319
+
+Our `slurm` doesn't build one, including if one omits `pmix` from build inputs
+
+### Steps to reproduce
+
+```
+❯ nix build .#slurm --print-out-paths
+/nix/store/qbrs5n8848r1a5b61v31fbj3wpraz5c8-slurm-23.11.1.1
+❯ fd .so'$' result -x readelf -d | rg libpmi
+```
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/280406

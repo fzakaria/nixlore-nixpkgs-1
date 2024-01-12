@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsm-client: 8.1.20.0 -> 8.1.21.0
-Date: Fri, 12 Jan 2024 13:47:25 +0000
-Message-ID: <275621.c1889252790@nixpkgs.nixlore.dev>
-In-Reply-To: <275621@nixpkgs.nixlore.dev>
-References: <275621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-12-20
+Date: Fri, 12 Jan 2024 14:02:58 +0000
+Message-ID: <275620.merged.1705068178@nixpkgs.nixlore.dev>
+In-Reply-To: <275620@nixpkgs.nixlore.dev>
+References: <275620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275621#issuecomment-1889252790
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275620
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3263
+Merged into master as bae093a327ec2d599482dbfac6ebb6b17d1fdf45.

@@ -1,15 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-heatclient: 3.3.0 -> 3.4.0
-Date: Fri, 12 Jan 2024 10:07:33 +0000
-Message-ID: <280201.closed.1705054053@nixpkgs.nixlore.dev>
-In-Reply-To: <280201@nixpkgs.nixlore.dev>
-References: <280201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.yark: 1.2.9 -> 1.2.10
+Date: Fri, 12 Jan 2024 10:08:26 +0000
+Message-ID: <280272.c1888799492@nixpkgs.nixlore.dev>
+In-Reply-To: <280272@nixpkgs.nixlore.dev>
+References: <280272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280272#issuecomment-1888799492
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 280272` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.yark
+- python310Packages.yark.dist
+- python311Packages.yark
+- python311Packages.yark.dist

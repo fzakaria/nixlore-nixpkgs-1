@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtraceevent: 1.8.1 -> 1.8.2
-Date: Fri, 12 Jan 2024 22:57:03 +0000
-Message-ID: <280307.merged.1705100223@nixpkgs.nixlore.dev>
-In-Reply-To: <280307@nixpkgs.nixlore.dev>
-References: <280307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snakemake: 8.0.1 -> 8.2.1
+Date: Fri, 12 Jan 2024 22:58:28 +0000
+Message-ID: <280332.c1890089884@nixpkgs.nixlore.dev>
+In-Reply-To: <280332@nixpkgs.nixlore.dev>
+References: <280332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280307
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280332#issuecomment-1890089884
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c10e321f02bdfde6f9fdac2f15e6cd3e0cadbab6.
+Hmm
+
+```
+error: hash mismatch in fixed-output derivation '/nix/store/wpg1nxpqgvn8risk1rlxc03s2di62lsl-source.drv':
+         specified: sha256-iP7CIpBCbXBzycYJ4nh5qXfKUt37U5HoeaEoZXSHWc8=
+            got:    sha256-NhSLCZTd7+8OBb2YXbQ4rAUK/mYD/XTXEbgv45/plkE=
+```
+
+Have they updated the tag?

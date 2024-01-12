@@ -1,16 +1,16 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/networking/keepalived: do not emit `unicastPeers` when there are none
-Date: Fri, 12 Jan 2024 03:06:08 +0000
-Message-ID: <280405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/networking/keepalived: do not emit `unicastPeers` when there are none
+Date: Fri, 12 Jan 2024 03:06:09 +0000
+Message-ID: <280405.patch.3ecaad0e0e96@nixpkgs.nixlore.dev>
+In-Reply-To: <280405@nixpkgs.nixlore.dev>
+References: <280405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280405/commits/3ecaad0e0e9670eda92fa17ddb96f23fcd4159a7
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 In the past, we emitted `unicast_peer` block even with empty unicast peers list.
 
@@ -18,38 +18,28 @@ This now results in:
 ```
 Keepalived_vrrp[392762]: A unicast keyword has been specified without any unicast peers. Defaulting to multicast. This usage is deprecated - please update your configuration.
 ```
+
 We do not emit it anymore to avoid this warning.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/keepalived/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280405
-base-commit: dc8a34cf0f162018bf5cba4d5ea92df46cba970a
+diff --git a/nixos/modules/services/networking/keepalived/default.nix b/nixos/modules/services/networking/keepalived/default.nix
+index 429a47c3962c..bf5e96f001a8 100644
+--- a/nixos/modules/services/networking/keepalived/default.nix
++++ b/nixos/modules/services/networking/keepalived/default.nix
+@@ -59,9 +59,11 @@ let
+         ${optionalString i.vmacXmitBase "vmac_xmit_base"}
+ 
+         ${optionalString (i.unicastSrcIp != null) "unicast_src_ip ${i.unicastSrcIp}"}
+-        unicast_peer {
+-          ${concatStringsSep "\n" i.unicastPeers}
+-        }
++        ${optionalString (builtins.length i.unicastPeers > 0) ''
++          unicast_peer {
++            ${concatStringsSep "\n" i.unicastPeers}
++          }
++        ''}
+ 
+         virtual_ipaddress {
+           ${concatMapStringsSep "\n" virtualIpLine i.virtualIps}

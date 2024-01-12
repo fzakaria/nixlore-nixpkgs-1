@@ -1,40 +1,40 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/73] pythonPackages.unstructured: 0.11.8 -> 0.12.0
-Date: Fri, 12 Jan 2024 16:52:12 +0000
-Message-ID: <280538.patch.50ca2ff9c309@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/73] unstructured-api: 0.0.59 -> 0.0.61
+Date: Fri, 12 Jan 2024 16:52:13 +0000
+Message-ID: <280538.patch.f129972452ad@nixpkgs.nixlore.dev>
 In-Reply-To: <280538@nixpkgs.nixlore.dev>
 References: <280538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/50ca2ff9c309ec24550f788ec62f8b37f2fcb2a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280538/commits/f129972452adc09eaefb78f2d49f5d48b3418c04
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/unstructured/default.nix | 4 ++--
+ pkgs/servers/unstructured-api/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unstructured/default.nix b/pkgs/development/python-modules/unstructured/default.nix
-index 547845eb1628..5cbf65a99d43 100644
---- a/pkgs/development/python-modules/unstructured/default.nix
-+++ b/pkgs/development/python-modules/unstructured/default.nix
-@@ -56,7 +56,7 @@
- , grpcio
- }:
- let
--  version = "0.11.8";
-+  version = "0.12.0";
-   optional-dependencies = {
-     huggingflace = [
-       langdetect
-@@ -90,7 +90,7 @@ buildPythonPackage {
+diff --git a/pkgs/servers/unstructured-api/default.nix b/pkgs/servers/unstructured-api/default.nix
+index a2f32b9418b0..759096ea1b55 100644
+--- a/pkgs/servers/unstructured-api/default.nix
++++ b/pkgs/servers/unstructured-api/default.nix
+@@ -21,7 +21,7 @@ let
+     safetensors
+     uvicorn
+   ] ++ packages.unstructured.optional-dependencies.local-inference);
+-  version = "0.0.59";
++  version = "0.0.61";
+   unstructured_api_nltk_data = symlinkJoin {
+     name = "unstructured_api_nltk_data";
+ 
+@@ -35,7 +35,7 @@ in stdenvNoCC.mkDerivation {
      owner = "Unstructured-IO";
-     repo = "unstructured";
-     rev = "refs/tags/${version}";
--    hash = "sha256-v1lmdUzeJ5zHOc1pgcRD98Keu8n4JGHUoXgJXZdfros=";
-+    hash = "sha256-NXpl/WUyOfWspppXT5iUWJd4eRd51bdQgl9xyf/+e8s=";
+     repo = "unstructured-api";
+     rev = version;
+-    hash = "sha256-AYccSOPY3tW6ho1SNSYYDhKJXKtE3sUaT4g1toOfHSw=";
++    hash = "sha256-Ucd+SKIES9E5WgKJjg8Vihjc1hMrJ9e956Sb7QlQea8=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [ makeWrapper ];

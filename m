@@ -1,43 +1,54 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] unstableGitUpdater: Drop --bare cloning
-Date: Fri, 12 Jan 2024 13:37:54 +0000
-Message-ID: <280501.patch.ce3a2f648e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] unstableGitUpdater: Move copy-pasted git describe call into reusable function
+Date: Fri, 12 Jan 2024 13:37:55 +0000
+Message-ID: <280501.patch.c4019f81b741@nixpkgs.nixlore.dev>
 In-Reply-To: <280501@nixpkgs.nixlore.dev>
 References: <280501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280501/commits/ce3a2f648e52001596548585ee779e3efc1c863f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280501/commits/c4019f81b741e8429fa02ed0c145f620048853d9
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It messes with tags
 ---
- pkgs/common-updater/unstable-updater.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/common-updater/unstable-updater.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/common-updater/unstable-updater.nix b/pkgs/common-updater/unstable-updater.nix
-index 5dd4b5609023..1a417ebad3f5 100644
+index 1a417ebad3f5..d982fc6110ba 100644
 --- a/pkgs/common-updater/unstable-updater.nix
 +++ b/pkgs/common-updater/unstable-updater.nix
-@@ -84,9 +84,7 @@ let
-       # Get info about HEAD from a shallow git clone
-       tmpdir="$(mktemp -d)"
+@@ -95,6 +95,9 @@ let
+       fi
  
--      cloneArgs=(
--        --bare
--      )
-+      cloneArgs=()
+       git clone "''${cloneArgs[@]}" "$url" "$tmpdir"
++      getLatestVersion() {
++          git describe --tags --abbrev=0 --match "''${tag_format}" 2> /dev/null || true
++      }
  
-       if [[ "$shallow_clone" == "1" ]]; then
-           cloneArgs+=(--depth=1)
-@@ -120,7 +118,7 @@ let
-                   last_tag="$(git describe --tags --abbrev=0 --match "''${tag_format}" 2> /dev/null || true)"
+       pushd "$tmpdir"
+       commit_date="$(git show -s --pretty='format:%cs')"
+@@ -104,7 +107,7 @@ let
+           if [[ "$shallow_clone" == "1" ]]; then
+               depth=100
+               while (( depth < 10000 )); do
+-                  last_tag="$(git describe --tags --abbrev=0 --match "''${tag_format}" 2> /dev/null || true)"
++                  last_tag="$(getLatestVersion)"
+                   if [[ -n "$last_tag" ]]; then
+                       break
+                   fi
+@@ -115,10 +118,10 @@ let
+               if [[ -z "$last_tag" ]]; then
+                   # To be extra sure, check if full history helps with finding a tag
+                   git fetch --tags
+-                  last_tag="$(git describe --tags --abbrev=0 --match "''${tag_format}" 2> /dev/null || true)"
++                  last_tag="$(getLatestVersion)"
                fi
            else
--              last_tag="$(git describe --tags --abbrev=0 2> --match "''${tag_format}" /dev/null || true)"
-+              last_tag="$(git describe --tags --abbrev=0 --match "''${tag_format}" 2> /dev/null || true)"
+-              last_tag="$(git describe --tags --abbrev=0 --match "''${tag_format}" 2> /dev/null || true)"
++              last_tag="$(getLatestVersion)"
            fi
            if [[ -z "$last_tag" ]]; then
                last_tag="0"

@@ -1,27 +1,60 @@
-From: "WilliamHsieh" <WilliamHsieh@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tmux-fingers: 1.0.1 -> 2.1.1
-Date: Fri, 12 Jan 2024 07:10:17 +0000
-Message-ID: <280173.rc1449946108@nixpkgs.nixlore.dev>
-In-Reply-To: <280173.rc1448713351@nixpkgs.nixlore.dev>
-References: <280173@nixpkgs.nixlore.dev> <280173.rc1448713351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruff: 0.1.11 -> 0.1.13, python311Packages.python-lsp-ruff: 2.0.1 -> 2.0.2
+Date: Fri, 12 Jan 2024 07:10:24 +0000
+Message-ID: <280440.c1888543117@nixpkgs.nixlore.dev>
+In-Reply-To: <280440@nixpkgs.nixlore.dev>
+References: <280440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280173#discussion_r1449946108
-X-GitHub-Login: WilliamHsieh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280440#issuecomment-1888543117
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -244,23 +244,26 @@ in rec {
-> [...]
->      };
-> -    nativeBuildInputs = [ pkgs.makeWrapper ];
-> +    nativeBuildInputs = [ pkgs.makeWrapper pkgs.crystal pkgs.shards ];
->      postInstall = ''
-> -      for f in config.sh tmux-fingers.sh setup-fingers-mode-bindings.sh; do
-> -      wrapProgram $target/scripts/$f \
-> +      shards build --production
-> +      rm -rf $target/*
+Result of `nixpkgs-review pr 280440` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-ah sure, thanks
+  4 packages marked as broken and skipped:
+
+- python310Packages.pydantic-settings
+- python310Packages.pydantic-settings.dist
+- python311Packages.pydantic-settings
+- python311Packages.pydantic-settings.dist
+
+  2 packages failed to build:
+
+- sasview
+- sasview.dist
+
+  30 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- maigret
+- maigret.dist
+- nbqa
+- nbqa.dist
+- python310Packages.pyhanko
+- python310Packages.pyhanko.dist
+- python310Packages.pytest-examples
+- python310Packages.pytest-examples.dist
+- python310Packages.python-lsp-ruff
+- python310Packages.python-lsp-ruff.dist
+- python310Packages.xhtml2pdf
+- python310Packages.xhtml2pdf.dist
+- python310Packages.xsdata
+- python310Packages.xsdata.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist

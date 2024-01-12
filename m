@@ -1,68 +1,52 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wolfram-engine: cannot download resource functions
-Date: Fri, 12 Jan 2024 06:43:16 +0000
-Message-ID: <280439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ruff: 0.1.11 -> 0.1.13, python311Packages.python-lsp-ruff: 2.0.1 -> 2.0.2
+Date: Fri, 12 Jan 2024 06:44:09 +0000
+Message-ID: <280440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280439
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280440
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-Cannot download resource functions.
+Changelog `ruff`: https://github.com/astral-sh/ruff/releases/tag/v0.1.13
+Changelog `pyhon-lsp-ruff`: https://github.com/python-lsp/python-lsp-ruff/releases/tag/v2.0.2
 
-Maybe the package lacks a runtime dependency that it uses to access the internet?
+cc @figsoda linsui
 
-### Steps To Reproduce
-```shell
-wolframscript -c 'ResourceFunction["HessianMatrix"]'
-```
-```
+## Things done
 
-Extract::partw: Part 1 of CURLLink`CURLMultiHandleCreate[] does not exist.
-
-Extract::partw: Part 1 of CURLLink`CURLHandleLoad[] does not exist.
-
-
-StringForm::sfr: Item 2 requested in "Value `1` returned from `2` was not an integer." out of range; 1 items available.
-Internal`CreateAsynchronousTask::id: Value $Failed[Extract[CURLLink`CURLMultiHandleCreate[], 1], Extract[CURLLink`CURLHandleLoad[], 1]] returned from `2` was not an integer.
-
-Extract::partw: Part 1 of CURLLink`CURLMultiHandleCreate[] does not exist.
-$Failed
-```
-### Expected behavior
-
-``ResourceFunction[ResourceObject[<|Name -> HessianMatrix, ShortName -> HessianMatrix, UUID -> 18207d27-ef8a-4071-9ffa-33003cd9c945, ResourceType -> Function, Version -> 4.0.0, Description -> Compute the Hessian matrix of a function with respect to a list of variables, RepositoryLocation -> URL[https://www.wolframcloud.com/obj/resourcesystem/api/1.0], SymbolName -> FunctionRepository`$c29793a29c814c99924dee3325d2f593`HessianMatrix, FunctionLocation -> CloudObject[https://www.wolframcloud.com/obj/1db5a8d3-c545-4892-b6b0-fe71daf421a0]|>, ResourceSystemBase -> Automatic]]``
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@fedeinthemix
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.69, NixOS, 23.11 (Tapir), 23.11.2561.b0b2c5445c64`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/280439
+GitHub: https://github.com/NixOS/nixpkgs/pull/280440
+base-commit: 790e210edee8dff630e5b871366358f89e7b65ab

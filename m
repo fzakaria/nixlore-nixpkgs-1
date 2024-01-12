@@ -1,53 +1,95 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.pantheon: Extend the test
-Date: Fri, 12 Jan 2024 15:38:10 +0000
-Message-ID: <280526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.pantheon: Extend the test
+Date: Fri, 12 Jan 2024 15:38:11 +0000
+Message-ID: <280526.patch.40bec35947ef@nixpkgs.nixlore.dev>
+In-Reply-To: <280526@nixpkgs.nixlore.dev>
+References: <280526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280526/commits/40bec35947ef38fe59ee94f848ddedb9135929c2
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivated by
-
-- https://github.com/NixOS/nixpkgs/pull/259787
-- https://github.com/elementary/greeter/issues/682
-- https://github.com/NixOS/nixpkgs/pull/140429
-- https://github.com/NixOS/nixpkgs/pull/276060
-- https://github.com/NixOS/nixpkgs/pull/276377
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-<!--
-To help with the large amounts of pull requests, we would appreciate your
-reviews of other pull requests, especially simple package updates. Just leave a
-comment describing what you have tested in the relevant package/service.
-Reviewing helps to reduce the average time-to-merge for everyone.
-Thanks a lot if you do!
-
+- Ensure greeter-compositor starts
+- Ensure various environment variables are set
+- Ensure multitasking view triggers
+- Misc updates
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/280526
-base-commit: 9c0581d47f7a8118d252a2f42e739faf6d541dba
+ nixos/tests/pantheon.nix | 34 ++++++++++++++++++++++++++--------
+ 1 file changed, 26 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/tests/pantheon.nix b/nixos/tests/pantheon.nix
+index be1351283d99..69a28c397bed 100644
+--- a/nixos/tests/pantheon.nix
++++ b/nixos/tests/pantheon.nix
+@@ -26,6 +26,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
+ 
+     with subtest("Test we can see usernames in elementary-greeter"):
+         machine.wait_for_text("${user.description}")
++        machine.wait_until_succeeds("pgrep -f io.elementary.greeter-compositor")
+         # OCR was struggling with this one.
+         # machine.wait_for_text("${bob.description}")
+         # Ensure the password box is focused by clicking it.
+@@ -39,21 +40,29 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
+         machine.wait_for_x()
+         machine.wait_for_file("${user.home}/.Xauthority")
+         machine.succeed("xauth merge ${user.home}/.Xauthority")
++        machine.wait_until_succeeds('journalctl -t gnome-session-binary --grep "Entering running state"')
+ 
+     with subtest("Check that logging in has given the user ownership of devices"):
+         machine.succeed("getfacl -p /dev/snd/timer | grep -q ${user.name}")
+ 
+-    with subtest("Check if pantheon session components actually start"):
+-        machine.wait_until_succeeds("pgrep gala")
+-        machine.wait_for_window("gala")
+-        machine.wait_until_succeeds("pgrep -f io.elementary.wingpanel")
+-        machine.wait_for_window("io.elementary.wingpanel")
+-        machine.wait_until_succeeds("pgrep plank")
+-        machine.wait_for_window("plank")
+-        machine.wait_until_succeeds("pgrep -f gsd-media-keys")
++    with subtest("Check if Pantheon components actually start"):
++        for i in ["gala", "io.elementary.wingpanel", "plank", "gsd-media-keys", "io.elementary.desktop.agent-polkit"]:
++            machine.wait_until_succeeds(f"pgrep -f {i}")
++        for i in ["gala", "io.elementary.wingpanel", "plank"]:
++            machine.wait_for_window(i)
+         machine.wait_for_unit("bamfdaemon.service", "${user.name}")
+         machine.wait_for_unit("io.elementary.files.xdg-desktop-portal.service", "${user.name}")
+ 
++    with subtest("Check if various environment variables are set"):
++        cmd = "xargs --null --max-args=1 echo < /proc/$(pgrep -xf /run/current-system/sw/bin/gala)/environ"
++        machine.succeed(f"{cmd} | grep 'XDG_CURRENT_DESKTOP' | grep 'Pantheon'")
++        # Hopefully from the sessionPath option.
++        machine.succeed(f"{cmd} | grep 'XDG_DATA_DIRS' | grep 'gsettings-schemas/pantheon-agent-geoclue2'")
++        # Hopefully from login shell.
++        machine.succeed(f"{cmd} | grep '__NIXOS_SET_ENVIRONMENT_DONE' | grep '1'")
++        # See elementary-session-settings packaging.
++        machine.succeed(f"{cmd} | grep 'XDG_CONFIG_DIRS' | grep 'elementary-default-settings'")
++
+     with subtest("Open elementary videos"):
+         machine.execute("su - ${user.name} -c 'DISPLAY=:0 io.elementary.videos >&2 &'")
+         machine.sleep(2)
+@@ -61,6 +70,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
+         machine.wait_for_text("No Videos Open")
+ 
+     with subtest("Open elementary calendar"):
++        machine.wait_until_succeeds("pgrep -f evolution-calendar-factory")
+         machine.execute("su - ${user.name} -c 'DISPLAY=:0 io.elementary.calendar >&2 &'")
+         machine.sleep(2)
+         machine.wait_for_window("io.elementary.calendar")
+@@ -75,6 +85,14 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
+         machine.execute("su - ${user.name} -c 'DISPLAY=:0 io.elementary.terminal >&2 &'")
+         machine.wait_for_window("io.elementary.terminal")
+ 
++    with subtest("Trigger multitasking view"):
++        cmd = "dbus-send --session --dest=org.pantheon.gala --print-reply /org/pantheon/gala org.pantheon.gala.PerformAction int32:1"
++        env = "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/${toString user.uid}/bus DISPLAY=:0"
++        machine.succeed(f"su - ${user.name} -c '{env} {cmd}'")
++        machine.sleep(3)
++        machine.screenshot("multitasking")
++        machine.succeed(f"su - ${user.name} -c '{env} {cmd}'")
++
+     with subtest("Check if gala has ever coredumped"):
+         machine.fail("coredumpctl --json=short | grep gala")
+         # So you can see the dock in the below screenshot.

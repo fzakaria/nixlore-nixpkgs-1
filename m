@@ -1,15 +1,24 @@
-From: "christoph-cullmann" <christoph-cullmann@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking Issue] bcachefs in NixOS
-Date: Thu, 11 Jan 2024 08:17:55 +0000
-Message-ID: <269580.c1886594312@nixpkgs.nixlore.dev>
-In-Reply-To: <269580@nixpkgs.nixlore.dev>
-References: <269580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-web: 0.1.0 -> 0.2.0
+Date: Fri, 12 Jan 2024 19:09:15 +0000
+Message-ID: <269716.rc1450827386@nixpkgs.nixlore.dev>
+In-Reply-To: <269716.rc1404653761@nixpkgs.nixlore.dev>
+References: <269716@nixpkgs.nixlore.dev> <269716.rc1404653761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269580#issuecomment-1886594312
-X-GitHub-Login: christoph-cullmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269716#discussion_r1450827386
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried the current state on unstable with 6.7 and the https://wiki.nixos.org/wiki/Bcachefs#NixOS_installation_on_bcachefs guide. So far all fine, the only issues I have is that if you have x encrypted filesystems during boot it will ask x times.
+> diff --git a/pkgs/by-name/ni/nix-web/package.nix b/pkgs/by-name/ni/nix-web/package.nix
+> @@ -3,24 +3,26 @@
+>  , fetchFromGitea
+>  , pkg-config
+>  , openssl
+> -, nix
+> +, nixVersions
+> +, nixVersion ? "nix_2_17"
+
+Yeah, let's revisit this later!

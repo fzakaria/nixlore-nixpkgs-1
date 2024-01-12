@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailwindcss-language-server: 0.0.14 -> 0.0.16
-Date: Fri, 12 Jan 2024 22:38:23 +0000
-Message-ID: <280552.merged.1705099103@nixpkgs.nixlore.dev>
-In-Reply-To: <280552@nixpkgs.nixlore.dev>
-References: <280552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] elixir_1_16: init at 1.16.0
+Date: Fri, 12 Jan 2024 22:39:46 +0000
+Message-ID: <280394.merged.1705099186@nixpkgs.nixlore.dev>
+In-Reply-To: <280394@nixpkgs.nixlore.dev>
+References: <280394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280394
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 444a22b7a316967b4523fe74605adabd9fbf542a.
+Merged into release-23.11 as 2bce5ccff0ad7abda23e8bb56434b6877a446694.

@@ -1,16 +1,22 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jupyter related packages updates 2024-01-11
-Date: Fri, 12 Jan 2024 08:44:53 +0000
-Message-ID: <280276.c1888669311@nixpkgs.nixlore.dev>
-In-Reply-To: <280276@nixpkgs.nixlore.dev>
-References: <280276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.adafruit-platformdetect: 3.57.0 -> 3.58.0
+Date: Fri, 12 Jan 2024 08:46:04 +0000
+Message-ID: <280460.c1888670799@nixpkgs.nixlore.dev>
+In-Reply-To: <280460@nixpkgs.nixlore.dev>
+References: <280460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280276#issuecomment-1888669311
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280460#issuecomment-1888670799
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think a separate PR would change the situation.
-Unfortunately, we don't have enough time to check the UI and all the other regressions for every single commit.
+Result of `nixpkgs-review pr 280460` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.adafruit-platformdetect
+- python310Packages.adafruit-platformdetect.dist
+- python311Packages.adafruit-platformdetect
+- python311Packages.adafruit-platformdetect.dist

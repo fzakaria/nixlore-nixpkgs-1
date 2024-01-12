@@ -1,43 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] python311Packages.bluetooth-auto-recovery: 1.2.3 -> 1.3.0
-Date: Fri, 12 Jan 2024 21:29:29 +0000
-Message-ID: <280587.patch.5ba6e0cbb747@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] python311Packages.bluetooth-adapters: 0.16.2 -> 0.17.0
+Date: Fri, 12 Jan 2024 21:29:30 +0000
+Message-ID: <280587.patch.6b08b527485d@nixpkgs.nixlore.dev>
 In-Reply-To: <280587@nixpkgs.nixlore.dev>
 References: <280587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280587/commits/5ba6e0cbb747a9457ce6caf94ccb3227f991bbed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280587/commits/6b08b527485d57064b29c54b1c32471a366b56c0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/bluetooth-auto-recovery/compare/refs/tags/v1.2.3...v1.3.0
+Diff: https://github.com/Bluetooth-Devices/bluetooth-adapters/compare/refs/tags/v0.16.2...v0.17.0
 
-Changelog: https://github.com/Bluetooth-Devices/bluetooth-auto-recovery/blob/v1.3.0/CHANGELOG.md
+Changelog: https://github.com/bluetooth-devices/bluetooth-adapters/blob/v0.17.0/CHANGELOG.md
 ---
- .../python-modules/bluetooth-auto-recovery/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/bluetooth-adapters/default.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-index b9cd8bec9f08..2a39c28d0fdb 100644
---- a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/bluetooth-adapters/default.nix b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+index 4458815e03ae..765f4340ceb9 100644
+--- a/pkgs/development/python-modules/bluetooth-adapters/default.nix
++++ b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+@@ -17,16 +17,16 @@
  
  buildPythonPackage rec {
-   pname = "bluetooth-auto-recovery";
--  version = "1.2.3";
-+  version = "1.3.0";
-   format = "pyproject";
+   pname = "bluetooth-adapters";
+-  version = "0.16.2";
+-  format = "pyproject";
++  version = "0.17.0";
++  pyproject = true;
  
    disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+ 
+   src = fetchFromGitHub {
      owner = "Bluetooth-Devices";
-     repo = pname;
+-    repo = pname;
++    repo = "bluetooth-adapters";
      rev = "refs/tags/v${version}";
--    hash = "sha256-1ytiTIAV00Wk2zqZKRAsstVLuyzPEGBISz0g0ssC5Eo=";
-+    hash = "sha256-4DFi7UrEQgU7dckUuGxj/sWyystx8NYb6xK4hyurKKo=";
+-    hash = "sha256-2Z+COsWsIezcslCN50oZRTquAXsmxxp7fAjyGScoRq8=";
++    hash = "sha256-7j55+bCScoqtYJ/1lmqsPk3j+dbs+VfPTzTiwdVg0Pw=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''

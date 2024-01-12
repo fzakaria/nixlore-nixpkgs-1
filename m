@@ -1,15 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfy-sh: clean up DynamicUser workarounds
-Date: Fri, 12 Jan 2024 18:01:24 +0000
-Message-ID: <280005.c1889733131@nixpkgs.nixlore.dev>
-In-Reply-To: <280005@nixpkgs.nixlore.dev>
-References: <280005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] cudaPackages: enable cross-compilation (take two)
+Date: Fri, 12 Jan 2024 18:04:37 +0000
+Message-ID: <279952.c1889737089@nixpkgs.nixlore.dev>
+In-Reply-To: <279952@nixpkgs.nixlore.dev>
+References: <279952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280005#issuecomment-1889733131
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952#issuecomment-1889737089
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I will not have the opportunity to review this in the next few days but I trust @Tom-Hubrecht judgement who knows the module very well.
+H'mmm, maybe we got to keep the original output for the includes to be discoverable by the hook. What if you keep both `backendStdenv.cc.cxxStdlib.package` and `backendStdenv.cc.cxxStdlib.solib`?

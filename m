@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rmview: 3.1.2 -> 3.1.3
-Date: Fri, 12 Jan 2024 02:58:42 +0000
-Message-ID: <280403.patch.1c015b3d100a@nixpkgs.nixlore.dev>
-In-Reply-To: <280403@nixpkgs.nixlore.dev>
-References: <280403@nixpkgs.nixlore.dev>
+Subject: Package request: astrojs-language-server
+Date: Fri, 12 Jan 2024 03:03:20 +0000
+Message-ID: <280404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280403/commits/1c015b3d100abb22f50dda78ca8d2552386d6b85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280404
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/remarkable/rmview/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/misc/remarkable/rmview/default.nix b/pkgs/applications/misc/remarkable/rmview/default.nix
-index e3fd00d8cdc4..24627025ca9f 100644
---- a/pkgs/applications/misc/remarkable/rmview/default.nix
-+++ b/pkgs/applications/misc/remarkable/rmview/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "rmview";
--  version = "3.1.2";
-+  version = "3.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "bordaigorl";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-oCF37WQqNIXut2k+xr528twGxwPoH/sQ2leThagQJAU=";
-+    sha256 = "sha256-V26zmu8cQkLs0IMR7eFO8x34McnT3xYyzlZfntApYkk=";
-   };
- 
-   nativeBuildInputs = with python3Packages; [ pyqt5 wrapQtAppsHook ];
+Astro language server.
+(@astrojs/language-server)
+
+**Metadata**
+
+* homepage URL: https://github.com/withastro/language-tools
+* source URL: https://github.com/withastro/language-tools/tree/main/packages/language-server
+* license: MIT
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/280404

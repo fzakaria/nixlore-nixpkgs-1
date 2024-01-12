@@ -1,17 +1,23 @@
-From: "Baltoli" <Baltoli@users.noreply.github.com>
+From: "mprihoda" <mprihoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{15,16,17,git}.libcxx: use LIBCXX_CXX_ABI=libcxxabi link flags on darwin
-Date: Fri, 12 Jan 2024 09:26:38 +0000
-Message-ID: <278945.c1888734202@nixpkgs.nixlore.dev>
-In-Reply-To: <278945@nixpkgs.nixlore.dev>
-References: <278945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Link correct sbtn binary for aarch64 platform
+Date: Fri, 12 Jan 2024 10:35:34 +0000
+Message-ID: <278672.rc1450212929@nixpkgs.nixlore.dev>
+In-Reply-To: <278672.rc1441957123@nixpkgs.nixlore.dev>
+References: <278672@nixpkgs.nixlore.dev> <278672.rc1441957123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278945#issuecomment-1888734202
-X-GitHub-Login: Baltoli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278672#discussion_r1450212929
+X-GitHub-Login: mprihoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the low-signal comment, but I'd like to +1 this PR @RaitoBezarius[^1] - it's currently blocking me from updating an important project to LLVM 17 and I'd like to avoid waiting for @a-n-n-a-l-e-e's upstream fix to come in LLVM 18 (thanks for the fix, by the way!).
+> diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+> @@ -32,7 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      mkdir -p $out/share/sbt $out/bin
+>      cp -ra . $out/share/sbt
+>      ln -sT ../share/sbt/bin/sbt $out/bin/sbt
+> -    ln -sT ../share/sbt/bin/sbtn-x86_64-${
+> +    ln -sT ../share/sbt/bin/sbtn-${
 
-[^1]: Tagging as the code owner - sorry if you're not the right person!
+You mean as the link target? There are all the binaries in the folder, for all architectures, that would not work.

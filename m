@@ -1,43 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "notaLonelyDay" <notaLonelyDay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.jsonpath-ng: 1.6.0 -> 1.6.1
-Date: Fri, 12 Jan 2024 20:23:01 +0000
-Message-ID: <280574.patch.6dcc1d2df3b8@nixpkgs.nixlore.dev>
-In-Reply-To: <280574@nixpkgs.nixlore.dev>
-References: <280574@nixpkgs.nixlore.dev>
+Subject: fido2 luks implementation does not work with yubikey PIN
+Date: Fri, 12 Jan 2024 20:27:53 +0000
+Message-ID: <280575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280574/commits/6dcc1d2df3b8c2add09576a4754c4419ed76635c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280575
+X-GitHub-Login: notaLonelyDay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/h2non/jsonpath-ng/compare/refs/tags/v1.6.0...v1.6.1
+### Describe the bug
+fido2 luks implementation does not work with yubikey PIN
+It works only with salt, but fido2luks supports multifactor salt+touch+pin
 
-Changelog: https://github.com/h2non/jsonpath-ng/blob/v1.6.1/History.md
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add key like this
+`sudo fido2luks add-key -P -t  /dev/sda1 ididididid`
+2. Setup fido2 like this
+```nix
+  boot.initrd.luks.devices."main" = {
+    device = "/dev/disk/by-uuid/uuiduuiduuid";
+    fido2.credentials = [
+      "ididididid"
+    ];
+```
+3. Reboot, can't decrypt without pin
+
+### Expected behavior
+There should be flag like `fido2.usePin = true`
+It should control `-P` arg here
+
+https://github.com/NixOS/nixpkgs/blob/317484b1ead87b9c1b8ac5261a8d2dd748a0492d/nixos/modules/system/boot/luksroot.nix#L473C10-L473C10
+
+### Notify maintainers
+@martiert
+@mmahut
+@eyeinsky
+@ncfavier
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- pkgs/development/python-modules/jsonpath-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/jsonpath-ng/default.nix b/pkgs/development/python-modules/jsonpath-ng/default.nix
-index edda6a341e32..104c7cc3e422 100644
---- a/pkgs/development/python-modules/jsonpath-ng/default.nix
-+++ b/pkgs/development/python-modules/jsonpath-ng/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "jsonpath-ng";
--  version = "1.6.0";
-+  version = "1.6.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "h2non";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-q4kIH/2+VKdlSa+IhJ3ymHpc5gmml9lW4aJS477/YSo=";
-+    hash = "sha256-0ErTGxGlMn/k2KMwRV26WJpx85yJUfn6Hgp5pU4RZA4=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/280575

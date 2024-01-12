@@ -1,15 +1,15 @@
-From: "starzation" <starzation@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hareThirdParty.hare-ssh: init at unstable-2023-11-16
-Date: Fri, 12 Jan 2024 10:11:43 +0000
-Message-ID: <276437.r1817843225@nixpkgs.nixlore.dev>
-In-Reply-To: <276437@nixpkgs.nixlore.dev>
-References: <276437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen, linux_lqx: add missing top-level attributes
+Date: Fri, 12 Jan 2024 12:06:38 +0000
+Message-ID: <276175.c1889007131@nixpkgs.nixlore.dev>
+In-Reply-To: <276175@nixpkgs.nixlore.dev>
+References: <276175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276437#pullrequestreview-1817843225
-X-GitHub-Login: starzation
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276175#issuecomment-1889007131
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@Atemu hi, is the updated commit message ok now?

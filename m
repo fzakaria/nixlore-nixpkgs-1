@@ -1,53 +1,27 @@
-From: "Travis A. Everett" <travis.a.everett@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cffi: fix missing fn on old macos
-Date: Fri, 12 Jan 2024 17:39:36 +0000
-Message-ID: <280546.patch.9700deb9529a@nixpkgs.nixlore.dev>
-In-Reply-To: <280546@nixpkgs.nixlore.dev>
-References: <280546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fbset: init at 2.1
+Date: Fri, 12 Jan 2024 17:40:09 +0000
+Message-ID: <280194.rc1450747247@nixpkgs.nixlore.dev>
+In-Reply-To: <280194.rc1449245501@nixpkgs.nixlore.dev>
+References: <280194@nixpkgs.nixlore.dev> <280194.rc1449245501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280546/commits/9700deb9529aae00cbdc803f630fba223de59de4
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280194#discussion_r1450747247
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I understand correctly (I may not), cffi is assuming the system
-libffi here, which doesn't apply in our case.
+> diff --git a/pkgs/by-name/fb/fbset/package.nix b/pkgs/by-name/fb/fbset/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "fbset";
+> +  version = "2.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "sudipm-mukherjee";
+> +    repo = "fbset";
+> +    rev = "debian/${finalAttrs.version}-33";
 
-The underlying defines (which affect macOS before 10.15) have been in
-cffi for 4+ years now, so I'm not quite sure how we haven't picked up
-on it already.
----
- .../cffi/darwin-use-libffi-closures.diff              | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cffi/darwin-use-libffi-closures.diff b/pkgs/development/python-modules/cffi/darwin-use-libffi-closures.diff
-index fdbec4f6fe4a..4ef51274aa28 100644
---- a/pkgs/development/python-modules/cffi/darwin-use-libffi-closures.diff
-+++ b/pkgs/development/python-modules/cffi/darwin-use-libffi-closures.diff
-@@ -2,15 +2,22 @@ diff --git a/src/c/_cffi_backend.c b/src/c/_cffi_backend.c
- index 537271f..9c3bf94 100644
- --- a/src/c/_cffi_backend.c
- +++ b/src/c/_cffi_backend.c
--@@ -103,7 +103,7 @@
-+@@ -103,11 +103,11 @@
-  # define CFFI_CHECK_FFI_PREP_CIF_VAR 0
-  # define CFFI_CHECK_FFI_PREP_CIF_VAR_MAYBE 0
-  
- -#elif defined(__APPLE__) && defined(FFI_AVAILABLE_APPLE)
- +#elif defined(__APPLE__)
-  
-- # define CFFI_CHECK_FFI_CLOSURE_ALLOC __builtin_available(macos 10.15, ios 13, watchos 6, tvos 13, *)
-+-# define CFFI_CHECK_FFI_CLOSURE_ALLOC __builtin_available(macos 10.15, ios 13, watchos 6, tvos 13, *)
-++# define CFFI_CHECK_FFI_CLOSURE_ALLOC 1
-  # define CFFI_CHECK_FFI_CLOSURE_ALLOC_MAYBE 1
-+-# define CFFI_CHECK_FFI_PREP_CLOSURE_LOC __builtin_available(macos 10.15, ios 13, watchos 6, tvos 13, *)
-++# define CFFI_CHECK_FFI_PREP_CLOSURE_LOC 1
-+ # define CFFI_CHECK_FFI_PREP_CLOSURE_LOC_MAYBE 1
-+-# define CFFI_CHECK_FFI_PREP_CIF_VAR __builtin_available(macos 10.15, ios 13, watchos 6, tvos 13, *)
-++# define CFFI_CHECK_FFI_PREP_CIF_VAR 1
-+ # define CFFI_CHECK_FFI_PREP_CIF_VAR_MAYBE 1
- @@ -6422,7 +6422,7 @@ static PyObject *b_callback(PyObject *self, PyObject *args)
-      else
-  #endif
+Ok.

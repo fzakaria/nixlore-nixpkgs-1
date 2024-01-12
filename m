@@ -1,15 +1,27 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] probe-rs: 0.21.1 -> 0.22.0
-Date: Fri, 12 Jan 2024 11:08:45 +0000
-Message-ID: <280475.c1888897107@nixpkgs.nixlore.dev>
-In-Reply-To: <280475@nixpkgs.nixlore.dev>
-References: <280475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruff: 0.1.11 -> 0.1.13, python311Packages.python-lsp-ruff: 2.0.1 -> 2.0.2
+Date: Fri, 12 Jan 2024 11:09:26 +0000
+Message-ID: <280440.rc1450257038@nixpkgs.nixlore.dev>
+In-Reply-To: <280440.rc1450189622@nixpkgs.nixlore.dev>
+References: <280440@nixpkgs.nixlore.dev> <280440.rc1450189622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280475#issuecomment-1888897107
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280440#discussion_r1450257038
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@newAM @xgroleau When this is merged, I'll backport the removal of the `rtthost` package since it is now built as part as `probe-rs` 0.22.0 (#280474).
+> diff --git a/pkgs/development/python-modules/python-lsp-ruff/default.nix b/pkgs/development/python-modules/python-lsp-ruff/default.nix
+> @@ -12,14 +12,14 @@
+> [...]
+>    pyproject = true;
+>    disabled = pythonOlder "3.8";
+>  
+>    src = fetchPypi {
+>      inherit version;
+>      pname = "python-lsp-ruff";
+> -    sha256 = "sha256-sgS0wwFuAaaen9b/vpJrpAsUvE2lehfHVaOB/hSol9k=";
+> +    sha256 = "sha256-tKYhkRnXPZF1/9iK6ssNtoWa5y9gYVj9zFUOEFlXyOA=";
+
+Done

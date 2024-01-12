@@ -1,17 +1,17 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_emblem:_1.2.0_=E2=86=92_1.3.0?=
-Date: Fri, 12 Jan 2024 07:12:26 +0000
-Message-ID: <280355.r1817535842@nixpkgs.nixlore.dev>
-In-Reply-To: <280355@nixpkgs.nixlore.dev>
-References: <280355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] elixir_1_16: init at 1.16.0
+Date: Fri, 12 Jan 2024 07:22:16 +0000
+Message-ID: <280394.c1888555867@nixpkgs.nixlore.dev>
+In-Reply-To: <280394@nixpkgs.nixlore.dev>
+References: <280394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280355#pullrequestreview-1817535842
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280394#issuecomment-1888555867
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @datafoo do you have time to test by any chance ?
 
-Reviewed-by: foo-dogsquared <foo-dogsquared@users.noreply.github.com>
+Not sure, I am quite busy at the moment.

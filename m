@@ -1,17 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 1.5.1 -> 1.6.1
-Date: Fri, 12 Jan 2024 22:04:24 +0000
-Message-ID: <279135.c1890043666@nixpkgs.nixlore.dev>
-In-Reply-To: <279135@nixpkgs.nixlore.dev>
-References: <279135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rink: 0.6.3 -> 0.7.0
+Date: Fri, 12 Jan 2024 22:08:14 +0000
+Message-ID: <279386.r1819156137@nixpkgs.nixlore.dev>
+In-Reply-To: <279386@nixpkgs.nixlore.dev>
+References: <279386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279135#issuecomment-1890043666
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279386#pullrequestreview-1819156137
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anyone know why this doesn't get recognized as a Darwin rebuild? It fails to build on my `aarch64-darwin` machine anyway, but I'm more curious why it gets tagged as `rebuild-darwin: 0` in the first place.
+Approved.
 
-It uses the same `meta.platforms` as the electron passed and the electron passed platforms doesn't include darwin
+`nixpkgs-review` happy, macos 12 x86_64, nixos x86_64. Runs & works, both platforms.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

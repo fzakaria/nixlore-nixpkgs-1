@@ -1,34 +1,17 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_20: 20.10.0 -> 20.11.0
-Date: Fri, 12 Jan 2024 06:17:57 +0000
-Message-ID: <280434.patch.fea57dc5b572@nixpkgs.nixlore.dev>
-In-Reply-To: <280434@nixpkgs.nixlore.dev>
-References: <280434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tests.cuda: inherit the ready cudaPackages_XX.cuda-samples
+Date: Fri, 12 Jan 2024 06:22:44 +0000
+Message-ID: <280386.c1888500575@nixpkgs.nixlore.dev>
+In-Reply-To: <280386@nixpkgs.nixlore.dev>
+References: <280386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280434/commits/fea57dc5b57285d33918813d2f3695024d8fc9e8
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280386#issuecomment-1888500575
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nodejs/node/releases/tag/v20.11.0
----
- pkgs/development/web/nodejs/v20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I think jetson is out of scope for this PR? Has anyone previously ever built tests.cuda for jetsons or at all?
 
-diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index 5868c5d9a990..d1a75dcdf7e5 100644
---- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
-@@ -8,8 +8,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "20.10.0";
--  sha256 = "sha256-MuslbuvYys1VdOZjHlS0K+fsjr4lrUeoymhUA7rRVTU=";
-+  version = "20.11.0";
-+  sha256 = "sha256-MYB+vu6wScU/F2XkqVrtaUdqS2lt0QDLU5q2aNeVC0A=";
-   patches = [
-     ./revert-arm64-pointer-auth.patch
-     ./disable-darwin-v8-system-instrumentation-node19.patch
+True, but I'm concerned that if we merge this as-is, `nixpkgs-review` won't work for `aarch64-linux` when targeting Jetsons. Although I suppose that could be a followup fix. What do you think?

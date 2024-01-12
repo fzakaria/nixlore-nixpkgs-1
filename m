@@ -1,51 +1,95 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iio-oscilloscope: init at 0.17
-Date: Fri, 12 Jan 2024 14:55:22 +0000
-Message-ID: <280521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iio-oscilloscope: init at 0.17
+Date: Fri, 12 Jan 2024 14:55:23 +0000
+Message-ID: <280521.patch.b2aa67fb8190@nixpkgs.nixlore.dev>
+In-Reply-To: <280521@nixpkgs.nixlore.dev>
+References: <280521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280521/commits/b2aa67fb819036d3c796fd5c2e343733356a522d
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-GTK+ based oscilloscope application for interfacing with various IIO devices
-
-https://wiki.analog.com/resources/tools-software/linux-software/iio_oscilloscope
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ii/iio-oscilloscope/package.nix | 70 ++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/ii/iio-oscilloscope/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280521
-base-commit: 02b4591f5d87f0407be07517bdf604c72600bf7a
+diff --git a/pkgs/by-name/ii/iio-oscilloscope/package.nix b/pkgs/by-name/ii/iio-oscilloscope/package.nix
+new file mode 100644
+index 000000000000..15a6d16e1973
+--- /dev/null
++++ b/pkgs/by-name/ii/iio-oscilloscope/package.nix
+@@ -0,0 +1,70 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  wrapGAppsHook3,
++  libiio,
++  glib,
++  gtk3,
++  gtkdatabox,
++  matio,
++  fftw,
++  libxml2,
++  curl,
++  jansson,
++  enable9361 ? true,
++  libad9361,
++# enable9166 ? true,
++# libad9166,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "iio-oscilloscope";
++  version = "0.17";
++
++  src = fetchFromGitHub {
++    owner = "analogdevicesinc";
++    repo = finalAttrs.pname;
++    rev = "v${finalAttrs.version}-master";
++    hash = "sha256-wCeOLAkrytrBaXzUbNu8z2Ayz44M+b+mbyaRoWHpZYU=";
++  };
++
++  postPatch = ''
++    # error: 'idx' may be used uninitialized
++    substituteInPlace plugins/lidar.c --replace-fail "int i, j, idx;" "int i, j, idx = 0;"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    libiio
++    glib
++    gtk3
++    gtkdatabox
++    matio
++    fftw
++    libxml2
++    curl
++    jansson
++  ] ++ lib.optional enable9361 libad9361;
++
++  cmakeFlags = [
++    "-DCMAKE_POLKIT_PREFIX=${placeholder "out"}"
++  ];
++
++  meta = {
++    description = "GTK+ based oscilloscope application for interfacing with various IIO devices";
++    homepage = "https://wiki.analog.com/resources/tools-software/linux-software/iio_oscilloscope";
++    mainProgram = "osc";
++    license = lib.licenses.gpl2Only;
++    changelog = "https://github.com/analogdevicesinc/iio-oscilloscope/releases/tag/v${finalAttrs.version}-master";
++    maintainers = with lib.maintainers; [ chuangzhu ];
++    platforms = lib.platforms.linux;
++  };
++})

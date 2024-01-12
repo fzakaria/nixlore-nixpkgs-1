@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: devendor bundled git
-Date: Fri, 12 Jan 2024 08:49:38 +0000
-Message-ID: <273098.c1888676269@nixpkgs.nixlore.dev>
-In-Reply-To: <273098@nixpkgs.nixlore.dev>
-References: <273098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dialect: 2.1.1 -> 2.2.0
+Date: Fri, 12 Jan 2024 12:11:30 +0000
+Message-ID: <273475.c1889018083@nixpkgs.nixlore.dev>
+In-Reply-To: <273475@nixpkgs.nixlore.dev>
+References: <273475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273098#issuecomment-1888676269
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273475#issuecomment-1889018083
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3260
+While this isn't a regression (thank you for checking @aqrln), it would be nice to address the problem. Since our deps match what upstream requires, this should probably also be reported upstream as relying on a "standard" environment unintentionally.

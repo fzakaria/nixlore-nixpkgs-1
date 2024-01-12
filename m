@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "charmoniumQ" <charmoniumQ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smemstat: 0.02.12 -> 0.02.13
-Date: Fri, 12 Jan 2024 16:31:41 +0000
-Message-ID: <280346.merged.1705077101@nixpkgs.nixlore.dev>
-In-Reply-To: <280346@nixpkgs.nixlore.dev>
-References: <280346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.16.10 -> 5.17.{1,2}
+Date: Fri, 12 Jan 2024 16:35:10 +0000
+Message-ID: <280513.c1889614581@nixpkgs.nixlore.dev>
+In-Reply-To: <280513@nixpkgs.nixlore.dev>
+References: <280513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280346
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280513#issuecomment-1889614581
+X-GitHub-Login: charmoniumQ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95b0bf94908efa9252fd221f2908a3fc7ade8962.
+So this would supersede https://github.com/NixOS/nixpkgs/pull/277831?

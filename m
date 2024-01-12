@@ -1,20 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.matplotlib: multiple cleanup commits
-Date: Fri, 12 Jan 2024 18:15:52 +0000
-Message-ID: <279317.c1889750864@nixpkgs.nixlore.dev>
-In-Reply-To: <279317@nixpkgs.nixlore.dev>
-References: <279317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/kernel/common-config: Reenable the rfkill-input module
+Date: Fri, 12 Jan 2024 18:33:03 +0000
+Message-ID: <279368.r1818825908@nixpkgs.nixlore.dev>
+In-Reply-To: <279368@nixpkgs.nixlore.dev>
+References: <279368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279317#issuecomment-1889750864
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279368#pullrequestreview-1818825908
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279317` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- python3Packages.matplotlib
-- python3Packages.matplotlib.dist (python3Packages.matplotlib.dist.dist)
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autorestic: 1.7.9 -> 1.7.10
-Date: Fri, 12 Jan 2024 16:22:18 +0000
-Message-ID: <280409.merged.1705076538@nixpkgs.nixlore.dev>
-In-Reply-To: <280409@nixpkgs.nixlore.dev>
-References: <280409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supabase-cli: 1.131.2 -> 1.137.2
+Date: Fri, 12 Jan 2024 16:24:24 +0000
+Message-ID: <280530.r1818623535@nixpkgs.nixlore.dev>
+In-Reply-To: <280530@nixpkgs.nixlore.dev>
+References: <280530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280409
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280530#pullrequestreview-1818623535
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 644eb99f526bc9b2147facd74e5cc3ba497c69e7.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

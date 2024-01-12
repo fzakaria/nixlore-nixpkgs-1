@@ -1,17 +1,15 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux_zen, linux_lqx: add missing top-level attributes
-Date: Fri, 12 Jan 2024 15:41:20 +0000
-Message-ID: <276175.r1818538665@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jan 2024 15:41:29 +0000
+Message-ID: <276175.merged.1705074089@nixpkgs.nixlore.dev>
 In-Reply-To: <276175@nixpkgs.nixlore.dev>
 References: <276175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276175#pullrequestreview-1818538665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276175
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Merged into master as aca297f0d5713852149a795746b521423c701fe1.

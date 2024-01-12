@@ -1,22 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.edk2-pytool-library: 0.19.8 -> 0.19.9
-Date: Fri, 12 Jan 2024 09:55:42 +0000
-Message-ID: <280361.c1888780212@nixpkgs.nixlore.dev>
-In-Reply-To: <280361@nixpkgs.nixlore.dev>
-References: <280361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] katana: 1.0.4 -> 1.0.5
+Date: Fri, 12 Jan 2024 09:55:53 +0000
+Message-ID: <280414.c1888780517@nixpkgs.nixlore.dev>
+In-Reply-To: <280414@nixpkgs.nixlore.dev>
+References: <280414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280361#issuecomment-1888780212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280414#issuecomment-1888780517
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280361` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 280414` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  1 package built:
 
-- python310Packages.edk2-pytool-library
-- python310Packages.edk2-pytool-library.dist
-- python311Packages.edk2-pytool-library
-- python311Packages.edk2-pytool-library.dist
+- katana

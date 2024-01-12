@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iina: 1.3.3 -> 1.3.4
-Date: Fri, 12 Jan 2024 23:14:33 +0000
-Message-ID: <280297.merged.1705101273@nixpkgs.nixlore.dev>
-In-Reply-To: <280297@nixpkgs.nixlore.dev>
-References: <280297@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-open-6.7-545.29.02
+Date: Fri, 12 Jan 2024 23:24:07 +0000
+Message-ID: <280427.c1890138031@nixpkgs.nixlore.dev>
+In-Reply-To: <280427@nixpkgs.nixlore.dev>
+References: <280427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280297
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280427#issuecomment-1890138031
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 644fcfd126b711abd485633834385613ac4b2d30.
+See https://github.com/NVIDIA/open-gpu-kernel-modules/pull/589

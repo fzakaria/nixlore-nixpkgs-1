@@ -1,19 +1,16 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: fix evaluation if !stdenv.cc.hasCC
-Date: Fri, 12 Jan 2024 18:48:28 +0000
-Message-ID: <280537.r1818845576@nixpkgs.nixlore.dev>
-In-Reply-To: <280537@nixpkgs.nixlore.dev>
-References: <280537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] graphite2, glib, harfbuzz: add mingw support
+Date: Fri, 12 Jan 2024 19:22:18 +0000
+Message-ID: <280363.c1889830236@nixpkgs.nixlore.dev>
+In-Reply-To: <280363@nixpkgs.nixlore.dev>
+References: <280363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280537#pullrequestreview-1818845576
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280363#issuecomment-1889830236
+X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Yup, nice one.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Relevant for 
+https://github.com/NixOS/nixpkgs/issues/272538

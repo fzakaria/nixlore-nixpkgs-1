@@ -1,30 +1,29 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keep-sorted: init at 0.2.0
-Date: Fri, 12 Jan 2024 18:30:46 +0000
-Message-ID: <278549.rc1450796544@nixpkgs.nixlore.dev>
-In-Reply-To: <278549.rc1441587158@nixpkgs.nixlore.dev>
-References: <278549@nixpkgs.nixlore.dev> <278549.rc1441587158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: change etags for statically compressed files served from store
+Date: Fri, 12 Jan 2024 18:38:22 +0000
+Message-ID: <278380.rc1450802529@nixpkgs.nixlore.dev>
+In-Reply-To: <278380.patch.f124c7368678@nixpkgs.nixlore.dev>
+References: <278380@nixpkgs.nixlore.dev> <278380.patch.f124c7368678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278549#discussion_r1450796544
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278380#discussion_r1450802529
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/keep-sorted/package.nix b/pkgs/by-name/ke/keep-sorted/package.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/servers/http/nginx/nix-etag-1.15.4.patch b/pkgs/servers/http/nginx/nix-etag-1.15.4.patch
+> @@ -46,19 +45,21 @@ index cb49ef74..7b456993 100644
 > [...]
-> +    repo = "keep-sorted";
-> +    rev = "v${version}";
-> +    hash = "sha256-bCV0XcwgyFTORl/RF1BS7vsM8DmU0Wox3OIEuZBrwSs=";
-> +  };
-> +
-> +  vendorHash = "sha256-yaeqfMAJbQdrqZ0uco6Y5T8vnfjlBJY4IQuGzZg3Ubw=";
-> +
-> +  CGO_ENABLED = "0";
+>  +        if (etag->value.data == NULL) {
+>  +            ngx_free(real);
+>  +            etag->hash = 0;
+>  +            return NGX_ERROR;
+>  +        }
+>  +
+> -+        ngx_memcpy(etag->value.data, ptr1, etag->value.len);
+> ++        etag->value.len = ngx_sprintf(etag->value.data, "\"\%s-%xO\"",
 
-It is set on the derivation so it can default to `go.CGO_ENABLED` I guesss:
-https://github.com/NixOS/nixpkgs/blob/98426e81f4e2b8446c9ccb1fca584adb2c6a804b/pkgs/build-support/go/module.nix#L35
+I don't understand this line, this is supposed to compute an integer, right? Why are we doing string manipulations?
 
-@mweinelt is the env thing documented anywhere?
+I think, in general, it's good if this patch contains excellent comments on what is happening, I do not want to ship NGINX with potentially memory unsafe patches.
